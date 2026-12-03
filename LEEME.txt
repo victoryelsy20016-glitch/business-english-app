@@ -1,0 +1,24 @@
+BUSINESS ENGLISH IN PRACTICE – APP DE AUDIOS
+=============================================
+
+Esta carpeta es tu app. Se instala desde el navegador, como allango.
+
+1. AÑADIR LOS AUDIOS
+   - Copia tus MP3 en la carpeta "audio" (por ejemplo: audio/1.1.mp3, audio/1.2.mp3).
+   - Abre "book.js" con el Bloc de notas y escribe en cada pista su ruta:
+       src: "audio/1.1.mp3",
+   - En ese mismo archivo cambias títulos, unidades y transcripciones (script).
+
+2. PUBLICARLA GRATIS EN INTERNET (Netlify, lo más fácil)
+   - Entra en https://app.netlify.com/drop
+   - Crea una cuenta gratuita y arrastra la carpeta entera "bep-app".
+   - Te da una dirección tipo https://tu-nombre.netlify.app
+     (en "Site settings" puedes cambiar el nombre).
+   - Cada vez que cambies algo, vuelve a arrastrar la carpeta en "Deploys".
+     Sube también el número de VERSION en sw.js (bep-v1 → bep-v2).
+
+3. INSTALARLA EN EL MÓVIL (lo que harán tus alumnos)
+   - Android (Chrome): abrir la dirección → menú ⋮ → "Añadir a pantalla de inicio"
+     o "Instalar aplicación".
+   - iPhone (Safari): abrir la dirección → botón Compartir → "Añadir a pantalla de inicio".
+   - Pon la dirección o un código QR en el libro.

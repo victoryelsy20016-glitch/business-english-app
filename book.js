@@ -1,0 +1,1073 @@
+/* ===== CONTENIDO DEL LIBRO =====
+   units[0..11] = las 12 unidades (las que tienen pages[] vacías salen como "Coming soon").
+   units[12] = Start here (páginas iniciales) · units[13] = Extras (gramática y transcripciones).
+   Para añadir un audio: pon el MP3 en la carpeta audio y escribe su ruta en "src", p. ej. "audio/1.1.mp3".
+   Hotspots: x / y = posición del botón en % de la página; audio = pista; ex = ejercicio interactivo. */
+const BOOK = {
+ "title": "Business English in Practice",
+ "level": "B1–B2",
+ "author": "Victor Boada",
+ "cover": "pages/p001.jpg",
+ "coverSmall": "pages/cover-sm.jpg",
+ "units": [
+  {
+   "short": "Unit 1",
+   "title": "Professional Introductions & Networking",
+   "goals": "introducing yourself · talking about your job · describing your experience · starting and ending conversations · writing a professional profile",
+   "icon": "hands",
+   "pages": [
+    {
+     "img": "pages/p008.jpg",
+     "label": "p. 8 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 66.7,
+       "ex": "u1a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p009.jpg",
+     "label": "p. 9 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.6,
+       "audio": "1.1"
+      }
+     ]
+    },
+    {
+     "img": "pages/p010.jpg",
+     "label": "p. 10 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 46.6,
+       "ex": "u1a3"
+      },
+      {
+       "x": 96.4,
+       "y": 46.6,
+       "ex": "u1a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p011.jpg",
+     "label": "p. 11 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 51,
+       "ex": "u1a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p012.jpg",
+     "label": "p. 12 · Reading",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 27.9,
+       "ex": "u1a9"
+      }
+     ]
+    },
+    {
+     "img": "pages/p013.jpg",
+     "label": "p. 13 · Conversations & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 41.1,
+       "audio": "1.2"
+      },
+      {
+       "x": 3.6,
+       "y": 45.7,
+       "ex": "u1a12"
+      },
+      {
+       "x": 96.4,
+       "y": 41.1,
+       "audio": "1.3"
+      },
+      {
+       "x": 96.4,
+       "y": 55.3,
+       "audio": "1.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p014.jpg",
+     "label": "p. 14 · Writing"
+    },
+    {
+     "img": "pages/p015.jpg",
+     "label": "p. 15 · Connected · Episode 1",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.1,
+       "audio": "1.4"
+      },
+      {
+       "x": 3.6,
+       "y": 51.7,
+       "ex": "u1a21"
+      },
+      {
+       "x": 3.6,
+       "y": 65.6,
+       "audio": "1.4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p016.jpg",
+     "label": "p. 16 · Real-world task"
+    },
+    {
+     "img": "pages/p017.jpg",
+     "label": "p. 17 · In a nutshell"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "1.1",
+     "title": "Welcome session",
+     "src": "",
+     "script": "RANIA: Hi, I'm Rania Aziz. I'm an accountant at an engineering company in Cairo. This is my first conference abroad, so I'm a bit nervous!\nLUCAS: Hello everyone. I'm Lucas Ferreira. I work in customer service for an airline – we're based in Lisbon.\nMEI: Good morning. My name's Mei Lin. I'm a product designer for a games studio in Taipei.\nDAVID: Hi there, I'm David Novak. I'm responsible for training at a hotel group in Prague. Nice to meet you all."
+    },
+    {
+     "id": "1.2",
+     "title": "At the coffee break",
+     "src": "",
+     "script": "SOFÍA: Excuse me, I don't think we've met. Is this seat free?\nAHMED: Yes, of course. Please, sit down.\nSOFÍA: Thanks. I'm Sofía, by the way.\nAHMED: Nice to meet you, Sofía. I'm Ahmed. So, what do you do?\nSOFÍA: I'm an accountant for a hotel chain in Madrid.\nAHMED: That sounds great! I've always wanted to work in tourism.\nSOFÍA: Really? What about you?\nAHMED: I'm in IT. I look after the network for a university. … Oh, the next session is starting. It's been a pleasure meeting you.\nSOFÍA: You too. Let's keep in touch."
+    },
+    {
+     "id": "1.3",
+     "title": "Stress and intonation",
+     "src": "",
+     "script": "Nice to MEET you. · What do you DO? · Have you got a CARD? · It's been a PLEAsure.\nWhat brings you here? ↘ · Have you been to this event before? ↗ · How long have you worked there? ↘ · Oh, really? ↗"
+    },
+    {
+     "id": "1.4",
+     "title": "Connected · Ep. 1: Do you mind if I join you?",
+     "src": "",
+     "script": "LEO: Hi, do you mind if I join you? I don't know anyone here yet.\nHANA: Of course not, please do. I'm Hana, by the way. Hana Kim.\nLEO: Nice to meet you, Hana. I'm Leo Martins.\nHANA: And this is Tom. We met about five minutes ago, so we're old friends now.\nTOM: [laughs] Hi, Leo. Good to meet you.\nLEO: You too. So, what brings you both to the summit?\nTOM: Well, I work in finance for a shipping company in Rotterdam. We're looking for ways to make our international payments faster, so I'm here for the fintech sessions.\nLEO: Oh, really? That's interesting. How long have you been with them?\nTOM: About four years now. Before that, I worked for a bank in London, but I wanted something more international.\nHANA: That's quite a change! I'm in HR. I'm a talent consultant – I help tech companies in Seoul to recruit people from abroad.\nLEO: That must be challenging. What's the hardest part?\nHANA: Honestly? Communication. Candidates often have excellent technical skills, but they sometimes find it hard to explain what they do in a simple way. What about you, Leo?\nLEO: I'm a marketing manager for a food-tech start-up in São Paulo. We make plant-based snacks, and we're planning to launch in Asia next year.\nTOM: Plant-based snacks? So you're the reason the coffee break was so healthy this morning!\nLEO: [laughs] I wish! But yes, that's the idea. Actually, Hana, I'd love to hear more about recruiting in Korea. We'll need a local team soon.\nHANA: Sure. Have you got a card? Or we could connect online.\nLEO: Here's my card. My email's on the back.\nHANA: Great. I'll send you a message next week, then.\nTOM: Sorry to interrupt, but I think the next session is starting.\nLEO: Oh, so it is. Well, it's been really nice talking to you both.\nTOM: Likewise. Enjoy the rest of the summit.\nHANA: See you at the dinner, maybe!"
+    }
+   ],
+   "exercises": {
+    "u1a1b": {
+     "title": "1b · Who …?",
+     "note": "Write the name: Sofia, James, Mark or Kofi.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. … has changed careers? ___",
+       "answer": [
+        "james"
+       ]
+      },
+      {
+       "q": "2. … is new in the job? ___",
+       "answer": [
+        "kofi"
+       ]
+      },
+      {
+       "q": "3. … gives advice about networking? ___",
+       "answer": [
+        "sofia",
+        "mark",
+        "kofi"
+       ]
+      },
+      {
+       "q": "4. … meets clients at conferences? ___",
+       "answer": [
+        "james"
+       ]
+      },
+      {
+       "q": "5. … has a client meeting today? ___",
+       "answer": [
+        "mark"
+       ]
+      },
+      {
+       "q": "6. … travels a lot for work? ___",
+       "answer": [
+        "sofia"
+       ]
+      }
+     ]
+    },
+    "u1a3": {
+     "title": "3 · Make collocations",
+     "note": "a a networking event · b useful connections · c rapport with clients · d your career goals · e on a conversation · f new responsibilities · g contact details · h relevant work experience",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1 exchange ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "2 build ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "3 follow up ___",
+       "answer": [
+        "e"
+       ]
+      },
+      {
+       "q": "4 establish ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "5 gain ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "6 take on ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "7 achieve ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "8 attend ___",
+       "answer": [
+        "a"
+       ]
+      }
+     ]
+    },
+    "u1a4": {
+     "title": "4 · Complete the sentences",
+     "note": "Use expressions from the table.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. I'd like to change my ___ and become a nurse.",
+       "answer": [
+        "career path"
+       ]
+      },
+      {
+       "q": "2. Data analysis is my main ___.",
+       "answer": [
+        "area of expertise"
+       ]
+      },
+      {
+       "q": "3. Thanks for the meeting – I'll ___ with an email on Monday.",
+       "answer": [
+        "follow up"
+       ]
+      },
+      {
+       "q": "4. Asking good questions is the best way to ___ with clients.",
+       "answer": [
+        "build rapport"
+       ]
+      },
+      {
+       "q": "5. Her ___ include planning events and managing the budget.",
+       "answer": [
+        "responsibilities"
+       ]
+      }
+     ]
+    },
+    "u1a7": {
+     "title": "7 · Daniel's profile",
+     "note": "Present Simple, Present Perfect or Past Simple.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Daniel ___ (work) as a project manager at the moment.",
+       "answer": [
+        "works",
+        "is working"
+       ]
+      },
+      {
+       "q": "2. He ___ (study) engineering in Munich.",
+       "answer": [
+        "studied"
+       ]
+      },
+      {
+       "q": "3. He ___ (manage) projects in four countries so far.",
+       "answer": [
+        "has managed",
+        "'s managed"
+       ]
+      },
+      {
+       "q": "4. He ___ (join) his current company in 2019.",
+       "answer": [
+        "joined"
+       ]
+      },
+      {
+       "q": "5. He ___ (live) in Hamburg since 2017.",
+       "answer": [
+        "has lived",
+        "'s lived",
+        "has been living"
+       ]
+      },
+      {
+       "q": "6. Every month, he ___ (visit) construction sites.",
+       "answer": [
+        "visits"
+       ]
+      },
+      {
+       "q": "7. In 2015, he ___ (spend) six months in Chile.",
+       "answer": [
+        "spent"
+       ]
+      },
+      {
+       "q": "8. ___ you ever given a presentation in English?",
+       "answer": [
+        "have"
+       ]
+      }
+     ]
+    },
+    "u1a9": {
+     "title": "9 · Reading for gist",
+     "note": "Choose the best title for Text 1.1.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The best title is …",
+       "options": [
+        "How to sell at a conference",
+        "A conversation that opened a door",
+        "Problems with hospital technology"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u1a12": {
+     "title": "12 · At the coffee break",
+     "note": "Complete the dialogue. Then listen and check.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "S: Excuse me, I don't ___. Is this seat free?",
+       "answer": [
+        "think we've met",
+        "think we have met"
+       ]
+      },
+      {
+       "q": "S: Thanks. I'm Sofía, ___.",
+       "answer": [
+        "by the way"
+       ]
+      },
+      {
+       "q": "A: Nice to meet you, Sofía. I'm Ahmed. So, ___?",
+       "answer": [
+        "what do you do"
+       ]
+      },
+      {
+       "q": "A: ___! I've always wanted to work in tourism.",
+       "answer": [
+        "that sounds great"
+       ]
+      },
+      {
+       "q": "A: Oh, the next session is starting. It's been a ___.",
+       "answer": [
+        "pleasure meeting you",
+        "pleasure"
+       ]
+      },
+      {
+       "q": "S: You too. Let's ___.",
+       "answer": [
+        "keep in touch"
+       ]
+      }
+     ],
+     "audio": "1.2"
+    },
+    "u1a21": {
+     "title": "21 · Episode 1: the big picture",
+     "note": "Listen and choose the correct answer.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1. Who joins the conversation?",
+       "options": [
+        "Leo",
+        "Hana",
+        "Tom"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2. How well do Hana and Tom know each other?",
+       "options": [
+        "old colleagues",
+        "they met a few minutes ago",
+        "they are friends"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "3. Why does the conversation end?",
+       "options": [
+        "Hana has to make a call",
+        "a session is starting",
+        "Leo needs to leave"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "1.4"
+    }
+   },
+   "card": "pages/card-u1.jpg"
+  },
+  {
+   "short": "Unit 2",
+   "title": "Workplace Communication",
+   "goals": "choosing the right channel · making polite requests · asking for information · writing a clear email · leaving and answering voicemails",
+   "icon": "mail",
+   "pages": [
+    {
+     "img": "pages/p018.jpg",
+     "label": "p. 18 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 67.7,
+       "ex": "u2a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p019.jpg",
+     "label": "p. 19 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.6,
+       "audio": "2.1"
+      }
+     ]
+    },
+    {
+     "img": "pages/p020.jpg",
+     "label": "p. 20 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 46.6,
+       "ex": "u2a3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p021.jpg",
+     "label": "p. 21 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 53.2,
+       "ex": "u2a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p022.jpg",
+     "label": "p. 22 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 73,
+       "ex": "u2a9"
+      },
+      {
+       "x": 96.4,
+       "y": 27.9,
+       "ex": "u2a10"
+      }
+     ]
+    },
+    {
+     "img": "pages/p023.jpg",
+     "label": "p. 23 · Conversations & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 33.2,
+       "audio": "2.2"
+      },
+      {
+       "x": 3.6,
+       "y": 37.800000000000004,
+       "ex": "u2a12"
+      },
+      {
+       "x": 96.4,
+       "y": 33.2,
+       "audio": "2.3"
+      },
+      {
+       "x": 96.4,
+       "y": 50.4,
+       "audio": "2.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p024.jpg",
+     "label": "p. 24 · Writing"
+    },
+    {
+     "img": "pages/p025.jpg",
+     "label": "p. 25 · Connected · Episode 2",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 40.7,
+       "audio": "2.4"
+      },
+      {
+       "x": 3.6,
+       "y": 45.300000000000004,
+       "ex": "u2a20"
+      },
+      {
+       "x": 3.6,
+       "y": 55.9,
+       "audio": "2.4"
+      },
+      {
+       "x": 96.4,
+       "y": 35,
+       "ex": "u2a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p026.jpg",
+     "label": "p. 26 · Real-world task"
+    },
+    {
+     "img": "pages/p027.jpg",
+     "label": "p. 27 · In a nutshell"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "2.1",
+     "title": "Tom's voicemail",
+     "src": "",
+     "script": "TOM: Hi Leo, it's Tom Clarke from Nordhaven Shipping in Rotterdam – we met at the summit last month. I'm calling about your launch in Asia. Our sales team would like to send you a quote for shipping to Busan, but they need a couple of details first. Could you let me know how many containers you're planning for the first order, and roughly when you need them? If you could get back to me by Thursday, that'd be great. You can reach me on plus three one, one zero, five five five, zero one four seven. Or just send me an email. Thanks, Leo. Speak soon!"
+    },
+    {
+     "id": "2.2",
+     "title": "A call from Nordhaven",
+     "src": "",
+     "script": "LEO: Verdeo Snacks, Leo Martins speaking.\nEMMA: Hello, Mr Martins. This is Emma Visser from Nordhaven Shipping. Tom Clarke gave me your number.\nLEO: Oh, hello. Please, call me Leo.\nEMMA: Thank you, Leo. I was wondering if you could help me. We're preparing a quote for your shipment to Busan.\nLEO: Of course. What do you need to know?\nEMMA: Could you tell me how many containers you need?\nLEO: Two for the first order.\nEMMA: Great. And do you know when the goods will be ready?\nLEO: I'm afraid I'm not sure yet. Can I get back to you on that?\nEMMA: No problem. Would you mind sending me an email when you know?\nLEO: Not at all. I'll do it by Friday.\nEMMA: Perfect. Thanks, Leo."
+    },
+    {
+     "id": "2.3",
+     "title": "Polite intonation",
+     "src": "",
+     "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
+    },
+    {
+     "id": "2.4",
+     "title": "Connected · Ep. 2: You're on mute!",
+     "src": "",
+     "script": "HANA: Hi Leo! Can you hear me? … Leo? I think you're on mute.\nLEO: [laughs] Sorry! Is that better?\nHANA: Much better. Good morning – or good evening for me!\nLEO: Thanks for staying late, Hana. I know it's eight o'clock in Seoul.\nHANA: No problem. So, I've read your email. You'd like a marketing assistant, right?\nLEO: Exactly. Could you tell me how long the process usually takes?\nHANA: Usually about six weeks. Two weeks to find candidates, then the interviews.\nLEO: Six weeks … That's fine. Our launch is in September.\nHANA: OK. I was wondering if you could send me a short job description. Nothing long, just the main responsibilities.\nLEO: Sure. Would Wednesday be OK?\nHANA: Wednesday is perfect. And do you know if the person will work from the office or from home?\nLEO: Good question. Probably three days in the office. Can I get back to you on that?\nHANA: Of course. Oh – someone wants to join the call. It's Tom!\nTOM: Hi both! Sorry to interrupt. Hana, I saw your message about the logistics event. Would you mind sending me the link?\nHANA: Not at all. I'll put it in the chat now.\nTOM: Thanks. And Leo, did you get my voicemail?\nLEO: I did, Tom. Sorry, I haven't had time to reply. I'll email you the container numbers tomorrow, I promise.\nTOM: No worries. Right, I'll let you two continue. Bye!\nHANA: Bye, Tom. So, Leo, let's touch base again next Friday?\nLEO: Perfect. Same time?\nHANA: Same time. And Leo – this time, check your microphone!\nLEO: [laughs] I will. Thanks, Hana. Bye!"
+    }
+   ],
+   "exercises": {
+    "u2a1b": {
+     "title": "1b · What does each message ask for?",
+     "note": "1 information about recruitment · 2 a document · 3 a call back · 4 a reminder about a meeting. Write the number.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Message A ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "Message B ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "Message C ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "Message D ___",
+       "answer": [
+        "4"
+       ]
+      }
+     ]
+    },
+    "u2a3": {
+     "title": "3 · Complete the messages",
+     "note": "Use the correct form of expressions from the table.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Hi Ana, I've ___ the new price list. Let me know if anything is missing.",
+       "answer": [
+        "attached"
+       ]
+      },
+      {
+       "q": "2. Sorry for the delay – I'll ___ to you by Thursday.",
+       "answer": [
+        "get back"
+       ]
+      },
+      {
+       "q": "3. Could you ___ me in the loop? I'd like to know how the launch is going.",
+       "answer": [
+        "keep"
+       ]
+      },
+      {
+       "q": "4. Emma hasn't sent the quote yet. I'll ___ her up this afternoon.",
+       "answer": [
+        "chase"
+       ]
+      },
+      {
+       "q": "5. The meeting is on Monday. I'll ___ on Sunday evening so nobody forgets.",
+       "answer": [
+        "send a reminder",
+        "send everyone a reminder",
+        "send a reminder to everyone"
+       ]
+      }
+     ]
+    },
+    "u2a7": {
+     "title": "7 · Make it more polite",
+     "note": "Write the full question or request. Punctuation doesn't matter.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Where is the meeting room? → ___",
+       "answer": [
+        "could you tell me where the meeting room is"
+       ]
+      },
+      {
+       "q": "2. Has Tom sent the quote? → ___",
+       "answer": [
+        "do you know if tom has sent the quote",
+        "do you know whether tom has sent the quote"
+       ]
+      },
+      {
+       "q": "3. When does the delivery arrive? → ___",
+       "answer": [
+        "do you know when the delivery arrives"
+       ]
+      },
+      {
+       "q": "4. Call me back. → ___",
+       "answer": [
+        "could you call me back",
+        "could you call me back please"
+       ]
+      },
+      {
+       "q": "5. Check the figures. → ___",
+       "answer": [
+        "would you mind checking the figures"
+       ]
+      },
+      {
+       "q": "6. Can you help me? → ___",
+       "answer": [
+        "i was wondering if you could help me"
+       ]
+      }
+     ]
+    },
+    "u2a9": {
+     "title": "9 · Reading for gist",
+     "note": "Which sentence is the best summary of Text 2.1?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The best summary is …",
+       "options": [
+        "Email is always better than chat.",
+        "Each channel is good for different kinds of messages.",
+        "People send too many messages at work."
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u2a10": {
+     "title": "10 · True or false?",
+     "note": "Read Text 2.1 again.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1. Most communication problems are caused by grammar mistakes.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "2. Email is good for people in other time zones.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3. Chat messages are easy to find later.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "4. After a call, it is a good idea to send a summary.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5. The writer thinks difficult feedback should be given by email.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u2a12": {
+     "title": "12 · A call from Nordhaven",
+     "note": "Complete the call. Then listen and check.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "E: Thank you, Leo. (1) ___ help me.",
+       "answer": [
+        "i was wondering if you could"
+       ]
+      },
+      {
+       "q": "E: (2) ___ how many containers you need?",
+       "answer": [
+        "could you tell me"
+       ]
+      },
+      {
+       "q": "E: Great. And (3) ___ when the goods will be ready?",
+       "answer": [
+        "do you know"
+       ]
+      },
+      {
+       "q": "L: (4) ___ I'm not sure yet.",
+       "answer": [
+        "i'm afraid",
+        "i am afraid"
+       ]
+      },
+      {
+       "q": "E: (5) ___. Would you mind sending me an email when you know?",
+       "answer": [
+        "no problem"
+       ]
+      },
+      {
+       "q": "L: (6) ___. I'll do it by Friday.",
+       "answer": [
+        "not at all"
+       ]
+      }
+     ],
+     "audio": "2.2"
+    },
+    "u2a20": {
+     "title": "20 · Episode 2: You're on mute!",
+     "note": "Listen and choose the correct answer.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1. At the start of the call, Hana can't …",
+       "options": [
+        "see Leo",
+        "hear Leo",
+        "find the link"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "2. The recruitment process usually takes about …",
+       "options": [
+        "two weeks",
+        "six weeks",
+        "three months"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "3. Tom joins the call because he wants …",
+       "options": [
+        "a link",
+        "a job",
+        "the container numbers"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "2.4"
+    },
+    "u2a22": {
+     "title": "22 · Who says it?",
+     "note": "Write L (Leo), H (Hana) or T (Tom).",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Could you tell me how long the process usually takes? ___",
+       "answer": [
+        "l"
+       ]
+      },
+      {
+       "q": "2. I was wondering if you could send me a short job description. ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "3. Can I get back to you on that? ___",
+       "answer": [
+        "l"
+       ]
+      },
+      {
+       "q": "4. Would you mind sending me the link? ___",
+       "answer": [
+        "t"
+       ]
+      },
+      {
+       "q": "5. Not at all. I'll put it in the chat now. ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "6. Let's touch base again next Friday. ___",
+       "answer": [
+        "h"
+       ]
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u2.jpg"
+  },
+  {
+   "short": "Unit 3",
+   "title": "Company & Roles",
+   "goals": "describing a company · explaining departments and roles · talking about current projects · giving a company tour · describing processes",
+   "icon": "building",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 4",
+   "title": "Meetings",
+   "goals": "preparing an agenda · giving and asking for opinions · agreeing and disagreeing politely · interrupting · summarising action points",
+   "icon": "table",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 5",
+   "title": "Phone & Video Calls",
+   "goals": "arranging and changing appointments · dealing with technical problems · checking and clarifying · leaving messages",
+   "icon": "video",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 6",
+   "title": "Business Travel & Events",
+   "goals": "booking travel and hotels · dealing with travel problems · planning an event · small talk abroad · giving recommendations",
+   "icon": "plane",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 7",
+   "title": "Customer Service",
+   "goals": "handling complaints · apologising and offering solutions · explaining what went wrong · replying to a complaint in writing",
+   "icon": "headset",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 8",
+   "title": "Products & Services",
+   "goals": "describing products · comparing options · explaining features and benefits · giving a product demo",
+   "icon": "box",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 9",
+   "title": "Marketing & Sales",
+   "goals": "describing a campaign · talking about results · reporting what customers said · pitching a product",
+   "icon": "mega",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 10",
+   "title": "Negotiating",
+   "goals": "preparing a negotiation · making proposals · bargaining and conceding · dealing with conflict · closing a deal",
+   "icon": "hands",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 11",
+   "title": "Presentations",
+   "goals": "structuring a presentation · signposting · describing trends and graphs · handling questions · presenting online",
+   "icon": "chart",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Unit 12",
+   "title": "Leadership & Career Development",
+   "goals": "describing leadership styles · giving feedback · setting goals · job interviews · planning your career",
+   "icon": "compass",
+   "pages": [],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Start here",
+   "title": "How this book works",
+   "kind": "intro",
+   "pages": [
+    {
+     "img": "pages/p001.jpg",
+     "label": "Cover"
+    },
+    {
+     "img": "pages/p002.jpg",
+     "label": "Credits & digital book"
+    },
+    {
+     "img": "pages/p003.jpg",
+     "label": "How this book works"
+    },
+    {
+     "img": "pages/p004.jpg",
+     "label": "Meet the team"
+    },
+    {
+     "img": "pages/p005.jpg",
+     "label": "Contents · Units 1–4"
+    },
+    {
+     "img": "pages/p006.jpg",
+     "label": "Contents · Units 5–8"
+    },
+    {
+     "img": "pages/p007.jpg",
+     "label": "Contents · Units 9–12"
+    }
+   ],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Extras",
+   "title": "Grammar overview & audioscripts",
+   "kind": "extras",
+   "pages": [
+    {
+     "img": "pages/p144.jpg",
+     "label": "p. 144 · Grammar overview"
+    },
+    {
+     "img": "pages/p156.jpg",
+     "label": "p. 156 · Audioscripts"
+    },
+    {
+     "img": "pages/p157.jpg",
+     "label": "p. 157 · Audioscripts"
+    }
+   ],
+   "tracks": [],
+   "exercises": {}
+  }
+ ]
+};
