@@ -294,26 +294,18 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pagewrap.spread .page:first-child::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.13))}
 .pagewrap.spread .page:last-child::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.13))}
 .pagewrap.spread .page.blank::after{display:none}
-.flipov{position:absolute;inset:0;z-index:3;perspective:2400px}
-.flipov img{display:block;width:100%;height:100%;background:#fff}
-.fu{position:absolute;top:0;bottom:0}
-.fu.l{left:0;width:50%}.fu.r{left:50%;width:50%}.fu.full{left:0;width:100%}
-.leaf{position:absolute;top:0;bottom:0;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.35,.05,.25,1)}
-.leaf.r{left:50%;width:50%;transform-origin:0 50%}
-.leaf.l{left:0;width:50%;transform-origin:100% 50%}
-.leaf.full{left:0;width:100%;transform-origin:0 50%}
-.leaf.full.bk{transform:rotateY(-180deg)}
-.go .leaf.r,.go .leaf.full.fw{transform:rotateY(-180deg)}
-.go .leaf.l{transform:rotateY(180deg)}
-.go .leaf.full.bk{transform:rotateY(0deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden;box-shadow:0 0 18px rgba(0,0,0,.2)}
-.face.b{transform:rotateY(180deg);background:linear-gradient(90deg,#e9e9e4,#fbfbf8)}
-.face i{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .65s}
-.leaf.r .face.f i,.leaf.full .face.f i{background:linear-gradient(270deg,rgba(0,0,0,.35),transparent 60%)}
-.leaf.l .face.f i{background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 60%)}
-.face.b i{background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 50%)}
-.go .face.f i{opacity:1}
-.go .leaf.full.bk .face.f i{opacity:0}
+.stage{touch-action:pan-y pinch-zoom}.stage.zoomed{touch-action:auto}
+.curl{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.curl.rev{transform:scaleX(-1)}
+.cu,.cf{position:absolute;top:0;overflow:hidden;will-change:clip-path,transform}
+.cf{transform-origin:0 0}
+.cimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;background:#fff;user-select:none;-webkit-user-select:none}
+.cimg.blank{background:transparent}
+.cimg.mir{transform:scaleX(-1)}
+.cimg.paper{background:linear-gradient(90deg,#e6e5df,#fbfbf8)}
+.cs{position:absolute;pointer-events:none}
+.cu .cs{background:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(0,0,0,0))}
+.cf .cs{background:linear-gradient(to bottom,rgba(0,0,0,.24),rgba(0,0,0,0) 45%,rgba(255,255,255,.25))}
 @media (prefers-reduced-motion:no-preference){.sheet.on{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
 </style>
 </head>
@@ -532,7 +524,6 @@ function pageHTML(i){
 function showPage(n, animate){
   const u = BOOK.units[V.k], P = u.pages;
   n = Math.max(0, Math.min(P.length - 1, n));
-  const oldSlots = V.slots, oldSpread = V.spread, oldPage = V.page;
   V.spread = wantSpread();
   V.slots = V.spread ? spreadOf(n) : [n];
   const vis = visible();
@@ -544,28 +535,70 @@ function showPage(n, animate){
   $('pgPrev').disabled = first === 0; $('pgNext').disabled = last === P.length - 1;
   [first-2, first-1, last+1, last+2].forEach(i => { if (P[i]) { const im = new Image(); im.src = P[i].img; } });
   fit(); markPlaying(); window.scrollTo(0, 0); $('stage').scrollLeft = 0;
-  if (animate && oldSlots && oldSpread === V.spread && V.page !== oldPage) flip(oldSlots, V.slots, V.page > oldPage);
 }
-const turn = d => { if (V.anim) return; const vis = visible(); showPage(d > 0 ? vis[vis.length-1] + 1 : vis[0] - 1, true); };
-/* 3D page turn: an overlay shows the old page(s) turning over the new one, then disappears */
-function flip(o, n, fwd){
-  if (V.zoom > 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const P = BOOK.units[V.k].pages, img = i => i == null ? '' : `<img src="${esc(P[i].img)}" alt="">`;
-  const ov = document.createElement('div'); ov.className = 'flipov';
-  if (V.spread){
-    const [ul, ur, side, front, back] = fwd ? [o[0], n[1], 'r', o[1], n[0]] : [n[0], o[1], 'l', o[0], n[1]];
-    ov.innerHTML = `<div class="fu l">${img(ul)}</div><div class="fu r">${img(ur)}</div>
-      <div class="leaf ${side}"><div class="face f">${img(front)}<i></i></div><div class="face b">${img(back)}<i></i></div></div>`;
-  } else {
-    ov.innerHTML = fwd
-      ? `<div class="fu full">${img(n[0])}</div><div class="leaf full fw"><div class="face f">${img(o[0])}<i></i></div><div class="face b"><i></i></div></div>`
-      : `<div class="fu full">${img(o[0])}</div><div class="leaf full bk"><div class="face f">${img(n[0])}<i></i></div><div class="face b"><i></i></div></div>`;
-  }
-  $('pagewrap').appendChild(ov); V.anim = true;
-  ov.offsetWidth; requestAnimationFrame(() => ov.classList.add('go'));
-  const done = () => { ov.remove(); V.anim = false; };
-  ov.querySelector('.leaf').addEventListener('transitionend', done, { once: true });
-  setTimeout(() => { if (ov.isConnected) done(); }, 900);
+/* ===== Page curl (like a real book / Kindle): the corner folds and follows the finger ===== */
+const C = { on: false };
+function curlStart(fwd, top){
+  const vis = visible(), P = BOOK.units[V.k].pages;
+  const target = fwd ? vis[vis.length-1] + 1 : vis[0] - 1;
+  if (target < 0 || target >= P.length || V.zoom > 1) return false;
+  const ts = V.spread ? spreadOf(target) : [target];
+  const W = PW * V.scale, H = PH * V.scale;
+  const img = (i, mir) => i == null ? '<div class="cimg blank"></div>' : `<img class="cimg${mir ? ' mir' : ''}" src="${esc(P[i].img)}" alt="" draggable="false">`;
+  const under = V.spread ? (fwd ? ts[1] : ts[0]) : target, back = V.spread ? (fwd ? ts[0] : ts[1]) : undefined;
+  const ov = document.createElement('div'); ov.className = 'curl' + (fwd ? '' : ' rev');
+  ov.style.width = (V.spread ? 2 * W : W) + 'px'; ov.style.height = H + 'px';
+  const box = `style="left:${V.spread ? W : 0}px;width:${W}px;height:${H}px"`;
+  ov.innerHTML = `<div class="cu" ${box}>${img(under, !fwd)}<i class="cs"></i></div>
+    <div class="cf" ${box}>${back === undefined ? '<div class="cimg paper"></div>' : img(back, fwd)}<i class="cs"></i></div>`;
+  $('pagewrap').appendChild(ov);
+  Object.assign(C, { on: true, fwd, target, ov, W, H, cy: top ? 0 : H, cu: ov.querySelector('.cu'), cf: ov.querySelector('.cf') });
+  V.anim = true; curlDraw(W, C.cy);
+  return true;
+}
+function curlDraw(px, py){
+  const { W, H, cy } = C, cx = W, D = Math.hypot(W, H);
+  let r = Math.hypot(px, py - cy); if (r > W) { px = px * W / r; py = cy + (py - cy) * W / r; }
+  const ay = H - cy; r = Math.hypot(px, py - ay); if (r > D) { px = px * D / r; py = ay + (py - ay) * D / r; }
+  C.px = px; C.py = py;
+  const dx = px - cx, dy = py - cy, len = Math.hypot(dx, dy);
+  const show = len > 0.5 ? '' : 'hidden'; C.cu.style.visibility = C.cf.style.visibility = show; if (!len || show) return;
+  const mx = (px + cx) / 2, my = (py + cy) / 2, f = ([x, y]) => (x - mx) * dx + (y - my) * dy;
+  const R = [[0,0],[W,0],[W,H],[0,H]], poly = [];
+  for (let i = 0; i < 4; i++){ const a = R[i], b = R[(i+1) % 4], fa = f(a), fb = f(b);
+    if (fa < 0) poly.push(a);
+    if ((fa < 0) !== (fb < 0)){ const t = fa / (fa - fb); poly.push([a[0] + (b[0]-a[0]) * t, a[1] + (b[1]-a[1]) * t]); } }
+  const cp = 'polygon(' + poly.map(([x, y]) => x.toFixed(1) + 'px ' + y.toFixed(1) + 'px').join(',') + ')';
+  C.cu.style.clipPath = C.cf.style.clipPath = cp; C.cu.style.webkitClipPath = C.cf.style.webkitClipPath = cp;
+  const tx = -dy / len, ty = dx / len, a = tx*tx - ty*ty, b = 2*tx*ty;
+  C.cf.style.transform = `matrix(${a},${b},${b},${-a},${mx - (a*mx + b*my)},${my - (b*mx - a*my)})`;
+  const h = Math.max(6, Math.min(len / 2, W * 0.3)), L = 3 * (W + H);
+  const sx = mx - dx / len * h / 2, sy = my - dy / len * h / 2;
+  const st = `left:${sx - L/2}px;top:${sy - h/2}px;width:${L}px;height:${h}px;transform:rotate(${Math.atan2(ty, tx)}rad)`;
+  C.cu.lastChild.style.cssText = st; C.cf.lastChild.style.cssText = st;
+}
+function curlAnimate(tx, ty, dur, lift, ease, done){
+  const x0 = C.px, y0 = C.py, t0 = performance.now(), up = C.cy ? -1 : 1;
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = ease(k);
+    curlDraw(x0 + (tx - x0) * e, y0 + (ty - y0) * e + up * lift * Math.sin(Math.PI * e));
+    if (k < 1) requestAnimationFrame(step); else done(); };
+  requestAnimationFrame(step);
+}
+const easeOut = k => 1 - Math.pow(1 - k, 3), easeInOut = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+function curlFinish(complete, auto){
+  const { W, H, cy } = C, tx = complete ? -W : W;
+  const dur = auto ? 480 : Math.max(120, Math.min(340, Math.abs(C.px - tx) / W * 230));
+  curlAnimate(tx, cy, dur, auto ? H * 0.12 : 0, auto ? easeInOut : easeOut, () => {
+    C.on = false; V.anim = false;
+    if (complete) showPage(C.target); else C.ov.remove();
+  });
+}
+function turn(d){
+  if (V.anim) return;
+  const vis = visible(), n = d > 0 ? vis[vis.length-1] + 1 : vis[0] - 1;
+  if (n < 0 || n >= BOOK.units[V.k].pages.length) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !curlStart(d > 0, false)) { showPage(n); return; }
+  curlFinish(true, true);
 }
 function fit(){
   const wrap = $('pagewrap'); if (!wrap) return;
@@ -633,10 +666,25 @@ function bindViewer(){
     $('audioPop').classList.remove('on'); $('toc').classList.toggle('on');
   };
   const st = $('stage'); let sx = 0, sy = 0;
-  st.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
-  st.addEventListener('touchend', e => { if (V.tool || V.zoom > 1 || e.target.closest('input,textarea')) return;
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dy) < 60) turn(dx < 0 ? 1 : -1); });
+  let g = null;
+  st.addEventListener('pointerdown', e => {
+    if (V.tool || V.zoom > 1 || V.anim || e.button > 0 || e.target.closest('button,a,input,textarea,.note')) return;
+    const r = $('pagewrap').getBoundingClientRect();
+    g = { x: e.clientX, y: e.clientY, id: e.pointerId, top: e.clientY - r.top < r.height / 2, lx: e.clientX, lt: e.timeStamp, v: 0 };
+  });
+  st.addEventListener('pointermove', e => {
+    if (!g || e.pointerId !== g.id) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!C.on){
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 12) g = null; return; }
+      if (!curlStart(dx < 0, g.top)) { g = null; return; }
+      try { st.setPointerCapture(g.id); } catch {}
+    }
+    const dt = e.timeStamp - g.lt; if (dt > 0) g.v = (C.fwd ? -1 : 1) * (e.clientX - g.lx) / dt; g.lx = e.clientX; g.lt = e.timeStamp;
+    curlDraw(C.W + (C.fwd ? dx : -dx), C.cy + dy);
+  });
+  const release = ok => { if (g && C.on) curlFinish(ok && (C.px < C.W * 0.55 || g.v > 0.35), false); g = null; };
+  st.addEventListener('pointerup', () => release(true)); st.addEventListener('pointercancel', () => release(false));
   st.addEventListener('dblclick', e => { if (V.tool) return; V.zoom = V.zoom === 1 ? 1.8 : 1; fit(); });
   st.addEventListener('pointerdown', e => {
     const cv = e.target.closest('canvas.ink'); if (!cv || !V.tool) return;
