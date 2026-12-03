@@ -211,8 +211,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 /* real-page viewer */
 .page img{display:block;width:640px;height:auto;user-select:none;-webkit-user-select:none}
 .page{min-height:0}
-.stage.zoomed{overflow:auto}
-.stage.zoomed .pagewrap{margin:0}
 .hs{position:absolute;transform:translate(-50%,-50%);width:calc(34px / var(--s,1));height:calc(34px / var(--s,1));border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .hs svg{width:58%;height:58%}
 .hs.aud{background:#e8a038;color:#13223a}
@@ -294,7 +292,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pagewrap.spread .page:first-child::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.13))}
 .pagewrap.spread .page:last-child::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.13))}
 .pagewrap.spread .page.blank::after{display:none}
-.stage{touch-action:pan-y}.stage.zoomed{touch-action:pan-x pan-y}
+.stage{touch-action:none;position:relative;overflow:hidden;overscroll-behavior:contain}
+.pagewrap{transform-origin:0 0}
 .zoomx{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:6;display:none;align-items:center;gap:6px;background:var(--brand);color:#fff;border:none;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
 .zoomx.on{display:flex}
 .curl{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
@@ -501,7 +500,7 @@ const visible = () => (V.slots || [V.page]).filter(x => x != null);
 
 function openBook(k){
   if (V.k !== k || !$('pagewrap')) {
-    V.k = k; V.ann = store.get(annKey(), {}); V.page = store.get('page-unit-' + (k+1), 0); V.zoom = 1; V.slots = null; $('zoomOut').classList.remove('on');
+    V.k = k; V.ann = store.get(annKey(), {}); V.page = store.get('page-unit-' + (k+1), 0); V.zoom = 1; V.tx = V.ty = 0; V.slots = null; $('zoomOut').classList.remove('on');
     $('unitBody').innerHTML = `
       <div class="vbar">
         <button class="vb" id="tocBtn" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h16M4 18h16M17 4l4 3-4 3"/></svg></button>
@@ -537,7 +536,8 @@ function showPage(n, animate){
   $('pgLbl').textContent = (first === last ? (first+1) : (first+1) + '–' + (last+1)) + '/' + P.length + ' · ' + vis.map(i => P[i].label).join(' · ');
   $('pgPrev').disabled = first === 0; $('pgNext').disabled = last === P.length - 1;
   [first-2, first-1, last+1, last+2].forEach(i => { if (P[i]) { const im = new Image(); im.src = P[i].img; } });
-  fit(); markPlaying(); window.scrollTo(0, 0); $('stage').scrollLeft = 0;
+  if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = b.ax[1]; V.ty = b.ay[1]; }
+  fit(); markPlaying(); window.scrollTo(0, 0);
 }
 /* ===== Page curl (like a real book / Kindle): the corner folds and follows the finger ===== */
 const C = { on: false };
@@ -603,34 +603,63 @@ function turn(d){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !curlStart(d > 0, false)) { showPage(n); return; }
   curlFinish(true, true);
 }
-function setZoom(z, cx, cy, quiet){
-  const st = $('stage'), wrap = $('pagewrap'); if (!wrap) return;
-  z = Math.max(1, Math.min(3, Math.round(z * 100) / 100)); if (z === V.zoom && !quiet) return;
-  const r = wrap.getBoundingClientRect(), old = V.scale;
-  cx = cx ?? (st.getBoundingClientRect().left + st.clientWidth / 2); cy = cy ?? window.innerHeight / 2;
-  const ux = (cx - r.left) / old, uy = (cy - r.top) / old;   // point of the page under the fingers
-  V.zoom = z; fit();
-  const r2 = wrap.getBoundingClientRect();
-  st.scrollLeft += (r2.left + ux * V.scale) - cx;
-  window.scrollBy(0, (r2.top + uy * V.scale) - cy);
-  $('zoomOut').classList.toggle('on', V.zoom > 1);
+/* ===== Zoom & pan: like a photo viewer. The page is moved with a GPU transform, never re-laid-out while you move it ===== */
+V.tx = 0; V.ty = 0; V.base = 1;
+function bounds(z){
+  const st = $('stage'), w = $('pagewrap');
+  const vw = st.clientWidth, vh = st.clientHeight, bx = w.offsetLeft, by = w.offsetTop, bw = w.offsetWidth * z, bh = w.offsetHeight * z;
+  const ax = bw <= vw ? [(vw - bw) / 2 - bx, (vw - bw) / 2 - bx] : [vw - bx - bw - 8, 8 - bx];
+  const ay = bh <= vh ? [by > 0 && bh <= vh - by ? 0 : (vh - bh) / 2 - by, by > 0 && bh <= vh - by ? 0 : (vh - bh) / 2 - by] : [vh - by - bh - 8, 8 - by];
+  return { ax, ay };
 }
+const clampv = (v, [a, b]) => Math.max(a, Math.min(b, v));
+function applyT(){
+  const w = $('pagewrap'); if (!w) return;
+  w.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate3d(${V.tx}px,${V.ty}px,0) scale(${V.zoom})`;
+  V.scale = V.base * V.zoom;
+  $('zoomOut').classList.toggle('on', V.zoom > 1.01);
+}
+function settle(dur = 220){
+  const z = V.zoom < 1.05 ? 1 : V.zoom, b = bounds(z);
+  animT(z, z === 1 ? 0 : clampv(V.tx, b.ax), z === 1 ? 0 : clampv(V.ty, b.ay), dur);
+}
+function animT(z, tx, ty, dur, done){
+  cancelAnimationFrame(animT.r);
+  const z0 = V.zoom, x0 = V.tx, y0 = V.ty, t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    V.zoom = z0 + (z - z0) * e; V.tx = x0 + (tx - x0) * e; V.ty = y0 + (ty - y0) * e; applyT();
+    if (k < 1) animT.r = requestAnimationFrame(step); else { if (z === 1) { V.tx = V.ty = 0; applyT(); } done && done(); } };
+  animT.r = requestAnimationFrame(step);
+}
+/* zoom to z keeping the screen point (cx, cy) still */
+function zoomAt(z, cx, cy, anim){
+  const st = $('stage'), r = st.getBoundingClientRect(), w = $('pagewrap');
+  z = Math.max(1, Math.min(4, z));
+  cx = cx ?? r.left + st.clientWidth / 2; cy = cy ?? r.top + st.clientHeight / 2;
+  const px = cx - r.left - w.offsetLeft, py = cy - r.top - w.offsetTop;   // point in stage-local layout coords
+  const ux = (px - V.tx) / V.zoom, uy = (py - V.ty) / V.zoom;            // same point in unzoomed page coords
+  let tx = px - ux * z, ty = py - uy * z;
+  if (anim){ const b = bounds(z); animT(z, z === 1 ? 0 : clampv(tx, b.ax), z === 1 ? 0 : clampv(ty, b.ay), 260); }
+  else { V.zoom = z; V.tx = tx; V.ty = ty; applyT(); }
+}
+function setZoom(z, cx, cy){ zoomAt(z, cx, cy, true); }
 function fit(){
-  const wrap = $('pagewrap'); if (!wrap) return;
-  const n = V.spread ? 2 : 1, sw = $('stage').clientWidth - 16;
-  let base = Math.min(1.4, sw / (PW * n));
-  if (V.spread) base = Math.min(base, Math.max(0.3, (window.innerHeight - 250) / PH));
-  const s = base * V.zoom; V.scale = s;
+  const wrap = $('pagewrap'), st = $('stage'); if (!wrap) return;
+  const tabs = document.querySelector('.tabs').offsetHeight;
+  st.style.height = Math.max(280, window.innerHeight - (st.getBoundingClientRect().top + window.scrollY) - tabs) + 'px';
+  const n = V.spread ? 2 : 1;
+  const base = Math.min(1.4, (st.clientWidth - 16) / (PW * n), (st.clientHeight - 24) / PH);
+  V.base = base; V.scale = base * V.zoom;
   wrap.querySelectorAll('.page').forEach((pg, j) => {
-    pg.style.transform = `scale(${s})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * s) + 'px'; pg.style.setProperty('--s', s); });
-  wrap.style.width = (PW * s * n) + 'px'; wrap.style.height = (PH * s) + 'px';
+    pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
+  wrap.style.width = (PW * base * n) + 'px'; wrap.style.height = (PH * base) + 'px';
   wrap.classList.toggle('spread', V.spread);
-  $('stage').classList.toggle('zoomed', V.zoom > 1);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   wrap.querySelectorAll('canvas.ink').forEach(cv => {
     cv.width = PW * dpr; cv.height = PH * dpr; cv.style.width = PW + 'px'; cv.style.height = PH + 'px';
     cv.classList.toggle('live', !!V.tool); });
-  redraw(); renderNotes();
+  if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = clampv(V.tx, b.ax); V.ty = clampv(V.ty, b.ay); } else { V.zoom = 1; V.tx = V.ty = 0; }
+  applyT(); redraw(); renderNotes();
 }
 function redraw(){
   document.querySelectorAll('#pagewrap canvas.ink').forEach(cv => {
@@ -674,43 +703,89 @@ function openEx(id){
 function bindViewer(){
   $('pgPrev').onclick = () => turn(-1);
   $('pgNext').onclick = () => turn(1);
-  $('zoomBtn').onclick = () => { setZoom(V.zoom < 1.5 ? 1.8 : V.zoom < 2.4 ? 2.6 : 1); toast(V.zoom === 1 ? 'Fit to screen' : 'Zoom ' + V.zoom + '× · swipe at the edge or use ← → to turn'); };
+  $('zoomBtn').onclick = () => { const z = V.zoom < 1.5 ? 2 : V.zoom < 2.7 ? 3 : 1; setZoom(z); if (z === 2) toast('Pinch, drag and double-tap to read'); };
   $('tocBtn').onclick = () => {
     const vis = visible();
     $('toc').innerHTML = '<h3>Contents</h3>' + BOOK.units[V.k].pages.map((p,i) => `<a href="#unit-${V.k+1}" data-pg="${i}" class="${vis.includes(i)?'cur':''}"><span>${i+1}</span>${esc(p.label)}</a>`).join('');
     $('audioPop').classList.remove('on'); $('toc').classList.toggle('on');
   };
   const st = $('stage'); let sx = 0, sy = 0;
-  /* own pinch-zoom inside the page (the toolbar never zooms), and page turning while zoomed */
-  let pz = null, zg = null;
-  const tdist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  st.addEventListener('touchstart', e => {
-    if (e.touches.length === 2 && !V.tool){ if (C.on) curlFinish(false, false); g = null; zg = null; pz = { d: tdist(e.touches), z: V.zoom }; e.preventDefault(); }
-  }, { passive: false });
-  st.addEventListener('touchmove', e => {
-    if (!pz || e.touches.length < 2) return; e.preventDefault();
-    const t = e.touches; setZoom(pz.z * tdist(t) / pz.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2, true);
-  }, { passive: false });
-  st.addEventListener('touchend', e => { if (pz && e.touches.length < 2){ pz = null; if (V.zoom < 1.08) setZoom(1); } });
-  // zoomed: swipe past the left/right edge of the page to turn it
-  st.addEventListener('touchstart', e => {
-    zg = e.touches.length === 1 && V.zoom > 1 && !V.tool ? { x: e.touches[0].clientX, y: e.touches[0].clientY, l: st.scrollLeft, max: st.scrollWidth - st.clientWidth } : null;
-  }, { passive: true });
-  st.addEventListener('touchend', e => {
-    if (!zg || pz || e.touches.length) { zg = null; return; }
-    const t = e.changedTouches[0], dx = t.clientX - zg.x, dy = t.clientY - zg.y, l = st.scrollLeft;
-    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5){
-      if (dx < 0 && zg.l >= zg.max - 2 && l >= zg.max - 2) turn(1); else if (dx > 0 && zg.l <= 2 && l <= 2) turn(-1); }
-    zg = null;
-  }, { passive: true });
   let g = null;
+  /* gestures: two fingers = zoom + move, one finger = move the page when zoomed, double tap = zoom in/out,
+     at normal size one finger turns the page (curl, below) */
+  const pts = new Map(); let pin = null, pan = null, tap = null, lastTap = null;
+  const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  const skip = e => e.target.closest('button,a,input,textarea,.note');
   st.addEventListener('pointerdown', e => {
-    if (V.tool || V.zoom > 1 || V.anim || pz || e.button > 0 || e.target.closest('button,a,input,textarea,.note')) return;
+    if (skip(e) || e.button > 0) return;
+    cancelAnimationFrame(animT.r);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { st.setPointerCapture(e.pointerId); } catch {}
+    if (pts.size === 2){
+      if (C.on) curlFinish(false, false); g = null; pan = null; tap = null;
+      if (V.drawing && V.drawing.stroke){ annPage(V.drawing.pi).strokes.pop(); V.drawing = null; redraw(); }
+      const t = two(); pin = { d: t.d, z: V.zoom, x: t.x, y: t.y };
+      e.stopImmediatePropagation(); return;
+    }
+    if (pts.size === 1){
+      tap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      if (V.zoom > 1.01 && !V.tool){ pan = { x: e.clientX, y: e.clientY, tx: V.tx, ty: V.ty, vx: 0, vy: 0, lt: e.timeStamp, lx: e.clientX, ly: e.clientY }; e.stopImmediatePropagation(); }
+    }
+  }, true);
+  st.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
+    if (pin && pts.size >= 2){
+      const t = two(), z = Math.max(0.85, Math.min(5, pin.z * t.d / pin.d));
+      zoomAt(z, pin.x, pin.y);                       // zoom around where the fingers started…
+      V.tx += t.x - pin.x; V.ty += t.y - pin.y;      // …and follow the fingers as they move
+      pin.x = t.x; pin.y = t.y; pin.z = V.zoom; pin.d = t.d; applyT();
+      e.stopImmediatePropagation(); return;
+    }
+    if (pan){
+      const b = bounds(V.zoom), rub = (v, [a, c]) => v < a ? a + (v - a) * .35 : v > c ? c + (v - c) * .35 : v;
+      V.tx = rub(pan.tx + e.clientX - pan.x, b.ax); V.ty = rub(pan.ty + e.clientY - pan.y, b.ay); applyT();
+      const dt = e.timeStamp - pan.lt; if (dt > 0){ pan.vx = (e.clientX - pan.lx) / dt; pan.vy = (e.clientY - pan.ly) / dt; }
+      pan.lt = e.timeStamp; pan.lx = e.clientX; pan.ly = e.clientY;
+      e.stopImmediatePropagation();
+    }
+  }, true);
+  const up = e => {
+    if (!pts.has(e.pointerId)) return;
+    pts.delete(e.pointerId);
+    if (pin){
+      if (pts.size === 1 && V.zoom > 1.01){ const [p] = [...pts.values()]; pin = null; pan = { x: p.x, y: p.y, tx: V.tx, ty: V.ty, vx: 0, vy: 0, lt: e.timeStamp, lx: p.x, ly: p.y }; return; }
+      if (pts.size === 0){ pin = null; settle(); } e.stopImmediatePropagation(); return;
+    }
+    if (pan && tap){ pan = null; e.stopImmediatePropagation(); }
+    if (pan){
+      const b = bounds(V.zoom), over = V.tx < b.ax[0] - 60 ? 1 : V.tx > b.ax[1] + 60 ? -1 : 0;
+      const quick = e.timeStamp - pan.lt < 90, vx = pan.vx, vy = pan.vy; pan = null; e.stopImmediatePropagation();
+      if (over && e.type === 'pointerup'){ turn(over); return; }
+      if (quick && Math.hypot(vx, vy) > 0.25){ const b2 = bounds(V.zoom);   // glide a little after a flick
+        animT(V.zoom, clampv(V.tx + vx * 260, b2.ax), clampv(V.ty + vy * 260, b2.ay), 420); }
+      else settle();
+      return; }
+    if (tap && e.type === 'pointerup' && e.timeStamp - tap.t < 300 && !V.tool){
+      if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40){
+        setZoom(V.zoom > 1.2 ? 1 : 2.5, e.clientX, e.clientY); lastTap = null; tap = null; return; }
+      lastTap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    }
+    tap = null;
+  };
+  st.addEventListener('pointerup', up, true); st.addEventListener('pointercancel', up, true);
+  st.addEventListener('wheel', e => {
+    if (e.ctrlKey){ e.preventDefault(); zoomAt(Math.max(1, Math.min(4, V.zoom * Math.exp(-e.deltaY / 200))), e.clientX, e.clientY); clearTimeout(st.wt); st.wt = setTimeout(settle, 150); return; }
+    if (V.zoom > 1.01){ e.preventDefault(); const b = bounds(V.zoom); V.tx = clampv(V.tx - e.deltaX, b.ax); V.ty = clampv(V.ty - e.deltaY, b.ay); applyT(); }
+  }, { passive: false });
+  st.addEventListener('pointerdown', e => {
+    if (V.tool || V.zoom > 1.01 || V.anim || pts.size > 1 || e.button > 0 || e.target.closest('button,a,input,textarea,.note')) return;
     const r = $('pagewrap').getBoundingClientRect();
     g = { x: e.clientX, y: e.clientY, id: e.pointerId, top: e.clientY - r.top < r.height / 2, lx: e.clientX, lt: e.timeStamp, v: 0 };
   });
   st.addEventListener('pointermove', e => {
-    if (!g || pz || e.pointerId !== g.id) return;
+    if (!g || pts.size > 1 || e.pointerId !== g.id) return;
     const dx = e.clientX - g.x, dy = e.clientY - g.y;
     if (!C.on){
       if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) { if (Math.abs(dy) > 12) g = null; return; }
@@ -722,7 +797,6 @@ function bindViewer(){
   });
   const release = ok => { if (g && C.on) curlFinish(ok && (C.px < C.W * 0.55 || g.v > 0.35), false); g = null; };
   st.addEventListener('pointerup', () => release(true)); st.addEventListener('pointercancel', () => release(false));
-  st.addEventListener('dblclick', e => { if (V.tool) return; setZoom(V.zoom > 1 ? 1 : 1.8, e.clientX, e.clientY); });
   st.addEventListener('pointerdown', e => {
     const cv = e.target.closest('canvas.ink'); if (!cv || !V.tool) return;
     const pi = +cv.dataset.pi, p = pt(e, cv); V.lastPi = pi;
