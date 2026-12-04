@@ -63,6 +63,11 @@ const BOOK = {
        "x": 3.6,
        "y": 51,
        "ex": "u1a7"
+      },
+      {
+       "x": 3.6,
+       "y": 14.7,
+       "ex": "u1a6"
       }
      ]
     },
@@ -74,6 +79,16 @@ const BOOK = {
        "x": 96.4,
        "y": 27.9,
        "ex": "u1a9"
+      },
+      {
+       "x": 96.4,
+       "y": 38.7,
+       "ex": "u1a10"
+      },
+      {
+       "x": 96.4,
+       "y": 54.5,
+       "ex": "u1a11"
       }
      ]
     },
@@ -107,7 +122,14 @@ const BOOK = {
     },
     {
      "img": "pages/p014.jpg",
-     "label": "p. 14 · Writing"
+     "label": "p. 14 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 45.2,
+       "ex": "u1a16"
+      }
+     ]
     },
     {
      "img": "pages/p015.jpg",
@@ -128,6 +150,11 @@ const BOOK = {
        "y": 65.6,
        "audio": "1.4",
        "lex": "u1L22"
+      },
+      {
+       "x": 96.4,
+       "y": 42,
+       "ex": "u1a23"
       }
      ]
     },
@@ -137,7 +164,14 @@ const BOOK = {
     },
     {
      "img": "pages/p017.jpg",
-     "label": "p. 17 · In a nutshell"
+     "label": "p. 17 · In a nutshell",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.9,
+       "ex": "u1can"
+      }
+     ]
     }
    ],
    "tracks": [
@@ -672,6 +706,320 @@ const BOOK = {
        "answer": 1
       }
      ]
+    },
+    "u1a6": {
+     "title": "6 · Which tense?",
+     "note": "Look at sentences a–f in your book.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which sentences describe a current job or a regular activity?",
+       "options": [
+        "a and b",
+        "c and d",
+        "e and f"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which describe experience from the past until now, with no finished time?",
+       "options": [
+        "a and b",
+        "c and d",
+        "e and f"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which describe finished actions at a specific time in the past?",
+       "options": [
+        "a and b",
+        "c and d",
+        "e and f"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "for eight years, so far → which tense?",
+       "options": [
+        "Present Simple",
+        "Present Perfect",
+        "Past Simple"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "in 2019, before that → which tense?",
+       "options": [
+        "Present Simple",
+        "Present Perfect",
+        "Past Simple"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    "u1a10": {
+     "title": "10 · Ten minutes before the keynote",
+     "note": "Read again and choose the correct answer.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Where is Daniel's company based?",
+       "options": [
+        "Lisbon",
+        "Hamburg",
+        "Munich"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What does Priya's app help nurses do?",
+       "options": [
+        "plan their shifts",
+        "order medicine",
+        "find patients"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is Fatima's job?",
+       "options": [
+        "software engineer",
+        "nurse",
+        "operations director at a hospital group"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "What did Daniel promise to send Priya?",
+       "options": [
+        "his business card",
+        "an article about digital tools in the energy sector",
+        "a contract"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What happened two months after the forum?",
+       "options": [
+        "Priya's company signed its first contract outside India",
+        "Daniel changed jobs",
+        "Fatima visited Bangalore"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u1a11": {
+     "title": "11 · Find the words",
+     "note": "Write the word or phrase from the text.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "arriving quickly in large numbers → filling ___",
+       "answer": [
+        "up",
+        "up fast"
+       ]
+      },
+      {
+       "q": "hearing something by accident → ___",
+       "answer": [
+        "overhearing"
+       ]
+      },
+      {
+       "q": "the main talk at a conference → ___",
+       "answer": [
+        "keynote",
+        "the keynote"
+       ]
+      },
+      {
+       "q": "a formal business agreement → ___",
+       "answer": [
+        "contract",
+        "a contract"
+       ]
+      }
+     ]
+    },
+    "u1a16": {
+     "title": "16 · Marta's profile",
+     "note": "What is the purpose of each part?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Hello, I'm Marta Ruiz, a learning and development coordinator based in Valencia …”",
+       "options": [
+        "name, role and location",
+        "current responsibilities",
+        "past career history",
+        "achievements",
+        "interests and goals",
+        "invitation to connect"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “I currently design online training programmes …”",
+       "options": [
+        "name, role and location",
+        "current responsibilities",
+        "past career history",
+        "achievements",
+        "interests and goals",
+        "invitation to connect"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “My background is in education …”",
+       "options": [
+        "name, role and location",
+        "current responsibilities",
+        "past career history",
+        "achievements",
+        "interests and goals",
+        "invitation to connect"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “Since then, I have created more than thirty digital courses …”",
+       "options": [
+        "name, role and location",
+        "current responsibilities",
+        "past career history",
+        "achievements",
+        "interests and goals",
+        "invitation to connect"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Red: “I'm particularly interested in how technology can support remote teams …”",
+       "options": [
+        "name, role and location",
+        "current responsibilities",
+        "past career history",
+        "achievements",
+        "interests and goals",
+        "invitation to connect"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "Grey: “I'm always happy to connect with people working in HR …”",
+       "options": [
+        "name, role and location",
+        "current responsibilities",
+        "past career history",
+        "achievements",
+        "interests and goals",
+        "invitation to connect"
+       ],
+       "answer": 5
+      }
+     ]
+    },
+    "u1a23": {
+     "title": "23 · Which expressions do they use?",
+     "note": "Did the speakers in Episode 1 use these expressions?",
+     "type": "quiz",
+     "audio": "1.4",
+     "items": [
+      {
+       "q": "Do you mind if I join you?",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "May I introduce myself?",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What brings you to …?",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "That must be challenging.",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I'd love to hear more about …",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Let's keep in touch.",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Sorry to interrupt, but …",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It's been really nice talking to you.",
+       "options": [
+        "✓ Yes, they use it",
+        "✗ No"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u1can": {
+     "title": "In a nutshell · Unit 1",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can introduce myself and my job clearly in a professional setting."
+      },
+      {
+       "q": "I can describe my professional experience using the correct tenses."
+      },
+      {
+       "q": "I can start, maintain and politely end a conversation with someone new."
+      },
+      {
+       "q": "I can ask follow-up questions that show interest."
+      },
+      {
+       "q": "I can adapt my language to formal and semi-formal situations."
+      },
+      {
+       "q": "I can write a short professional profile."
+      }
+     ]
     }
    },
    "card": "pages/card-u1.jpg"
@@ -724,6 +1072,11 @@ const BOOK = {
        "x": 3.6,
        "y": 53.2,
        "ex": "u2a7"
+      },
+      {
+       "x": 3.6,
+       "y": 14.7,
+       "ex": "u2a6"
       }
      ]
     },
@@ -740,6 +1093,11 @@ const BOOK = {
        "x": 96.4,
        "y": 27.9,
        "ex": "u2a10"
+      },
+      {
+       "x": 96.4,
+       "y": 49.3,
+       "ex": "u2a11"
       }
      ]
     },
@@ -773,7 +1131,14 @@ const BOOK = {
     },
     {
      "img": "pages/p024.jpg",
-     "label": "p. 24 · Writing"
+     "label": "p. 24 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.8,
+       "ex": "u2a16"
+      }
+     ]
     },
     {
      "img": "pages/p025.jpg",
@@ -808,7 +1173,14 @@ const BOOK = {
     },
     {
      "img": "pages/p027.jpg",
-     "label": "p. 27 · In a nutshell"
+     "label": "p. 27 · In a nutshell",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.9,
+       "ex": "u2can"
+      }
+     ]
     }
    ],
    "tracks": [
@@ -1284,6 +1656,189 @@ const BOOK = {
        "answer": 1
       }
      ]
+    },
+    "u2a6": {
+     "title": "6 · Direct or polite?",
+     "note": "Look at the table in your book.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What happens to the word order in the polite questions?",
+       "options": [
+        "The subject comes before the verb, like in a statement",
+        "The verb comes before the subject",
+        "Nothing changes"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What happens to does in the polite version?",
+       "options": [
+        "It stays",
+        "It disappears and the verb takes -s (works)",
+        "It becomes did"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "When do we use if?",
+       "options": [
+        "with yes/no questions",
+        "with wh- questions",
+        "with orders"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which form comes after Would you mind …?",
+       "options": [
+        "infinitive (wait)",
+        "-ing form (waiting)",
+        "to + infinitive (to wait)"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u2a11": {
+     "title": "11 · Find the words",
+     "note": "Write the word from the text.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "a series of emails on one topic (para. 2) → ___",
+       "answer": [
+        "thread",
+        "a thread"
+       ]
+      },
+      {
+       "q": "at once, without waiting (para. 3) → ___",
+       "answer": [
+        "immediately"
+       ]
+      },
+      {
+       "q": "when people understand something wrongly (para. 4) → ___",
+       "answer": [
+        "misunderstanding",
+        "a misunderstanding"
+       ]
+      },
+      {
+       "q": "a written document you can check later (para. 6) → ___",
+       "answer": [
+        "record",
+        "a record",
+        "written record",
+        "a written record"
+       ]
+      }
+     ]
+    },
+    "u2a16": {
+     "title": "16 · Leo's email",
+     "note": "What is the purpose of each part?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Subject: Marketing assistant – candidate profiles by 15 May?”",
+       "options": [
+        "a clear subject line",
+        "greeting and closing",
+        "context: why you are writing",
+        "the request and the deadline",
+        "details of the request",
+        "offer of help"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Grey: “Dear Hana,” … “Best regards, Leo Martins”",
+       "options": [
+        "a clear subject line",
+        "greeting and closing",
+        "context: why you are writing",
+        "the request and the deadline",
+        "details of the request",
+        "offer of help"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Teal: “Thank you for your call yesterday …”",
+       "options": [
+        "a clear subject line",
+        "greeting and closing",
+        "context: why you are writing",
+        "the request and the deadline",
+        "details of the request",
+        "offer of help"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Amber: “… Could you send me three or four candidate profiles by 15 May?”",
+       "options": [
+        "a clear subject line",
+        "greeting and closing",
+        "context: why you are writing",
+        "the request and the deadline",
+        "details of the request",
+        "offer of help"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Purple: “Ideally, candidates should speak Korean and English …”",
+       "options": [
+        "a clear subject line",
+        "greeting and closing",
+        "context: why you are writing",
+        "the request and the deadline",
+        "details of the request",
+        "offer of help"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "Red: “If you need any more information, please let me know.”",
+       "options": [
+        "a clear subject line",
+        "greeting and closing",
+        "context: why you are writing",
+        "the request and the deadline",
+        "details of the request",
+        "offer of help"
+       ],
+       "answer": 5
+      }
+     ]
+    },
+    "u2can": {
+     "title": "In a nutshell · Unit 2",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can choose the right channel for different messages."
+      },
+      {
+       "q": "I can make polite requests and answer them."
+      },
+      {
+       "q": "I can ask for information with indirect questions."
+      },
+      {
+       "q": "I can leave and understand a voicemail."
+      },
+      {
+       "q": "I can write a clear, polite request email."
+      },
+      {
+       "q": "I can say no or ask for more time without sounding rude."
+      }
+     ]
     }
    },
    "card": "pages/card-u2.jpg"
@@ -1341,6 +1896,11 @@ const BOOK = {
        "x": 3.6,
        "y": 46.8,
        "ex": "u3a7"
+      },
+      {
+       "x": 3.6,
+       "y": 14,
+       "ex": "u3a6"
       }
      ]
     },
@@ -1352,6 +1912,11 @@ const BOOK = {
        "x": 3.6,
        "y": 54.7,
        "ex": "u3a9"
+      },
+      {
+       "x": 96.4,
+       "y": 27.3,
+       "ex": "u3a10"
       }
      ]
     },
@@ -1380,7 +1945,14 @@ const BOOK = {
     },
     {
      "img": "pages/p034.jpg",
-     "label": "p. 34 · Writing"
+     "label": "p. 34 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 48.9,
+       "ex": "u3a16"
+      }
+     ]
     },
     {
      "img": "pages/p035.jpg",
@@ -1419,7 +1991,14 @@ const BOOK = {
     },
     {
      "img": "pages/p037.jpg",
-     "label": "p. 37 · In a nutshell"
+     "label": "p. 37 · In a nutshell",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 46.4,
+       "ex": "u3can"
+      }
+     ]
     },
     {
      "img": "pages/p038.jpg",
@@ -1443,6 +2022,11 @@ const BOOK = {
        "x": 96.4,
        "y": 35.3,
        "ex": "r1a5"
+      },
+      {
+       "x": 3.6,
+       "y": 14,
+       "ex": "r1a2"
       }
      ]
     },
@@ -2211,6 +2795,235 @@ const BOOK = {
        "options": [
         "Oooo",
         "oOoo"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3a6": {
+     "title": "6 · Usually or at the moment?",
+     "note": "Look at the sentences from track 3.1.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which tense describes routines and permanent situations?",
+       "options": [
+        "Present Simple",
+        "Present Continuous"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which tense describes temporary situations and current projects?",
+       "options": [
+        "Present Simple",
+        "Present Continuous"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "usually, every day → which tense?",
+       "options": [
+        "Present Simple",
+        "Present Continuous"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "right now, this month, currently → which tense?",
+       "options": [
+        "Present Simple",
+        "Present Continuous"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3a10": {
+     "title": "10 · How a Verdeo bar is made",
+     "note": "Choose the correct answer.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Where do the ingredients come from?",
+       "options": [
+        "small family farms in Minas Gerais and Paraná",
+        "Korea",
+        "a supermarket in São Paulo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What happens in the quality lab?",
+       "options": [
+        "The bars are baked",
+        "The ingredients are cleaned and checked",
+        "The boxes are labelled"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What does Verdeo never add?",
+       "options": [
+        "honey",
+        "sugar or artificial colours",
+        "dates"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Who tastes the bars?",
+       "options": [
+        "customers in shops",
+        "a member of the team, before each batch leaves",
+        "the CEO"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3a16": {
+     "title": "16 · Nordhaven's profile",
+     "note": "What is the content of each part?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Nordhaven Shipping is a family-owned logistics company based in Rotterdam …”",
+       "options": [
+        "overview: what and where",
+        "history",
+        "products and services",
+        "people and structure",
+        "current projects",
+        "values and contact"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “The company was founded in 1962 …”",
+       "options": [
+        "overview: what and where",
+        "history",
+        "products and services",
+        "people and structure",
+        "current projects",
+        "values and contact"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “Today, we transport food, machinery and consumer goods …”",
+       "options": [
+        "overview: what and where",
+        "history",
+        "products and services",
+        "people and structure",
+        "current projects",
+        "values and contact"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “We have 850 employees in 12 offices …”",
+       "options": [
+        "overview: what and where",
+        "history",
+        "products and services",
+        "people and structure",
+        "current projects",
+        "values and contact"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Red: “At the moment, we are expanding our services in South Korea …”",
+       "options": [
+        "overview: what and where",
+        "history",
+        "products and services",
+        "people and structure",
+        "current projects",
+        "values and contact"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "Grey: “Our values are simple … Contact us at …”",
+       "options": [
+        "overview: what and where",
+        "history",
+        "products and services",
+        "people and structure",
+        "current projects",
+        "values and contact"
+       ],
+       "answer": 5
+      }
+     ]
+    },
+    "u3can": {
+     "title": "In a nutshell · Unit 3",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can describe a company: what it does, where it is based and how big it is."
+      },
+      {
+       "q": "I can explain departments, roles and who reports to whom."
+      },
+      {
+       "q": "I can talk about routines and current projects."
+      },
+      {
+       "q": "I can describe a process using the passive."
+      },
+      {
+       "q": "I can show visitors around and introduce colleagues."
+      },
+      {
+       "q": "I can write a short company profile."
+      }
+     ]
+    },
+    "r1a2": {
+     "title": "Review 1 · 2 · Diego's email",
+     "note": "Read Diego's email and choose the correct answer.",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What is in the first order?",
+       "options": [
+        "two containers of snack bars – about 38,000 boxes",
+        "one container of crackers",
+        "38 boxes of samples"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is happening to the goods at the moment?",
+       "options": [
+        "They are on the ship",
+        "They are being packed",
+        "They are in Busan"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which is NOT one of Diego's three questions?",
+       "options": [
+        "How long does the journey take?",
+        "Do the containers need to be refrigerated?",
+        "How much does the shipping cost?"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Why should Tom email and not call?",
+       "options": [
+        "Diego is on holiday",
+        "Diego is working from the second warehouse this week",
+        "Diego doesn't like phone calls"
        ],
        "answer": 1
       }

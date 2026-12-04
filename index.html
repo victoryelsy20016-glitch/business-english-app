@@ -263,10 +263,19 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wbody small{font-size:12px;font-weight:700;color:var(--accent)}
 .wbody b{font-size:15px;line-height:1.25;color:var(--brand)}
 :root[data-theme=dark] .wbody b{color:#cfe0f5}
-.wact{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:10px}
+.wcard.tap{text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease, box-shadow .12s ease}
+.wcard.tap:hover{box-shadow:0 6px 18px rgba(19,34,58,.14)}
+.wcard.tap:active{transform:scale(.97);box-shadow:0 2px 8px rgba(19,34,58,.18)}
+.wcard.tap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wcard.soon{opacity:.7}
+.wfoot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.wmeta{flex:1;font-size:12px;color:var(--muted)}
+.wgo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#13223a;display:grid;place-items:center}
+.wgo svg{width:18px;height:18px}
+.done .wgo{background:var(--teal);color:#fff}
 .launch{flex:1;background:var(--accent);color:#13223a;border:none;border-radius:6px;font-weight:800;font-size:12.5px;letter-spacing:.06em;min-height:40px;cursor:pointer;text-transform:uppercase}
 .launch:disabled{background:var(--line);color:var(--muted);cursor:default}
-.reset{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent);cursor:pointer;display:grid;place-items:center;font-size:11px;font-weight:800}
+.reset{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent);cursor:pointer;display:grid;place-items:center;font-size:11px;font-weight:800}
 .reset svg{width:20px;height:20px}
 .reset.ask{width:auto;padding:0 10px;border-radius:20px;background:#c0392b;color:#fff;border-color:#c0392b}
 .wide{grid-column:1/-1;flex-direction:row}
@@ -312,6 +321,16 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .ud .ic svg{width:38px;height:38px}
 .ud b{display:block;font-size:22px;margin-bottom:6px}.ud span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
 .ud button{margin-top:16px;border:none;background:#13223a;color:#fff;font-weight:800;border-radius:999px;padding:11px 26px;font-size:15px;cursor:pointer}
+/* can-do checklist */
+.cdq{margin:0 0 14px}.cdq p{margin:0 0 8px;font-size:16px}
+.cdo{display:flex;gap:8px;flex-wrap:wrap}
+.cdo button{flex:1;min-width:92px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 8px;font-weight:700;font-size:14px;cursor:pointer}
+.cdo button:nth-child(1).on{background:#fdecea;border-color:#d9534f;color:#a12c28}
+.cdo button:nth-child(2).on{background:#fff4e2;border-color:#e8a038;color:#8a5a10}
+.cdo button:nth-child(3).on{background:#e3f4e8;border-color:#2e8b57;color:#1d6b3f}
+.cdsum{margin:6px 0;padding:12px 14px;border-radius:14px;background:#eef3f9;font-size:14.5px;line-height:1.5}
+:root[data-theme=dark] .cdsum{background:#1f2a38}
+.cdsum b{display:block;font-size:16px}.cdsum span{display:block}.cdsum em{display:block;color:var(--muted);margin-top:4px}
 /* back / next between exercises */
 .exnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
 .exnav span{color:var(--muted);font-size:14px;font-weight:700}
@@ -549,13 +568,15 @@ function wcard(k, wide){
     : u.kind ? `<img src="${esc(BOOK.coverSmall)}" alt="" loading="lazy" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
   const band = { soon: 'COMING SOON', pending: 'PENDING', done: 'COMPLETED', prog: `<i style="width:${pr}%"></i><span>IN PROGRESS ${pr}%</span>` }[st];
-  return `<div class="wcard ${st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''}">
+  const label = !ready ? 'Coming soon' : st === 'prog' ? 'Continue' : st === 'done' ? 'Review' : 'Open';
+  const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(label + ': ' + u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
+  return `<${tag} class="wcard ${st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
     <div class="wimg">${img}${ready && !opened && !u.kind ? '<div class="ribbon"><span>new</span></div>' : ''}${st === 'done' ? `<div class="doneov">${CHECK}COMPLETED</div>` : ''}</div>
     <div class="wstat ${st}">${band}</div>
     <div class="wbody"><small>${esc(u.short)}</small><b>${esc(u.title)}</b>
-      ${wide && ready ? `<span class="small" style="font-size:12.5px;color:var(--muted)">${u.pages.length} pages${u.kind ? '' : ' · ' + u.tracks.length + ' audio'}</span>` : ''}
-      <div class="wact"><button class="launch" data-u="${k}" ${ready ? '' : 'disabled'}>${!ready ? 'Coming soon' : st === 'prog' ? 'Continue' : st === 'done' ? 'Review unit' : 'Launch unit'}</button>
-      ${ready && opened && !u.kind ? `<button class="reset" data-reset="${k}" aria-label="Reset progress">${RESET}</button>` : ''}</div></div></div>`;
+      <div class="wfoot"><span class="wmeta">${ready ? `${u.pages.length} pages${u.kind ? '' : ' · ' + Object.keys(u.exercises || {}).length + ' exercises'}` : 'Coming soon'}</span>
+      ${ready && opened && !u.kind ? `<button class="reset" data-reset="${k}" aria-label="Reset progress">${RESET}</button>` : ''}
+      ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
 }
 function renderGrid(){
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind);
@@ -786,7 +807,11 @@ function markPlaying(){ document.querySelectorAll('.hs.aud').forEach(b => b.clas
 function openEx(id, k = V.k){
   const ex = BOOK.units[k] && BOOK.units[k].exercises[id]; if (!ex) return; V.ex = id; V.exK = k;
   const t = ex.audio ? flat.find(x => x.id === ex.audio) : null;
-  const body = ex.type === 'quiz'
+  const CD = ['Not yet', 'With help', 'Confidently'], cdv = store.get('cando-' + id, []);
+  const body = ex.type === 'cando'
+    ? ex.items.map((it, i) => `<div class="cdq"><p>${esc(it.q)}</p><div class="cdo">${CD.map((c, j) => `<button class="${cdv[i] === j ? 'on' : ''}" data-cd="${i}" data-cv="${j}">${c}</button>`).join('')}</div></div>`).join('')
+      + `<div class="cdsum"></div>`
+    : ex.type === 'quiz'
     ? ex.items.map(it => `<div class="q" data-a="${it.answer}"><p>${esc(it.q)}</p><div class="opts2">${it.options.map((o,j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')
     : ex.items.map(it => { const [a,c] = it.q.split('___');
         return `<div class="gapq" data-a="${esc(it.answer.join('|'))}"><span>${esc(a)}</span><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span>${esc(c || '')}</span><span class="sol"></span></div>`; }).join('')
@@ -794,7 +819,7 @@ function openEx(id, k = V.k){
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
     ${t ? playerHTML(t) : ''}
     <div class="ex">${body}</div>${navHTML(id, k)}`;
-  $('exSheet').classList.add('on'); syncInline();
+  $('exSheet').classList.add('on'); syncInline(); if (ex.type === 'cando') cdSummary();
 }
 /* all interactive exercises of a unit in book order (page by page, left column then right) */
 function unitExList(k){
@@ -971,6 +996,10 @@ document.addEventListener('click', e => {
   if (en){ goEx(+en.dataset.exnav, +en.dataset.k); return; }
   if (e.target.closest('[data-retry]')){ retryEx(); return; }
   if (e.target.closest('#sfxBtn')){ SFX = !SFX; store.set('sfx', SFX); e.target.closest('#sfxBtn').classList.toggle('off', !SFX); toast(SFX ? 'Sounds on' : 'Sounds off'); if (SFX) sfx('ok'); return; }
+  const cd = e.target.closest('[data-cd]');
+  if (cd){ const key = 'cando-' + V.ex, v = store.get(key, []), i = +cd.dataset.cd; v[i] = +cd.dataset.cv; store.set(key, v);
+    cd.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === cd));
+    cdSummary(); return; }
   const tc = e.target.closest('[data-tex]');
   if (tc){ openTrack(+tc.dataset.ti, tc.dataset.tex); return; }
   const pl = e.target.closest('[data-play]');
@@ -1058,6 +1087,16 @@ function retryEx(){
   if (ti >= 0) openTrack(ti, V.ex); else openEx(V.ex, V.exK ?? V.k);
   $('exSheet').querySelector('.exin').scrollTop = 0;
 }
+/* can-do self-assessment: saved per learner, no right or wrong answers */
+function cdSummary(){
+  const box = $('exBody'), el = box.querySelector('.cdsum'); if (!el) return;
+  const k = V.exK ?? V.k, ex = BOOK.units[k].exercises[V.ex], v = store.get('cando-' + V.ex, []);
+  const done = ex.items.filter((_, i) => v[i] != null).length, c = [0, 1, 2].map(j => v.filter(x => x === j).length);
+  el.innerHTML = done === ex.items.length
+    ? `<b>Your progress</b><span>Confidently: ${c[2]} · With help: ${c[1]} · Not yet: ${c[0]}</span>${c[0] ? '<em>Go back to the pages of the things marked “Not yet” and try their exercises again.</em>' : '<em>Great work on this unit!</em>'}`
+    : `<span>${done} of ${ex.items.length} answered</span>`;
+  if (done === ex.items.length) markEx(k, V.ex);
+}
 /* every way of opening a track shows the same sheet: track + its interactive exercise(s) */
 function trackExercises(t){
   const k = BOOK.units.indexOf(t.unit), u = t.unit, ids = [];
@@ -1117,7 +1156,7 @@ document.addEventListener('click', e => {
   const tr = e.target.closest('.track');
   if (tr){ load(+tr.dataset.i, true); return; }
   const rs = e.target.closest('[data-reset]');
-  if (rs){ const k = +rs.dataset.reset;
+  if (rs){ e.preventDefault(); e.stopPropagation(); const k = +rs.dataset.reset;
     if (!rs.classList.contains('ask')) { rs.classList.add('ask'); rs.textContent = 'Reset?'; setTimeout(() => { if (rs.isConnected) { rs.classList.remove('ask'); rs.innerHTML = RESET; } }, 3000); return; }
     delete PROG[k]; saveProg(); store.set('page-unit-' + (k + 1), 0); renderGrid(); toast(BOOK.units[k].short + ' progress reset'); return; }
   const u = e.target.closest('[data-u]');
