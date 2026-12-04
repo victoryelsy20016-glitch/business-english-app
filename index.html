@@ -311,6 +311,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .ud .ic svg{width:38px;height:38px}
 .ud b{display:block;font-size:22px;margin-bottom:6px}.ud span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
 .ud button{margin-top:16px;border:none;background:#13223a;color:#fff;font-weight:800;border-radius:999px;padding:11px 26px;font-size:15px;cursor:pointer}
+/* back / next between exercises */
+.exnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+.exnav span{color:var(--muted);font-size:14px;font-weight:700}
+.exnav button{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:15px;border-radius:999px;padding:11px 18px;cursor:pointer;min-width:104px}
+.exnav button.nx{background:#13223a;color:#fff;border-color:#13223a}
+.exnav button:disabled{opacity:.35;cursor:default}
+.exnav .nx.pulse{animation:nxp 1.2s ease-in-out 3}@keyframes nxp{50%{box-shadow:0 0 0 7px rgba(232,160,56,.45)}}
 /* exercise switcher when a track has more than one exercise */
 .exchips{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
 .exchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer}
@@ -785,8 +792,30 @@ function openEx(id, k = V.k){
       + `<button class="check">Check answers</button><span class="score"></span>`;
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
     ${t ? playerHTML(t) : ''}
-    <div class="ex">${body}</div>`;
+    <div class="ex">${body}</div>${navHTML(id, k)}`;
   $('exSheet').classList.add('on'); syncInline();
+}
+/* all interactive exercises of a unit in book order (page by page, left column then right) */
+function unitExList(k){
+  const u = BOOK.units[k], out = [];
+  u.pages.forEach((p, pi) => (p.hotspots || []).map(h => ({ id: h.ex || h.lex, x: h.x, y: h.y }))
+    .filter(h => h.id && u.exercises[h.id]).sort((a, b) => (a.x - b.x) || (a.y - b.y))
+    .forEach(h => { if (!out.some(o => o.id === h.id)) out.push({ id: h.id, pi }); }));
+  Object.keys(u.exercises).forEach(id => { if (!out.some(o => o.id === id)) out.push({ id, pi: -1 }); });
+  return out;
+}
+function navHTML(id, k){
+  const L = unitExList(k), i = L.findIndex(o => o.id === id); if (i < 0) return '';
+  return `<div class="exnav"><button data-exnav="-1" data-k="${k}" ${i === 0 ? 'disabled' : ''}>‹ Back</button>
+    <span>${i + 1} / ${L.length}</span>
+    <button class="nx" data-exnav="1" data-k="${k}" ${i === L.length - 1 ? 'disabled' : ''}>Next ›</button></div>`;
+}
+function goEx(d, k){
+  const L = unitExList(k), i = L.findIndex(o => o.id === V.ex), n = L[i + d]; if (!n) return;
+  const ex = BOOK.units[k].exercises[n.id], ti = ex.audio ? flat.findIndex(t => t.id === ex.audio && t.unit === BOOK.units[k]) : -1;
+  if (ti >= 0) openTrack(ti, n.id); else openEx(n.id, k);
+  $('exSheet').querySelector('.exin').scrollTop = 0;
+  if ($('v-unit').classList.contains('on') && V.k === k && n.pi >= 0 && !visible().includes(n.pi)) showPage(n.pi);   // the book follows
 }
 /* listening sheet: opens over the page (never leaves the book) */
 function playerHTML(t){
@@ -937,6 +966,8 @@ document.addEventListener('click', e => {
     if (i !== current){ load(i, false); audio.play().catch(()=>{}); } else audio.paused ? audio.play().catch(()=>{}) : audio.pause();
     return; }
   if (e.target.closest('[data-ud]') || e.target.id === 'unitDone'){ $('unitDone').classList.remove('on'); return; }
+  const en = e.target.closest('[data-exnav]');
+  if (en){ goEx(+en.dataset.exnav, +en.dataset.k); return; }
   if (e.target.closest('[data-retry]')){ retryEx(); return; }
   if (e.target.closest('#sfxBtn')){ SFX = !SFX; store.set('sfx', SFX); e.target.closest('#sfxBtn').classList.toggle('off', !SFX); toast(SFX ? 'Sounds on' : 'Sounds off'); if (SFX) sfx('ok'); return; }
   const tc = e.target.closest('[data-tex]');
@@ -1015,10 +1046,10 @@ function showResult(box, good, n){
   box.querySelector('.result')?.remove();
   const pct = good / n, msg = pct === 1 ? 'Perfect!' : pct >= .7 ? 'Well done!' : pct >= .4 ? 'Good try!' : 'Keep practising!';
   if (pct === 1){ sfx('win'); celebrate(); }
-  box.insertAdjacentHTML('beforeend', `<div class="result ${pct === 1 ? 'top' : ''}"><div class="rs"><b>${good}</b><span>/ ${n}</span></div>
+  const nav = box.querySelector('.exnav'); (nav ? nav : box).insertAdjacentHTML(nav ? 'beforebegin' : 'beforeend', `<div class="result ${pct === 1 ? 'top' : ''}"><div class="rs"><b>${good}</b><span>/ ${n}</span></div>
     <div class="rt"><b>${msg}</b><span>${good} of ${n} answers correct</span></div>
     <button class="retry" data-retry="1">↻ Try again</button></div>`);
-  box.querySelector('.result').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  box.querySelector('.exnav .nx:not([disabled])')?.classList.add('pulse'); (box.querySelector('.exnav') || box.querySelector('.result')).scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function retryEx(){
   const chips = document.querySelector('#exBody .exchips');
