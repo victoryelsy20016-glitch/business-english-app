@@ -280,6 +280,21 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #v-unit .stage{margin-top:47px}
 .pop{top:calc(env(safe-area-inset-top) + 170px) !important}
 
+
+/* inline listening player (inside the sheet) */
+.ipl{display:flex;align-items:center;gap:12px;background:#eef3f9;border:1px solid #cfdbea;border-radius:14px;padding:10px 12px;margin:6px 0 10px}
+:root[data-theme=dark] .ipl{background:#1f2a38;border-color:#2f3d50}
+.ipl.playing{border-color:#e8a038;background:#fff6e8}:root[data-theme=dark] .ipl.playing{background:#2a2414}
+.ipp{width:48px;height:48px;border-radius:50%;border:none;background:#13223a;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.ipl.playing .ipp{background:#e8a038;color:#13223a}
+.ipp svg{width:22px;height:22px}
+.iin{flex:1;min-width:0}.iin b{display:block;font-size:15px}.iin>span{display:block;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iseek{width:100%;margin:6px 0 0;accent-color:#e8a038}.itm{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.isoon{display:block;font-size:12.5px;color:#b8741a;margin-top:3px}
+.iskip{flex:none;border:1px solid #cfdbea;background:var(--card);color:var(--ink);border-radius:10px;padding:8px 9px;font-weight:700;cursor:pointer}
+.iscript{margin:0 0 12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.iscript summary{font-weight:700;cursor:pointer;color:var(--brand)}:root[data-theme=dark] .iscript summary{color:#9cc0ec}
+.iscript div{margin-top:8px;font-size:14px;line-height:1.55;max-height:38vh;overflow:auto}
 /* night mode */
 :root[data-theme=dark] .top{background:#0b1018;border-bottom:1px solid #1f2a38}
 :root[data-theme=dark] .logo{background:#e8eef6}
@@ -515,11 +530,17 @@ function openBook(k){
   }
   showPage(V.page);
 }
+/* the exercise that belongs to an audio button: same track, just below it on the same page */
+function linkedEx(u, pg, h){
+  const c = (pg.hotspots || []).filter(x => x.ex && u.exercises[x.ex] && u.exercises[x.ex].audio === h.audio && x.y >= h.y - 1 && x.y - h.y < 9)
+    .sort((a, b) => (a.y - h.y) - (b.y - h.y));
+  return c.length ? c[0].ex : '';
+}
 function pageHTML(i){
   const u = BOOK.units[V.k], pg = u.pages[i];
   return `<div class="page" data-pi="${i}"><img src="${esc(pg.img)}" alt="${esc(u.short + ' · ' + pg.label)}" draggable="false">
     ${(pg.hotspots || []).map(h => h.audio
-      ? `<button class="hs aud" style="left:${h.x}%;top:${h.y}%" data-play="${flat.findIndex(t => t.id === h.audio)}" aria-label="Play track ${esc(h.audio)}">${SPK}</button>`
+      ? `<button class="hs aud" style="left:${h.x}%;top:${h.y}%" data-hp="${flat.findIndex(t => t.id === h.audio)}" data-listen="${esc(h.audio)}" data-lex="${esc(linkedEx(u, pg, h))}" aria-label="Listening: track ${esc(h.audio)}">${SPK}</button>`
       : `<button class="hs exb" style="left:${h.x}%;top:${h.y}%" data-ex="${esc(h.ex)}" aria-label="Interactive exercise">${EXI}</button>`).join('')}
     <canvas class="ink" data-pi="${i}"></canvas><div class="noteLayer" data-pi="${i}"></div></div>`;
 }
@@ -686,7 +707,7 @@ function setTool(t){
   document.querySelectorAll('#pagewrap canvas.ink').forEach(cv => cv.classList.toggle('live', !!V.tool));
   toast({pen:'Pen: write on the page', hl:'Highlighter: mark the text', eraser:'Eraser: rub out marks', note:'Tap the page to add a note'}[V.tool] || 'Tools off');
 }
-function markPlaying(){ document.querySelectorAll('.hs.aud').forEach(b => b.classList.toggle('playing', +b.dataset.play === current && !audio.paused)); }
+function markPlaying(){ document.querySelectorAll('.hs.aud').forEach(b => b.classList.toggle('playing', +b.dataset.hp === current && !audio.paused)); syncInline(); }
 function openEx(id){
   const ex = BOOK.units[V.k].exercises[id]; if (!ex) return; V.ex = id;
   const t = ex.audio ? flat.find(x => x.id === ex.audio) : null;
@@ -696,9 +717,39 @@ function openEx(id){
         return `<div class="gapq" data-a="${esc(it.answer.join('|'))}"><span>${esc(a)}</span><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span>${esc(c || '')}</span><span class="sol"></span></div>`; }).join('')
       + `<button class="check">Check answers</button><span class="score"></span>`;
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
-    ${t ? `<button class="abtn" data-play="${flat.indexOf(t)}"><span class="sp">${SPK}</span><span><b>Track ${esc(t.id)}</b><span>${esc(t.title)}</span></span></button>` : ''}
+    ${t ? playerHTML(t, false) : ''}
     <div class="ex">${body}</div>`;
-  $('exSheet').classList.add('on');
+  $('exSheet').classList.add('on'); syncInline();
+}
+/* listening sheet: opens over the page (never leaves the book) */
+function playerHTML(t, openScript){
+  const i = flat.indexOf(t);
+  return `<div class="ipl" data-ipl="${i}">
+      <button class="ipp" data-iplay="${i}" aria-label="Play or pause">${ICON_PLAY}</button>
+      <div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}</span>
+        ${t.src ? `<input type="range" class="iseek" min="0" max="1000" value="0" aria-label="Position"><div class="itm"><span class="icur">0:00</span><span class="idur">0:00</span></div>`
+                : `<em class="isoon">Audio coming soon – you can read the audioscript below.</em>`}</div>
+      ${t.src ? `<button class="iskip" data-iback="1" aria-label="Back 5 seconds">−5</button>` : ''}
+    </div>
+    <details class="iscript"${openScript ? ' open' : ''}><summary>Audioscript</summary><div>${esc(t.script || 'Script coming soon.').replace(/\n/g, '<br>')}</div></details>`;
+}
+function openListen(id, exId){
+  if (exId && BOOK.units[V.k] && BOOK.units[V.k].exercises[exId]) { openEx(exId); return; }
+  const t = flat.find(x => x.id === id); if (!t) return;
+  V.ex = null;
+  $('exBody').innerHTML = `<h3>Listening · Track ${esc(t.id)}</h3><p class="exnote">${esc(t.unit.short)} · ${esc(t.title)}</p>${playerHTML(t, !t.src)}
+    <p class="exnote" style="margin-top:12px">Listen and do the activity in your book. You can write on the page with the pen.</p>`;
+  $('exSheet').classList.add('on'); syncInline();
+}
+let iseeking = false;
+function syncInline(){
+  document.querySelectorAll('#exBody .ipl').forEach(el => {
+    const i = +el.dataset.ipl, on = i === current && !audio.paused;
+    el.querySelector('.ipp').innerHTML = on ? ICON_PAUSE : ICON_PLAY; el.classList.toggle('playing', on);
+    const sk = el.querySelector('.iseek');
+    if (sk && i === current){ if (!iseeking) sk.value = audio.duration ? audio.currentTime / audio.duration * 1000 : 0;
+      el.querySelector('.icur').textContent = fmt(audio.currentTime); el.querySelector('.idur').textContent = fmt(audio.duration); }
+  });
 }
 function bindViewer(){
   $('pgPrev').onclick = () => turn(-1);
@@ -821,6 +872,14 @@ function erase([x,y], pi){
   if (a.strokes.length !== before) redraw();
 }
 document.addEventListener('click', e => {
+  const ls = e.target.closest('[data-listen]');
+  if (ls){ $('audioPop').classList.remove('on'); openListen(ls.dataset.listen, ls.dataset.lex); return; }
+  const ip = e.target.closest('[data-iplay]');
+  if (ip){ const i = +ip.dataset.iplay, t = flat[i];
+    if (!t || !t.src){ toast('Audio coming soon – read the audioscript'); const d = ip.closest('.exin')?.querySelector('.iscript'); if (d) d.open = true; return; }
+    if (i !== current){ load(i, false); audio.play().catch(()=>{}); } else audio.paused ? audio.play().catch(()=>{}) : audio.pause();
+    return; }
+  if (e.target.closest('[data-iback]')){ audio.currentTime = Math.max(0, audio.currentTime - 5); return; }
   const pl = e.target.closest('[data-play]');
   if (pl){ const i = +pl.dataset.play; if (i < 0) return;
     if (i === current && !audio.paused) audio.pause();
@@ -841,7 +900,7 @@ document.addEventListener('click', e => {
     const ids = [...new Set(hs.filter(h => h.audio).map(h => h.audio))];
     const exs = hs.filter(h => h.ex).map(h => h.ex);
     const list = (ids.length ? ids : u.tracks.map(t => t.id)).map(id => flat.find(t => t.id === id)).filter(Boolean);
-    $('audioPop').innerHTML = '<h3>Audio</h3>' + list.map(t => `<button class="it" data-play="${flat.indexOf(t)}"><span>${esc(t.id)}</span>${esc(t.title)}</button>`).join('')
+    $('audioPop').innerHTML = '<h3>Audio</h3>' + list.map(t => `<button class="it" data-listen="${esc(t.id)}" data-lex="${esc(exs.find(x => u.exercises[x] && u.exercises[x].audio === t.id) || '')}"><span>${esc(t.id)}</span>${esc(t.title)}</button>`).join('')
       + (exs.length ? '<h3>Interactive exercises on this page</h3>' + exs.map(id => `<button class="it" data-ex="${esc(id)}"><span>✓</span>${esc(u.exercises[id].title)}</button>`).join('') : '');
     $('toc').classList.remove('on'); $('audioPop').classList.toggle('on'); return; }
   if (e.target.closest('#sideUndo')){ const a = annPage(V.lastPi); if (a.strokes.length){ a.strokes.pop(); saveAnn(); redraw(); toast('Undone'); } return; }
@@ -941,7 +1000,11 @@ audio.addEventListener('timeupdate', () => {
   if (!seeking) $('seek').value = p * 1000;
   $('cur').textContent = fmt(audio.currentTime); $('dur').textContent = fmt(audio.duration);
 });
-audio.addEventListener('loadedmetadata', () => $('dur').textContent = fmt(audio.duration));
+audio.addEventListener('loadedmetadata', () => { $('dur').textContent = fmt(audio.duration); syncInline(); });
+audio.addEventListener('timeupdate', syncInline);
+$('exBody').addEventListener('input', e => { if (e.target.classList.contains('iseek')) iseeking = true; });
+$('exBody').addEventListener('change', e => { if (!e.target.classList.contains('iseek')) return;
+  const i = +e.target.closest('.ipl').dataset.ipl; if (i === current && audio.duration) audio.currentTime = e.target.value / 1000 * audio.duration; iseeking = false; });
 audio.addEventListener('ended', () => { if (!audio.loop && current < flat.length-1 && flat[current+1].src) load(current+1, true); });
 let seeking = false;
 $('seek').addEventListener('input', () => seeking = true);
