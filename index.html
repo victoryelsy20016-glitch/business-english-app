@@ -925,7 +925,7 @@ function getBus(){
   const len = Math.floor(actx.sampleRate * 1.3), ir = actx.createBuffer(2, len, actx.sampleRate);
   for (let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
   const verb = actx.createConvolver(); verb.buffer = ir;
-  const wet = actx.createGain(); wet.gain.value = .32;
+  const wet = actx.createGain(); wet.gain.value = .22;
   out.connect(actx.destination); out.connect(verb); verb.connect(wet); wet.connect(actx.destination);
   return bus = out;
 }
@@ -943,13 +943,15 @@ function bell(f, t0, d, vol = .07){
   tone(f * 2, t0, d * .5, 'sine', vol * .22, 0);
   tone(f * 3.01, t0, d * .25, 'triangle', vol * .08, 0);
 }
+/* marimba note: warm wooden tone (fundamental + 4th and 10th partials that die quickly) */
+function marimba(f, t, pan = 0, vol = .1){ tone(f, t, .5, 'sine', vol, pan); tone(f * 4, t, .08, 'sine', vol * .25, pan); tone(f * 10, t, .025, 'sine', vol * .07, pan); }
 function sfx(kind){
   if (!SFX) return;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
-    if (kind === 'ok'){ bell(988, 0, .16, .06); bell(1319, .075, .65, .07); }                       // soft coin with room
+    if (kind === 'ok'){ marimba(392, 0, -.2); marimba(523, .1, .2); }                              // marimba: G4 → C5
     else if (kind === 'bad'){ tone(196, 0, .22, 'triangle', .16); tone(165, .12, .28, 'triangle', .14); }
-    else if (kind === 'mixed'){ bell(988, 0, .14, .05); bell(1319, .075, .45, .055); }
-    else if (kind === 'win'){ [0, .14, .28].forEach(t => { bell(988, t, .12, .045); bell(1319, t + .06, .25, .05); }); bell(1568, .46, .9, .06); bell(1976, .46, .7, .025); }
+    else if (kind === 'mixed'){ marimba(392, 0, -.2, .08); marimba(523, .1, .2, .08); }
+    else if (kind === 'win'){ [392, 523, 659, 784].forEach((f, i) => marimba(f, i * .1, -.3 + i * .2)); }
   } catch {}
 }
 function liveScore(box, good, n){
