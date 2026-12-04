@@ -926,10 +926,10 @@ function tone(f, t0, d, type = 'sine', vol = .18){
 function sfx(kind){
   if (!SFX) return;
   try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
-    if (kind === 'ok'){ tone(784, 0, .14); tone(1175, .09, .22); }                       // bright "ding-ding"
+    if (kind === 'ok'){ tone(988, 0, .07, 'square', .07); tone(1319, .07, .42, 'square', .07); }   // coin: short B5 → long E6
     else if (kind === 'bad'){ tone(196, 0, .22, 'triangle', .22); tone(165, .12, .26, 'triangle', .2); }  // low "bom-bom"
-    else if (kind === 'mixed'){ tone(523, 0, .16); tone(659, .1, .2); }
-    else if (kind === 'win'){ [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .1, .28)); }
+    else if (kind === 'mixed'){ tone(988, 0, .07, 'square', .06); tone(1319, .07, .3, 'square', .06); }
+    else if (kind === 'win'){ [0, .12, .24].forEach(t => { tone(988, t, .06, 'square', .06); tone(1319, t + .06, .1, 'square', .06); }); tone(1568, .4, .5, 'square', .06); }
   } catch {}
 }
 function liveScore(box, good, n){
