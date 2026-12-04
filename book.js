@@ -926,9 +926,717 @@ const BOOK = {
    "title": "Company & Roles",
    "goals": "describing a company · explaining departments and roles · talking about current projects · giving a company tour · describing processes",
    "icon": "building",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p028.jpg",
+     "label": "p. 28 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 66.7,
+       "ex": "u3a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p029.jpg",
+     "label": "p. 29 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.7,
+       "audio": "3.1"
+      }
+     ]
+    },
+    {
+     "img": "pages/p030.jpg",
+     "label": "p. 30 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 53,
+       "ex": "u3a3"
+      },
+      {
+       "x": 96.4,
+       "y": 33.2,
+       "ex": "u3a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p031.jpg",
+     "label": "p. 31 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 46.8,
+       "ex": "u3a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p032.jpg",
+     "label": "p. 32 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 54.7,
+       "ex": "u3a9"
+      }
+     ]
+    },
+    {
+     "img": "pages/p033.jpg",
+     "label": "p. 33 · Functional language",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 34.6,
+       "ex": "u3a12"
+      },
+      {
+       "x": 96.4,
+       "y": 34.6,
+       "audio": "3.2"
+      },
+      {
+       "x": 96.4,
+       "y": 45.2,
+       "audio": "3.2"
+      }
+     ]
+    },
+    {
+     "img": "pages/p034.jpg",
+     "label": "p. 34 · Writing"
+    },
+    {
+     "img": "pages/p035.jpg",
+     "label": "p. 35 · Connected · Ep. 3",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 46.9,
+       "audio": "3.3"
+      },
+      {
+       "x": 3.6,
+       "y": 51.5,
+       "ex": "u3a20"
+      },
+      {
+       "x": 3.6,
+       "y": 56.9,
+       "audio": "3.3"
+      },
+      {
+       "x": 3.6,
+       "y": 61.5,
+       "ex": "u3a21"
+      },
+      {
+       "x": 96.4,
+       "y": 40.6,
+       "ex": "u3a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p036.jpg",
+     "label": "p. 36 · Real-world task"
+    },
+    {
+     "img": "pages/p037.jpg",
+     "label": "p. 37 · In a nutshell"
+    },
+    {
+     "img": "pages/p038.jpg",
+     "label": "p. 38 · Review 1 · Game"
+    },
+    {
+     "img": "pages/p039.jpg",
+     "label": "p. 39 · Review 1 · Skills",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 14.7,
+       "audio": "R1"
+      },
+      {
+       "x": 96.4,
+       "y": 19.3,
+       "ex": "r1a4"
+      },
+      {
+       "x": 96.4,
+       "y": 35.3,
+       "ex": "r1a5"
+      }
+     ]
+    },
+    {
+     "img": "pages/p040.jpg",
+     "label": "p. 40 · Review 1 · Mediation"
+    },
+    {
+     "img": "pages/p041.jpg",
+     "label": "p. 41 · Review 1 · Culture"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "3.1",
+     "title": "Who does what?",
+     "src": "",
+     "script": "ANA: Hi, I'm Ana Ribeiro, and I'm a production supervisor here at Verdeo. I check that every production line runs safely and on time, and I manage a team of twelve people. At the moment we're testing a new line for protein bars, so I'm spending a lot of time on the factory floor.\nRAFAEL: I'm Rafael Costa. I work in the finance department as a finance assistant. I prepare invoices, I pay our suppliers and I check the monthly figures. This month I'm helping with the budget for the Asia launch, so I'm working closely with the marketing team.\nHELENA: My name's Helena Duarte and I'm the HR manager. I'm responsible for recruitment and training. I usually interview candidates and I organise induction days for new staff. Right now we're hiring twenty new people for our second factory, so it's a very busy time!\nDIEGO: Hi, I'm Diego Alves, and I'm in logistics. I organise deliveries to supermarkets all over Brazil, and I deal with the transport and shipping companies. Currently, I'm planning our first exports to Korea with Nordhaven Shipping."
+    },
+    {
+     "id": "3.2",
+     "title": "Word stress in job titles",
+     "src": "",
+     "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · recepTIONist → reCEPtionist"
+    },
+    {
+     "id": "3.3",
+     "title": "Connected · Ep. 3: Welcome to Verdeo",
+     "src": "",
+     "script": "LEO: Hana, Tom – welcome to Verdeo! How was the flight?\nHANA: Long! But I'm very happy to be here.\nTOM: Me too. This building is amazing, Leo.\nLEO: Thanks. We moved here two years ago, when the company started growing really fast. Come on, let me show you around. This way, please.\nLEO: So, on your left you can see the marketing area. This is where the magic happens! The team is working on the campaign for Korea at the moment – they're designing the new packaging.\nHANA: How many people work in marketing?\nLEO: Twenty-two. Most of them are under thirty. … OK, through here is the lab. All our new flavours are tested here first – by our own team, before customers see them.\nTOM: Do you get to taste them?\nLEO: [laughs] Every Friday. It's the best part of my job. … And this is the canteen. Lunch is free for everyone – the CEO thinks it's important that people from different departments eat together.\nHANA: That's interesting. Candidates in Seoul always ask about the company culture. Can I take some photos for them?\nLEO: Of course – but not in the lab or in production, I'm afraid. Food safety rules.\nHANA: No problem.\nLEO: Finally, the warehouse. Tom, I'd like you to meet Diego. He's in charge of logistics.\nDIEGO: Hi Tom! Great to meet you in person at last.\nTOM: You too, Diego. I've got lots of questions about the shipment.\nDIEGO: And I've got lots of answers. Coffee first?\nLEO: Good idea. Hana, shall we go and meet Helena from HR? She's waiting for us upstairs.\nHANA: Perfect. Lead the way!"
+    },
+    {
+     "id": "R1",
+     "title": "Review 1 · A voicemail from HR",
+     "src": "",
+     "script": "HELENA: Hello, this is Helena Duarte from HR at Verdeo Snacks. I'm calling about your induction day. It's on Monday the third of June, and it starts at half past eight. Please go to reception on the ground floor and ask for me. Don't forget to bring your ID card and your bank details for the payroll. Your first meeting is with your new manager, Leo Martins, at ten o'clock. If you have any questions, just call me back on extension two-one-four. See you on Monday!"
+    }
+   ],
+   "exercises": {
+    "u3a1b": {
+     "title": "1b · Verdeo Snacks at a glance",
+     "note": "Use the fact box on page 28.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. The company was founded in ___.",
+       "answer": [
+        "2018"
+       ]
+      },
+      {
+       "q": "2. Number of employees: ___",
+       "answer": [
+        "240"
+       ]
+      },
+      {
+       "q": "3. It makes plant-based snack bars and ___.",
+       "answer": [
+        "crackers"
+       ]
+      },
+      {
+       "q": "4. Next step: a launch in ___.",
+       "answer": [
+        "south korea",
+        "korea"
+       ]
+      }
+     ]
+    },
+    "u3a3": {
+     "title": "3 · Which department?",
+     "note": "Write the department.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. A customer says a product tastes strange. → ___",
+       "answer": [
+        "customer service",
+        "quality"
+       ]
+      },
+      {
+       "q": "2. Your laptop doesn't work. → ___",
+       "answer": [
+        "it"
+       ]
+      },
+      {
+       "q": "3. You want to apply for a job. → ___",
+       "answer": [
+        "hr",
+        "human resources"
+       ]
+      },
+      {
+       "q": "4. An invoice hasn't been paid. → ___",
+       "answer": [
+        "finance"
+       ]
+      },
+      {
+       "q": "5. A delivery hasn't arrived. → ___",
+       "answer": [
+        "logistics"
+       ]
+      }
+     ]
+    },
+    "u3a4": {
+     "title": "4 · Who does what?",
+     "note": "report to · be in charge of · work closely with · be based in · look after · be responsible for",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Leo ___ the Commercial Director.",
+       "answer": [
+        "reports to"
+       ]
+      },
+      {
+       "q": "2. The Operations Director ___ production, logistics and quality.",
+       "answer": [
+        "is in charge of",
+        "is responsible for"
+       ]
+      },
+      {
+       "q": "3. The IT team ___ the company's computers and software.",
+       "answer": [
+        "looks after"
+       ]
+      },
+      {
+       "q": "4. Marketing ___ Sales on new campaigns.",
+       "answer": [
+        "works closely with"
+       ]
+      },
+      {
+       "q": "5. The head office ___ São Paulo.",
+       "answer": [
+        "is based in"
+       ]
+      },
+      {
+       "q": "6. The HR Manager ___ recruitment and training.",
+       "answer": [
+        "is responsible for",
+        "is in charge of"
+       ]
+      }
+     ]
+    },
+    "u3a7": {
+     "title": "7 · Present Simple or Continuous?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Diego ___ deliveries to supermarkets every day.",
+       "options": [
+        "organises",
+        "is organising"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "This week he ___ Tom Clarke from Nordhaven Shipping.",
+       "options": [
+        "meets",
+        "is meeting"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Verdeo ___ plant-based snacks.",
+       "options": [
+        "makes",
+        "is making"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "At the moment, the company ___ very fast.",
+       "options": [
+        "grows",
+        "is growing"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo ___ to Asia.",
+       "options": [
+        "doesn't usually travel",
+        "isn't usually travelling"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I ___ the Finance Director quite well.",
+       "options": [
+        "know",
+        "am knowing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sorry, Helena can't talk now. She ___ a candidate.",
+       "options": [
+        "interviews",
+        "is interviewing"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3a9": {
+     "title": "9 · How a Verdeo bar is made",
+     "note": "Write the number of each step (1–6).",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Ingredients are bought → step ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "Ingredients are checked → step ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "The mixture is pressed → step ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "Bars are baked → step ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "Bars are packed → step ___",
+       "answer": [
+        "5"
+       ]
+      },
+      {
+       "q": "Boxes are delivered → step ___",
+       "answer": [
+        "6"
+       ]
+      }
+     ]
+    },
+    "u3a12": {
+     "title": "12 · A company tour",
+     "note": "around · in charge of · left · meet · questions · way · where",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Let me show you ___.",
+       "answer": [
+        "around"
+       ]
+      },
+      {
+       "q": "This ___, please.",
+       "answer": [
+        "way"
+       ]
+      },
+      {
+       "q": "On your ___ you can see our marketing team.",
+       "answer": [
+        "left"
+       ]
+      },
+      {
+       "q": "This is ___ we plan all our campaigns.",
+       "answer": [
+        "where"
+       ]
+      },
+      {
+       "q": "I'd like you to ___ Rafael.",
+       "answer": [
+        "meet"
+       ]
+      },
+      {
+       "q": "He's ___ the Asia budget.",
+       "answer": [
+        "in charge of"
+       ]
+      },
+      {
+       "q": "Do you have any ___?",
+       "answer": [
+        "questions"
+       ]
+      }
+     ]
+    },
+    "u3a20": {
+     "title": "20 · The tour",
+     "note": "Number the places in the order they visit them (1–5).",
+     "type": "gap",
+     "audio": "3.3",
+     "items": [
+      {
+       "q": "reception → ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "the marketing area → ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "the lab → ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "the canteen → ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "the warehouse → ___",
+       "answer": [
+        "5"
+       ]
+      }
+     ]
+    },
+    "u3a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "audio": "3.3",
+     "items": [
+      {
+       "q": "Verdeo moved into this building two years ago.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The marketing team is designing the packaging for Korea.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "New flavours are tested by customers in the lab.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Hana wants to know about the company culture.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Helena is waiting for them in the canteen.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3a22": {
+     "title": "22 · What Leo says",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Let me ___ you around.",
+       "answer": [
+        "show"
+       ]
+      },
+      {
+       "q": "This is ___ the magic happens.",
+       "answer": [
+        "where"
+       ]
+      },
+      {
+       "q": "They're ___ on the campaign for Korea at the moment.",
+       "answer": [
+        "working"
+       ]
+      },
+      {
+       "q": "All our new flavours ___ here first.",
+       "answer": [
+        "are tested"
+       ]
+      },
+      {
+       "q": "I'd like you to ___ Diego.",
+       "answer": [
+        "meet"
+       ]
+      },
+      {
+       "q": "He's in ___ of logistics.",
+       "answer": [
+        "charge"
+       ]
+      }
+     ]
+    },
+    "r1a4": {
+     "title": "Review 1 · 4 · Induction day",
+     "note": "Listen to Helena's voicemail and complete the notes.",
+     "type": "gap",
+     "audio": "R1",
+     "items": [
+      {
+       "q": "Date: ___",
+       "answer": [
+        "monday 3 june",
+        "3 june",
+        "monday the third of june",
+        "3rd june",
+        "june 3",
+        "monday 3rd june"
+       ]
+      },
+      {
+       "q": "Start time: ___",
+       "answer": [
+        "830",
+        "8:30",
+        "half past eight",
+        "830 am",
+        "830am"
+       ]
+      },
+      {
+       "q": "Go to: ___",
+       "answer": [
+        "reception",
+        "reception on the ground floor"
+       ]
+      },
+      {
+       "q": "Bring: ___",
+       "answer": [
+        "id card and bank details",
+        "your id card and bank details",
+        "id and bank details",
+        "id card and bank details for the payroll"
+       ]
+      },
+      {
+       "q": "First meeting with: ___",
+       "answer": [
+        "leo martins",
+        "leo"
+       ]
+      }
+     ]
+    },
+    "r1a5": {
+     "title": "Review 1 · 5 · Language check",
+     "note": "Write the correct sentence. Punctuation doesn't matter.",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. I work here since 2019. → ___",
+       "answer": [
+        "i have worked here since 2019",
+        "i've worked here since 2019",
+        "i have been working here since 2019",
+        "i've been working here since 2019"
+       ]
+      },
+      {
+       "q": "2. Could you tell me where is the lab? → ___",
+       "answer": [
+        "could you tell me where the lab is"
+       ]
+      },
+      {
+       "q": "3. She is working in Finance for six years. → ___",
+       "answer": [
+        "she has worked in finance for six years",
+        "she's worked in finance for six years",
+        "she has been working in finance for six years",
+        "she's been working in finance for six years"
+       ]
+      },
+      {
+       "q": "4. Would you mind to call me back? → ___",
+       "answer": [
+        "would you mind calling me back"
+       ]
+      },
+      {
+       "q": "5. The bars are pack by machines. → ___",
+       "answer": [
+        "the bars are packed by machines"
+       ]
+      },
+      {
+       "q": "6. We are needing a new assistant. → ___",
+       "answer": [
+        "we need a new assistant"
+       ]
+      },
+      {
+       "q": "7. Do you know does Tom speak Portuguese? → ___",
+       "answer": [
+        "do you know if tom speaks portuguese",
+        "do you know whether tom speaks portuguese"
+       ]
+      },
+      {
+       "q": "8. Diego is responsible of logistics. → ___",
+       "answer": [
+        "diego is responsible for logistics"
+       ]
+      },
+      {
+       "q": "9. What do you do at the moment? → What ___ at the moment?",
+       "answer": [
+        "are you doing"
+       ]
+      },
+      {
+       "q": "10. What is your work? → What ___?",
+       "answer": [
+        "do you do"
+       ]
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u3.jpg"
   },
   {
    "short": "Unit 4",
@@ -1058,12 +1766,20 @@ const BOOK = {
      "label": "p. 144 · Grammar overview"
     },
     {
+     "img": "pages/p145.jpg",
+     "label": "p. 145 · Grammar overview"
+    },
+    {
      "img": "pages/p156.jpg",
      "label": "p. 156 · Audioscripts"
     },
     {
      "img": "pages/p157.jpg",
      "label": "p. 157 · Audioscripts"
+    },
+    {
+     "img": "pages/p158.jpg",
+     "label": "p. 158 · Audioscripts"
     }
    ],
    "tracks": [],
