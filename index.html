@@ -281,6 +281,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pop{top:calc(env(safe-area-inset-top) + 170px) !important}
 
 
+/* exercise switcher when a track has more than one exercise */
+.exchips{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.exchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.exchips button.on{background:#13223a;color:#fff;border-color:#13223a}
 /* inline listening player (inside the sheet) */
 .ipl{display:flex;align-items:center;gap:12px;background:#eef3f9;border:1px solid #cfdbea;border-radius:14px;padding:10px 14px 10px 10px;margin:6px 0 12px}
 :root[data-theme=dark] .ipl{background:#1f2a38;border-color:#2f3d50}
@@ -705,8 +709,8 @@ function setTool(t){
   toast({pen:'Pen: write on the page', hl:'Highlighter: mark the text', eraser:'Eraser: rub out marks', note:'Tap the page to add a note'}[V.tool] || 'Tools off');
 }
 function markPlaying(){ document.querySelectorAll('.hs.aud').forEach(b => b.classList.toggle('playing', +b.dataset.hp === current && !audio.paused)); syncInline(); }
-function openEx(id){
-  const ex = BOOK.units[V.k].exercises[id]; if (!ex) return; V.ex = id;
+function openEx(id, k = V.k){
+  const ex = BOOK.units[k] && BOOK.units[k].exercises[id]; if (!ex) return; V.ex = id; V.exK = k;
   const t = ex.audio ? flat.find(x => x.id === ex.audio) : null;
   const body = ex.type === 'quiz'
     ? ex.items.map(it => `<div class="q" data-a="${it.answer}"><p>${esc(it.q)}</p><div class="opts2">${it.options.map((o,j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')
@@ -866,11 +870,12 @@ document.addEventListener('click', e => {
     if (!t || !t.src){ toast('Audio coming soon'); return; }
     if (i !== current){ load(i, false); audio.play().catch(()=>{}); } else audio.paused ? audio.play().catch(()=>{}) : audio.pause();
     return; }
+  const tc = e.target.closest('[data-tex]');
+  if (tc){ openTrack(+tc.dataset.ti, tc.dataset.tex); return; }
   const pl = e.target.closest('[data-play]');
   if (pl){ const i = +pl.dataset.play; if (i < 0) return;
-    if (i === current && !audio.paused) audio.pause();
-    else if (!flat[i].src){ load(i, false); openSheet(); }
-    else { load(i, false); audio.play().catch(()=>{}); }
+    if (i !== current) load(i, false);
+    openTrack(i); if (flat[i].src && audio.paused) audio.play().catch(()=>{});
     $('audioPop').classList.remove('on'); return; }
   const exb = e.target.closest('[data-ex]');
   if (exb){ openEx(exb.dataset.ex); return; }
@@ -894,6 +899,25 @@ document.addEventListener('click', e => {
   if (!e.target.closest('.pop,#tocBtn')) { $('toc').classList.remove('on'); $('audioPop').classList.remove('on'); }
 });
 audio.addEventListener('play', markPlaying); audio.addEventListener('pause', markPlaying); audio.addEventListener('ended', markPlaying);
+/* every way of opening a track shows the same sheet: track + its interactive exercise(s) */
+function trackExercises(t){
+  const k = BOOK.units.indexOf(t.unit), u = t.unit, ids = [];
+  u.pages.forEach(p => (p.hotspots || []).forEach(h => {
+    const id = h.ex || h.lex; if (id && u.exercises[id] && u.exercises[id].audio === t.id && !ids.includes(id)) ids.push(id); }));
+  Object.keys(u.exercises).forEach(id => { if (u.exercises[id].audio === t.id && !ids.includes(id)) ids.push(id); });
+  return { k, ids };
+}
+function openTrack(i, exId){
+  const t = flat[i]; if (!t) return;
+  const { k, ids } = trackExercises(t);
+  if (!ids.length){ V.ex = null; $('exBody').innerHTML = `<h3>Track ${esc(t.id)}</h3><p class="exnote">${esc(t.unit.short)} · ${esc(t.title)}</p>${playerHTML(t)}`; $('exSheet').classList.add('on'); syncInline(); return; }
+  const cur = ids.includes(exId) ? exId : ids[0];
+  openEx(cur, k);
+  if (ids.length > 1){
+    const chips = `<div class="exchips">${ids.map(id => `<button class="${id === cur ? 'on' : ''}" data-tex="${esc(id)}" data-ti="${i}">${esc((x => /^\d/.test(x) ? 'Activity ' + x : x)(t.unit.exercises[id].title.split(' · ')[0]))}</button>`).join('')}</div>`;
+    document.querySelector('#exBody .ipl').insertAdjacentHTML('afterend', chips);
+  }
+}
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('v-unit').classList.contains('on') && $('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } }, 120); });
 $('zoomOut').onclick = () => setZoom(1);
 document.addEventListener('keydown', e => { if (!$('v-unit').classList.contains('on') || e.target.closest('input,textarea')) return;
@@ -944,7 +968,7 @@ document.addEventListener('click', e => {
   if (o){ const q = o.closest('.q'); if (q.dataset.done) return; q.dataset.done = 1;
     const a = +q.dataset.a; q.querySelectorAll('.opt').forEach((b,i) => { if (i === a) b.classList.add('ok'); });
     if (+o.dataset.o !== a) o.classList.add('bad');
-    const box = o.closest('#exBody'); if (box && V.ex && [...box.querySelectorAll('.q')].every(x => x.dataset.done)) markEx(V.k, V.ex);
+    const box = o.closest('#exBody'); if (box && V.ex && [...box.querySelectorAll('.q')].every(x => x.dataset.done)) markEx(V.exK ?? V.k, V.ex);
     return; }
   const c = e.target.closest('.check');
   if (c){ const ex = c.closest('.ex'); let ok = 0, n = 0;
@@ -954,7 +978,7 @@ document.addEventListener('click', e => {
       inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
       g.querySelector('.sol').textContent = good ? '✓' : '→ ' + ans[0]; });
     ex.querySelector('.score').textContent = ok + ' / ' + n + ' correct';
-    if (c.closest('#exBody') && V.ex) markEx(V.k, V.ex); }
+    if (c.closest('#exBody') && V.ex) markEx(V.exK ?? V.k, V.ex); }
 });
 
 function load(i, play){
@@ -977,7 +1001,7 @@ function sync(){
   $('miniPP').innerHTML = ic; $('bigPP').innerHTML = ic;
   $('miniPP').setAttribute('aria-label', audio.paused ? 'Play' : 'Pause');
 }
-function toggle(){ if (!audio.src) { openSheet(); return; } audio.paused ? audio.play().catch(()=>{}) : audio.pause(); }
+function toggle(){ if (!audio.src) { toast('Audio coming soon'); return; } audio.paused ? audio.play().catch(()=>{}) : audio.pause(); }
 $('miniPP').onclick = toggle; $('bigPP').onclick = toggle;
 audio.addEventListener('play', sync); audio.addEventListener('pause', sync);
 audio.addEventListener('timeupdate', () => {
@@ -1002,7 +1026,7 @@ document.querySelectorAll('#speeds [data-r]').forEach(b => b.onclick = () => {
   document.querySelectorAll('#speeds [data-r]').forEach(x => x.classList.toggle('on', x===b));
 });
 $('loop').onclick = () => { audio.loop = !audio.loop; $('loop').classList.toggle('on', audio.loop); };
-function openSheet(){ $('sheet').classList.add('on'); }
+function openSheet(){ if (current >= 0) openTrack(current); }
 $('miniOpen').onclick = openSheet;
 $('close').onclick = () => $('sheet').classList.remove('on');
 $('coverImg').src = BOOK.coverSmall || BOOK.cover;
