@@ -34,7 +34,8 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 63.6,
-       "audio": "1.1"
+       "audio": "1.1",
+       "lex": "u1L2a"
       }
      ]
     },
@@ -93,12 +94,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 41.1,
-       "audio": "1.3"
+       "audio": "1.3",
+       "lex": "u1L14"
       },
       {
        "x": 96.4,
        "y": 55.3,
-       "audio": "1.3"
+       "audio": "1.3",
+       "lex": "u1L15"
       }
      ]
     },
@@ -123,7 +126,8 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 65.6,
-       "audio": "1.4"
+       "audio": "1.4",
+       "lex": "u1L22"
       }
      ]
     },
@@ -455,6 +459,219 @@ const BOOK = {
       }
      ],
      "audio": "1.4"
+    },
+    "u1L2a": {
+     "title": "2a · The welcome session",
+     "note": "Listen to the four people and choose the correct answer.",
+     "type": "quiz",
+     "audio": "1.1",
+     "items": [
+      {
+       "q": "Who is an accountant?",
+       "options": [
+        "Rania",
+        "Lucas",
+        "Mei",
+        "David"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Who works for an airline?",
+       "options": [
+        "Rania",
+        "Lucas",
+        "Mei",
+        "David"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Who is a product designer?",
+       "options": [
+        "Rania",
+        "Lucas",
+        "Mei",
+        "David"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Who is responsible for training?",
+       "options": [
+        "Rania",
+        "Lucas",
+        "Mei",
+        "David"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Where is Mei's company?",
+       "options": [
+        "Cairo",
+        "Lisbon",
+        "Taipei",
+        "Prague"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Why is Rania a bit nervous?",
+       "options": [
+        "It's her first conference abroad",
+        "She has to give a talk",
+        "She doesn't know anyone"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u1L14": {
+     "title": "14 · Sentence stress",
+     "note": "Listen. Which word is stressed?",
+     "type": "quiz",
+     "audio": "1.3",
+     "items": [
+      {
+       "q": "Nice to meet you.",
+       "options": [
+        "Nice",
+        "meet",
+        "you"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What do you do?",
+       "options": [
+        "What",
+        "you",
+        "do"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Have you got a card?",
+       "options": [
+        "Have",
+        "got",
+        "card"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "It's been a pleasure.",
+       "options": [
+        "It's",
+        "been",
+        "pleasure"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    "u1L15": {
+     "title": "15 · Up or down?",
+     "note": "Listen. Does the voice go up ↗ or down ↘ at the end?",
+     "type": "quiz",
+     "audio": "1.3",
+     "items": [
+      {
+       "q": "What brings you here?",
+       "options": [
+        "↗ up",
+        "↘ down"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Have you been to this event before?",
+       "options": [
+        "↗ up",
+        "↘ down"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How long have you worked there?",
+       "options": [
+        "↗ up",
+        "↘ down"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Oh, really?",
+       "options": [
+        "↗ up",
+        "↘ down"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u1L22": {
+     "title": "22 · Leo, Hana and Tom",
+     "note": "Listen again and choose the correct answer.",
+     "type": "quiz",
+     "audio": "1.4",
+     "items": [
+      {
+       "q": "Leo's job:",
+       "options": [
+        "marketing manager",
+        "talent consultant",
+        "finance analyst"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo's company makes …",
+       "options": [
+        "software",
+        "plant-based snacks",
+        "ships"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Hana helps tech companies in Seoul to …",
+       "options": [
+        "sell abroad",
+        "recruit people from abroad",
+        "open new offices"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tom works in finance for …",
+       "options": [
+        "a bank in London",
+        "a shipping company in Rotterdam",
+        "a start-up in Seoul"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Before his current job, Tom worked …",
+       "options": [
+        "for a bank in London",
+        "in Asia",
+        "in marketing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "For Hana, the hardest part of her job is …",
+       "options": [
+        "the salaries",
+        "communication",
+        "travelling"
+       ],
+       "answer": 1
+      }
+     ]
     }
    },
    "card": "pages/card-u1.jpg"
@@ -483,7 +700,8 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 63.6,
-       "audio": "2.1"
+       "audio": "2.1",
+       "lex": "u2L2a"
       }
      ]
     },
@@ -542,12 +760,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 33.2,
-       "audio": "2.3"
+       "audio": "2.3",
+       "lex": "u2L13"
       },
       {
        "x": 96.4,
        "y": 50.4,
-       "audio": "2.3"
+       "audio": "2.3",
+       "lex": "u2L13"
       }
      ]
     },
@@ -572,7 +792,8 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 55.9,
-       "audio": "2.4"
+       "audio": "2.4",
+       "lex": "u2L21"
       },
       {
        "x": 96.4,
@@ -917,6 +1138,152 @@ const BOOK = {
        ]
       }
      ]
+    },
+    "u2L2a": {
+     "title": "2a · Tom's voicemail",
+     "note": "Listen and choose the correct answer.",
+     "type": "quiz",
+     "audio": "2.1",
+     "items": [
+      {
+       "q": "Tom is calling about …",
+       "options": [
+        "a problem with an invoice",
+        "Leo's launch in Asia",
+        "a meeting in Rotterdam"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "His sales team wants to send Leo …",
+       "options": [
+        "a contract",
+        "a quote for shipping to Busan",
+        "a list of customers"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tom needs to know …",
+       "options": [
+        "the price of the snacks",
+        "how many containers and when",
+        "the address in Busan"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo should answer by …",
+       "options": [
+        "Tuesday",
+        "Thursday",
+        "Friday"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tom's number ends in …",
+       "options": [
+        "0147",
+        "0174",
+        "1047"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u2L13": {
+     "title": "13–14 · Polite intonation",
+     "note": "Listen. Which version sounds friendly?",
+     "type": "quiz",
+     "audio": "2.3",
+     "items": [
+      {
+       "q": "1. Could you send me the file?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "2. Would you mind waiting a moment?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3. Sorry, could you repeat that?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "4. Thanks so much!",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "A friendly voice …",
+       "options": [
+        "stays flat",
+        "goes up and down more",
+        "is very fast"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u2L21": {
+     "title": "21 · Hana's notes",
+     "note": "Listen again and choose the correct answer.",
+     "type": "quiz",
+     "audio": "2.4",
+     "items": [
+      {
+       "q": "Job:",
+       "options": [
+        "sales assistant",
+        "marketing assistant",
+        "HR consultant"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo sends the job description on …",
+       "options": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Office or home?",
+       "options": [
+        "only from home",
+        "probably three days in the office",
+        "every day in the office"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Next call:",
+       "options": [
+        "tomorrow",
+        "next Friday, same time",
+        "in two weeks"
+       ],
+       "answer": 1
+      }
+     ]
     }
    },
    "card": "pages/card-u2.jpg"
@@ -945,7 +1312,8 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 63.7,
-       "audio": "3.1"
+       "audio": "3.1",
+       "lex": "u3L2a"
       }
      ]
     },
@@ -999,12 +1367,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 34.6,
-       "audio": "3.2"
+       "audio": "3.2",
+       "lex": "u3L14"
       },
       {
        "x": 96.4,
        "y": 45.2,
-       "audio": "3.2"
+       "audio": "3.2",
+       "lex": "u3L15"
       }
      ]
     },
@@ -1632,6 +2002,217 @@ const BOOK = {
        "answer": [
         "do you do"
        ]
+      }
+     ]
+    },
+    "u3L2a": {
+     "title": "2a · Who does what?",
+     "note": "Listen to the four Verdeo employees and choose the correct answer.",
+     "type": "quiz",
+     "audio": "3.1",
+     "items": [
+      {
+       "q": "At the moment, Ana's team is …",
+       "options": [
+        "testing a new line for protein bars",
+        "moving to a new factory",
+        "hiring new staff"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rafael usually …",
+       "options": [
+        "organises deliveries",
+        "prepares invoices and checks the figures",
+        "interviews candidates"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "This month Rafael is …",
+       "options": [
+        "on holiday",
+        "helping with the budget for the Asia launch",
+        "working in Korea"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Helena usually …",
+       "options": [
+        "interviews candidates and organises induction days",
+        "checks the production lines",
+        "pays suppliers"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Right now Helena is …",
+       "options": [
+        "hiring twenty people for the second factory",
+        "training managers",
+        "writing job descriptions"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Currently, Diego is …",
+       "options": [
+        "delivering to supermarkets",
+        "planning the first exports to Korea",
+        "visiting Rotterdam"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3L14": {
+     "title": "14 · Word stress in job titles",
+     "note": "Listen. Which syllable is stressed?",
+     "type": "quiz",
+     "audio": "3.2",
+     "items": [
+      {
+       "q": "manager",
+       "options": [
+        "MAnager",
+        "maNAger",
+        "manaGER"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "director",
+       "options": [
+        "DIrector",
+        "diRECtor",
+        "direcTOR"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "accountant",
+       "options": [
+        "ACcountant",
+        "acCOUNtant",
+        "accounTANT"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "engineer",
+       "options": [
+        "ENgineer",
+        "enGIneer",
+        "engiNEER"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "analyst",
+       "options": [
+        "ANalyst",
+        "aNAlyst",
+        "anaLYST"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "assistant",
+       "options": [
+        "ASsistant",
+        "asSIStant",
+        "assisTANT"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "supervisor",
+       "options": [
+        "SUpervisor",
+        "suPERvisor",
+        "superVIsor"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "receptionist",
+       "options": [
+        "REceptionist",
+        "reCEPtionist",
+        "recepTIOnist"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u3L15": {
+     "title": "15 · Stress patterns",
+     "note": "Choose the correct pattern for each job title.",
+     "type": "quiz",
+     "audio": "3.2",
+     "items": [
+      {
+       "q": "manager",
+       "options": [
+        "Ooo",
+        "oOo",
+        "ooO"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "director",
+       "options": [
+        "Ooo",
+        "oOo",
+        "ooO"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "engineer",
+       "options": [
+        "Ooo",
+        "oOo",
+        "ooO"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "analyst",
+       "options": [
+        "Ooo",
+        "oOo",
+        "ooO"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "assistant",
+       "options": [
+        "Ooo",
+        "oOo",
+        "ooO"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "supervisor",
+       "options": [
+        "Oooo",
+        "oOoo"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "receptionist",
+       "options": [
+        "Oooo",
+        "oOoo"
+       ],
+       "answer": 1
       }
      ]
     }
