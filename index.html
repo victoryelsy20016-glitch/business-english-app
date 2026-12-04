@@ -877,10 +877,15 @@ function bindViewer(){
   /* gestures: two fingers = zoom + move, one finger = move the page when zoomed, double tap = zoom in/out,
      at normal size one finger turns the page (curl, below) */
   const pts = new Map(); let pin = null, pan = null, tap = null, lastTap = null;
+  /* forget any half-finished gesture (e.g. a finger that went up over the exercise sheet) */
+  V.resetGestures = () => { pts.clear(); pin = pan = tap = null; g = null;
+    if (C.on){ C.on = false; C.ov?.remove(); } if (!document.querySelector('#pagewrap .curl')) V.anim = false; };
+  window.addEventListener('pointerup', e => pts.delete(e.pointerId)); window.addEventListener('pointercancel', e => pts.delete(e.pointerId));
   const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   const skip = e => e.target.closest('button,a,input,textarea,.note');
   st.addEventListener('pointerdown', e => {
     if (skip(e) || e.button > 0) return;
+    if (e.isPrimary && pts.size) { pts.clear(); pin = pan = null; }   // a new first finger = a new gesture
     cancelAnimationFrame(animT.r);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { st.setPointerCapture(e.pointerId); } catch {}
@@ -1116,6 +1121,11 @@ function openTrack(i, exId){
     document.querySelector('#exBody .ipl').insertAdjacentHTML('afterend', chips);
   }
 }
+new MutationObserver(() => {
+  const open = $('exSheet').classList.contains('on');
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (!open && $('v-unit').classList.contains('on') && $('pagewrap')){ V.resetGestures && V.resetGestures(); window.scrollTo(0, 0); fit(); }
+}).observe($('exSheet'), { attributes: true, attributeFilter: ['class'] });
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('v-unit').classList.contains('on') && $('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } }, 120); });
 $('zoomOut').onclick = () => setZoom(1);
 document.addEventListener('keydown', e => { if (!$('v-unit').classList.contains('on') || e.target.closest('input,textarea')) return;
