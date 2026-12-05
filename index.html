@@ -247,11 +247,16 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wimg{position:relative;aspect-ratio:4/3;background:var(--brand);overflow:hidden}
 .wimg img{width:100%;height:100%;object-fit:cover;display:block}
 .wimg .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(140deg,#1f3a5c,#13223a);color:#fff}
-.wimg .ph b{font-size:44px;line-height:1;color:var(--accent)}
+.wimg .ph b{font-size:72px;line-height:1;color:var(--accent);font-family:Montserrat,Inter,sans-serif;font-weight:800}
 .wimg .ph span{font-size:12px;opacity:.75;margin-top:4px}
 .ribbon{position:absolute;top:0;right:0;width:64px;height:64px;overflow:hidden}
 .ribbon span{position:absolute;top:13px;right:-22px;transform:rotate(45deg);background:var(--accent);color:#13223a;font-weight:800;font-size:12px;width:92px;text-align:center;padding:2px 0;font-style:italic}
 .done .wimg img{filter:brightness(.55)}
+.unum{position:absolute;left:10px;bottom:6px;font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:64px;line-height:1;color:#fff;letter-spacing:-2px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.wbody small.ul{font-size:13px;letter-spacing:.04em}.wbody small.ul b{font-size:20px;color:var(--accent)}
+.wstat.start{background:#7f8ea3}
+.wstat.done{background:#2e8b57;display:flex;align-items:center;justify-content:center;gap:6px}.wstat.done svg{width:16px;height:16px}
+.done .wimg img{filter:none}
 .doneov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:.08em;font-size:14px;gap:4px}
 .doneov svg{width:30px;height:30px}
 .wstat{position:relative;height:28px;background:var(--teal);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-align:center;line-height:28px;overflow:hidden}
@@ -306,6 +311,19 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .retry{border:none;background:#e8a038;color:#13223a;font-weight:800;border-radius:999px;padding:11px 16px;cursor:pointer;flex:none}
 #sfxBtn{position:absolute;right:52px;top:8px;color:var(--ink)}
 #sfxBtn .x{display:none}#sfxBtn.off .x{display:inline}#sfxBtn.off .w{display:none}
+/* settings */
+#setBtn{margin-left:auto}#setBtn+#themeBtn{margin-left:0}
+.setsheet{position:fixed;inset:0;z-index:13;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
+.setsheet.on{display:flex}
+.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.sethd{display:flex;align-items:center;justify-content:space-between}.sethd h3{margin:0;font-size:20px}
+.setsec{font-weight:800;color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 4px}
+.setnote{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
+.setrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.setrow span{flex:1;font-size:15px}.setrow small{display:block;color:var(--muted);font-size:13px}
+.setrow button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-width:84px}
+.setrow button.ask{background:#c0392b;color:#fff;border-color:#c0392b}
+.setrow.all span{font-weight:800}
 /* celebrations */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
 #congrats{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);z-index:31;pointer-events:none;opacity:0;
@@ -387,6 +405,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <div class="top">
   <div class="logo"><img src="icons/logo-mark.png" alt="Business English in Practice logo" width="40" height="40"></div>
   <div class="brand"><strong>Business English</strong><span>in Practice · B1–B2</span></div>
+  <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
 </div>
 
@@ -461,6 +480,12 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <div id="congrats" aria-live="polite">Congratulations!</div>
 <div id="unitDone" role="dialog" aria-label="Unit completed"></div>
 <button class="zoomx" id="zoomOut" aria-label="Fit page to screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg>Fit page</button>
+<div class="setsheet" id="setSheet" role="dialog" aria-label="Settings"><div class="setin">
+  <div class="sethd"><h3>Settings</h3><button class="iconbtn" data-setclose="1" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="setsec">Reset progress</div>
+  <p class="setnote">Clears completed exercises, the last page you read and the self-assessment for that unit. Notes and drawings on the pages stay.</p>
+  <div id="setList"></div>
+</div></div>
 <div class="exsheet" id="exSheet" role="dialog" aria-label="Interactive exercise"><div class="exin">
   <button class="iconbtn" id="sfxBtn" aria-label="Sounds on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
   <button class="iconbtn" id="exClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -520,11 +545,11 @@ function trackRow(t){
 let PROG = store.get('prog', {});
 const saveProg = () => store.set('prog', PROG);
 const pk = k => PROG[k] || (PROG[k] = { seen: [], ex: [] });
+function exCount(k){ const u = BOOK.units[k], all = Object.keys(u.exercises || {}), p = PROG[k];
+  return { done: p ? all.filter(id => p.ex.includes(id)).length : 0, total: all.length }; }
 function progress(k){
-  const u = BOOK.units[k]; if (!u.pages.length) return 0;
-  const p = PROG[k]; if (!p) return 0;
-  const tot = u.pages.length + Object.keys(u.exercises).length;
-  return Math.min(100, Math.round((p.seen.length + p.ex.length) / tot * 100));
+  const u = BOOK.units[k]; if (!u.pages.length || u.kind) return 0;
+  const c = exCount(k); return c.total ? Math.round(c.done / c.total * 100) : 0;
 }
 function markSeen(k, i){ const p = pk(k); if (!p.seen.includes(i)) { p.seen.push(i); saveProg(); } }
 function markEx(k, id){ const p = pk(k); if (!p.ex.includes(id)) { p.ex.push(id); saveProg(); toast('Exercise completed ✓');
@@ -563,20 +588,18 @@ function celebrate(){
 const RESET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
 function wcard(k, wide){
-  const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), opened = !!PROG[k];
-  const st = !ready ? 'soon' : pr >= 100 ? 'done' : pr > 0 ? 'prog' : 'pending';
+  const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), c = exCount(k), isUnit = !u.kind;
+  const st = !ready ? 'soon' : pr >= 100 ? 'done' : c.done > 0 ? 'prog' : 'start';
   const img = u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">`
     : u.kind ? `<img src="${esc(BOOK.coverSmall)}" alt="" loading="lazy" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
-  const band = { soon: 'COMING SOON', pending: 'PENDING', done: 'COMPLETED', prog: `<i style="width:${pr}%"></i><span>IN PROGRESS ${pr}%</span>` }[st];
-  const label = !ready ? 'Coming soon' : st === 'prog' ? 'Continue' : st === 'done' ? 'Review' : 'Open';
-  const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(label + ': ' + u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
-  return `<${tag} class="wcard ${st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
-    <div class="wimg">${img}${ready && !opened && !u.kind ? '<div class="ribbon"><span>new</span></div>' : ''}${st === 'done' ? `<div class="doneov">${CHECK}COMPLETED</div>` : ''}</div>
-    <div class="wstat ${st}">${band}</div>
-    <div class="wbody"><small>${esc(u.short)}</small><b>${esc(u.title)}</b>
-      <div class="wfoot"><span class="wmeta">${ready ? `${u.pages.length} pages${u.kind ? '' : ' · ' + Object.keys(u.exercises || {}).length + ' exercises'}` : 'Coming soon'}</span>
-      ${ready && opened && !u.kind ? `<button class="reset" data-reset="${k}" aria-label="Reset progress">${RESET}</button>` : ''}
+  const band = { soon: 'COMING SOON', start: 'NOT STARTED', done: `${CHECK}COMPLETED`, prog: `<i style="width:${pr}%"></i><span>IN PROGRESS · ${c.done} / ${c.total}</span>` }[st];
+  const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
+  return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
+    <div class="wimg">${img}${isUnit && u.card ? `<span class="unum" aria-hidden="true">${k + 1}</span>` : ''}</div>
+    ${isUnit ? `<div class="wstat ${st}">${band}</div>` : ''}
+    <div class="wbody">${isUnit ? `<small class="ul">Unit <b>${k + 1}</b></small>` : `<small>${esc(u.short)}</small>`}<b class="wt">${esc(u.title)}</b>
+      <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>
       ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
 }
 function renderGrid(){
@@ -610,7 +633,7 @@ function spreadOf(i){
 const visible = () => (V.slots || [V.page]).filter(x => x != null);
 
 function openBook(k){
-  const startEnd = V.startAtEnd; V.startAtEnd = false;
+  const start = V.startAt; V.startAt = null;
   if (V.k !== k || !$('pagewrap')) {
     V.k = k; V.ann = store.get(annKey(), {}); V.zoom = 1; V.tx = V.ty = 0; V.slots = null; $('zoomOut').classList.remove('on');
     $('unitBody').innerHTML = `
@@ -626,7 +649,7 @@ function openBook(k){
     bindViewer();
   }
   V.zoom = 1; V.tx = V.ty = 0;
-  showPage(startEnd ? BOOK.units[k].pages.length - 1 : 0);
+  showPage(start === 'end' ? BOOK.units[k].pages.length - 1 : start === 'first' ? 0 : store.get('page-unit-' + (k + 1), 0));
 }
 /* the exercise that belongs to an audio button: same track, just below it on the same page */
 function linkedEx(u, pg, h){
@@ -727,7 +750,7 @@ function turn(d){
   const vis = visible(), n = d > 0 ? vis[vis.length-1] + 1 : vis[0] - 1;
   if (n < 0 || n >= BOOK.units[V.k].pages.length){            // past the end of this unit → the next (or previous) one
     const k = nextUnit(d); if (k < 0) return;
-    V.startAtEnd = d < 0; toast(BOOK.units[k].short + ' · ' + BOOK.units[k].title); location.hash = '#unit-' + (k + 1); return; }
+    V.startAt = d < 0 ? 'end' : 'first'; toast(BOOK.units[k].short + ' · ' + BOOK.units[k].title); location.hash = '#unit-' + (k + 1); return; }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !curlStart(d > 0, false)) { showPage(n); return; }
   curlFinish(true, true);
 }
@@ -1010,6 +1033,13 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-ud]') || e.target.id === 'unitDone'){ $('unitDone').classList.remove('on'); return; }
   const en = e.target.closest('[data-exnav]');
   if (en){ goEx(+en.dataset.exnav, +en.dataset.k); return; }
+  if (e.target.closest('#setBtn')){ openSettings(); return; }
+  if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
+  const rb = e.target.closest('[data-rst]');
+  if (rb){ if (!rb.classList.contains('ask')){ rb.classList.add('ask'); rb.textContent = 'Sure?'; setTimeout(() => { if (rb.isConnected && rb.classList.contains('ask')){ rb.classList.remove('ask'); rb.textContent = rb.dataset.rst === 'all' ? 'Reset all' : 'Reset'; } }, 3000); return; }
+    const all = rb.dataset.rst === 'all';
+    (all ? BOOK.units.map((u, k) => k) : [+rb.dataset.rst]).forEach(resetUnit); saveProg(); renderGrid(); openSettings();
+    toast(all ? 'All progress reset' : BOOK.units[+rb.dataset.rst].short + ' progress reset'); return; }
   if (e.target.closest('[data-retry]')){ retryEx(); return; }
   if (e.target.closest('#sfxBtn')){ SFX = !SFX; store.set('sfx', SFX); e.target.closest('#sfxBtn').classList.toggle('off', !SFX); toast(SFX ? 'Sounds on' : 'Sounds off'); if (SFX) sfx('ok'); return; }
   const cd = e.target.closest('[data-cd]');
@@ -1112,6 +1142,18 @@ function cdSummary(){
     ? `<b>Your progress</b><span>Confidently: ${c[2]} · With help: ${c[1]} · Not yet: ${c[0]}</span>${c[0] ? '<em>Go back to the pages of the things marked “Not yet” and try their exercises again.</em>' : '<em>Great work on this unit!</em>'}`
     : `<span>${done} of ${ex.items.length} answered</span>`;
   if (done === ex.items.length) markEx(k, V.ex);
+}
+/* settings: reset progress per unit or for the whole book */
+function openSettings(){
+  const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind && BOOK.units[k].pages.length);
+  $('setList').innerHTML = units.map(k => { const c = exCount(k);
+    return `<div class="setrow"><span>${esc(BOOK.units[k].short)} · ${esc(BOOK.units[k].title)}<small>${c.done} / ${c.total} exercises done</small></span><button data-rst="${k}">Reset</button></div>`; }).join('')
+    + `<div class="setrow all"><span>Whole book</span><button data-rst="all">Reset all</button></div>`;
+  $('setSheet').classList.add('on');
+}
+function resetUnit(k){
+  delete PROG[k]; store.set('page-unit-' + (k + 1), 0);
+  Object.keys(BOOK.units[k].exercises || {}).forEach(id => { try { localStorage.removeItem('cando-' + id); } catch {} });
 }
 /* every way of opening a track shows the same sheet: track + its interactive exercise(s) */
 function trackExercises(t){
