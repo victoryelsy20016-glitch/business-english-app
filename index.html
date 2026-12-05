@@ -603,13 +603,22 @@ function wcard(k, wide){
       <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>
       ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
 }
+/* every card the same height as the tallest one, whatever section it is in */
+function equalCards(){
+  ['homeGrid', 'bookGrid'].forEach(id => { const g = $(id); if (!g || !g.offsetParent) return;
+    const cs = [...g.querySelectorAll('.wcard')]; cs.forEach(c => c.style.minHeight = '');
+    const h = Math.max(...cs.map(c => c.offsetHeight)); cs.forEach(c => c.style.minHeight = h + 'px'); });
+}
+addEventListener('resize', () => requestAnimationFrame(equalCards));
+addEventListener('hashchange', () => setTimeout(equalCards, 60));
+document.fonts && document.fonts.ready.then(equalCards);
 function renderGrid(){
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind);
   const intro = BOOK.units.findIndex(u => u.kind === 'intro'), extras = BOOK.units.findIndex(u => u.kind === 'extras');
   const html = `<div class="gsec">Start here</div><div class="wgrid">${wcard(intro)}</div>
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
     <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
-  $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html;
+  $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
   const last = store.get('lastUnit', null);
   if (last != null && BOOK.units[last]) { $('contBtn').textContent = (progress(last) > 0 && progress(last) < 100 ? 'Continue ' : 'Open ') + BOOK.units[last].short; $('contBtn').href = '#unit-' + (last + 1); }
 }
