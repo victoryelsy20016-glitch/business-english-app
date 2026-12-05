@@ -19,7 +19,7 @@
 :root{--brand:#13223a;--brand2:#1f3a5c;--accent:#e8a038;--teal:#1ea898;--bg:#f4f6f9;--card:#fff;--ink:#16202e;--muted:#5d6b7e;--line:#dde3ea;--soft:#e8eef6}
 :root[data-theme=dark]{color-scheme:dark;--bg:#10151c;--card:#18202b;--ink:#eef2f6;--muted:#9aa8b8;--line:#2a3442;--soft:#1f2a38}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overscroll-behavior-y:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:12px}
@@ -221,7 +221,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 @keyframes pulse{50%{box-shadow:0 0 0 calc(8px / var(--s,1)) rgba(30,168,152,.25)}}
 .exsheet{position:fixed;inset:0;z-index:12;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
 .exsheet.on{display:flex}
-.exin{background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));position:relative}
+.exin{overscroll-behavior:contain;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));position:relative}
 .exin #exClose{position:absolute;right:8px;top:8px;color:var(--ink)}
 .exin h3{margin:6px 92px 6px 0;font-size:19px}
 .exnote{color:var(--muted);font-size:14.5px;margin:0 0 14px}
@@ -420,6 +420,7 @@ body.tmode.inunit .tfab{display:flex}
 @keyframes twfade{from{opacity:0}}@keyframes twup{from{transform:translateY(30px) scale(.96);opacity:0}}
 
 .setrow.tch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.showans.shown{background:#13223a;color:#fff;border-style:solid;border-color:#13223a}
 .showans{display:block;margin:14px auto 0;border:1px dashed #b8741a;background:#fffaf1;color:#8a5a12;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
 .wstat.info.tch{background:#e8a038;color:#13223a}
 /* welcome screen: full screen, every time the course is opened */
@@ -1050,7 +1051,7 @@ function openEx(id, k = V.k){
   $('exSheet').querySelector('.exin').classList.remove('tview');
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
     ${t ? playerHTML(t) : ''}
-    <div class="ex">${body}</div>${isTeacher() && ex.type !== 'cando' ? '<button class="showans">Show answers</button>' : ''}${navHTML(id, k)}`;
+    <div class="ex">${body}</div>${isTeacher() && ex.type !== 'cando' ? '<button class="showans"><span>Show answers</span></button>' : ''}${navHTML(id, k)}`;
   $('exSheet').classList.add('on'); syncInline(); if (ex.type === 'cando') cdSummary();
 }
 /* all interactive exercises of a unit in book order (page by page, left column then right) */
@@ -1556,9 +1557,13 @@ document.addEventListener('click', e => {
   const j = e.target.closest('[data-jump]');
   if (j){ e.preventDefault(); $(j.dataset.jump).scrollIntoView({behavior:'smooth', block:'start'}); return; }
   if (e.target.closest('.showans')){
+    const sb = e.target.closest('.showans');
+    if (sb.classList.contains('shown')){   // hide again: the exercise goes back to blank, at the same scroll position
+      const inn = $('exSheet').querySelector('.exin'), y = inn.scrollTop; openEx(V.ex, V.exK); requestAnimationFrame(() => { inn.scrollTop = y; }); return;
+    }
     document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.querySelectorAll('.opt').forEach((b, j) => b.classList.toggle('ok', j === a)); });
     document.querySelectorAll('#exBody .gapq').forEach(g => { const a = g.dataset.a.split('|')[0]; g.querySelector('input').value = a; g.querySelector('.sol').textContent = '✓'; });
-    e.target.closest('.showans').textContent = 'Answers shown'; return;
+    sb.classList.add('shown'); sb.innerHTML = '<span>Hide answers</span>'; return;
   }
   const o = e.target.closest('.opt');
   if (o){ const q = o.closest('.q'); if (q.dataset.done) return; q.dataset.done = 1;
