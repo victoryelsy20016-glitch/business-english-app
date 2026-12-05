@@ -121,12 +121,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .model b{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
 .audiob{margin:0 0 12px}.audiob p{font-size:14.5px;color:var(--muted);margin:0 0 6px}
 .ex{margin:0 0 14px}.ex h4{margin:0 0 10px;font-size:15px}
-.q{margin:0 0 12px}.q p{margin:0 0 6px}
+.q{margin:0 0 18px}.q p{margin:0 0 8px;font-weight:700;color:var(--brand)}
+:root[data-theme=dark] .q p,:root[data-theme=dark] .cdq p{color:#e6eef8}
 .opts2{display:flex;flex-wrap:wrap;gap:6px}
 .opt{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14.5px;min-height:40px;text-align:left}
 .opt.ok{background:#e3f4e8;border-color:#2e8b57;color:#1d5e3a}
 .opt.bad{background:#fbe5e1;border-color:#c0392b;color:#8a2a1f}
-.gapq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.gapq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-weight:600}
 .gapq input{width:88px;font-size:16px;padding:6px 8px;border:none;border-bottom:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px 6px 0 0}
 .gapq input.ok{border-color:#2e8b57}.gapq input.bad{border-color:#c0392b}
 .gapq .sol{font-size:13px;color:var(--muted)}
@@ -322,7 +323,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .ud b{display:block;font-size:22px;margin-bottom:6px}.ud span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
 .ud button{margin-top:16px;border:none;background:#13223a;color:#fff;font-weight:800;border-radius:999px;padding:11px 26px;font-size:15px;cursor:pointer}
 /* can-do checklist */
-.cdq{margin:0 0 14px}.cdq p{margin:0 0 8px;font-size:16px}
+.cdq{margin:0 0 18px}.cdq p{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--brand)}
 .cdo{display:flex;gap:8px;flex-wrap:wrap}
 .cdo button{flex:1;min-width:92px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 8px;font-weight:700;font-size:14px;cursor:pointer}
 .cdo button:nth-child(1).on{background:#fdecea;border-color:#d9534f;color:#a12c28}
