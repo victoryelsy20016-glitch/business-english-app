@@ -782,7 +782,7 @@ function wcard(k, wide){
   const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), c = exCount(k), isUnit = !u.kind;
   const st = !ready ? 'soon' : pr >= 100 ? 'done' : c.done > 0 ? 'prog' : 'start';
   const img = u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">`
-    : u.kind ? `<img src="${esc(u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg' : BOOK.coverSmall)}" alt="" loading="lazy" style="object-position:50% 10%">`
+    : u.kind ? `<img src="${esc(BOOK.coverSmall)}" alt="" loading="lazy" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
   const band = { soon: 'COMING SOON', start: 'NOT STARTED', done: `${CHECK}COMPLETED`, prog: `<i style="width:${pr}%"></i><span>IN PROGRESS · ${c.done} / ${c.total}</span>` }[st];
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
@@ -1382,7 +1382,6 @@ setTimeout(() => offlineSync(), 2500);
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
-  const sc = document.querySelector('.spcov'); if (sc) sc.src = isTeacher() ? 'pages/tb-cover.jpg' : 'pages/p001.jpg';
   if ($('spEd')) $('spEd').textContent = (isTeacher() ? "Teacher's Book" : "Student's Book") + ' · B2 Upper-Intermediate';
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
