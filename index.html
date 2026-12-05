@@ -206,7 +206,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pop a,.pop button.it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;color:var(--ink);padding:11px 10px;border-radius:10px;text-decoration:none;cursor:pointer;font-size:15px}
 .pop a.cur{background:var(--soft);font-weight:600}
 .pop a span,.pop button.it span{color:var(--accent);font-weight:700;min-width:30px}
-.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#16202e;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:#16202e;color:#fff;padding:9px 16px;border-radius:16px;font-size:14px;z-index:60;max-width:88vw;width:max-content;text-align:center;line-height:1.4;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 
 
@@ -340,6 +340,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #splash p{margin:0 0 6px;color:#d6dfeb;font-size:16.5px;line-height:1.5}
 .spgo{border:none;background:#e8a038;color:#13223a;font-weight:800;font-size:19px;border-radius:999px;padding:16px 54px;cursor:pointer;box-shadow:0 8px 24px rgba(232,160,56,.35);margin-top:4px}
 .spgo:active{transform:scale(.97)}
+.spx{position:absolute;top:calc(env(safe-area-inset-top) + 12px);right:12px;width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer}
+.spx svg{width:24px;height:24px}
+.spx:active{background:rgba(255,255,255,.2)}
 .spby{color:#8fa1b8;font-size:13px;margin-top:6px}
 /* celebrations */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
@@ -485,6 +488,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <div class="pop" id="toc"></div>
 <div class="pop" id="audioPop"></div>
 <div id="splash" role="dialog" aria-label="Welcome">
+  <button class="spx" id="spX" aria-label="Close the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="spin">
     <div class="splogo"><img src="icons/logo-mark.png" alt=""><span>Business English<br><b>in Practice</b></span></div>
     <img class="spcov" src="pages/p001.jpg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate, by Victor Boada">
@@ -855,7 +859,7 @@ function renderNotes(){
       `<div class="note" style="left:${n.x}px;top:${n.y}px"><button data-del="${i}" data-pi="${pi}" aria-label="Delete note">✕</button><textarea data-note="${i}" data-pi="${pi}" placeholder="Your note…">${esc(n.text)}</textarea></div>`).join(''); });
 }
 function pt(e, cv){ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)/V.scale, (e.clientY - r.top)/V.scale]; }
-function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 1500); }
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), t.length > 40 ? 4000 : 1500); }
 function setTool(t){
   V.tool = V.tool === t ? null : t;
   document.querySelectorAll('.side [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === V.tool));
@@ -1218,11 +1222,13 @@ new MutationObserver(() => {
 }).observe($('exSheet'), { attributes: true, attributeFilter: ['class'] });
 (function splash(){
   const sp = $('splash'), deep = /^#unit-/.test(location.hash);
-  if (deep){ sp.classList.add('gone'); return; }
-  document.body.style.overflow = 'hidden';
   const go = () => { sp.classList.add('out'); document.body.style.overflow = ''; if (location.hash !== '#home') location.hash = '#home';
     setTimeout(() => { sp.classList.add('gone'); equalCards(); }, 450); };
   $('spGo').addEventListener('click', go);
+  $('spX').addEventListener('click', () => { try { audio.pause(); } catch {} try { window.close(); } catch {}
+    setTimeout(() => toast('Your phone does not let the app close itself. Swipe it away from your recent apps (|||).'), 250); });
+  if (deep){ sp.classList.add('gone'); return; }
+  document.body.style.overflow = 'hidden';
 })();
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('v-unit').classList.contains('on') && $('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } }, 120); });
 $('zoomOut').onclick = () => setZoom(1);
