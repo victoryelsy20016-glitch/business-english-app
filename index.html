@@ -329,12 +329,12 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#1d3557 0%,#13223a 55%,#0c1726 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:auto;transition:opacity .45s ease, transform .45s ease}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
 #splash.gone{display:none}
-.spin{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.spin{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .splogo{display:flex;align-items:center;gap:12px;margin-bottom:6px}.splogo img{width:52px;height:52px;border-radius:12px;background:#fff;padding:3px}
 .splogo span{text-align:left;font-weight:700;font-size:16px;line-height:1.15;color:#c9d3e1}.splogo b{color:#f3c27a}
-.spcov{width:min(62vw,250px);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.55);margin:6px 0 8px}
-#splash small{color:#e8a038;font-weight:700;font-size:14px;letter-spacing:.02em}
-#splash h1{margin:0;font-size:40px;font-family:Montserrat,Inter,sans-serif;font-weight:800}
+.spcov{width:min(90vw, calc((100vh - 350px) * .707), 480px);width:min(90vw, calc((100dvh - 350px) * .707), 480px);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);margin:4px 0 8px}
+#splash small{color:#e8a038;font-weight:700;font-size:13.5px;letter-spacing:.02em;max-width:100%}
+#splash h1{margin:0;font-size:38px;font-family:Montserrat,Inter,sans-serif;font-weight:800}
 #splash p{margin:0 0 6px;color:#d6dfeb;font-size:16.5px;line-height:1.5}
 .spgo{border:none;background:#e8a038;color:#13223a;font-weight:800;font-size:19px;border-radius:999px;padding:16px 54px;cursor:pointer;box-shadow:0 8px 24px rgba(232,160,56,.35);margin-top:4px}
 .spgo:active{transform:scale(.97)}
@@ -489,7 +489,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
     <h1>Welcome!</h1>
     <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
     <button class="spgo" id="spGo">Start</button>
-    <span class="spby">by Victor Boada</span>
   </div>
 </div>
 <div class="toast" id="toast"></div>
