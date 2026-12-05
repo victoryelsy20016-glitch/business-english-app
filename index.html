@@ -350,15 +350,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #intro{position:fixed;inset:0;z-index:56;background:#1d3557;display:none;align-items:center;justify-content:center}
 #intro.on{display:flex;animation:introout .5s ease 2.8s forwards}
 /* the logo appears softly, a light sweeps across it and a gold glow breathes once (like the Start button), then it fades into the welcome screen */
-#intro .inw{position:relative;width:160px;aspect-ratio:1;border-radius:22%;overflow:hidden;opacity:0;transform:scale(.96);
-  animation:inwin .45s cubic-bezier(.2,.8,.2,1) forwards, inwglow 2s ease-in-out .7s 1}
-#intro .inl{width:100%;height:100%;display:block}
-#intro .inw::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1.6s ease-in-out .8s 1 both}
-@keyframes inwin{to{opacity:1;transform:none}}
-@keyframes inwglow{0%,100%{box-shadow:0 12px 36px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 9px rgba(232,160,56,.16),0 0 46px rgba(232,160,56,.55)}}
+#intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwglow 2s ease-in-out .7s 1}
+#intro .inc{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;clip-path:polygon(100.00% 50.00%,99.92% 57.13%,99.69% 61.68%,99.31% 65.56%,98.78% 69.04%,98.09% 72.23%,97.25% 75.18%,96.26% 77.92%,95.12% 80.48%,93.82% 82.86%,92.38% 85.08%,90.78% 87.13%,89.04% 89.04%,87.13% 90.78%,85.08% 92.38%,82.86% 93.82%,80.48% 95.12%,77.92% 96.26%,75.18% 97.25%,72.23% 98.09%,69.04% 98.78%,65.56% 99.31%,61.68% 99.69%,57.13% 99.92%,50.00% 100.00%,42.87% 99.92%,38.32% 99.69%,34.44% 99.31%,30.96% 98.78%,27.77% 98.09%,24.82% 97.25%,22.08% 96.26%,19.52% 95.12%,17.14% 93.82%,14.92% 92.38%,12.87% 90.78%,10.96% 89.04%,9.22% 87.13%,7.62% 85.08%,6.18% 82.86%,4.88% 80.48%,3.74% 77.92%,2.75% 75.18%,1.91% 72.23%,1.22% 69.04%,0.69% 65.56%,0.31% 61.68%,0.08% 57.13%,0.00% 50.00%,0.08% 42.87%,0.31% 38.32%,0.69% 34.44%,1.22% 30.96%,1.91% 27.77%,2.75% 24.82%,3.74% 22.08%,4.88% 19.52%,6.18% 17.14%,7.62% 14.92%,9.22% 12.87%,10.96% 10.96%,12.87% 9.22%,14.92% 7.62%,17.14% 6.18%,19.52% 4.88%,22.08% 3.74%,24.82% 2.75%,27.77% 1.91%,30.96% 1.22%,34.44% 0.69%,38.32% 0.31%,42.87% 0.08%,50.00% 0.00%,57.13% 0.08%,61.68% 0.31%,65.56% 0.69%,69.04% 1.22%,72.23% 1.91%,75.18% 2.75%,77.92% 3.74%,80.48% 4.88%,82.86% 6.18%,85.08% 7.62%,87.13% 9.22%,89.04% 10.96%,90.78% 12.87%,92.38% 14.92%,93.82% 17.14%,95.12% 19.52%,96.26% 22.08%,97.25% 24.82%,98.09% 27.77%,98.78% 30.96%,99.31% 34.44%,99.69% 38.32%,99.92% 42.87%)}
+#intro .inl{position:absolute;width:116.7%;height:116.7%;left:-8.35%;top:-8.35%;display:block}
+#intro .inc::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1.6s ease-in-out .8s 1 both}
+@keyframes inwglow{0%,100%{filter:drop-shadow(0 0 0 rgba(232,160,56,0))}50%{filter:drop-shadow(0 0 7px rgba(232,160,56,.5)) drop-shadow(0 0 26px rgba(232,160,56,.45))}}
 @keyframes inwshine{0%{left:-75%}100%{left:140%}}
 @keyframes introout{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#intro .inw{animation:inwin .01s forwards}#intro .inw::after{display:none}}
+@media (prefers-reduced-motion:reduce){#intro .inw{animation:none}#intro .inc::after{display:none}}
 .spby{color:#8fa1b8;font-size:13px;margin-top:6px}
 /* celebrations */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
@@ -503,7 +502,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 </div>
 <div class="pop" id="toc"></div>
 <div class="pop" id="audioPop"></div>
-<div id="intro" aria-hidden="true"><div class="inw"><img class="inl" src="icons/icon-512.png" alt=""></div></div>
+<div id="intro" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
     <div class="splogo"><img src="icons/logo-mark.png" alt=""><span>Business English<br><b>in Practice</b></span></div>
