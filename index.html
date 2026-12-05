@@ -404,7 +404,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <body>
 <div class="top">
   <div class="logo"><img src="icons/logo-mark.png" alt="Business English in Practice logo" width="40" height="40"></div>
-  <div class="brand"><strong>Business English</strong><span>in Practice · B1–B2</span></div>
+  <div class="brand"><strong>Business English</strong><span>in Practice · B2</span></div>
   <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
 </div>
@@ -412,9 +412,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <main>
   <section class="view" id="v-home">
     <div class="cover">
-      <a href="#unit-13" class="coverimg"><img id="coverImg" alt="Business English in Practice, Student's Book B1–B2"></a>
+      <a href="#unit-13" class="coverimg"><img id="coverImg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate"></a>
       <div>
-        <small class="kick">Student's Book · B1–B2 · Victor Boada</small>
+        <small class="kick">Student's Book · B2 Upper-Intermediate · Victor Boada</small>
         <h1>Welcome!</h1>
         <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
         <a class="cta" id="contBtn" href="#unit-1">Start Unit 1</a>
@@ -596,7 +596,7 @@ function wcard(k, wide){
   const band = { soon: 'COMING SOON', start: 'NOT STARTED', done: `${CHECK}COMPLETED`, prog: `<i style="width:${pr}%"></i><span>IN PROGRESS · ${c.done} / ${c.total}</span>` }[st];
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
   return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
-    <div class="wimg">${img}${isUnit && u.card ? `<span class="unum" aria-hidden="true">${k + 1}</span>` : ''}</div>
+    <div class="wimg">${img}</div>
     ${isUnit ? `<div class="wstat ${st}">${band}</div>` : ''}
     <div class="wbody">${isUnit ? `<small class="ul">Unit <b>${k + 1}</b></small>` : `<small>${esc(u.short)}</small>`}<b class="wt">${esc(u.title)}</b>
       <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>

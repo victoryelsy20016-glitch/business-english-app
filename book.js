@@ -5,7 +5,7 @@
    Hotspots: x / y = posición del botón en % de la página; audio = pista; ex = ejercicio interactivo. */
 const BOOK = {
  "title": "Business English in Practice",
- "level": "B1–B2",
+ "level": "B2",
  "author": "Victor Boada",
  "cover": "pages/p001.jpg",
  "coverSmall": "pages/cover-sm.jpg",
