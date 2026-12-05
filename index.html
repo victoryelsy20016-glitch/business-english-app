@@ -255,6 +255,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .unum{position:absolute;left:10px;bottom:6px;font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:64px;line-height:1;color:#fff;letter-spacing:-2px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .wbody small.ul{font-size:13px;letter-spacing:.04em}.wbody small.ul b{font-size:20px;color:var(--accent)}
 .wstat.start{background:#7f8ea3}
+.wstat.info{background:var(--brand)}
 .wstat.done{background:#2e8b57;display:flex;align-items:center;justify-content:center;gap:6px}.wstat.done svg{width:16px;height:16px}
 .done .wimg img{filter:none}
 .doneov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:800;letter-spacing:.08em;font-size:14px;gap:4px}
@@ -597,19 +598,17 @@ function wcard(k, wide){
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
   return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
     <div class="wimg">${img}</div>
-    ${isUnit ? `<div class="wstat ${st}">${band}</div>` : ''}
+    <div class="wstat ${isUnit ? st : 'info'}">${isUnit ? band : (u.kind === 'intro' ? 'INTRODUCTION' : 'REFERENCE')}</div>
     <div class="wbody">${isUnit ? `<small class="ul">Unit <b>${k + 1}</b></small>` : `<small>${esc(u.short)}</small>`}<b class="wt">${esc(u.title)}</b>
       <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>
       ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
 }
 function renderGrid(){
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind);
-  const avg = Math.round(units.reduce((a, k) => a + progress(k), 0) / units.length);
   const intro = BOOK.units.findIndex(u => u.kind === 'intro'), extras = BOOK.units.findIndex(u => u.kind === 'extras');
-  const html = `<div class="lvl"><b>Level ${esc(BOOK.level)}</b><div class="lbar"><i style="width:${avg}%"></i><span>${avg}%</span></div></div>
-    <div class="gsec">Start here</div><div class="wgrid">${wcard(intro, true)}</div>
+  const html = `<div class="gsec">Start here</div><div class="wgrid">${wcard(intro)}</div>
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
-    <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras, true)}</div>`;
+    <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
   $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html;
   const last = store.get('lastUnit', null);
   if (last != null && BOOK.units[last]) { $('contBtn').textContent = (progress(last) > 0 && progress(last) < 100 ? 'Continue ' : 'Open ') + BOOK.units[last].short; $('contBtn').href = '#unit-' + (last + 1); }
