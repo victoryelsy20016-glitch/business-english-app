@@ -1420,8 +1420,10 @@ function route(){
 window.addEventListener('hashchange', route);
 renderAll(); route();
 if (current >= 0) load(current, false);
-if ('serviceWorker' in navigator && location.protocol === 'https:'){
-  try { navigator.serviceWorker.register('sw.js').catch(()=>{}); } catch {}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+  try { navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
+    navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}
 }
 }
 </script>
