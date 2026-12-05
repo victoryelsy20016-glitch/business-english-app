@@ -874,7 +874,7 @@ function renderNotes(){
       `<div class="note" style="left:${n.x}px;top:${n.y}px"><button data-del="${i}" data-pi="${pi}" aria-label="Delete note">✕</button><textarea data-note="${i}" data-pi="${pi}" placeholder="Your note…">${esc(n.text)}</textarea></div>`).join(''); });
 }
 function pt(e, cv){ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)/V.scale, (e.clientY - r.top)/V.scale]; }
-function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), t.length > 40 ? 4000 : 1500); }
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), t.length > 60 ? 4000 : 1750); }
 function setTool(t){
   V.tool = V.tool === t ? null : t;
   document.querySelectorAll('.side [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === V.tool));
