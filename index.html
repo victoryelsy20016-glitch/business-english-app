@@ -327,6 +327,98 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .setrow button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-width:84px}
 .setrow button.ask{background:#c0392b;color:#fff;border-color:#c0392b}
 .setrow.all span{font-weight:800}
+/* ===== teacher mode ===== */
+.tpill{display:none;margin-left:6px;background:#e8a038;color:#13223a;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:1px 7px;vertical-align:1px}
+body.tmode .tpill{display:inline-block}
+.side .tb.teach{display:none;background:#e8a038;color:#13223a;margin-bottom:4px}
+body.tmode .side .tb.teach{display:grid}
+.tfab{display:none;position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:6;align-items:center;gap:8px;border:none;border-radius:999px;background:#e8a038;color:#13223a;font:inherit;font-weight:800;font-size:14px;padding:10px 14px 10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;animation:tfabin .4s cubic-bezier(.2,.8,.2,1)}
+.tfab svg{width:22px;height:22px}
+.tfab b{background:#13223a;color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:12px;padding:0 6px}
+.tfab b:empty{display:none}
+.tfab.dim{background:#f3d7a8}
+body.tmode.inunit .tfab{display:flex}
+@keyframes tfabin{from{transform:translateY(20px) scale(.9);opacity:0}}
+.tribbon{position:absolute;left:8px;top:8px;background:#e8a038;color:#13223a;font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.tview #sfxBtn{display:none}
+.tview .tk{display:flex;align-items:center;gap:6px;color:#b8741a;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.tview .tk svg{width:18px;height:18px}
+.tview h3{margin-top:2px}
+.ttabs{display:flex;gap:6px;margin:10px 0 12px;background:var(--bg);border-radius:12px;padding:4px}
+.ttabs button{flex:1;border:none;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:9px 6px;border-radius:9px;cursor:pointer}
+.ttabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tans{display:block;margin:0 0 12px auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.tsec{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--ink);margin:16px 0 8px}
+.tsec:first-of-type{margin-top:0}
+.tsec span{background:#1ea898;color:#fff;border-radius:6px;padding:2px 8px;font-size:12px;white-space:nowrap}
+.tcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.tcard.lead{background:var(--bg);border-color:transparent}
+.tcard .th{display:flex;align-items:center;gap:8px;font-size:16px}
+.tcard .th b{color:var(--brand)}
+:root[data-theme=dark] .tcard .th b{color:var(--ink)}
+.tcard .tn{min-width:26px;height:26px;border-radius:13px;background:#2a6fd6;color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 6px;flex:none}
+.tmeta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px;align-items:center}
+.tmeta span{font-size:12px;color:var(--muted);background:var(--bg);border-radius:999px;padding:3px 9px}
+.ttbtn{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:none;background:#13223a;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.ttbtn svg{width:16px;height:16px}
+.tbody{font-size:15px;line-height:1.55}
+.tbody p{margin:6px 0}
+.tbody .ans,.tov .ans{background:#fff6e6;border-left:4px solid #e8a038;border-radius:0 10px 10px 0;padding:8px 12px;margin:8px 0;color:#3a2a10;transition:filter .25s}
+.tbody .ans b.k{display:block;font-size:11px;letter-spacing:.12em;color:#b8741a;margin-bottom:2px}
+.tbody .xt{background:#eef4fd;border-radius:10px;padding:8px 12px;margin:8px 0;color:#1b2a44}
+.tbody .xt b.k{display:block;font-size:11px;letter-spacing:.12em;color:#2a6fd6;margin-bottom:2px}
+.hideans .tbody .ans:not(.peek){filter:blur(6px);cursor:pointer;user-select:none}
+.tbox{border-radius:14px;padding:12px 14px;margin-bottom:10px;font-size:14.5px;line-height:1.5;background:var(--bg)}
+.tbox>b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;color:#2a6fd6}
+.tbox.bc{background:#13223a;color:#e8edf4}.tbox.bc>b{color:#f3c27a}
+.tbox.ul{background:#eefaf7;color:#123}.tbox.ul>b{color:#128272}
+.tbox.st{background:#eef4fd;color:#123}
+.tbox p{margin:4px 0}
+.tsoon{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:26px 10px;color:var(--muted)}
+.tsoon svg{width:40px;height:40px;color:#e8a038}.tsoon b{color:var(--ink);font-size:16px}
+.tres{display:flex;flex-direction:column;gap:10px}
+.tres a{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;background:var(--card)}
+.tres .ri{flex:none;width:44px;height:52px;border-radius:6px;background:#c0392b;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.tres a>span:nth-child(2){flex:1}.tres small{display:block;color:var(--muted);font-size:13px}
+.tres svg{width:22px;height:22px;color:var(--muted)}
+.tnote{color:var(--muted);font-size:13.5px;margin-top:12px}
+.tov{font-size:14.5px;line-height:1.5}
+.tov .kicker{color:#1ea898;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:12px 0 4px}
+.tov h2.title{font-size:20px;margin:0 0 6px;color:var(--ink)}
+.tov .lead{color:var(--muted)}
+.tov table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:13.5px}
+.tov th{background:#1ea898;color:#fff;text-align:left;padding:6px 8px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.tov td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.tov td:first-child{font-weight:700;color:var(--ink)}
+.tov .cols{display:flex;flex-direction:column;gap:4px}
+.tov .box{border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--bg)}
+.tov .box .bh{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#2a6fd6;margin-bottom:4px}
+.tov .box ul{margin:0;padding-left:18px}
+.ttimer{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translate(-50%,-140%);z-index:20;display:flex;align-items:center;gap:10px;background:#13223a;color:#fff;border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+.ttimer:not(.on){visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.ttimer.on{transform:translate(-50%,0)}
+.ttimer .tl{font-size:12.5px;color:#b9c6d8;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttimer b{font-size:20px;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+.ttimer button{border:none;background:rgba(255,255,255,.12);color:#fff;width:34px;height:34px;border-radius:50%;font-size:13px;cursor:pointer}
+.ttimer.soon b{color:#f3c27a}
+.ttimer.up{background:#e8a038;color:#13223a;animation:tpulse 1s ease-in-out 3}
+.ttimer.up .tl{color:#13223a}.ttimer.up button{background:rgba(0,0,0,.12);color:#13223a}
+@keyframes tpulse{50%{transform:translate(-50%,0) scale(1.08)}}
+.twel{position:fixed;inset:0;z-index:40;background:rgba(10,18,30,.6);display:none;align-items:center;justify-content:center;padding:18px}
+.twel.on{display:flex;animation:twfade .3s ease}
+.twin{background:radial-gradient(120% 70% at 50% 0%,#1d3557,#13223a 60%);color:#fff;border-radius:24px;max-width:420px;width:100%;padding:26px 22px 18px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:twup .45s cubic-bezier(.2,.8,.2,1)}
+.twcap{width:64px;height:64px;border-radius:50%;background:#e8a038;color:#13223a;display:grid;place-items:center;margin:0 auto 10px;box-shadow:0 0 0 8px rgba(232,160,56,.18)}
+.twcap svg{width:36px;height:36px}
+.twin small{color:#f3c27a;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
+.twin h2{margin:4px 0 6px;font-size:26px}
+.twin>p{color:#c9d4e3;margin:0 0 14px;font-size:15px}
+.twin ul{list-style:none;padding:0;margin:0 0 18px;text-align:left;display:flex;flex-direction:column;gap:10px}
+.twin li{background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px}
+.twin li b{display:block;font-size:15px}.twin li span{color:#c9d4e3;font-size:13.5px}
+.twin .spgo{display:inline-block;text-decoration:none}
+.twlater{display:block;margin:10px auto 0;border:none;background:none;color:#b9c6d8;font:inherit;font-size:14px;cursor:pointer;padding:8px}
+@keyframes twfade{from{opacity:0}}@keyframes twup{from{transform:translateY(30px) scale(.96);opacity:0}}
+
 .setrow.tch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
 .showans{display:block;margin:14px auto 0;border:1px dashed #b8741a;background:#fffaf1;color:#8a5a12;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
 .wstat.info.tch{background:#e8a038;color:#13223a}
@@ -453,6 +545,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
   .tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
   .tabs a.on,:root[data-theme=dark] .tabs a.on{color:#fff;background:rgba(255,255,255,.13)}
   .mini{bottom:16px}
+  .tfab{bottom:24px;right:24px}
+  .ttimer{top:calc(env(safe-area-inset-top) + 76px)}
   /* page tools: a floating column on the left, so the page gets the full height */
   .side{top:calc(env(safe-area-inset-top) + 136px) !important;left:16px !important;right:auto !important;flex-direction:column !important;border-radius:14px !important;border:1px solid var(--line) !important;box-shadow:0 6px 20px rgba(0,0,0,.15) !important;padding:4px !important}
   .side .tb{width:46px !important;height:44px !important}
@@ -470,7 +564,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <body>
 <div class="top">
   <div class="logo"><img src="icons/logo-mark.png" alt="Business English in Practice logo" width="40" height="40"></div>
-  <div class="brand"><strong>Business English</strong><span>in Practice · B2</span></div>
+  <div class="brand"><strong>Business English</strong><span>in Practice · B2<em class="tpill">Teacher</em></span></div>
   <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
   <button class="iconbtn" id="quitBtn" aria-label="Close the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -524,6 +618,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 
 <div class="side" id="side">
   <button class="tb play" id="sideAudio" aria-label="Audio on this page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
+  <button class="tb teach" id="sideTeach" aria-label="Teacher's notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></button>
   <button class="tb" data-tool="pen" aria-label="Pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3-1 4-4 6-6l9-9a2 2 0 0 0-3-3l-9 9c-2 2-5 3-6 6"/></svg></button>
   <button class="tb" data-tool="hl" aria-label="Highlighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 15 9-9-3-3-9 9-1 4zM4 21h7"/></svg></button>
   <button class="tb" data-tool="eraser" aria-label="Eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 20h12M5 15l9-9 5 5-8 8H8z"/></svg></button>
@@ -531,6 +626,21 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
   <button class="tb" id="sideUndo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
   <button class="tb tog" id="sideMin" aria-label="Hide tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
 </div>
+<button class="tfab" id="tFab" aria-label="Teacher's notes for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg><span>Teacher's notes</span><b id="tFabN"></b></button>
+<div class="ttimer" id="tTimer" role="timer" aria-live="polite"><span class="tl" id="tTl"></span><b id="tTv">0:00</b><button id="tTp" aria-label="Pause">❚❚</button><button id="tTx" aria-label="Stop timer">✕</button></div>
+<div class="twel" id="tWelcome" role="dialog" aria-label="Teacher mode"><div class="twin">
+  <div class="twcap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></div>
+  <small>Teacher mode is on</small><h2>Welcome, teacher</h2>
+  <p>You see the same book as your students, with everything you need to teach it on top.</p>
+  <ul>
+    <li><b>Teacher's notes on every page</b><span>Tap the gold button: steps, answers and tips for the page you are on.</span></li>
+    <li><b>Classroom timers</b><span>Start a timer from any activity. It chimes when time is up.</span></li>
+    <li><b>Answers everywhere</b><span>Hide them to project the page, or tap <i>Show answers</i> in any exercise.</span></li>
+    <li><b>Unit plan &amp; resources</b><span>Lesson plan, photocopiables and the unit test as sharp PDFs.</span></li>
+  </ul>
+  <a class="spgo" href="#unit-1" id="twGo">Start with Unit 1</a>
+  <button class="twlater" id="twLater">Maybe later</button>
+</div></div>
 <div class="pop" id="toc"></div>
 <div class="pop" id="audioPop"></div>
 <div id="intro" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
@@ -589,6 +699,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <audio id="audio" preload="metadata"></audio>
 
 <script src="book.js"></script>
+<script src="teacher.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -675,7 +786,7 @@ function wcard(k, wide){
   const band = { soon: 'COMING SOON', start: 'NOT STARTED', done: `${CHECK}COMPLETED`, prog: `<i style="width:${pr}%"></i><span>IN PROGRESS · ${c.done} / ${c.total}</span>` }[st];
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
   return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
-    <div class="wimg">${img}</div>
+    <div class="wimg">${img}${isTeacher() && ready && HAS_T() && TEACH[k + 1] ? '<span class="tribbon">Teacher\'s notes</span>' : ''}</div>
     <div class="wstat ${isUnit ? st : 'info'}">${isUnit ? band : (u.kind === 'intro' ? 'INTRODUCTION' : u.kind === 'teacher' ? 'TEACHER' : 'REFERENCE')}</div>
     <div class="wbody">${isUnit ? `<small class="ul">Unit <b>${k + 1}</b></small>` : `<small>${esc(u.short)}</small>`}<b class="wt">${esc(u.title)}</b>
       <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>
@@ -695,8 +806,7 @@ function renderGrid(){
   const intro = BOOK.units.findIndex(u => u.kind === 'intro'), extras = BOOK.units.findIndex(u => u.kind === 'extras');
   const html = `<div class="gsec">Start here</div><div class="wgrid">${wcard(intro)}</div>
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
-    <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>
-    ${isTeacher() ? `<div class="gsec">For teachers</div><div class="wgrid">${BOOK.units.map((u, k) => k).filter(k => BOOK.units[k].kind === 'teacher').map(k => wcard(k)).join('')}</div>` : ''}`;
+    <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
   $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
 }
 /* ===== Digital book viewer: real book pages + audio, exercises, pen, highlighter, eraser, notes ===== */
@@ -718,7 +828,6 @@ function spreadOf(i){
 const visible = () => (V.slots || [V.page]).filter(x => x != null);
 
 function openBook(k){
-  if (BOOK.units[k] && BOOK.units[k].kind === 'teacher' && !isTeacher()) { location.replace('#home'); toast('Enter your teacher code in Settings'); return; }
   const start = V.startAt; V.startAt = null;
   if (V.k !== k || !$('pagewrap')) {
     V.k = k; V.ann = store.get(annKey(), {}); V.zoom = 1; V.tx = V.ty = 0; V.slots = null; $('zoomOut').classList.remove('on');
@@ -763,6 +872,7 @@ function showPage(n, animate){
   vis.forEach(i => markSeen(V.k, i)); store.set('lastUnit', V.k);
   $('pagewrap').innerHTML = V.slots.map(i => i == null ? '<div class="page blank"></div>' : pageHTML(i)).join('');
   const first = vis[0], last = vis[vis.length - 1];
+  tFabSync(vis);
   $('pgLbl').textContent = (first === last ? (first+1) : (first+1) + '–' + (last+1)) + '/' + P.length + ' · ' + vis.map(i => P[i].label).join(' · ');
   $('pgPrev').disabled = first === 0 && nextUnit(-1) < 0; $('pgNext').disabled = last === P.length - 1 && nextUnit(1) < 0;
   [first-2, first-1, last+1, last+2].forEach(i => { if (P[i]) { const im = new Image(); im.src = P[i].img; } });
@@ -937,6 +1047,7 @@ function openEx(id, k = V.k){
     : ex.items.map(it => { const [a,c] = it.q.split('___');
         return `<div class="gapq" data-a="${esc(it.answer.join('|'))}"><span>${esc(a)}</span><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span>${esc(c || '')}</span><span class="sol"></span></div>`; }).join('')
       + `<button class="check">Check answers</button><span class="score"></span>`;
+  $('exSheet').querySelector('.exin').classList.remove('tview');
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
     ${t ? playerHTML(t) : ''}
     <div class="ex">${body}</div>${isTeacher() && ex.type !== 'cando' ? '<button class="showans">Show answers</button>' : ''}${navHTML(id, k)}`;
@@ -1122,8 +1233,17 @@ document.addEventListener('click', e => {
   if (en){ goEx(+en.dataset.exnav, +en.dataset.k); return; }
   if (e.target.closest('#quitBtn')){ quitApp(); return; }
   if (e.target.closest('#setBtn')){ openSettings(); return; }
-  if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { tchShow(); renderGrid(); toast('Teacher mode on ✓'); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
-  if (e.target.closest('#tchOff')){ store.set('teacher', false); tchShow(); renderGrid(); toast('Teacher mode off'); return; }
+  if (e.target.closest('#sideTeach') || e.target.closest('#tFab')){ openTeach('page'); return; }
+  const tt = e.target.closest('[data-ttab]'); if (tt){ openTeach(tt.dataset.ttab); return; }
+  if (e.target.closest('[data-tans]')){ store.set('tAnsHidden', !TANS()); openTeach('page'); return; }
+  const ta = e.target.closest('.tview.hideans .ans'); if (ta){ ta.classList.add('peek'); return; }
+  const tm = e.target.closest('[data-tmin]'); if (tm){ tStart(+tm.dataset.tmin, tm.dataset.tlab); $('exSheet').classList.remove('on'); return; }
+  if (e.target.closest('#tTp')){ if (TT.paused){ TT.end = Date.now() + TT.left * 1000; TT.paused = false; $('tTp').textContent = '❚❚'; } else { TT.left = (TT.end - Date.now()) / 1000; TT.paused = true; $('tTp').textContent = '▶'; } return; }
+  if (e.target.closest('#tTx')){ clearInterval(TT.iv); $('tTimer').className = 'ttimer'; return; }
+  if (e.target.closest('#twLater') || e.target.id === 'tWelcome'){ $('tWelcome').classList.remove('on'); return; }
+  if (e.target.closest('#twGo')){ $('tWelcome').classList.remove('on'); }
+  if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { tchShow(); applyTeacher(); renderGrid(); $('setSheet').classList.remove('on'); teacherWelcome(); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
+  if (e.target.closest('#tchOff')){ store.set('teacher', false); tchShow(); applyTeacher(); renderGrid(); toast('Teacher mode off'); return; }
   if (e.target.closest('#offBtn')){ $('offBtn').textContent = 'Saving…'; offlineSync(offShow).then(() => offlineCount().then(r => { offShow(r.have, r.total); if (r.have < r.total) toast('Some pages could not be saved: try again with a better connection'); })); return; }
   if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
   const rb = e.target.closest('[data-rst]');
@@ -1257,6 +1377,72 @@ function offShow(have, total){ const t = $('offTxt'); if (!t) return; const done
   t.innerHTML = (done ? 'Ready to read offline ✓' : 'Book pages saved') + `<small>${have} / ${total} pages on this device</small>`;
   $('offBtn').textContent = done ? 'Check again' : 'Download'; }
 setTimeout(() => offlineSync(), 2500);
+
+/* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
+function applyTeacher(){
+  document.body.classList.toggle('tmode', isTeacher());
+  if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
+}
+const HAS_T = () => typeof TEACH !== 'undefined';
+function tUnit(){ return (HAS_T() && TEACH[V.k + 1]) || null; }
+function tFabSync(vis){
+  const T = tUnit(), P = BOOK.units[V.k].pages;
+  const n = T ? vis.reduce((s, i) => s + ((T.pages[pnum(P[i])] || {items: []}).items.filter(x => x.n).length), 0) : 0;
+  $('tFabN').textContent = n || '';
+  $('tFab').classList.toggle('dim', !n);
+}
+const TANS = () => store.get('tAnsHidden', false);
+function openTeach(tab = 'page'){
+  const T = tUnit(), u = BOOK.units[V.k], P = u.pages, vis = visible();
+  const tabs = [['page', 'This page'], ['plan', 'Unit plan'], ['res', 'Resources']]
+    .map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-ttab="${k}">${l}</button>`).join('');
+  let body = '';
+  if (!T) body = `<div class="tsoon">${CAPI}<b>Teacher's notes for ${esc(u.short || 'this part')} are coming soon.</b><span>You can already use <b>Show answers</b> in every exercise of this unit.</span></div>`;
+  else if (tab === 'plan') body = `<div class="tov">${T.overview}</div>`;
+  else if (tab === 'res') body = `<div class="tres">${T.resources.map(r => `<a href="${esc(r.file)}" target="_blank" rel="noopener"><span class="ri">PDF</span><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>`).join('')}</div>
+    <p class="tnote">Print the photocopiables and the test, or show them on the board. They are vector PDFs, so they stay sharp at any size.</p>`;
+  else {
+    const secs = vis.map(i => ({ n: pnum(P[i]), d: T.pages[pnum(P[i])] })).filter(x => x.d);
+    body = secs.length ? secs.map(s => `<div class="tsec"><span>SB p. ${s.n}</span>${esc(s.d.title)}</div>` + s.d.items.map(it => it.box
+        ? `<div class="tbox ${esc(it.box)}"><b>${esc(it.title)}</b>${it.body}</div>`
+        : `<div class="tcard${it.title ? '' : ' lead'}">${it.title ? `<div class="th">${it.n ? `<span class="tn">${esc(it.n)}</span>` : ''}<b>${esc(it.title)}</b></div>` : ''}
+           ${it.meta ? `<div class="tmeta">${it.meta.split(' · ').map(m => `<span>${esc(m)}</span>`).join('')}${it.mins ? `<button class="ttbtn" data-tmin="${it.mins}" data-tlab="${esc((it.n ? it.n + ' · ' : '') + it.title)}">${CLK} ${it.mins} min</button>` : ''}</div>` : ''}
+           <div class="tbody">${it.body}</div></div>`).join('')).join('')
+      : `<div class="tsoon">${CAPI}<b>No notes for this page.</b><span>Try the <b>Unit plan</b> tab, or turn the page.</span></div>`;
+  }
+  const where = vis.map(i => pnum(P[i])).filter(Boolean);
+  $('exSheet').querySelector('.exin').classList.add('tview');
+  $('exSheet').querySelector('.exin').classList.toggle('hideans', TANS());
+  $('exBody').innerHTML = `<div class="tk">${CAPI}Teacher's notes</div>
+    <h3>${esc(u.short)}${where.length ? ' · p. ' + where.join('–') : ''}</h3>
+    <div class="ttabs">${tabs}</div>
+    ${tab === 'page' && T ? `<button class="tans" data-tans="1">${TANS() ? 'Answers hidden · tap to show' : 'Answers shown · tap to hide'}</button>` : ''}
+    ${body}`;
+  V.ex = null; $('exSheet').classList.add('on'); $('exSheet').querySelector('.exin').scrollTop = 0;
+}
+const CAPI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>';
+const CLK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>';
+/* classroom timer: a pill that stays on screen while you teach, with a chime at the end */
+const TT = { end: 0, left: 0, paused: false, iv: null };
+function tFmt(s){ s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function tStart(min, label){
+  clearInterval(TT.iv); TT.left = min * 60; TT.end = Date.now() + TT.left * 1000; TT.paused = false;
+  $('tTl').textContent = label; $('tTp').textContent = '❚❚'; $('tTimer').className = 'ttimer on';
+  TT.iv = setInterval(tTick, 250); tTick();
+}
+function tTick(){
+  if (TT.paused) return;
+  const left = (TT.end - Date.now()) / 1000; $('tTv').textContent = tFmt(left);
+  $('tTimer').classList.toggle('soon', left <= 30 && left > 0);
+  if (left <= 0){ clearInterval(TT.iv); $('tTimer').classList.add('up'); $('tTv').textContent = "Time's up!"; tChime(); setTimeout(() => $('tTimer').classList.contains('up') && $('tTimer').classList.remove('on'), 8000); }
+}
+function tChime(){
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+    [523, 659, 784, 1047].forEach((f, i) => marimba(f, i * .13, -.3 + i * .2, .14)); [784, 1047].forEach((f, i) => marimba(f, .9 + i * .16, 0, .12)); } catch {}
+}
+function teacherWelcome(){
+  $('tWelcome').classList.add('on');
+}
 /* settings: reset progress per unit or for the whole book */
 function openSettings(){
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind && BOOK.units[k].pages.length);
@@ -1269,7 +1455,7 @@ function openSettings(){
 }
 function tchShow(){
   $('tchBox').innerHTML = isTeacher()
-    ? `<p class="setnote">The Teacher's Book is on the home screen, and every exercise has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>`
+    ? `<p class="setnote">Open any unit: the gold <b>Teacher's notes</b> button shows the notes, answers and timers for the page you are on. Every exercise also has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>`
     : `<p class="setnote">Teachers: enter your code to unlock the Teacher's Book and the answers.</p><div class="setrow tch"><input id="tchCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="tchGo">Unlock</button></div>`;
 }
 function resetUnit(k){
@@ -1456,7 +1642,7 @@ function route(){
   const m = v.match(/^unit-(\d+)$/);
   if (m && BOOK.units[m[1]-1]) ok = 'unit';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + ok));
-  $('side').classList.toggle('on', ok === 'unit'); $('zoomOut').classList.toggle('on', ok === 'unit' && V.zoom > 1); $('exSheet').classList.remove('on');
+  $('side').classList.toggle('on', ok === 'unit'); document.body.classList.toggle('inunit', ok === 'unit'); $('zoomOut').classList.toggle('on', ok === 'unit' && V.zoom > 1); $('exSheet').classList.remove('on');
   if (ok !== 'unit'){ $('toc').classList.remove('on'); $('audioPop').classList.remove('on'); }
   if (ok === 'unit' && BOOK.units[m[1]-1].pages.length) openBook(m[1]-1);
   else if (ok === 'unit') $('unitBody').innerHTML = '<a class="back" href="#book" style="padding:16px">‹ All units</a><p class="empty">This unit is coming soon.</p>';
@@ -1465,7 +1651,7 @@ function route(){
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange', route);
-renderAll(); route();
+applyTeacher(); renderAll(); route();
 if (current >= 0) load(current, false);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   try { navigator.serviceWorker.register('sw.js').catch(()=>{});
