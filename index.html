@@ -314,6 +314,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #sfxBtn .x{display:none}#sfxBtn.off .x{display:inline}#sfxBtn.off .w{display:none}
 /* settings */
 #setBtn{margin-left:auto}#setBtn+#themeBtn{margin-left:0}
+#quitBtn{margin-left:0}
+.top .iconbtn{width:40px;min-width:40px}
 .setsheet{position:fixed;inset:0;z-index:13;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
 .setsheet.on{display:flex}
 .setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
@@ -422,6 +424,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
   <div class="brand"><strong>Business English</strong><span>in Practice · B2</span></div>
   <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
+  <button class="iconbtn" id="quitBtn" aria-label="Close the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 
 <main>
@@ -1055,6 +1058,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-ud]') || e.target.id === 'unitDone'){ $('unitDone').classList.remove('on'); return; }
   const en = e.target.closest('[data-exnav]');
   if (en){ goEx(+en.dataset.exnav, +en.dataset.k); return; }
+  if (e.target.closest('#quitBtn')){ quitApp(); return; }
   if (e.target.closest('#setBtn')){ openSettings(); return; }
   if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
   const rb = e.target.closest('[data-rst]');
@@ -1164,6 +1168,17 @@ function cdSummary(){
     ? `<b>Your progress</b><span>Confidently: ${c[2]} · With help: ${c[1]} · Not yet: ${c[0]}</span>${c[0] ? '<em>Go back to the pages of the things marked “Not yet” and try their exercises again.</em>' : '<em>Great work on this unit!</em>'}`
     : `<span>${done} of ${ex.items.length} answered</span>`;
   if (done === ex.items.length) markEx(k, V.ex);
+}
+/* close the app: browsers only let a page close itself in some cases, so if it stays open we go back to the welcome screen */
+function quitApp(){
+  try { audio.pause(); } catch {}
+  try { window.close(); } catch {}
+  setTimeout(() => {
+    const sp = $('splash'); sp.classList.remove('gone', 'out'); document.body.style.overflow = 'hidden';
+    $('exSheet').classList.remove('on'); $('setSheet').classList.remove('on');
+    if (location.hash !== '#home') location.hash = '#home';
+    toast('To close completely, swipe the app away from your recent apps');
+  }, 250);
 }
 /* settings: reset progress per unit or for the whole book */
 function openSettings(){
