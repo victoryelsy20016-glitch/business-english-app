@@ -649,7 +649,8 @@ function openBook(k){
     bindViewer();
   }
   V.zoom = 1; V.tx = V.ty = 0;
-  showPage(start === 'end' ? BOOK.units[k].pages.length - 1 : start === 'first' ? 0 : store.get('page-unit-' + (k + 1), 0));
+  const always1 = BOOK.units[k].kind === 'intro';   // "How this book works" always opens on its first page
+  showPage(start === 'end' ? BOOK.units[k].pages.length - 1 : (start === 'first' || always1) ? 0 : store.get('page-unit-' + (k + 1), 0));
 }
 /* the exercise that belongs to an audio button: same track, just below it on the same page */
 function linkedEx(u, pg, h){
