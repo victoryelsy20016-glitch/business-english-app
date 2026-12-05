@@ -434,6 +434,34 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .cu .cs{background:linear-gradient(to bottom,rgba(0,0,0,.38),rgba(0,0,0,0))}
 .cf .cs{background:linear-gradient(to bottom,rgba(0,0,0,.24),rgba(0,0,0,0) 45%,rgba(255,255,255,.25))}
 @media (prefers-reduced-motion:no-preference){.sheet.on{animation:up .22s ease-out}@keyframes up{from{transform:translateY(24px);opacity:0}}}
+
+/* ── tablet & desktop ───────────────────────────── */
+@media (min-width:700px){
+  main:has(#v-unit.on){max-width:none}
+  .toast{bottom:110px}
+}
+@media (min-width:900px) and (orientation:landscape){
+  main{max-width:1120px;padding-left:28px;padding-right:28px}
+  main:has(#v-unit.on){padding-left:16px;padding-right:16px}
+  .wgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  /* navigation moves up into the header */
+  .tabs{top:0;bottom:auto;left:50%;right:auto;transform:translateX(-50%);background:none;border:none;padding:calc(env(safe-area-inset-top) + 8px) 0 0;height:calc(env(safe-area-inset-top) + 64px);z-index:6}
+  .tabs a{flex:none;width:86px;min-height:0;padding:6px 0 4px;border-radius:12px;color:rgba(255,255,255,.62);font-size:12px}
+  .tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .tabs a.on,:root[data-theme=dark] .tabs a.on{color:#fff;background:rgba(255,255,255,.13)}
+  .mini{bottom:16px}
+  /* page tools: a floating column on the left, so the page gets the full height */
+  .side{top:calc(env(safe-area-inset-top) + 136px) !important;left:16px !important;right:auto !important;flex-direction:column !important;border-radius:14px !important;border:1px solid var(--line) !important;box-shadow:0 6px 20px rgba(0,0,0,.15) !important;padding:4px !important}
+  .side .tb{width:46px !important;height:44px !important}
+  .side .tb.play{margin:0 0 4px !important}
+  #v-unit .stage{margin-top:0}
+  .stage{padding:16px 8px}
+  .vbar{padding:6px max(8px,calc(50% - 420px))}
+  /* exercises & settings open as a centred window instead of a bottom sheet */
+  .exsheet,.setsheet{align-items:center}
+  .exin,.setin{border-radius:18px;max-height:88vh;padding-bottom:24px}
+  .toast{bottom:40px}
+}
 </style>
 </head>
 <body>
@@ -840,10 +868,10 @@ function zoomAt(z, cx, cy, anim){
 function setZoom(z, cx, cy){ zoomAt(z, cx, cy, true); }
 function fit(){
   const wrap = $('pagewrap'), st = $('stage'); if (!wrap) return;
-  const tabs = document.querySelector('.tabs').offsetHeight;
+  const tb = document.querySelector('.tabs'), tabs = tb.getBoundingClientRect().top > window.innerHeight / 2 ? tb.offsetHeight : 0;
   st.style.height = Math.max(280, window.innerHeight - (st.getBoundingClientRect().top + window.scrollY) - tabs) + 'px';
   const n = V.spread ? 2 : 1;
-  const base = Math.min(1.4, (st.clientWidth - 16) / (PW * n), (st.clientHeight - 24) / PH);
+  const base = Math.min(2, (st.clientWidth - 16) / (PW * n), (st.clientHeight - 24) / PH);
   V.base = base; V.scale = base * V.zoom;
   wrap.querySelectorAll('.page').forEach((pg, j) => {
     pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
