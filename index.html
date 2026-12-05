@@ -327,6 +327,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .setrow button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-width:84px}
 .setrow button.ask{background:#c0392b;color:#fff;border-color:#c0392b}
 .setrow.all span{font-weight:800}
+.setrow.tch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.showans{display:block;margin:14px auto 0;border:1px dashed #b8741a;background:#fffaf1;color:#8a5a12;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
+.wstat.info.tch{background:#e8a038;color:#13223a}
 /* welcome screen: full screen, every time the course is opened */
 #splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#1d3557 0%,#13223a 55%,#0c1726 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:auto;transition:opacity .45s ease, transform .45s ease}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -548,6 +551,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 <button class="zoomx" id="zoomOut" aria-label="Fit page to screen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg>Fit page</button>
 <div class="setsheet" id="setSheet" role="dialog" aria-label="Settings"><div class="setin">
   <div class="sethd"><h3>Settings</h3><button class="iconbtn" data-setclose="1" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="setsec">Teacher mode</div>
+  <div id="tchBox"></div>
   <div class="setsec">Offline reading</div>
   <p class="setnote">The whole book is saved on this device so you can read it without internet.</p>
   <div class="setrow"><span id="offTxt">Checking…<small></small></span><button id="offBtn">Download</button></div>
@@ -593,6 +598,11 @@ BOOK.units.forEach(u => u.tracks.forEach(t => { t.unit = u; flat.push(t); }));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                 set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+/* teacher mode: a code unlocks the Teacher's Book and the answers (only a hash of the code is kept in the app) */
+const TEACHER_HASH = 'c8e664a1bcfc18ae56b9bad8027d7204b9ab21424993403bbb51f11b7e7b20e5';
+const isTeacher = () => store.get('teacher', false) === true;
+async function sha256(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function unlockTeacher(code){ const ok = (await sha256(code.trim().toUpperCase())) === TEACHER_HASH; if (ok) store.set('teacher', true); return ok; }
 let saved = new Set(store.get('saved', []));
 let current = flat.findIndex(t => t.id === store.get('last', null));
 let rate = 1;
@@ -666,7 +676,7 @@ function wcard(k, wide){
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
   return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
     <div class="wimg">${img}</div>
-    <div class="wstat ${isUnit ? st : 'info'}">${isUnit ? band : (u.kind === 'intro' ? 'INTRODUCTION' : 'REFERENCE')}</div>
+    <div class="wstat ${isUnit ? st : 'info'}">${isUnit ? band : (u.kind === 'intro' ? 'INTRODUCTION' : u.kind === 'teacher' ? 'TEACHER' : 'REFERENCE')}</div>
     <div class="wbody">${isUnit ? `<small class="ul">Unit <b>${k + 1}</b></small>` : `<small>${esc(u.short)}</small>`}<b class="wt">${esc(u.title)}</b>
       <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>
       ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
@@ -685,7 +695,8 @@ function renderGrid(){
   const intro = BOOK.units.findIndex(u => u.kind === 'intro'), extras = BOOK.units.findIndex(u => u.kind === 'extras');
   const html = `<div class="gsec">Start here</div><div class="wgrid">${wcard(intro)}</div>
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
-    <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
+    <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>
+    ${isTeacher() ? `<div class="gsec">For teachers</div><div class="wgrid">${BOOK.units.map((u, k) => k).filter(k => BOOK.units[k].kind === 'teacher').map(k => wcard(k)).join('')}</div>` : ''}`;
   $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
 }
 /* ===== Digital book viewer: real book pages + audio, exercises, pen, highlighter, eraser, notes ===== */
@@ -707,6 +718,7 @@ function spreadOf(i){
 const visible = () => (V.slots || [V.page]).filter(x => x != null);
 
 function openBook(k){
+  if (BOOK.units[k] && BOOK.units[k].kind === 'teacher' && !isTeacher()) { location.replace('#home'); toast('Enter your teacher code in Settings'); return; }
   const start = V.startAt; V.startAt = null;
   if (V.k !== k || !$('pagewrap')) {
     V.k = k; V.ann = store.get(annKey(), {}); V.zoom = 1; V.tx = V.ty = 0; V.slots = null; $('zoomOut').classList.remove('on');
@@ -927,7 +939,7 @@ function openEx(id, k = V.k){
       + `<button class="check">Check answers</button><span class="score"></span>`;
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
     ${t ? playerHTML(t) : ''}
-    <div class="ex">${body}</div>${navHTML(id, k)}`;
+    <div class="ex">${body}</div>${isTeacher() && ex.type !== 'cando' ? '<button class="showans">Show answers</button>' : ''}${navHTML(id, k)}`;
   $('exSheet').classList.add('on'); syncInline(); if (ex.type === 'cando') cdSummary();
 }
 /* all interactive exercises of a unit in book order (page by page, left column then right) */
@@ -1110,6 +1122,8 @@ document.addEventListener('click', e => {
   if (en){ goEx(+en.dataset.exnav, +en.dataset.k); return; }
   if (e.target.closest('#quitBtn')){ quitApp(); return; }
   if (e.target.closest('#setBtn')){ openSettings(); return; }
+  if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { tchShow(); renderGrid(); toast('Teacher mode on ✓'); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
+  if (e.target.closest('#tchOff')){ store.set('teacher', false); tchShow(); renderGrid(); toast('Teacher mode off'); return; }
   if (e.target.closest('#offBtn')){ $('offBtn').textContent = 'Saving…'; offlineSync(offShow).then(() => offlineCount().then(r => { offShow(r.have, r.total); if (r.have < r.total) toast('Some pages could not be saved: try again with a better connection'); })); return; }
   if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
   const rb = e.target.closest('[data-rst]');
@@ -1251,6 +1265,12 @@ function openSettings(){
     + `<div class="setrow all"><span>Whole book</span><button data-rst="all">Reset all</button></div>`;
   $('setSheet').classList.add('on');
   offlineCount().then(r => offShow(r.have, r.total));
+  tchShow();
+}
+function tchShow(){
+  $('tchBox').innerHTML = isTeacher()
+    ? `<p class="setnote">The Teacher's Book is on the home screen, and every exercise has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>`
+    : `<p class="setnote">Teachers: enter your code to unlock the Teacher's Book and the answers.</p><div class="setrow tch"><input id="tchCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="tchGo">Unlock</button></div>`;
 }
 function resetUnit(k){
   delete PROG[k]; store.set('page-unit-' + (k + 1), 0);
@@ -1349,6 +1369,11 @@ document.addEventListener('click', e => {
   if (u){ location.hash = 'unit-' + (+u.dataset.u + 1); return; }
   const j = e.target.closest('[data-jump]');
   if (j){ e.preventDefault(); $(j.dataset.jump).scrollIntoView({behavior:'smooth', block:'start'}); return; }
+  if (e.target.closest('.showans')){
+    document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.querySelectorAll('.opt').forEach((b, j) => b.classList.toggle('ok', j === a)); });
+    document.querySelectorAll('#exBody .gapq').forEach(g => { const a = g.dataset.a.split('|')[0]; g.querySelector('input').value = a; g.querySelector('.sol').textContent = '✓'; });
+    e.target.closest('.showans').textContent = 'Answers shown'; return;
+  }
   const o = e.target.closest('.opt');
   if (o){ const q = o.closest('.q'); if (q.dataset.done) return; q.dataset.done = 1;
     const a = +q.dataset.a; q.querySelectorAll('.opt').forEach((b,i) => { if (i === a) b.classList.add('ok'); });

@@ -1,6 +1,6 @@
 /* ===== CONTENIDO DEL LIBRO =====
    units[0..11] = las 12 unidades (las que tienen pages[] vacías salen como "Coming soon").
-   units[12] = Start here (páginas iniciales) · units[13] = Extras (gramática y transcripciones).
+   units[12] = Start here (páginas iniciales) · units[13] = Extras (gramática y transcripciones) · units[14] = Teacher's Book (solo con código de profesor).
    Para añadir un audio: pon el MP3 en la carpeta audio y escribe su ruta en "src", p. ej. "audio/1.1.mp3".
    Hotspots: x / y = posición del botón en % de la página; audio = pista; ex = ejercicio interactivo. */
 const BOOK = {
@@ -3174,6 +3174,72 @@ const BOOK = {
     {
      "img": "pages/p158.jpg",
      "label": "p. 158 · Audioscripts"
+    }
+   ],
+   "tracks": [],
+   "exercises": {}
+  },
+  {
+   "short": "Teacher's Book",
+   "title": "Unit 1 · Teaching notes, answers & test",
+   "kind": "teacher",
+   "card": "pages/tb1-p001.jpg",
+   "pages": [
+    {
+     "img": "pages/tb1-p001.jpg",
+     "label": "T1 · Unit 1 overview"
+    },
+    {
+     "img": "pages/tb1-p002.jpg",
+     "label": "T2 · SB p. 8 · Opener"
+    },
+    {
+     "img": "pages/tb1-p003.jpg",
+     "label": "T3 · SB p. 9 · Welcome session"
+    },
+    {
+     "img": "pages/tb1-p004.jpg",
+     "label": "T4 · SB p. 10 · Vocabulary"
+    },
+    {
+     "img": "pages/tb1-p005.jpg",
+     "label": "T5 · SB p. 11 · Grammar"
+    },
+    {
+     "img": "pages/tb1-p006.jpg",
+     "label": "T6 · SB p. 12 · Reading"
+    },
+    {
+     "img": "pages/tb1-p007.jpg",
+     "label": "T7 · SB p. 13 · Functional language"
+    },
+    {
+     "img": "pages/tb1-p008.jpg",
+     "label": "T8 · SB p. 14 · Writing"
+    },
+    {
+     "img": "pages/tb1-p009.jpg",
+     "label": "T9 · SB p. 15 · Connected, Episode 1"
+    },
+    {
+     "img": "pages/tb1-p010.jpg",
+     "label": "T10 · SB p. 16 · Real-world task"
+    },
+    {
+     "img": "pages/tb1-p011.jpg",
+     "label": "T11 · SB p. 17 · In a nutshell"
+    },
+    {
+     "img": "pages/tb1-p012.jpg",
+     "label": "T12 · Photocopiables"
+    },
+    {
+     "img": "pages/tb1-p013.jpg",
+     "label": "T13 · Unit 1 test"
+    },
+    {
+     "img": "pages/tb1-p014.jpg",
+     "label": "T14 · Test answer key"
     }
    ],
    "tracks": [],
