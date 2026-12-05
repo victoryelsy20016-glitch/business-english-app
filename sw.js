@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v41';
+const VERSION = 'bep-v42';
 const SHELL = ['./', 'index.html', 'book.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
 
@@ -31,14 +31,17 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/pages/')) {
     // página del libro: se muestra al instante desde el móvil y se actualiza por detrás si hay internet
     e.respondWith(caches.open(PAGES).then(async c => {
-      const hit = await c.match(e.request, {ignoreSearch: true});
+      const hit = await c.match(e.request, {ignoreSearch: true}) || await c.match(url.pathname.replace(/^.*\/pages\//, 'pages/'));
       const net = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => hit);
       return hit || net;
     }));
     return;
   }
-  e.respondWith(
-    fetch(e.request).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return r; })
-      .catch(() => caches.match(e.request, {ignoreSearch: true}).then(r => r || caches.match('index.html')))
-  );
+  // resto de la app: intenta internet, pero si tarda más de 3 s (ascensor, metro…) usa la copia del móvil
+  e.respondWith((async () => {
+    const cached = await caches.match(e.request, {ignoreSearch: true});
+    const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; });
+    if (!cached) return net.catch(() => caches.match('index.html'));
+    return Promise.race([net.catch(() => cached), new Promise(res => setTimeout(() => res(cached), 3000))]);
+  })());
 });
