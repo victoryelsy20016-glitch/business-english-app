@@ -350,7 +350,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #intro{position:fixed;inset:0;z-index:56;background:#1d3557;display:none;align-items:center;justify-content:center}
 #intro.on{display:flex;animation:introout .5s ease 2.8s forwards}
 /* the logo appears softly, a light sweeps across it and a gold glow breathes once (like the Start button), then it fades into the welcome screen */
-#intro .inw{position:relative;width:min(46vw,220px);aspect-ratio:1;border-radius:22%;overflow:hidden;opacity:0;transform:scale(.96);
+#intro .inw{position:relative;width:160px;aspect-ratio:1;border-radius:22%;overflow:hidden;opacity:0;transform:scale(.96);
   animation:inwin .45s cubic-bezier(.2,.8,.2,1) forwards, inwglow 2s ease-in-out .7s 1}
 #intro .inl{width:100%;height:100%;display:block}
 #intro .inw::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1.6s ease-in-out .8s 1 both}
