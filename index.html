@@ -325,6 +325,20 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .setrow button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-width:84px}
 .setrow button.ask{background:#c0392b;color:#fff;border-color:#c0392b}
 .setrow.all span{font-weight:800}
+/* welcome screen: full screen, every time the course is opened */
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#1d3557 0%,#13223a 55%,#0c1726 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:auto;transition:opacity .45s ease, transform .45s ease}
+#splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#splash.gone{display:none}
+.spin{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.splogo{display:flex;align-items:center;gap:12px;margin-bottom:6px}.splogo img{width:52px;height:52px;border-radius:12px;background:#fff;padding:3px}
+.splogo span{text-align:left;font-weight:700;font-size:16px;line-height:1.15;color:#c9d3e1}.splogo b{color:#f3c27a}
+.spcov{width:min(62vw,250px);border-radius:8px;box-shadow:0 18px 50px rgba(0,0,0,.55);margin:6px 0 8px}
+#splash small{color:#e8a038;font-weight:700;font-size:14px;letter-spacing:.02em}
+#splash h1{margin:0;font-size:40px;font-family:Montserrat,Inter,sans-serif;font-weight:800}
+#splash p{margin:0 0 6px;color:#d6dfeb;font-size:16.5px;line-height:1.5}
+.spgo{border:none;background:#e8a038;color:#13223a;font-weight:800;font-size:19px;border-radius:999px;padding:16px 54px;cursor:pointer;box-shadow:0 8px 24px rgba(232,160,56,.35);margin-top:4px}
+.spgo:active{transform:scale(.97)}
+.spby{color:#8fa1b8;font-size:13px;margin-top:6px}
 /* celebrations */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
 #congrats{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);z-index:31;pointer-events:none;opacity:0;
@@ -412,15 +426,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 
 <main>
   <section class="view" id="v-home">
-    <div class="cover">
-      <a href="#unit-13" class="coverimg"><img id="coverImg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate"></a>
-      <div>
-        <small class="kick">Student's Book · B2 Upper-Intermediate · Victor Boada</small>
-        <h1>Welcome!</h1>
-        <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
-        <a class="cta" id="contBtn" href="#unit-1">Start Unit 1</a>
-      </div>
-    </div>
     <div id="homeGrid"></div>
   </section>
 
@@ -476,6 +481,17 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 </div>
 <div class="pop" id="toc"></div>
 <div class="pop" id="audioPop"></div>
+<div id="splash" role="dialog" aria-label="Welcome">
+  <div class="spin">
+    <div class="splogo"><img src="icons/logo-mark.png" alt=""><span>Business English<br><b>in Practice</b></span></div>
+    <img class="spcov" src="pages/p001.jpg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate, by Victor Boada">
+    <small>Student's Book · B2 Upper-Intermediate</small>
+    <h1>Welcome!</h1>
+    <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
+    <button class="spgo" id="spGo">Start</button>
+    <span class="spby">by Victor Boada</span>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="congrats" aria-live="polite">Congratulations!</div>
@@ -619,8 +635,6 @@ function renderGrid(){
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
     <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
   $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
-  const last = store.get('lastUnit', null);
-  if (last != null && BOOK.units[last]) { $('contBtn').textContent = (progress(last) > 0 && progress(last) < 100 ? 'Continue ' : 'Open ') + BOOK.units[last].short; $('contBtn').href = '#unit-' + (last + 1); }
 }
 /* ===== Digital book viewer: real book pages + audio, exercises, pen, highlighter, eraser, notes ===== */
 const PW = 640, PH = Math.round(640 * 1813 / 1281);
@@ -1188,6 +1202,14 @@ new MutationObserver(() => {
   document.body.style.overflow = open ? 'hidden' : '';
   if (!open && $('v-unit').classList.contains('on') && $('pagewrap')){ V.resetGestures && V.resetGestures(); window.scrollTo(0, 0); fit(); }
 }).observe($('exSheet'), { attributes: true, attributeFilter: ['class'] });
+(function splash(){
+  const sp = $('splash'), deep = /^#unit-/.test(location.hash);
+  if (deep){ sp.classList.add('gone'); return; }
+  document.body.style.overflow = 'hidden';
+  const go = () => { sp.classList.add('out'); document.body.style.overflow = ''; if (location.hash !== '#home') location.hash = '#home';
+    setTimeout(() => { sp.classList.add('gone'); equalCards(); }, 450); };
+  $('spGo').addEventListener('click', go);
+})();
 let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('v-unit').classList.contains('on') && $('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } }, 120); });
 $('zoomOut').onclick = () => setZoom(1);
 document.addEventListener('keydown', e => { if (!$('v-unit').classList.contains('on') || e.target.closest('input,textarea')) return;
@@ -1306,7 +1328,6 @@ $('loop').onclick = () => { audio.loop = !audio.loop; $('loop').classList.toggle
 function openSheet(){ if (current >= 0) openTrack(current); }
 $('miniOpen').onclick = openSheet;
 $('close').onclick = () => $('sheet').classList.remove('on');
-$('coverImg').src = BOOK.coverSmall || BOOK.cover;
 
 if ('mediaSession' in navigator){
   navigator.mediaSession.setActionHandler('previoustrack', () => load(current-1, true));
