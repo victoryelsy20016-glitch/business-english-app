@@ -683,8 +683,6 @@ body.tmode.inunit .tfab{display:flex}
 #splash .spband h1{margin:0;color:#fff;font:800 24px/1.1 Montserrat,Inter,sans-serif}
 #splash .spband p{margin:0;color:#d3ddea;font-size:13px;line-height:1.4;max-width:420px}
 #splash .spgo{flex:none;margin:10px auto 0;padding:10px 34px !important;font-size:16px !important;min-width:0 !important;width:auto !important}
-#bookVeil{position:fixed;inset:0;z-index:39;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .3s ease}
-#bookVeil.on{opacity:1;pointer-events:auto;transition-duration:.2s}
 </style>
 </head>
 <body>
@@ -794,7 +792,6 @@ body.tmode.inunit .tfab{display:flex}
 <div class="pop" id="audioPop"></div>
 
 
-<div id="bookVeil" aria-hidden="true"></div>
 <div class="toast" id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="congrats" aria-live="polite">Congratulations!</div>
@@ -1393,7 +1390,7 @@ document.addEventListener('click', e => {
   if (e.target.id === 'lib'){ closeLib(); return; }
   const lb = e.target.closest('[data-book]'); if (lb){ const id = lb.dataset.book;
     if (id === 'tb' && !tUnlocked()){ $('libList').querySelector('.libcode').classList.add('on'); $('libCode').focus(); return; }
-    closeLib(); swapBook(id); return; }
+    switchBook(id); closeLib(); return; }
   if (e.target.closest('#libGo')){ unlockTeacher($('libCode').value).then(ok => { if (ok){ closeLib(); switchBook('tb', true); } else { $('libCode').value = ''; $('libErr').textContent = 'That code is not valid. Try again.'; } }); return; }
   if (e.target.closest('#tchOff')){ switchBook('sb'); lockTeacher(); renderLib && renderLib(); tchShow(); return; }   // Turn off = sign out: the code is asked again next time
   if (e.target.closest('#offBtn')){ $('offBtn').textContent = 'Saving…'; offlineSync(offShow).then(() => offlineCount().then(r => { offShow(r.have, r.total); if (r.have < r.total) toast('Some pages could not be saved: try again with a better connection'); })); return; }
@@ -1553,23 +1550,18 @@ function renderLib(){
     </button>${locked ? `<div class="libcode"><input id="libCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="libGo">Unlock</button><small id="libErr"></small></div>` : ''}`;
   }).join('');
 }
-function swapBook(id){   // a soft veil hides the page while the other book loads, so the screen never flashes
-  if (id === curBook()){ switchBook(id); return; }
-  const v = $('bookVeil'); v.classList.add('on');
-  setTimeout(() => {
-    switchBook(id);
-    const imgs = [...document.querySelectorAll('#pagewrap img')];
-    Promise.race([Promise.all(imgs.map(i => i.complete ? 0 : (i.decode ? i.decode().catch(() => 0) : 0))), new Promise(r => setTimeout(r, 900))])
-      .then(() => requestAnimationFrame(() => requestAnimationFrame(() => v.classList.remove('on'))));
-  }, 220);
-}
 function switchBook(id, first){
   const was = curBook();
   store.set('teacher', id === 'tb');
   applyTeacher(); renderGrid();
   ['exSheet', 'setSheet'].forEach(s => $(s) && $(s).classList.remove('on'));
-  if (id !== was || document.body.classList.contains('inunit')){   // each book opens on its own cover
-    const k = BOOK.units.findIndex(u => u.kind === 'intro');
+  const k = BOOK.units.findIndex(u => u.kind === 'intro');
+  const onCover = document.body.classList.contains('inunit') && V.k === k && $('pagewrap') && $('pagewrap').querySelector('.page[data-pi="0"] img');
+  if (onCover && id !== was){   // already on the cover: only the cover picture changes, swapped once the new one is ready
+    const im = onCover, next = pimg(BOOK.units[k].pages[0]), pre = new Image(); pre.src = next;
+    (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => { im.src = next; });
+    tFabSync(visible());
+  } else if (id !== was || document.body.classList.contains('inunit')){   // each book opens on its own cover
     store.set('page-unit-' + (k + 1), 0); V.startAt = 'first';
     if (location.hash === '#unit-' + (k + 1)) route(); else location.hash = '#unit-' + (k + 1);
   }
