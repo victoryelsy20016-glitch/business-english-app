@@ -9,8 +9,8 @@ def p42():
 <div class="opbig">4</div>
 <div class="opk">UNIT 4 · MEETINGS</div>
 <div class="opt">Let's get<br>started</div>
-<div class="frame" style="left:15mm;right:15mm;top:59mm;height:103mm">{photo('u4-hero', 'Verdeo marketing team in a glass meeting room, a woman chairing at the head of the table', 'Photorealistic editorial photo, modern bright meeting room with glass walls in a São Paulo food-tech company, six diverse colleagues around a wooden table with laptops, notebooks and coffee, a confident Brazilian woman in her fifties (the CEO) standing at the head of the table pointing at a screen with a simple chart, plants, natural daylight, warm tones, candid, 3:2')}</div>
-<div class="wcard" style="right:18mm;top:96mm;width:77mm">
+<div class="frame" style="left:15mm;right:15mm;top:59mm;height:103mm">{photo('u4-hero', 'Verdeo marketing team in a glass meeting room, a woman chairing at the head of the table', 'Photorealistic editorial photo, modern bright meeting room with glass walls in a São Paulo food-tech company, six diverse colleagues around a wooden table with laptops, notebooks and coffee, a confident Brazilian woman in her fifties (the CEO) standing at the head of the table pointing at a screen with a simple chart, plants, natural daylight, warm tones, candid, 3:2', pos='center top')}</div>
+<div class="wcard" style="left:19mm;top:63mm;width:74mm">
  <div class="wk">Verdeo Snacks · Agenda</div>
  <div style="font:700 13.4px Montserrat;margin-bottom:1mm">Asia launch – planning meeting</div>
  <div style="color:#5d6b7e;font-size:11.2px;margin-bottom:1.6mm">Tuesday 14 May · 9.30–10.30 · Room 3 + online<br>Chair: Marina Lopes · Minutes: Rafael Costa</div>

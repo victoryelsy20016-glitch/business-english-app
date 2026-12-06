@@ -162,12 +162,12 @@ def meta(who, mins):
 
 PHOTOS = []   # (slot, description, prompt) – collected while building, written to photos.md
 
-def photo(slot, desc, prompt, cls='', style=''):
+def photo(slot, desc, prompt, cls='', style='', pos='center'):
     PHOTOS.append((slot, desc, prompt))
     for ext in ('jpg', 'png', 'webp', 'jpeg'):
         p = os.path.join(IMG, f'{slot}.{ext}')
         if os.path.exists(p):
-            return f'<div class="ph {cls}" style="{style}"><img src="file://{p}"></div>'
+            return f'<div class="ph {cls}" style="{style}"><img src="file://{p}" style="object-position:{pos}"></div>'
     return (f'<div class="ph empty {cls}" style="{style}">{ICONS["cam"]}<div class="pt">PHOTO</div>'
             f'<div class="pd">{html.escape(desc)}</div></div>')
 
