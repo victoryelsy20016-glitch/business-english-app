@@ -207,8 +207,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pop{overflow-x:hidden}
 .pop a,.pop button.it{-webkit-user-drag:none;-webkit-touch-callout:none;transform-origin:14px 50%;transform:translateZ(0);will-change:transform;transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease}
 .pop.waving a.cur,.pop.picked a.cur{background:none;font-weight:inherit}
-.pop a.hov,.pop button.it.hov{background:var(--soft);font-weight:600}
-.pop.waving a.hov,.pop.waving button.it.hov{transform:translateZ(0) scale(1.1)}
+.pop a.hov,.pop button.it.hov,.pop h3.hov{background:var(--soft);font-weight:600}
+.pop h3{border-radius:10px;padding:4px 10px;margin-left:0;margin-right:0;transform-origin:14px 50%;transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease}
+.pop.waving a.hov,.pop.waving button.it.hov,.pop.waving h3.hov{transform:translateZ(0) scale(1.1)}
 .pop.on{visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0 round 14px);transform:none;transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1),visibility 0s}
 .pop h3{margin:6px 10px 8px;font-size:15px;color:var(--muted)}
 .pop a,.pop button.it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;color:var(--ink);padding:11px 10px;border-radius:10px;text-decoration:none;cursor:pointer;font-size:15px}
@@ -327,9 +328,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .setsheet{position:fixed;inset:0;z-index:45;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
 .setsheet.on{display:flex;overscroll-behavior:contain;touch-action:none}
 .setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:none;-webkit-user-select:none;user-select:none}
-.setin .setrow{transform-origin:50% 50%;padding-left:8px;padding-right:8px;margin:0 -8px;transform:translateZ(0);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;border-radius:12px}
-.setin .setrow.hov{background:var(--soft);border-top-color:transparent}
-.setin.waving .setrow.hov{transform:translateZ(0) scale(1.04)}
+.setin .sethd,.setin .setsec,.setin .setnote,.setin .setrow{transform-origin:50% 50%;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px;transform:translateZ(0);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;border-radius:12px}
+.setin .hov{background:var(--soft);border-top-color:transparent}
+.setin.waving .hov{transform:translateZ(0) scale(1.04)}
+.setin .setsec,.setin .setnote,.setin .sethd{padding-top:4px;padding-bottom:4px}
 .setin input{-webkit-user-select:text;user-select:text;touch-action:auto}
 .sethd{display:flex;align-items:center;justify-content:space-between}.sethd h3{margin:0;font-size:20px}
 .setsec{font-weight:800;color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 4px}
@@ -1939,13 +1941,13 @@ $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(
 /* Contents and audio lists: slide a finger to magnify the rows (one tic per row), the list scrolls by itself
    when the finger nears its top or bottom edge, and only a tap chooses a row. */
 let pw = null, popDragged = false;
-const popRows = pop => [...pop.querySelectorAll('a, button.it, .setrow')];
+const popRows = pop => [...pop.querySelectorAll('h3, a, button.it, .sethd, .setsec, .setnote, .setrow')];
 function popFrame(){
   if (!pw) return;
   const pop = pw.pop, r = pop.getBoundingClientRect(), edge = 64;
   if (pw.ty > r.bottom - edge) pop.scrollTop += Math.min(1, (pw.ty - (r.bottom - edge)) / edge) * 11;
   else if (pw.ty < r.top + edge) pop.scrollTop -= Math.min(1, ((r.top + edge) - pw.ty) / edge) * 11;
-  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest('.pop a, .pop button.it, .setin .setrow');
+  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest('.pop h3, .pop a, .pop button.it, .setin .sethd, .setin .setsec, .setin .setnote, .setin .setrow');
   if (row && row !== pw.row){ if (pw.row) pw.row.classList.remove('hov'); row.classList.add('hov'); pw.row = row; tick(CLICK.wave * (.92 + Math.random() * .16), 3300 + Math.random() * 400); }
   pw.raf = requestAnimationFrame(popFrame);
 }
