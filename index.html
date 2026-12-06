@@ -763,9 +763,10 @@ const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d
 /* teacher mode: a code unlocks the Teacher's Book and the answers (only a hash of the code is kept in the app) */
 const TEACHER_HASH = 'c8e664a1bcfc18ae56b9bad8027d7204b9ab21424993403bbb51f11b7e7b20e5';
 const isTeacher = () => store.get('teacher', false) === true;
-const tUnlocked = () => store.get('tunlocked', false) === true || isTeacher();
+const tUnlocked = () => isTeacher();   // the code is asked every time someone opens the Teacher's Book
+try { localStorage.removeItem('tunlocked'); } catch {}
 async function sha256(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-async function unlockTeacher(code){ const ok = (await sha256(code.trim().toUpperCase())) === TEACHER_HASH; if (ok) { store.set('tunlocked', true); store.set('teacher', true); } return ok; }
+async function unlockTeacher(code){ const ok = (await sha256(code.trim().toUpperCase())) === TEACHER_HASH; if (ok) store.set('teacher', true); return ok; }
 let saved = new Set(store.get('saved', []));
 let current = flat.findIndex(t => t.id === store.get('last', null));
 let rate = 1;
@@ -1295,7 +1296,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#tTx')){ clearInterval(TT.iv); $('tTimer').className = 'ttimer'; return; }
   if (e.target.closest('#twLater') || e.target.id === 'tWelcome'){ $('tWelcome').classList.remove('on'); return; }
   if (e.target.closest('#twGo')){ $('tWelcome').classList.remove('on'); }
-  if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { tchShow(); applyTeacher(); renderGrid(); $('setSheet').classList.remove('on'); teacherWelcome(); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
+  if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { store.set('teacher', false); tchShow(); $('setSheet').classList.remove('on'); switchBook('tb', true); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
   if (e.target.closest('#tchOn')){ switchBook('tb'); $('setSheet').classList.remove('on'); return; }
   if (e.target.closest('#libBtn')){ if ($('lib').classList.contains('on')) closeLib(); else { renderLib(); $('lib').classList.remove('closing'); $('lib').classList.add('on'); $('libBtn').setAttribute('aria-expanded', 'true'); } return; }
   if (e.target.id === 'lib'){ closeLib(); return; }
@@ -1303,7 +1304,7 @@ document.addEventListener('click', e => {
     if (id === 'tb' && !tUnlocked()){ $('libList').querySelector('.libcode').classList.add('on'); $('libCode').focus(); return; }
     switchBook(id); closeLib(); return; }
   if (e.target.closest('#libGo')){ unlockTeacher($('libCode').value).then(ok => { if (ok){ closeLib(); switchBook('tb', true); } else { $('libCode').value = ''; $('libErr').textContent = 'That code is not valid. Try again.'; } }); return; }
-  if (e.target.closest('#tchOff')){ store.set('teacher', false); tchShow(); applyTeacher(); renderGrid(); toast('Teacher mode off'); return; }
+  if (e.target.closest('#tchOff')){ switchBook('sb'); tchShow(); return; }
   if (e.target.closest('#offBtn')){ $('offBtn').textContent = 'Saving…'; offlineSync(offShow).then(() => offlineCount().then(r => { offShow(r.have, r.total); if (r.have < r.total) toast('Some pages could not be saved: try again with a better connection'); })); return; }
   if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
   const rb = e.target.closest('[data-rst]');
@@ -1453,7 +1454,7 @@ function closeLib(){
 function renderLib(){
   const cur = curBook();
   $('libList').innerHTML = LIBRARY.map(b => {
-    const locked = b.code && !tUnlocked();
+    const locked = b.code && b.id !== cur;
     return `<button class="libitem${b.id === cur ? ' on' : ''}" data-book="${b.id}">
       <span class="bkc big"><img src="${esc(b.cover)}" alt=""></span>
       <span class="lt"><b>${esc(b.title)}</b><small>${esc(b.ed)}</small>${locked ? '<em class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Teacher code required</em>' : ''}</span>
@@ -1462,11 +1463,17 @@ function renderLib(){
   }).join('');
 }
 function switchBook(id, first){
+  const was = curBook();
   store.set('teacher', id === 'tb');
   applyTeacher(); renderGrid();
-  if (document.body.classList.contains('inunit')) route();
+  ['exSheet', 'setSheet'].forEach(s => $(s) && $(s).classList.remove('on'));
+  if (id !== was || document.body.classList.contains('inunit')){   // each book opens on its own cover
+    const k = BOOK.units.findIndex(u => u.kind === 'intro');
+    store.set('page-unit-' + (k + 1), 0); V.startAt = 'first';
+    if (location.hash === '#unit-' + (k + 1)) route(); else location.hash = '#unit-' + (k + 1);
+  }
   toast(id === 'tb' ? "Teacher's Book" : "Student's Book");
-  if (first) teacherWelcome();
+  if (first && !store.get('tWelcomed', false)){ store.set('tWelcomed', true); teacherWelcome(); }
 }
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
@@ -1549,7 +1556,6 @@ function openSettings(){
 function tchShow(){
   $('tchBox').innerHTML = isTeacher()
     ? `<p class="setnote">Open any unit: the gold <b>Teacher's notes</b> button shows the notes, answers and timers for the page you are on. Every exercise also has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>`
-    : tUnlocked() ? `<p class="setnote">The Teacher's Book is unlocked on this device. Switch books with the book icon at the top left.</p><div class="setrow"><span>Teacher's Book unlocked ✓<small>Now open: Student's Book</small></span><button id="tchOn">Open it</button></div>`
     : `<p class="setnote">Teachers: enter your code to unlock the Teacher's Book and the answers.</p><div class="setrow tch"><input id="tchCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="tchGo">Unlock</button></div>`;
 }
 function resetUnit(k){
