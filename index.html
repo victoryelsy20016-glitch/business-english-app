@@ -1393,7 +1393,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#twGo')){ $('tWelcome').classList.remove('on'); }
   if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { store.set('teacher', false); tchShow(); $('setSheet').classList.remove('on'); switchBook('tb', true); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
   if (e.target.closest('#tchOn')){ switchBook('tb'); $('setSheet').classList.remove('on'); return; }
-  if (e.target.closest('#libBtn')){ if ($('lib').classList.contains('on')) closeLib(); else { renderLib(); unitsMenu(false, true); $('lib').classList.remove('closing'); $('lib').classList.add('on'); $('libBtn').setAttribute('aria-expanded', 'true'); } return; }
+  if (e.target.closest('#libBtn')){ if ($('lib').classList.contains('on') && !$('lib').classList.contains('closing')) closeLib(); else { renderLib(); unitsMenu(false, true); clearTimeout($('lib')._t); $('lib').classList.remove('closing'); $('lib').classList.add('on'); $('libBtn').setAttribute('aria-expanded', 'true'); } return; }
   if (e.target.id === 'lib'){ closeLib(); return; }
   const lb = e.target.closest('[data-book]'); if (lb){ const id = lb.dataset.book;
     if (id === 'tb' && !tUnlocked()){ $('libList').querySelector('.libcode').classList.add('on'); $('libCode').focus(); return; }
@@ -1544,11 +1544,11 @@ const curBook = () => isTeacher() ? 'tb' : 'sb';
 function closeLib(){
   const l = $('lib'); if (!l.classList.contains('on')) return;
   l.classList.add('closing'); $('libBtn').setAttribute('aria-expanded', 'false');
-  setTimeout(() => l.classList.remove('on', 'closing'), 500);
+  clearTimeout(l._t); l._t = setTimeout(() => l.classList.remove('on', 'closing'), 500);
 }
-function renderLib(){
+function renderLib(){   // rebuilt only when something changed, so the covers never blink
   const cur = curBook();
-  $('libList').innerHTML = LIBRARY.map(b => {
+  const html = LIBRARY.map(b => {
     const locked = b.code && b.id !== cur && !tUnlocked();
     return `<button class="libitem${b.id === cur ? ' on' : ''}" data-book="${b.id}">
       <span class="bkc big"><img src="${esc(b.cover)}" alt=""></span>
@@ -1556,6 +1556,7 @@ function renderLib(){
       ${b.id === cur ? '<span class="libok" aria-label="Open now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>' : ''}
     </button>${locked ? `<div class="libcode"><input id="libCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="libGo">Unlock</button><small id="libErr"></small></div>` : ''}`;
   }).join('');
+  if ($('libList')._html !== html){ $('libList').innerHTML = html; $('libList')._html = html; }
 }
 function switchBook(id, first){
   const was = curBook();
