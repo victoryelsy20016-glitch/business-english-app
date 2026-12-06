@@ -353,14 +353,16 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .bkc img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .bkc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 70%,rgba(0,0,0,.1));z-index:1}
 .bkc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
-.lib{position:fixed;inset:0;z-index:40;display:none}
-.lib.on{display:block;animation:libbg .5s ease forwards}
-.lib.closing{animation:libbgout .5s ease forwards}
 @keyframes libbg{from{background:rgba(10,18,30,0)}to{background:rgba(10,18,30,.32)}}
 @keyframes libbgout{from{background:rgba(10,18,30,.32)}to{background:rgba(10,18,30,0)}}
+/* My books: plain transitions (no animation end-states), so the dimming never blinks for a frame */
+.lib{position:fixed;inset:0;z-index:40;display:block;visibility:hidden;pointer-events:none;background:rgba(10,18,30,0);transition:background-color .5s ease,visibility 0s linear .5s}
+.lib.on{visibility:visible;pointer-events:auto;background:rgba(10,18,30,.32);transition:background-color .5s ease,visibility 0s}
+.lib.on.closing{background:rgba(10,18,30,0);pointer-events:none}
+.lib .libin{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px);transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1)}
+.lib.on .libin{clip-path:inset(0 0 0 0 round 18px);transform:none}
+.lib.on.closing .libin{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px)}
 .libin{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 66px);width:min(360px,calc(100vw - 20px));background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.3);padding:12px}
-.lib.on .libin{animation:libdown .5s cubic-bezier(.45,.05,.25,1) both}
-.lib.closing .libin{animation:libup .5s cubic-bezier(.45,.05,.25,1) both}
 @keyframes libdown{from{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px)}to{clip-path:inset(0 0 0 0 round 18px);transform:none}}
 @keyframes libup{from{clip-path:inset(0 0 0 0 round 18px)}to{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px)}}
 .libh{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 6px 8px}
@@ -1697,6 +1699,7 @@ function showWelcome(withLogo){
   if (location.hash !== '#home') location.replace('#home');
   if (withLogo) playIntro();
 }
+$('intro').addEventListener('animationend', e => { if (e.animationName === 'introout') $('intro').classList.remove('on'); });   // hide the moment the fade ends
 function playIntro(){   // the logo picks up exactly where the phone's own launch screen leaves it (same size and place), then light sweep, gold glow and a soft fade
   const it = $('intro'), img = it.querySelector('img'); clearTimeout(it._t);
   const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 3800); };
