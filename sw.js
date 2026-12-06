@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v59';
+const VERSION = 'bep-v60';
 const SHELL = ['./', 'index.html', 'book.js', 'teacher.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
 
@@ -10,7 +10,7 @@ const PAGES = 'bep-pages';   // las páginas del libro: se guardan aparte y no s
 async function saveAllPages(){
   try {
     const txt = await (await fetch('book.js', {cache: 'no-store'})).text();
-    const urls = [...new Set(txt.match(/pages\/[\w.-]+\.(?:jpg|png|webp)/g) || [])];
+    const urls = [...new Set(txt.match(/pages\/[\w.-]+\.(?:jpg|png|webp)(?:\?v=\w+)?/g) || [])];
     const c = await caches.open(PAGES);
     for (const u of urls) { if (!(await c.match(u))) { try { await c.add(u); } catch (e) {} } }
   } catch (e) {}
@@ -29,11 +29,13 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/audio/')) return; // los audios se cargan de internet
   if (url.pathname.includes('/pages/')) {
-    // página del libro: se muestra al instante desde el móvil y se actualiza por detrás si hay internet
+    // página del libro: si el móvil ya tiene esta versión (?v=…) la muestra al instante;
+    // si la página ha cambiado, descarga la nueva; sin internet, usa la última copia guardada
     e.respondWith(caches.open(PAGES).then(async c => {
-      const hit = await c.match(e.request, {ignoreSearch: true}) || await c.match(url.pathname.replace(/^.*\/pages\//, 'pages/'));
-      const net = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }).catch(() => hit);
-      return hit || net;
+      const hit = await c.match(e.request);
+      if (hit) return hit;
+      try { const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()); return r; }
+      catch (err) { return (await c.match(e.request, {ignoreSearch: true})) || (await c.match(url.pathname.replace(/^.*\/pages\//, 'pages/'))) || Response.error(); }
     }));
     return;
   }

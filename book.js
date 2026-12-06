@@ -3039,7 +3039,7 @@ const BOOK = {
    "icon": "table",
    "pages": [
     {
-     "img": "pages/p042.jpg",
+     "img": "pages/p042.jpg?v=b396a9c0",
      "label": "p. 42 · Opener",
      "hotspots": [
       {
@@ -3050,7 +3050,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p043.jpg",
+     "img": "pages/p043.jpg?v=089d6209",
      "label": "p. 43 · Opener",
      "hotspots": [
       {
@@ -3062,7 +3062,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p044.jpg",
+     "img": "pages/p044.jpg?v=4ca32488",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3078,7 +3078,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p045.jpg",
+     "img": "pages/p045.jpg?v=1a8938aa",
      "label": "p. 45 · Grammar",
      "hotspots": [
       {
@@ -3094,7 +3094,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p046.jpg",
+     "img": "pages/p046.jpg?v=811de220",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3115,7 +3115,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p047.jpg",
+     "img": "pages/p047.jpg?v=c1896ce5",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3146,7 +3146,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p048.jpg",
+     "img": "pages/p048.jpg?v=eda32131",
      "label": "p. 48 · Writing",
      "hotspots": [
       {
@@ -3157,7 +3157,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p049.jpg",
+     "img": "pages/p049.jpg?v=96da101e",
      "label": "p. 49 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3188,11 +3188,11 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p050.jpg",
+     "img": "pages/p050.jpg?v=e578532e",
      "label": "p. 50 · Real-world task"
     },
     {
-     "img": "pages/p051.jpg",
+     "img": "pages/p051.jpg?v=0d23570d",
      "label": "p. 51 · In a nutshell",
      "hotspots": [
       {
@@ -3986,7 +3986,7 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u4.jpg"
+   "card": "pages/card-u4.jpg?v=8e61ed29"
   },
   {
    "short": "Unit 5",
@@ -3995,7 +3995,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg",
+     "img": "pages/p052.jpg?v=7984cc26",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4006,7 +4006,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p053.jpg",
+     "img": "pages/p053.jpg?v=d7b91fe9",
      "label": "p. 53 · Opener",
      "hotspots": [
       {
@@ -4018,7 +4018,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p054.jpg",
+     "img": "pages/p054.jpg?v=70b3e775",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4034,7 +4034,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p055.jpg",
+     "img": "pages/p055.jpg?v=1bd39e63",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4050,7 +4050,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p056.jpg",
+     "img": "pages/p056.jpg?v=61db59bb",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4071,7 +4071,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p057.jpg",
+     "img": "pages/p057.jpg?v=d378b56d",
      "label": "p. 57 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -4107,7 +4107,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p058.jpg",
+     "img": "pages/p058.jpg?v=873eab75",
      "label": "p. 58 · Writing",
      "hotspots": [
       {
@@ -4118,7 +4118,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p059.jpg",
+     "img": "pages/p059.jpg?v=7ec0c44a",
      "label": "p. 59 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4149,11 +4149,11 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p060.jpg",
+     "img": "pages/p060.jpg?v=921c761d",
      "label": "p. 60 · Real-world task"
     },
     {
-     "img": "pages/p061.jpg",
+     "img": "pages/p061.jpg?v=53fec4d5",
      "label": "p. 61 · In a nutshell",
      "hotspots": [
       {
@@ -5090,7 +5090,7 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u5.jpg"
+   "card": "pages/card-u5.jpg?v=9d320a5f"
   },
   {
    "short": "Unit 6",
@@ -5206,7 +5206,7 @@ const BOOK = {
      "label": "p. 145 · Grammar overview"
     },
     {
-     "img": "pages/p146.jpg",
+     "img": "pages/p146.jpg?v=6a73f107",
      "label": "p. 146 · Grammar overview"
     },
     {
@@ -5222,11 +5222,11 @@ const BOOK = {
      "label": "p. 158 · Audioscripts"
     },
     {
-     "img": "pages/p159.jpg",
+     "img": "pages/p159.jpg?v=24ac0e2f",
      "label": "p. 159 · Audioscripts"
     },
     {
-     "img": "pages/p160.jpg",
+     "img": "pages/p160.jpg?v=9e9ac3b4",
      "label": "p. 160 · Audioscripts"
     }
    ],

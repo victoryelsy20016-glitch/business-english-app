@@ -38,17 +38,22 @@ src = open(os.path.join(ROOT, 'book.js'), encoding='utf-8').read()
 head, js = src.split('const BOOK = ', 1)
 BOOK = json.loads(js.strip().rstrip(';'))
 
+import hashlib
+def V(path):   # pages/p042.jpg -> pages/p042.jpg?v=<hash>: when a page changes, phones download the new one
+    h = hashlib.md5(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:8]
+    return f'{path}?v={h}'
+
 def unit_pages(mod):
-    return [dict({'img': f'pages/p{n:03d}.jpg', 'label': f'p. {n} · {lab}'}, **({'hotspots': spots[f'p{n:03d}']} if spots[f'p{n:03d}'] else {})) for n, _, lab in mod.PAGES]
+    return [dict({'img': V(f'pages/p{n:03d}.jpg'), 'label': f'p. {n} · {lab}'}, **({'hotspots': spots[f'p{n:03d}']} if spots[f'p{n:03d}'] else {})) for n, _, lab in mod.PAGES]
 
 for k, mod, c in ((3, unit4, content4), (4, unit5, content5)):
     u = BOOK['units'][k]
-    u['pages'] = unit_pages(mod); u['tracks'] = c.TRACKS; u['exercises'] = c.EX; u['card'] = f'pages/card-u{k + 1}.jpg'
+    u['pages'] = unit_pages(mod); u['tracks'] = c.TRACKS; u['exercises'] = c.EX; u['card'] = V(f'pages/card-u{k + 1}.jpg')
     # keep previously recorded audio paths
 ex_unit = next(u for u in BOOK['units'] if u.get('kind') == 'extras')
-have = {p['img'] for p in ex_unit['pages']}
+ex_unit['pages'] = [p for p in ex_unit['pages'] if not re.search(r'p(146|159|160)\.jpg', p['img'])]
 for n, lab in ((146, 'Grammar overview'), (159, 'Audioscripts'), (160, 'Audioscripts')):
-    if f'pages/p{n:03d}.jpg' not in have: ex_unit['pages'].append({'img': f'pages/p{n:03d}.jpg', 'label': f'p. {n} · {lab}'})
+    ex_unit['pages'].append({'img': V(f'pages/p{n:03d}.jpg'), 'label': f'p. {n} · {lab}'})
 ex_unit['pages'].sort(key=lambda p: int(re.search(r'p(\d+)\.jpg', p['img']).group(1)))
 open(os.path.join(ROOT, 'book.js'), 'w', encoding='utf-8').write(head + 'const BOOK = ' + json.dumps(BOOK, ensure_ascii=False, indent=1) + ';\n')
 
