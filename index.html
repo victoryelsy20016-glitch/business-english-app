@@ -616,11 +616,11 @@ body.tmode.inunit .tfab{display:flex}
 .uback{position:fixed;left:0;right:0;bottom:0;top:var(--menuTop,170px);z-index:30;background:rgba(10,18,30,.30);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s ease}
 .uback.on{opacity:1;pointer-events:auto}
 .umenu{position:fixed;left:0;right:0;top:var(--menuTop,170px);z-index:31;max-height:calc(100dvh - var(--menuTop,170px) - 86px);overflow:auto;overscroll-behavior:contain;
-  background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line);border-radius:0 0 24px 24px;box-shadow:0 22px 44px rgba(10,18,30,.24);
-  clip-path:inset(0 0 100% 0 round 0 0 24px 24px);transform:translateY(-12px);opacity:.4;pointer-events:none;
-  transition:clip-path .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),opacity .3s ease}
-.umenu.on{clip-path:inset(0 0 0 0 round 0 0 24px 24px);transform:none;opacity:1;pointer-events:auto}
-:root[data-theme=dark] .umenu{background:rgba(17,25,37,.92)}
+  background:var(--card);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line);border-radius:0 0 24px 24px;box-shadow:0 22px 44px rgba(10,18,30,.24);
+  clip-path:inset(0 0 100% 0 round 0 0 24px 24px);transform:translateY(-6px);pointer-events:none;visibility:hidden;
+  transition:clip-path .48s cubic-bezier(.32,.72,0,1),transform .48s cubic-bezier(.32,.72,0,1),visibility 0s linear .48s}
+.umenu.on{clip-path:inset(0 0 0 0 round 0 0 24px 24px);transform:none;pointer-events:auto;visibility:visible;transition:clip-path .48s cubic-bezier(.32,.72,0,1),transform .48s cubic-bezier(.32,.72,0,1),visibility 0s}
+:root[data-theme=dark] .umenu{background:#111925}
 .umin{max-width:760px;margin:0 auto;padding:14px 14px 18px}
 .umh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 4px 12px}
 .umh small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:800}
@@ -628,8 +628,7 @@ body.tmode.inunit .tfab{display:flex}
 .umh span{font-size:12.5px;color:var(--muted);white-space:nowrap}
 .ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
 @media(min-width:560px){.ugrid{grid-template-columns:repeat(4,1fr)}}
-.ut{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
-.umenu.on .ut{opacity:1;transform:none;transition-delay:calc(var(--i) * 30ms + 90ms)}
+.ut{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;-webkit-tap-highlight-color:transparent}
 .ut .uth{position:relative;width:100%;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#2a3f5e,#13223a);box-shadow:0 5px 14px rgba(10,18,30,.18);display:grid;place-items:center;transition:transform .25s cubic-bezier(.22,1,.36,1)}
 .ut:active .uth{transform:scale(.95)}
 .ut img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1820,23 +1819,14 @@ function menuSound(open){
   try {
     UNSFX = UNSFX || new (window.AudioContext || window.webkitAudioContext)();
     if (UNSFX.state === 'suspended') UNSFX.resume();
-    const t = UNSFX.currentTime + .01, out = UNSFX.createGain(); out.gain.value = .9; out.connect(UNSFX.destination);
-    const len = .4, buf = UNSFX.createBuffer(1, Math.floor(UNSFX.sampleRate * len), UNSFX.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const t = UNSFX.currentTime + .005, len = .03;
+    const buf = UNSFX.createBuffer(1, Math.floor(UNSFX.sampleRate * len), UNSFX.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);   // a tiny tick of noise
     const n = UNSFX.createBufferSource(), f = UNSFX.createBiquadFilter(), g = UNSFX.createGain();
-    n.buffer = buf; f.type = 'bandpass'; f.Q.value = .8;
-    f.frequency.setValueAtTime(open ? 360 : 2300, t); f.frequency.exponentialRampToValueAtTime(open ? 2700 : 420, t + (open ? .32 : .22));
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(open ? .09 : .06, t + .07); g.gain.exponentialRampToValueAtTime(.0001, t + (open ? .36 : .25));
-    n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + len);
-    (open ? [[1318.5, .16, .04], [1975.5, .23, .03]] : [[880, .05, .025]]).forEach(([fr, dt, v]) => {
-      const o = UNSFX.createOscillator(), o2 = UNSFX.createOscillator(), h = UNSFX.createGain(), gg = UNSFX.createGain();
-      o.type = o2.type = 'sine'; o.frequency.value = fr; o2.frequency.value = fr * 2.01; h.gain.value = .22;
-      o2.connect(h); h.connect(gg); o.connect(gg); gg.connect(out);
-      gg.gain.setValueAtTime(.0001, t + dt); gg.gain.exponentialRampToValueAtTime(v, t + dt + .008); gg.gain.exponentialRampToValueAtTime(.0001, t + dt + (open ? .9 : .3));
-      o.start(t + dt); o2.start(t + dt); o.stop(t + dt + 1); o2.stop(t + dt + 1);
-    });
+    n.buffer = buf; f.type = 'bandpass'; f.frequency.value = open ? 3200 : 2600; f.Q.value = 1.4; g.gain.value = .55;
+    n.connect(f); f.connect(g); g.connect(UNSFX.destination); n.start(t);
   } catch {}
-  try { navigator.vibrate && navigator.vibrate(open ? 12 : 8); } catch {}
+  try { navigator.vibrate && navigator.vibrate(8); } catch {}
 }
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderUnits(){
