@@ -663,35 +663,43 @@ body.tmode.inunit .tfab{display:flex}
 .ut b{font-size:11.5px;line-height:1.25;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ut.soon b,.ut.soon small{color:var(--muted)}
 
-/* Welcome screen: the cover runs edge to edge and melts into a blurred copy of itself; the words sit on its lower part (never on the faces) */
-#splash{padding:0 !important;display:block !important;overflow:hidden !important;background:#0c1726 !important}
-#splash .spin{position:absolute;inset:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0;overflow:hidden}
-#splash .spbg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.2);pointer-events:none}
-#splash .spcov{position:relative;flex:none;transform:none;width:min(100vw,560px);height:calc(min(100vw,560px) / .707 * .735);object-fit:cover;object-position:top;margin:0;border-radius:0;box-shadow:none;
-  -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
-#splash .spfade{position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(180deg,rgba(12,23,38,0),rgba(12,23,38,.55) 40%,rgba(12,23,38,.85));pointer-events:none}
-#splash .sptext{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;padding:0 24px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:520px}
-#splash .splogo{margin:0 0 2px}
-#splash .splogo img{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
-#splash .sptext small{color:#f3b44f;font-size:13.5px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-#splash .sptext h1{color:#fff;font-size:36px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-#splash .sptext p{color:#e3eaf3;font-size:15.5px;max-width:420px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-#splash .spgo{margin-top:6px}
+/* Welcome screen laid out like the book cover: logo on top, the cover photo, the three-colour bar and the dark band with the text */
+#splash{padding:0 !important;display:block !important;overflow:hidden !important;background:#13223a !important}
+#splash .spin{position:absolute;inset:0;max-width:none;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0;text-align:left;overflow:hidden}
+#splash .sphead{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 18px) 20px 16px}
+#splash .sphead img{width:clamp(60px, 9vh, 84px);height:clamp(60px, 9vh, 84px);border-radius:16px;background:#fff;padding:4px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+#splash .sphead span{font:800 clamp(20px, 2.9vh, 26px)/1.1 Montserrat,Inter,sans-serif;color:#fff;letter-spacing:-.01em}
+#splash .sphead b{display:block;color:#e8a038}
+#splash .spcov{flex:none;width:100%;height:clamp(190px, calc(100vh - 470px), calc(100vw * .785));height:clamp(190px, calc(100dvh - 470px), min(calc(100vw * .785), 520px));max-width:none;object-fit:cover;object-position:50% 40%;margin:0;border-radius:0;box-shadow:none;transform:none;-webkit-mask-image:none;mask-image:none}
+#splash .spbar{flex:none;display:flex;height:6px}
+#splash .spbar i{flex:1}#splash .spbar i:nth-child(1){background:#e8a038}#splash .spbar i:nth-child(2){background:#1ea898}#splash .spbar i:nth-child(3){background:#2a6fd6}
+#splash .spband{flex:none;background:#13223a;padding:18px 24px calc(env(safe-area-inset-bottom) + 22px);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+body.tmode #splash .spband,body.tmode #splash{background:#0e4f57 !important}
+#splash .spband small{color:#e8a038;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+#splash .spband h1{margin:0;color:#fff;font:800 32px/1.08 Montserrat,Inter,sans-serif}
+#splash .spband p{margin:0;color:#d6dfeb;font-size:15px;line-height:1.45;max-width:440px}
+#splash .spfeat{list-style:none;margin:6px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#splash .spfeat li{font-size:12px;font-weight:700;color:#e6edf5;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:4px 10px}
+#splash .spfeat b{color:#e8a038}
+#splash .spauth{display:flex;align-items:center;gap:8px;color:#c9d4e2;font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin:4px 0 6px}
+#splash .spauth i{width:22px;height:2px;background:#e8a038}
+#splash .spgo{align-self:stretch;margin-top:4px}
 </style>
 </head>
 <body>
 <div id="intro" class="on" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
-    <img class="spbg" src="pages/p001.jpg" alt="" aria-hidden="true">
+    <header class="sphead"><img src="icons/logo-mark.png" alt=""><span>Business English<b>in Practice</b></span></header>
     <img class="spcov" src="pages/p001.jpg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate, by Victor Boada">
-    <div class="spfade"></div>
-    <div class="sptext">
-    <div class="splogo"><img src="icons/logo-mark.png" alt=""></div>
-    <small id="spEd">Student's Book · B2 Upper-Intermediate</small>
-    <h1>Welcome!</h1>
-    <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
-    <button class="spgo" id="spGo">Start</button>
+    <div class="spbar"><i></i><i></i><i></i></div>
+    <div class="spband">
+      <small id="spEd">Student's Book · B2 Upper-Intermediate</small>
+      <h1>Welcome!</h1>
+      <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
+      <ul class="spfeat"><li><b>12</b> units</li><li>Audio</li><li>Interactive exercises</li><li>Notes &amp; pen</li></ul>
+      <div class="spauth"><i></i>Victor Boada</div>
+      <button class="spgo" id="spGo">Start</button>
     </div>
   </div>
 </div>
