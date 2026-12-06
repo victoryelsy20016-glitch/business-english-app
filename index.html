@@ -1305,9 +1305,7 @@ document.addEventListener('click', e => {
     if (id === 'tb' && !tUnlocked()){ $('libList').querySelector('.libcode').classList.add('on'); $('libCode').focus(); return; }
     switchBook(id); closeLib(); return; }
   if (e.target.closest('#libGo')){ unlockTeacher($('libCode').value).then(ok => { if (ok){ closeLib(); switchBook('tb', true); } else { $('libCode').value = ''; $('libErr').textContent = 'That code is not valid. Try again.'; } }); return; }
-  if (e.target.closest('#tchOff')){ switchBook('sb'); tchShow(); return; }
-  const lk = e.target.closest('#tchLock'); if (lk){ if (!lk.classList.contains('ask')){ lk.classList.add('ask'); lk.textContent = 'Sure?'; setTimeout(() => { if (lk.isConnected && lk.classList.contains('ask')){ lk.classList.remove('ask'); lk.textContent = 'Remove'; } }, 3000); return; }
-    const was = isTeacher(); lockTeacher(); if (was) switchBook('sb'); tchShow(); toast('Teacher code removed from this device'); return; }
+  if (e.target.closest('#tchOff')){ switchBook('sb'); lockTeacher(); renderLib && renderLib(); tchShow(); return; }   // Turn off = sign out: the code is asked again next time
   if (e.target.closest('#offBtn')){ $('offBtn').textContent = 'Saving…'; offlineSync(offShow).then(() => offlineCount().then(r => { offShow(r.have, r.total); if (r.have < r.total) toast('Some pages could not be saved: try again with a better connection'); })); return; }
   if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
   const rb = e.target.closest('[data-rst]');
@@ -1557,11 +1555,10 @@ function openSettings(){
   tchShow();
 }
 function tchShow(){
-  const lock = `<div class="setrow"><span>Teacher code<small>Saved on this device. Remove it to ask for the code again.</small></span><button id="tchLock">Remove</button></div>`;
   $('tchBox').innerHTML = isTeacher()
-    ? `<p class="setnote">Open any unit: the gold <b>Teacher's notes</b> button shows the notes, answers and timers for the page you are on. Every exercise also has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>` + lock
+    ? `<p class="setnote">Open any unit: the gold <b>Teacher's notes</b> button shows the notes, answers and timers for the page you are on. Every exercise also has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>`
     : tUnlocked()
-    ? `<p class="setnote">The Teacher's Book is unlocked on this device. Switch books from the cover menu at any time.</p><div class="setrow"><span>Teacher's Book ✓<small>Unlocked</small></span><button id="tchOn">Open</button></div>` + lock
+    ? `<p class="setnote">The Teacher's Book is unlocked on this device. Switch books from the cover menu at any time.</p><div class="setrow"><span>Teacher's Book ✓<small>Unlocked</small></span><button id="tchOn">Open</button></div>`
     : `<p class="setnote">Teachers: enter your code to unlock the Teacher's Book and the answers.</p><div class="setrow tch"><input id="tchCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="tchGo">Unlock</button></div>`;
 }
 function resetUnit(k){
