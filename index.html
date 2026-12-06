@@ -327,6 +327,34 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .setrow button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-width:84px}
 .setrow button.ask{background:#c0392b;color:#fff;border-color:#c0392b}
 .setrow.all span{font-weight:800}
+/* book switcher */
+.mini{display:none !important}
+.bookbtn{flex:none;position:relative;display:flex;align-items:center;gap:2px;border:none;background:none;padding:0 4px 0 0;cursor:pointer;color:#fff}
+.bkc{display:block;width:32px;height:44px;border-radius:2px 4px 4px 2px;overflow:hidden;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.45);transform:perspective(200px) rotateY(-12deg);transition:transform .2s}
+.bkc img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.bkc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 70%,rgba(0,0,0,.1));z-index:1}
+.bkc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
+.bookbtn:hover .bkc{transform:perspective(200px) rotateY(-4deg)}
+.bkchev{width:14px;height:14px;opacity:.85}
+.lib{position:fixed;inset:0;z-index:30;display:none;background:rgba(10,18,30,.35)}
+.lib.on{display:block;animation:twfade .2s ease}
+.libin{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 70px);width:min(360px,calc(100vw - 20px));background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:12px;animation:libdrop .25s cubic-bezier(.2,.8,.2,1);transform-origin:20px 0}
+@keyframes libdrop{from{transform:translateY(-8px) scale(.97);opacity:0}}
+.libh{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 6px 8px}
+.libitem{width:100%;display:flex;align-items:center;gap:14px;border:none;background:none;color:inherit;font:inherit;text-align:left;padding:10px 8px;border-radius:12px;cursor:pointer}
+.libitem:hover{background:var(--bg)}
+.libitem.on{background:var(--bg)}
+.bkc.big{width:46px;height:64px;transform:perspective(240px) rotateY(-10deg)}
+.lt{flex:1;min-width:0}.lt b{display:block;font-size:15px}.lt small{display:block;color:var(--muted);font-size:13.5px}
+.lk{display:flex;align-items:center;gap:4px;font-style:normal;font-size:12px;font-weight:700;color:#b8741a;margin-top:3px}.lk svg{width:14px;height:14px}
+.libok{width:26px;height:26px;border-radius:50%;background:#1ea898;color:#fff;display:grid;place-items:center;flex:none}.libok svg{width:16px;height:16px}
+.libcode{display:none;flex-wrap:wrap;gap:8px;padding:4px 8px 10px 68px}
+.libcode.on{display:flex}
+.libcode input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.libcode button{border:none;border-radius:12px;background:#e8a038;color:#13223a;font:inherit;font-weight:800;padding:0 16px;cursor:pointer}
+.libcode small{width:100%;color:#c0392b;font-size:13px}
+.libcode small:empty{display:none}
+
 /* ===== teacher mode ===== */
 .tpill{display:none;margin-left:6px;background:#e8a038;color:#13223a;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:1px 7px;vertical-align:1px}
 body.tmode .tpill{display:inline-block}
@@ -566,13 +594,17 @@ body.tmode.inunit .tfab{display:flex}
 </head>
 <body>
 <div class="top">
-  <div class="logo"><img src="icons/logo-mark.png" alt="Business English in Practice logo" width="40" height="40"></div>
+  <button class="bookbtn" id="libBtn" aria-label="My books: switch book" aria-haspopup="true"><span class="bkc"><img id="libCur" src="pages/cover-sm.jpg" alt=""></span><svg class="bkchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="brand"><strong>Business English</strong><span>in Practice · B2<em class="tpill">Teacher</em></span></div>
   <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
   <button class="iconbtn" id="quitBtn" aria-label="Close the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 
+<div class="lib" id="lib" role="dialog" aria-label="My books"><div class="libin">
+  <div class="libh">My books</div>
+  <div id="libList"></div>
+</div></div>
 <main>
   <section class="view" id="v-home">
     <div id="homeGrid"></div>
@@ -715,8 +747,9 @@ const store = { get(k, d){ try { return JSON.parse(localStorage.getItem(k)) ?? d
 /* teacher mode: a code unlocks the Teacher's Book and the answers (only a hash of the code is kept in the app) */
 const TEACHER_HASH = 'c8e664a1bcfc18ae56b9bad8027d7204b9ab21424993403bbb51f11b7e7b20e5';
 const isTeacher = () => store.get('teacher', false) === true;
+const tUnlocked = () => store.get('tunlocked', false) === true || isTeacher();
 async function sha256(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-async function unlockTeacher(code){ const ok = (await sha256(code.trim().toUpperCase())) === TEACHER_HASH; if (ok) store.set('teacher', true); return ok; }
+async function unlockTeacher(code){ const ok = (await sha256(code.trim().toUpperCase())) === TEACHER_HASH; if (ok) { store.set('tunlocked', true); store.set('teacher', true); } return ok; }
 let saved = new Set(store.get('saved', []));
 let current = flat.findIndex(t => t.id === store.get('last', null));
 let rate = 1;
@@ -1247,6 +1280,13 @@ document.addEventListener('click', e => {
   if (e.target.closest('#twLater') || e.target.id === 'tWelcome'){ $('tWelcome').classList.remove('on'); return; }
   if (e.target.closest('#twGo')){ $('tWelcome').classList.remove('on'); }
   if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { tchShow(); applyTeacher(); renderGrid(); $('setSheet').classList.remove('on'); teacherWelcome(); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
+  if (e.target.closest('#tchOn')){ switchBook('tb'); $('setSheet').classList.remove('on'); return; }
+  if (e.target.closest('#libBtn')){ renderLib(); $('lib').classList.toggle('on'); return; }
+  if (e.target.id === 'lib'){ $('lib').classList.remove('on'); return; }
+  const lb = e.target.closest('[data-book]'); if (lb){ const id = lb.dataset.book;
+    if (id === 'tb' && !tUnlocked()){ $('libList').querySelector('.libcode').classList.add('on'); $('libCode').focus(); return; }
+    switchBook(id); $('lib').classList.remove('on'); return; }
+  if (e.target.closest('#libGo')){ unlockTeacher($('libCode').value).then(ok => { if (ok){ $('lib').classList.remove('on'); switchBook('tb', true); } else { $('libCode').value = ''; $('libErr').textContent = 'That code is not valid. Try again.'; } }); return; }
   if (e.target.closest('#tchOff')){ store.set('teacher', false); tchShow(); applyTeacher(); renderGrid(); toast('Teacher mode off'); return; }
   if (e.target.closest('#offBtn')){ $('offBtn').textContent = 'Saving…'; offlineSync(offShow).then(() => offlineCount().then(r => { offShow(r.have, r.total); if (r.have < r.total) toast('Some pages could not be saved: try again with a better connection'); })); return; }
   if (e.target.closest('[data-setclose]') || e.target.id === 'setSheet'){ $('setSheet').classList.remove('on'); return; }
@@ -1382,9 +1422,35 @@ function offShow(have, total){ const t = $('offTxt'); if (!t) return; const done
   $('offBtn').textContent = done ? 'Check again' : 'Download'; }
 setTimeout(() => offlineSync(), 2500);
 
+
+/* ===== My books: the book icon in the header switches between books (more books can be added to LIBRARY) ===== */
+const LIBRARY = [
+  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B2", cover: 'pages/cover-sm.jpg' },
+  { id: 'tb', title: 'Business English in Practice', ed: "Teacher's Book · B2", cover: 'pages/tb-cover-sm.jpg', code: true },
+];
+const curBook = () => isTeacher() ? 'tb' : 'sb';
+function renderLib(){
+  const cur = curBook();
+  $('libList').innerHTML = LIBRARY.map(b => {
+    const locked = b.code && !tUnlocked();
+    return `<button class="libitem${b.id === cur ? ' on' : ''}" data-book="${b.id}">
+      <span class="bkc big"><img src="${esc(b.cover)}" alt=""></span>
+      <span class="lt"><b>${esc(b.title)}</b><small>${esc(b.ed)}</small>${locked ? '<em class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Teacher code required</em>' : ''}</span>
+      ${b.id === cur ? '<span class="libok" aria-label="Open now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>' : ''}
+    </button>${locked ? `<div class="libcode"><input id="libCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="libGo">Unlock</button><small id="libErr"></small></div>` : ''}`;
+  }).join('');
+}
+function switchBook(id, first){
+  store.set('teacher', id === 'tb');
+  applyTeacher(); renderGrid();
+  if (document.body.classList.contains('inunit')) route();
+  toast(id === 'tb' ? "Teacher's Book" : "Student's Book");
+  if (first) teacherWelcome();
+}
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
+  if ($('libCur')) $('libCur').src = isTeacher() ? 'pages/tb-cover-sm.jpg' : 'pages/cover-sm.jpg';
   const sc = document.querySelector('.spcov'); if (sc) sc.src = isTeacher() ? 'pages/tb-cover.jpg' : 'pages/p001.jpg';
   if ($('spEd')) $('spEd').textContent = (isTeacher() ? "Teacher's Book" : "Student's Book") + ' · B2 Upper-Intermediate';
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
@@ -1462,6 +1528,7 @@ function openSettings(){
 function tchShow(){
   $('tchBox').innerHTML = isTeacher()
     ? `<p class="setnote">Open any unit: the gold <b>Teacher's notes</b> button shows the notes, answers and timers for the page you are on. Every exercise also has a <b>Show answers</b> button.</p><div class="setrow"><span>Teacher mode is on ✓<small>Teacher's Book · answers</small></span><button id="tchOff">Turn off</button></div>`
+    : tUnlocked() ? `<p class="setnote">The Teacher's Book is unlocked on this device. Switch books with the book icon at the top left.</p><div class="setrow"><span>Teacher's Book unlocked ✓<small>Now open: Student's Book</small></span><button id="tchOn">Open it</button></div>`
     : `<p class="setnote">Teachers: enter your code to unlock the Teacher's Book and the answers.</p><div class="setrow tch"><input id="tchCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="tchGo">Unlock</button></div>`;
 }
 function resetUnit(k){
