@@ -1244,7 +1244,7 @@ function bindViewer(){
   $('tocBtn').onclick = () => {
     const vis = visible();
     $('toc').innerHTML = '<h3>Contents</h3>' + BOOK.units[V.k].pages.map((p,i) => `<a href="#unit-${V.k+1}" data-pg="${i}" class="${vis.includes(i)?'cur':''}"><span>${i+1}</span>${esc(p.label)}</a>`).join('');
-    $('audioPop').classList.remove('on'); $('toc').classList.remove('picked'); $('toc').classList.toggle('on');
+    $('audioPop').classList.remove('on'); $('toc').classList.remove('picked'); fitPop($('toc')); $('toc').classList.toggle('on');
   };
   const st = $('stage'); let sx = 0, sy = 0;
   let g = null;
@@ -1429,7 +1429,7 @@ document.addEventListener('click', e => {
     const list = (ids.length ? ids : u.tracks.map(t => t.id)).map(id => flat.find(t => t.id === id)).filter(Boolean);
     $('audioPop').innerHTML = '<h3>Audio</h3>' + list.map(t => `<button class="it" data-listen="${esc(t.id)}" data-lex="${esc(exs.find(x => u.exercises[x] && u.exercises[x].audio === t.id) || '')}"><span>${esc(t.id)}</span>${esc(t.title)}</button>`).join('')
       + (exs.length ? '<h3>Interactive exercises on this page</h3>' + exs.map(id => `<button class="it" data-ex="${esc(id)}"><span>✓</span>${esc(u.exercises[id].title)}</button>`).join('') : '');
-    $('toc').classList.remove('on'); $('audioPop').classList.remove('picked'); $('audioPop').classList.toggle('on'); return; }
+    $('toc').classList.remove('on'); $('audioPop').classList.remove('picked'); fitPop($('audioPop')); $('audioPop').classList.toggle('on'); return; }
   if (e.target.closest('#sideUndo')){ const a = annPage(V.lastPi); if (a.strokes.length){ a.strokes.pop(); saveAnn(); redraw(); toast('Undone'); } return; }
   if (e.target.closest('#sideMin')){ $('side').classList.toggle('min'); return; }
   if (!e.target.closest('.pop,#tocBtn')) { $('toc').classList.remove('on'); $('audioPop').classList.remove('on'); }
@@ -1976,6 +1976,12 @@ $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(
 
 /* Contents and audio lists: slide a finger to magnify the rows (one tic per row), the list scrolls by itself
    when the finger nears its top or bottom edge, and only a tap chooses a row. */
+function fitPop(el){   // the list uses all the room down to the bottom tabs, so every row can be reached
+  const top = parseFloat(getComputedStyle(el).top) || 0, nav = document.querySelector('.tabs'),
+        bottom = nav && nav.offsetParent !== null ? nav.getBoundingClientRect().top : innerHeight;
+  el.style.maxHeight = Math.max(180, bottom - top - 10) + 'px';
+}
+addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(fitPop));
 let pw = null, popDragged = false;
 const ROWS = '.pop h3, .pop a, .pop button.it, .setin .sethd, .setin .setnote, .setin .setrow';   // orange section titles are skipped
 const popRows = pop => [...pop.querySelectorAll('.hov')];
