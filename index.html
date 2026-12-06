@@ -203,7 +203,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pop{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 124px);z-index:8;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:8px;display:none;max-height:60vh;overflow:auto}
 .pop{display:block !important;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0 round 14px);transform:translateY(-14px);
   transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1),visibility 0s linear .5s}
-.pop{touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.pop{touch-action:pan-y;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
 .pop{overflow-x:hidden}
 .pop a,.pop button.it{-webkit-user-drag:none;-webkit-touch-callout:none;transform-origin:14px 50%;transform:translateZ(0);will-change:transform;transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease}
 .pop.waving a.cur,.pop.picked a.cur{background:none;font-weight:inherit}
@@ -326,9 +326,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #quitBtn{margin-left:0}
 .top .iconbtn{width:40px;min-width:40px}
 .setsheet{position:fixed;inset:0;z-index:45;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
-.setsheet.on{display:flex;overscroll-behavior:contain;touch-action:none}
-.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:none;-webkit-user-select:none;user-select:none}
-.setin .sethd,.setin .setsec,.setin .setnote,.setin .setrow{transform-origin:50% 50%;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px;transform:translateZ(0);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;border-radius:12px}
+.setsheet.on{display:flex;overscroll-behavior:contain}
+.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.setin .sethd,.setin .setnote,.setin .setrow{transform-origin:50% 50%;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px;transform:translateZ(0);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;border-radius:12px}
 .setin .hov{background:var(--soft);border-top-color:transparent}
 .setin.waving .hov{transform:translateZ(0) scale(1.04)}
 .setin .setsec,.setin .setnote,.setin .sethd{padding-top:4px;padding-bottom:4px}
@@ -662,18 +662,37 @@ body.tmode.inunit .tfab{display:flex}
 .ut small{font-size:9.5px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
 .ut b{font-size:11.5px;line-height:1.25;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ut.soon b,.ut.soon small{color:var(--muted)}
+
+/* Welcome screen: the cover runs edge to edge and melts into a blurred copy of itself; the words sit on its lower part (never on the faces) */
+#splash{padding:0 !important;display:block !important;overflow:hidden !important;background:#0c1726 !important}
+#splash .spin{position:absolute;inset:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:0;overflow:hidden}
+#splash .spbg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(26px) brightness(.42) saturate(1.2);pointer-events:none}
+#splash .spcov{position:relative;flex:none;transform:none;width:min(100vw,560px);height:calc(min(100vw,560px) / .707 * .735);object-fit:cover;object-position:top;margin:0;border-radius:0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+#splash .spfade{position:absolute;left:0;right:0;bottom:0;height:48%;background:linear-gradient(180deg,rgba(12,23,38,0),rgba(12,23,38,.55) 40%,rgba(12,23,38,.85));pointer-events:none}
+#splash .sptext{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;padding:0 24px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;max-width:520px}
+#splash .splogo{margin:0 0 2px}
+#splash .splogo img{width:40px;height:40px;border-radius:11px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#splash .sptext small{color:#f3b44f;font-size:13.5px;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+#splash .sptext h1{color:#fff;font-size:36px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+#splash .sptext p{color:#e3eaf3;font-size:15.5px;max-width:420px;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+#splash .spgo{margin-top:6px}
 </style>
 </head>
 <body>
 <div id="intro" class="on" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
-    <div class="splogo"><img src="icons/logo-mark.png" alt=""><span>Business English<br><b>in Practice</b></span></div>
+    <img class="spbg" src="pages/p001.jpg" alt="" aria-hidden="true">
     <img class="spcov" src="pages/p001.jpg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate, by Victor Boada">
+    <div class="spfade"></div>
+    <div class="sptext">
+    <div class="splogo"><img src="icons/logo-mark.png" alt=""></div>
     <small id="spEd">Student's Book · B2 Upper-Intermediate</small>
     <h1>Welcome!</h1>
     <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
     <button class="spgo" id="spGo">Start</button>
+    </div>
   </div>
 </div>
 <div class="top">
@@ -1541,7 +1560,7 @@ function switchBook(id, first){
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
   if ($('libCur')) $('libCur').src = isTeacher() ? 'pages/tb-cover-sm.jpg' : 'pages/cover-sm.jpg';
-  const sc = document.querySelector('.spcov'); if (sc) sc.src = isTeacher() ? 'pages/tb-cover.jpg' : 'pages/p001.jpg';
+  document.querySelectorAll('.spcov, .spbg').forEach(sc => sc.src = isTeacher() ? 'pages/tb-cover.jpg' : 'pages/p001.jpg');
   if ($('spEd')) $('spEd').textContent = (isTeacher() ? "Teacher's Book" : "Student's Book") + ' · B2 Upper-Intermediate';
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
@@ -1665,12 +1684,21 @@ function showWelcome(withLogo){
   $('spGo').addEventListener('click', () => { sp.classList.add('out'); document.body.style.overflow = '';
     setTimeout(() => { sp.classList.add('gone'); equalCards(); }, 450); });
   if (/^#unit-/.test(location.hash) && new URLSearchParams(location.search).has('direct')){ sp.classList.add('gone'); $('intro').classList.remove('on'); return; }
-  showWelcome(true);
+  const AWAY = 30 * 60 * 1000;   // after half an hour away, the course starts again from the welcome screen
+  const remember = () => store.set('lastSeen', {t: Date.now(), hash: location.hash || '#home', inside: sp.classList.contains('gone')});
+  const last = store.get('lastSeen', null);
+  if (last && last.inside && Date.now() - last.t < AWAY){   // reopened soon: straight back to the same page
+    sp.classList.add('gone'); $('intro').classList.remove('on'); document.body.style.overflow = '';
+    if (last.hash && location.hash !== last.hash) location.replace(last.hash);
+  } else showWelcome(true);
+  addEventListener('hashchange', remember); addEventListener('pagehide', remember);
+  $('spGo').addEventListener('click', () => setTimeout(remember, 500));
+  setInterval(() => { if (!document.hidden) remember(); }, 15000);
   let hiddenAt = 0;
   document.addEventListener('visibilitychange', () => {
     const it = $('intro');
-    if (document.hidden){ hiddenAt = Date.now(); it.classList.add('hold'); }   // cover the page at once, so it never flashes on return
-    else if (hiddenAt && Date.now() - hiddenAt > 15000){ showWelcome(true); requestAnimationFrame(() => it.classList.remove('hold')); }
+    if (document.hidden){ hiddenAt = Date.now(); remember(); if (sp.classList.contains('gone')) return; it.classList.add('hold'); }
+    else if (hiddenAt && Date.now() - hiddenAt > AWAY){ showWelcome(true); requestAnimationFrame(() => it.classList.remove('hold')); }
     else { it.style.transition = 'opacity .18s'; it.style.opacity = '0'; setTimeout(() => { it.classList.remove('hold'); it.style.opacity = ''; it.style.transition = ''; }, 180); }
   });
 })();
@@ -1938,29 +1966,42 @@ $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(
 /* Contents and audio lists: slide a finger to magnify the rows (one tic per row), the list scrolls by itself
    when the finger nears its top or bottom edge, and only a tap chooses a row. */
 let pw = null, popDragged = false;
-const popRows = pop => [...pop.querySelectorAll('h3, a, button.it, .sethd, .setsec, .setnote, .setrow')];
+const ROWS = '.pop h3, .pop a, .pop button.it, .setin .sethd, .setin .setnote, .setin .setrow';   // orange section titles are skipped
+const popRows = pop => [...pop.querySelectorAll('.hov')];
 function popFrame(){
   if (!pw) return;
   const pop = pw.pop, r = pop.getBoundingClientRect(), edge = 64;
   if (pw.ty > r.bottom - edge) pop.scrollTop += Math.min(1, (pw.ty - (r.bottom - edge)) / edge) * 11;
   else if (pw.ty < r.top + edge) pop.scrollTop -= Math.min(1, ((r.top + edge) - pw.ty) / edge) * 11;
-  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest('.pop h3, .pop a, .pop button.it, .setin .sethd, .setin .setsec, .setin .setnote, .setin .setrow');
+  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest(ROWS);
   if (row && row !== pw.row){ if (pw.row) pw.row.classList.remove('hov'); row.classList.add('hov'); pw.row = row; tick(CLICK.wave * (.92 + Math.random() * .16), 3300 + Math.random() * 400); }
   pw.raf = requestAnimationFrame(popFrame);
+}
+function popScrub(){   // press and hold: the magnifier takes over the finger
+  if (!pw || pw.scrub) return;
+  pw.scrub = true; clearTimeout(pw.hold);
+  popRows(pw.pop).forEach(el => el.classList.remove('hov'));
+  pw.pop.classList.add('waving', 'picked'); pw.raf = requestAnimationFrame(popFrame);
+  try { navigator.vibrate && navigator.vibrate(8); } catch {}
 }
 document.addEventListener('pointerdown', e => {
   if (e.target.closest('input, select, textarea')) return;
   const pop = e.target.closest('.pop.on, .setsheet.on .setin'); if (!pop) return;
-  const row = e.target.closest('a, button.it');
-  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, cy: e.clientY, moved: false, row: null, raf: 0};
+  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, scrub: false, row: null, raf: 0, mouse: e.pointerType === 'mouse'};
+  if (!pw.mouse) pw.hold = setTimeout(popScrub, 230);   // a quick swipe scrolls the list as usual
 });
 document.addEventListener('pointermove', e => {
   if (!pw) return; pw.tx = e.clientX; pw.ty = e.clientY;
-  if (!pw.moved && Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > 8){ pw.moved = true; popRows(pw.pop).forEach(el => el.classList.remove('hov')); pw.pop.classList.add('waving', 'picked'); pw.raf = requestAnimationFrame(popFrame); }
+  if (pw.scrub) return;
+  if (Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > 8){
+    if (pw.mouse) popScrub();
+    else { clearTimeout(pw.hold); pw = null; }   // the finger moved before the hold: it is a normal scroll
+  }
 }, {passive: true});
+document.addEventListener('touchmove', e => { if (pw && pw.scrub) e.preventDefault(); }, {passive: false});   // while magnifying, the list does not scroll under the finger
 function popEnd(){
-  if (!pw) return; const w = pw; pw = null; cancelAnimationFrame(w.raf); w.pop.classList.remove('waving');   // the shading stays on the row where the finger stopped
-  if (w.moved){ popDragged = true; setTimeout(() => popDragged = false, 80); }
+  if (!pw) return; const w = pw; pw = null; clearTimeout(w.hold); cancelAnimationFrame(w.raf); w.pop.classList.remove('waving');   // the shading stays on the row where the finger stopped
+  if (w.scrub){ popDragged = true; setTimeout(() => popDragged = false, 80); }
 }
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, popEnd));
 document.addEventListener('click', e => { if (popDragged && e.target.closest('.pop, .setin')){ e.stopPropagation(); e.preventDefault(); popDragged = false; } }, true);
