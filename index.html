@@ -498,6 +498,7 @@ body.tmode.inunit .tfab{display:flex}
 #intro.hold{display:flex}
 #intro.hold .inw{animation:none;opacity:1}
 #intro.hold .inc::after{animation:none;opacity:0}
+#intro.pre{display:flex}#intro.pre .inw{opacity:0;animation:none}
 #intro.on{display:flex;animation:introout .7s ease 3.5s forwards}
 /* the logo appears softly, a light sweeps across it and a gold glow breathes once (like the Start button), then it fades into the welcome screen */
 #intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwin .8s cubic-bezier(.22,1,.36,1) both,inwglow 2.4s ease-in-out .9s 1}
@@ -685,10 +686,10 @@ body.tmode.inunit .tfab{display:flex}
 </style>
 </head>
 <body>
-<div id="intro" class="on" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
+<div id="intro" class="pre" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
-    <div class="spphoto"><img class="spcov" src="pages/welcome-bg.jpg?v=cfb244bd" alt="Two business professionals in an office"></div>
+    <div class="spphoto"><img class="spcov" src="pages/welcome-bg.jpg?v=a739f3e5" alt="Two business professionals in an office"></div>
     <div class="sphead"><img class="sptitle" src="pages/welcome-title.png?v=65ea07de" alt="Business English in Practice"><div class="splogo" id="spLogo"><img src="icons/maskable-512.png" alt="Business English"></div></div>
     <div class="spfoot">
       <div class="spbar"><i></i><i></i><i></i></div>
@@ -1681,19 +1682,24 @@ function showWelcome(withLogo){
   ['exSheet', 'setSheet', 'unitDone'].forEach(id => $(id) && $(id).classList.remove('on'));
   sp.classList.remove('gone', 'out'); document.body.style.overflow = 'hidden';
   if (location.hash !== '#home') location.replace('#home');
-  if (withLogo){ const it = $('intro'); it.classList.remove('on'); void it.offsetWidth; it.classList.add('on'); setTimeout(() => it.classList.remove('on'), 4300); }
+  if (withLogo){   // start the logo only once its image is ready, so it never pops in
+    const it = $('intro'), img = it.querySelector('img'); clearTimeout(it._t); it.classList.remove('on'); it.classList.add('pre');
+    const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 4300); };
+    const ready = img.complete && img.naturalWidth ? Promise.resolve() : (img.decode ? img.decode() : new Promise(r => img.onload = r));
+    ready.catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(go)));
+  }
 }
 
 (function splash(){
   const sp = $('splash');
   $('spGo').addEventListener('click', () => { sp.classList.add('out'); document.body.style.overflow = '';
     setTimeout(() => { sp.classList.add('gone'); equalCards(); }, 450); });
-  if (/^#unit-/.test(location.hash) && new URLSearchParams(location.search).has('direct')){ sp.classList.add('gone'); $('intro').classList.remove('on'); return; }
+  if (/^#unit-/.test(location.hash) && new URLSearchParams(location.search).has('direct')){ sp.classList.add('gone'); $('intro').classList.remove('on', 'pre'); return; }
   const AWAY = 30 * 60 * 1000;   // after half an hour away, the course starts again from the welcome screen
   const remember = () => store.set('lastSeen', {t: Date.now(), hash: location.hash || '#home', inside: sp.classList.contains('gone')});
   const last = store.get('lastSeen', null);
   if (last && last.inside && Date.now() - last.t < AWAY){   // reopened soon: straight back to the same page
-    sp.classList.add('gone'); $('intro').classList.remove('on'); document.body.style.overflow = '';
+    sp.classList.add('gone'); $('intro').classList.remove('on', 'pre'); document.body.style.overflow = '';
     if (last.hash && location.hash !== last.hash) location.replace(last.hash);
   } else showWelcome(true);
   addEventListener('hashchange', remember); addEventListener('pagehide', remember);
