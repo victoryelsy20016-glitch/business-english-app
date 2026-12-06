@@ -694,6 +694,30 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 @keyframes lgshine{0%,40%{left:-80%}66%,100%{left:140%}}
 @keyframes lgglow{0%,42%,82%,100%{filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}60%{filter:drop-shadow(0 0 6px rgba(255,214,140,.85)) drop-shadow(0 0 18px rgba(232,160,56,.6))}}
 @media (prefers-reduced-motion:reduce){#splash .splogo::after,#splash .splogow{animation:none}}
+
+/* unit cards v2: title on the photo, slim progress line, soft card tone, small teacher badge */
+:root{--bg:#e6ebf2;--cardt:#fbf9f5}
+:root[data-theme=dark]{--cardt:var(--card)}
+.wcard{background:var(--cardt);border:0;border-radius:14px;box-shadow:0 1px 2px rgba(19,34,58,.08),0 6px 16px rgba(19,34,58,.10)}
+:root[data-theme=dark] .wcard{box-shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.35)}
+.wcard .wimg{aspect-ratio:4/3.3}
+.wcap{position:absolute;left:0;right:0;bottom:0;padding:34px 11px 10px;background:linear-gradient(to top,rgba(10,18,30,.86) 0%,rgba(10,18,30,.6) 45%,rgba(10,18,30,0) 100%);display:flex;flex-direction:column;gap:1px;pointer-events:none}
+.wcap small{font-size:11.5px;font-weight:800;color:#f3b44f;letter-spacing:.04em;text-transform:uppercase}
+.wcap small b{font-size:15px}
+.wcap .wt{font-size:14.5px;line-height:1.22;color:#fff !important;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.45);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22)}
+.wbar i{display:block;height:100%;background:var(--teal);border-radius:0 2px 2px 0}
+.tcap{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#e8a038;color:#13223a;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.tcap svg{width:17px;height:17px}
+.wcard .wbody{padding:9px 10px 10px 12px}
+.wcard .wfoot{margin:0;padding:0}
+.wmeta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wm{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wst{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--brand2);display:inline-flex;align-items:center;gap:4px}
+:root[data-theme=dark] .wst{color:#cfe0f5}
+.wst.new{background:rgba(30,168,152,.14);color:#127a6e;border-radius:999px;padding:2px 9px}
+.wst.on{color:#127a6e}.wst.ok{color:#2e8b57}.wst.ok svg{width:14px;height:14px}
+.wcard .wgo{width:32px;height:32px}
 </style>
 </head>
 <body>
@@ -930,19 +954,25 @@ function celebrate(){
 }
 const RESET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+const CAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg>';
 function wcard(k, wide){
   const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), c = exCount(k), isUnit = !u.kind;
   const st = !ready ? 'soon' : pr >= 100 ? 'done' : c.done > 0 ? 'prog' : 'start';
   const img = u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">`
     : u.kind ? `<img src="${esc(u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg' : BOOK.coverSmall)}" alt="" loading="lazy" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
-  const band = { soon: 'COMING SOON', start: 'NOT STARTED', done: `${CHECK}COMPLETED`, prog: `<i style="width:${pr}%"></i><span>IN PROGRESS · ${c.done} / ${c.total}</span>` }[st];
+  const kick = isUnit ? `Unit <b>${k + 1}</b>` : esc(u.kind === 'intro' ? 'Introduction' : u.short);
+  const stat = !isUnit ? `<span class="wst new">${u.kind === 'intro' ? 'Read first' : 'Reference'}</span>` : st === 'soon' ? '<span class="wst">Coming soon</span>'
+    : st === 'done' ? `<span class="wst ok">${CHECK}Completed</span>`
+    : st === 'prog' ? `<span class="wst on">${c.done} / ${c.total} · ${pr}%</span>`
+    : '<span class="wst new">Start</span>';
+  const meta = ready ? (isUnit ? `${c.total} exercises · ${u.pages.length} pp.` : `${u.pages.length} pages`) : '';
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
   return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
-    <div class="wimg">${img}${isTeacher() && ready && HAS_T() && TEACH[k + 1] ? '<span class="tribbon">Teacher\'s notes</span>' : ''}</div>
-    <div class="wstat ${isUnit ? st : 'info'}">${isUnit ? band : (u.kind === 'intro' ? 'INTRODUCTION' : u.kind === 'teacher' ? 'TEACHER' : 'REFERENCE')}</div>
-    <div class="wbody">${isUnit ? `<small class="ul">Unit <b>${k + 1}</b></small>` : `<small>${esc(u.short)}</small>`}<b class="wt">${esc(u.title)}</b>
-      <div class="wfoot"><span class="wmeta">${ready ? (isUnit ? `${u.pages.length} pages · ${c.total} exercises` : `${u.pages.length} pages`) : 'Coming soon'}</span>
+    <div class="wimg">${img}${isTeacher() && ready && HAS_T() && TEACH[k + 1] ? `<span class="tcap" title="Teacher's notes">${CAP}</span>` : ''}
+      <div class="wcap"><small>${kick}</small><b class="wt">${esc(u.title)}</b></div>
+      ${isUnit && ready ? `<span class="wbar"><i style="width:${Math.max(0, Math.min(100, pr))}%"></i></span>` : ''}</div>
+    <div class="wbody"><div class="wfoot"><span class="wmeta">${stat}<span class="wm">${meta}</span></span>
       ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
 }
 /* every card the same height as the tallest one, whatever section it is in */
