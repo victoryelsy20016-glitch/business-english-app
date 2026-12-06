@@ -604,6 +604,44 @@ body.tmode.inunit .tfab{display:flex}
   .exin,.setin{border-radius:18px;max-height:88vh;padding-bottom:24px}
   .toast{bottom:40px}
 }
+
+/* ===== Units menu: drops down from the tool bar, with a soft sound ===== */
+.side{top:var(--sideTop,calc(env(safe-area-inset-top) + 121px)) !important}
+.pop{top:calc(var(--sideTop,calc(env(safe-area-inset-top) + 121px)) + 49px) !important}
+.side .tb.ubtn{background:var(--brand);color:#fff;width:54px !important;margin-right:6px !important;display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 8px rgba(19,34,58,.25)}
+.side .tb.ubtn svg{width:20px;height:20px}.side .tb.ubtn svg.chev{width:13px;height:13px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.side .tb.ubtn.open svg.chev{transform:rotate(180deg)}
+:root[data-theme=dark] .side .tb.ubtn{background:#2a3f5e}
+@media(max-width:430px){.side .tb{width:38px !important}.side .tb.ubtn{width:50px !important}.side .tb.play{margin-right:3px !important}}
+.uback{position:fixed;left:0;right:0;bottom:0;top:var(--menuTop,170px);z-index:30;background:rgba(10,18,30,.30);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s ease}
+.uback.on{opacity:1;pointer-events:auto}
+.umenu{position:fixed;left:0;right:0;top:var(--menuTop,170px);z-index:31;max-height:calc(100dvh - var(--menuTop,170px) - 86px);overflow:auto;overscroll-behavior:contain;
+  background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line);border-radius:0 0 24px 24px;box-shadow:0 22px 44px rgba(10,18,30,.24);
+  clip-path:inset(0 0 100% 0 round 0 0 24px 24px);transform:translateY(-12px);opacity:.4;pointer-events:none;
+  transition:clip-path .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.umenu.on{clip-path:inset(0 0 0 0 round 0 0 24px 24px);transform:none;opacity:1;pointer-events:auto}
+:root[data-theme=dark] .umenu{background:rgba(17,25,37,.92)}
+.umin{max-width:760px;margin:0 auto;padding:14px 14px 18px}
+.umh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 4px 12px}
+.umh small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:800}
+.umh b{display:block;font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:22px;color:var(--ink);line-height:1.15}
+.umh span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px}
+@media(min-width:560px){.ugrid{grid-template-columns:repeat(4,1fr)}}
+.ut{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;opacity:0;transform:translateY(-10px) scale(.97);transition:opacity .3s ease,transform .5s cubic-bezier(.22,1,.36,1);-webkit-tap-highlight-color:transparent}
+.umenu.on .ut{opacity:1;transform:none;transition-delay:calc(var(--i) * 30ms + 90ms)}
+.ut .uth{position:relative;width:100%;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#2a3f5e,#13223a);box-shadow:0 5px 14px rgba(10,18,30,.18);display:grid;place-items:center;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.ut:active .uth{transform:scale(.95)}
+.ut img{width:100%;height:100%;object-fit:cover;display:block}
+.ut i{font:normal 800 32px/1 Montserrat,Inter,sans-serif;color:#9aa5b4}
+.ut.soon{cursor:default}.ut.soon .uth{background:linear-gradient(135deg,#e6eaf0,#cfd6df);box-shadow:none}
+:root[data-theme=dark] .ut.soon .uth{background:linear-gradient(135deg,#243246,#1a2535)}
+.ut .lk{position:absolute;right:7px;bottom:7px;width:15px;height:15px;color:#8a95a3}
+.ut.cur .uth{outline:3px solid var(--teal);outline-offset:2px}
+.ut em{position:absolute;left:6px;top:6px;background:var(--teal);color:#fff;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.ut small{font-size:10px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
+.ut b{font-size:12.5px;line-height:1.25;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ut.soon b,.ut.soon small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -677,6 +715,7 @@ body.tmode.inunit .tfab{display:flex}
 </nav>
 
 <div class="side" id="side">
+  <button class="tb ubtn" id="unitsBtn" aria-label="All units" aria-expanded="false" aria-controls="uMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="tb play" id="sideAudio" aria-label="Audio on this page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
   <button class="tb teach" id="sideTeach" aria-label="Teacher's notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></button>
   <button class="tb" data-tool="pen" aria-label="Pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3-1 4-4 6-6l9-9a2 2 0 0 0-3-3l-9 9c-2 2-5 3-6 6"/></svg></button>
@@ -686,6 +725,8 @@ body.tmode.inunit .tfab{display:flex}
   <button class="tb" id="sideUndo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
   <button class="tb tog" id="sideMin" aria-label="Hide tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 15 6-6 6 6"/></svg></button>
 </div>
+<div class="uback" id="uBack"></div>
+<div class="umenu" id="uMenu" role="dialog" aria-label="All units"><div class="umin"><div class="umh"><div><small>Business English in Practice</small><b>Units</b></div><span id="uCount"></span></div><div class="ugrid" id="uGrid"></div></div></div>
 <button class="tfab" id="tFab" aria-label="Teacher's notes for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg><span>Teacher's notes</span><b id="tFabN"></b></button>
 <div class="ttimer" id="tTimer" role="timer" aria-live="polite"><span class="tl" id="tTl"></span><b id="tTv">0:00</b><button id="tTp" aria-label="Pause">❚❚</button><button id="tTx" aria-label="Stop timer">✕</button></div>
 <div class="twel" id="tWelcome" role="dialog" aria-label="Teacher mode"><div class="twin">
@@ -1758,7 +1799,72 @@ function route(){
   if (ok === 'home' || ok === 'book') renderGrid();
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok)));
   window.scrollTo(0,0);
+  unitsMenu(false, true); requestAnimationFrame(placeBars);
 }
+
+/* ===== Bars that follow the header height (the header is taller in teacher mode) ===== */
+function placeBars(){
+  const top = document.querySelector('.top'), vb = document.querySelector('#v-unit.on .vbar');
+  const y = vb ? vb.getBoundingClientRect().bottom : top.getBoundingClientRect().bottom + 52;
+  document.documentElement.style.setProperty('--sideTop', Math.round(y) + 'px');
+  document.documentElement.style.setProperty('--menuTop', Math.round(y + ($('side').offsetHeight || 46)) + 'px');
+}
+addEventListener('resize', () => requestAnimationFrame(placeBars));
+addEventListener('scroll', () => requestAnimationFrame(placeBars), {passive: true});
+if (window.ResizeObserver) new ResizeObserver(() => placeBars()).observe(document.querySelector('.top'));
+
+/* ===== Units menu with a soft "unfold" sound and a light tap on phones that vibrate ===== */
+let UNSFX;
+function menuSound(open){
+  if (typeof SFX !== 'undefined' && !SFX) return;   // the app's own sound switch in Settings
+  try {
+    UNSFX = UNSFX || new (window.AudioContext || window.webkitAudioContext)();
+    if (UNSFX.state === 'suspended') UNSFX.resume();
+    const t = UNSFX.currentTime + .01, out = UNSFX.createGain(); out.gain.value = .9; out.connect(UNSFX.destination);
+    const len = .4, buf = UNSFX.createBuffer(1, Math.floor(UNSFX.sampleRate * len), UNSFX.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const n = UNSFX.createBufferSource(), f = UNSFX.createBiquadFilter(), g = UNSFX.createGain();
+    n.buffer = buf; f.type = 'bandpass'; f.Q.value = .8;
+    f.frequency.setValueAtTime(open ? 360 : 2300, t); f.frequency.exponentialRampToValueAtTime(open ? 2700 : 420, t + (open ? .32 : .22));
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(open ? .09 : .06, t + .07); g.gain.exponentialRampToValueAtTime(.0001, t + (open ? .36 : .25));
+    n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + len);
+    (open ? [[1318.5, .16, .04], [1975.5, .23, .03]] : [[880, .05, .025]]).forEach(([fr, dt, v]) => {
+      const o = UNSFX.createOscillator(), o2 = UNSFX.createOscillator(), h = UNSFX.createGain(), gg = UNSFX.createGain();
+      o.type = o2.type = 'sine'; o.frequency.value = fr; o2.frequency.value = fr * 2.01; h.gain.value = .22;
+      o2.connect(h); h.connect(gg); o.connect(gg); gg.connect(out);
+      gg.gain.setValueAtTime(.0001, t + dt); gg.gain.exponentialRampToValueAtTime(v, t + dt + .008); gg.gain.exponentialRampToValueAtTime(.0001, t + dt + (open ? .9 : .3));
+      o.start(t + dt); o2.start(t + dt); o.stop(t + dt + 1); o2.stop(t + dt + 1);
+    });
+  } catch {}
+  try { navigator.vibrate && navigator.vibrate(open ? 12 : 8); } catch {}
+}
+const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function renderUnits(){
+  const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind);
+  const ready = units.filter(k => BOOK.units[k].pages.length).length;
+  $('uCount').textContent = ready + ' of ' + units.length + ' units ready';
+  $('uGrid').innerHTML = units.map((k, i) => { const u = BOOK.units[k], ok = u.pages.length > 0, on = k === V.k && $('v-unit').classList.contains('on');
+    return `<button class="ut${ok ? '' : ' soon'}${on ? ' cur' : ''}" style="--i:${i}" ${ok ? `data-goto="${k}"` : 'disabled aria-disabled="true"'} aria-label="Unit ${k + 1}: ${esc(u.title)}${ok ? '' : ' (coming soon)'}">
+      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">` : `<i>${k + 1}</i>`}${on ? '<em>Here</em>' : ''}${ok ? '' : LOCK}</span>
+      <small>Unit ${k + 1}${ok ? '' : ' · soon'}</small><b>${esc(u.title)}</b></button>`; }).join('');
+}
+function unitsMenu(open, quiet){
+  const m = $('uMenu'), was = m.classList.contains('on');
+  if (open === undefined) open = !was;
+  if (open === was) return;
+  if (open){ placeBars(); renderUnits(); m.scrollTop = 0; }
+  m.classList.toggle('on', open); $('uBack').classList.toggle('on', open);
+  $('unitsBtn').classList.toggle('open', open); $('unitsBtn').setAttribute('aria-expanded', open);
+  if (!quiet) menuSound(open);
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#unitsBtn')){ unitsMenu(); return; }
+  if (e.target.closest('#uBack')){ unitsMenu(false); return; }
+  const go = e.target.closest('[data-goto]');
+  if (go){ const k = +go.dataset.goto; unitsMenu(false);
+    if (!(k === V.k && $('v-unit').classList.contains('on'))) setTimeout(() => { location.hash = '#unit-' + (k + 1); }, 180); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') unitsMenu(false); });
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
 if (current >= 0) load(current, false);

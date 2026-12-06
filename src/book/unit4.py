@@ -155,7 +155,7 @@ def p49():
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 4</span>
 <h1 style="margin-top:3mm">Any other business?</h1>
 <div class="intro">Three weeks later. Leo has his first big meeting with the CEO, Marina Lopes, about the Asia launch. Rafael from Finance is there too, and Hana joins online from Seoul.</div>
-{photo('u4-connected', 'Leo presenting to Marina (CEO) and Rafael; Hana on a screen', 'Photorealistic photo, meeting room in a São Paulo office: a Brazilian man in his early thirties with short dark hair and a teal shirt (Leo) presenting with a slightly nervous smile, a confident Brazilian woman in her fifties with short grey hair (CEO) listening at the head of the table, a young man with glasses taking notes on a laptop, a Korean woman in her thirties visible on a wall screen, natural light, 16:9', 'round', 'height:57mm;margin-bottom:4.4mm')}
+{photo('u4-connected', 'Leo presenting to Marina (CEO) and Rafael; Hana on a screen', 'Photorealistic photo, meeting room in a São Paulo office: a Brazilian man in his early thirties with short dark hair and a teal shirt (Leo) presenting with a slightly nervous smile, a confident Brazilian woman in her fifties with short grey hair (CEO) listening at the head of the table, a young man with glasses taking notes on a laptop, a Korean woman in her thirties visible on a wall screen, natural light, 16:9', 'round', 'height:66mm;margin-bottom:4.4mm', pos='center 30%')}
 <div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>'''
     return P(49, 'Connected · Episode 4', body)
 

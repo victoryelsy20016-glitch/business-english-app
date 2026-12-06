@@ -153,7 +153,7 @@ def p59():
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 5</span>
 <h1 style="margin-top:3mm">Can we move the call?</h1>
 <div class="intro">October. Leo is flying to Busan on Friday for a food trade fair. Before he goes, he needs to talk to Hana about the interviews for his new marketing assistant – but the connection isn't on his side.</div>
-{photo('u5-connected', 'Leo on a laptop video call, frustrated; Hana on screen', 'Photorealistic photo, Brazilian man in his early thirties with short dark hair and a teal shirt sitting at a desk with a packed suitcase next to him, leaning towards his laptop with a frustrated smile, the laptop screen shows a Korean woman in her thirties in a Seoul office with a frozen, pixelated image, evening light, 16:9', 'round', 'height:55mm;margin-bottom:4.4mm')}
+{photo('u5-connected', 'Leo on a laptop video call, frustrated; Hana on screen', 'Photorealistic photo, Brazilian man in his early thirties with short dark hair and a teal shirt sitting at a desk with a packed suitcase next to him, leaning towards his laptop with a frustrated smile, the laptop screen shows a Korean woman in her thirties in a Seoul office with a frozen, pixelated image, evening light, 16:9', 'round', 'height:64mm;margin-bottom:4.4mm', pos='center 25%')}
 <div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>'''
     return P(59, 'Connected · Episode 5', body)
 
