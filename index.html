@@ -1756,7 +1756,7 @@ function playIntro(){   // the logo picks up exactly where the phone's own launc
   $('spGo').addEventListener('click', () => { sp.classList.add('out'); document.body.style.overflow = '';
     setTimeout(() => { sp.classList.add('gone'); equalCards(); }, 450); });
   if (/^#unit-/.test(location.hash) && new URLSearchParams(location.search).has('direct')){ sp.classList.add('gone'); $('intro').classList.remove('on', 'pre'); return; }
-  const AWAY = 30 * 60 * 1000;   // after half an hour away, the course starts again from the welcome screen
+  const AWAY = 10 * 60 * 1000;   // after 10 minutes away, the course starts again from the welcome screen
   const remember = () => store.set('lastSeen', {t: Date.now(), hash: location.hash || '#home', inside: sp.classList.contains('gone')});
   const last = store.get('lastSeen', null);
   if (last && last.inside && Date.now() - last.t < AWAY){   // reopened soon: straight back to the same page
@@ -1827,7 +1827,7 @@ document.addEventListener('click', e => {
     if (sb.classList.contains('shown')){   // hide again: the exercise goes back to blank, at the same scroll position
       const inn = $('exSheet').querySelector('.exin'), y = inn.scrollTop; openEx(V.ex, V.exK); requestAnimationFrame(() => { inn.scrollTop = y; }); return;
     }
-    document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.querySelectorAll('.opt').forEach((b, j) => b.classList.toggle('ok', j === a)); });
+    document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.dataset.done = 1; q.dataset.ok = 1; q.querySelectorAll('.opt').forEach((b, j) => { b.classList.toggle('ok', j === a); b.classList.remove('bad'); }); });   // shown answers count as answered and right, so Check gives the full score
     document.querySelectorAll('#exBody .gapq').forEach(g => { const a = g.dataset.a.split('|')[0]; g.querySelector('input').value = a; g.querySelector('.sol').textContent = '✓'; });
     sb.classList.add('shown'); sb.innerHTML = '<span>Hide answers</span>'; return;
   }
