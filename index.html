@@ -203,6 +203,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .pop{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 124px);z-index:8;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:8px;display:none;max-height:60vh;overflow:auto}
 .pop{display:block !important;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0 round 14px);transform:translateY(-14px);
   transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1),visibility 0s linear .5s}
+.pop{touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.pop a,.pop button.it{-webkit-user-drag:none;-webkit-touch-callout:none;--k:0;transform-origin:14px 50%;transform:translateZ(0) scale(calc(1 + var(--k) * .17));will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.pop.waving a,.pop.waving button.it{transition:none}
 .pop.on{visibility:visible;pointer-events:auto;clip-path:inset(0 0 0 0 round 14px);transform:none;transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1),visibility 0s}
 .pop h3{margin:6px 10px 8px;font-size:15px;color:var(--muted)}
 .pop a,.pop button.it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:none;color:var(--ink);padding:11px 10px;border-radius:10px;text-decoration:none;cursor:pointer;font-size:15px}
@@ -466,13 +469,13 @@ body.tmode.inunit .tfab{display:flex}
 #splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#1d3557 0%,#13223a 55%,#0c1726 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 20px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:auto;transition:opacity .45s ease, transform .45s ease}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
 #splash.gone{display:none}
-.spin{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.splogo{display:flex;align-items:center;gap:12px;margin-bottom:6px}.splogo img{width:52px;height:52px;border-radius:12px;background:#fff;padding:3px}
+.spin{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px}
+.splogo{display:flex;align-items:center;gap:12px;margin-bottom:2px}.splogo img{width:46px;height:46px;border-radius:12px;background:#fff;padding:3px}
 .splogo span{text-align:left;font-weight:700;font-size:16px;line-height:1.15;color:#c9d3e1}.splogo b{color:#f3c27a}
-.spcov{width:min(90vw, calc((100vh - 350px) * .707), 480px);width:min(90vw, calc((100dvh - 350px) * .707), 480px);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);margin:4px 0 8px}
+.spcov{width:min(92vw, calc((100vh - 262px) * .707), 500px);width:min(92vw, calc((100dvh - 262px) * .707), 500px);border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.55);margin:4px 0 8px}
 #splash small{color:#e8a038;font-weight:700;font-size:13.5px;letter-spacing:.02em;max-width:100%}
-#splash h1{margin:0;font-size:38px;font-family:Montserrat,Inter,sans-serif;font-weight:800}
-#splash p{margin:0 0 6px;color:#d6dfeb;font-size:16.5px;line-height:1.5}
+#splash h1{margin:0;font-size:32px;line-height:1.1;font-family:Montserrat,Inter,sans-serif;font-weight:800}
+#splash p{margin:0 0 4px;color:#d6dfeb;font-size:15.5px;line-height:1.45}
 .spgo{border:none;background:#e8a038;color:#13223a;font-weight:800;font-size:19px;border-radius:999px;padding:16px 54px;cursor:pointer;box-shadow:0 8px 24px rgba(232,160,56,.35);margin-top:4px}
 .spgo:active{transform:scale(.97)}
 /* Start button: a soft glow and a light sweep for 2 s, then a pause */
@@ -605,7 +608,7 @@ body.tmode.inunit .tfab{display:flex}
 }
 
 /* ===== Units menu: drops down from the tool bar, with a soft sound ===== */
-.side{top:var(--sideTop,calc(env(safe-area-inset-top) + 121px)) !important}
+.side{top:var(--sideTop,calc(env(safe-area-inset-top) + 121px)) !important;z-index:33 !important}
 .pop{top:calc(var(--sideTop,calc(env(safe-area-inset-top) + 121px)) + 49px) !important}
 .side .tb.ubtn{background:var(--brand);color:#fff;width:54px !important;margin-right:6px !important;display:flex;align-items:center;justify-content:center;gap:2px;box-shadow:0 2px 8px rgba(19,34,58,.25)}
 .side .tb.ubtn svg{width:20px;height:20px}.side .tb.ubtn svg.chev{width:13px;height:13px;transition:transform .5s cubic-bezier(.22,1,.36,1)}
@@ -1844,7 +1847,7 @@ function menuSound(open){ tick(CLICK.menu, open ? 3500 : 3100); try { navigator.
 const TAPPABLE = 'button, a[href], [role=button], .hs, .wcard, summary, label, select, input[type=checkbox], input[type=radio]';
 document.addEventListener('click', e => {
   const el = e.target.closest(TAPPABLE);
-  if (!el || el.disabled || el.closest('#unitsBtn') || (typeof waveDragged !== 'undefined' && waveDragged)) return;   // the units button has its own click; a finger slide is not a tap
+  if (!el || el.disabled || el.closest('#unitsBtn') || (typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;   // the units button has its own click; a finger slide is not a tap
   tick(CLICK.tap, 3400);
 }, true);
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -1925,6 +1928,39 @@ $('uGrid').addEventListener('pointerdown', waveStart);
 $('uGrid').addEventListener('pointermove', waveMove, {passive: true});
 ['pointerup', 'pointercancel'].forEach(ev => $('uGrid').addEventListener(ev, waveEnd));
 $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(); e.preventDefault(); waveDragged = false; } }, true);
+
+/* Contents and audio lists: slide a finger to magnify the rows (one tic per row), the list scrolls by itself
+   when the finger nears its top or bottom edge, and only a tap chooses a row. */
+let pw = null, popDragged = false;
+const popRows = pop => [...pop.querySelectorAll('a, button.it')];
+function popFrame(){
+  if (!pw) return;
+  const pop = pw.pop, r = pop.getBoundingClientRect(), edge = 64;
+  if (pw.ty > r.bottom - edge) pop.scrollTop += Math.min(1, (pw.ty - (r.bottom - edge)) / edge) * 11;
+  else if (pw.ty < r.top + edge) pop.scrollTop -= Math.min(1, ((r.top + edge) - pw.ty) / edge) * 11;
+  pw.cy += (pw.ty - pw.cy) * .38;
+  for (const el of popRows(pop)){ const b = el.getBoundingClientRect(), d = Math.abs(pw.cy - (b.top + b.height / 2)), k = Math.max(0, 1 - d / 95);
+    const kk = (k * k * (3 - 2 * k)).toFixed(3); if (el.style.getPropertyValue('--k') !== kk) el.style.setProperty('--k', kk); }
+  const hit = document.elementFromPoint(pw.tx, pw.ty), row = hit && hit.closest('.pop a, .pop button.it');
+  if (row && row !== pw.row){ pw.row = row; tick(CLICK.wave * (.92 + Math.random() * .16), 3300 + Math.random() * 400); }
+  pw.raf = requestAnimationFrame(popFrame);
+}
+document.addEventListener('pointerdown', e => {
+  const pop = e.target.closest('.pop.on'); if (!pop) return;
+  const row = e.target.closest('a, button.it');
+  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, cy: e.clientY, moved: false, row, raf: 0};
+});
+document.addEventListener('pointermove', e => {
+  if (!pw) return; pw.tx = e.clientX; pw.ty = e.clientY;
+  if (!pw.moved && Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > 8){ pw.moved = true; pw.pop.classList.add('waving'); pw.raf = requestAnimationFrame(popFrame); }
+}, {passive: true});
+function popEnd(){
+  if (!pw) return; const w = pw; pw = null; cancelAnimationFrame(w.raf); w.pop.classList.remove('waving');
+  popRows(w.pop).forEach(el => el.style.setProperty('--k', 0));
+  if (w.moved){ popDragged = true; setTimeout(() => popDragged = false, 80); }
+}
+['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, popEnd));
+document.addEventListener('click', e => { if (popDragged && e.target.closest('.pop')){ e.stopPropagation(); e.preventDefault(); popDragged = false; } }, true);
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
 if (current >= 0) load(current, false);
