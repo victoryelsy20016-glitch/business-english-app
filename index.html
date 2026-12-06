@@ -498,7 +498,9 @@ body.tmode.inunit .tfab{display:flex}
 #intro.hold{display:flex}
 #intro.hold .inw{animation:none;opacity:1}
 #intro.hold .inc::after{animation:none;opacity:0}
-#intro.on{display:flex;animation:introout .5s ease 2.8s forwards}
+#intro.on{display:flex}
+#intro.fly{transition:background-color .7s ease}
+#intro.fly .inw{animation:none;transition:transform .75s cubic-bezier(.22,1,.36,1)}
 /* the logo appears softly, a light sweeps across it and a gold glow breathes once (like the Start button), then it fades into the welcome screen */
 #intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwglow 2s ease-in-out .7s 1}
 #intro .inc{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;clip-path:polygon(100.00% 50.00%,99.92% 57.13%,99.69% 61.68%,99.31% 65.56%,98.78% 69.04%,98.09% 72.23%,97.25% 75.18%,96.26% 77.92%,95.12% 80.48%,93.82% 82.86%,92.38% 85.08%,90.78% 87.13%,89.04% 89.04%,87.13% 90.78%,85.08% 92.38%,82.86% 93.82%,80.48% 95.12%,77.92% 96.26%,75.18% 97.25%,72.23% 98.09%,69.04% 98.78%,65.56% 99.31%,61.68% 99.69%,57.13% 99.92%,50.00% 100.00%,42.87% 99.92%,38.32% 99.69%,34.44% 99.31%,30.96% 98.78%,27.77% 98.09%,24.82% 97.25%,22.08% 96.26%,19.52% 95.12%,17.14% 93.82%,14.92% 92.38%,12.87% 90.78%,10.96% 89.04%,9.22% 87.13%,7.62% 85.08%,6.18% 82.86%,4.88% 80.48%,3.74% 77.92%,2.75% 75.18%,1.91% 72.23%,1.22% 69.04%,0.69% 65.56%,0.31% 61.68%,0.08% 57.13%,0.00% 50.00%,0.08% 42.87%,0.31% 38.32%,0.69% 34.44%,1.22% 30.96%,1.91% 27.77%,2.75% 24.82%,3.74% 22.08%,4.88% 19.52%,6.18% 17.14%,7.62% 14.92%,9.22% 12.87%,10.96% 10.96%,12.87% 9.22%,14.92% 7.62%,17.14% 6.18%,19.52% 4.88%,22.08% 3.74%,24.82% 2.75%,27.77% 1.91%,30.96% 1.22%,34.44% 0.69%,38.32% 0.31%,42.87% 0.08%,50.00% 0.00%,57.13% 0.08%,61.68% 0.31%,65.56% 0.69%,69.04% 1.22%,72.23% 1.91%,75.18% 2.75%,77.92% 3.74%,80.48% 4.88%,82.86% 6.18%,85.08% 7.62%,87.13% 9.22%,89.04% 10.96%,90.78% 12.87%,92.38% 14.92%,93.82% 17.14%,95.12% 19.52%,96.26% 22.08%,97.25% 24.82%,98.09% 27.77%,98.78% 30.96%,99.31% 34.44%,99.69% 38.32%,99.92% 42.87%)}
@@ -663,42 +665,43 @@ body.tmode.inunit .tfab{display:flex}
 .ut b{font-size:11.5px;line-height:1.25;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ut.soon b,.ut.soon small{color:var(--muted)}
 
-/* Welcome screen: the cover photo fills the whole phone; big logo on top (above the heads); a slim cover-style band at the bottom */
-#splash{padding:0 !important;display:block !important;overflow:hidden !important;background:#13223a !important}
-#splash .spin{position:absolute;inset:0;max-width:none;display:block;padding:0;gap:0;text-align:left;overflow:hidden}
-#splash .spcov{position:absolute;left:0;top:calc(env(safe-area-inset-top) + 58px);width:100vw;height:auto;max-width:none;object-fit:fill;margin:0;border-radius:0;box-shadow:none;transform:none;-webkit-mask-image:linear-gradient(180deg,#000 63%,transparent 71.5%);mask-image:linear-gradient(180deg,#000 63%,transparent 71.5%)}
-#splash .sptopfade{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 112px);background:linear-gradient(180deg,#13223a 0%,#13223a 52%,rgba(19,34,58,0) 100%)}
-#splash .sphead{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);display:flex;justify-content:center;padding:0}
-#splash .sphead img{width:78px;height:78px;border-radius:20px;background:#fff;padding:5px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
-#splash .spfoot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column}
-#splash .spbar{display:flex;height:5px}
+/* Welcome screen for the whole Business English app: one photo fills the phone, the logo sits where the opening logo lands,
+   and a slim band in the same blue as the opening screen carries the words */
+#splash{padding:0 !important;display:block !important;overflow:hidden !important;background:#1d3557 !important}
+#splash .spin{position:absolute;inset:0;max-width:none;display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;text-align:left;overflow:hidden}
+#splash .spphoto{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:#1d3557}
+#splash .spcov{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:31% 35%;margin:0;border-radius:0;box-shadow:none;transform:none;-webkit-mask-image:none;mask-image:none}
+#splash .sptopscrim{position:absolute;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 150px);background:linear-gradient(180deg,rgba(29,53,87,.55),rgba(29,53,87,0))}
+#splash .sphead{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 18px);display:flex;justify-content:center}
+#splash .splogo{width:92px;height:92px;position:relative;overflow:hidden;background:#fff;clip-path:polygon(100.00% 50.00%,99.92% 57.13%,99.69% 61.68%,99.31% 65.56%,98.78% 69.04%,98.09% 72.23%,97.25% 75.18%,96.26% 77.92%,95.12% 80.48%,93.82% 82.86%,92.38% 85.08%,90.78% 87.13%,89.04% 89.04%,87.13% 90.78%,85.08% 92.38%,82.86% 93.82%,80.48% 95.12%,77.92% 96.26%,75.18% 97.25%,72.23% 98.09%,69.04% 98.78%,65.56% 99.31%,61.68% 99.69%,57.13% 99.92%,50.00% 100.00%,42.87% 99.92%,38.32% 99.69%,34.44% 99.31%,30.96% 98.78%,27.77% 98.09%,24.82% 97.25%,22.08% 96.26%,19.52% 95.12%,17.14% 93.82%,14.92% 92.38%,12.87% 90.78%,10.96% 89.04%,9.22% 87.13%,7.62% 85.08%,6.18% 82.86%,4.88% 80.48%,3.74% 77.92%,2.75% 75.18%,1.91% 72.23%,1.22% 69.04%,0.69% 65.56%,0.31% 61.68%,0.08% 57.13%,0.00% 50.00%,0.08% 42.87%,0.31% 38.32%,0.69% 34.44%,1.22% 30.96%,1.91% 27.77%,2.75% 24.82%,3.74% 22.08%,4.88% 19.52%,6.18% 17.14%,7.62% 14.92%,9.22% 12.87%,10.96% 10.96%,12.87% 9.22%,14.92% 7.62%,17.14% 6.18%,19.52% 4.88%,22.08% 3.74%,24.82% 2.75%,27.77% 1.91%,30.96% 1.22%,34.44% 0.69%,38.32% 0.31%,42.87% 0.08%,50.00% 0.00%,57.13% 0.08%,61.68% 0.31%,65.56% 0.69%,69.04% 1.22%,72.23% 1.91%,75.18% 2.75%,77.92% 3.74%,80.48% 4.88%,82.86% 6.18%,85.08% 7.62%,87.13% 9.22%,89.04% 10.96%,90.78% 12.87%,92.38% 14.92%,93.82% 17.14%,95.12% 19.52%,96.26% 22.08%,97.25% 24.82%,98.09% 27.77%,98.78% 30.96%,99.31% 34.44%,99.69% 38.32%,99.92% 42.87%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+#splash .splogo img{position:absolute;width:116.7%;height:116.7%;left:-8.35%;top:-8.35%;display:block}
+#splash .spfoot{flex:none}
+#splash .spbar{display:flex;height:4px}
 #splash .spbar i{flex:1}#splash .spbar i:nth-child(1){background:#e8a038}#splash .spbar i:nth-child(2){background:#1ea898}#splash .spbar i:nth-child(3){background:#2a6fd6}
-#splash .spband{flex:1;background:#13223a;padding:14px 22px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;justify-content:center;gap:4px}
-#splash .spband small{color:#e8a038;font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
-#splash .spband h1{margin:0;color:#fff;font:800 27px/1.1 Montserrat,Inter,sans-serif}
-#splash .spband p{margin:0;color:#c9d4e2;font-size:13.5px;line-height:1.4}
-#splash .spmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 8px;font-size:11.5px;color:#9fb0c4}
-#splash .spmeta b{color:#e8a038}
-#splash .spauth{display:flex;align-items:center;gap:6px;white-space:nowrap;color:#dfe6ef;font-weight:800;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase}
-#splash .spauth i{width:16px;height:2px;background:#e8a038}
-#splash .spgo{align-self:stretch;margin:0;padding-top:12px;padding-bottom:12px}
+#splash .spband{background:#1d3557;padding:14px 22px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:4px}
+#splash .spband small{color:#f3b44f;font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#splash .spband h1{margin:0;color:#fff;font:800 26px/1.1 Montserrat,Inter,sans-serif}
+#splash .spband p{margin:0;color:#d3ddea;font-size:13.5px;line-height:1.42}
+#splash .sprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+#splash .spbook{display:flex;flex-direction:column;min-width:0;font-size:12px;color:#aebdd0;line-height:1.3}
+#splash .spbook span{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8ea2bb}
+#splash .spbook b{color:#fff;font-weight:700;font-size:12.5px}
+#splash .spgo{flex:none;margin:0;padding:10px 30px !important;font-size:16px !important;min-width:0 !important;width:auto !important}
 </style>
 </head>
 <body>
 <div id="intro" class="on" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
-    <img class="spcov" src="pages/p001.jpg" alt="Business English in Practice, Student's Book B2 Upper-Intermediate, by Victor Boada">
-    <div class="sptopfade"></div>
-    <header class="sphead"><img src="icons/logo-mark.png" alt="EB · Business English in Practice"></header>
+    <div class="spphoto"><img class="spcov" src="pages/welcome.jpg" alt=""><div class="sptopscrim"></div>
+      <div class="sphead"><div class="splogo" id="spLogo"><img src="icons/maskable-512.png" alt="Business English"></div></div></div>
     <div class="spfoot">
       <div class="spbar"><i></i><i></i><i></i></div>
       <div class="spband">
-        <small id="spEd">Student's Book · B2 Upper-Intermediate</small>
+        <small>Business English · Digital library</small>
         <h1>Welcome!</h1>
-        <p>Your digital book: read the pages, listen to the audio, do the exercises and make notes.</p>
-        <div class="spmeta"><span><b>12</b> units · audio · interactive exercises · notes</span><span class="spauth"><i></i>Victor Boada</span></div>
-        <button class="spgo" id="spGo">Start</button>
+        <p>Your Business English books in one app: read the pages, listen to the audio, do the exercises and make notes.</p>
+        <div class="sprow"><span class="spbook"><span>Now reading</span><b id="spEd">Business English in Practice · B2</b></span><button class="spgo" id="spGo">Start</button></div>
       </div>
     </div>
   </div>
@@ -1568,8 +1571,7 @@ function switchBook(id, first){
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
   if ($('libCur')) $('libCur').src = isTeacher() ? 'pages/tb-cover-sm.jpg' : 'pages/cover-sm.jpg';
-  document.querySelectorAll('.spcov, .spbg').forEach(sc => sc.src = isTeacher() ? 'pages/tb-cover.jpg' : 'pages/p001.jpg');
-  if ($('spEd')) $('spEd').textContent = (isTeacher() ? "Teacher's Book" : "Student's Book") + ' · B2 Upper-Intermediate';
+  if ($('spEd')) $('spEd').textContent = 'Business English in Practice · B2 · ' + (isTeacher() ? "Teacher's Book" : "Student's Book");
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
 const HAS_T = () => typeof TEACH !== 'undefined';
@@ -1679,27 +1681,23 @@ new MutationObserver(() => {
 }).observe($('exSheet'), { attributes: true, attributeFilter: ['class'] });
 /* the course always starts from the beginning: EB logo → welcome screen.
    Also when coming back after leaving the app (home button, back button, another app) */
+function logoFly(it){   // the opening logo shrinks and moves into the welcome screen's logo, while the blue fades away
+  const inw = it.querySelector('.inw'), dst = $('spLogo'); if (!it.classList.contains('on')) return;
+  const a = inw.getBoundingClientRect(), b = dst.getBoundingClientRect();
+  const dx = (b.left + b.width / 2) - (a.left + a.width / 2), dy = (b.top + b.height / 2) - (a.top + a.height / 2), k = b.width / a.width;
+  dst.style.visibility = 'hidden'; it.classList.add('fly');
+  requestAnimationFrame(() => { inw.style.transform = `translate(${dx}px, ${dy}px) scale(${k})`; it.style.backgroundColor = 'rgba(29,53,87,0)'; });
+  setTimeout(() => { dst.style.visibility = ''; it.classList.remove('on', 'fly'); it.style.backgroundColor = ''; inw.style.transform = ''; }, 800);
+}
 function showWelcome(withLogo){
   const sp = $('splash');
   try { audio.pause(); } catch {}
   ['exSheet', 'setSheet', 'unitDone'].forEach(id => $(id) && $(id).classList.remove('on'));
   sp.classList.remove('gone', 'out'); document.body.style.overflow = 'hidden';
   if (location.hash !== '#home') location.replace('#home');
-  if (withLogo){ const it = $('intro'); it.classList.remove('on'); void it.offsetWidth; it.classList.add('on'); setTimeout(() => it.classList.remove('on'), 3400); }
+  if (withLogo){ const it = $('intro'); it.classList.remove('on', 'fly'); it.style.backgroundColor = ''; it.querySelector('.inw').style.transform = ''; void it.offsetWidth; it.classList.add('on'); setTimeout(() => logoFly(it), 2700); }
 }
 
-/* Welcome screen layout: the photo is as large as the phone allows (both faces and the title stay in view),
-   and the band starts where the photo ends, so there is no empty strip */
-function layoutSplash(){
-  const img = document.querySelector('#splash .spcov'), foot = document.querySelector('#splash .spfoot'); if (!img || !foot) return;
-  const W = innerWidth, H = innerHeight, top = img.getBoundingClientRect().top - document.getElementById('splash').getBoundingClientRect().top;
-  const w = Math.max(W, Math.min((H - 300 - top + 58) * .962, W * 1.14));
-  img.style.width = w + 'px'; img.style.left = Math.round((W - w) * .42) + 'px';
-  const photoEnd = top + w / .707 * .705;
-  foot.style.height = ''; const need = foot.offsetHeight;
-  foot.style.height = Math.max(need, H - photoEnd) + 'px';
-}
-addEventListener('resize', layoutSplash); document.querySelector('#splash .spcov').addEventListener('load', layoutSplash); layoutSplash();
 (function splash(){
   const sp = $('splash');
   $('spGo').addEventListener('click', () => { sp.classList.add('out'); document.body.style.overflow = '';
