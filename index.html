@@ -356,9 +356,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 @keyframes libbg{from{background:rgba(10,18,30,0)}to{background:rgba(10,18,30,.32)}}
 @keyframes libbgout{from{background:rgba(10,18,30,.32)}to{background:rgba(10,18,30,0)}}
 /* My books: plain transitions (no animation end-states), so the dimming never blinks for a frame */
-.lib{position:fixed;inset:0;z-index:40;display:block;visibility:hidden;pointer-events:none;background:rgba(10,18,30,0);transition:background-color .5s ease,visibility 0s linear .5s}
-.lib.on{visibility:visible;pointer-events:auto;background:rgba(10,18,30,.32);transition:background-color .5s ease,visibility 0s}
-.lib.on.closing{background:rgba(10,18,30,0);pointer-events:none}
+.lib{position:fixed;inset:0;z-index:40;display:block;visibility:hidden;pointer-events:none;background:none;transition:visibility 0s linear .5s}
+.libdim{position:fixed;inset:0;z-index:39;pointer-events:none;background:#0a121e;opacity:0;transition:opacity .5s ease;will-change:opacity}
+.libdim.on{opacity:.32}.libdim.on.closing{opacity:0}   /* the dimming is its own layer: on Android it blinked when it was the menu's parent */
+.lib.on{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.lib.on.closing{pointer-events:none}
 .lib .libin{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px);transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1)}
 .lib.on .libin{clip-path:inset(0 0 0 0 round 18px);transform:none}
 .lib.on.closing .libin{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px)}
@@ -719,6 +721,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   <button class="iconbtn" id="quitBtn" aria-label="Close the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 </div>
 
+<div class="libdim" id="libDim" aria-hidden="true"></div>
 <div class="lib" id="lib" role="dialog" aria-label="My books"><div class="libin">
   <div class="libh">My books</div>
   <div id="libList"></div>
@@ -1543,6 +1546,7 @@ const LIBRARY = [
   { id: 'tb', title: 'Business English in Practice', ed: "Teacher's Book · B2", cover: 'pages/tb-cover-sm.jpg', code: true },
 ];
 const curBook = () => isTeacher() ? 'tb' : 'sb';
+new MutationObserver(() => { $('libDim').className = 'libdim ' + [...$('lib').classList].filter(c => c === 'on' || c === 'closing').join(' '); }).observe($('lib'), {attributes: true, attributeFilter: ['class']});
 function closeLib(){
   const l = $('lib'); if (!l.classList.contains('on')) return;
   l.classList.add('closing'); $('libBtn').setAttribute('aria-expanded', 'false');
