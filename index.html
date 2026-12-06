@@ -1980,6 +1980,7 @@ function fitPop(el){   // the list uses all the room down to the bottom tabs, so
   const top = parseFloat(getComputedStyle(el).top) || 0, nav = document.querySelector('.tabs'),
         bottom = nav && nav.offsetParent !== null ? nav.getBoundingClientRect().top : innerHeight;
   el.style.maxHeight = Math.max(180, bottom - top - 10) + 'px';
+  requestAnimationFrame(() => { el.style.touchAction = el.scrollHeight <= el.clientHeight + 2 ? 'none' : ''; });   // a list that fits gives every slide to the magnifier
 }
 addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(fitPop));
 let pw = null, popDragged = false;
@@ -2004,18 +2005,18 @@ function popScrub(){   // press and hold: the magnifier takes over the finger
 document.addEventListener('pointerdown', e => {
   if (e.target.closest('input, select, textarea')) return;
   const pop = e.target.closest('.pop.on, .setsheet.on .setin'); if (!pop) return;
-  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, scrub: false, row: null, raf: 0, mouse: e.pointerType === 'mouse'};
-  if (!pw.mouse) pw.hold = setTimeout(popScrub, 480);   // only a real press-and-hold (finger still for about half a second) magnifies; any slide scrolls the list
+  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, scrub: false, row: null, raf: 0, mouse: e.pointerType === 'mouse', fits: pop.scrollHeight <= pop.clientHeight + 2};
+  if (!pw.mouse && !pw.fits) pw.hold = setTimeout(popScrub, 300);   // only a real press-and-hold (finger still for about half a second) magnifies; any slide scrolls the list
 });
 document.addEventListener('pointermove', e => {
   if (!pw) return; pw.tx = e.clientX; pw.ty = e.clientY;
   if (pw.scrub) return;
-  if (Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > (pw.mouse ? 8 : 5)){
-    if (pw.mouse) popScrub();
+  if (Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > (pw.mouse || pw.fits ? 6 : 12)){
+    if (pw.mouse || pw.fits) popScrub();   // nothing to scroll: any slide magnifies at once
     else { clearTimeout(pw.hold); pw = null; }   // the finger moved before the hold: it is a normal scroll
   }
 }, {passive: true});
-document.addEventListener('touchmove', e => { if (pw && pw.scrub) e.preventDefault(); }, {passive: false});   // while magnifying, the list does not scroll under the finger
+document.addEventListener('touchmove', e => { if (pw && (pw.scrub || pw.fits)) e.preventDefault(); }, {passive: false});   // while magnifying, the list does not scroll under the finger
 function popEnd(){
   if (!pw) return; const w = pw; pw = null; clearTimeout(w.hold); cancelAnimationFrame(w.raf); w.pop.classList.remove('waving');   // the shading stays on the row where the finger stopped
   if (w.scrub){ popDragged = true; setTimeout(() => popDragged = false, 80); }
