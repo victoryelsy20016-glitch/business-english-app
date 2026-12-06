@@ -76,7 +76,7 @@ input[type=search]{width:100%;font-size:16px;padding:12px 14px;border-radius:12p
 .tabs a.on{color:var(--brand)}
 :root[data-theme=dark] .tabs a.on{color:#9cc0ec}
 /* full player */
-.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 0 env(safe-area-inset-bottom)}
+.sheet{position:fixed;inset:0;z-index:45;background:var(--bg);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 0 env(safe-area-inset-bottom)}
 .sheet.on{display:flex}
 .sheet header{display:flex;align-items:center;padding:0 8px}
 .sheet header .iconbtn{color:var(--ink)}
@@ -227,7 +227,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .hs.aud.playing{background:#1ea898;color:#fff;animation:pulse 1.2s infinite}
 .hs.exb{background:#1ea898;color:#fff}
 @keyframes pulse{50%{box-shadow:0 0 0 calc(8px / var(--s,1)) rgba(30,168,152,.25)}}
-.exsheet{position:fixed;inset:0;z-index:12;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
+.exsheet{position:fixed;inset:0;z-index:45;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
 .exsheet.on{display:flex}
 .exin{overscroll-behavior:contain;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));position:relative}
 .exin #exClose{position:absolute;right:8px;top:8px;color:var(--ink)}
@@ -324,9 +324,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 #setBtn{margin-left:auto}#setBtn+#themeBtn{margin-left:0}
 #quitBtn{margin-left:0}
 .top .iconbtn{width:40px;min-width:40px}
-.setsheet{position:fixed;inset:0;z-index:13;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
-.setsheet.on{display:flex}
-.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.setsheet{position:fixed;inset:0;z-index:45;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
+.setsheet.on{display:flex;overscroll-behavior:contain;touch-action:none}
+.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:none;-webkit-user-select:none;user-select:none}
+.setin .setrow{transform-origin:50% 50%;padding-left:8px;padding-right:8px;margin:0 -8px;transform:translateZ(0);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;border-radius:12px}
+.setin .setrow.hov{background:var(--soft);border-top-color:transparent}
+.setin.waving .setrow.hov{transform:translateZ(0) scale(1.04)}
+.setin input{-webkit-user-select:text;user-select:text;touch-action:auto}
 .sethd{display:flex;align-items:center;justify-content:space-between}.sethd h3{margin:0;font-size:20px}
 .setsec{font-weight:800;color:var(--accent);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:10px 0 4px}
 .setnote{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.45}
@@ -439,7 +443,7 @@ body.tmode.inunit .tfab{display:flex}
 .tov .box{border-radius:14px;padding:12px 14px;margin:8px 0;background:var(--bg)}
 .tov .box .bh{font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#2a6fd6;margin-bottom:4px}
 .tov .box ul{margin:0;padding-left:18px}
-.ttimer{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translate(-50%,-140%);z-index:20;display:flex;align-items:center;gap:10px;background:#13223a;color:#fff;border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
+.ttimer{position:fixed;z-index:46 !important;left:50%;top:calc(env(safe-area-inset-top) + 72px);transform:translate(-50%,-140%);z-index:20;display:flex;align-items:center;gap:10px;background:#13223a;color:#fff;border-radius:999px;padding:7px 8px 7px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 24px)}
 .ttimer:not(.on){visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
 .ttimer.on{transform:translate(-50%,0)}
 .ttimer .tl{font-size:12.5px;color:#b9c6d8;max-width:38vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1607,7 +1611,7 @@ function openSettings(){
   $('setList').innerHTML = units.map(k => { const c = exCount(k);
     return `<div class="setrow"><span>${esc(BOOK.units[k].short)} · ${esc(BOOK.units[k].title)}<small>${c.done} / ${c.total} exercises done</small></span><button data-rst="${k}">Reset</button></div>`; }).join('')
     + `<div class="setrow all"><span>Whole book</span><button data-rst="all">Reset all</button></div>`;
-  $('setSheet').classList.add('on');
+  $('setSheet').querySelectorAll('.hov').forEach(x => x.classList.remove('hov')); $('setSheet').classList.add('on');
   offlineCount().then(r => offShow(r.have, r.total));
   tchShow();
 }
@@ -1935,18 +1939,19 @@ $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(
 /* Contents and audio lists: slide a finger to magnify the rows (one tic per row), the list scrolls by itself
    when the finger nears its top or bottom edge, and only a tap chooses a row. */
 let pw = null, popDragged = false;
-const popRows = pop => [...pop.querySelectorAll('a, button.it')];
+const popRows = pop => [...pop.querySelectorAll('a, button.it, .setrow')];
 function popFrame(){
   if (!pw) return;
   const pop = pw.pop, r = pop.getBoundingClientRect(), edge = 64;
   if (pw.ty > r.bottom - edge) pop.scrollTop += Math.min(1, (pw.ty - (r.bottom - edge)) / edge) * 11;
   else if (pw.ty < r.top + edge) pop.scrollTop -= Math.min(1, ((r.top + edge) - pw.ty) / edge) * 11;
-  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest('.pop a, .pop button.it');
+  const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest('.pop a, .pop button.it, .setin .setrow');
   if (row && row !== pw.row){ if (pw.row) pw.row.classList.remove('hov'); row.classList.add('hov'); pw.row = row; tick(CLICK.wave * (.92 + Math.random() * .16), 3300 + Math.random() * 400); }
   pw.raf = requestAnimationFrame(popFrame);
 }
 document.addEventListener('pointerdown', e => {
-  const pop = e.target.closest('.pop.on'); if (!pop) return;
+  if (e.target.closest('input, select, textarea')) return;
+  const pop = e.target.closest('.pop.on, .setsheet.on .setin'); if (!pop) return;
   const row = e.target.closest('a, button.it');
   pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, cy: e.clientY, moved: false, row: null, raf: 0};
 });
@@ -1959,7 +1964,7 @@ function popEnd(){
   if (w.moved){ popDragged = true; setTimeout(() => popDragged = false, 80); }
 }
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, popEnd));
-document.addEventListener('click', e => { if (popDragged && e.target.closest('.pop')){ e.stopPropagation(); e.preventDefault(); popDragged = false; } }, true);
+document.addEventListener('click', e => { if (popDragged && e.target.closest('.pop, .setin')){ e.stopPropagation(); e.preventDefault(); popDragged = false; } }, true);
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
 if (current >= 0) load(current, false);
