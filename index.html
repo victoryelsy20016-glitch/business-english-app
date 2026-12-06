@@ -338,7 +338,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .bkc img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .bkc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 70%,rgba(0,0,0,.1));z-index:1}
 .bkc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 40%)}
-.lib{position:fixed;inset:0;z-index:30;display:none}
+.lib{position:fixed;inset:0;z-index:40;display:none}
 .lib.on{display:block;animation:libbg .3s ease forwards}
 .lib.closing{animation:libbgout .22s ease forwards}
 @keyframes libbg{from{background:rgba(10,18,30,0)}to{background:rgba(10,18,30,.32)}}
@@ -1350,7 +1350,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#twGo')){ $('tWelcome').classList.remove('on'); }
   if (e.target.closest('#tchGo')){ const v = $('tchCode').value; unlockTeacher(v).then(ok => { if (ok) { store.set('teacher', false); tchShow(); $('setSheet').classList.remove('on'); switchBook('tb', true); } else { $('tchCode').value = ''; toast('That code is not valid'); } }); return; }
   if (e.target.closest('#tchOn')){ switchBook('tb'); $('setSheet').classList.remove('on'); return; }
-  if (e.target.closest('#libBtn')){ if ($('lib').classList.contains('on')) closeLib(); else { renderLib(); $('lib').classList.remove('closing'); $('lib').classList.add('on'); $('libBtn').setAttribute('aria-expanded', 'true'); } return; }
+  if (e.target.closest('#libBtn')){ if ($('lib').classList.contains('on')) closeLib(); else { renderLib(); unitsMenu(false, true); $('lib').classList.remove('closing'); $('lib').classList.add('on'); $('libBtn').setAttribute('aria-expanded', 'true'); } return; }
   if (e.target.id === 'lib'){ closeLib(); return; }
   const lb = e.target.closest('[data-book]'); if (lb){ const id = lb.dataset.book;
     if (id === 'tb' && !tUnlocked()){ $('libList').querySelector('.libcode').classList.add('on'); $('libCode').focus(); return; }
@@ -1825,19 +1825,28 @@ if (window.ResizeObserver) new ResizeObserver(() => placeBars()).observe(documen
 
 /* ===== Units menu with a soft "unfold" sound and a light tap on phones that vibrate ===== */
 let UNSFX;
-function tick(vol, freq){   // one tiny "tic", like a mouse wheel notch or a bicycle freewheel pawl
-  if (typeof SFX !== 'undefined' && !SFX) return;   // the app's own sound switch in Settings
+/* UI click: the soft "wheel notch" tic. Levels are matched to the app's other sounds:
+   a tap click peaks a little above the marimba notes but is so short that it feels quieter. */
+const CLICK = {tap: .4, menu: .45, wave: .32};
+function tick(vol, freq){
+  if (!SFX) return;   // the app's own sound switch in Settings
   try {
-    UNSFX = UNSFX || new (window.AudioContext || window.webkitAudioContext)();
-    if (UNSFX.state === 'suspended') UNSFX.resume();
-    const a = UNSFX, t = a.currentTime + .003, buf = a.createBuffer(1, Math.floor(a.sampleRate * .009), a.sampleRate), d = buf.getChannelData(0);
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const a = actx, t = a.currentTime + .002, buf = a.createBuffer(1, Math.floor(a.sampleRate * .009), a.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
     const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
     n.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
     n.connect(f); f.connect(g); g.connect(a.destination); n.start(t);
   } catch {}
 }
-function menuSound(open){ tick(.35, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
+function menuSound(open){ tick(CLICK.menu, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
+const TAPPABLE = 'button, a[href], [role=button], .hs, .wcard, summary, label, select, input[type=checkbox], input[type=radio]';
+document.addEventListener('click', e => {
+  const el = e.target.closest(TAPPABLE);
+  if (!el || el.disabled || el.closest('#unitsBtn') || (typeof waveDragged !== 'undefined' && waveDragged)) return;   // the units button has its own click; a finger slide is not a tap
+  tick(CLICK.tap, 3400);
+}, true);
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderUnits(){
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind);
@@ -1861,7 +1870,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#unitsBtn')){ unitsMenu(); return; }
   if (e.target.closest('#uBack')){ unitsMenu(false); return; }
   const go = e.target.closest('[data-goto]');
-  if (go){ const k = +go.dataset.goto; unitsMenu(false);
+  if (go){ const k = +go.dataset.goto; unitsMenu(false, true);
     if (!(k === V.k && $('v-unit').classList.contains('on'))) setTimeout(() => { location.hash = '#unit-' + (k + 1); }, 180); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') unitsMenu(false); });
@@ -1885,22 +1894,24 @@ function waveFrame(){
   wave.raf = requestAnimationFrame(waveFrame);
 }
 function setHere(el){ ut().forEach(t => t.classList.toggle('cur', t === el)); $('uGrid').classList.remove('waving'); }
+function cellAt(x, y){   // the unit whose box (picture + title) is under the finger
+  if (!wave) return null;
+  for (const t of wave.tiles){ const r = t.box; if (x >= r.left - 4 && x <= r.right + 4 && y >= r.top - 6 && y <= r.bottom + 6) return t.el; }
+  return null;
+}
 function waveStart(e){
-  const tiles = ut().map(el => ({el, r: el.querySelector('.uth').getBoundingClientRect()}));
-  wave = {x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, cx: e.clientX, cy: e.clientY, moved: false, dist: 0, lastTick: 0, lastMove: performance.now(), tiles, best: null, here: null, raf: 0};
+  const tiles = ut().map(el => ({el, r: el.querySelector('.uth').getBoundingClientRect(), box: el.getBoundingClientRect()}));
+  wave = {x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, cx: e.clientX, cy: e.clientY, moved: false, dist: 0, lastTick: 0, lastMove: performance.now(), tiles, best: null, here: null, raf: 0, cell: null}; wave.cell = cellAt(e.clientX, e.clientY);
 }
 function waveMove(e){
   if (!wave) return;
   const dx = e.clientX - wave.tx, dy = e.clientY - wave.ty;
   wave.tx = e.clientX; wave.ty = e.clientY;
+  const cell = cellAt(e.clientX, e.clientY);
   if (!wave.moved && Math.hypot(e.clientX - wave.x, e.clientY - wave.y) > 8){ wave.moved = true; $('uGrid').classList.add('waving'); wave.raf = requestAnimationFrame(waveFrame); }
   if (!wave.moved) return;
   const step = Math.hypot(dx, dy); if (step > .5){ wave.lastMove = performance.now(); if (wave.here){ wave.here = null; $('uGrid').classList.add('waving'); } }
-  wave.dist += step;
-  const now = performance.now();
-  if (wave.dist >= 16 && now - wave.lastTick > 28){   // a pawl click every ~16 px, like a freewheel coasting
-    wave.dist = 0; wave.lastTick = now; tick(.12 + Math.random() * .05, 3300 + Math.random() * 500);
-  }
+  if (cell && cell !== wave.cell){ wave.cell = cell; tick(CLICK.wave * (.92 + Math.random() * .16), 3300 + Math.random() * 400); }   // one tic per unit: faster finger = faster tics
 }
 function waveEnd(){
   if (!wave) return; const w = wave; wave = null; cancelAnimationFrame(w.raf); waveDragged = w.moved;
