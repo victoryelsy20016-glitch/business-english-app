@@ -378,8 +378,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .libcode small:empty{display:none}
 
 /* ===== teacher mode ===== */
-.tpill{display:none;margin-left:6px;background:#e8a038;color:#13223a;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:1px 7px;vertical-align:1px}
-body.tmode .tpill{display:inline-block}
+.tpill{display:inline-block;visibility:hidden;margin-left:6px;background:#e8a038;color:#13223a;font-style:normal;font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:1px 7px;vertical-align:1px}
+body.tmode .tpill{visibility:visible}   /* the pill always keeps its place, so the header and the page never change size between books */
 .side .tb.teach{display:none;background:#e8a038;color:#13223a;margin-bottom:4px}
 body.tmode .side .tb.teach{display:grid}
 .tfab{display:none;position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:6;align-items:center;gap:8px;border:none;border-radius:999px;background:#e8a038;color:#13223a;font:inherit;font-weight:800;font-size:14px;padding:10px 14px 10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;animation:tfabin .4s cubic-bezier(.2,.8,.2,1)}
