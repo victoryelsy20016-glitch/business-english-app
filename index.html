@@ -629,16 +629,26 @@ body.tmode.inunit .tfab{display:flex}
 .ugrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 9px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media(min-width:560px){.ugrid{gap:18px 14px}}
 .ut{all:unset;box-sizing:border-box;position:relative;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;-webkit-tap-highlight-color:transparent}
-.ut .uth{position:relative;width:100%;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#2a3f5e,#13223a);box-shadow:0 5px 14px rgba(10,18,30,.18);display:grid;place-items:center;transform-origin:50% 60%;will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
-.ugrid.waving .uth{transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .14s}
-.ut .uth.big{box-shadow:0 10px 22px rgba(10,18,30,.28)}
+.ut{--k:0;--ox:50%}
+.ut .uth{position:relative;width:100%;aspect-ratio:4/3;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#2a3f5e,#13223a);display:grid;place-items:center;transform-origin:var(--ox) 62%;will-change:transform;
+  transform:translateZ(0) scale(calc(1 + var(--k) * .38));
+  box-shadow:0 calc(4px + var(--k) * 10px) calc(12px + var(--k) * 18px) rgba(10,18,30,calc(.16 + var(--k) * .1)),inset 0 1px 0 rgba(255,255,255,calc(var(--k) * .55));
+  transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1)}
+.ut .uth::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:calc(var(--k) * 1);
+  background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.1) 28%,rgba(255,255,255,0) 52%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:opacity .55s}
+.ugrid.waving .uth,.ugrid.waving .uth::after{transition:none}
+.ut:nth-child(4n+1){--ox:22%}.ut:nth-child(4n){--ox:78%}
 .ut img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;pointer-events:none}
 .ut i{font:normal 800 26px/1 Montserrat,Inter,sans-serif;color:#9aa5b4}
 .ut.soon{cursor:default}.ut.soon .uth{background:linear-gradient(135deg,#e6eaf0,#cfd6df);box-shadow:none}
 :root[data-theme=dark] .ut.soon .uth{background:linear-gradient(135deg,#243246,#1a2535)}
 .ut .lk{position:absolute;right:7px;bottom:7px;width:15px;height:15px;color:#8a95a3}
-.ut.cur .uth{outline:3px solid var(--teal);outline-offset:2px}
-.ut em{position:absolute;left:6px;top:6px;background:var(--teal);color:#fff;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.ut .uth{outline:3px solid transparent;outline-offset:2px}.ut.cur .uth{outline-color:var(--teal)}
+.ugrid.waving .ut.cur .uth{outline-color:transparent}
+.ut em{display:none;z-index:2;position:absolute;left:6px;top:6px;background:var(--teal);color:#fff;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.ut.cur em{display:block;animation:hereIn .42s cubic-bezier(.34,1.56,.64,1)}
+.ugrid.waving .ut em{display:none}
+@keyframes hereIn{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .ut small{font-size:9.5px;font-weight:800;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-top:5px}
 .ut b{font-size:11.5px;line-height:1.25;font-weight:700;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ut.soon b,.ut.soon small{color:var(--muted)}
@@ -1815,28 +1825,27 @@ if (window.ResizeObserver) new ResizeObserver(() => placeBars()).observe(documen
 
 /* ===== Units menu with a soft "unfold" sound and a light tap on phones that vibrate ===== */
 let UNSFX;
-function softClick(vol, freq, len){
+function tick(vol, freq){   // one tiny "tic", like a mouse wheel notch or a bicycle freewheel pawl
   if (typeof SFX !== 'undefined' && !SFX) return;   // the app's own sound switch in Settings
   try {
     UNSFX = UNSFX || new (window.AudioContext || window.webkitAudioContext)();
     if (UNSFX.state === 'suspended') UNSFX.resume();
-    const t = UNSFX.currentTime + .005, buf = UNSFX.createBuffer(1, Math.floor(UNSFX.sampleRate * len), UNSFX.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
-    const n = UNSFX.createBufferSource(), bp = UNSFX.createBiquadFilter(), lp = UNSFX.createBiquadFilter(), g = UNSFX.createGain();
-    n.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = .7; lp.type = 'lowpass'; lp.frequency.value = 3200; g.gain.value = vol;
-    n.connect(bp); bp.connect(lp); lp.connect(g); g.connect(UNSFX.destination); n.start(t);
+    const a = UNSFX, t = a.currentTime + .003, buf = a.createBuffer(1, Math.floor(a.sampleRate * .009), a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
+    const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    n.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
+    n.connect(f); f.connect(g); g.connect(a.destination); n.start(t);
   } catch {}
 }
-function menuSound(open){ softClick(.16, open ? 1700 : 1400, .05); try { navigator.vibrate && navigator.vibrate(6); } catch {} }
-function waveTick(){ softClick(.05, 2300, .018); try { navigator.vibrate && navigator.vibrate(3); } catch {} }
+function menuSound(open){ tick(.35, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function renderUnits(){
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind);
   const ready = units.filter(k => BOOK.units[k].pages.length).length;
   $('uCount').textContent = ready + ' of ' + units.length + ' units ready';
   $('uGrid').innerHTML = units.map((k, i) => { const u = BOOK.units[k], ok = u.pages.length > 0, on = k === V.k && $('v-unit').classList.contains('on');
-    return `<button class="ut${ok ? '' : ' soon'}${on ? ' cur' : ''}" style="--i:${i}" ${ok ? `data-goto="${k}"` : 'disabled aria-disabled="true"'} aria-label="Unit ${k + 1}: ${esc(u.title)}${ok ? '' : ' (coming soon)'}">
-      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy" draggable="false">` : `<i>${k + 1}</i>`}${on ? '<em>Here</em>' : ''}${ok ? '' : LOCK}</span>
+    return `<button class="ut${ok ? '' : ' soon'}${on ? ' cur' : ''}" style="--i:${i}" ${ok ? `data-goto="${k}"` : 'aria-disabled="true"'} aria-label="Unit ${k + 1}: ${esc(u.title)}${ok ? '' : ' (coming soon)'}">
+      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy" draggable="false">` : `<i>${k + 1}</i>`}<em>Here</em>${ok ? '' : LOCK}</span>
       <small>Unit ${k + 1}${ok ? '' : ' · soon'}</small><b>${esc(u.title)}</b></button>`; }).join('');
 }
 function unitsMenu(open, quiet){
@@ -1856,25 +1865,53 @@ document.addEventListener('click', e => {
     if (!(k === V.k && $('v-unit').classList.contains('on'))) setTimeout(() => { location.hash = '#unit-' + (k + 1); }, 180); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') unitsMenu(false); });
-/* Dock-style wave: slide a finger over the units and they grow as it passes, with a feather-light tick */
+/* Dock-style wave: slide a finger over the units and they grow as it passes, with a freewheel "tic-tic-tic".
+   The green "Here" hides while the finger moves and lands on the unit where the finger stops. */
 let wave = null, waveDragged = false;
-function waveAt(x, y){
-  const g = $('uGrid'); g.classList.add('waving'); let best = null, bd = 1e9;
-  g.querySelectorAll('.ut').forEach(t => { const th = t.querySelector('.uth'), r = t.getBoundingClientRect();
-    const d = Math.hypot(x - (r.left + r.width / 2), (y - (r.top + r.height * .35)) * 1.15), k = Math.max(0, 1 - d / 125);
-    th.style.transform = k ? `scale(${(1 + .2 * k * k).toFixed(3)})` : ''; th.classList.toggle('big', k > .5); t.style.zIndex = k ? 1 + Math.round(k * 10) : '';
-    if (d < bd){ bd = d; best = t; } });
-  if (best && bd < 75 && best !== wave.last){ if (wave.last) waveTick(); wave.last = best; }
+const ut = () => [...$('uGrid').querySelectorAll('.ut')];
+function waveFrame(){
+  if (!wave) return;
+  wave.cx += (wave.tx - wave.cx) * .38; wave.cy += (wave.ty - wave.cy) * .38;   // eased follow = buttery motion
+  let best = null, bd = 1e9;
+  for (const t of wave.tiles){ const r = t.r;
+    const d = Math.hypot(wave.cx - (r.left + r.width / 2), (wave.cy - (r.top + r.height * .32)) * 1.1), k = Math.max(0, 1 - d / 150);
+    const kk = (k * k * (3 - 2 * k)).toFixed(3);   // smoothstep
+    if (t.el.style.getPropertyValue('--k') !== kk) t.el.style.setProperty('--k', kk);
+    t.el.style.zIndex = k > .01 ? 1 + Math.round(k * 10) : '';
+    if (d < bd){ bd = d; best = t.el; } }
+  wave.best = best;
+  const now = performance.now();
+  if (now - wave.lastMove > 170 && best && best !== wave.here){ setHere(best); wave.here = best; }   // finger rested: badge settles here
+  wave.raf = requestAnimationFrame(waveFrame);
+}
+function setHere(el){ ut().forEach(t => t.classList.toggle('cur', t === el)); $('uGrid').classList.remove('waving'); }
+function waveStart(e){
+  const tiles = ut().map(el => ({el, r: el.querySelector('.uth').getBoundingClientRect()}));
+  wave = {x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, cx: e.clientX, cy: e.clientY, moved: false, dist: 0, lastTick: 0, lastMove: performance.now(), tiles, best: null, here: null, raf: 0};
+}
+function waveMove(e){
+  if (!wave) return;
+  const dx = e.clientX - wave.tx, dy = e.clientY - wave.ty;
+  wave.tx = e.clientX; wave.ty = e.clientY;
+  if (!wave.moved && Math.hypot(e.clientX - wave.x, e.clientY - wave.y) > 8){ wave.moved = true; $('uGrid').classList.add('waving'); wave.raf = requestAnimationFrame(waveFrame); }
+  if (!wave.moved) return;
+  const step = Math.hypot(dx, dy); if (step > .5){ wave.lastMove = performance.now(); if (wave.here){ wave.here = null; $('uGrid').classList.add('waving'); } }
+  wave.dist += step;
+  const now = performance.now();
+  if (wave.dist >= 16 && now - wave.lastTick > 28){   // a pawl click every ~16 px, like a freewheel coasting
+    wave.dist = 0; wave.lastTick = now; tick(.12 + Math.random() * .05, 3300 + Math.random() * 500);
+  }
 }
 function waveEnd(){
-  if (!wave) return; waveDragged = wave.moved; wave = null;
-  const g = $('uGrid'); g.classList.remove('waving');
-  g.querySelectorAll('.ut').forEach(t => { const th = t.querySelector('.uth'); th.style.transform = ''; th.classList.remove('big'); setTimeout(() => t.style.zIndex = '', 450); });
+  if (!wave) return; const w = wave; wave = null; cancelAnimationFrame(w.raf); waveDragged = w.moved;
+  if (w.moved){ const el = w.best; setHere(el); }
+  $('uGrid').classList.remove('waving');
+  ut().forEach(t => { t.style.setProperty('--k', 0); setTimeout(() => { t.style.zIndex = ''; }, 550); });
   if (waveDragged) setTimeout(() => waveDragged = false, 80);
 }
-$('uGrid').addEventListener('pointerdown', e => { wave = {x: e.clientX, y: e.clientY, moved: false, last: null}; });
-$('uGrid').addEventListener('pointermove', e => { if (!wave) return; if (Math.hypot(e.clientX - wave.x, e.clientY - wave.y) > 10) wave.moved = true; if (wave.moved) waveAt(e.clientX, e.clientY); });
-['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => $('uGrid').addEventListener(ev, waveEnd));
+$('uGrid').addEventListener('pointerdown', waveStart);
+$('uGrid').addEventListener('pointermove', waveMove, {passive: true});
+['pointerup', 'pointercancel'].forEach(ev => $('uGrid').addEventListener(ev, waveEnd));
 $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(); e.preventDefault(); waveDragged = false; } }, true);
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
