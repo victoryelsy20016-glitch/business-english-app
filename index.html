@@ -1999,12 +1999,12 @@ document.addEventListener('pointerdown', e => {
   if (e.target.closest('input, select, textarea')) return;
   const pop = e.target.closest('.pop.on, .setsheet.on .setin'); if (!pop) return;
   pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, scrub: false, row: null, raf: 0, mouse: e.pointerType === 'mouse'};
-  if (!pw.mouse) pw.hold = setTimeout(popScrub, 230);   // a quick swipe scrolls the list as usual
+  if (!pw.mouse) pw.hold = setTimeout(popScrub, 480);   // only a real press-and-hold (finger still for about half a second) magnifies; any slide scrolls the list
 });
 document.addEventListener('pointermove', e => {
   if (!pw) return; pw.tx = e.clientX; pw.ty = e.clientY;
   if (pw.scrub) return;
-  if (Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > 8){
+  if (Math.hypot(e.clientX - pw.x, e.clientY - pw.y) > (pw.mouse ? 8 : 5)){
     if (pw.mouse) popScrub();
     else { clearTimeout(pw.hold); pw = null; }   // the finger moved before the hold: it is a normal scroll
   }
