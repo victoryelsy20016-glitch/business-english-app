@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#13223a">
 <title>Business English in Practice</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="icons/maskable-512.png">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -498,13 +499,13 @@ body.tmode.inunit .tfab{display:flex}
 #intro.hold{display:flex}
 #intro.hold .inw{animation:none;opacity:1}
 #intro.hold .inc::after{animation:none;opacity:0}
-#intro.pre{display:flex}#intro.pre .inw{opacity:0;animation:none}
-#intro.on{display:flex;animation:introout .7s ease 3.5s forwards}
+#intro.pre{display:flex}#intro.pre .inw{animation:none}
+#intro.on{display:flex;animation:introout .7s ease 3s forwards}
 /* the logo appears softly, a light sweeps across it and a gold glow breathes once (like the Start button), then it fades into the welcome screen */
-#intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwin .8s cubic-bezier(.22,1,.36,1) both,inwglow 2.4s ease-in-out .9s 1}
+#intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwglow 2.4s ease-in-out .4s 1}
 #intro .inc{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;clip-path:polygon(100.00% 50.00%,99.92% 57.13%,99.69% 61.68%,99.31% 65.56%,98.78% 69.04%,98.09% 72.23%,97.25% 75.18%,96.26% 77.92%,95.12% 80.48%,93.82% 82.86%,92.38% 85.08%,90.78% 87.13%,89.04% 89.04%,87.13% 90.78%,85.08% 92.38%,82.86% 93.82%,80.48% 95.12%,77.92% 96.26%,75.18% 97.25%,72.23% 98.09%,69.04% 98.78%,65.56% 99.31%,61.68% 99.69%,57.13% 99.92%,50.00% 100.00%,42.87% 99.92%,38.32% 99.69%,34.44% 99.31%,30.96% 98.78%,27.77% 98.09%,24.82% 97.25%,22.08% 96.26%,19.52% 95.12%,17.14% 93.82%,14.92% 92.38%,12.87% 90.78%,10.96% 89.04%,9.22% 87.13%,7.62% 85.08%,6.18% 82.86%,4.88% 80.48%,3.74% 77.92%,2.75% 75.18%,1.91% 72.23%,1.22% 69.04%,0.69% 65.56%,0.31% 61.68%,0.08% 57.13%,0.00% 50.00%,0.08% 42.87%,0.31% 38.32%,0.69% 34.44%,1.22% 30.96%,1.91% 27.77%,2.75% 24.82%,3.74% 22.08%,4.88% 19.52%,6.18% 17.14%,7.62% 14.92%,9.22% 12.87%,10.96% 10.96%,12.87% 9.22%,14.92% 7.62%,17.14% 6.18%,19.52% 4.88%,22.08% 3.74%,24.82% 2.75%,27.77% 1.91%,30.96% 1.22%,34.44% 0.69%,38.32% 0.31%,42.87% 0.08%,50.00% 0.00%,57.13% 0.08%,61.68% 0.31%,65.56% 0.69%,69.04% 1.22%,72.23% 1.91%,75.18% 2.75%,77.92% 3.74%,80.48% 4.88%,82.86% 6.18%,85.08% 7.62%,87.13% 9.22%,89.04% 10.96%,90.78% 12.87%,92.38% 14.92%,93.82% 17.14%,95.12% 19.52%,96.26% 22.08%,97.25% 24.82%,98.09% 27.77%,98.78% 30.96%,99.31% 34.44%,99.69% 38.32%,99.92% 42.87%)}
 #intro .inl{position:absolute;width:116.7%;height:116.7%;left:-8.35%;top:-8.35%;display:block}
-#intro .inc::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1.7s ease-in-out 1s 1 both}
+#intro .inc::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1.7s ease-in-out .5s 1 both}
 @keyframes inwin{from{opacity:0;transform:translateY(2.78vw) scale(.9)}to{opacity:1;transform:translateY(2.78vw) scale(1)}}
 @keyframes inwglow{0%,100%{filter:drop-shadow(0 0 0 rgba(232,160,56,0))}50%{filter:drop-shadow(0 0 9px rgba(232,160,56,.6)) drop-shadow(0 0 32px rgba(232,160,56,.5))}}
 @keyframes inwshine{0%{left:-75%}100%{left:140%}}
@@ -1692,12 +1693,14 @@ function showWelcome(withLogo){
   ['exSheet', 'setSheet', 'unitDone'].forEach(id => $(id) && $(id).classList.remove('on'));
   sp.classList.remove('gone', 'out'); document.body.style.overflow = 'hidden';
   if (location.hash !== '#home') location.replace('#home');
-  if (withLogo){   // start the logo only once its image is ready, so it never pops in
-    const it = $('intro'), img = it.querySelector('img'); clearTimeout(it._t); it.classList.remove('on'); it.classList.add('pre');
-    const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 4300); };
-    const ready = img.complete && img.naturalWidth ? Promise.resolve() : (img.decode ? img.decode() : new Promise(r => img.onload = r));
-    ready.catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(go)));
-  }
+  if (withLogo) playIntro();
+}
+function playIntro(){   // the logo picks up exactly where the phone's own launch screen leaves it (same size and place), then light sweep, gold glow and a soft fade
+  const it = $('intro'), img = it.querySelector('img'); clearTimeout(it._t);
+  const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 3800); };
+  if (img.complete && img.naturalWidth){ if (it.classList.contains('pre') || !it.classList.contains('on')) go(); else { it.classList.remove('on'); go(); } return; }
+  it.classList.remove('on'); it.classList.add('pre');
+  (img.decode ? img.decode() : new Promise(r => img.onload = r)).catch(() => {}).then(go);
 }
 
 (function splash(){
@@ -1709,8 +1712,9 @@ function showWelcome(withLogo){
   const remember = () => store.set('lastSeen', {t: Date.now(), hash: location.hash || '#home', inside: sp.classList.contains('gone')});
   const last = store.get('lastSeen', null);
   if (last && last.inside && Date.now() - last.t < AWAY){   // reopened soon: straight back to the same page
-    sp.classList.add('gone'); $('intro').classList.remove('on', 'pre'); document.body.style.overflow = '';
+    sp.classList.add('gone'); document.body.style.overflow = '';
     if (last.hash && location.hash !== last.hash) location.replace(last.hash);
+    playIntro();   // opening the app always shows the logo animation, then fades into the page you were on
   } else showWelcome(true);
   addEventListener('hashchange', remember); addEventListener('pagehide', remember);
   $('spGo').addEventListener('click', () => setTimeout(remember, 500));
