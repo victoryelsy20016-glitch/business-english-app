@@ -3037,18 +3037,2060 @@ const BOOK = {
    "title": "Meetings",
    "goals": "preparing an agenda · giving and asking for opinions · agreeing and disagreeing politely · interrupting · summarising action points",
    "icon": "table",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p042.jpg",
+     "label": "p. 42 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 67.7,
+       "ex": "u4a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p043.jpg",
+     "label": "p. 43 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "4.1",
+       "lex": "u4L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p044.jpg",
+     "label": "p. 44 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u4a3"
+      },
+      {
+       "x": 96.4,
+       "y": 34.8,
+       "ex": "u4a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p045.jpg",
+     "label": "p. 45 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u4a6"
+      },
+      {
+       "x": 3.6,
+       "y": 52.1,
+       "ex": "u4a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p046.jpg",
+     "label": "p. 46 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 71.2,
+       "ex": "u4a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u4a10"
+      },
+      {
+       "x": 96.4,
+       "y": 52.5,
+       "ex": "u4a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p047.jpg",
+     "label": "p. 47 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 42.1,
+       "audio": "4.2"
+      },
+      {
+       "x": 3.6,
+       "y": 46.7,
+       "ex": "u4a12"
+      },
+      {
+       "x": 96.4,
+       "y": 42.1,
+       "audio": "4.3"
+      },
+      {
+       "x": 96.4,
+       "y": 46.7,
+       "ex": "u4L13"
+      },
+      {
+       "x": 96.4,
+       "y": 66.9,
+       "audio": "4.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p048.jpg",
+     "label": "p. 48 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 52.4,
+       "ex": "u4a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p049.jpg",
+     "label": "p. 49 · Connected · Ep. 4",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.5,
+       "audio": "4.4"
+      },
+      {
+       "x": 3.6,
+       "y": 52.1,
+       "ex": "u4a20"
+      },
+      {
+       "x": 3.6,
+       "y": 66.1,
+       "audio": "4.4"
+      },
+      {
+       "x": 3.6,
+       "y": 70.7,
+       "ex": "u4a21"
+      },
+      {
+       "x": 96.4,
+       "y": 41.5,
+       "ex": "u4a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p050.jpg",
+     "label": "p. 50 · Real-world task"
+    },
+    {
+     "img": "pages/p051.jpg",
+     "label": "p. 51 · In a nutshell",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 60.9,
+       "ex": "u4can"
+      }
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "4.1",
+     "title": "Meetings at Verdeo",
+     "src": "",
+     "script": "ANA: I'm Ana, from Production. Every morning at seven we have a stand-up meeting on the factory floor – ten minutes, no chairs. It works well, but the problem is the noise from the machines. Sometimes the people at the back can't hear a thing.\nRAFAEL: Rafael, from Finance. Once a month I organise the budget review with all the department heads. It's important, but it always runs over time. Last month it took nearly three hours, because people didn't read the figures before the meeting.\nHELENA: I'm Helena, from HR. We have a lot of hybrid meetings now – every week, I'd say – with some people in the room and some people at home. The biggest problem is the sound. The people at home often can't hear the people in the room.\nLEO: Hi, Leo here. In Marketing we have a team meeting every Friday morning. Twelve people, one hour. The problem is that the same three people talk all the time – and we never reach a decision!"
+    },
+    {
+     "id": "4.2",
+     "title": "Leo's team meeting",
+     "src": "",
+     "script": "LEO: So, the packaging for Korea. What do you think, Bia?\nBIA: I think we should use green. It's our brand colour and –\nCAIO: Sorry. Can I just come in here? In Korea, green is everywhere on snacks.\nBIA: Could I just finish? Green shows that the bars are plant-based.\nCAIO: I see what you mean, but we need to stand out on the shelf.\nLEO: That's a good point. Why don't we test two designs with Korean customers?\nBIA: OK. So, to sum up: two designs, one online test, then we decide."
+    },
+    {
+     "id": "4.3",
+     "title": "Stress for contrast",
+     "src": "",
+     "script": "1 A: Is the launch in September? B: No, it's in OCTOBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
+    },
+    {
+     "id": "4.4",
+     "title": "Connected · Ep. 4: Any other business?",
+     "src": "",
+     "script": "MARINA: Good morning, everyone. Let's get started – we've got a lot to cover. Rafael is taking the minutes, and Hana is joining us from Seoul. Can you hear us, Hana?\nHANA: Loud and clear. Good evening from Seoul!\nMARINA: Great. First point: the launch. Leo, what do you think?\nLEO: Well, I think we should launch in all of Korea in September. The market is ready, and –\nRAFAEL: Sorry to interrupt, but that's a lot of money. The budget isn't enough for the whole country.\nLEO: I see what you mean, but if we wait, our competitors might get there first.\nMARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in October? Then we can see how it goes.\nLEO: OK … Seoul in October. That could work.\nMARINA: Good. Second point: influencers. Rafael?\nRAFAEL: Leo wants three influencers. In my opinion, we should start with one. We don't know yet if it works in Korea.\nLEO: Could I just add something? One influencer for one month is fine – as a test.\nMARINA: Perfect. One influencer, one month, then we decide. Hana, the recruitment update?\nHANA: Yes. We've got a shortlist of three candidates for the marketing assistant job. I'd like to interview them next week. Leo, could you join the interviews online?\nLEO: Absolutely.\nMARINA: Great. So, to sum up: we launch in Seoul in October, we test one influencer, and Hana interviews three candidates next week. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\nLEO: Er, yes, actually. There's a big food trade fair in Busan in October. I think I should go. We could meet distributors and –\nMARINA: Busan? … Write me a one-page proposal. If the numbers work, you can go.\nLEO: Thank you!\nMARINA: Right, that's it. Thanks, everyone – and we finished on time!"
+    }
+   ],
+   "exercises": {
+    "u4a1b": {
+     "title": "1b · The agenda",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. The meeting is on ___ 14 May.",
+       "answer": [
+        "tuesday"
+       ]
+      },
+      {
+       "q": "2. It lasts ___ hour(s).",
+       "answer": [
+        "one",
+        "1",
+        "an"
+       ]
+      },
+      {
+       "q": "3. ___ is chairing the meeting.",
+       "answer": [
+        "marina",
+        "marina lopes"
+       ]
+      },
+      {
+       "q": "4. ___ is taking the minutes.",
+       "answer": [
+        "rafael",
+        "rafael costa"
+       ]
+      },
+      {
+       "q": "5. AOB means ___.",
+       "answer": [
+        "any other business"
+       ]
+      }
+     ],
+     "note": "Use the agenda on page 42."
+    },
+    "u4L2a": {
+     "title": "2a · Meetings at Verdeo",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Ana's stand-up meetings are …",
+       "options": [
+        "every morning at seven",
+        "every Friday",
+        "once a month"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is the problem in Ana's meetings?",
+       "options": [
+        "People arrive late.",
+        "The noise from the machines.",
+        "They are too long."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why did Rafael's last budget review take nearly three hours?",
+       "options": [
+        "The CEO was late.",
+        "The internet stopped working.",
+        "People didn't read the figures before the meeting."
+       ],
+       "answer": 2
+      },
+      {
+       "q": "In Helena's hybrid meetings, the problem is …",
+       "options": [
+        "the sound",
+        "the agenda",
+        "the room"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How many people are in Leo's Friday meeting?",
+       "options": [
+        "three",
+        "twelve",
+        "twenty-two"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What is the problem in Leo's meeting?",
+       "options": [
+        "It starts too early.",
+        "Nobody comes.",
+        "The same people talk and they never reach a decision."
+       ],
+       "answer": 2
+      }
+     ],
+     "note": "Listen to the four people and choose the correct answer.",
+     "audio": "4.1"
+    },
+    "u4a3": {
+     "title": "3 · Meeting collocations",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. chair → ___",
+       "answer": [
+        "a meeting",
+        "g"
+       ]
+      },
+      {
+       "q": "2. take → ___",
+       "answer": [
+        "the minutes",
+        "c"
+       ]
+      },
+      {
+       "q": "3. reach → ___",
+       "answer": [
+        "an agreement",
+        "e"
+       ]
+      },
+      {
+       "q": "4. raise → ___",
+       "answer": [
+        "an issue",
+        "b"
+       ]
+      },
+      {
+       "q": "5. run → ___",
+       "answer": [
+        "over time",
+        "h"
+       ]
+      },
+      {
+       "q": "6. set → ___",
+       "answer": [
+        "a deadline",
+        "a"
+       ]
+      },
+      {
+       "q": "7. stick to → ___",
+       "answer": [
+        "the agenda",
+        "d"
+       ]
+      },
+      {
+       "q": "8. follow up on → ___",
+       "answer": [
+        "the action points",
+        "action points",
+        "f"
+       ]
+      }
+     ],
+     "note": "a deadline · an issue · the minutes · the agenda · an agreement · the action points · a meeting · over time"
+    },
+    "u4a4": {
+     "title": "4 · Rafael's message",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Our meeting yesterday ___ over time again.",
+       "answer": [
+        "ran"
+       ]
+      },
+      {
+       "q": "We didn't ___ a decision on the budget.",
+       "answer": [
+        "reach",
+        "make"
+       ]
+      },
+      {
+       "q": "Marina wants to ___ it until next week.",
+       "answer": [
+        "postpone",
+        "put off"
+       ]
+      },
+      {
+       "q": "I took the ___ – they're in the shared folder.",
+       "answer": [
+        "minutes"
+       ]
+      },
+      {
+       "q": "Please read your ___ points before Friday.",
+       "answer": [
+        "action"
+       ]
+      },
+      {
+       "q": "Next time, let's ___ to the agenda!",
+       "answer": [
+        "stick"
+       ]
+      }
+     ]
+    },
+    "u4a6": {
+     "title": "6 · Opinions and suggestions",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which modal shows a strong opinion or something necessary?",
+       "options": [
+        "must",
+        "might",
+        "could"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which modals show that something is possible but not certain?",
+       "options": [
+        "should and must",
+        "might and could",
+        "Why don't we"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which form is followed by -ing?",
+       "options": [
+        "Shall we",
+        "How about",
+        "Why don't we"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which form of the verb follows should, must, might and could?",
+       "options": [
+        "the infinitive with to",
+        "the -ing form",
+        "the infinitive without to"
+       ],
+       "answer": 2
+      }
+     ],
+     "note": "Look at the sentences from Verdeo meetings on page 45."
+    },
+    "u4a7": {
+     "title": "7 · Modals for opinions and suggestions",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "We ___ send the agenda the day before.",
+       "options": [
+        "should",
+        "should to"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "___ start with the budget?",
+       "options": [
+        "Why don't we",
+        "Why we don't"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How about ___ the meeting to Thursday?",
+       "options": [
+        "to move",
+        "moving"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The launch ___ be in September, but we aren't sure yet.",
+       "options": [
+        "might",
+        "must"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We ___ decide today – there's no hurry.",
+       "options": [
+        "mustn't",
+        "don't have to"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "___ I take the minutes today?",
+       "options": [
+        "Shall",
+        "Should"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I think we ___ try a 15-minute stand-up instead.",
+       "options": [
+        "could",
+        "might"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u4a9": {
+     "title": "9 · Fewer, shorter, better",
+     "type": "gap",
+     "items": [
+      {
+       "q": "The problem → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "No agenda, no meeting → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "Keep it short → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "Everyone speaks → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "Always end with tasks → paragraph ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–E)."
+    },
+    "u4a10": {
+     "title": "10 · How Verdeo fixed its meetings",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What was the problem with Verdeo's meetings a year ago?",
+       "options": [
+        "There were too few meetings.",
+        "They started late, ran over time and ended without a decision.",
+        "Nobody came to them."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What can people do if there is no agenda?",
+       "options": [
+        "decline the invitation",
+        "chair the meeting",
+        "write the agenda themselves"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Why do production teams stand up?",
+       "options": [
+        "There are no chairs in the factory.",
+        "It's healthy.",
+        "Nobody wants to talk for too long."
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Why does the most senior person speak last?",
+       "options": [
+        "Junior staff won't share their ideas if the CEO has already decided.",
+        "The CEO is always late.",
+        "It is a rule in Brazil."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What has changed since the experiment?",
+       "options": [
+        "There are no long meetings now.",
+        "Meeting time is down by 40% and decisions happen faster.",
+        "All meetings are online."
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u4a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "say no to an invitation → ___",
+       "answer": [
+        "decline"
+       ]
+      },
+      {
+       "q": "a period of time in a plan or calendar → ___",
+       "answer": [
+        "slot",
+        "a slot"
+       ]
+      },
+      {
+       "q": "the right to give your opinion → ___",
+       "answer": [
+        "a voice",
+        "voice"
+       ]
+      },
+      {
+       "q": "have value; be useful → be ___",
+       "answer": [
+        "worth it"
+       ]
+      }
+     ]
+    },
+    "u4a12": {
+     "title": "12 · Leo's team meeting",
+     "type": "gap",
+     "items": [
+      {
+       "q": "So, the packaging for Korea. ___, Bia?",
+       "answer": [
+        "what do you think"
+       ]
+      },
+      {
+       "q": "Sorry. ___? In Korea, green is everywhere on snacks.",
+       "answer": [
+        "can i just come in here"
+       ]
+      },
+      {
+       "q": "___? Green shows that the bars are plant-based.",
+       "answer": [
+        "could i just finish"
+       ]
+      },
+      {
+       "q": "___, but we need to stand out on the shelf.",
+       "answer": [
+        "i see what you mean"
+       ]
+      },
+      {
+       "q": "___. Why don't we test two designs?",
+       "answer": [
+        "that's a good point",
+        "that is a good point"
+       ]
+      },
+      {
+       "q": "OK. So, ___: two designs, one online test, then we decide.",
+       "answer": [
+        "to sum up"
+       ]
+      }
+     ],
+     "note": "I see what you mean · Can I just come in here · What do you think · Could I just finish · That's a good point · to sum up",
+     "audio": "4.2"
+    },
+    "u4L13": {
+     "title": "13 · Stress for contrast",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Is the launch in September? – No, it's in October.",
+       "options": [
+        "it's",
+        "October",
+        "in"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "So we need two influencers? – No, we need three.",
+       "options": [
+        "need",
+        "we",
+        "three"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Is Marina taking the minutes? – No, Rafael is taking them.",
+       "options": [
+        "Rafael",
+        "taking",
+        "them"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Should we test it in Seoul? – No, we should test it online.",
+       "options": [
+        "should",
+        "test",
+        "online"
+       ],
+       "answer": 2
+      }
+     ],
+     "note": "Listen. Which word is stressed in each answer?",
+     "audio": "4.3"
+    },
+    "u4a16": {
+     "title": "16 · Rafael's follow-up email",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Hi everyone, thanks for a really useful meeting …”",
+       "options": [
+        "decisions",
+        "next meeting",
+        "closing",
+        "greeting and purpose",
+        "who does what, when"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Teal: “We agreed to launch in Seoul first …”",
+       "options": [
+        "decisions",
+        "next meeting",
+        "closing",
+        "greeting and purpose",
+        "who does what, when"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amber: “Action points · Leo: send the influencer proposal …”",
+       "options": [
+        "decisions",
+        "next meeting",
+        "closing",
+        "greeting and purpose",
+        "who does what, when"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "Purple: “Our next meeting is on Tuesday 21 May …”",
+       "options": [
+        "decisions",
+        "next meeting",
+        "closing",
+        "greeting and purpose",
+        "who does what, when"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Grey: “Please let me know if I've missed anything …”",
+       "options": [
+        "decisions",
+        "next meeting",
+        "closing",
+        "greeting and purpose",
+        "who does what, when"
+       ],
+       "answer": 2
+      }
+     ]
+    },
+    "u4a20": {
+     "title": "20 · What do they decide?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "to launch in all of Korea in September",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "to launch in Seoul first, in October",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "to test one influencer for a month",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "to stop the TV campaign in Brazil",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "to interview three candidates next week",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "to hire two marketing assistants",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "4.4"
+    },
+    "u4a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Rafael is taking the minutes.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana is in the meeting room in São Paulo.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Rafael thinks the influencer plan is too expensive.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Marina speaks first on every point.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo wants to go to a trade fair in Busan.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "4.4"
+    },
+    "u4a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Let's ___ started. We've got a lot to cover.",
+       "answer": [
+        "get"
+       ]
+      },
+      {
+       "q": "Leo, what do you ___?",
+       "answer": [
+        "think"
+       ]
+      },
+      {
+       "q": "Sorry to ___, but that's a lot of money.",
+       "answer": [
+        "interrupt"
+       ]
+      },
+      {
+       "q": "I see what you ___, but …",
+       "answer": [
+        "mean"
+       ]
+      },
+      {
+       "q": "So, to ___ up: …",
+       "answer": [
+        "sum"
+       ]
+      },
+      {
+       "q": "Is there any other ___?",
+       "answer": [
+        "business"
+       ]
+      }
+     ]
+    },
+    "u4can": {
+     "title": "In a nutshell · Unit 4",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can prepare and understand a meeting agenda."
+      },
+      {
+       "q": "I can ask for and give opinions in a meeting."
+      },
+      {
+       "q": "I can agree and disagree politely."
+      },
+      {
+       "q": "I can interrupt and deal with interruptions."
+      },
+      {
+       "q": "I can make suggestions with modals and other forms."
+      },
+      {
+       "q": "I can summarise decisions and write action points."
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u4.jpg"
   },
   {
    "short": "Unit 5",
    "title": "Phone & Video Calls",
    "goals": "arranging and changing appointments · dealing with technical problems · checking and clarifying · leaving messages",
    "icon": "video",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p052.jpg",
+     "label": "p. 52 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 67.7,
+       "ex": "u5a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p053.jpg",
+     "label": "p. 53 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "5.1",
+       "lex": "u5L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p054.jpg",
+     "label": "p. 54 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u5a3"
+      },
+      {
+       "x": 96.4,
+       "y": 36.8,
+       "ex": "u5a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p055.jpg",
+     "label": "p. 55 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u5a6"
+      },
+      {
+       "x": 3.6,
+       "y": 47.4,
+       "ex": "u5a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p056.jpg",
+     "label": "p. 56 · Reading",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 31.6,
+       "ex": "u5a9"
+      },
+      {
+       "x": 96.4,
+       "y": 52.3,
+       "ex": "u5a10"
+      },
+      {
+       "x": 96.4,
+       "y": 71.2,
+       "ex": "u5a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p057.jpg",
+     "label": "p. 57 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 43.6,
+       "audio": "5.2"
+      },
+      {
+       "x": 3.6,
+       "y": 48.2,
+       "ex": "u5a12"
+      },
+      {
+       "x": 96.4,
+       "y": 43.6,
+       "audio": "5.3"
+      },
+      {
+       "x": 96.4,
+       "y": 48.2,
+       "ex": "u5L13"
+      },
+      {
+       "x": 96.4,
+       "y": 59.4,
+       "audio": "5.3"
+      },
+      {
+       "x": 96.4,
+       "y": 64,
+       "ex": "u5a14"
+      }
+     ]
+    },
+    {
+     "img": "pages/p058.jpg",
+     "label": "p. 58 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.1,
+       "ex": "u5a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p059.jpg",
+     "label": "p. 59 · Connected · Ep. 5",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 46.9,
+       "audio": "5.4"
+      },
+      {
+       "x": 3.6,
+       "y": 51.5,
+       "ex": "u5a20"
+      },
+      {
+       "x": 3.6,
+       "y": 61.8,
+       "audio": "5.4"
+      },
+      {
+       "x": 3.6,
+       "y": 66.4,
+       "ex": "u5a21"
+      },
+      {
+       "x": 96.4,
+       "y": 40.8,
+       "ex": "u5a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p060.jpg",
+     "label": "p. 60 · Real-world task"
+    },
+    {
+     "img": "pages/p061.jpg",
+     "label": "p. 61 · In a nutshell",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 61.7,
+       "ex": "u5can"
+      }
+     ]
+    }
+   ],
+   "tracks": [
+    {
+     "id": "5.1",
+     "title": "Four short calls",
+     "src": "",
+     "script": "CALL 1\nHANA: Leo, your screen has frozen. … Leo?\nLEO: … Can you hear me now?\nHANA: Yes, but the picture is very bad.\nLEO: Let me switch off my camera. Is that better?\nHANA: Much better, thanks.\nCALL 2\nVOICEMAIL: You've reached Leo Martins at Verdeo Snacks. Please leave a message after the tone.\nEMMA: Hi Leo, it's Emma Visser from Nordhaven again. I've tried to call you three times. Could you call me back, please? It's about the shipping dates. Thanks.\nCALL 3\nSARA: Hello? Sorry, I can't hear you very well – I'm in a café.\nCLIENT: I said, can we meet on Thursday?\nSARA: Sorry, it's really noisy here. Can I call you back in five minutes?\nCLIENT: Sure, no problem.\nCALL 4\nLEO: Hi Tom! Is this a good time?\nTOM: Leo! It's half past eight in the evening here.\nLEO: Oh no, I'm so sorry – I forgot the time difference.\nTOM: Don't worry. Let's talk tomorrow morning, my time."
+    },
+    {
+     "id": "5.2",
+     "title": "A message for Leo",
+     "src": "",
+     "script": "RECEPTIONIST: Verdeo Snacks, good morning. How can I help you?\nEMMA: Good morning. Could I speak to Leo Martins, please?\nRECEPTIONIST: I'm afraid he's in a meeting. Can I take a message?\nEMMA: Yes, please. This is Emma Visser from Nordhaven Shipping.\nRECEPTIONIST: Could you spell your surname, please?\nEMMA: Sure. V-I-S-S-E-R. V for Victor.\nRECEPTIONIST: Thank you. And your number?\nEMMA: It's plus three one, one oh, five five five, oh one six two.\nRECEPTIONIST: Sorry, did you say oh one six two?\nEMMA: That's right. It's about the shipment to Busan. The ship now leaves on the fourteenth of October, not the fifteenth. So the containers have to be at the port by the eleventh.\nRECEPTIONIST: By the eleventh of October. OK.\nEMMA: And could he call me back today, before four p.m. Rotterdam time?\nRECEPTIONIST: Before four in Rotterdam – so that's eleven a.m. here. I'll give him the message.\nEMMA: Thanks so much. Bye."
+    },
+    {
+     "id": "5.3",
+     "title": "Numbers, dates and spelling",
+     "src": "",
+     "script": "1 thirty · 2 fifteen · 3 the twenty-third · 4 V-I-S-S-E-R · 5 oh one six two · 6 J\n/eɪ/ A H J K · /iː/ B C D E G P T V · /e/ F L M N S X Z · /aɪ/ I Y · /əʊ/ O · /uː/ Q U W · /ɑː/ R"
+    },
+    {
+     "id": "5.4",
+     "title": "Connected · Ep. 5: Can we move the call?",
+     "src": "",
+     "script": "HANA: Leo? Hi! … Leo, you're breaking up. Can you hear me?\nLEO: Hana? Sorry – is that better? I'm at home, and the Wi-Fi is terrible today.\nHANA: Better. Oh – now your screen has frozen.\nLEO: Hang on, I'll switch off my camera. … OK?\nHANA: Yes, I can hear you now.\nLEO: Great. Listen, Hana, I'm really sorry, but I'm afraid I can't make Thursday. Marina has moved the launch meeting to Thursday evening.\nHANA: Oh no. The candidates are all ready.\nLEO: I know. I'm flying to Busan on Friday night, so … would Monday work for you instead? We could meet them in person, in Busan. You're coming to the trade fair, right?\nHANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the fourteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\nLEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the fourteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\nHANA: Ji-woo: J-I, hyphen, W-O-O. Park: P-A-R-K.\nLEO: Got it. And where are you staying?\nHANA: At the Haeundae Grand. And you?\nLEO: The Haeundae Bay Hotel. B-A-Y.\nHANA: Oh, they're very close. … Leo, your battery icon is red.\nLEO: Oh no – it's going to die! OK, I'll send you the details by email. Bye, Hana!\nHANA: Bye! And Leo – do you know your way around Busan?\nLEO: Don't worry, I'm going to download a map. What could possibly go wrong?"
+    }
+   ],
+   "exercises": {
+    "u5a1b": {
+     "title": "1b · Leo's week",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Leo's call with Hana is at ___ in Seoul.",
+       "answer": [
+        "8 pm",
+        "8 p.m.",
+        "20.00",
+        "2000",
+        "20:00",
+        "8pm",
+        "eight",
+        "8"
+       ]
+      },
+      {
+       "q": "The face-to-face meeting is with ___.",
+       "answer": [
+        "marina",
+        "marina lopes"
+       ]
+      },
+      {
+       "q": "Leo has moved the ___ call.",
+       "answer": [
+        "supplier"
+       ]
+      },
+      {
+       "q": "It is now on Friday at ___.",
+       "answer": [
+        "9",
+        "9.00",
+        "9:00",
+        "900",
+        "nine"
+       ]
+      },
+      {
+       "q": "On Friday night Leo is flying to ___.",
+       "answer": [
+        "busan",
+        "korea"
+       ]
+      }
+     ],
+     "note": "Use Leo's calendar on page 52."
+    },
+    "u5L2a": {
+     "title": "2a · Four short calls",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Call 1: What does Leo do when his screen freezes?",
+       "options": [
+        "He calls back later.",
+        "He switches off his camera.",
+        "He sends an email."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Call 2: Why does Emma leave a message?",
+       "options": [
+        "Leo doesn't answer the phone.",
+        "The line is bad.",
+        "She has the wrong number."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Call 2: What is Emma calling about?",
+       "options": [
+        "an invoice",
+        "the shipping dates",
+        "a job interview"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Call 3: What is Sara's problem?",
+       "options": [
+        "Her battery is low.",
+        "There is a lot of background noise.",
+        "She is on mute."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Call 3: What does Sara do?",
+       "options": [
+        "She calls back in five minutes.",
+        "She sends a text.",
+        "She goes outside."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Call 4: What is the problem?",
+       "options": [
+        "Tom is on holiday.",
+        "Leo forgot the time difference.",
+        "Tom is in a meeting."
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "5.1"
+    },
+    "u5a3": {
+     "title": "3 · Bring forward, put back or call off?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The call was at 3 p.m. Now it's at 1 p.m. We've ___.",
+       "options": [
+        "brought it forward",
+        "put it back"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The meeting was on Monday. Now it's on Thursday. They've ___.",
+       "options": [
+        "put it back",
+        "called it off"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "There's no meeting this week. They've ___.",
+       "options": [
+        "called it off",
+        "brought it forward"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Can we ___ the call by an hour? I'm stuck in traffic.",
+       "options": [
+        "push back",
+        "bring forward"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Marina is very busy, but she can ___ at 4.",
+       "options": [
+        "fit you in",
+        "put you through"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u5a4": {
+     "title": "4 · A phone call",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Could you put me ___ to Tom Clarke, please?",
+       "answer": [
+        "through"
+       ]
+      },
+      {
+       "q": "Hold ___, please.",
+       "answer": [
+        "on"
+       ]
+      },
+      {
+       "q": "Can he call you ___?",
+       "answer": [
+        "back"
+       ]
+      },
+      {
+       "q": "After that, I'm afraid I can't ___ him in.",
+       "answer": [
+        "fit"
+       ]
+      },
+      {
+       "q": "Sorry, you're breaking ___.",
+       "answer": [
+        "up"
+       ]
+      }
+     ]
+    },
+    "u5a6": {
+     "title": "6 · Future forms",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which sentences are about arrangements with a fixed time?",
+       "options": [
+        "a and b",
+        "c and d",
+        "e and f"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which sentence is a plan that Leo decided before?",
+       "options": [
+        "b",
+        "c",
+        "e"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which sentence is a decision at the moment of speaking?",
+       "options": [
+        "a",
+        "d",
+        "e"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Which prediction is based on what Leo can see now?",
+       "options": [
+        "d (going to)",
+        "f (will)"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Look at the sentences from Leo's calls on page 55."
+    },
+    "u5a7": {
+     "title": "7 · Future forms",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The line is terrible. – OK, ___ you on your mobile.",
+       "options": [
+        "I'll call",
+        "I'm calling"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "___ Tom at the port at ten tomorrow. It's all arranged.",
+       "options": [
+        "I'm meeting",
+        "I'll meet"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Look at the queue! We ___ miss the train.",
+       "options": [
+        "'re going to",
+        "will"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I can't find the link. – Don't worry, ___ it again.",
+       "options": [
+        "I'll send",
+        "I'm sending"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We've decided: we ___ hire two assistants next year.",
+       "options": [
+        "'re going to",
+        "will"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "___ anything on Friday evening?",
+       "options": [
+        "Are you doing",
+        "Will you do"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I'm sure Hana ___ the candidates.",
+       "options": [
+        "will like",
+        "is liking"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u5a9": {
+     "title": "9 · Which tip?",
+     "type": "gap",
+     "items": [
+      {
+       "q": "A colleague in Singapore is always tired in your 9 a.m. meetings. → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "You only want to tell the team that the report is ready. → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "A customer thinks the price is €15, not €50. → ___",
+       "answer": [
+        "e"
+       ]
+      },
+      {
+       "q": "Half the team arrives one hour late for a call. → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "A new colleague feels shy on camera. → ___",
+       "answer": [
+        "d"
+       ]
+      }
+     ],
+     "note": "Write the letter of the tip (A–E)."
+    },
+    "u5a10": {
+     "title": "10 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The team has offices in three countries.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nordhaven always has meetings at the same time.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Calls are best for discussions and decisions.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Cameras must be on for the whole meeting.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u5a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "the difficult or unpleasant part → the ___",
+       "answer": [
+        "pain"
+       ]
+      },
+      {
+       "q": "filmed and saved to watch later → ___",
+       "answer": [
+        "recorded"
+       ]
+      },
+      {
+       "q": "turn off → switch ___",
+       "answer": [
+        "off",
+        "them off"
+       ]
+      },
+      {
+       "q": "a phone connection → a ___",
+       "answer": [
+        "line"
+       ]
+      }
+     ]
+    },
+    "u5a12": {
+     "title": "12 · Message for Leo",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Caller: Emma ___",
+       "answer": [
+        "visser"
+       ]
+      },
+      {
+       "q": "Phone: +31 10 555 ___",
+       "answer": [
+        "0162"
+       ]
+      },
+      {
+       "q": "The ship leaves on ___ October.",
+       "answer": [
+        "14",
+        "14th",
+        "the 14th",
+        "fourteenth"
+       ]
+      },
+      {
+       "q": "Containers at the port by: ___",
+       "answer": [
+        "11 october",
+        "11th october",
+        "the 11th",
+        "11",
+        "11th",
+        "the eleventh",
+        "october 11"
+       ]
+      },
+      {
+       "q": "Call back before: ___ São Paulo time",
+       "answer": [
+        "11 am",
+        "11 a.m.",
+        "11am",
+        "11",
+        "11.00",
+        "11:00",
+        "eleven"
+       ]
+      }
+     ],
+     "audio": "5.2"
+    },
+    "u5L13": {
+     "title": "13 · What do you hear?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1",
+       "options": [
+        "13",
+        "30"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "2",
+       "options": [
+        "15",
+        "50"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3",
+       "options": [
+        "the 3rd",
+        "the 23rd"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "4",
+       "options": [
+        "VISSER",
+        "BISSER"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5",
+       "options": [
+        "0162",
+        "0612"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "6",
+       "options": [
+        "G",
+        "J"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen and choose what you hear.",
+     "audio": "5.3"
+    },
+    "u5a14": {
+     "title": "14 · Letter sounds",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which group is “A” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which group is “B” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which group is “F” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Which group is “I” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Which group is “J” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which group is “E” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which group is “M” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Which group is “O” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 4
+      },
+      {
+       "q": "Which group is “Q” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 5
+      },
+      {
+       "q": "Which group is “R” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 6
+      },
+      {
+       "q": "Which group is “G” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which group is “X” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Which group is “W” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 5
+      },
+      {
+       "q": "Which group is “Y” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 3
+      }
+     ],
+     "audio": "5.3"
+    },
+    "u5a16": {
+     "title": "16 · Leo's email",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “I'm really sorry, but I'm afraid I can't do the interviews …”",
+       "options": [
+        "suggesting new times",
+        "thanks and closing",
+        "apologising and giving a reason",
+        "asking for confirmation"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Teal: “Would Friday work for you instead? …”",
+       "options": [
+        "suggesting new times",
+        "thanks and closing",
+        "apologising and giving a reason",
+        "asking for confirmation"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Amber: “Could you let me know which option is better for you? …”",
+       "options": [
+        "suggesting new times",
+        "thanks and closing",
+        "apologising and giving a reason",
+        "asking for confirmation"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Purple: “Sorry again, and thanks for being so flexible!”",
+       "options": [
+        "suggesting new times",
+        "thanks and closing",
+        "apologising and giving a reason",
+        "asking for confirmation"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u5a20": {
+     "title": "20 · Which problems do they have?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Leo's screen freezes.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana can't hear Leo – he's breaking up.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "There's a lot of background noise.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo's battery is going to die.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tom joins the call by mistake.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "5.4"
+    },
+    "u5a21": {
+     "title": "21 · Hana's notes",
+     "type": "gap",
+     "items": [
+      {
+       "q": "New day: ___ the 14th",
+       "answer": [
+        "monday"
+       ]
+      },
+      {
+       "q": "Place: ___, at the trade fair",
+       "answer": [
+        "busan"
+       ]
+      },
+      {
+       "q": "Time: ___ a.m.",
+       "answer": [
+        "10",
+        "ten"
+       ]
+      },
+      {
+       "q": "Candidates: Ji-woo ___ and Min-jun Lee",
+       "answer": [
+        "park"
+       ]
+      },
+      {
+       "q": "Leo's hotel: Haeundae ___ Hotel",
+       "answer": [
+        "bay"
+       ]
+      }
+     ],
+     "audio": "5.4"
+    },
+    "u5a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Leo? You're ___ up. Can you hear me?",
+       "answer": [
+        "breaking"
+       ]
+      },
+      {
+       "q": "I'm afraid I can't ___ Thursday.",
+       "answer": [
+        "make"
+       ]
+      },
+      {
+       "q": "Would Monday ___ for you instead?",
+       "answer": [
+        "work"
+       ]
+      },
+      {
+       "q": "Sorry, did you ___ nine or ten?",
+       "answer": [
+        "say"
+       ]
+      },
+      {
+       "q": "Could you ___ that, please?",
+       "answer": [
+        "spell"
+       ]
+      },
+      {
+       "q": "I'll ___ you the details by email.",
+       "answer": [
+        "send"
+       ]
+      }
+     ]
+    },
+    "u5can": {
+     "title": "In a nutshell · Unit 5",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can arrange, move and cancel calls and meetings."
+      },
+      {
+       "q": "I can deal with technical problems on a call."
+      },
+      {
+       "q": "I can check and clarify numbers, dates and spelling."
+      },
+      {
+       "q": "I can take and leave a phone message."
+      },
+      {
+       "q": "I can use future forms for plans, arrangements and decisions."
+      },
+      {
+       "q": "I can write a polite email to move an appointment."
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u5.jpg"
   },
   {
    "short": "Unit 6",
@@ -3164,6 +5206,10 @@ const BOOK = {
      "label": "p. 145 · Grammar overview"
     },
     {
+     "img": "pages/p146.jpg",
+     "label": "p. 146 · Grammar overview"
+    },
+    {
      "img": "pages/p156.jpg",
      "label": "p. 156 · Audioscripts"
     },
@@ -3174,6 +5220,14 @@ const BOOK = {
     {
      "img": "pages/p158.jpg",
      "label": "p. 158 · Audioscripts"
+    },
+    {
+     "img": "pages/p159.jpg",
+     "label": "p. 159 · Audioscripts"
+    },
+    {
+     "img": "pages/p160.jpg",
+     "label": "p. 160 · Audioscripts"
     }
    ],
    "tracks": [],
