@@ -477,13 +477,22 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 @keyframes twfade{from{opacity:0}}@keyframes twup{from{transform:translateY(30px) scale(.96);opacity:0}}
 
 .setrow.tch input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+
+/* small round Teacher's notes button: icon + count, out of the way of the text */
+.tfab{width:46px;height:46px;padding:0;justify-content:center;gap:0;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));opacity:.94;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tfab svg{width:24px;height:24px}
+.tfab b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;font-size:11px;padding:0 4px;box-shadow:0 0 0 2px #fff}
+/* exercise actions in one row: Check answers · Show answers */
+.exacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.exacts .check,.exacts .showans{margin:0;min-height:40px;font-size:14px;font-weight:700;padding:8px 16px}
+.exacts .showans{display:inline-flex;align-items:center}
 .showans.shown{background:#13223a;color:#fff;border-style:solid;border-color:#13223a}
 .showans{display:block;margin:14px auto 0;border:1px dashed #b8741a;background:#fffaf1;color:#8a5a12;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
 .wstat.info.tch{background:#e8a038;color:#13223a}
 /* welcome screen: full screen, every time the course is opened */
 #splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 0%,#1d3557 0%,#13223a 55%,#0c1726 100%);color:#fff;display:flex;align-items:safe center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 24px calc(env(safe-area-inset-bottom) + 24px);overflow:auto;transition:opacity .45s ease, transform .45s ease}
 #splash.out{opacity:0;transform:scale(1.04);pointer-events:none}
-#splash.gone{display:none}
+#splash.gone{display:none !important}
 .spin{width:100%;max-width:520px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px}
 .splogo{display:flex;align-items:center;gap:12px;margin-bottom:2px}.splogo img{width:46px;height:46px;border-radius:12px;background:#fff;padding:3px}
 .splogo span{text-align:left;font-weight:700;font-size:16px;line-height:1.15;color:#c9d3e1}.splogo b{color:#f3c27a}
@@ -518,8 +527,8 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 @media (prefers-reduced-motion:reduce){#intro .inw{animation:none}#intro .inc::after{display:none}}
 .spby{color:#8fa1b8;font-size:13px;margin-top:6px}
 /* celebrations */
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;display:none}
-#congrats{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);z-index:31;pointer-events:none;opacity:0;
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none;display:none}
+#congrats{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);z-index:59;pointer-events:none;opacity:0;
   font-family:Montserrat,Inter,sans-serif;font-weight:800;font-size:clamp(30px,8.5vw,52px);color:#13223a;letter-spacing:-.5px;white-space:nowrap;
   text-shadow:0 2px 0 #fff,0 0 18px rgba(255,255,255,.95),0 6px 24px rgba(19,34,58,.25)}
 :root[data-theme=dark] #congrats{color:#f3c27a;text-shadow:0 0 18px rgba(0,0,0,.8)}
@@ -809,7 +818,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 </div>
 <div class="uback" id="uBack"></div>
 <div class="umenu" id="uMenu" role="dialog" aria-label="All units"><div class="umin"><div class="umh"><div><small>Business English in Practice</small><b>Units</b></div><span id="uCount"></span></div><div class="ugrid" id="uGrid"></div></div></div>
-<button class="tfab" id="tFab" aria-label="Teacher's notes for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg><span>Teacher's notes</span><b id="tFabN"></b></button>
+<button class="tfab" id="tFab" aria-label="Teacher's notes for this page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg><b id="tFabN"></b></button>
 <div class="ttimer" id="tTimer" role="timer" aria-live="polite"><span class="tl" id="tTl"></span><b id="tTv">0:00</b><button id="tTp" aria-label="Pause">❚❚</button><button id="tTx" aria-label="Stop timer">✕</button></div>
 <div class="twel" id="tWelcome" role="dialog" aria-label="Teacher mode"><div class="twin">
   <div class="twcap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></div>
@@ -1230,11 +1239,11 @@ function openEx(id, k = V.k){
     ? ex.items.map(it => `<div class="q" data-a="${it.answer}"><p>${esc(it.q)}</p><div class="opts2">${it.options.map((o,j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')
     : ex.items.map(it => { const [a,c] = it.q.split('___');
         return `<div class="gapq" data-a="${esc(it.answer.join('|'))}"><span>${esc(a)}</span><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span>${esc(c || '')}</span><span class="sol"></span></div>`; }).join('')
-      + `<button class="check">Check answers</button><span class="score"></span>`;
+      + `<span class="score"></span>`;
   $('exSheet').querySelector('.exin').classList.remove('tview');
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
     ${t ? playerHTML(t) : ''}
-    <div class="ex">${body}</div>${isTeacher() && ex.type !== 'cando' ? '<button class="showans"><span>Show answers</span></button>' : ''}${navHTML(id, k)}`;
+    <div class="ex">${body}</div>${ex.type !== 'cando' ? `<div class="exacts"><button class="check">Check answers</button>${isTeacher() ? '<button class="showans"><span>Show answers</span></button>' : ''}</div>` : ''}${navHTML(id, k)}`;
   $('exSheet').classList.add('on'); syncInline(); if (ex.type === 'cando') cdSummary();
 }
 /* all interactive exercises of a unit in book order (page by page, left column then right) */
@@ -1833,13 +1842,19 @@ document.addEventListener('click', e => {
       if (done === qs.length){ if (V.ex) markEx(V.exK ?? V.k, V.ex); setTimeout(() => showResult(box, good, qs.length), 450); } }
     return; }
   const c = e.target.closest('.check');
-  if (c){ const ex = c.closest('.ex'); let ok = 0, n = 0;
+  if (c && c.closest('#exBody') && c.closest('#exBody').querySelector('.q')){   // multiple choice: unanswered questions count as wrong and show the right option
+    const box = c.closest('#exBody'), qs = [...box.querySelectorAll('.q')], tried = qs.some(q => q.dataset.done);
+    qs.forEach(q => { if (!q.dataset.done){ q.dataset.done = 1; q.dataset.ok = 0; q.querySelectorAll('.opt').forEach((b, i) => { if (i === +q.dataset.a) b.classList.add('ok'); }); } });
+    const good = qs.filter(x => x.dataset.ok === '1').length;
+    sfx(good === qs.length ? 'ok' : good ? 'mixed' : 'bad'); liveScore(box, good, qs.length);
+    if (V.ex && tried) markEx(V.exK ?? V.k, V.ex); setTimeout(() => showResult(box, good, qs.length), 300); return; }
+  if (c){ const ex = (c.closest('#exBody') || document).querySelector('.ex') || c.closest('.ex'); let ok = 0, n = 0;
     ex.querySelectorAll('.gapq').forEach(g => { n++; const inp = g.querySelector('input');
       const ans = g.dataset.a.split('|'); const v = norm(inp.value);
       const good = ans.some(x => norm(x) === v); if (good) ok++;
       inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
       g.querySelector('.sol').textContent = good ? '✓' : '→ ' + ans[0]; });
-    ex.querySelector('.score').textContent = '';
+    ex.querySelector('.score') && (ex.querySelector('.score').textContent = '');
     const box = c.closest('#exBody'); sfx(ok === n ? 'ok' : ok ? 'mixed' : 'bad');
     if (box){ liveScore(box, ok, n); setTimeout(() => showResult(box, ok, n), 450); }
     if (c.closest('#exBody') && V.ex) markEx(V.exK ?? V.k, V.ex); }
