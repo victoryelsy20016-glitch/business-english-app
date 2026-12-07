@@ -746,7 +746,11 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .pbar{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:8px}
 .pbar i{display:block;height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
 /* vocabulary view */
-.wsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.wsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 8px}
+.wsum div{padding:10px 4px!important}.wsum b{font-size:24px!important}.wsum span{font-size:12px!important;line-height:1.2;display:block}
+.wsum .lg b{color:#d9711c!important}.wsum .ld b{color:#1ea898!important}
+.wexp{font-size:13px;color:var(--muted);margin:0 2px 12px;line-height:1.4}
+.pbar.two{position:relative}.pbar.two i.st{position:absolute;left:0;top:0;background:#f5c27a}.pbar.two i.ln{position:relative}
 .wsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
 .wsum b{display:block;font-size:26px;line-height:1.1;color:var(--brand)}
 :root[data-theme=dark] .wsum b{color:#9cc0ec}
@@ -1125,7 +1129,7 @@ const isNew = c => !SRS[c.id];
 const isDue = c => !!SRS[c.id] && SRS[c.id].due <= dayNum();
 const levelOf = c => { const s = SRS[c.id]; return !s ? 0 : s.b >= 5 ? 3 : s.b >= 3 ? 2 : 1; };
 const LEVELS = ['New', 'Learning', 'Learned', 'Mastered'];
-function deckStats(cards){ return { due: cards.filter(isDue).length, fresh: cards.filter(isNew).length, learned: cards.filter(c => levelOf(c) >= 2).length, total: cards.length }; }
+function deckStats(cards){ return { due: cards.filter(isDue).length, fresh: cards.filter(isNew).length, learned: cards.filter(c => levelOf(c) >= 2).length, studied: cards.filter(c => !isNew(c)).length, total: cards.length }; }
 function buildQueue(unit){
   const cards = unit ? ALLW.filter(c => c.unit === unit) : ALLW;
   return cards.filter(isDue).sort((a, b) => SRS[a.id].due - SRS[b.id].due).concat(cards.filter(isNew).slice(0, NEW_PER_SESSION));
@@ -1171,13 +1175,14 @@ function renderWords(){
   const st = deckStats(ALLW), n = buildQueue(0).length;
   $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>
     <p class="lead">Key words from Block 1. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
-    <div class="wsum"><div><b>${st.due}</b><span>to review</span></div><div><b>${st.fresh}</b><span>new</span></div><div><b>${st.learned}</b><span>learned</span></div></div>
+    <div class="wsum"><div><b>${st.fresh}</b><span>new</span></div><div><b>${st.due}</b><span>to review</span></div><div class="lg"><b>${st.studied - st.learned}</b><span>learning</span></div><div class="ld"><b>${st.learned}</b><span>learned</span></div></div>
+    <p class="wexp">A word moves from <b>learning</b> to <b>learned</b> when you remember it in 3 reviews on different days.</p>
     ${n ? `<button class="bigbtn" data-study="0">Study now · ${n} card${n > 1 ? 's' : ''}</button>`
         : `<div class="wdone">${CHECK}<span><b>All done for today</b><small>Come back tomorrow for your next review.</small></span></div>`}
     <div class="gsec">By unit</div>
-    ${DECKS.map(d => { const u = BOOK.units[d.unit - 1], s = deckStats(d.cards), q = buildQueue(d.unit).length, pc = Math.round(s.learned / s.total * 100);
+    ${DECKS.map(d => { const u = BOOK.units[d.unit - 1], s = deckStats(d.cards), q = buildQueue(d.unit).length, pc = Math.round(s.learned / s.total * 100), ps = Math.round(s.studied / s.total * 100);
       return `<div class="wdeck"><div class="wdh"><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
-        <span>${s.learned} / ${s.total} learned${s.due ? ` · <em>${s.due} to review</em>` : ''}</span><span class="pbar"><i style="width:${pc}%"></i></span></div>
+        <span>${s.studied} / ${s.total} studied · ${s.learned} learned${s.due ? ` · <em>${s.due} to review</em>` : ''}</span><span class="pbar two"><i class="st" style="width:${ps}%"></i><i class="ln" style="width:${pc}%"></i></span></div>
         <div class="wdb"><button data-study="${d.unit}" ${q ? '' : 'disabled'}>${q ? 'Practise' : 'Done for today ✓'}</button><button class="ghost" data-wlist="${d.unit}" aria-expanded="false">Word list</button></div>
         <div class="wlist" id="wl${d.unit}" hidden>${d.cards.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
           <span><b>${esc(c.w)}</b><small>${esc(c.d)}</small></span><i class="lv l${levelOf(c)}">${LEVELS[levelOf(c)]}</i></div>`).join('')}</div></div>`; }).join('')}
@@ -1263,7 +1268,7 @@ function renderProgress(){
       <div class="week" aria-label="This week">${week}</div></div>
     <div class="pstats"><div><b>${done}<small> / ${total}</small></b><span>exercises done</span></div>
       <div><b>${avg == null ? '–' : avg + '<small>%</small>'}</b><span>average score</span></div>
-      <a href="#words"><b>${ws.learned}<small> / ${ws.total}</small></b><span>words learned</span></a></div>
+      <a href="#words"><b>${ws.studied}<small> / ${ws.total}</small></b><span>words studied · ${ws.learned} learned</span></a></div>
     <div class="pblock${bd ? ' done' : ''}"><div class="pbh"><span class="pbi">${IC_AWARD}</span><span><small>Block 1 · Units 1–3</small><b>${bd ? 'Completed!' : bp + '% complete'}</b></span></div>
       <span class="pbar"><i style="width:${bp}%"></i></span>
       ${bd ? certHTML() : `<p>Finish every exercise in Units 1, 2 and 3 to get your certificate.</p>
