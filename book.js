@@ -3047,7 +3047,8 @@ const BOOK = {
        "y": 67.7,
        "ex": "u4a1b"
       }
-     ]
+     ],
+     "hd": "609a1a08"
     },
     {
      "img": "pages/p043.jpg?v=089d6209",
@@ -3059,7 +3060,8 @@ const BOOK = {
        "audio": "4.1",
        "lex": "u4L2a"
       }
-     ]
+     ],
+     "hd": "9459aa63"
     },
     {
      "img": "pages/p044.jpg?v=4ca32488",
@@ -3075,7 +3077,8 @@ const BOOK = {
        "y": 34.8,
        "ex": "u4a4"
       }
-     ]
+     ],
+     "hd": "7dac3c8e"
     },
     {
      "img": "pages/p045.jpg?v=1a8938aa",
@@ -3091,7 +3094,8 @@ const BOOK = {
        "y": 52.1,
        "ex": "u4a7"
       }
-     ]
+     ],
+     "hd": "00d3b9d6"
     },
     {
      "img": "pages/p046.jpg?v=811de220",
@@ -3112,7 +3116,8 @@ const BOOK = {
        "y": 52.5,
        "ex": "u4a11"
       }
-     ]
+     ],
+     "hd": "07b4d11b"
     },
     {
      "img": "pages/p047.jpg?v=c1896ce5",
@@ -3143,7 +3148,8 @@ const BOOK = {
        "y": 66.9,
        "audio": "4.3"
       }
-     ]
+     ],
+     "hd": "4d0c6b50"
     },
     {
      "img": "pages/p048.jpg?v=eda32131",
@@ -3154,7 +3160,8 @@ const BOOK = {
        "y": 52.4,
        "ex": "u4a16"
       }
-     ]
+     ],
+     "hd": "da5613b9"
     },
     {
      "img": "pages/p049.jpg?v=a8c91371",
@@ -3185,11 +3192,13 @@ const BOOK = {
        "y": 44.5,
        "ex": "u4a22"
       }
-     ]
+     ],
+     "hd": "9ec4d80e"
     },
     {
      "img": "pages/p050.jpg?v=e578532e",
-     "label": "p. 50 · Real-world task"
+     "label": "p. 50 · Real-world task",
+     "hd": "a0d77dbc"
     },
     {
      "img": "pages/p051.jpg?v=0d23570d",
@@ -3200,7 +3209,8 @@ const BOOK = {
        "y": 60.9,
        "ex": "u4can"
       }
-     ]
+     ],
+     "hd": "38bbddec"
     }
    ],
    "tracks": [
@@ -3986,7 +3996,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u4.jpg?v=8e61ed29"
+   "card": "pages/card-u4.jpg?v=8e61ed29",
+   "card2": "pages/hd/card-u4.webp?v=a697a6f6"
   },
   {
    "short": "Unit 5",
@@ -4003,7 +4014,8 @@ const BOOK = {
        "y": 67.7,
        "ex": "u5a1b"
       }
-     ]
+     ],
+     "hd": "7cd94049"
     },
     {
      "img": "pages/p053.jpg?v=d7b91fe9",
@@ -4015,7 +4027,8 @@ const BOOK = {
        "audio": "5.1",
        "lex": "u5L2a"
       }
-     ]
+     ],
+     "hd": "debaef4d"
     },
     {
      "img": "pages/p054.jpg?v=70b3e775",
@@ -4031,7 +4044,8 @@ const BOOK = {
        "y": 36.8,
        "ex": "u5a4"
       }
-     ]
+     ],
+     "hd": "892079c8"
     },
     {
      "img": "pages/p055.jpg?v=1bd39e63",
@@ -4047,7 +4061,8 @@ const BOOK = {
        "y": 47.4,
        "ex": "u5a7"
       }
-     ]
+     ],
+     "hd": "b116f938"
     },
     {
      "img": "pages/p056.jpg?v=61db59bb",
@@ -4068,7 +4083,8 @@ const BOOK = {
        "y": 71.2,
        "ex": "u5a11"
       }
-     ]
+     ],
+     "hd": "9b5aa78d"
     },
     {
      "img": "pages/p057.jpg?v=d378b56d",
@@ -4104,7 +4120,8 @@ const BOOK = {
        "y": 64,
        "ex": "u5a14"
       }
-     ]
+     ],
+     "hd": "ae93d953"
     },
     {
      "img": "pages/p058.jpg?v=873eab75",
@@ -4115,7 +4132,8 @@ const BOOK = {
        "y": 47.1,
        "ex": "u5a16"
       }
-     ]
+     ],
+     "hd": "0a259f72"
     },
     {
      "img": "pages/p059.jpg?v=f08b4a97",
@@ -4146,11 +4164,13 @@ const BOOK = {
        "y": 43.9,
        "ex": "u5a22"
       }
-     ]
+     ],
+     "hd": "86342e3a"
     },
     {
      "img": "pages/p060.jpg?v=921c761d",
-     "label": "p. 60 · Real-world task"
+     "label": "p. 60 · Real-world task",
+     "hd": "758094bb"
     },
     {
      "img": "pages/p061.jpg?v=53fec4d5",
@@ -4161,7 +4181,8 @@ const BOOK = {
        "y": 61.7,
        "ex": "u5can"
       }
-     ]
+     ],
+     "hd": "8df563cf"
     }
    ],
    "tracks": [
@@ -5090,7 +5111,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u5.jpg?v=9d320a5f"
+   "card": "pages/card-u5.jpg?v=9d320a5f",
+   "card2": "pages/hd/card-u5.webp?v=acede452"
   },
   {
    "short": "Unit 6",
@@ -5107,7 +5129,8 @@ const BOOK = {
        "y": 66.1,
        "ex": "u6a1b"
       }
-     ]
+     ],
+     "hd": "9e36b314"
     },
     {
      "img": "pages/p063.jpg?v=07d19757",
@@ -5119,7 +5142,8 @@ const BOOK = {
        "audio": "6.1",
        "lex": "u6L2a"
       }
-     ]
+     ],
+     "hd": "74182440"
     },
     {
      "img": "pages/p064.jpg?v=d2e5d073",
@@ -5135,7 +5159,8 @@ const BOOK = {
        "y": 42.9,
        "ex": "u6a4"
       }
-     ]
+     ],
+     "hd": "7b2731e0"
     },
     {
      "img": "pages/p065.jpg?v=b80e2d92",
@@ -5151,7 +5176,8 @@ const BOOK = {
        "y": 51.6,
        "ex": "u6a7"
       }
-     ]
+     ],
+     "hd": "23597c2d"
     },
     {
      "img": "pages/p066.jpg?v=97e8049e",
@@ -5172,7 +5198,8 @@ const BOOK = {
        "y": 49.1,
        "ex": "u6a11"
       }
-     ]
+     ],
+     "hd": "9f4a5ee2"
     },
     {
      "img": "pages/p067.jpg?v=685314af",
@@ -5199,7 +5226,8 @@ const BOOK = {
        "y": 57.3,
        "audio": "6.3"
       }
-     ]
+     ],
+     "hd": "1da8fe9e"
     },
     {
      "img": "pages/p068.jpg?v=0ef92322",
@@ -5210,7 +5238,8 @@ const BOOK = {
        "y": 49.6,
        "ex": "u6a16"
       }
-     ]
+     ],
+     "hd": "db707080"
     },
     {
      "img": "pages/p069.jpg?v=ce1615f4",
@@ -5241,19 +5270,23 @@ const BOOK = {
        "y": 44.5,
        "ex": "u6a22"
       }
-     ]
+     ],
+     "hd": "10a8f173"
     },
     {
      "img": "pages/p070.jpg?v=0ea91fd6",
-     "label": "p. 70 · Real-world task"
+     "label": "p. 70 · Real-world task",
+     "hd": "fb74ebf3"
     },
     {
      "img": "pages/p071.jpg?v=e96d1444",
-     "label": "p. 71 · In a nutshell"
+     "label": "p. 71 · In a nutshell",
+     "hd": "c7e36717"
     },
     {
      "img": "pages/p072.jpg?v=8a69af69",
-     "label": "p. 72 · Review 2 · Game"
+     "label": "p. 72 · Review 2 · Game",
+     "hd": "87cbf0c8"
     },
     {
      "img": "pages/p073.jpg?v=2029e297",
@@ -5279,15 +5312,18 @@ const BOOK = {
        "y": 39.9,
        "ex": "r2a5"
       }
-     ]
+     ],
+     "hd": "dcf01383"
     },
     {
      "img": "pages/p074.jpg?v=7e7f6bb2",
-     "label": "p. 74 · Review 2 · Mediation"
+     "label": "p. 74 · Review 2 · Mediation",
+     "hd": "7432421f"
     },
     {
      "img": "pages/p075.jpg?v=0be4f3e8",
-     "label": "p. 75 · Review 2 · Culture"
+     "label": "p. 75 · Review 2 · Culture",
+     "hd": "aaa0a13a"
     }
    ],
    "tracks": [
@@ -6177,7 +6213,8 @@ const BOOK = {
      "note": "Complete the sentences with one word."
     }
    },
-   "card": "pages/card-u6.jpg?v=553f1c52"
+   "card": "pages/card-u6.jpg?v=553f1c52",
+   "card2": "pages/hd/card-u6.webp?v=6b79f104"
   },
   {
    "short": "Unit 7",
@@ -6194,7 +6231,8 @@ const BOOK = {
        "y": 66.1,
        "ex": "u7a1b"
       }
-     ]
+     ],
+     "hd": "61537538"
     },
     {
      "img": "pages/p077.jpg?v=bacbf2eb",
@@ -6206,7 +6244,8 @@ const BOOK = {
        "audio": "7.1",
        "lex": "u7L2a"
       }
-     ]
+     ],
+     "hd": "9ff2c4fb"
     },
     {
      "img": "pages/p078.jpg?v=326ab2ce",
@@ -6222,7 +6261,8 @@ const BOOK = {
        "y": 40.9,
        "ex": "u7a4"
       }
-     ]
+     ],
+     "hd": "c7efffc5"
     },
     {
      "img": "pages/p079.jpg?v=e0fbc8e8",
@@ -6238,7 +6278,8 @@ const BOOK = {
        "y": 53.1,
        "ex": "u7a7"
       }
-     ]
+     ],
+     "hd": "8bc5828d"
     },
     {
      "img": "pages/p080.jpg?v=0b1690fc",
@@ -6259,7 +6300,8 @@ const BOOK = {
        "y": 52.5,
        "ex": "u7a11"
       }
-     ]
+     ],
+     "hd": "da0b0f81"
     },
     {
      "img": "pages/p081.jpg?v=421b29a6",
@@ -6286,7 +6328,8 @@ const BOOK = {
        "y": 59.7,
        "audio": "7.3"
       }
-     ]
+     ],
+     "hd": "015d030f"
     },
     {
      "img": "pages/p082.jpg?v=6656c972",
@@ -6297,7 +6340,8 @@ const BOOK = {
        "y": 54.9,
        "ex": "u7a16"
       }
-     ]
+     ],
+     "hd": "f05aa879"
     },
     {
      "img": "pages/p083.jpg?v=f4716382",
@@ -6328,15 +6372,18 @@ const BOOK = {
        "y": 44.5,
        "ex": "u7a22"
       }
-     ]
+     ],
+     "hd": "ad48ea07"
     },
     {
      "img": "pages/p084.jpg?v=ca5bf39b",
-     "label": "p. 84 · Real-world task"
+     "label": "p. 84 · Real-world task",
+     "hd": "f032fa4e"
     },
     {
      "img": "pages/p085.jpg?v=1db4afc1",
-     "label": "p. 85 · In a nutshell"
+     "label": "p. 85 · In a nutshell",
+     "hd": "60c92229"
     }
    ],
    "tracks": [
@@ -7082,7 +7129,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u7.jpg?v=893aa054"
+   "card": "pages/card-u7.jpg?v=893aa054",
+   "card2": "pages/hd/card-u7.webp?v=575be3b1"
   },
   {
    "short": "Unit 8",
@@ -7099,7 +7147,8 @@ const BOOK = {
        "y": 66.1,
        "ex": "u8a1b"
       }
-     ]
+     ],
+     "hd": "9952e3d2"
     },
     {
      "img": "pages/p087.jpg?v=8f5ec737",
@@ -7111,7 +7160,8 @@ const BOOK = {
        "audio": "8.1",
        "lex": "u8L2a"
       }
-     ]
+     ],
+     "hd": "73fac4fd"
     },
     {
      "img": "pages/p088.jpg?v=1478b8f2",
@@ -7127,7 +7177,8 @@ const BOOK = {
        "y": 40.9,
        "ex": "u8a4"
       }
-     ]
+     ],
+     "hd": "fed413eb"
     },
     {
      "img": "pages/p089.jpg?v=3bdbca24",
@@ -7143,7 +7194,8 @@ const BOOK = {
        "y": 51.6,
        "ex": "u8a7"
       }
-     ]
+     ],
+     "hd": "195a93ee"
     },
     {
      "img": "pages/p090.jpg?v=fcfc4fed",
@@ -7164,7 +7216,8 @@ const BOOK = {
        "y": 47.5,
        "ex": "u8a11"
       }
-     ]
+     ],
+     "hd": "7f769f78"
     },
     {
      "img": "pages/p091.jpg?v=50214aae",
@@ -7191,7 +7244,8 @@ const BOOK = {
        "y": 60,
        "audio": "8.3"
       }
-     ]
+     ],
+     "hd": "b1a58037"
     },
     {
      "img": "pages/p092.jpg?v=a3b09e98",
@@ -7202,7 +7256,8 @@ const BOOK = {
        "y": 40.3,
        "ex": "u8a16"
       }
-     ]
+     ],
+     "hd": "591fd926"
     },
     {
      "img": "pages/p093.jpg?v=39a0315f",
@@ -7233,15 +7288,18 @@ const BOOK = {
        "y": 44.5,
        "ex": "u8a22"
       }
-     ]
+     ],
+     "hd": "225681c1"
     },
     {
      "img": "pages/p094.jpg?v=191865f2",
-     "label": "p. 94 · Real-world task"
+     "label": "p. 94 · Real-world task",
+     "hd": "9cd02fa4"
     },
     {
      "img": "pages/p095.jpg?v=c144724b",
-     "label": "p. 95 · In a nutshell"
+     "label": "p. 95 · In a nutshell",
+     "hd": "1427c9af"
     }
    ],
    "tracks": [
@@ -7966,7 +8024,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u8.jpg?v=43e36db4"
+   "card": "pages/card-u8.jpg?v=43e36db4",
+   "card2": "pages/hd/card-u8.webp?v=3be08b6c"
   },
   {
    "short": "Unit 9",
@@ -7983,7 +8042,8 @@ const BOOK = {
        "y": 67.7,
        "ex": "u9a1b"
       }
-     ]
+     ],
+     "hd": "dd86156b"
     },
     {
      "img": "pages/p097.jpg?v=2b703518",
@@ -7995,7 +8055,8 @@ const BOOK = {
        "audio": "9.1",
        "lex": "u9L2a"
       }
-     ]
+     ],
+     "hd": "4cc2764e"
     },
     {
      "img": "pages/p098.jpg?v=74e6a31b",
@@ -8011,7 +8072,8 @@ const BOOK = {
        "y": 38.8,
        "ex": "u9a4"
       }
-     ]
+     ],
+     "hd": "d368a82d"
     },
     {
      "img": "pages/p099.jpg?v=d2040a78",
@@ -8027,7 +8089,8 @@ const BOOK = {
        "y": 51.9,
        "ex": "u9a7"
       }
-     ]
+     ],
+     "hd": "651c6bef"
     },
     {
      "img": "pages/p100.jpg?v=0f5ee8a9",
@@ -8048,7 +8111,8 @@ const BOOK = {
        "y": 47.5,
        "ex": "u9a11"
       }
-     ]
+     ],
+     "hd": "0b34912f"
     },
     {
      "img": "pages/p101.jpg?v=2c7fa9a4",
@@ -8075,7 +8139,8 @@ const BOOK = {
        "y": 60.5,
        "audio": "9.3"
       }
-     ]
+     ],
+     "hd": "0e97699b"
     },
     {
      "img": "pages/p102.jpg?v=ae39c774",
@@ -8086,7 +8151,8 @@ const BOOK = {
        "y": 49.6,
        "ex": "u9a16"
       }
-     ]
+     ],
+     "hd": "2f3359a9"
     },
     {
      "img": "pages/p103.jpg?v=f859fb80",
@@ -8117,19 +8183,23 @@ const BOOK = {
        "y": 44.5,
        "ex": "u9a22"
       }
-     ]
+     ],
+     "hd": "85f630d4"
     },
     {
      "img": "pages/p104.jpg?v=b9c0e67a",
-     "label": "p. 104 · Real-world task"
+     "label": "p. 104 · Real-world task",
+     "hd": "3d5cc504"
     },
     {
      "img": "pages/p105.jpg?v=b4631fe3",
-     "label": "p. 105 · In a nutshell"
+     "label": "p. 105 · In a nutshell",
+     "hd": "ed4bcce2"
     },
     {
      "img": "pages/p106.jpg?v=63feb422",
-     "label": "p. 106 · Review 3 · Game"
+     "label": "p. 106 · Review 3 · Game",
+     "hd": "70920341"
     },
     {
      "img": "pages/p107.jpg?v=74ca8cd7",
@@ -8155,15 +8225,18 @@ const BOOK = {
        "y": 37,
        "ex": "r3a5"
       }
-     ]
+     ],
+     "hd": "0b97bb40"
     },
     {
      "img": "pages/p108.jpg?v=1cc03462",
-     "label": "p. 108 · Review 3 · Mediation"
+     "label": "p. 108 · Review 3 · Mediation",
+     "hd": "2cf3cd05"
     },
     {
      "img": "pages/p109.jpg?v=d5f52b9d",
-     "label": "p. 109 · Review 3 · Culture"
+     "label": "p. 109 · Review 3 · Culture",
+     "hd": "322eb5d4"
     }
    ],
    "tracks": [
@@ -9038,7 +9111,8 @@ const BOOK = {
      "note": "Complete the sentences with one word."
     }
    },
-   "card": "pages/card-u9.jpg?v=9cf0fa42"
+   "card": "pages/card-u9.jpg?v=9cf0fa42",
+   "card2": "pages/hd/card-u9.webp?v=f8f284a9"
   },
   {
    "short": "Unit 10",
@@ -9055,7 +9129,8 @@ const BOOK = {
        "y": 67.7,
        "ex": "u10a1b"
       }
-     ]
+     ],
+     "hd": "b49ea76a"
     },
     {
      "img": "pages/p111.jpg?v=1a372087",
@@ -9067,7 +9142,8 @@ const BOOK = {
        "audio": "10.1",
        "lex": "u10L2a"
       }
-     ]
+     ],
+     "hd": "bce8c833"
     },
     {
      "img": "pages/p112.jpg?v=c1a51901",
@@ -9083,7 +9159,8 @@ const BOOK = {
        "y": 36.8,
        "ex": "u10a4"
       }
-     ]
+     ],
+     "hd": "8255d83f"
     },
     {
      "img": "pages/p113.jpg?v=c17716c0",
@@ -9099,7 +9176,8 @@ const BOOK = {
        "y": 50.4,
        "ex": "u10a7"
       }
-     ]
+     ],
+     "hd": "c89ee34c"
     },
     {
      "img": "pages/p114.jpg?v=edaf492c",
@@ -9120,7 +9198,8 @@ const BOOK = {
        "y": 49.1,
        "ex": "u10a11"
       }
-     ]
+     ],
+     "hd": "0bf202e6"
     },
     {
      "img": "pages/p115.jpg?v=105e48e7",
@@ -9147,7 +9226,8 @@ const BOOK = {
        "y": 63.9,
        "audio": "10.3"
       }
-     ]
+     ],
+     "hd": "9d9ec0c2"
     },
     {
      "img": "pages/p116.jpg?v=249e0ce0",
@@ -9158,7 +9238,8 @@ const BOOK = {
        "y": 51.4,
        "ex": "u10a16"
       }
-     ]
+     ],
+     "hd": "0234d5e1"
     },
     {
      "img": "pages/p117.jpg?v=9e57ea47",
@@ -9189,15 +9270,18 @@ const BOOK = {
        "y": 44.5,
        "ex": "u10a22"
       }
-     ]
+     ],
+     "hd": "8a8f01f4"
     },
     {
      "img": "pages/p118.jpg?v=a786ec38",
-     "label": "p. 118 · Real-world task"
+     "label": "p. 118 · Real-world task",
+     "hd": "b7ef1db5"
     },
     {
      "img": "pages/p119.jpg?v=3f202024",
-     "label": "p. 119 · In a nutshell"
+     "label": "p. 119 · In a nutshell",
+     "hd": "87f69506"
     }
    ],
    "tracks": [
@@ -9929,7 +10013,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u10.jpg?v=5bd7e44c"
+   "card": "pages/card-u10.jpg?v=5bd7e44c",
+   "card2": "pages/hd/card-u10.webp?v=7ecf122e"
   },
   {
    "short": "Unit 11",
@@ -9946,7 +10031,8 @@ const BOOK = {
        "y": 66.1,
        "ex": "u11a1b"
       }
-     ]
+     ],
+     "hd": "11e24301"
     },
     {
      "img": "pages/p121.jpg?v=9c0214e1",
@@ -9958,7 +10044,8 @@ const BOOK = {
        "audio": "11.1",
        "lex": "u11L2a"
       }
-     ]
+     ],
+     "hd": "4810be6a"
     },
     {
      "img": "pages/p122.jpg?v=42984d0f",
@@ -9974,7 +10061,8 @@ const BOOK = {
        "y": 34.8,
        "ex": "u11a4"
       }
-     ]
+     ],
+     "hd": "dd81ea56"
     },
     {
      "img": "pages/p123.jpg?v=c09a0b4c",
@@ -9990,7 +10078,8 @@ const BOOK = {
        "y": 53.6,
        "ex": "u11a7"
       }
-     ]
+     ],
+     "hd": "b3b481ba"
     },
     {
      "img": "pages/p124.jpg?v=09424500",
@@ -10011,7 +10100,8 @@ const BOOK = {
        "y": 49.1,
        "ex": "u11a11"
       }
-     ]
+     ],
+     "hd": "ab713624"
     },
     {
      "img": "pages/p125.jpg?v=ea2c13c1",
@@ -10038,7 +10128,8 @@ const BOOK = {
        "y": 62.2,
        "audio": "11.3"
       }
-     ]
+     ],
+     "hd": "00b703ec"
     },
     {
      "img": "pages/p126.jpg?v=0aa6576e",
@@ -10049,7 +10140,8 @@ const BOOK = {
        "y": 50,
        "ex": "u11a16"
       }
-     ]
+     ],
+     "hd": "03fab1f5"
     },
     {
      "img": "pages/p127.jpg?v=e7e754d8",
@@ -10080,15 +10172,18 @@ const BOOK = {
        "y": 44.5,
        "ex": "u11a22"
       }
-     ]
+     ],
+     "hd": "bf11d062"
     },
     {
      "img": "pages/p128.jpg?v=23bc1d3e",
-     "label": "p. 128 · Real-world task"
+     "label": "p. 128 · Real-world task",
+     "hd": "0d7b7197"
     },
     {
      "img": "pages/p129.jpg?v=d76d4045",
-     "label": "p. 129 · In a nutshell"
+     "label": "p. 129 · In a nutshell",
+     "hd": "2a9cbec6"
     }
    ],
    "tracks": [
@@ -10803,7 +10898,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u11.jpg?v=6b35a593"
+   "card": "pages/card-u11.jpg?v=6b35a593",
+   "card2": "pages/hd/card-u11.webp?v=59e8294b"
   },
   {
    "short": "Unit 12",
@@ -10820,7 +10916,8 @@ const BOOK = {
        "y": 67.7,
        "ex": "u12a1b"
       }
-     ]
+     ],
+     "hd": "995921bc"
     },
     {
      "img": "pages/p131.jpg?v=85100fa8",
@@ -10832,7 +10929,8 @@ const BOOK = {
        "audio": "12.1",
        "lex": "u12L2a"
       }
-     ]
+     ],
+     "hd": "45484526"
     },
     {
      "img": "pages/p132.jpg?v=ac15bb63",
@@ -10848,7 +10946,8 @@ const BOOK = {
        "y": 42.9,
        "ex": "u12a4"
       }
-     ]
+     ],
+     "hd": "690d4d69"
     },
     {
      "img": "pages/p133.jpg?v=1bf7f7c1",
@@ -10864,7 +10963,8 @@ const BOOK = {
        "y": 47.3,
        "ex": "u12a7"
       }
-     ]
+     ],
+     "hd": "a0a1cba1"
     },
     {
      "img": "pages/p134.jpg?v=2829cbe6",
@@ -10885,7 +10985,8 @@ const BOOK = {
        "y": 52.5,
        "ex": "u12a11"
       }
-     ]
+     ],
+     "hd": "caf586cd"
     },
     {
      "img": "pages/p135.jpg?v=82caa0a2",
@@ -10912,7 +11013,8 @@ const BOOK = {
        "y": 64.5,
        "audio": "12.3"
       }
-     ]
+     ],
+     "hd": "88b377c8"
     },
     {
      "img": "pages/p136.jpg?v=233de0a3",
@@ -10923,7 +11025,8 @@ const BOOK = {
        "y": 55.9,
        "ex": "u12a16"
       }
-     ]
+     ],
+     "hd": "ee091010"
     },
     {
      "img": "pages/p137.jpg?v=25c1a9bf",
@@ -10954,19 +11057,23 @@ const BOOK = {
        "y": 44.5,
        "ex": "u12a22"
       }
-     ]
+     ],
+     "hd": "1d1644fd"
     },
     {
      "img": "pages/p138.jpg?v=f70992b5",
-     "label": "p. 138 · Real-world task"
+     "label": "p. 138 · Real-world task",
+     "hd": "57e3aee5"
     },
     {
      "img": "pages/p139.jpg?v=ec3c824c",
-     "label": "p. 139 · In a nutshell"
+     "label": "p. 139 · In a nutshell",
+     "hd": "fad0bbb5"
     },
     {
      "img": "pages/p140.jpg?v=20d61f05",
-     "label": "p. 140 · Review 4 · Game"
+     "label": "p. 140 · Review 4 · Game",
+     "hd": "1a29be48"
     },
     {
      "img": "pages/p141.jpg?v=9e8df660",
@@ -10992,15 +11099,18 @@ const BOOK = {
        "y": 41.5,
        "ex": "r4a5"
       }
-     ]
+     ],
+     "hd": "163b07a0"
     },
     {
      "img": "pages/p142.jpg?v=d278dcaf",
-     "label": "p. 142 · Review 4 · Mediation"
+     "label": "p. 142 · Review 4 · Mediation",
+     "hd": "702c2dbd"
     },
     {
      "img": "pages/p143.jpg?v=9e634626",
-     "label": "p. 143 · Review 4 · Culture"
+     "label": "p. 143 · Review 4 · Culture",
+     "hd": "f3b715f4"
     }
    ],
    "tracks": [
@@ -11856,7 +11966,8 @@ const BOOK = {
      "note": "Complete the sentences with one word."
     }
    },
-   "card": "pages/card-u12.jpg?v=bb3091dd"
+   "card": "pages/card-u12.jpg?v=bb3091dd",
+   "card2": "pages/hd/card-u12.webp?v=b541f6dc"
   },
   {
    "short": "Start here",
@@ -11910,43 +12021,53 @@ const BOOK = {
     },
     {
      "img": "pages/p146.jpg?v=6a73f107",
-     "label": "p. 146 · Grammar overview"
+     "label": "p. 146 · Grammar overview",
+     "hd": "49278aee"
     },
     {
      "img": "pages/p147.jpg?v=932163fa",
-     "label": "p. 147 · Grammar overview"
+     "label": "p. 147 · Grammar overview",
+     "hd": "9d298998"
     },
     {
      "img": "pages/p148.jpg?v=46966f6d",
-     "label": "p. 148 · Grammar overview"
+     "label": "p. 148 · Grammar overview",
+     "hd": "dc8b8eac"
     },
     {
      "img": "pages/p149.jpg?v=f7b53bf6",
-     "label": "p. 149 · Grammar overview"
+     "label": "p. 149 · Grammar overview",
+     "hd": "6aff5c0f"
     },
     {
      "img": "pages/p150.jpg?v=fd9d5634",
-     "label": "p. 150 · Grammar overview"
+     "label": "p. 150 · Grammar overview",
+     "hd": "01709f0c"
     },
     {
      "img": "pages/p151.jpg?v=3efc05a1",
-     "label": "p. 151 · Wordlist"
+     "label": "p. 151 · Wordlist",
+     "hd": "a708e1aa"
     },
     {
      "img": "pages/p152.jpg?v=eda93a25",
-     "label": "p. 152 · Wordlist"
+     "label": "p. 152 · Wordlist",
+     "hd": "ceb1a199"
     },
     {
      "img": "pages/p153.jpg?v=e39a0d78",
-     "label": "p. 153 · Wordlist"
+     "label": "p. 153 · Wordlist",
+     "hd": "d19f76e6"
     },
     {
      "img": "pages/p154.jpg?v=eb596916",
-     "label": "p. 154 · Wordlist"
+     "label": "p. 154 · Wordlist",
+     "hd": "d22d66fc"
     },
     {
      "img": "pages/p155.jpg?v=09a745a8",
-     "label": "p. 155 · Wordlist"
+     "label": "p. 155 · Wordlist",
+     "hd": "c0e3be71"
     },
     {
      "img": "pages/p156.jpg",
@@ -11962,43 +12083,54 @@ const BOOK = {
     },
     {
      "img": "pages/p159.jpg?v=24ac0e2f",
-     "label": "p. 159 · Audioscripts"
+     "label": "p. 159 · Audioscripts",
+     "hd": "d13dc05c"
     },
     {
      "img": "pages/p160.jpg?v=9e9ac3b4",
-     "label": "p. 160 · Audioscripts"
+     "label": "p. 160 · Audioscripts",
+     "hd": "6af3afea"
     },
     {
      "img": "pages/p161.jpg?v=4cc875fb",
-     "label": "p. 161 · Audioscripts"
+     "label": "p. 161 · Audioscripts",
+     "hd": "9ffc7406"
     },
     {
      "img": "pages/p162.jpg?v=5b5e74b6",
-     "label": "p. 162 · Audioscripts"
+     "label": "p. 162 · Audioscripts",
+     "hd": "43e2d752"
     },
     {
      "img": "pages/p163.jpg?v=4bf73317",
-     "label": "p. 163 · Audioscripts"
+     "label": "p. 163 · Audioscripts",
+     "hd": "71cafc1f"
     },
     {
      "img": "pages/p164.jpg?v=c6f664c3",
-     "label": "p. 164 · Audioscripts"
+     "label": "p. 164 · Audioscripts",
+     "hd": "2e949a3f"
     },
     {
      "img": "pages/p165.jpg?v=2bd1ba03",
-     "label": "p. 165 · Audioscripts"
+     "label": "p. 165 · Audioscripts",
+     "hd": "795dac67"
     },
     {
      "img": "pages/p166.jpg?v=7cba632e",
-     "label": "p. 166 · Audioscripts"
+     "label": "p. 166 · Audioscripts",
+     "hd": "4ef86058"
     },
     {
      "img": "pages/p167.jpg?v=c55173b4",
-     "label": "p. 167 · Audioscripts"
+     "label": "p. 167 · Audioscripts",
+     "hd": "15313e85"
     }
    ],
    "tracks": [],
    "exercises": {}
   }
- ]
+ ],
+ "coverSmall2": "pages/hd/cover-sm.webp?v=2318c1d2",
+ "tbCoverSmall2": "pages/hd/tb-cover-sm.webp?v=759475ea"
 };

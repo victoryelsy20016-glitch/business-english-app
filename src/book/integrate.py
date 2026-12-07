@@ -79,3 +79,9 @@ for slot, desc, prompt in kit.PHOTOS:
     seen.add(slot); lines += [f'## {slot}.jpg', f'*{desc}*', '', '```', prompt, '```', '']
 open(os.path.join(HERE, 'photos.md'), 'w').write('\n'.join(lines))
 print('done', {k: len(v) for k, v in spots.items()})
+
+# sharp copies for tablets and zoom (pages/hd/, 1920 and 2560 px): the pages just built, the unit cards and covers
+import subprocess
+nums = [str(n) for m in (unit4, unit5, extras) for n, _, _ in m.PAGES]
+subprocess.run([sys.executable, os.path.join(HERE, 'hires.py'), *nums], check=True)
+subprocess.run([sys.executable, os.path.join(HERE, 'cards_hd.py')], check=True)
