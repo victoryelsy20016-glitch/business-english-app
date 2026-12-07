@@ -1533,7 +1533,10 @@ const pnum = p => +((String(p.img).match(/p(\d+)\.\w+(?:\?.*)?$/) || [])[1] || 0
 const DPR = () => Math.min(3, window.devicePixelRatio || 1);
 function pageSrc(pg, z = V.zoom){
   const base = pimg(pg);
-  if (!pg.hd || base !== pg.img) return base;
+  if (base !== pg.img) return base;
+  // zoomed in: the vector page (SVG) – letters stay perfectly sharp at any zoom, like a PDF
+  if (pg.vec && z > 1.05) return `pages/vec/p${String(pnum(pg)).padStart(3, '0')}.svg?v=${pg.vec}`;
+  if (!pg.hd) return base;
   const need = PW * (V.base || 1) * z * DPR();
   if (need <= 1281 * 1.05) return base;
   return `pages/hd/p${String(pnum(pg)).padStart(3, '0')}-${need <= 1920 * 1.1 ? 1920 : 2560}.webp?v=${pg.hd}`;
@@ -1691,6 +1694,7 @@ function turn(d){
 }
 /* ===== Zoom & pan: like a photo viewer. The page is moved with a GPU transform, never re-laid-out while you move it ===== */
 V.tx = 0; V.ty = 0; V.base = 1;
+const MAXZ = 8;   // up to 8× zoom: the vector pages stay sharp all the way
 function bounds(z){
   const st = $('stage'), w = $('pagewrap');
   const vw = st.clientWidth, vh = st.clientHeight, bx = w.offsetLeft, by = w.offsetTop, bw = w.offsetWidth * z, bh = w.offsetHeight * z;
@@ -1711,7 +1715,7 @@ function applyT(){
   $('zoomOut').classList.toggle('on', V.zoom > 1.01);
 }
 function settle(dur = 220){
-  const z = V.zoom < 1.05 ? 1 : V.zoom, b = bounds(z);
+  const z = V.zoom < 1.05 ? 1 : Math.min(MAXZ, V.zoom), b = bounds(z);
   animT(z, z === 1 ? 0 : clampv(V.tx, b.ax), z === 1 ? 0 : clampv(V.ty, b.ay), dur);
 }
 function animT(z, tx, ty, dur, done){
@@ -1725,7 +1729,7 @@ function animT(z, tx, ty, dur, done){
 /* zoom to z keeping the screen point (cx, cy) still */
 function zoomAt(z, cx, cy, anim){
   const st = $('stage'), r = st.getBoundingClientRect(), w = $('pagewrap');
-  z = Math.max(1, Math.min(4, z));
+  z = Math.max(1, Math.min(MAXZ, z));
   cx = cx ?? r.left + st.clientWidth / 2; cy = cy ?? r.top + st.clientHeight / 2;
   const px = cx - r.left - w.offsetLeft, py = cy - r.top - w.offsetTop;   // point in stage-local layout coords
   const ux = (px - V.tx) / V.zoom, uy = (py - V.ty) / V.zoom;            // same point in unzoomed page coords
@@ -1886,7 +1890,7 @@ function bindViewer(){
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
     if (pin && pts.size >= 2){
-      const t = two(), z = Math.max(0.85, Math.min(5, pin.z * t.d / pin.d));
+      const t = two(), z = Math.max(0.85, Math.min(MAXZ + 0.5, pin.z * t.d / pin.d));
       zoomAt(z, pin.x, pin.y);                       // zoom around where the fingers started…
       V.tx += t.x - pin.x; V.ty += t.y - pin.y;      // …and follow the fingers as they move
       pin.x = t.x; pin.y = t.y; pin.z = V.zoom; pin.d = t.d; applyT();
@@ -1925,7 +1929,7 @@ function bindViewer(){
   };
   st.addEventListener('pointerup', up, true); st.addEventListener('pointercancel', up, true);
   st.addEventListener('wheel', e => {
-    if (e.ctrlKey){ e.preventDefault(); zoomAt(Math.max(1, Math.min(4, V.zoom * Math.exp(-e.deltaY / 200))), e.clientX, e.clientY); clearTimeout(st.wt); st.wt = setTimeout(settle, 150); return; }
+    if (e.ctrlKey){ e.preventDefault(); zoomAt(Math.max(1, Math.min(MAXZ, V.zoom * Math.exp(-e.deltaY / 200))), e.clientX, e.clientY); clearTimeout(st.wt); st.wt = setTimeout(settle, 150); return; }
     if (V.zoom > 1.01){ e.preventDefault(); const b = bounds(V.zoom); V.tx = clampv(V.tx - e.deltaX, b.ax); V.ty = clampv(V.ty - e.deltaY, b.ay); applyT(); }
   }, { passive: false });
   st.addEventListener('pointerdown', e => {

@@ -3048,7 +3048,8 @@ const BOOK = {
        "ex": "u4a1b"
       }
      ],
-     "hd": "609a1a08"
+     "hd": "609a1a08",
+     "vec": "1b84f33d"
     },
     {
      "img": "pages/p043.jpg?v=089d6209",
@@ -3061,7 +3062,8 @@ const BOOK = {
        "lex": "u4L2a"
       }
      ],
-     "hd": "9459aa63"
+     "hd": "9459aa63",
+     "vec": "4b2f5317"
     },
     {
      "img": "pages/p044.jpg?v=4ca32488",
@@ -3078,7 +3080,8 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "7dac3c8e"
+     "hd": "7dac3c8e",
+     "vec": "1b34832b"
     },
     {
      "img": "pages/p045.jpg?v=1a8938aa",
@@ -3095,7 +3098,8 @@ const BOOK = {
        "ex": "u4a7"
       }
      ],
-     "hd": "00d3b9d6"
+     "hd": "00d3b9d6",
+     "vec": "3e45bc7f"
     },
     {
      "img": "pages/p046.jpg?v=811de220",
@@ -3117,7 +3121,8 @@ const BOOK = {
        "ex": "u4a11"
       }
      ],
-     "hd": "07b4d11b"
+     "hd": "07b4d11b",
+     "vec": "3da9806a"
     },
     {
      "img": "pages/p047.jpg?v=c1896ce5",
@@ -3149,7 +3154,8 @@ const BOOK = {
        "audio": "4.3"
       }
      ],
-     "hd": "4d0c6b50"
+     "hd": "4d0c6b50",
+     "vec": "6cff24d4"
     },
     {
      "img": "pages/p048.jpg?v=eda32131",
@@ -3161,7 +3167,8 @@ const BOOK = {
        "ex": "u4a16"
       }
      ],
-     "hd": "da5613b9"
+     "hd": "da5613b9",
+     "vec": "4366ed87"
     },
     {
      "img": "pages/p049.jpg?v=a8c91371",
@@ -3193,12 +3200,14 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "9ec4d80e"
+     "hd": "9ec4d80e",
+     "vec": "8b96f16c"
     },
     {
      "img": "pages/p050.jpg?v=e578532e",
      "label": "p. 50 · Real-world task",
-     "hd": "a0d77dbc"
+     "hd": "a0d77dbc",
+     "vec": "8e0b3ef9"
     },
     {
      "img": "pages/p051.jpg?v=0d23570d",
@@ -3210,7 +3219,8 @@ const BOOK = {
        "ex": "u4can"
       }
      ],
-     "hd": "38bbddec"
+     "hd": "38bbddec",
+     "vec": "59595b39"
     }
    ],
    "tracks": [
@@ -4015,7 +4025,8 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "7cd94049"
+     "hd": "7cd94049",
+     "vec": "b2f0e04b"
     },
     {
      "img": "pages/p053.jpg?v=d7b91fe9",
@@ -4028,7 +4039,8 @@ const BOOK = {
        "lex": "u5L2a"
       }
      ],
-     "hd": "debaef4d"
+     "hd": "debaef4d",
+     "vec": "dc13bb00"
     },
     {
      "img": "pages/p054.jpg?v=70b3e775",
@@ -4045,7 +4057,8 @@ const BOOK = {
        "ex": "u5a4"
       }
      ],
-     "hd": "892079c8"
+     "hd": "892079c8",
+     "vec": "1179baee"
     },
     {
      "img": "pages/p055.jpg?v=1bd39e63",
@@ -4062,7 +4075,8 @@ const BOOK = {
        "ex": "u5a7"
       }
      ],
-     "hd": "b116f938"
+     "hd": "b116f938",
+     "vec": "849b2a8f"
     },
     {
      "img": "pages/p056.jpg?v=61db59bb",
@@ -4084,7 +4098,8 @@ const BOOK = {
        "ex": "u5a11"
       }
      ],
-     "hd": "9b5aa78d"
+     "hd": "9b5aa78d",
+     "vec": "52d99a69"
     },
     {
      "img": "pages/p057.jpg?v=d378b56d",
@@ -4121,7 +4136,8 @@ const BOOK = {
        "ex": "u5a14"
       }
      ],
-     "hd": "ae93d953"
+     "hd": "ae93d953",
+     "vec": "c4aae0ef"
     },
     {
      "img": "pages/p058.jpg?v=873eab75",
@@ -4133,7 +4149,8 @@ const BOOK = {
        "ex": "u5a16"
       }
      ],
-     "hd": "0a259f72"
+     "hd": "0a259f72",
+     "vec": "eed55f63"
     },
     {
      "img": "pages/p059.jpg?v=f08b4a97",
@@ -4165,12 +4182,14 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "86342e3a"
+     "hd": "86342e3a",
+     "vec": "9b37f6f5"
     },
     {
      "img": "pages/p060.jpg?v=921c761d",
      "label": "p. 60 · Real-world task",
-     "hd": "758094bb"
+     "hd": "758094bb",
+     "vec": "68419663"
     },
     {
      "img": "pages/p061.jpg?v=53fec4d5",
@@ -4182,7 +4201,8 @@ const BOOK = {
        "ex": "u5can"
       }
      ],
-     "hd": "8df563cf"
+     "hd": "8df563cf",
+     "vec": "af8eb954"
     }
    ],
    "tracks": [
@@ -5130,7 +5150,8 @@ const BOOK = {
        "ex": "u6a1b"
       }
      ],
-     "hd": "9e36b314"
+     "hd": "9e36b314",
+     "vec": "1e5af181"
     },
     {
      "img": "pages/p063.jpg?v=07d19757",
@@ -5143,7 +5164,8 @@ const BOOK = {
        "lex": "u6L2a"
       }
      ],
-     "hd": "74182440"
+     "hd": "74182440",
+     "vec": "39bdb264"
     },
     {
      "img": "pages/p064.jpg?v=d2e5d073",
@@ -5160,7 +5182,8 @@ const BOOK = {
        "ex": "u6a4"
       }
      ],
-     "hd": "7b2731e0"
+     "hd": "7b2731e0",
+     "vec": "978d9a5e"
     },
     {
      "img": "pages/p065.jpg?v=b80e2d92",
@@ -5177,7 +5200,8 @@ const BOOK = {
        "ex": "u6a7"
       }
      ],
-     "hd": "23597c2d"
+     "hd": "23597c2d",
+     "vec": "ee71ab3d"
     },
     {
      "img": "pages/p066.jpg?v=97e8049e",
@@ -5199,7 +5223,8 @@ const BOOK = {
        "ex": "u6a11"
       }
      ],
-     "hd": "9f4a5ee2"
+     "hd": "9f4a5ee2",
+     "vec": "73002922"
     },
     {
      "img": "pages/p067.jpg?v=685314af",
@@ -5227,7 +5252,8 @@ const BOOK = {
        "audio": "6.3"
       }
      ],
-     "hd": "1da8fe9e"
+     "hd": "1da8fe9e",
+     "vec": "c5564ccb"
     },
     {
      "img": "pages/p068.jpg?v=0ef92322",
@@ -5239,7 +5265,8 @@ const BOOK = {
        "ex": "u6a16"
       }
      ],
-     "hd": "db707080"
+     "hd": "db707080",
+     "vec": "b1f1e09b"
     },
     {
      "img": "pages/p069.jpg?v=ce1615f4",
@@ -5271,22 +5298,26 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "10a8f173"
+     "hd": "10a8f173",
+     "vec": "56967dad"
     },
     {
      "img": "pages/p070.jpg?v=0ea91fd6",
      "label": "p. 70 · Real-world task",
-     "hd": "fb74ebf3"
+     "hd": "fb74ebf3",
+     "vec": "9b940680"
     },
     {
      "img": "pages/p071.jpg?v=e96d1444",
      "label": "p. 71 · In a nutshell",
-     "hd": "c7e36717"
+     "hd": "c7e36717",
+     "vec": "970a7edd"
     },
     {
      "img": "pages/p072.jpg?v=8a69af69",
      "label": "p. 72 · Review 2 · Game",
-     "hd": "87cbf0c8"
+     "hd": "87cbf0c8",
+     "vec": "8c539ae3"
     },
     {
      "img": "pages/p073.jpg?v=2029e297",
@@ -5313,17 +5344,20 @@ const BOOK = {
        "ex": "r2a5"
       }
      ],
-     "hd": "dcf01383"
+     "hd": "dcf01383",
+     "vec": "795713bf"
     },
     {
      "img": "pages/p074.jpg?v=7e7f6bb2",
      "label": "p. 74 · Review 2 · Mediation",
-     "hd": "7432421f"
+     "hd": "7432421f",
+     "vec": "b27b4af0"
     },
     {
      "img": "pages/p075.jpg?v=0be4f3e8",
      "label": "p. 75 · Review 2 · Culture",
-     "hd": "aaa0a13a"
+     "hd": "aaa0a13a",
+     "vec": "dbf049cc"
     }
    ],
    "tracks": [
@@ -6232,7 +6266,8 @@ const BOOK = {
        "ex": "u7a1b"
       }
      ],
-     "hd": "61537538"
+     "hd": "61537538",
+     "vec": "762e07db"
     },
     {
      "img": "pages/p077.jpg?v=bacbf2eb",
@@ -6245,7 +6280,8 @@ const BOOK = {
        "lex": "u7L2a"
       }
      ],
-     "hd": "9ff2c4fb"
+     "hd": "9ff2c4fb",
+     "vec": "6f2d2638"
     },
     {
      "img": "pages/p078.jpg?v=326ab2ce",
@@ -6262,7 +6298,8 @@ const BOOK = {
        "ex": "u7a4"
       }
      ],
-     "hd": "c7efffc5"
+     "hd": "c7efffc5",
+     "vec": "cb3f142e"
     },
     {
      "img": "pages/p079.jpg?v=e0fbc8e8",
@@ -6279,7 +6316,8 @@ const BOOK = {
        "ex": "u7a7"
       }
      ],
-     "hd": "8bc5828d"
+     "hd": "8bc5828d",
+     "vec": "96d7c54c"
     },
     {
      "img": "pages/p080.jpg?v=0b1690fc",
@@ -6301,7 +6339,8 @@ const BOOK = {
        "ex": "u7a11"
       }
      ],
-     "hd": "da0b0f81"
+     "hd": "da0b0f81",
+     "vec": "21fd63e8"
     },
     {
      "img": "pages/p081.jpg?v=421b29a6",
@@ -6329,7 +6368,8 @@ const BOOK = {
        "audio": "7.3"
       }
      ],
-     "hd": "015d030f"
+     "hd": "015d030f",
+     "vec": "a742e230"
     },
     {
      "img": "pages/p082.jpg?v=6656c972",
@@ -6341,7 +6381,8 @@ const BOOK = {
        "ex": "u7a16"
       }
      ],
-     "hd": "f05aa879"
+     "hd": "f05aa879",
+     "vec": "34e4f4e8"
     },
     {
      "img": "pages/p083.jpg?v=f4716382",
@@ -6373,17 +6414,20 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "ad48ea07"
+     "hd": "ad48ea07",
+     "vec": "66b14d3e"
     },
     {
      "img": "pages/p084.jpg?v=6140cdef",
      "label": "p. 84 · Real-world task",
-     "hd": "fd7161d9"
+     "hd": "fd7161d9",
+     "vec": "3fbf3448"
     },
     {
      "img": "pages/p085.jpg?v=1db4afc1",
      "label": "p. 85 · In a nutshell",
-     "hd": "60c92229"
+     "hd": "60c92229",
+     "vec": "15b081e8"
     }
    ],
    "tracks": [
@@ -7148,7 +7192,8 @@ const BOOK = {
        "ex": "u8a1b"
       }
      ],
-     "hd": "f8797ee6"
+     "hd": "f8797ee6",
+     "vec": "dd610b94"
     },
     {
      "img": "pages/p087.jpg?v=8561dfc4",
@@ -7161,7 +7206,8 @@ const BOOK = {
        "lex": "u8L2a"
       }
      ],
-     "hd": "2658dca6"
+     "hd": "2658dca6",
+     "vec": "f863ebe8"
     },
     {
      "img": "pages/p088.jpg?v=1478b8f2",
@@ -7178,7 +7224,8 @@ const BOOK = {
        "ex": "u8a4"
       }
      ],
-     "hd": "fed413eb"
+     "hd": "fed413eb",
+     "vec": "e90c04b3"
     },
     {
      "img": "pages/p089.jpg?v=3bdbca24",
@@ -7195,7 +7242,8 @@ const BOOK = {
        "ex": "u8a7"
       }
      ],
-     "hd": "195a93ee"
+     "hd": "195a93ee",
+     "vec": "b84eb2a9"
     },
     {
      "img": "pages/p090.jpg?v=8805f8db",
@@ -7217,7 +7265,8 @@ const BOOK = {
        "ex": "u8a11"
       }
      ],
-     "hd": "67a8d47e"
+     "hd": "67a8d47e",
+     "vec": "6414b471"
     },
     {
      "img": "pages/p091.jpg?v=50214aae",
@@ -7245,7 +7294,8 @@ const BOOK = {
        "audio": "8.3"
       }
      ],
-     "hd": "b1a58037"
+     "hd": "b1a58037",
+     "vec": "fe2d9d3d"
     },
     {
      "img": "pages/p092.jpg?v=a3b09e98",
@@ -7257,7 +7307,8 @@ const BOOK = {
        "ex": "u8a16"
       }
      ],
-     "hd": "591fd926"
+     "hd": "591fd926",
+     "vec": "aed76022"
     },
     {
      "img": "pages/p093.jpg?v=40eecb1b",
@@ -7289,17 +7340,20 @@ const BOOK = {
        "ex": "u8a22"
       }
      ],
-     "hd": "5bb7a1f6"
+     "hd": "5bb7a1f6",
+     "vec": "72aae36f"
     },
     {
      "img": "pages/p094.jpg?v=60651bfc",
      "label": "p. 94 · Real-world task",
-     "hd": "f15a8706"
+     "hd": "f15a8706",
+     "vec": "aeb31b41"
     },
     {
      "img": "pages/p095.jpg?v=c144724b",
      "label": "p. 95 · In a nutshell",
-     "hd": "1427c9af"
+     "hd": "1427c9af",
+     "vec": "2901bbb1"
     }
    ],
    "tracks": [
@@ -8043,7 +8097,8 @@ const BOOK = {
        "ex": "u9a1b"
       }
      ],
-     "hd": "d2d4a734"
+     "hd": "d2d4a734",
+     "vec": "04ab9733"
     },
     {
      "img": "pages/p097.jpg?v=6438edf8",
@@ -8056,7 +8111,8 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "c1755503"
+     "hd": "c1755503",
+     "vec": "23f5d63b"
     },
     {
      "img": "pages/p098.jpg?v=74e6a31b",
@@ -8073,7 +8129,8 @@ const BOOK = {
        "ex": "u9a4"
       }
      ],
-     "hd": "d368a82d"
+     "hd": "d368a82d",
+     "vec": "a99f8401"
     },
     {
      "img": "pages/p099.jpg?v=d2040a78",
@@ -8090,7 +8147,8 @@ const BOOK = {
        "ex": "u9a7"
       }
      ],
-     "hd": "651c6bef"
+     "hd": "651c6bef",
+     "vec": "0d8e0241"
     },
     {
      "img": "pages/p100.jpg?v=0f5ee8a9",
@@ -8112,7 +8170,8 @@ const BOOK = {
        "ex": "u9a11"
       }
      ],
-     "hd": "0b34912f"
+     "hd": "0b34912f",
+     "vec": "80f595ed"
     },
     {
      "img": "pages/p101.jpg?v=2c7fa9a4",
@@ -8140,7 +8199,8 @@ const BOOK = {
        "audio": "9.3"
       }
      ],
-     "hd": "0e97699b"
+     "hd": "0e97699b",
+     "vec": "dd65c6b6"
     },
     {
      "img": "pages/p102.jpg?v=ae39c774",
@@ -8152,7 +8212,8 @@ const BOOK = {
        "ex": "u9a16"
       }
      ],
-     "hd": "2f3359a9"
+     "hd": "2f3359a9",
+     "vec": "212f4dc9"
     },
     {
      "img": "pages/p103.jpg?v=3c84d97f",
@@ -8184,22 +8245,26 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "ea3796b6"
+     "hd": "ea3796b6",
+     "vec": "ae9a660c"
     },
     {
      "img": "pages/p104.jpg?v=5430e3f0",
      "label": "p. 104 · Real-world task",
-     "hd": "4ac679dd"
+     "hd": "4ac679dd",
+     "vec": "55664db8"
     },
     {
      "img": "pages/p105.jpg?v=b4631fe3",
      "label": "p. 105 · In a nutshell",
-     "hd": "ed4bcce2"
+     "hd": "ed4bcce2",
+     "vec": "f7095538"
     },
     {
      "img": "pages/p106.jpg?v=63feb422",
      "label": "p. 106 · Review 3 · Game",
-     "hd": "70920341"
+     "hd": "70920341",
+     "vec": "15bda7d7"
     },
     {
      "img": "pages/p107.jpg?v=74ca8cd7",
@@ -8226,17 +8291,20 @@ const BOOK = {
        "ex": "r3a5"
       }
      ],
-     "hd": "0b97bb40"
+     "hd": "0b97bb40",
+     "vec": "862a8be8"
     },
     {
      "img": "pages/p108.jpg?v=1cc03462",
      "label": "p. 108 · Review 3 · Mediation",
-     "hd": "2cf3cd05"
+     "hd": "2cf3cd05",
+     "vec": "61fdcd5b"
     },
     {
      "img": "pages/p109.jpg?v=b6ad43d1",
      "label": "p. 109 · Review 3 · Culture",
-     "hd": "6eb659e5"
+     "hd": "6eb659e5",
+     "vec": "cddc4ad4"
     }
    ],
    "tracks": [
@@ -9130,7 +9198,8 @@ const BOOK = {
        "ex": "u10a1b"
       }
      ],
-     "hd": "ee312d1e"
+     "hd": "ee312d1e",
+     "vec": "f36032cc"
     },
     {
      "img": "pages/p111.jpg?v=983f4e8d",
@@ -9143,7 +9212,8 @@ const BOOK = {
        "lex": "u10L2a"
       }
      ],
-     "hd": "9ac07310"
+     "hd": "9ac07310",
+     "vec": "dcfde2a2"
     },
     {
      "img": "pages/p112.jpg?v=c1a51901",
@@ -9160,7 +9230,8 @@ const BOOK = {
        "ex": "u10a4"
       }
      ],
-     "hd": "8255d83f"
+     "hd": "8255d83f",
+     "vec": "0279cfcc"
     },
     {
      "img": "pages/p113.jpg?v=c17716c0",
@@ -9177,7 +9248,8 @@ const BOOK = {
        "ex": "u10a7"
       }
      ],
-     "hd": "c89ee34c"
+     "hd": "c89ee34c",
+     "vec": "5562344f"
     },
     {
      "img": "pages/p114.jpg?v=0126bd92",
@@ -9199,7 +9271,8 @@ const BOOK = {
        "ex": "u10a11"
       }
      ],
-     "hd": "930219b8"
+     "hd": "930219b8",
+     "vec": "ea329c43"
     },
     {
      "img": "pages/p115.jpg?v=105e48e7",
@@ -9227,7 +9300,8 @@ const BOOK = {
        "audio": "10.3"
       }
      ],
-     "hd": "9d9ec0c2"
+     "hd": "9d9ec0c2",
+     "vec": "1afaef25"
     },
     {
      "img": "pages/p116.jpg?v=249e0ce0",
@@ -9239,7 +9313,8 @@ const BOOK = {
        "ex": "u10a16"
       }
      ],
-     "hd": "0234d5e1"
+     "hd": "0234d5e1",
+     "vec": "35bf101a"
     },
     {
      "img": "pages/p117.jpg?v=375d78b1",
@@ -9271,17 +9346,20 @@ const BOOK = {
        "ex": "u10a22"
       }
      ],
-     "hd": "e2d69051"
+     "hd": "e2d69051",
+     "vec": "06bd50e5"
     },
     {
      "img": "pages/p118.jpg?v=0595a3ea",
      "label": "p. 118 · Real-world task",
-     "hd": "7461d72d"
+     "hd": "7461d72d",
+     "vec": "7f19c2e8"
     },
     {
      "img": "pages/p119.jpg?v=3f202024",
      "label": "p. 119 · In a nutshell",
-     "hd": "87f69506"
+     "hd": "87f69506",
+     "vec": "4c180f72"
     }
    ],
    "tracks": [
@@ -10032,7 +10110,8 @@ const BOOK = {
        "ex": "u11a1b"
       }
      ],
-     "hd": "cd6c676d"
+     "hd": "cd6c676d",
+     "vec": "ffded37b"
     },
     {
      "img": "pages/p121.jpg?v=9c0214e1",
@@ -10045,7 +10124,8 @@ const BOOK = {
        "lex": "u11L2a"
       }
      ],
-     "hd": "4810be6a"
+     "hd": "4810be6a",
+     "vec": "5b33fd00"
     },
     {
      "img": "pages/p122.jpg?v=42984d0f",
@@ -10062,7 +10142,8 @@ const BOOK = {
        "ex": "u11a4"
       }
      ],
-     "hd": "dd81ea56"
+     "hd": "dd81ea56",
+     "vec": "de4a825a"
     },
     {
      "img": "pages/p123.jpg?v=c09a0b4c",
@@ -10079,7 +10160,8 @@ const BOOK = {
        "ex": "u11a7"
       }
      ],
-     "hd": "b3b481ba"
+     "hd": "b3b481ba",
+     "vec": "99898dd8"
     },
     {
      "img": "pages/p124.jpg?v=d8d12067",
@@ -10101,7 +10183,8 @@ const BOOK = {
        "ex": "u11a11"
       }
      ],
-     "hd": "c46fbce4"
+     "hd": "c46fbce4",
+     "vec": "e1992116"
     },
     {
      "img": "pages/p125.jpg?v=ea2c13c1",
@@ -10129,7 +10212,8 @@ const BOOK = {
        "audio": "11.3"
       }
      ],
-     "hd": "00b703ec"
+     "hd": "00b703ec",
+     "vec": "0ea94202"
     },
     {
      "img": "pages/p126.jpg?v=0aa6576e",
@@ -10141,7 +10225,8 @@ const BOOK = {
        "ex": "u11a16"
       }
      ],
-     "hd": "03fab1f5"
+     "hd": "03fab1f5",
+     "vec": "e9a99fcf"
     },
     {
      "img": "pages/p127.jpg?v=bd5fa7f4",
@@ -10173,17 +10258,20 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "4125adc7"
+     "hd": "4125adc7",
+     "vec": "6fbee25d"
     },
     {
      "img": "pages/p128.jpg?v=23bc1d3e",
      "label": "p. 128 · Real-world task",
-     "hd": "0d7b7197"
+     "hd": "0d7b7197",
+     "vec": "821b5839"
     },
     {
      "img": "pages/p129.jpg?v=d76d4045",
      "label": "p. 129 · In a nutshell",
-     "hd": "2a9cbec6"
+     "hd": "2a9cbec6",
+     "vec": "3f6f48c7"
     }
    ],
    "tracks": [
@@ -10917,7 +11005,8 @@ const BOOK = {
        "ex": "u12a1b"
       }
      ],
-     "hd": "27ce03d2"
+     "hd": "27ce03d2",
+     "vec": "3d3059fc"
     },
     {
      "img": "pages/p131.jpg?v=0f0be893",
@@ -10930,7 +11019,8 @@ const BOOK = {
        "lex": "u12L2a"
       }
      ],
-     "hd": "a6975294"
+     "hd": "a6975294",
+     "vec": "f1732778"
     },
     {
      "img": "pages/p132.jpg?v=ac15bb63",
@@ -10947,7 +11037,8 @@ const BOOK = {
        "ex": "u12a4"
       }
      ],
-     "hd": "690d4d69"
+     "hd": "690d4d69",
+     "vec": "3e9cd689"
     },
     {
      "img": "pages/p133.jpg?v=1bf7f7c1",
@@ -10964,7 +11055,8 @@ const BOOK = {
        "ex": "u12a7"
       }
      ],
-     "hd": "a0a1cba1"
+     "hd": "a0a1cba1",
+     "vec": "11b9d7e7"
     },
     {
      "img": "pages/p134.jpg?v=a6514efc",
@@ -10986,7 +11078,8 @@ const BOOK = {
        "ex": "u12a11"
       }
      ],
-     "hd": "33b2b214"
+     "hd": "33b2b214",
+     "vec": "a919e369"
     },
     {
      "img": "pages/p135.jpg?v=82caa0a2",
@@ -11014,7 +11107,8 @@ const BOOK = {
        "audio": "12.3"
       }
      ],
-     "hd": "88b377c8"
+     "hd": "88b377c8",
+     "vec": "abbee9eb"
     },
     {
      "img": "pages/p136.jpg?v=233de0a3",
@@ -11026,7 +11120,8 @@ const BOOK = {
        "ex": "u12a16"
       }
      ],
-     "hd": "ee091010"
+     "hd": "ee091010",
+     "vec": "20428e71"
     },
     {
      "img": "pages/p137.jpg?v=e9746d26",
@@ -11058,22 +11153,26 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "4bf33490"
+     "hd": "4bf33490",
+     "vec": "06b24c6f"
     },
     {
      "img": "pages/p138.jpg?v=1d6554de",
      "label": "p. 138 · Real-world task",
-     "hd": "9768d1fa"
+     "hd": "9768d1fa",
+     "vec": "d881e4df"
     },
     {
      "img": "pages/p139.jpg?v=ec3c824c",
      "label": "p. 139 · In a nutshell",
-     "hd": "fad0bbb5"
+     "hd": "fad0bbb5",
+     "vec": "6b38f0ce"
     },
     {
      "img": "pages/p140.jpg?v=20d61f05",
      "label": "p. 140 · Review 4 · Game",
-     "hd": "1a29be48"
+     "hd": "1a29be48",
+     "vec": "bfc93a03"
     },
     {
      "img": "pages/p141.jpg?v=9e8df660",
@@ -11100,17 +11199,20 @@ const BOOK = {
        "ex": "r4a5"
       }
      ],
-     "hd": "163b07a0"
+     "hd": "163b07a0",
+     "vec": "c32d8f76"
     },
     {
      "img": "pages/p142.jpg?v=d278dcaf",
      "label": "p. 142 · Review 4 · Mediation",
-     "hd": "702c2dbd"
+     "hd": "702c2dbd",
+     "vec": "07bb5e3b"
     },
     {
      "img": "pages/p143.jpg?v=5de54e48",
      "label": "p. 143 · Review 4 · Culture",
-     "hd": "284dd223"
+     "hd": "284dd223",
+     "vec": "6e13ca9d"
     }
    ],
    "tracks": [
@@ -12022,52 +12124,62 @@ const BOOK = {
     {
      "img": "pages/p146.jpg?v=6a73f107",
      "label": "p. 146 · Grammar overview",
-     "hd": "49278aee"
+     "hd": "49278aee",
+     "vec": "9a6c32dc"
     },
     {
      "img": "pages/p147.jpg?v=932163fa",
      "label": "p. 147 · Grammar overview",
-     "hd": "9d298998"
+     "hd": "9d298998",
+     "vec": "b89e0657"
     },
     {
      "img": "pages/p148.jpg?v=46966f6d",
      "label": "p. 148 · Grammar overview",
-     "hd": "dc8b8eac"
+     "hd": "dc8b8eac",
+     "vec": "674f6eb0"
     },
     {
      "img": "pages/p149.jpg?v=f7b53bf6",
      "label": "p. 149 · Grammar overview",
-     "hd": "6aff5c0f"
+     "hd": "6aff5c0f",
+     "vec": "66c983c3"
     },
     {
      "img": "pages/p150.jpg?v=fd9d5634",
      "label": "p. 150 · Grammar overview",
-     "hd": "01709f0c"
+     "hd": "01709f0c",
+     "vec": "4a6e9066"
     },
     {
      "img": "pages/p151.jpg?v=3efc05a1",
      "label": "p. 151 · Wordlist",
-     "hd": "a708e1aa"
+     "hd": "a708e1aa",
+     "vec": "b73dda33"
     },
     {
      "img": "pages/p152.jpg?v=eda93a25",
      "label": "p. 152 · Wordlist",
-     "hd": "ceb1a199"
+     "hd": "ceb1a199",
+     "vec": "84cc229f"
     },
     {
      "img": "pages/p153.jpg?v=e39a0d78",
      "label": "p. 153 · Wordlist",
-     "hd": "d19f76e6"
+     "hd": "d19f76e6",
+     "vec": "6d56b128"
     },
     {
      "img": "pages/p154.jpg?v=eb596916",
      "label": "p. 154 · Wordlist",
-     "hd": "d22d66fc"
+     "hd": "d22d66fc",
+     "vec": "1cd131cb"
     },
     {
      "img": "pages/p155.jpg?v=09a745a8",
      "label": "p. 155 · Wordlist",
-     "hd": "c0e3be71"
+     "hd": "c0e3be71",
+     "vec": "7120dbc2"
     },
     {
      "img": "pages/p156.jpg",
@@ -12084,47 +12196,56 @@ const BOOK = {
     {
      "img": "pages/p159.jpg?v=24ac0e2f",
      "label": "p. 159 · Audioscripts",
-     "hd": "d13dc05c"
+     "hd": "d13dc05c",
+     "vec": "572454c0"
     },
     {
      "img": "pages/p160.jpg?v=9e9ac3b4",
      "label": "p. 160 · Audioscripts",
-     "hd": "6af3afea"
+     "hd": "6af3afea",
+     "vec": "93e84488"
     },
     {
      "img": "pages/p161.jpg?v=4cc875fb",
      "label": "p. 161 · Audioscripts",
-     "hd": "9ffc7406"
+     "hd": "9ffc7406",
+     "vec": "7f07e8b5"
     },
     {
      "img": "pages/p162.jpg?v=5b5e74b6",
      "label": "p. 162 · Audioscripts",
-     "hd": "43e2d752"
+     "hd": "43e2d752",
+     "vec": "75ad4513"
     },
     {
      "img": "pages/p163.jpg?v=4bf73317",
      "label": "p. 163 · Audioscripts",
-     "hd": "71cafc1f"
+     "hd": "71cafc1f",
+     "vec": "a9acb7d3"
     },
     {
      "img": "pages/p164.jpg?v=c6f664c3",
      "label": "p. 164 · Audioscripts",
-     "hd": "2e949a3f"
+     "hd": "2e949a3f",
+     "vec": "17087e77"
     },
     {
      "img": "pages/p165.jpg?v=2bd1ba03",
      "label": "p. 165 · Audioscripts",
-     "hd": "795dac67"
+     "hd": "795dac67",
+     "vec": "ee55b49e"
     },
     {
      "img": "pages/p166.jpg?v=7cba632e",
      "label": "p. 166 · Audioscripts",
-     "hd": "4ef86058"
+     "hd": "4ef86058",
+     "vec": "2b20d1a1"
     },
     {
      "img": "pages/p167.jpg?v=c55173b4",
      "label": "p. 167 · Audioscripts",
-     "hd": "15313e85"
+     "hd": "15313e85",
+     "vec": "7f68f893"
     }
    ],
    "tracks": [],
