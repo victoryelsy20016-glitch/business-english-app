@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v118';
+const VERSION = 'bep-v119';
 const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'teacher.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
 
@@ -17,8 +17,7 @@ async function saveAllPages(){
 }
 
 self.addEventListener('install', e => {
-  // 'reload': fill the copy straight from the server, never from the browser's own http cache
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== PAGES).map(k => caches.delete(k))))
@@ -41,32 +40,12 @@ self.addEventListener('fetch', e => {
     }));
     return;
   }
-  // la app en sí (index.html, los .js, el manifiesto): primero internet, siempre la versión nueva.
-  // Solo si no hay conexión, o el servidor no contesta en 8 s, se abre la copia guardada en el móvil.
-  if (e.request.mode === 'navigate' || /(\/|\.html|\.js|\.webmanifest)$/.test(url.pathname)) {
-    e.respondWith((async () => {
-      const req = new Request(url.href, {cache: 'no-cache', credentials: 'same-origin'});
-      const net = fetch(req).then(async r => {
-        if (r.redirected) r = new Response(await r.blob(), {status: r.status, statusText: r.statusText, headers: r.headers});  // Safari refuses redirected pages from a service worker
-        if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request.mode === 'navigate' ? 'index.html' : e.request, copy)); }
-        return r;
-      });
-      const saved = async () => e.request.mode === 'navigate'   // the newest copy of the app, whatever address opened it
-        ? (await caches.match('index.html', {ignoreSearch: true})) || (await caches.match(e.request, {ignoreSearch: true}))
-        : caches.match(e.request, {ignoreSearch: true});
-      if (self.navigator && navigator.onLine === false) { const c = await saved(); if (c) { net.catch(() => {}); return c; } }
-      try { return await Promise.race([net, new Promise((_, no) => setTimeout(() => no(new Error('slow')), 8000))]); }
-      catch (err) { const c = await saved(); if (c) return c; return net; }
-    })());
-    return;
-  }
-  // resto (iconos, portadas, fotos): la copia del móvil al instante y, por detrás, la nueva desde internet
+  // resto de la app: intenta internet, pero si tarda más de 3 s (ascensor, metro…) usa la copia del móvil
   e.respondWith((async () => {
-    const cached = await caches.match(e.request, {ignoreSearch: !/[?&]v=/.test(url.search)});   // a file with ?v=… must be exactly that version
+    const cached = await caches.match(e.request, {ignoreSearch: true});
     const net = fetch(e.request).then(r => { if (r.ok) { const copy = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); } return r; });
-    if (!cached) return net.catch(async () => (await caches.match(e.request, {ignoreSearch: true})) || Response.error());
-    net.catch(() => {});
-    return cached;
+    if (!cached) return net.catch(() => caches.match('index.html'));
+    return Promise.race([net.catch(() => cached), new Promise(res => setTimeout(() => res(cached), 3000))]);
   })());
 });
 
