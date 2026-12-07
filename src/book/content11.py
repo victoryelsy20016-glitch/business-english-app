@@ -21,7 +21,7 @@ TRACKS = [
   "RAFAEL: Yes, we can see it.\n"
   "LEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand percent in six months.\n"
   "MARINA: Impressive. And costs?\n"
-  "LEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started using temperature trackers.\n"
+  "LEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started tracking every container online.\n"
   "RAFAEL: Leo, can I ask the hard question?\n"
   "LEO: Of course, Rafael.\n"
   "RAFAEL: In May you had the GoMart launch and a big campaign. What happens in the summer, when there's no campaign? Won't sales fall?\n"
