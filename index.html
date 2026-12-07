@@ -731,6 +731,142 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .wst.new{background:rgba(30,168,152,.14);color:#127a6e;border-radius:999px;padding:2px 9px}
 .wst.on{color:#127a6e}.wst.ok{color:#2e8b57}.wst.ok svg{width:14px;height:14px}
 .wcard .wgo{width:32px;height:32px}
+/* ===== Block 1: Practice tiles, vocabulary cards, My progress, certificate ===== */
+.ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ptile{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:12px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(19,34,58,.08),0 6px 16px rgba(19,34,58,.10);min-height:72px;transition:transform .12s ease}
+.ptile:active{transform:scale(.97)}
+.ptile:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pti{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand);color:#fff}
+.pti svg{width:24px;height:24px}
+.pti.fl{background:var(--soft);color:var(--muted)}.pti.fl.lit{background:#fdebd3;color:#d9711c}
+.ptt{flex:1;line-height:1.2}.ptt b{display:block;font-size:15px}.ptt small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.pbadge{position:absolute;top:-6px;right:-6px;background:#d9534f;color:#fff;font-style:normal;font-weight:800;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 6px;box-shadow:0 0 0 2px var(--bg)}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:none;border-radius:999px;background:var(--accent);color:#13223a;font-weight:800;font-size:16px;cursor:pointer;margin:6px 0 4px}
+.bigbtn:active{transform:scale(.98)}
+.pbar{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--teal);border-radius:3px;transition:width .4s ease}
+/* vocabulary view */
+.wsum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 12px}
+.wsum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center}
+.wsum b{display:block;font-size:26px;line-height:1.1;color:var(--brand)}
+:root[data-theme=dark] .wsum b{color:#9cc0ec}
+.wsum span{font-size:13px;color:var(--muted)}
+.wdone{display:flex;align-items:center;gap:12px;background:#e3f4e8;color:#1f6b40;border-radius:14px;padding:14px 16px}
+:root[data-theme=dark] .wdone{background:#183326;color:#8fdcae}
+.wdone svg{width:30px;height:30px;flex:none}.wdone b{display:block}.wdone small{display:block;opacity:.85}
+.wdeck{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.wdh small{display:block;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.wdh b{display:block;font-size:16px;line-height:1.25}
+.wdh>span:not(.pbar){display:block;font-size:13px;color:var(--muted);margin-top:2px}.wdh em{font-style:normal;color:#c0392b;font-weight:700}
+:root[data-theme=dark] .wdh em{color:#ff8a7a}
+.wdb{display:flex;gap:8px;margin-top:12px}
+.wdb button{flex:1;min-height:44px;border-radius:999px;border:none;background:var(--brand);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+:root[data-theme=dark] .wdb button{background:#2a4a74}
+.wdb button.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.wdb button:disabled{background:var(--soft);color:var(--muted);cursor:default}
+.wlist{margin-top:10px;border-top:1px solid var(--line)}
+.wrow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border-bottom:0}
+.wrow>span{flex:1}.wrow b{display:block;font-size:15px}.wrow small{display:block;font-size:13px;color:var(--muted);line-height:1.35}
+.lv{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.lv.l1{background:#fdebd3;color:#a65a10}.lv.l2{background:#dff3ef;color:#14796d}.lv.l3{background:#13223a;color:#f3c27a}
+:root[data-theme=dark] .lv.l1{background:#3a2a17;color:#f3c27a}:root[data-theme=dark] .lv.l2{background:#163a35;color:#6fd6c8}
+.spk{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand);display:grid;place-items:center;cursor:pointer;padding:0}
+:root[data-theme=dark] .spk{color:#9cc0ec}
+.spk svg{width:20px;height:20px}
+.spk.speaking{background:var(--accent);border-color:var(--accent);color:#13223a}
+.spk.big{width:60px;height:60px;margin:18px auto 0}.spk.big svg{width:28px;height:28px}
+.wtip{font-size:13px;color:var(--muted);text-align:center;margin:14px 8px}
+/* study overlay */
+.study{position:fixed;inset:0;z-index:46;background:var(--bg);display:none;flex-direction:column}
+.study.on{display:flex}
+.stin{flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 16px);overflow:auto;overscroll-behavior:contain}
+.sthd{display:flex;align-items:center;gap:10px;min-height:48px}
+.sthd .iconbtn{color:var(--ink);flex:none}
+.sthd span{font-size:14px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.stbar{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.stbar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s ease}
+.fcw{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 0;perspective:1400px;-webkit-perspective:1400px;min-height:300px}
+.fc{position:relative;width:100%;min-height:320px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.fc.flip{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;background:var(--card);border-radius:22px;box-shadow:0 2px 4px rgba(19,34,58,.08),0 14px 34px rgba(19,34,58,.16);padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.fcf{transform:rotateY(0deg)}.fcb{transform:rotateY(180deg)}
+.fcf small,.fcb small{position:absolute;top:16px;left:0;right:0;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.fcf small em{font-style:normal;color:var(--teal)}
+.fcf b{font-size:clamp(24px,7vw,34px);line-height:1.2;color:var(--ink)}
+.fcf i{position:absolute;bottom:16px;left:0;right:0;font-size:13px;color:var(--muted);font-style:normal}
+.fcb b{font-size:22px;line-height:1.2;margin-top:12px}
+.fcb p{margin:10px 0 16px;font-size:17px;color:var(--ink);line-height:1.45}
+.fcex{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);border-radius:14px;padding:10px 12px;width:100%}
+.fcex span{flex:1;font-style:italic;font-size:15px;line-height:1.4}
+.strate{min-height:112px}
+.strate p{margin:0 0 8px;text-align:center;font-size:14px;color:var(--muted);font-weight:600}
+.r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.r3 button{min-height:62px;border-radius:16px;border:none;cursor:pointer;font-size:16px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.r3 button small{font-size:12px;font-weight:600;opacity:.9}
+.r3 .r0{background:#c0392b}.r3 .r1{background:#1f3a5c}.r3 .r2{background:#1ea898}
+:root[data-theme=dark] .r3 .r1{background:#2a4a74}
+.r3 button:active{transform:scale(.96)}
+.stend{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:20px}
+.stend .ic{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#e3f4e8;color:#2e8b57;margin-bottom:6px}
+.stend .ic svg{width:44px;height:44px}
+.stend>b{font-size:26px}.stend>span{color:var(--muted)}
+.stend .stk{display:inline-flex;align-items:center;gap:6px;background:#fdebd3;color:#a65a10;font-weight:800;border-radius:999px;padding:6px 14px;margin:8px 0}
+.stend .stk svg{width:20px;height:20px}
+.stend .bigbtn{max-width:320px;margin-top:16px}
+/* My progress */
+.phero{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:16px;margin:6px 0 12px}
+.pfl{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.6)}
+.pfl svg{width:44px;height:44px}.pfl.lit{color:#f5a542;background:rgba(245,165,66,.18)}
+.pfl b{position:absolute;bottom:-4px;right:-4px;background:#fff;color:#13223a;font-size:14px;min-width:26px;height:26px;border-radius:13px;display:grid;place-items:center;padding:0 6px}
+.pst b{display:block;font-size:20px}.pst small{display:block;opacity:.85;font-size:13px;line-height:1.35}
+.week{grid-column:1/-1;display:flex;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.18)}
+.wd{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:700;opacity:.85}
+.wd i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
+.wd.on i{background:#f5a542;border-color:#f5a542;box-shadow:inset 0 0 0 4px var(--brand)}
+.wd.td i{border-color:#fff}.wd.td{opacity:1}.wd.fut{opacity:.4}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.pstats>*{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;text-decoration:none;color:inherit}
+.pstats b{display:block;font-size:24px;line-height:1.1;color:var(--brand)}
+:root[data-theme=dark] .pstats b{color:#9cc0ec}
+.pstats b small{font-size:14px;color:var(--muted);font-weight:600}
+.pstats span{font-size:12.5px;color:var(--muted)}
+.pblock{background:var(--card);border:2px solid var(--accent);border-radius:16px;padding:14px;margin-bottom:6px}
+.pbh{display:flex;align-items:center;gap:12px}
+.pbi{flex:none;width:46px;height:46px;border-radius:50%;background:#fdebd3;color:#b5761c;display:grid;place-items:center}
+.pbi svg{width:26px;height:26px}
+.pblock.done .pbi{background:var(--accent);color:#13223a}
+.pbh small{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pbh b{display:block;font-size:18px}
+.pblock .pbar i{background:var(--accent)}
+.pblock>p,.cert>p{font-size:14px;color:var(--muted);margin:10px 0 6px}
+.pbu{display:flex;flex-wrap:wrap;gap:6px}
+.pbu span{font-size:12.5px;font-weight:700;background:var(--soft);border-radius:999px;padding:4px 10px;color:var(--muted)}
+.pbu span.ok{background:#e3f4e8;color:#1f6b40}
+.certrow{display:flex;gap:8px}
+.certrow input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.certrow button{border:none;border-radius:999px;background:var(--brand);color:#fff;font-weight:800;padding:0 18px;min-height:44px;cursor:pointer}
+.certrow button:disabled{opacity:.6}
+.certimg{display:block;width:100%;border-radius:8px;margin:12px 0 4px;box-shadow:0 4px 16px rgba(19,34,58,.18)}
+.certnote{display:block;text-align:center;color:var(--muted);font-size:12.5px;margin-top:4px}
+.punit{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.puh{display:flex;gap:12px;align-items:center}
+.puh img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none}
+.puh>span{flex:1}.puh small{display:block;font-size:12px;font-weight:700;color:var(--accent);text-transform:uppercase}
+.puh>span>b{display:block;font-size:15px;line-height:1.25}
+.pum{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.pum .ok{display:inline-flex;align-items:center;gap:4px;font-style:normal;color:#2e8b57;font-weight:700}.pum .ok svg{width:15px;height:15px}
+.pum b.hi{color:#2e8b57}.pum b.lo{color:#c0392b}
+.pcd{font-size:13px;color:var(--muted);margin:10px 0 0}
+.punit details{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.punit summary{cursor:pointer;font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center;color:var(--brand)}
+:root[data-theme=dark] .punit summary{color:#9cc0ec}
+.pleft{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:none;background:var(--soft);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer;font-size:14px;min-height:44px;color:var(--ink)}
+.pleft span{flex:1}.pleft i{font-style:normal;color:var(--muted);font-size:18px}
+.pleft em{font-style:normal;font-weight:800;font-size:13px}.pleft em.lo{color:#c0392b}
+.ud .udc{margin-top:10px;color:var(--ink)}.ud .udc b{display:inline;font-size:inherit}
+.ud button.udl{display:block;margin:8px auto 0;background:none;color:var(--muted);padding:6px 16px}
+@media (prefers-reduced-motion: reduce){.fc{transition:none}}
 </style>
 </head>
 <body>
@@ -773,6 +909,10 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   </section>
 
   <section class="view" id="v-unit"><div id="unitBody"></div></section>
+
+  <section class="view" id="v-words"><div id="wordsBody"></div></section>
+
+  <section class="view" id="v-progress"><div id="progBody"></div></section>
 
   <section class="view" id="v-audio">
     <h1>Audio</h1>
@@ -854,9 +994,10 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   <p class="setnote">The whole book is saved on this device so you can read it without internet.</p>
   <div class="setrow"><span id="offTxt">Checking…<small></small></span><button id="offBtn">Download</button></div>
   <div class="setsec">Reset progress</div>
-  <p class="setnote">Clears completed exercises, the last page you read and the self-assessment for that unit. Notes and drawings on the pages stay.</p>
+  <p class="setnote">Clears completed exercises, scores, vocabulary cards, the last page you read and the self-assessment for that unit. Notes and drawings on the pages stay.</p>
   <div id="setList"></div>
 </div></div>
+<div class="study" id="study" role="dialog" aria-label="Vocabulary cards"><div class="stin" id="stIn"></div></div>
 <div class="exsheet" id="exSheet" role="dialog" aria-label="Interactive exercise"><div class="exin">
   <button class="iconbtn" id="sfxBtn" aria-label="Sounds on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
   <button class="iconbtn" id="exClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -886,6 +1027,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 <audio id="audio" preload="metadata"></audio>
 
 <script src="book.js"></script>
+<script src="words.js"></script>
 <script src="teacher.js"></script>
 <script>
 {
@@ -932,15 +1074,297 @@ function progress(k){
   const c = exCount(k); return c.total ? Math.round(c.done / c.total * 100) : 0;
 }
 function markSeen(k, i){ const p = pk(k); if (!p.seen.includes(i)) { p.seen.push(i); saveProg(); } }
-function markEx(k, id){ const p = pk(k); if (!p.ex.includes(id)) { p.ex.push(id); saveProg(); toast('Exercise completed ✓');
+function markEx(k, id){ logDay(); const p = pk(k); if (!p.ex.includes(id)) { p.ex.push(id); saveProg(); toast('Exercise completed ✓');
   const all = Object.keys(BOOK.units[k].exercises || {});
   if (all.length && all.every(x => p.ex.includes(x))) setTimeout(() => unitDone(k), 2600); } }
 /* simple "unit completed" card – no confetti */
 function unitDone(k){
   const u = BOOK.units[k], n = Object.keys(u.exercises).length;
-  $('unitDone').innerHTML = `<div class="ud"><span class="ic">${CHECK}</span><b>${esc(u.short)} completed!</b><span>You've finished all ${n} interactive exercises in this unit.</span><button data-ud="1">Great!</button></div>`;
+  const cert = BLOCK1.includes(k) && blockDone();
+  $('unitDone').innerHTML = `<div class="ud"><span class="ic">${CHECK}</span><b>${esc(u.short)} completed!</b><span>You've finished all ${n} interactive exercises in this unit.</span>${cert
+    ? `<span class="udc">You've completed <b>Block 1 (Units 1–3)</b>. Your certificate is ready!</span><button data-cergo="1">Get my certificate</button><button class="udl" data-ud="1">Later</button>`
+    : '<button data-ud="1">Great!</button>'}</div>`;
   $('unitDone').classList.add('on');
 }
+/* ===== BLOCK 1 · vocabulary cards with spaced repetition, "My progress" (scores, streak, what's left) and the Units 1–3 certificate ===== */
+const DAY = 864e5;
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dayNum = (d = new Date()) => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2024, 0, 1)) / DAY);
+/* study days: an exercise answered, a card reviewed or a track played counts as a day of study */
+function logDay(){ const d = store.get('days', []), k = dayKey(); if (!d.includes(k)){ d.push(k); store.set('days', d.slice(-800)); } }
+function streaks(){
+  const set = new Set(store.get('days', [])), now = new Date();
+  const back = n => dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n));
+  const start = set.has(back(0)) ? 0 : 1; let cur = 0;
+  while (set.has(back(start + cur))) cur++;
+  const nums = [...set].map(k => { const [y, m, d] = k.split('-').map(Number); return dayNum(new Date(y, m - 1, d)); }).sort((a, b) => a - b);
+  let best = 0, run = 0; nums.forEach((n, i) => { run = i && n === nums[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); });
+  return { cur, best: Math.max(best, cur), today: set.has(back(0)), set, back };
+}
+audio.addEventListener('play', logDay);
+/* scores: best and last result of every exercise (in %) */
+let SCORES = store.get('scores', {});
+function recordScore(id, good, n){
+  if (!id || !n) return; const p = Math.round(good / n * 100), s = SCORES[id] || {};
+  SCORES[id] = { b: Math.max(s.b || 0, p), l: p, t: Date.now() }; store.set('scores', SCORES); logDay();
+}
+const scored = k => Object.keys(BOOK.units[k].exercises || {}).filter(id => BOOK.units[k].exercises[id].type !== 'cando' && SCORES[id]);
+function unitScore(k){ const ids = scored(k); return ids.length ? Math.round(ids.reduce((a, id) => a + SCORES[id].b, 0) / ids.length) : null; }
+const BLOCK1 = [0, 1, 2];
+const blockDone = () => BLOCK1.every(k => BOOK.units[k] && BOOK.units[k].pages.length && progress(k) >= 100);
+function blockScore(){ const ids = BLOCK1.flatMap(scored); return ids.length ? Math.round(ids.reduce((a, id) => a + SCORES[id].b, 0) / ids.length) : null; }
+
+/* ===== vocabulary cards (words.js) · Leitner-style spaced repetition ===== */
+const IV = [0, 1, 2, 4, 8, 16, 32, 64];          // days until the next review for each box
+const NEW_PER_SESSION = 10;
+let SRS = store.get('srs', {});                 // card id → { b: box, due: day number }
+const DECKS = (typeof WORDS !== 'undefined' ? WORDS : []).map(d => ({ unit: d.unit,
+  cards: d.cards.map(c => Object.assign({ id: d.unit + ':' + c.w.toLowerCase(), unit: d.unit }, c)) }));
+const ALLW = DECKS.flatMap(d => d.cards);
+const isNew = c => !SRS[c.id];
+const isDue = c => !!SRS[c.id] && SRS[c.id].due <= dayNum();
+const levelOf = c => { const s = SRS[c.id]; return !s ? 0 : s.b >= 5 ? 3 : s.b >= 3 ? 2 : 1; };
+const LEVELS = ['New', 'Learning', 'Learned', 'Mastered'];
+function deckStats(cards){ return { due: cards.filter(isDue).length, fresh: cards.filter(isNew).length, learned: cards.filter(c => levelOf(c) >= 2).length, total: cards.length }; }
+function buildQueue(unit){
+  const cards = unit ? ALLW.filter(c => c.unit === unit) : ALLW;
+  return cards.filter(isDue).sort((a, b) => SRS[a.id].due - SRS[b.id].due).concat(cards.filter(isNew).slice(0, NEW_PER_SESSION));
+}
+function nextBox(c, r){ const b = SRS[c.id] ? SRS[c.id].b : 0; return r === 0 ? 0 : Math.min(IV.length - 1, Math.max(1, b + r)); }
+const ivLabel = d => d <= 0 ? 'today' : d === 1 ? 'tomorrow' : d < 30 ? 'in ' + d + ' days' : 'in ' + Math.round(d / 30) + ' month' + (d >= 45 ? 's' : '');
+/* pronunciation: the phone's own English voice (British if there is one) */
+let VOICE = null;
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices() || [];
+  VOICE = vs.find(v => /^en[-_]GB/i.test(v.lang) && /Daniel|Kate|Serena|Arthur|Martha|Google UK/i.test(v.name)) || vs.find(v => /^en[-_]GB/i.test(v.lang))
+    || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window){ pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch {} }
+function say(text, btn){
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){ toast('Pronunciation is not available on this device'); return; }
+  try {
+    speechSynthesis.cancel(); if (!audio.paused) audio.pause();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g, '').replace(/…/g, ' ').trim());
+    if (!VOICE) pickVoice(); if (VOICE) u.voice = VOICE; u.lang = VOICE ? VOICE.lang : 'en-GB'; u.rate = .9;
+    document.querySelectorAll('.spk.speaking').forEach(b => b.classList.remove('speaking'));
+    if (btn){ btn.classList.add('speaking'); u.onend = u.onerror = () => btn.classList.remove('speaking'); setTimeout(() => btn.classList.remove('speaking'), 6000); }
+    speechSynthesis.speak(u);
+  } catch { toast('Pronunciation is not available on this device'); }
+}
+const IC_CARDS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/><path d="M11 9h5M11 13h3"/></svg>';
+const IC_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-3.2-2-5.6-3.6-7.3-.4 2-1.4 3.3-2.6 3.8.4-3.4-1.2-6.6-3.8-8.5.3 3-1.3 5.2-2.9 7C4.9 11.3 5 13 5 15c0 4.2 3 7 7 7z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-1.8 1.4-2.8 2.2-4.2.9 1 1.6 1.4 2.4 1.4.9 1.1 1.4 1.9 1.4 2.8 0 1.8-1.3 3.1-3 3.1z"/></svg>';
+const IC_AWARD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.9 7 22l5-3 5 3-1.5-8.1"/><path d="M12 6.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></svg>';
+const IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+
+/* Home: the two Practice tiles above the units */
+function practiceHTML(){
+  if (!ALLW.length) return '';
+  const st = deckStats(ALLW), s = streaks();
+  const wsub = st.due ? `${st.due} to review today` : st.fresh ? `${Math.min(st.fresh, NEW_PER_SESSION)} new words ready` : 'All done for today ✓';
+  const psub = s.cur ? `${s.cur}-day streak${s.today ? ' ✓' : ' · study today!'}` : 'Start your streak today';
+  return `<div class="gsec">Practice</div><div class="ptiles">
+    <a class="ptile tap" href="#words"><span class="pti">${IC_CARDS}</span><span class="ptt"><b>Vocabulary cards</b><small>${esc(wsub)}</small></span>${st.due ? `<em class="pbadge">${st.due}</em>` : ''}</a>
+    <a class="ptile tap" href="#progress"><span class="pti fl${s.today ? ' lit' : ''}">${IC_FLAME}</span><span class="ptt"><b>My progress</b><small>${esc(psub)}</small></span></a></div>`;
+}
+/* Vocabulary view */
+function renderWords(){
+  const st = deckStats(ALLW), n = buildQueue(0).length;
+  $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>
+    <p class="lead">Key words from Block 1. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
+    <div class="wsum"><div><b>${st.due}</b><span>to review</span></div><div><b>${st.fresh}</b><span>new</span></div><div><b>${st.learned}</b><span>learned</span></div></div>
+    ${n ? `<button class="bigbtn" data-study="0">Study now · ${n} card${n > 1 ? 's' : ''}</button>`
+        : `<div class="wdone">${CHECK}<span><b>All done for today</b><small>Come back tomorrow for your next review.</small></span></div>`}
+    <div class="gsec">By unit</div>
+    ${DECKS.map(d => { const u = BOOK.units[d.unit - 1], s = deckStats(d.cards), q = buildQueue(d.unit).length, pc = Math.round(s.learned / s.total * 100);
+      return `<div class="wdeck"><div class="wdh"><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
+        <span>${s.learned} / ${s.total} learned${s.due ? ` · <em>${s.due} to review</em>` : ''}</span><span class="pbar"><i style="width:${pc}%"></i></span></div>
+        <div class="wdb"><button data-study="${d.unit}" ${q ? '' : 'disabled'}>${q ? 'Practise' : 'Done for today ✓'}</button><button class="ghost" data-wlist="${d.unit}" aria-expanded="false">Word list</button></div>
+        <div class="wlist" id="wl${d.unit}" hidden>${d.cards.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
+          <span><b>${esc(c.w)}</b><small>${esc(c.d)}</small></span><i class="lv l${levelOf(c)}">${LEVELS[levelOf(c)]}</i></div>`).join('')}</div></div>`; }).join('')}
+    <p class="wtip">Tip: repeat each word out loud after you hear it. Pronunciation uses your device's English voice.</p>`;
+}
+/* study session */
+let STUDY = null;
+function startStudy(unit){
+  const q = buildQueue(unit); if (!q.length){ toast('Nothing to review right now'); return; }
+  STUDY = { q, i: 0, flip: false, ok: 0, again: 0, unit }; $('study').classList.add('on'); document.body.style.overflow = 'hidden'; renderStudy();
+}
+function closeStudy(){
+  $('study').classList.remove('on'); document.body.style.overflow = ''; try { speechSynthesis.cancel(); } catch {}
+  STUDY = null; if ($('v-words').classList.contains('on')) renderWords(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
+}
+function renderStudy(){
+  const S = STUDY, c = S.q[S.i];
+  const head = `<div class="sthd"><button class="iconbtn" data-stclose="1" aria-label="Close">${IC_X}</button>
+    <div class="stbar"><i style="width:${Math.min(100, S.i / S.q.length * 100)}%"></i></div><span>${Math.min(S.i + 1, S.q.length)} / ${S.q.length}</span></div>`;
+  if (!c){
+    sfx('win'); const s = streaks();
+    $('stIn').innerHTML = head + `<div class="stend"><span class="ic">${CHECK}</span><b>Session complete!</b>
+      <span>${S.ok} card${S.ok === 1 ? '' : 's'} done${S.again ? ` · ${S.again} came back for another try` : ' · all right first time!'}</span>
+      ${s.cur ? `<span class="stk">${IC_FLAME}${s.cur}-day streak</span>` : ''}<button class="bigbtn" data-stclose="1">Finish</button></div>`;
+    return;
+  }
+  const nb = [1, 2].map(r => IV[nextBox(c, r)]);
+  $('stIn').innerHTML = head + `<div class="fcw"><div class="fc${S.flip ? ' flip' : ''}" data-flip="1" role="button" aria-label="Flip the card">
+      <div class="fcf"><small>Unit ${c.unit}${isNew(c) ? ' · <em>New</em>' : ''}</small><b>${esc(c.w)}</b>
+        <button class="spk big" data-say="${esc(c.w)}" aria-label="Listen">${SPK}</button><i>Tap the card to see the meaning</i></div>
+      <div class="fcb"><small>Unit ${c.unit}</small><b>${esc(c.w)}</b><p>${esc(c.d)}</p>
+        <div class="fcex"><button class="spk" data-say="${esc(c.ex)}" aria-label="Listen to the example">${SPK}</button><span>${esc(c.ex)}</span></div></div></div></div>
+    <div class="strate">${S.flip ? `<p>How well did you know it?</p><div class="r3">
+      <button class="r0" data-rate="0"><b>Again</b><small>today</small></button>
+      <button class="r1" data-rate="1"><b>Good</b><small>${ivLabel(nb[0])}</small></button>
+      <button class="r2" data-rate="2"><b>Easy</b><small>${ivLabel(nb[1])}</small></button></div>`
+      : `<button class="bigbtn" data-flip="1">Show meaning</button>`}</div>`;
+  if (!S.flip) say(c.w, $('stIn').querySelector('.fcf .spk'));
+}
+function flipCard(){
+  if (!STUDY || STUDY.flip || !STUDY.q[STUDY.i]) return; STUDY.flip = true;
+  const fc = $('stIn').querySelector('.fc'); fc && fc.classList.add('flip');
+  const S = STUDY, c = S.q[S.i], nb = [1, 2].map(r => IV[nextBox(c, r)]);
+  $('stIn').querySelector('.strate').innerHTML = `<p>How well did you know it?</p><div class="r3">
+      <button class="r0" data-rate="0"><b>Again</b><small>today</small></button>
+      <button class="r1" data-rate="1"><b>Good</b><small>${ivLabel(nb[0])}</small></button>
+      <button class="r2" data-rate="2"><b>Easy</b><small>${ivLabel(nb[1])}</small></button></div>`;
+}
+function rateCard(r){
+  const S = STUDY, c = S && S.q[S.i]; if (!c || !S.flip) return;
+  const b = nextBox(c, r); SRS[c.id] = { b, due: dayNum() + IV[b] }; store.set('srs', SRS); logDay();
+  if (r === 0){ S.again++; S.q.splice(Math.min(S.q.length, S.i + 4), 0, c); } else S.ok++;
+  sfx(r === 0 ? 'bad' : 'ok'); S.i++; S.flip = false; renderStudy();
+}
+document.addEventListener('keydown', e => {
+  if (!STUDY || !$('study').classList.contains('on')) return;
+  if (e.key === 'Escape') closeStudy();
+  else if ((e.key === ' ' || e.key === 'Enter') && !STUDY.flip){ e.preventDefault(); flipCard(); }
+  else if (STUDY.flip && ['1', '2', '3'].includes(e.key)) rateCard(+e.key - 1);
+});
+
+/* ===== My progress ===== */
+function openExFrom(k, id){
+  const go = () => { const ex = BOOK.units[k].exercises[id]; if (!ex) return;
+    const n = unitExList(k).find(o => o.id === id); if (n && n.pi >= 0 && !visible().includes(n.pi)) showPage(n.pi);
+    const ti = ex.audio ? flat.findIndex(t => t.id === ex.audio && t.unit === BOOK.units[k]) : -1;
+    if (ti >= 0) openTrack(ti, id); else openEx(id, k); };
+  if (location.hash === '#unit-' + (k + 1)) go(); else { location.hash = '#unit-' + (k + 1); setTimeout(go, 500); }
+}
+function renderProgress(){
+  const s = streaks(), units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind && BOOK.units[k].pages.length);
+  let done = 0, total = 0; units.forEach(k => { const c = exCount(k); done += c.done; total += c.total; });
+  const all = units.flatMap(scored), avg = all.length ? Math.round(all.reduce((a, id) => a + SCORES[id].b, 0) / all.length) : null;
+  const ws = deckStats(ALLW), now = new Date(), dow = (now.getDay() + 6) % 7;
+  const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const n = dow - i, k = s.back(n);
+    return `<span class="wd${s.set.has(k) ? ' on' : ''}${n === 0 ? ' td' : ''}${n < 0 ? ' fut' : ''}"><i></i>${l}</span>`; }).join('');
+  const bp = Math.round(BLOCK1.reduce((a, k) => a + (BOOK.units[k] ? progress(k) : 0), 0) / BLOCK1.length), bd = blockDone();
+  $('progBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>My progress</h1>
+    <div class="phero"><div class="pfl${s.today ? ' lit' : ''}">${IC_FLAME}<b>${s.cur}</b></div>
+      <div class="pst"><b>${s.cur === 1 ? '1-day streak' : s.cur + '-day streak'}</b>
+        <small>${s.today ? 'You studied today. Great!' : s.cur ? 'Study today to keep your streak going.' : 'Do an exercise, review cards or play a track to start.'}</small>
+        <small>Best streak: ${s.best} day${s.best === 1 ? '' : 's'}</small></div>
+      <div class="week" aria-label="This week">${week}</div></div>
+    <div class="pstats"><div><b>${done}<small> / ${total}</small></b><span>exercises done</span></div>
+      <div><b>${avg == null ? '–' : avg + '<small>%</small>'}</b><span>average score</span></div>
+      <a href="#words"><b>${ws.learned}<small> / ${ws.total}</small></b><span>words learned</span></a></div>
+    <div class="pblock${bd ? ' done' : ''}"><div class="pbh"><span class="pbi">${IC_AWARD}</span><span><small>Block 1 · Units 1–3</small><b>${bd ? 'Completed!' : bp + '% complete'}</b></span></div>
+      <span class="pbar"><i style="width:${bp}%"></i></span>
+      ${bd ? certHTML() : `<p>Finish every exercise in Units 1, 2 and 3 to get your certificate.</p>
+        <div class="pbu">${BLOCK1.filter(k => BOOK.units[k]).map(k => `<span class="${progress(k) >= 100 ? 'ok' : ''}">${progress(k) >= 100 ? '✓ ' : ''}Unit ${k + 1} · ${progress(k)}%</span>`).join('')}</div>`}</div>
+    <div class="gsec">Units</div>
+    ${units.map(k => { const u = BOOK.units[k], c = exCount(k), pr = progress(k), sc = unitScore(k), L = unitExList(k), p = PROG[k] || { ex: [] };
+      const left = L.filter(o => !p.ex.includes(o.id)), low = L.filter(o => SCORES[o.id] && SCORES[o.id].b < 70 && u.exercises[o.id].type !== 'cando');
+      const cd = Object.keys(u.exercises).filter(id => u.exercises[id].type === 'cando').map(id => store.get('cando-' + id, [])).flat().filter(x => x != null);
+      const row = (o, extra) => `<button class="pleft" data-goex="${k}|${esc(o.id)}"><span>${esc(u.exercises[o.id].title)}</span>${extra || ''}<i>›</i></button>`;
+      return `<div class="punit"><div class="puh">${u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">` : ''}<span><small>Unit ${k + 1}</small><b>${esc(u.title)}</b>
+          <span class="pum">${pr >= 100 ? `<em class="ok">${CHECK}Completed</em>` : `${c.done} / ${c.total} exercises`}${sc != null ? ` · Score <b class="${sc >= 80 ? 'hi' : sc < 60 ? 'lo' : ''}">${sc}%</b>` : ''}</span>
+          <span class="pbar"><i style="width:${pr}%"></i></span></span></div>
+        ${cd.length ? `<p class="pcd">Self-assessment: <b>${cd.filter(x => x === 2).length}</b> confidently · <b>${cd.filter(x => x === 1).length}</b> with help · <b>${cd.filter(x => x === 0).length}</b> not yet</p>` : ''}
+        ${left.length ? `<details><summary>What's left · ${left.length}</summary>${left.map(o => row(o)).join('')}</details>` : ''}
+        ${low.length ? `<details><summary>Try again to improve · ${low.length}</summary>${low.map(o => row(o, `<em class="lo">${SCORES[o.id].b}%</em>`)).join('')}</details>` : ''}
+        ${!left.length && !low.length ? '<p class="pcd">Nothing left in this unit. Well done!</p>' : ''}</div>`; }).join('')}`;
+}
+
+/* ===== Certificate (Block 1 · Units 1–3) ===== */
+let CERT = null;
+function certHTML(){
+  return `<div class="cert"><p>Write your name as you want it on your certificate.</p>
+    <div class="certrow"><input id="certName" maxlength="40" value="${esc(store.get('certName', ''))}" placeholder="Your full name" autocomplete="name" autocapitalize="words" aria-label="Your name"><button data-cert="1">Create</button></div>
+    <div id="certOut"></div></div>`;
+}
+const loadImg = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = src; });
+function fitFont(c, text, max, weight, family, width){ let s = max; do { c.font = `${weight} ${s}px ${family}`; s -= 2; } while (c.measureText(text).width > width && s > 12); }
+async function drawCert(name, date){
+  const W = 2000, H = 1414, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const SERIF = 'Georgia, "Times New Roman", serif', SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const NAVY = '#13223a', GOLD = '#d4952e', INK = '#22303f', MUTE = '#66727f';
+  c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#fbf8f1'; c.fillRect(44, 44, W - 88, H - 88);
+  c.strokeStyle = GOLD; c.lineWidth = 6; c.strokeRect(76, 76, W - 152, H - 152); c.lineWidth = 2; c.strokeRect(94, 94, W - 188, H - 188);
+  [[94, 94], [W - 94, 94], [94, H - 94], [W - 94, H - 94]].forEach(([x, y]) => { c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillStyle = GOLD; c.fillRect(-13, -13, 26, 26); c.restore(); });
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  try { const lg = await loadImg('icons/logo-mark.png'); const h = 120, w = h * lg.width / lg.height; c.globalCompositeOperation = 'multiply'; c.drawImage(lg, W / 2 - w / 2, 140, w, h); c.globalCompositeOperation = 'source-over'; } catch {}
+  c.fillStyle = '#1f3a5c'; c.font = `700 28px ${SANS}`; c.fillText('BUSINESS  ENGLISH  IN  PRACTICE  ·  B2', W / 2, 320);
+  c.fillStyle = NAVY; c.font = `700 96px ${SERIF}`; c.fillText('Certificate of Achievement', W / 2, 440);
+  c.strokeStyle = GOLD; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2 - 260, 492); c.lineTo(W / 2 - 22, 492); c.moveTo(W / 2 + 22, 492); c.lineTo(W / 2 + 260, 492); c.stroke();
+  c.save(); c.translate(W / 2, 492); c.rotate(Math.PI / 4); c.fillStyle = GOLD; c.fillRect(-9, -9, 18, 18); c.restore();
+  c.fillStyle = MUTE; c.font = `italic 38px ${SERIF}`; c.fillText('This is to certify that', W / 2, 584);
+  c.fillStyle = NAVY; fitFont(c, name, 112, 'italic 700', SERIF, W - 520); c.fillText(name, W / 2, 712);
+  c.strokeStyle = GOLD; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 520, 752); c.lineTo(W / 2 + 520, 752); c.stroke();
+  c.fillStyle = INK; c.font = `400 40px ${SERIF}`; c.fillText('has successfully completed Block 1 (Units 1–3) of the course', W / 2, 828);
+  const titles = BLOCK1.map(k => BOOK.units[k] ? BOOK.units[k].title : '').join('  ·  ');
+  c.fillStyle = MUTE; fitFont(c, titles, 32, 'italic 400', SERIF, W - 420); c.fillText(titles, W / 2, 884);
+  const n = BLOCK1.reduce((a, k) => a + exCount(k).total, 0), sc = blockScore();
+  c.fillStyle = '#9a6516'; c.font = `700 32px ${SANS}`; c.fillText(`${n} interactive exercises${sc != null ? '  ·  Average score ' + sc + '%' : ''}`, W / 2, 962);
+  // seal
+  const sx = W / 2, sy = 1138;
+  c.fillStyle = GOLD; c.beginPath(); for (let i = 0; i < 48; i++){ const a = i / 48 * Math.PI * 2, r = i % 2 ? 98 : 108; c.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); } c.closePath(); c.fill();
+  c.fillStyle = NAVY; c.beginPath(); c.arc(sx, sy, 86, 0, 7); c.fill();
+  c.strokeStyle = GOLD; c.lineWidth = 3; c.beginPath(); c.arc(sx, sy, 74, 0, 7); c.stroke();
+  c.fillStyle = '#fff'; c.font = `800 54px ${SANS}`; c.fillText('B2', sx, sy + 8); c.fillStyle = GOLD; c.font = `700 19px ${SANS}`; c.fillText('BLOCK 1', sx, sy + 40);
+  // date + author
+  const ds = new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  c.strokeStyle = '#b9c2cc'; c.lineWidth = 2; [[520, 1180], [W - 520, 1180]].forEach(([x, y]) => { c.beginPath(); c.moveTo(x - 230, y); c.lineTo(x + 230, y); c.stroke(); });
+  c.fillStyle = INK; c.font = `400 40px ${SERIF}`; c.fillText(ds, 520, 1160);
+  c.font = `italic 700 46px ${SERIF}`; c.fillText('Victor Boada', W - 520, 1160);
+  c.fillStyle = MUTE; c.font = `600 24px ${SANS}`; c.fillText('DATE', 520, 1220); c.fillText('AUTHOR · BUSINESS ENGLISH IN PRACTICE', W - 520, 1220);
+  const id = (await sha256(name + '|' + date)).slice(0, 8).toUpperCase();
+  c.fillStyle = '#98a2ad'; c.font = `500 22px ${SANS}`; c.fillText('Certificate no. BEP-B1-' + id, W / 2, 1300);
+  return cv;
+}
+async function makeCert(btn){
+  const inp = $('certName'), name = inp.value.trim().replace(/\s+/g, ' ');
+  if (!name){ toast('Please write your name first'); inp.focus(); return; }
+  inp.blur(); store.set('certName', name); btn.disabled = true; btn.textContent = '…';
+  let date = store.get('certDate', null); if (!date){ date = Date.now(); store.set('certDate', date); }
+  try {
+    const cv = await drawCert(name, date), blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    if (CERT) URL.revokeObjectURL(CERT.url);
+    CERT = { blob, url: URL.createObjectURL(blob), file: 'Certificate Block 1 - ' + name.replace(/[^\p{L}\p{N} ]+/gu, '').trim() + '.png' };
+    $('certOut').innerHTML = `<img class="certimg" src="${CERT.url}" alt="Your certificate"><button class="bigbtn" data-certsave="1">Save or share</button>
+      <small class="certnote">On iPhone or iPad: tap <b>Save or share</b>, then <b>Save Image</b> or <b>Print</b>.</small>`;
+    celebrate(); sfx('win');
+  } catch { toast('Sorry, the certificate could not be created'); }
+  btn.disabled = false; btn.textContent = 'Create';
+}
+async function saveCert(){
+  if (!CERT) return;
+  try { const f = new File([CERT.blob], CERT.file, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })){ await navigator.share({ files: [f], title: 'My certificate · Business English in Practice' }); return; }
+  } catch (e){ if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = CERT.url; a.download = CERT.file; document.body.appendChild(a); a.click(); a.remove(); toast('Certificate saved');
+}
+document.addEventListener('click', e => {
+  const sy = e.target.closest('[data-say]'); if (sy){ e.preventDefault(); say(sy.dataset.say, sy); return; }
+  const st = e.target.closest('[data-study]'); if (st){ startStudy(+st.dataset.study); return; }
+  if (e.target.closest('[data-stclose]')){ closeStudy(); return; }
+  const rt = e.target.closest('[data-rate]'); if (rt){ rateCard(+rt.dataset.rate); return; }
+  if (e.target.closest('[data-flip]')){ flipCard(); return; }
+  const wl = e.target.closest('[data-wlist]');
+  if (wl){ const el = $('wl' + wl.dataset.wlist); el.hidden = !el.hidden; wl.textContent = el.hidden ? 'Word list' : 'Hide list'; wl.setAttribute('aria-expanded', !el.hidden); return; }
+  const gx = e.target.closest('[data-goex]'); if (gx){ const [k, id] = gx.dataset.goex.split('|'); openExFrom(+k, id); return; }
+  const cb = e.target.closest('[data-cert]'); if (cb){ makeCert(cb); return; }
+  if (e.target.closest('[data-certsave]')){ saveCert(); return; }
+  if (e.target.closest('[data-cergo]')){ $('unitDone').classList.remove('on'); location.hash = '#progress'; }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'certName'){ e.preventDefault(); const b = document.querySelector('[data-cert]'); b && makeCert(b); } });
 /* confetti + "Congratulations!" for a perfect score */
 function celebrate(){
   const fx = $('fx'), msg = $('congrats');
@@ -1003,7 +1427,7 @@ function renderGrid(){
   const html = `<div class="gsec">Start here</div><div class="wgrid">${wcard(intro)}</div>
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
     <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
-  $('homeGrid').innerHTML = html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
+  $('homeGrid').innerHTML = practiceHTML() + html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
 }
 /* ===== Digital book viewer: real book pages + audio, exercises, pen, highlighter, eraser, notes ===== */
 const PW = 640, PH = Math.round(640 * 1813 / 1281);
@@ -1534,6 +1958,7 @@ function liveScore(box, good, n){
   el.innerHTML = `<b>${good}</b> / ${n} correct`;
 }
 function showResult(box, good, n){
+  if (V.ex && box.id === 'exBody') recordScore(V.ex, good, n);
   box.querySelector('.result')?.remove();
   const pct = good / n, msg = pct === 1 ? 'Perfect!' : pct >= .7 ? 'Well done!' : pct >= .4 ? 'Good try!' : 'Keep practising!';
   if (pct === 1){ sfx('win'); celebrate(); }
@@ -1711,7 +2136,10 @@ function tchShow(){
 }
 function resetUnit(k){
   delete PROG[k]; store.set('page-unit-' + (k + 1), 0);
-  Object.keys(BOOK.units[k].exercises || {}).forEach(id => { try { localStorage.removeItem('cando-' + id); } catch {} });
+  Object.keys(BOOK.units[k].exercises || {}).forEach(id => { try { localStorage.removeItem('cando-' + id); } catch {} delete SCORES[id]; });
+  store.set('scores', SCORES);
+  ALLW.filter(c => c.unit === k + 1).forEach(c => delete SRS[c.id]); store.set('srs', SRS);
+  if (BLOCK1.includes(k)){ try { localStorage.removeItem('certDate'); } catch {} }
 }
 /* every way of opening a track shows the same sheet: track + its interactive exercise(s) */
 function trackExercises(t){
@@ -1920,7 +2348,7 @@ if ('mediaSession' in navigator){
 }
 function route(){
   const v = (location.hash.slice(1) || 'home');
-  let ok = ['home','book','audio','search','saved'].includes(v) ? v : 'home';
+  let ok = ['home','book','audio','search','saved','words','progress'].includes(v) ? v : 'home';
   const m = v.match(/^unit-(\d+)$/);
   if (m && BOOK.units[m[1]-1]) ok = 'unit';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + ok));
@@ -1929,7 +2357,9 @@ function route(){
   if (ok === 'unit' && BOOK.units[m[1]-1].pages.length) openBook(m[1]-1);
   else if (ok === 'unit') $('unitBody').innerHTML = '<a class="back" href="#book" style="padding:16px">‹ All units</a><p class="empty">This unit is coming soon.</p>';
   if (ok === 'home' || ok === 'book') renderGrid();
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok)));
+  if (ok === 'words') renderWords();
+  if (ok === 'progress') renderProgress();
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok === 'words' || ok === 'progress' ? 'home' : ok)));
   window.scrollTo(0,0);
   unitsMenu(false, true); requestAnimationFrame(placeBars);
 }
