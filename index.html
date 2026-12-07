@@ -906,7 +906,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 <div id="intro" class="pre" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
-    <div class="spphoto"><img class="spcov" src="pages/welcome-bg.jpg?v=a739f3e5" alt="Two business professionals in an office"></div>
+    <div class="spphoto"><img class="spcov" src="pages/welcome-bg.jpg?v=a739f3e5" srcset="pages/welcome-bg.jpg?v=a739f3e5 1281w, pages/hd/welcome-bg-2560.webp?v=34a789a7 2560w" sizes="100vw" alt=""Two business professionals in an office"></div>
     <div class="sphead"><img class="sptitle" src="pages/welcome-title.png?v=65ea07de" alt="Business English in Practice"><div class="splogow"><div class="splogo" id="spLogo"><img src="icons/maskable-512.png" alt="Business English"></div></div></div>
     <div class="spfoot">
       <div class="spbar"><i></i><i></i><i></i></div>
@@ -1316,7 +1316,7 @@ function renderProgress(){
       const left = L.filter(o => !p.ex.includes(o.id)), low = L.filter(o => SCORES[o.id] && SCORES[o.id].b < 70 && u.exercises[o.id].type !== 'cando');
       const cd = Object.keys(u.exercises).filter(id => u.exercises[id].type === 'cando').map(id => store.get('cando-' + id, [])).flat().filter(x => x != null);
       const row = (o, extra) => `<button class="pleft" data-goex="${k}|${esc(o.id)}"><span>${esc(u.exercises[o.id].title)}</span>${extra || ''}<i>›</i></button>`;
-      return `<div class="punit"><div class="puh">${u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">` : ''}<span><small>Unit ${k + 1}</small><b>${esc(u.title)}</b>
+      return `<div class="punit"><div class="puh">${u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">` : ''}<span><small>Unit ${k + 1}</small><b>${esc(u.title)}</b>
           <span class="pum">${pr >= 100 ? `<em class="ok">${CHECK}Completed</em>` : `${c.done} / ${c.total} exercises`}${sc != null ? ` · Score <b class="${sc >= 80 ? 'hi' : sc < 60 ? 'lo' : ''}">${sc}%</b>` : ''}</span>
           <span class="pbar"><i style="width:${pr}%"></i></span></span></div>
         ${cd.length ? `<p class="pcd">Self-assessment: <b>${cd.filter(x => x === 2).length}</b> confidently · <b>${cd.filter(x => x === 1).length}</b> with help · <b>${cd.filter(x => x === 0).length}</b> not yet</p>` : ''}
@@ -1485,8 +1485,9 @@ const CAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function wcard(k, wide){
   const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), c = exCount(k), isUnit = !u.kind;
   const st = !ready ? 'soon' : pr >= 100 ? 'done' : c.done > 0 ? 'prog' : 'start';
-  const img = u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy">`
-    : u.kind ? `<img src="${esc(u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg' : BOOK.coverSmall)}" alt="" loading="lazy" style="object-position:50% 10%">`
+  const cov = u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg' : BOOK.coverSmall;
+  const img = u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">`
+    : u.kind ? `<img src="${esc(cov)}"${HD2(cov)} alt="" loading="lazy" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
   const kick = isUnit ? `Unit <b>${k + 1}</b>` : esc(u.kind === 'intro' ? 'Introduction' : u.short);
   const stat = !isUnit ? `<span class="wst new">${u.kind === 'intro' ? 'Read first' : 'Reference'}</span>` : st === 'soon' ? '<span class="wst">Coming soon</span>'
@@ -1530,6 +1531,31 @@ const EXI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 /* book page number from the image name (p008.jpg → 8): even pages sit on the left of a spread */
 const pimg = p => (p.img === 'pages/p001.jpg' && isTeacher()) ? 'pages/tb-cover.jpg' : p.img;   // teachers see the Teacher's Book cover
 const pnum = p => +((String(p.img).match(/p(\d+)\.\w+(?:\?.*)?$/) || [])[1] || 0);
+/* ===== Sharp pages: each page with a source has 3 sizes (1281-px JPG, 1920 and 2560-px WebP). The app takes the
+   smallest one that is still sharp for this screen: its size, its pixel density and the zoom. Phones at normal size keep the JPG. ===== */
+const DPR = () => Math.min(3, window.devicePixelRatio || 1);
+function pageSrc(pg, z = V.zoom){
+  const base = pimg(pg);
+  if (!pg.hd || base !== pg.img) return base;
+  const need = PW * (V.base || 1) * z * DPR();
+  if (need <= 1281 * 1.05) return base;
+  return `pages/hd/p${String(pnum(pg)).padStart(3, '0')}-${need <= 1920 * 1.1 ? 1920 : 2560}.webp?v=${pg.hd}`;
+}
+/* swap the visible pages to the right size once it has downloaded (never a blank page while it loads) */
+function sharpen(){
+  const w = $('pagewrap'); if (!w || !$('v-unit').classList.contains('on')) return;
+  w.querySelectorAll('.page[data-pi] > img').forEach(im => {
+    const pg = BOOK.units[V.k].pages[+im.parentNode.dataset.pi]; if (!pg) return;
+    const r = im.getBoundingClientRect(), seen = r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight;
+    const want = seen ? pageSrc(pg) : pageSrc(pg, 1);   // zoomed into one page of a spread: only that page gets the big copy (memory on older iPads)
+    if (im.getAttribute('src') === want || im.dataset.want === want) return;
+    im.dataset.want = want;
+    const pre = new Image();
+    pre.onload = () => { if (im.isConnected && im.dataset.want === want) im.src = want; };
+    pre.onerror = () => { if (im.dataset.want === want) delete im.dataset.want; };   // offline and not saved yet: keep the page you see
+    pre.src = want;
+  });
+}
 const wantSpread = () => window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
 function spreadOf(i){
   const P = BOOK.units[V.k].pages, n = pnum(P[i]);
@@ -1538,6 +1564,8 @@ function spreadOf(i){
 }
 const visible = () => (V.slots || [V.page]).filter(x => x != null);
 
+const HD2 = s => { const u = BOOK.units.find(x => x.card === s), hd = (u && u.card2) || (s === BOOK.coverSmall ? BOOK.coverSmall2 : s === 'pages/tb-cover-sm.jpg' ? BOOK.tbCoverSmall2 : '');
+  return hd ? ` srcset="${esc(s)} 1x, ${esc(hd)} 2x"` : ''; };
 function openBook(k){
   const start = V.startAt; V.startAt = null;
   if (V.k !== k || !$('pagewrap')) {
@@ -1567,7 +1595,7 @@ function linkedEx(u, pg, h){
 }
 function pageHTML(i){
   const u = BOOK.units[V.k], pg = u.pages[i];
-  return `<div class="page" data-pi="${i}"><img src="${esc(pimg(pg))}" alt="${esc(u.short + ' · ' + pg.label)}" draggable="false">
+  return `<div class="page" data-pi="${i}"><img src="${esc(pageSrc(pg, 1))}" alt=""${esc(u.short + ' · ' + pg.label)}" draggable="false">
     ${(pg.hotspots || []).map(h => h.audio
       ? `<button class="hs aud" style="left:${h.x}%;top:${h.y}%" data-hp="${flat.findIndex(t => t.id === h.audio)}" data-listen="${esc(h.audio)}" data-lex="${esc(linkedEx(u, pg, h))}" aria-label="Listening: track ${esc(h.audio)}">${SPK}</button>`
       : `<button class="hs exb" style="left:${h.x}%;top:${h.y}%" data-ex="${esc(h.ex)}" aria-label="Interactive exercise">${EXI}</button>`).join('')}
@@ -1588,7 +1616,7 @@ function showPage(n, animate){
   $('pgLbl').textContent = (first === last ? (first+1) : (first+1) + '–' + (last+1)) + '/' + P.length + ' · ' + vis.map(i => P[i].label).join(' · ');
   $('pgPrev').disabled = first === 0 && nextUnit(-1) < 0; $('pgNext').disabled = last === P.length - 1 && nextUnit(1) < 0;
   $('fsLbl').textContent = (first === last ? (first+1) : (first+1) + '–' + (last+1)) + ' / ' + P.length; $('fsPrev').disabled = $('pgPrev').disabled; $('fsNext').disabled = $('pgNext').disabled;
-  [first-2, first-1, last+1, last+2].forEach(i => { if (P[i]) { const im = new Image(); im.src = pimg(P[i]); } });
+  [first-2, first-1, last+1, last+2].forEach(i => { if (P[i]) { const im = new Image(); im.src = pageSrc(P[i], 1); } });
   if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = b.ax[1]; V.ty = b.ay[1]; }
   fit(); markPlaying(); window.scrollTo(0, 0);
 }
@@ -1600,7 +1628,7 @@ function curlStart(fwd, top){
   if (target < 0 || target >= P.length || V.zoom > 1) { if (V.zoom <= 1 && nextUnit(fwd ? 1 : -1) >= 0 && !curlStart.edge){ curlStart.edge = true; setTimeout(() => curlStart.edge = false, 600); turn(fwd ? 1 : -1); } return false; }
   const ts = V.spread ? spreadOf(target) : [target];
   const W = PW * V.scale, H = PH * V.scale;
-  const img = (i, mir) => i == null ? '<div class="cimg blank"></div>' : `<img class="cimg${mir ? ' mir' : ''}" src="${esc(pimg(P[i]))}" alt="" draggable="false">`;
+  const img = (i, mir) => i == null ? '<div class="cimg blank"></div>' : `<img class="cimg${mir ? ' mir' : ''}" src="${esc(pageSrc(P[i], 1))}" alt="" draggable="false">`;
   const under = V.spread ? (fwd ? ts[1] : ts[0]) : target, back = V.spread ? (fwd ? ts[0] : ts[1]) : undefined;
   const ov = document.createElement('div'); ov.className = 'curl' + (fwd ? '' : ' rev');
   ov.style.width = (V.spread ? 2 * W : W) + 'px'; ov.style.height = H + 'px';
@@ -1678,6 +1706,11 @@ function applyT(){
   const w = $('pagewrap'); if (!w) return;
   w.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate3d(${V.tx}px,${V.ty}px,0) scale(${V.zoom})`;
   V.scale = V.base * V.zoom;
+  clearTimeout(applyT.h); applyT.h = setTimeout(() => {      // the finger has stopped: redraw sharp, then pick the page size
+    const w2 = $('pagewrap'); if (!w2) return;
+    if (w2.style.transform) w2.style.transform = `translate(${V.tx}px,${V.ty}px) scale(${V.zoom})`;
+    sharpen();
+  }, 160);
   $('zoomOut').classList.toggle('on', V.zoom > 1.01);
 }
 function settle(dur = 220){
@@ -2123,7 +2156,7 @@ function renderLib(){   // rebuilt only when something changed, so the covers ne
   const html = LIBRARY.map(b => {
     const locked = b.code && b.id !== cur && !tUnlocked();
     return `<button class="libitem${b.id === cur ? ' on' : ''}" data-book="${b.id}">
-      <span class="bkc big"><img src="${esc(b.cover)}" alt=""></span>
+      <span class="bkc big"><img src="${esc(b.cover)}"${HD2(b.cover)} alt=""></span>
       <span class="lt"><b>${esc(b.title)}</b><small>${esc(b.ed)}</small>${locked ? '<em class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Teacher code required</em>' : ''}</span>
       ${b.id === cur ? '<span class="libok" aria-label="Open now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>' : ''}
     </button>${locked ? `<div class="libcode"><input id="libCode" placeholder="Teacher code" autocapitalize="characters" autocomplete="off" aria-label="Teacher code"><button id="libGo">Unlock</button><small id="libErr"></small></div>` : ''}`;
@@ -2151,7 +2184,7 @@ function switchBook(id, first){
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
-  if ($('libCur')) $('libCur').src = isTeacher() ? 'pages/tb-cover-sm.jpg' : 'pages/cover-sm.jpg';
+  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg' : 'pages/cover-sm.jpg', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
 const HAS_T = () => typeof TEACH !== 'undefined';
@@ -2507,7 +2540,7 @@ function renderUnits(){
   $('uCount').textContent = ready + ' of ' + units.length + ' units ready';
   $('uGrid').innerHTML = units.map((k, i) => { const u = BOOK.units[k], ok = u.pages.length > 0, on = k === V.k && $('v-unit').classList.contains('on');
     return `<button class="ut${ok ? '' : ' soon'}${on ? ' cur' : ''}" style="--i:${i}" ${ok ? `data-goto="${k}"` : 'aria-disabled="true"'} aria-label="Unit ${k + 1}: ${esc(u.title)}${ok ? '' : ' (coming soon)'}">
-      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}" alt="" loading="lazy" draggable="false">` : `<i>${k + 1}</i>`}<em>Unit ${k + 1}</em>${ok ? '' : LOCK}</span>
+      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy" draggable="false">` : `<i>${k + 1}</i>`}<em>Unit ${k + 1}</em>${ok ? '' : LOCK}</span>
       <small>Unit ${k + 1}${ok ? '' : ' · soon'}</small><b>${esc(u.title)}</b></button>`; }).join('');
 }
 function unitsMenu(open, quiet){
@@ -2703,6 +2736,7 @@ document.addEventListener('click', e => {
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') remSync(); });
 setTimeout(remSync, 4000);
 /* ===== Full screen reading ===== */
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
 function setFS(on){
   document.body.classList.toggle('fs', on);
   $('fsBtn').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
@@ -2747,4 +2781,3 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 </body>
 </html>
-const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
