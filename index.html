@@ -406,7 +406,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .tview .tk svg{width:18px;height:18px}
 .tview h3{margin-top:2px}
 .ttabs{display:flex;gap:6px;margin:10px 0 12px;background:var(--bg);border-radius:12px;padding:4px}
-.ttabs button{flex:1;border:none;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:9px 6px;border-radius:9px;cursor:pointer}
+.ttabs button{flex:1;border:none;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:9px 4px;white-space:nowrap;border-radius:9px;cursor:pointer}
 .ttabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .tans{display:block;margin:0 0 12px auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 .tsec{display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--ink);margin:16px 0 8px}
@@ -871,6 +871,10 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .ud .udc{margin-top:10px;color:var(--ink)}.ud .udc b{display:inline;font-size:inherit}
 .ud button.udl{display:block;margin:8px auto 0;background:none;color:var(--muted);padding:6px 16px}
 @media (prefers-reduced-motion: reduce){.fc{transition:none}}
+.tguide{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;border-radius:14px;background:#fdf1dc;color:#3a2a10;padding:10px 12px;margin:4px 0 14px;cursor:pointer}
+.tguide>svg{width:26px;height:26px;color:#b8741a;flex:none}.tguide span{flex:1}.tguide b{display:block;font-size:15px}.tguide small{display:block;font-size:12.5px;opacity:.8}.tguide i{font-style:normal;font-size:20px;color:#b8741a}
+:root[data-theme=dark] .tguide{background:#3a2a17;color:#f6e3c4}
+.tov ul{margin:6px 0 10px;padding-left:20px}.tov li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -977,6 +981,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
     <li><b>Classroom timers</b><span>Start a timer from any activity. It chimes when time is up.</span></li>
     <li><b>Answers everywhere</b><span>Hide them to project the page, or tap <i>Show answers</i> in any exercise.</span></li>
     <li><b>Unit plan &amp; resources</b><span>Lesson plan, photocopiables and the unit test as sharp PDFs.</span></li>
+    <li><b>App guide</b><span>How the vocabulary cards, My progress and the certificate work, with ideas for class.</span></li>
   </ul>
   <a class="spgo" href="#unit-1" id="twGo">Start with Unit 1</a>
   <button class="twlater" id="twLater">Maybe later</button>
@@ -1173,10 +1178,10 @@ function practiceHTML(){
 /* Vocabulary view */
 function renderWords(){
   const st = deckStats(ALLW), n = buildQueue(0).length;
-  $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>
-    <p class="lead">Key words from Block 1. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
+  $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>${tGuideBtn()}
+    <p class="lead">Key words from every unit. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
     <div class="wsum"><div><b>${st.fresh}</b><span>new</span></div><div><b>${st.due}</b><span>to review</span></div><div class="lg"><b>${st.studied - st.learned}</b><span>learning</span></div><div class="ld"><b>${st.learned}</b><span>learned</span></div></div>
-    <p class="wexp">A word moves from <b>learning</b> to <b>learned</b> when you remember it in 3 reviews on different days.</p>
+    <p class="wexp">A word is <b>learned</b> after 2 correct reviews on different days – about 3 days if you tap <i>Good</i>, 2 if you tap <i>Easy</i>.</p>
     ${n ? `<button class="bigbtn" data-study="0">Study now · ${n} card${n > 1 ? 's' : ''}</button>`
         : `<div class="wdone">${CHECK}<span><b>All done for today</b><small>Come back tomorrow for your next review.</small></span></div>`}
     <div class="gsec">By unit</div>
@@ -1260,7 +1265,7 @@ function renderProgress(){
   const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => { const n = dow - i, k = s.back(n);
     return `<span class="wd${s.set.has(k) ? ' on' : ''}${n === 0 ? ' td' : ''}${n < 0 ? ' fut' : ''}"><i></i>${l}</span>`; }).join('');
   const bp = Math.round(BLOCK1.reduce((a, k) => a + (BOOK.units[k] ? progress(k) : 0), 0) / BLOCK1.length), bd = blockDone();
-  $('progBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>My progress</h1>
+  $('progBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>My progress</h1>${tGuideBtn()}
     <div class="phero"><div class="pfl${s.today ? ' lit' : ''}">${IC_FLAME}<b>${s.cur}</b></div>
       <div class="pst"><b>${s.cur === 1 ? '1-day streak' : s.cur + '-day streak'}</b>
         <small>${s.today ? 'You studied today. Great!' : s.cur ? 'Study today to keep your streak going.' : 'Do an exercise, review cards or play a track to start.'}</small>
@@ -1286,6 +1291,51 @@ function renderProgress(){
         ${low.length ? `<details><summary>Try again to improve · ${low.length}</summary>${low.map(o => row(o, `<em class="lo">${SCORES[o.id].b}%</em>`)).join('')}</details>` : ''}
         ${!left.length && !low.length ? '<p class="pcd">Nothing left in this unit. Well done!</p>' : ''}</div>`; }).join('')}`;
 }
+
+
+/* ===== Teacher's guide to the practice tools (Teacher's notes → App guide, and the gold button on Vocabulary cards / My progress) ===== */
+function appGuideHTML(){
+  const nW = ALLW.length, us = DECKS.map(d => d.unit), units = us.length > 2 ? us[0] + '–' + us[us.length - 1] : us.join(' and ');
+  const row = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  return `<div class="tov"><div class="kicker">App guide · for teachers</div><h2 class="title">Vocabulary cards, My progress and the certificate</h2>
+  <p class="lead">Three tools on the Home screen help students practise between lessons. Everything is saved on the student's own device.</p>
+  <div class="kicker">1 · Vocabulary cards</div>
+  <p><b>${nW} key words and expressions</b> from Units ${units}, about 16 per unit, each with a definition and an example sentence from the unit. Students hear every word and example with the device's own English voice.</p>
+  <p><b>A session</b> = every word that is due for review + up to ${NEW_PER_SESSION} new words. It takes about 5 minutes. Students listen, try to remember the meaning, flip the card and rate themselves:</p>
+  <table class="t"><thead><tr><th>Button</th><th>Meaning</th><th>The word comes back …</th></tr></thead><tbody>
+    ${row('<b>Again</b>', 'I didn\'t know it', 'a few cards later in the same session, then starts again')}
+    ${row('<b>Good</b>', 'I knew it', 'after the next step: 1 day → 2 → 4 → 8 → 16 → 32 → 64 days')}
+    ${row('<b>Easy</b>', 'I knew it at once', 'skips one step (e.g. 2 days instead of 1)')}</tbody></table>
+  <table class="t"><thead><tr><th>Status</th><th>When</th><th></th></tr></thead><tbody>
+    ${row('<b>New</b>', 'not studied yet', '')}
+    ${row('<b>Learning</b>', 'studied at least once', '')}
+    ${row('<b>Learned</b>', 'after 2 correct reviews on different days', 'about 3 days with Good · 2 with Easy')}
+    ${row('<b>Mastered</b>', 'after 4 correct reviews', 'about 2 weeks with Good')}</tbody></table>
+  <div class="tbox st"><b>Example</b><span>Monday: first study, <i>Good</i> → back on Tuesday. Tuesday: <i>Good</i> → back on Thursday. Thursday: <i>Good</i> → <strong>learned</strong>, back the next Monday.</span></div>
+  <p>When there is nothing left to do, the app says <i>All done for today</i>. That is normal: the next reviews appear on the following days.</p>
+  <div class="kicker">In class</div>
+  <ul><li><b>Warm-up (5 min):</b> open <i>Word list</i> for the unit, play a word and ask students for the meaning and an example of their own.</li>
+    <li><b>Homework:</b> one short session every day is better than one long session a week. Ask students to show their <i>learned</i> number at the start of the lesson.</li>
+    <li><b>Pronunciation:</b> students repeat each word after the voice. If the voice is not English: <i>iPhone/iPad Settings → Accessibility → Spoken Content → Voices → English</i>; Android: <i>Settings → Text-to-speech</i>.</li></ul>
+  <div class="kicker">2 · My progress</div>
+  <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
+    <li><b>Average score:</b> the best result of each exercise. Students can repeat an exercise to improve it.</li>
+    <li><b>What's left</b> lists the exercises not done yet; <b>Try again to improve</b> lists those under 70%. Tapping one opens it on its page.</li>
+    <li><b>Self-assessment:</b> the answers to <i>In a nutshell</i> at the end of each unit.</li></ul>
+  <div class="kicker">3 · Certificate · Block 1</div>
+  <p>Unlocked when a student finishes <b>every exercise in Units 1, 2 and 3</b>. The student writes their name and gets an image with the date, the number of exercises, the average score and a certificate number. They can save it, share it or print it from the share menu.</p>
+  <div class="kicker">Good to know</div>
+  <ul><li>Progress stays on the student's device. It is not sent to the teacher, and it is lost if the student deletes the app's data or changes phone.</li>
+    <li><b>Settings → Reset progress</b> clears a unit's exercises, scores and cards.</li>
+    <li>In teacher mode, <i>Show answers</i> counts as a full score, so use a student account to try the tools as a student.</li></ul></div>`;
+}
+function openGuide(){
+  $('exSheet').querySelector('.exin').classList.add('tview'); $('exSheet').querySelector('.exin').classList.remove('hideans');
+  $('exBody').innerHTML = `<div class="tk">${CAPI}Teacher's guide</div><h3>Practice tools</h3>${appGuideHTML()}`;
+  V.ex = null; $('exSheet').classList.add('on'); $('exSheet').querySelector('.exin').scrollTop = 0;
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-tguide]')) openGuide(); });
+const tGuideBtn = () => isTeacher() ? `<button class="tguide" data-tguide="1">${CAPI}<span><b>Teacher's guide</b><small>How these tools work and how to use them in class</small></span><i>›</i></button>` : '';
 
 /* ===== Certificate (Block 1 · Units 1–3) ===== */
 let CERT = null;
@@ -2073,10 +2123,11 @@ function tFabSync(vis){
 const TANS = () => store.get('tAnsHidden', false);
 function openTeach(tab = 'page'){
   const T = tUnit(), u = BOOK.units[V.k], P = u.pages, vis = visible();
-  const tabs = [['page', 'This page'], ['plan', 'Unit plan'], ['res', 'Resources']]
+  const tabs = [['page', 'This page'], ['plan', 'Unit plan'], ['res', 'Resources'], ['app', 'App guide']]
     .map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-ttab="${k}">${l}</button>`).join('');
   let body = '';
-  if (!T) body = `<div class="tsoon">${CAPI}<b>Teacher's notes for ${esc(u.short || 'this part')} are coming soon.</b><span>You can already use <b>Show answers</b> in every exercise of this unit.</span></div>`;
+  if (tab === 'app') body = appGuideHTML();
+  else if (!T) body = `<div class="tsoon">${CAPI}<b>Teacher's notes for ${esc(u.short || 'this part')} are coming soon.</b><span>You can already use <b>Show answers</b> in every exercise of this unit.</span></div>`;
   else if (tab === 'plan') body = `<div class="tov">${T.overview}</div>`;
   else if (tab === 'res') body = `<div class="tres">${T.resources.map(r => `<a href="${esc(r.file)}" target="_blank" rel="noopener"><span class="ri">PDF</span><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>`).join('')}</div>
     <p class="tnote">Print the photocopiables and the test, or show them on the board. They are vector PDFs, so they stay sharp at any size.</p>`;
