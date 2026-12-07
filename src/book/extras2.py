@@ -1,4 +1,4 @@
-"""Back of the book for Units 6–12: grammar overview (pp. 147–150) and audioscripts (pp. 161–167)."""
+"""Back of the book for Units 6–12: grammar overview (pp. 147–150), wordlist for Units 1–12 (pp. 151–155) and audioscripts (pp. 161–167)."""
 from kit import *
 from extras import back_page, as_block, AS_CSS
 import re, extras
@@ -65,3 +65,52 @@ def as_page(num, u, first, content, R):
 PAGES = [(147, p147, 'Grammar overview'), (148, p148, 'Grammar overview'), (149, p149, 'Grammar overview'), (150, p150, 'Grammar overview')]
 for i, (u, first, c, R) in enumerate(UNITS):
     PAGES.append((161 + i, (lambda u=u, first=first, c=c, R=R, n=161 + i: as_page(n, u, first, c, R)), 'Audioscripts'))
+
+# ---- Wordlist (pp. 151–155): every vocabulary card of the app, unit by unit ----
+import json, os, html as _h
+def _words():
+    s = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'words.js'), encoding='utf-8').read()
+    s = s[s.index('const WORDS'):]; s = s[s.index('['):s.rindex(']') + 1]
+    s = re.sub(r'(\{|,)\s*(unit|cards|w|d|ex):', r'\1"\2":', s)
+    return json.loads(s)
+WL_TITLES = {1: 'Professional Introductions & Networking', 2: 'Workplace Communication', 3: 'Company & Roles', 4: 'Meetings',
+             5: 'Telephoning & Virtual Communication', 6: 'Business Travel & Events', 7: 'Customer Service', 8: 'Products & Services',
+             9: 'Marketing & Sales', 10: 'Negotiating', 11: 'Presentations', 12: 'Leadership & Career Development'}
+WL_CSS = '''<style>.wl{columns:2;column-gap:7mm;column-fill:auto;height:252mm}
+.wl h3{font:800 12.4px Montserrat;color:#16223c;border-bottom:1.2px solid #e8a038;padding-bottom:1.1mm;margin:0 0 1.6mm;break-after:avoid;line-height:1.3}
+.wl h3 span{color:#1ea898;margin-right:1.5mm}.wl h3.cont{color:#5b6475;font-weight:700}
+.wl p{font-size:9.7px;line-height:1.36;margin:0 0 1.05mm;padding-left:4.2mm;text-indent:-4.2mm;break-inside:avoid}
+.wl p i{display:inline-block;width:2.6mm;height:2.6mm;border:1px solid #9aa3b2;border-radius:.6mm;margin-right:1.6mm;vertical-align:-.3mm;text-indent:0}
+.wl p b{font-weight:700;color:#16223c}.wl .gap{height:2.6mm}
+.wlnote{font-size:9.6px;color:#5b6475;margin:0 0 2.5mm}</style>'''
+def _cost(c):   # rough height of one entry, in lines of a 85 mm column
+    return 1 + (len(c['w']) + len(c['d']) + 6) // 62
+def _wl_pages():
+    items = []
+    for d in _words():
+        items.append(('h', d['unit'])); items += [('c', d['unit'], c) for c in d['cards']]
+    pages, cur, used, cap = [], [], 0, 2 * 55
+    for it in items:
+        cost = 3 if it[0] == 'h' else _cost(it[2])
+        if used + cost > cap and cur:
+            pages.append(cur); cur, used = [], 0
+            if it[0] == 'c': cur.append(('h', it[1], 'cont')); used += 3
+        cur.append(it); used += cost
+    pages.append(cur); return pages
+def wl_page(num, items, first):
+    out = []
+    for it in items:
+        if it[0] == 'h':
+            cont = len(it) > 2
+            out.append(f'<h3 class="{"cont" if cont else ""}"><span>Unit {it[1]}</span>{_h.escape(WL_TITLES[it[1]])}{" (continued)" if cont else ""}</h3>')
+        else:
+            c = it[2]; out.append(f'<p><i></i><b>{_h.escape(c["w"])}</b> – {_h.escape(c["d"])}</p>')
+    note = ('<p class="wlnote">The key words and expressions of every unit. Tick ✓ the words you know. '
+            'Practise them all with the vocabulary cards in the app: you hear each word, see an example and review it at the right time.</p>') if first else ''
+    st = ' style="height:240mm"' if first else ''
+    return back_page(num, 'W', 'wordlist', 'Wordlist', WL_CSS + note + f'<div class="wl"{st}>{"".join(out)}</div>')
+_WLP = _wl_pages()
+for i, items in enumerate(_WLP):
+    PAGES.append((151 + i, (lambda items=items, n=151 + i, f=(i == 0): wl_page(n, items, f)), 'Wordlist'))
+PAGES.sort(key=lambda x: x[0])
+WL_COUNT = len(_WLP)
