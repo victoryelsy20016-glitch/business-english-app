@@ -1,0 +1,90 @@
+"""Units 1–3 and Review 1: corrections from the book review (A2–A15, T1, T3, P1, P5) applied to the app data.
+The data itself lives in book.js / teacher.js (these units were first built by hand); every fix here is idempotent,
+so integrate13.py can run any number of times."""
+import re
+
+# ---- audio scripts -------------------------------------------------------
+TRACK_FIX = [
+    ('SOFÍA:', 'SARA:'), ('Sofía', 'Sara'),                                                          # A4
+    ("we're planning to launch in Asia next year", "we're planning to launch in Asia later this year"),  # T1
+    ("I'll email you the container numbers tomorrow", "I'll email you the delivery dates tomorrow"),     # A14
+    ("I'm Diego Alves, and I'm in logistics.", "I'm Diego Alves, and I'm the logistics manager."),        # A13
+    ('SUpervisor · recepTIONist → reCEPtionist', 'SUpervisor · reCEPtionist'),                          # A9
+    ('Monday the third of June', 'Monday the second of June'),                                         # A15
+]
+
+def fix_track(t):
+    for a, b in TRACK_FIX:
+        t['script'] = t['script'].replace(a, b)
+    return t
+
+# ---- interactive exercises ----------------------------------------------
+NEWNUM = {  # P1: Connected now comes before Writing (Connected 16–20, Writing 21–23/24)
+    'u1a21': 17, 'u1L22': 18, 'u1a23': 19, 'u1a16': 21,
+    'u2a20': 17, 'u2L21': 18, 'u2a22': 19, 'u2a16': 21,
+    'u3a20': 17, 'u3a21': 18, 'u3a22': 19, 'u3a16': 21}
+SUMMARIES = ['Priya gives a talk at a conference and sells her app to a hospital.', 'A friendly chat in a coffee queue leads to a new business contract.',
+             'Three people discuss the problems of hospital technology in the keynote.']
+
+def fix_ex(E):
+    for k, n in NEWNUM.items():
+        if k in E: E[k]['title'] = re.sub(r'^\d+', str(n), E[k]['title'])
+    if 'u1a1b' in E:                                                                                  # A2
+        E['u1a1b']['items'][2] = {'q': "3. … repeats people's names? ___", 'answer': ['kofi']}
+    if 'u1a9' in E:                                                                                   # A3
+        E['u1a9'].update({'note': 'Choose the best summary of Text 1.1.', 'items': [{'q': 'The best summary is …', 'options': SUMMARIES, 'answer': 1}]})
+    if 'u1a12' in E:                                                                                  # A4
+        for it in E['u1a12']['items']: it['q'] = it['q'].replace('Sofía', 'Sara')
+    if 'u1a21' in E:                                                                                  # A5
+        E['u1a21']['items'][0] = {'q': '1. Where did Hana and Tom meet?', 'options': ['in London', 'at the summit', 'in Seoul'], 'answer': 1}
+    if 'u2a20' in E:                                                                                  # A7, A14
+        E['u2a20']['items'][0] = {'q': '1. Leo thanks Hana for …', 'options': ['staying late', 'sending the link', 'reading his email'], 'answer': 0}
+        E['u2a20']['items'][2]['options'] = ['a link', 'a job', 'the delivery dates']
+    if 'u3a20' in E:                                                                                  # A12
+        E['u3a20']['note'] = 'Number the places in the order they visit them (1–4).'
+        E['u3a20']['items'] = [{'q': 'the marketing area → ___', 'answer': ['1']}, {'q': 'the lab → ___', 'answer': ['2']},
+                               {'q': 'the canteen → ___', 'answer': ['3']}, {'q': 'the warehouse → ___', 'answer': ['4']}]
+    if 'r1a4' in E:                                                                                   # A15
+        E['r1a4']['items'][0]['answer'] = ['monday 2 june', '2 june', 'monday the second of june', '2nd june', 'june 2', 'monday 2nd june', 'monday june 2']
+    return E
+
+# ---- Teacher's notes -----------------------------------------------------
+SWAP = {'1': (14, 15), '2': (24, 25), '3': (34, 35)}    # (Connected now, Writing now)
+TB_FIX = [
+    ('3 Sofia, Mark and Kofi all give tips', '3 Kofi'),
+    ('<b>ANSWERS</b>1 a (Leo)  2 b', '<b>ANSWERS</b>1 b (at the summit)  2 b'),
+    ('launching in Asia next year', 'launching in Asia later this year'),
+    ('b A conversation that opened a door', 'b A friendly chat in a coffee queue leads to a new business contract.'),
+    ('Choose the best title', 'Choose the best summary'),
+    ('Leo is on mute (the red microphone). They will probably talk about recruiting a marketing assistant in Seoul.',
+     'Leo is on mute (the red microphone), so he probably feels a bit embarrassed. They will probably talk about recruiting a marketing assistant in Seoul.'),
+    ('1 b (hear Leo)  2 b (six weeks)  3 a (a link)', '1 a (staying late)  2 b (six weeks)  3 a (a link)'),
+    ('Accept ideas: they are at Verdeo\'s office; Leo is probably welcoming them or showing them around.',
+     'Accept all ideas, e.g. the offices, the factory, the lab, the people; questions about the team, the products and the company culture.'),
+    ('1 reception  2 the marketing area  3 the lab  4 the canteen  5 the warehouse', '1 the marketing area  2 the lab  3 the canteen  4 the warehouse'),
+    ('Date: Monday 3 June', 'Date: Monday 2 June'),
+    ('blue c (overview) · teal d (history) · amber a (products and services) · purple f (people and structure) · red b (current projects) · grey e (values and contact)',
+     'blue c (overview) · teal d (history) · amber a (products and services) · purple f (people and structure: five divisions) · red b (current projects) · grey e (values and contact)'),
+    ('Sofía', 'Sara'),
+]
+
+def fix_teach(T):
+    for u, (conn, wri) in SWAP.items():
+        pg = T[u]['pages']
+        c_old, w_old = str(wri), str(conn)                  # before the swap Writing was on the first page, Connected on the second
+        if 'Episode' in pg[c_old]['title'] and 'Episode' not in pg[w_old]['title']:   # not swapped yet
+            pg[c_old], pg[w_old] = pg[w_old], pg[c_old]
+            ren_c = {str(a): str(b) for a, b in zip(range(19 if u != '1' else 20, 25), range(16, 21))}
+            ren_w = {str(a): str(b) for a, b in zip(range(16, 20), range(21, 25))}
+            for it in pg[str(conn)]['items']:
+                if str(it.get('n')) in ren_c: it['n'] = ren_c[str(it['n'])]
+            for it in pg[str(wri)]['items']:
+                if str(it.get('n')) in ren_w: it['n'] = ren_w[str(it['n'])]
+            T[u]['pages'] = {k: pg[k] for k in sorted(pg, key=int)}
+    import json
+    s = json.dumps(T, ensure_ascii=False)
+    for a, b in TB_FIX:
+        s = s.replace(json.dumps(a, ensure_ascii=False)[1:-1], json.dumps(b, ensure_ascii=False)[1:-1])
+    return json.loads(s)
+
+PAGE_OF = {'1.1': 9, '1.2': 13, '1.3': 13, '1.4': 14, '2.1': 19, '2.2': 23, '2.3': 23, '2.4': 24, '3.1': 29, '3.2': 33, '3.3': 34, 'R1': 39}

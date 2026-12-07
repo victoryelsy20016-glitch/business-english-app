@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image, ImageChops, ImageStat
 import base64, io
 
-MODS = ['unit4', 'unit5', 'unit6', 'unit7', 'unit8', 'unit9', 'unit10', 'unit11', 'unit12', 'extras', 'extras2']
+MODS = ['frontmatter', 'unit1', 'unit2', 'unit3', 'review1', 'back13', 'unit4', 'unit5', 'unit6', 'unit7', 'unit8', 'unit9', 'unit10', 'unit11', 'unit12', 'extras', 'extras2']
 SIZES = [(1920, 2717), (2560, 3623)]                 # same proportions as 1281 x 1813
 OUT = os.path.join(ROOT, 'pages', 'hd'); OUTV = os.path.join(ROOT, 'pages', 'vec'); TMP = tempfile.mkdtemp(prefix='bep-hd-')
 os.makedirs(OUT, exist_ok=True); os.makedirs(OUTV, exist_ok=True)
@@ -32,11 +32,13 @@ def slim_svg(path):
     def rep(m):
         raw = base64.b64decode(m.group(2))
         if len(raw) < 150_000: return m.group(0)
-        im = Image.open(io.BytesIO(raw)).convert('RGB')
+        im = Image.open(io.BytesIO(raw))
+        if im.mode in ('RGBA', 'LA', 'P') and im.convert('RGBA').getextrema()[3][0] < 255: return m.group(0)   # keep real transparency
+        im = im.convert('RGB')
         if max(im.size) > 1800: im.thumbnail((1800, 1800), Image.LANCZOS)
         b = io.BytesIO(); im.save(b, 'JPEG', quality=80, optimize=True, progressive=True)
         return m.group(0) if b.tell() >= len(raw) else 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-    s2 = re.sub(r'data:image/(jpeg);base64,([A-Za-z0-9+/=]+)', rep, s)
+    s2 = re.sub(r'data:image/(jpeg|png);base64,([A-Za-z0-9+/=]+)', rep, s)
     if s2 != s: open(path, 'w').write(s2)
 
 def raster(job):

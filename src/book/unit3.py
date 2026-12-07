@@ -1,0 +1,205 @@
+"""Unit 3 · Company & Roles (pp. 28–37), rebuilt in HTML so the pages stay sharp at any zoom.
+Photos: src/book/img/u3-*.jpg (cut from the original pages with crops13.py)."""
+from ukit import *
+
+UN = Unit(3, 'Company & Roles', 28)
+
+def p28():
+    body = f'''<div class="dark"></div><div class="cbar"></div>
+<div class="optags">describing a company <b>|</b> explaining departments and roles <b>|</b> talking about current projects <b>|</b> giving a company tour <b>|</b> describing processes</div>
+<div class="opbig">3</div>
+<div class="opk">UNIT 3 · COMPANY &amp; ROLES</div>
+<div class="opt">Who does<br>what?</div>
+<div class="frame" style="left:14.8mm;top:60mm;width:180.2mm;height:103.5mm">{photo('u3-hero', 'The bright open-plan office of a food company', '')}</div>
+<div class="wcard" style="left:127mm;top:111.2mm;width:66mm;height:49mm;padding:3mm 3.6mm;font-size:11.4px;line-height:1.5">
+ <div class="wk">Verdeo Snacks · at a glance</div>
+ <div><b>Founded</b> 2018</div><div><b>Head office</b> São Paulo, Brazil</div><div><b>Employees</b> 240</div>
+ <div><b>Products</b> plant-based snack bars and crackers</div><div><b>Sold in</b> 3,000 shops in Brazil</div><div><b>Next step</b> launch in South Korea</div></div>
+<div class="lower">
+{ex(1, 'Look at the photo. Would you like to work here? Why?', 'p', 3, sub='a')}
+{ex(1, 'Read the fact box. Then answer the questions.', 'i', 3, sub='b', hs='u3a1b', body=ol(['How old is the company?', 'How many people work there?', 'What does it make?', 'What is the company planning?'], 'li tight'))}
+{ex(1, 'Tell your partner about a company you know: where it is based, what it does and how many people work there.', 'p', 4, sub='c')}
+</div>'''
+    return UN.P(28, '', body, dark=True)
+
+def p29():
+    def ph(tag, l, t, w, h, slot, name, dept):
+        return (f'<div class="tag" style="left:{l - 2}mm;top:{t - 2.2}mm;z-index:3">{tag}</div>'
+                f'<div class="frame" style="left:{l}mm;top:{t}mm;width:{w}mm;height:{h}mm">{photo(slot, name, "")}<div class="cap"><b>{name}</b> · {dept}</div></div>')
+    body = f'''<div class="dark"></div><div class="cbar"></div>
+{ph('A', 15.4, 26.2, 85.6, 67, 'u3-ana', 'Ana Ribeiro', 'Production')}
+{ph('B', 108, 40.3, 85.4, 67, 'u3-rafael', 'Rafael Costa', 'Finance')}
+{ph('C', 15.4, 100, 85.6, 67.4, 'u3-helena', 'Helena Duarte', 'Human Resources')}
+{ph('D', 108, 114.4, 85.4, 53, 'u3-diego', 'Diego Alves', 'Logistics')}
+<div class="lower">
+{lex(ex(2, 'Four Verdeo employees talk about their jobs. Listen and complete the table.', 'i', 6, sub='a', audio='3.1', body=table(['', 'Usual responsibilities', 'Current project'], [
+    ['A Ana', 'checks the production lines', ''], ['B Rafael', '', ''], ['C Helena', '', 'hiring 20 new people'], ['D Diego', '', '']], 't mt', ['16%', '42%', '42%'])), 'u3L2a')}
+{ex(2, 'Which job would you like? Which would you not like? Why?', 'p', 3, sub='b')}
+</div>'''
+    return UN.P(29, '', body, dark=True)
+
+ORG = '''<div style="font:700 10.4px Montserrat;letter-spacing:.24em;color:#2a6fd6;margin:1mm 0 2mm">VERDEO SNACKS · ORGANIGRAM</div>
+<div style="position:relative;height:56mm;font-size:10.4px;line-height:1.3">
+<div style="position:absolute;left:31mm;top:0;width:24mm;background:#13223a;color:#fff;border-radius:1.4mm;padding:1.2mm;text-align:center"><b style="font-family:Montserrat">Marina Lopes</b><br>CEO</div>
+<div style="position:absolute;left:43mm;top:9.4mm;width:0;height:2.6mm;border-left:1px solid #9aa6b4"></div>
+<div style="position:absolute;left:10.5mm;right:10.5mm;top:12mm;border-top:1px solid #9aa6b4"></div>
+{cols}</div>'''
+
+def org():
+    depts = [('Operations', 'Director', '#2a6fd6', ['Production', 'Logistics', 'Quality']), ('Commercial', 'Director', '#1ea898', ['Sales', 'Marketing<br><i>Leo Martins</i>', 'Customer Service']),
+             ('Finance', 'Director', '#e8a038', ['Accounts', 'IT']), ('HR', 'Manager', '#7a55c7', ['Recruitment', 'Training'])]
+    cols = ''
+    for i, (n, r, c, subs) in enumerate(depts):
+        x = i * 21.6
+        cols += (f'<div style="position:absolute;left:{x + 10.5}mm;top:12mm;height:2mm;border-left:1px solid #9aa6b4"></div>'
+                 f'<div style="position:absolute;left:{x}mm;top:14mm;width:20.4mm;background:{c};color:#fff;border-radius:1.4mm;padding:1mm;text-align:center"><b style="font-family:Montserrat">{n}</b><br>{r}</div>'
+                 + ''.join(f'<div style="position:absolute;left:{x}mm;top:{23.6 + j * 7.6}mm;width:20.4mm;min-height:6.2mm;border:1px solid #cfd6df;border-radius:1.2mm;padding:.8mm;text-align:center;background:#fff">{s}</div>' for j, s in enumerate(subs)))
+    return ORG.replace('{cols}', cols)
+
+def p30():
+    rows = [('Finance', 'deals with budgets, invoices and payments'), ('Human Resources (HR)', 'is responsible for recruitment, training and pay'), ('Sales', 'sells products to customers and shops'),
+            ('Marketing', 'promotes the brand and plans campaigns'), ('Production', 'makes the products'), ('Logistics', 'organises storage, transport and deliveries'),
+            ('Research &amp; Development (R&amp;D)', 'creates and tests new products'), ('IT', 'looks after computers, networks and software'),
+            ('Customer Service', 'answers questions and deals with complaints'), ('Quality', 'checks that products meet the standards')]
+    tr = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in rows)
+    left = [f'<table class="t vt" style="margin-bottom:4mm"><colgroup><col style="width:42%"><col></colgroup><tr><th>Department</th><th>What it does</th></tr>{tr}</table>',
+            ex(3, 'Look at the table. Which department would you contact if …', 'i', 4, hs='u3a3', body=ol(['a customer says a product tastes strange?', "your laptop doesn't work?", 'you want to apply for a job?',
+                                                                                                         "you haven't been paid for an invoice?", "a delivery hasn't arrived?"], 'li tight')),
+            box('cul', 'Business culture · Hierarchy and titles', '<p>In some companies, everyone uses first names and the CEO sits in the open-plan office. In others, titles like <i>Director</i> or <i>Dr</i> are important, and you wait to be invited to use a first name. Is your workplace (or university) flat or hierarchical? How do you show respect to a senior manager?</p>')]
+    right = [org(),
+             ex(4, 'Complete the sentences with the verbs in the box. Use the organigram.', 'i', 5, hs='u3a4', body='<div class="wbox">report to · be in charge of · work closely with · be based in · look after · be responsible for</div>' + ol([
+                 f'Leo {B()} the Commercial Director.', f'The Operations Director {B("l")} production, logistics and quality.', f"The IT team {B()} the company's computers and software.",
+                 f'Marketing {B()} Sales on new campaigns.', f'The head office {B()} São Paulo.', f'The HR Manager {B("l")} recruitment and training.'], 'li tight')),
+             box('str', 'Strategy · Using an organigram', "<p>Before a meeting or a visit, look at the company's organigram (organisation chart). It shows who reports to whom and who makes decisions. Then you know who to ask, who to copy in – and how formal to be.</p>"),
+             ex(5, 'Draw a simple organigram of your company, school or university. Explain it to a partner.', 'ip', 6, body='<div class="model">I work in the … department. I report to … We work closely with …</div>')]
+    body = f'''<style>table.t.vt td{{padding:1.15mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
+<div class="kick">Vocabulary</div><h1>Departments and roles</h1>
+<div class="cols"><div class="col" style="flex:0 0 48%">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
+    return UN.P(30, 'departments and roles', body)
+
+def p31():
+    left = [ex(6, 'Read the sentences from track 3.1. Then answer the questions.', 'ip', 6, hs='u3a6', body=table(['Present Simple', 'Present Continuous'], [
+                ['I <b>manage</b> a team of twelve.', "We<b>'re testing</b> a new line for protein bars."], ['I <b>prepare</b> invoices.', "This month I<b>'m helping</b> with the budget."],
+                ['I usually <b>interview</b> candidates.', "Right now we<b>'re hiring</b> twenty people."], ['I <b>deal with</b> the shipping companies.', "Currently, I<b>'m planning</b> our first exports."]], 't mt vt', ['46%', '54%'])
+                + ol(['Which column describes routines and permanent situations?', 'Which column describes temporary situations and current projects?', 'Find the time expressions. Which tense do they go with?'], 'li tight')),
+            ex(7, 'Choose the correct form.', 'i', 5, hs='u3a7', body=ol(['Diego <b>organises / is organising</b> deliveries to supermarkets every day.', 'This week he <b>meets / is meeting</b> Tom Clarke from Nordhaven Shipping.',
+                'Verdeo <b>makes / is making</b> plant-based snacks.', 'At the moment, the company <b>grows / is growing</b> very fast.', "Leo <b>doesn't usually travel / isn't usually travelling</b> to Asia.",
+                'I <b>know / am knowing</b> the Finance Director quite well.', "Sorry, Helena can't talk now. She <b>interviews / is interviewing</b> a candidate."], 'li tight') + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
+            ex(8, 'Tell your partner about your job or studies: two things you usually do and two things you are doing at the moment.', 'p', 5,
+               body="<div class=\"model\">I usually work from home on Fridays, but this month I'm going to the office every day because …</div>")]
+    right = [box('gr', 'Check the rules', '<p><b>Present Simple</b> for routines, facts and permanent situations.<br><i>She <b>works</b> in HR. We <b>make</b> snacks.</i><br><span class="sm">usually · always · every day · normally · often</span></p><hr>'
+                 "<p><b>Present Continuous</b> (<i>am/is/are + -ing</i>) for things happening now, temporary situations and current projects.<br><i>I<b>'m working</b> on the Asia launch this month.</i><br><span class=\"sm\">now · at the moment · currently · this week/month/year · right now</span></p><hr>"
+                 "<p><b>State verbs</b> are not usually used in the continuous: <i>know, need, want, like, belong, own, depend, mean</i>.<br><i>I <b>need</b> the report.</i> ✗ <i>I'm needing …</i></p>"),
+             box('tip', 'Trends', '<p>Use the Present Continuous to talk about changes that are happening now:<br><i>More and more companies <b>are offering</b> hybrid work.<br>Our sales <b>are growing</b> in the north.</i></p>'),
+             box('tip', 'Common errors at B2', '<div class="errs"><span class="x">I\'m working here since 2020.</span><span class="ok">I\'ve worked here since 2020.</span>'
+                 '<span class="x">She is work in Finance.</span><span class="ok">She works in Finance.</span><span class="x">We are needing more staff.</span><span class="ok">We need more staff.</span>'
+                 '<span class="x">Currently I work on a new project.</span><span class="ok">… I\'m working on …</span></div>')]
+    return '<style>table.t.vt td{padding:1.2mm 2mm}</style>' + UN.two(31, 'talking about current projects', 'Language focus · Grammar', 'Usually or at the moment?', left, right)
+
+def p32():
+    text = UN.reading_text('Text 3.1 · From the Verdeo website', 'From farm to lunchbox: how a Verdeo bar is made', [
+        'Every Verdeo bar starts its life on a small family farm. Our oats, nuts and dried fruit <b>are bought</b> directly from forty farmers in Minas Gerais and Paraná, and they <b>are paid</b> a fair price every season.',
+        'When the ingredients arrive at our factory in São Paulo, they <b>are cleaned</b> and <b>checked</b> in our quality lab. Nothing <b>is used</b> until it has passed the tests. Next, the ingredients <b>are weighed</b> and <b>mixed</b> with natural sweeteners such as dates and honey. We never add sugar or artificial colours.',
+        "The mixture <b>is pressed</b> into bars and baked for twelve minutes at a low temperature. After the bars have cooled, they <b>are cut</b>, <b>packed</b> and <b>labelled</b> by machines – but every batch <b>is tasted</b> by a member of our team before it leaves the factory. 'It's the best part of the job,' says production supervisor Ana Ribeiro.",
+        'Finally, the boxes <b>are stored</b> in our warehouse and <b>delivered</b> to more than 3,000 shops across Brazil. Later this year, some of them will travel even further – to Korea.'], letters=False)
+    steps = ['bars are baked', 'ingredients are bought', 'boxes are delivered', 'bars are packed', 'ingredients are checked', 'mixture is pressed']
+    left = [text.replace('<div class="text">', '<div class="text" style="margin-bottom:4mm">'),
+            ex(9, 'Read the text. Put the steps in the correct order (1–6).', 'i', 4, hs='u3a9', body='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin-top:2.4mm;font-size:12px">'
+               + ''.join(f'<div style="border:1.2px solid #dde3ea;border-radius:1.6mm;padding:1.6mm 2.2mm">{B("s")} {s}</div>' for s in steps) + '</div>')]
+    right = [photo('u3-reading', 'Snack bars on a production line', '', 'round', 'height:37mm;margin-bottom:3.6mm'),
+             ex(10, 'Answer the questions.', 'i', 4, hs='u3a10', body=ol(['Where do the ingredients come from?', 'What happens in the quality lab?', 'What does Verdeo never add?', 'Who tastes the bars?'], 'li tight')),
+             box('gr', 'The passive (present)', '<p><b>am / is / are + past participle</b><br><i>The bars <b>are packed</b> by machines.<br>Nothing <b>is used</b> until it has passed the tests.</i></p><p class="sm">Use the passive when the action or process is more important than who does it. Use <i>by</i> to say who does it.</p>'),
+             ex(11, 'Underline all the passive verbs in the text. Then make sentences about a process you know (e.g. how coffee is made, how a new employee is hired, how an order is processed).', 'ip', 7,
+                body='<div class="model">First, the job is advertised online. Then the CVs are checked by HR …</div>')]
+    return UN.two(32, 'describing processes', 'Reading · Grammar', "How it's made", left, right)
+
+def stress(p):
+    return ''.join(f'<span style="display:inline-block;width:{2.6 if c == "O" else 1.6}mm;height:{2.6 if c == "O" else 1.6}mm;border-radius:50%;background:#fff;margin:0 .35mm;vertical-align:middle"></span>' for c in p)
+
+def p33():
+    ul = table(['', 'Useful expressions'], [
+        ['Welcoming', 'Welcome to … · Let me show you around. · Is this your first visit?'], ['Showing the way', 'This way, please. · Follow me. · On your left / right you can see … · Mind the step!'],
+        ['Explaining', 'This is where we … · This team is responsible for … · The bars are tested here.'], ['Introducing people', "I'd like you to meet … · This is Ana. She's in charge of … · Ana, this is Tom."],
+        ['Asking questions', 'How many people work here? · What exactly does this team do? · Is it always this busy?'], ['Finishing', "That's the end of the tour. · Do you have any questions? · I hope you enjoyed it."]], 't keycol vt', ['24%', '76%'])
+    tour = (f'<div style="font-size:12.6px;line-height:1.75;margin-top:1mm">Welcome to Verdeo! Let me show you (1) {B()}. This (2) {B()}, please. On your (3) {B()} you can see our marketing team. '
+            f'This is (4) {B()} we plan all our campaigns. And I\'d like you to (5) {B()} Rafael. He\'s (6) {B()} the Asia budget. … That\'s the end of the tour. Do you have any (7) {B()}?</div>')
+    left = [ex(12, 'Complete the tour with words from the box.', 'i', 5, hs='u3a12', body='<div class="wbox">around · in charge of · left · meet · questions · way · where</div>' + tour),
+            ex(13, 'Act out the tour with a partner. Student A is the guide, Student B is the visitor and asks two questions.', 'p', 4)]
+    jobs = ['manager', 'director', 'accountant', 'engineer', 'analyst', 'assistant', 'supervisor', 'receptionist']
+    right = [lex(ex(14, 'Word stress in job titles. Listen and mark the stressed syllable.', 'i', 4, audio='3.2', body='<div style="margin-top:2mm">' + ''.join(f'<span class="chip" style="font-size:11.8px;padding:1.2mm 2.6mm">{j}</span>' for j in jobs) + '</div>'), 'u3L14'),
+             lex(ex(15, 'Write the job titles in the correct column. Then listen again and repeat.', 'i', 4, audio='3.2',
+                    body=table([stress(p) for p in ['Ooo', 'oOo', 'ooO', 'Oooo', 'oOoo']], [[''] * 5, [''] * 5], 't mt').replace('<td></td>', '<td style="height:6.4mm"></td>')), 'u3L15'),
+             box('tip', 'Tip', '<p>Words ending in <b>-ee</b> and <b>-eer</b> are stressed on the end: <i>employEE, engiNEER</i>. Words ending in <b>-ion</b> are stressed just before it, and the stress stays there when we add <b>-ist</b>: <i>reCEPtion → reCEPtionist</i>.</p>')]
+    body = f'''<style>table.t.vt td{{padding:1mm 2mm;font-size:11.3px}}table.t.vt th{{padding:1.4mm 2mm}}</style>
+<div class="kick">Functional language · Pronunciation</div><h1>Showing visitors around</h1>
+{box('ul', 'Useful language · A company tour', ul, style='padding-bottom:2mm')}
+<div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
+    return UN.P(33, 'giving a company tour', body)
+
+def p34():
+    left = [ex(16, 'Look at the photo. What do you think Hana and Tom want to see at Verdeo? What questions will they ask?', 'p', 3),
+            ex(17, 'Listen to the episode. Number the places in the order they visit them.', 'i', 4, audio='3.3', hs='u3a20',
+               body=opts([f'{B("s")} the lab', f'{B("s")} the marketing area', f'{B("s")} the canteen', f'{B("s")} the warehouse'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='3.3', hs='u3a21', body=ol(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
+                'New flavours are tested by customers in the lab.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.'], 'li tight'))]
+    right = [ex(19, 'Complete what Leo says. Then check in the audioscript on page 158.', 'i', 4, hs='u3a22', body=ol([f'Let me {B()} you around.', f'This is {B()} the magic happens.',
+                f"They're {B()} on the campaign for Korea at the moment.", f'All our new flavours {B()} here first.', f"I'd like you to {B()} Diego. He's in {B()} of logistics."], 'li tight')),
+             ex(20, 'Discuss. If a visitor came to your workplace or school, where would you take them first? What would you not show them?', 'g', 5),
+             box('tip', 'Next in Connected', '<p>Episode 4: <i>Any other business?</i> – Leo has his first meeting with the CEO about the Asia launch.</p>')]
+    body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 3</span>
+<h1 style="margin-top:3mm">Welcome to Verdeo</h1>
+<div class="intro">Two months later. Hana is in São Paulo to learn about Verdeo before she interviews candidates in Seoul. Tom is there too – he's meeting the logistics team about the first shipment to Busan.</div>
+{photo('u3-connected', 'Leo showing Hana and Tom around the Verdeo office', '', 'round', 'height:58mm;margin-bottom:4.4mm')}
+<div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
+    return UN.P(34, 'Connected · Episode 3', body)
+
+def p35():
+    prof = ('<div class="doc"><div class="dh"><b>About us</b> · nordhaven.example</div><div class="db">'
+            '<p class="m"><span class="hl1">Nordhaven Shipping is a family-owned logistics company based in Rotterdam, the Netherlands.</span></p>'
+            '<p class="m"><span class="hl2">The company was founded in 1962 by Pieter Visser with just two ships.</span></p>'
+            '<p class="m"><span class="hl3">Today, we transport food, machinery and consumer goods to more than 60 countries. Over 200,000 containers are handled by our teams every year.</span></p>'
+            '<p class="m"><span class="hl4">We have 850 employees in 12 offices across Europe and Asia. Our people are organised into five divisions: Sales, Ocean Freight, Customs, Warehousing and Finance.</span></p>'
+            '<p class="m"><span class="hl5">At the moment, we are expanding our services in South Korea and we are investing in electric trucks for our deliveries.</span></p>'
+            '<p class="m" style="margin:0"><span class="hl6">Our values are simple: reliable, transparent and sustainable. Want to know more? Contact us at info@nordhaven.example.</span></p></div></div>')
+    left = [prof, '<div style="height:4mm"></div>',
+            ex(21, 'Match each colour in the profile to its content.', 'i', 4, hs='u3a16', body=opts(['a. products and services', 'd. history', 'b. current projects', 'e. values and contact', 'c. overview: what and where', 'f. people and structure'])),
+            ex(22, 'Find examples of the Present Simple, the Present Continuous and the passive in the profile. Why is each one used?', 'p', 4)]
+    right = [box('ul', 'Useful phrases', '<p><b>Overview</b> … is a (family-owned / international / leading) … company based in …<br><b>History</b> The company was founded in … by …<br><b>Products</b> We make / provide / offer … · Our products are sold in …<br>'
+                 '<b>People</b> We have … employees in … offices. · Our team is organised into …<br><b>Now</b> At the moment, we are … · We are currently expanding into …<br><b>Values</b> Our values are … · We believe in …</p>'),
+             box('str', 'Strategy · Write for your reader', '<p>Customers want to know what you offer. Future employees want to know about your people and values. Partners want facts and figures. Decide who your main reader is before you start.</p>'),
+             ex(23, 'Write a company profile (100–130 words) for your company, a company you know or an invented start-up. Use the six parts of the model.', 'i', 15, body='<div class="lines"><div></div><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(35, 'writing a company profile', 'Writing', 'A company profile', left, right,
+                  intro="An 'About us' page or a LinkedIn company profile tells customers, partners and future employees who you are – in a few clear sentences.")
+
+def p36():
+    st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Plan', '8 min'), ('Prepare', '7 min'), ('Give the tour', '10 min'), ('Feedback', '5 min')]))
+    left = [ex(24, 'Plan. In small groups, decide on your company: name, products, size, location. Draw an organigram with four departments.', 'g', 8),
+            ex(25, 'Prepare. Choose four stops for your tour. For each stop, note what the team does, one current project and – for one stop – a process.', 'g', 7,
+               body=table(['Stop', 'What they do', 'Current project'], [[str(i), '', ''] for i in range(1, 5)], 't mt', ['16%', '42%', '42%']).replace('<td></td>', '<td style="height:6.4mm"></td>'))]
+    right = [ex(26, 'Give the tour. Walk around the classroom with another group. They are the visitors and must ask at least three questions.', 'g', 10),
+             ex(27, 'Feedback. Visitors give each guide stars for each point.', 'g', 5, body=stars(['Clear route and structure (welcome → stops → questions)', 'Departments and roles explained clearly',
+                                                                                                  'Present Simple and Continuous used correctly', 'At least one process described with the passive', 'Friendly, confident and easy to follow']))]
+    body = f'''<div class="kick amber">Real-world task</div><h1>Welcome to our company!</h1>
+{photo('u3-task', 'A team planning around a glass wall with sticky notes', '', 'round', 'height:33mm')}
+<div class="scen" style="margin-top:3mm"><b>Scenario</b> A group of international partners is visiting your company (real or invented) next week. <b>Your mission:</b> design a 3-minute tour, explain who does what and describe one process – then give the tour to another group.</div>
+<div class="steps">{st}</div>
+<div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
+    return UN.P(36, 'real-world task', body)
+
+def p37():
+    h = UN.nutshell(37, [
+        ('Describing a company', '… is based in … · was founded in … · makes / provides / offers … · has … employees'),
+        ('Departments and roles', "I work in … · I report to … · She's in charge of … · He's responsible for … · We work closely with …"),
+        ('Current projects', "At the moment we're … · This month I'm working on … · Currently, we're …"),
+        ('A company tour', "Let me show you around. · This way, please. · This is where we … · I'd like you to meet …"),
+        ('Processes', "First, … are bought. · Next, they're checked. · After that, … · Finally, they're delivered.")],
+        'Present Simple · Present Continuous · Passive', [['routine', 'I <b>prepare</b> invoices every week.'], ['now / temporary', "I<b>'m working</b> on the budget this month."],
+                                                          ['process', 'The bars <b>are packed</b> by machines.']],
+        'State verbs (<i>know, need, want</i>) → Present Simple · passive = <i>am/is/are</i> + past participle',
+        'Interactive exercises for this unit: departments, Present Simple or Continuous, the passive and Episode 3.',
+        ['describe a company: what it does, where it is based and how big it is.', 'explain departments, roles and who reports to whom.', 'talk about routines and current projects.',
+         'describe a process using the passive.', 'show visitors around and introduce colleagues.', 'write a short company profile.'])
+    return h.replace('<table class="t cando">', '<table class="t cando" data-ex="u3can">')
+
+PAGES = [(28, p28, 'Opener'), (29, p29, 'Opener'), (30, p30, 'Vocabulary'), (31, p31, 'Grammar'), (32, p32, 'Reading'), (33, p33, 'Functional language'),
+         (34, p34, 'Connected · Ep. 3'), (35, p35, 'Writing'), (36, p36, 'Real-world task'), (37, p37, 'In a nutshell')]

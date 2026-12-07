@@ -17,161 +17,181 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p008.jpg",
+     "img": "pages/p008.jpg?v=35e17a4a",
      "label": "p. 8 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 66.7,
+       "y": 66.1,
        "ex": "u1a1b"
       }
-     ]
+     ],
+     "hd": "bd34153f",
+     "vec": "a2a5e53d"
     },
     {
-     "img": "pages/p009.jpg",
+     "img": "pages/p009.jpg?v=9cea92ea",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 63.6,
+       "y": 63.2,
        "audio": "1.1",
        "lex": "u1L2a"
       }
-     ]
+     ],
+     "hd": "0537759d",
+     "vec": "29e4dbe5"
     },
     {
-     "img": "pages/p010.jpg",
+     "img": "pages/p010.jpg?v=162b9cb6",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 46.6,
+       "y": 46.3,
        "ex": "u1a3"
       },
       {
        "x": 96.4,
-       "y": 46.6,
+       "y": 46.3,
        "ex": "u1a4"
       }
-     ]
+     ],
+     "hd": "9b273ea7",
+     "vec": "d066416a"
     },
     {
-     "img": "pages/p011.jpg",
+     "img": "pages/p011.jpg?v=2be0b2ac",
      "label": "p. 11 · Grammar",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 51,
-       "ex": "u1a7"
+       "y": 13.4,
+       "ex": "u1a6"
       },
       {
        "x": 3.6,
-       "y": 14.7,
-       "ex": "u1a6"
+       "y": 51,
+       "ex": "u1a7"
       }
-     ]
+     ],
+     "hd": "eacc8d8a",
+     "vec": "6b569031"
     },
     {
-     "img": "pages/p012.jpg",
+     "img": "pages/p012.jpg?v=86d1ddce",
      "label": "p. 12 · Reading",
      "hotspots": [
       {
        "x": 96.4,
-       "y": 27.9,
+       "y": 27.8,
        "ex": "u1a9"
       },
       {
        "x": 96.4,
-       "y": 38.7,
+       "y": 43.2,
        "ex": "u1a10"
       },
       {
        "x": 96.4,
-       "y": 54.5,
+       "y": 62.2,
        "ex": "u1a11"
       }
-     ]
+     ],
+     "hd": "df6b0a4e",
+     "vec": "0db36e73"
     },
     {
-     "img": "pages/p013.jpg",
+     "img": "pages/p013.jpg?v=33d978b7",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 41.1,
+       "y": 42.9,
        "audio": "1.2"
       },
       {
        "x": 3.6,
-       "y": 45.7,
+       "y": 47.5,
        "ex": "u1a12"
       },
       {
        "x": 96.4,
-       "y": 41.1,
+       "y": 42.9,
        "audio": "1.3",
        "lex": "u1L14"
       },
       {
        "x": 96.4,
-       "y": 55.3,
+       "y": 60.4,
        "audio": "1.3",
        "lex": "u1L15"
       }
-     ]
+     ],
+     "hd": "af31bce9",
+     "vec": "e1a1598f"
     },
     {
-     "img": "pages/p014.jpg",
-     "label": "p. 14 · Writing",
+     "img": "pages/p014.jpg?v=db59a485",
+     "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 45.2,
-       "ex": "u1a16"
-      }
-     ]
-    },
-    {
-     "img": "pages/p015.jpg",
-     "label": "p. 15 · Connected · Episode 1",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 47.1,
+       "y": 48.7,
        "audio": "1.4"
       },
       {
        "x": 3.6,
-       "y": 51.7,
+       "y": 53.3,
        "ex": "u1a21"
       },
       {
        "x": 3.6,
-       "y": 65.6,
+       "y": 69.1,
        "audio": "1.4",
        "lex": "u1L22"
       },
       {
        "x": 96.4,
-       "y": 42,
+       "y": 42.7,
        "ex": "u1a23"
       }
-     ]
+     ],
+     "hd": "3245ac4d",
+     "vec": "8c0b4028"
     },
     {
-     "img": "pages/p016.jpg",
-     "label": "p. 16 · Real-world task"
+     "img": "pages/p015.jpg?v=d318e719",
+     "label": "p. 15 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 51.2,
+       "ex": "u1a16"
+      }
+     ],
+     "hd": "6654b9d9",
+     "vec": "c3c3185b"
     },
     {
-     "img": "pages/p017.jpg",
+     "img": "pages/p016.jpg?v=824d69f5",
+     "label": "p. 16 · Real-world task",
+     "hd": "f5bd0c6b",
+     "vec": "56e50215"
+    },
+    {
+     "img": "pages/p017.jpg?v=a5129d02",
      "label": "p. 17 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 47.9,
+       "y": 60,
        "ex": "u1can"
       }
-     ]
+     ],
+     "hd": "65fa1cc1",
+     "vec": "d1d4722c"
     }
    ],
    "tracks": [
@@ -185,7 +205,7 @@ const BOOK = {
      "id": "1.2",
      "title": "At the coffee break",
      "src": "",
-     "script": "SOFÍA: Excuse me, I don't think we've met. Is this seat free?\nAHMED: Yes, of course. Please, sit down.\nSOFÍA: Thanks. I'm Sofía, by the way.\nAHMED: Nice to meet you, Sofía. I'm Ahmed. So, what do you do?\nSOFÍA: I'm an accountant for a hotel chain in Madrid.\nAHMED: That sounds great! I've always wanted to work in tourism.\nSOFÍA: Really? What about you?\nAHMED: I'm in IT. I look after the network for a university. … Oh, the next session is starting. It's been a pleasure meeting you.\nSOFÍA: You too. Let's keep in touch."
+     "script": "SARA: Excuse me, I don't think we've met. Is this seat free?\nAHMED: Yes, of course. Please, sit down.\nSARA: Thanks. I'm Sara, by the way.\nAHMED: Nice to meet you, Sara. I'm Ahmed. So, what do you do?\nSARA: I'm an accountant for a hotel chain in Madrid.\nAHMED: That sounds great! I've always wanted to work in tourism.\nSARA: Really? What about you?\nAHMED: I'm in IT. I look after the network for a university. … Oh, the next session is starting. It's been a pleasure meeting you.\nSARA: You too. Let's keep in touch."
     },
     {
      "id": "1.3",
@@ -197,7 +217,7 @@ const BOOK = {
      "id": "1.4",
      "title": "Connected · Ep. 1: Do you mind if I join you?",
      "src": "",
-     "script": "LEO: Hi, do you mind if I join you? I don't know anyone here yet.\nHANA: Of course not, please do. I'm Hana, by the way. Hana Kim.\nLEO: Nice to meet you, Hana. I'm Leo Martins.\nHANA: And this is Tom. We met about five minutes ago, so we're old friends now.\nTOM: [laughs] Hi, Leo. Good to meet you.\nLEO: You too. So, what brings you both to the summit?\nTOM: Well, I work in finance for a shipping company in Rotterdam. We're looking for ways to make our international payments faster, so I'm here for the fintech sessions.\nLEO: Oh, really? That's interesting. How long have you been with them?\nTOM: About four years now. Before that, I worked for a bank in London, but I wanted something more international.\nHANA: That's quite a change! I'm in HR. I'm a talent consultant – I help tech companies in Seoul to recruit people from abroad.\nLEO: That must be challenging. What's the hardest part?\nHANA: Honestly? Communication. Candidates often have excellent technical skills, but they sometimes find it hard to explain what they do in a simple way. What about you, Leo?\nLEO: I'm a marketing manager for a food-tech start-up in São Paulo. We make plant-based snacks, and we're planning to launch in Asia next year.\nTOM: Plant-based snacks? So you're the reason the coffee break was so healthy this morning!\nLEO: [laughs] I wish! But yes, that's the idea. Actually, Hana, I'd love to hear more about recruiting in Korea. We'll need a local team soon.\nHANA: Sure. Have you got a card? Or we could connect online.\nLEO: Here's my card. My email's on the back.\nHANA: Great. I'll send you a message next week, then.\nTOM: Sorry to interrupt, but I think the next session is starting.\nLEO: Oh, so it is. Well, it's been really nice talking to you both.\nTOM: Likewise. Enjoy the rest of the summit.\nHANA: See you at the dinner, maybe!"
+     "script": "LEO: Hi, do you mind if I join you? I don't know anyone here yet.\nHANA: Of course not, please do. I'm Hana, by the way. Hana Kim.\nLEO: Nice to meet you, Hana. I'm Leo Martins.\nHANA: And this is Tom. We met about five minutes ago, so we're old friends now.\nTOM: [laughs] Hi, Leo. Good to meet you.\nLEO: You too. So, what brings you both to the summit?\nTOM: Well, I work in finance for a shipping company in Rotterdam. We're looking for ways to make our international payments faster, so I'm here for the fintech sessions.\nLEO: Oh, really? That's interesting. How long have you been with them?\nTOM: About four years now. Before that, I worked for a bank in London, but I wanted something more international.\nHANA: That's quite a change! I'm in HR. I'm a talent consultant – I help tech companies in Seoul to recruit people from abroad.\nLEO: That must be challenging. What's the hardest part?\nHANA: Honestly? Communication. Candidates often have excellent technical skills, but they sometimes find it hard to explain what they do in a simple way. What about you, Leo?\nLEO: I'm a marketing manager for a food-tech start-up in São Paulo. We make plant-based snacks, and we're planning to launch in Asia later this year.\nTOM: Plant-based snacks? So you're the reason the coffee break was so healthy this morning!\nLEO: [laughs] I wish! But yes, that's the idea. Actually, Hana, I'd love to hear more about recruiting in Korea. We'll need a local team soon.\nHANA: Sure. Have you got a card? Or we could connect online.\nLEO: Here's my card. My email's on the back.\nHANA: Great. I'll send you a message next week, then.\nTOM: Sorry to interrupt, but I think the next session is starting.\nLEO: Oh, so it is. Well, it's been really nice talking to you both.\nTOM: Likewise. Enjoy the rest of the summit.\nHANA: See you at the dinner, maybe!"
     }
    ],
    "exercises": {
@@ -219,10 +239,8 @@ const BOOK = {
        ]
       },
       {
-       "q": "3. … gives advice about networking? ___",
+       "q": "3. … repeats people's names? ___",
        "answer": [
-        "sofia",
-        "mark",
         "kofi"
        ]
       },
@@ -399,15 +417,15 @@ const BOOK = {
     },
     "u1a9": {
      "title": "9 · Reading for gist",
-     "note": "Choose the best title for Text 1.1.",
+     "note": "Choose the best summary of Text 1.1.",
      "type": "quiz",
      "items": [
       {
-       "q": "The best title is …",
+       "q": "The best summary is …",
        "options": [
-        "How to sell at a conference",
-        "A conversation that opened a door",
-        "Problems with hospital technology"
+        "Priya gives a talk at a conference and sells her app to a hospital.",
+        "A friendly chat in a coffee queue leads to a new business contract.",
+        "Three people discuss the problems of hospital technology in the keynote."
        ],
        "answer": 1
       }
@@ -426,13 +444,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "S: Thanks. I'm Sofía, ___.",
+       "q": "S: Thanks. I'm Sara, ___.",
        "answer": [
         "by the way"
        ]
       },
       {
-       "q": "A: Nice to meet you, Sofía. I'm Ahmed. So, ___?",
+       "q": "A: Nice to meet you, Sara. I'm Ahmed. So, ___?",
        "answer": [
         "what do you do"
        ]
@@ -460,18 +478,18 @@ const BOOK = {
      "audio": "1.2"
     },
     "u1a21": {
-     "title": "21 · Episode 1: the big picture",
+     "title": "17 · Episode 1: the big picture",
      "note": "Listen and choose the correct answer.",
      "type": "quiz",
      "items": [
       {
-       "q": "1. Who joins the conversation?",
+       "q": "1. Where did Hana and Tom meet?",
        "options": [
-        "Leo",
-        "Hana",
-        "Tom"
+        "in London",
+        "at the summit",
+        "in Seoul"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "2. How well do Hana and Tom know each other?",
@@ -646,7 +664,7 @@ const BOOK = {
      ]
     },
     "u1L22": {
-     "title": "22 · Leo, Hana and Tom",
+     "title": "18 · Leo, Hana and Tom",
      "note": "Listen again and choose the correct answer.",
      "type": "quiz",
      "audio": "1.4",
@@ -846,7 +864,7 @@ const BOOK = {
      ]
     },
     "u1a16": {
-     "title": "16 · Marta's profile",
+     "title": "21 · Marta's profile",
      "note": "What is the purpose of each part?",
      "type": "quiz",
      "items": [
@@ -925,7 +943,7 @@ const BOOK = {
      ]
     },
     "u1a23": {
-     "title": "23 · Which expressions do they use?",
+     "title": "19 · Which expressions do they use?",
      "note": "Did the speakers in Episode 1 use these expressions?",
      "type": "quiz",
      "audio": "1.4",
@@ -1031,7 +1049,7 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg",
+     "img": "pages/p018.jpg?v=a2fe9c48",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
@@ -1039,148 +1057,168 @@ const BOOK = {
        "y": 67.7,
        "ex": "u2a1b"
       }
-     ]
+     ],
+     "hd": "005d6c4b",
+     "vec": "e605d8b9"
     },
     {
-     "img": "pages/p019.jpg",
+     "img": "pages/p019.jpg?v=3acd62b5",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 63.6,
+       "y": 63.2,
        "audio": "2.1",
        "lex": "u2L2a"
       }
-     ]
+     ],
+     "hd": "b06bc5da",
+     "vec": "73a4d40f"
     },
     {
-     "img": "pages/p020.jpg",
+     "img": "pages/p020.jpg?v=31618679",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 46.6,
+       "y": 46.3,
        "ex": "u2a3"
       }
-     ]
+     ],
+     "hd": "50e24292",
+     "vec": "504feb93"
     },
     {
-     "img": "pages/p021.jpg",
+     "img": "pages/p021.jpg?v=2f02bfed",
      "label": "p. 21 · Grammar",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 53.2,
-       "ex": "u2a7"
+       "y": 13.4,
+       "ex": "u2a6"
       },
       {
        "x": 3.6,
-       "y": 14.7,
-       "ex": "u2a6"
+       "y": 55.6,
+       "ex": "u2a7"
       }
-     ]
+     ],
+     "hd": "c94d653c",
+     "vec": "41db9c7b"
     },
     {
-     "img": "pages/p022.jpg",
+     "img": "pages/p022.jpg?v=4d34eb88",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 73,
+       "y": 79,
        "ex": "u2a9"
       },
       {
        "x": 96.4,
-       "y": 27.9,
+       "y": 27.8,
        "ex": "u2a10"
       },
       {
        "x": 96.4,
-       "y": 49.3,
+       "y": 48.4,
        "ex": "u2a11"
       }
-     ]
+     ],
+     "hd": "395ee45d",
+     "vec": "f1ef4783"
     },
     {
-     "img": "pages/p023.jpg",
+     "img": "pages/p023.jpg?v=0232fadf",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 33.2,
+       "y": 34,
        "audio": "2.2"
       },
       {
        "x": 3.6,
-       "y": 37.800000000000004,
+       "y": 38.6,
        "ex": "u2a12"
       },
       {
        "x": 96.4,
-       "y": 33.2,
+       "y": 34,
        "audio": "2.3",
        "lex": "u2L13"
       },
       {
        "x": 96.4,
-       "y": 50.4,
+       "y": 59.4,
        "audio": "2.3",
        "lex": "u2L13"
       }
-     ]
+     ],
+     "hd": "58c1064f",
+     "vec": "1569b1e7"
     },
     {
-     "img": "pages/p024.jpg",
-     "label": "p. 24 · Writing",
+     "img": "pages/p024.jpg?v=ddd85697",
+     "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 47.8,
-       "ex": "u2a16"
-      }
-     ]
-    },
-    {
-     "img": "pages/p025.jpg",
-     "label": "p. 25 · Connected · Episode 2",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 40.7,
+       "y": 40.3,
        "audio": "2.4"
       },
       {
        "x": 3.6,
-       "y": 45.300000000000004,
+       "y": 44.9,
        "ex": "u2a20"
       },
       {
        "x": 3.6,
-       "y": 55.9,
+       "y": 57.3,
        "audio": "2.4",
        "lex": "u2L21"
       },
       {
        "x": 96.4,
-       "y": 35,
+       "y": 35.8,
        "ex": "u2a22"
       }
-     ]
+     ],
+     "hd": "632107ab",
+     "vec": "f23d2ca4"
     },
     {
-     "img": "pages/p026.jpg",
-     "label": "p. 26 · Real-world task"
+     "img": "pages/p025.jpg?v=29a9a5d7",
+     "label": "p. 25 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 58,
+       "ex": "u2a16"
+      }
+     ],
+     "hd": "81436f36",
+     "vec": "f256e6ac"
     },
     {
-     "img": "pages/p027.jpg",
+     "img": "pages/p026.jpg?v=8411de6b",
+     "label": "p. 26 · Real-world task",
+     "hd": "51fa5b25",
+     "vec": "a99394bd"
+    },
+    {
+     "img": "pages/p027.jpg?v=5defed38",
      "label": "p. 27 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 47.9,
+       "y": 61.7,
        "ex": "u2can"
       }
-     ]
+     ],
+     "hd": "077f7d28",
+     "vec": "7877a3eb"
     }
    ],
    "tracks": [
@@ -1206,7 +1244,7 @@ const BOOK = {
      "id": "2.4",
      "title": "Connected · Ep. 2: You're on mute!",
      "src": "",
-     "script": "HANA: Hi Leo! Can you hear me? … Leo? I think you're on mute.\nLEO: [laughs] Sorry! Is that better?\nHANA: Much better. Good morning – or good evening for me!\nLEO: Thanks for staying late, Hana. I know it's eight o'clock in Seoul.\nHANA: No problem. So, I've read your email. You'd like a marketing assistant, right?\nLEO: Exactly. Could you tell me how long the process usually takes?\nHANA: Usually about six weeks. Two weeks to find candidates, then the interviews.\nLEO: Six weeks … That's fine. Our launch is in September.\nHANA: OK. I was wondering if you could send me a short job description. Nothing long, just the main responsibilities.\nLEO: Sure. Would Wednesday be OK?\nHANA: Wednesday is perfect. And do you know if the person will work from the office or from home?\nLEO: Good question. Probably three days in the office. Can I get back to you on that?\nHANA: Of course. Oh – someone wants to join the call. It's Tom!\nTOM: Hi both! Sorry to interrupt. Hana, I saw your message about the logistics event. Would you mind sending me the link?\nHANA: Not at all. I'll put it in the chat now.\nTOM: Thanks. And Leo, did you get my voicemail?\nLEO: I did, Tom. Sorry, I haven't had time to reply. I'll email you the container numbers tomorrow, I promise.\nTOM: No worries. Right, I'll let you two continue. Bye!\nHANA: Bye, Tom. So, Leo, let's touch base again next Friday?\nLEO: Perfect. Same time?\nHANA: Same time. And Leo – this time, check your microphone!\nLEO: [laughs] I will. Thanks, Hana. Bye!"
+     "script": "HANA: Hi Leo! Can you hear me? … Leo? I think you're on mute.\nLEO: [laughs] Sorry! Is that better?\nHANA: Much better. Good morning – or good evening for me!\nLEO: Thanks for staying late, Hana. I know it's eight o'clock in Seoul.\nHANA: No problem. So, I've read your email. You'd like a marketing assistant, right?\nLEO: Exactly. Could you tell me how long the process usually takes?\nHANA: Usually about six weeks. Two weeks to find candidates, then the interviews.\nLEO: Six weeks … That's fine. Our launch is in September.\nHANA: OK. I was wondering if you could send me a short job description. Nothing long, just the main responsibilities.\nLEO: Sure. Would Wednesday be OK?\nHANA: Wednesday is perfect. And do you know if the person will work from the office or from home?\nLEO: Good question. Probably three days in the office. Can I get back to you on that?\nHANA: Of course. Oh – someone wants to join the call. It's Tom!\nTOM: Hi both! Sorry to interrupt. Hana, I saw your message about the logistics event. Would you mind sending me the link?\nHANA: Not at all. I'll put it in the chat now.\nTOM: Thanks. And Leo, did you get my voicemail?\nLEO: I did, Tom. Sorry, I haven't had time to reply. I'll email you the delivery dates tomorrow, I promise.\nTOM: No worries. Right, I'll let you two continue. Bye!\nHANA: Bye, Tom. So, Leo, let's touch base again next Friday?\nLEO: Perfect. Same time?\nHANA: Same time. And Leo – this time, check your microphone!\nLEO: [laughs] I will. Thanks, Hana. Bye!"
     }
    ],
    "exercises": {
@@ -1434,18 +1472,18 @@ const BOOK = {
      "audio": "2.2"
     },
     "u2a20": {
-     "title": "20 · Episode 2: You're on mute!",
+     "title": "17 · Episode 2: You're on mute!",
      "note": "Listen and choose the correct answer.",
      "type": "quiz",
      "items": [
       {
-       "q": "1. At the start of the call, Hana can't …",
+       "q": "1. Leo thanks Hana for …",
        "options": [
-        "see Leo",
-        "hear Leo",
-        "find the link"
+        "staying late",
+        "sending the link",
+        "reading his email"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "2. The recruitment process usually takes about …",
@@ -1461,7 +1499,7 @@ const BOOK = {
        "options": [
         "a link",
         "a job",
-        "the container numbers"
+        "the delivery dates"
        ],
        "answer": 0
       }
@@ -1469,7 +1507,7 @@ const BOOK = {
      "audio": "2.4"
     },
     "u2a22": {
-     "title": "22 · Who says it?",
+     "title": "19 · Who says it?",
      "note": "Write L (Leo), H (Hana) or T (Tom).",
      "type": "gap",
      "items": [
@@ -1614,7 +1652,7 @@ const BOOK = {
      ]
     },
     "u2L21": {
-     "title": "21 · Hana's notes",
+     "title": "18 · Hana's notes",
      "note": "Listen again and choose the correct answer.",
      "type": "quiz",
      "audio": "2.4",
@@ -1737,7 +1775,7 @@ const BOOK = {
      ]
     },
     "u2a16": {
-     "title": "16 · Leo's email",
+     "title": "21 · Leo's email",
      "note": "What is the purpose of each part?",
      "type": "quiz",
      "items": [
@@ -1850,193 +1888,221 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg",
+     "img": "pages/p028.jpg?v=91954f2e",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 66.7,
+       "y": 66.1,
        "ex": "u3a1b"
       }
-     ]
+     ],
+     "hd": "03b9a970",
+     "vec": "02ef1d3b"
     },
     {
-     "img": "pages/p029.jpg",
+     "img": "pages/p029.jpg?v=737e0cb7",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 63.7,
+       "y": 63.2,
        "audio": "3.1",
        "lex": "u3L2a"
       }
-     ]
+     ],
+     "hd": "07a86992",
+     "vec": "9483c1c2"
     },
     {
-     "img": "pages/p030.jpg",
+     "img": "pages/p030.jpg?v=5661deb6",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 53,
+       "y": 53.7,
        "ex": "u3a3"
       },
       {
        "x": 96.4,
-       "y": 33.2,
+       "y": 34.4,
        "ex": "u3a4"
       }
-     ]
+     ],
+     "hd": "dff53d77",
+     "vec": "b3ba4db2"
     },
     {
-     "img": "pages/p031.jpg",
+     "img": "pages/p031.jpg?v=07228d9f",
      "label": "p. 31 · Grammar",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 46.8,
-       "ex": "u3a7"
+       "y": 13.4,
+       "ex": "u3a6"
       },
       {
        "x": 3.6,
-       "y": 14,
-       "ex": "u3a6"
+       "y": 47.6,
+       "ex": "u3a7"
       }
-     ]
+     ],
+     "hd": "cd80b0ca",
+     "vec": "cb436bf4"
     },
     {
-     "img": "pages/p032.jpg",
+     "img": "pages/p032.jpg?v=55d32ea8",
      "label": "p. 32 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 54.7,
+       "y": 66.2,
        "ex": "u3a9"
       },
       {
        "x": 96.4,
-       "y": 27.3,
+       "y": 27.1,
        "ex": "u3a10"
       }
-     ]
+     ],
+     "hd": "b8778749",
+     "vec": "fdf9503e"
     },
     {
-     "img": "pages/p033.jpg",
+     "img": "pages/p033.jpg?v=30f61df9",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 34.6,
+       "y": 34.8,
        "ex": "u3a12"
       },
       {
        "x": 96.4,
-       "y": 34.6,
+       "y": 34.8,
        "audio": "3.2",
        "lex": "u3L14"
       },
       {
        "x": 96.4,
-       "y": 45.2,
+       "y": 49.3,
        "audio": "3.2",
        "lex": "u3L15"
       }
-     ]
+     ],
+     "hd": "60537596",
+     "vec": "ba8e0b96"
     },
     {
-     "img": "pages/p034.jpg",
-     "label": "p. 34 · Writing",
+     "img": "pages/p034.jpg?v=0b3fd07a",
+     "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 48.9,
-       "ex": "u3a16"
-      }
-     ]
-    },
-    {
-     "img": "pages/p035.jpg",
-     "label": "p. 35 · Connected · Ep. 3",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 46.9,
+       "y": 47.9,
        "audio": "3.3"
       },
       {
        "x": 3.6,
-       "y": 51.5,
+       "y": 52.5,
        "ex": "u3a20"
       },
       {
        "x": 3.6,
-       "y": 56.9,
+       "y": 61.7,
        "audio": "3.3"
       },
       {
        "x": 3.6,
-       "y": 61.5,
+       "y": 66.3,
        "ex": "u3a21"
       },
       {
        "x": 96.4,
-       "y": 40.6,
+       "y": 41.8,
        "ex": "u3a22"
       }
-     ]
+     ],
+     "hd": "d71a5f6f",
+     "vec": "959ab8a4"
     },
     {
-     "img": "pages/p036.jpg",
-     "label": "p. 36 · Real-world task"
+     "img": "pages/p035.jpg?v=6b33f15b",
+     "label": "p. 35 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 56.5,
+       "ex": "u3a16"
+      }
+     ],
+     "hd": "8541955a",
+     "vec": "792ca86c"
     },
     {
-     "img": "pages/p037.jpg",
+     "img": "pages/p036.jpg?v=deca46d6",
+     "label": "p. 36 · Real-world task",
+     "hd": "b24fc0fe",
+     "vec": "972c8885"
+    },
+    {
+     "img": "pages/p037.jpg?v=033e61ba",
      "label": "p. 37 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 46.4,
+       "y": 59.5,
        "ex": "u3can"
       }
-     ]
+     ],
+     "hd": "cb601a6e",
+     "vec": "6b6e7fe0"
     },
     {
-     "img": "pages/p038.jpg",
-     "label": "p. 38 · Review 1 · Game"
+     "img": "pages/p038.jpg?v=a9d74fa9",
+     "label": "p. 38 · Review 1 · Game",
+     "hd": "c9d4887c",
+     "vec": "6cfa70d1"
     },
     {
-     "img": "pages/p039.jpg",
+     "img": "pages/p039.jpg?v=4bec4847",
      "label": "p. 39 · Review 1 · Skills",
      "hotspots": [
       {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "r1a2"
+      },
+      {
        "x": 96.4,
-       "y": 14.7,
+       "y": 13.4,
        "audio": "R1"
       },
       {
        "x": 96.4,
-       "y": 19.3,
+       "y": 18,
        "ex": "r1a4"
       },
       {
        "x": 96.4,
-       "y": 35.3,
+       "y": 41.3,
        "ex": "r1a5"
-      },
-      {
-       "x": 3.6,
-       "y": 14,
-       "ex": "r1a2"
       }
-     ]
+     ],
+     "hd": "39edb0de",
+     "vec": "1161eb4b"
     },
     {
-     "img": "pages/p040.jpg",
-     "label": "p. 40 · Review 1 · Mediation"
+     "img": "pages/p040.jpg?v=1b8a6c48",
+     "label": "p. 40 · Review 1 · Mediation",
+     "hd": "e56cee26",
+     "vec": "c98889e3"
     },
     {
-     "img": "pages/p041.jpg",
-     "label": "p. 41 · Review 1 · Culture"
+     "img": "pages/p041.jpg?v=f38d1e88",
+     "label": "p. 41 · Review 1 · Culture",
+     "hd": "1469f9fa",
+     "vec": "0b5e99c6"
     }
    ],
    "tracks": [
@@ -2044,13 +2110,13 @@ const BOOK = {
      "id": "3.1",
      "title": "Who does what?",
      "src": "",
-     "script": "ANA: Hi, I'm Ana Ribeiro, and I'm a production supervisor here at Verdeo. I check that every production line runs safely and on time, and I manage a team of twelve people. At the moment we're testing a new line for protein bars, so I'm spending a lot of time on the factory floor.\nRAFAEL: I'm Rafael Costa. I work in the finance department as a finance assistant. I prepare invoices, I pay our suppliers and I check the monthly figures. This month I'm helping with the budget for the Asia launch, so I'm working closely with the marketing team.\nHELENA: My name's Helena Duarte and I'm the HR manager. I'm responsible for recruitment and training. I usually interview candidates and I organise induction days for new staff. Right now we're hiring twenty new people for our second factory, so it's a very busy time!\nDIEGO: Hi, I'm Diego Alves, and I'm in logistics. I organise deliveries to supermarkets all over Brazil, and I deal with the transport and shipping companies. Currently, I'm planning our first exports to Korea with Nordhaven Shipping."
+     "script": "ANA: Hi, I'm Ana Ribeiro, and I'm a production supervisor here at Verdeo. I check that every production line runs safely and on time, and I manage a team of twelve people. At the moment we're testing a new line for protein bars, so I'm spending a lot of time on the factory floor.\nRAFAEL: I'm Rafael Costa. I work in the finance department as a finance assistant. I prepare invoices, I pay our suppliers and I check the monthly figures. This month I'm helping with the budget for the Asia launch, so I'm working closely with the marketing team.\nHELENA: My name's Helena Duarte and I'm the HR manager. I'm responsible for recruitment and training. I usually interview candidates and I organise induction days for new staff. Right now we're hiring twenty new people for our second factory, so it's a very busy time!\nDIEGO: Hi, I'm Diego Alves, and I'm the logistics manager. I organise deliveries to supermarkets all over Brazil, and I deal with the transport and shipping companies. Currently, I'm planning our first exports to Korea with Nordhaven Shipping."
     },
     {
      "id": "3.2",
      "title": "Word stress in job titles",
      "src": "",
-     "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · recepTIONist → reCEPtionist"
+     "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · reCEPtionist"
     },
     {
      "id": "3.3",
@@ -2062,7 +2128,7 @@ const BOOK = {
      "id": "R1",
      "title": "Review 1 · A voicemail from HR",
      "src": "",
-     "script": "HELENA: Hello, this is Helena Duarte from HR at Verdeo Snacks. I'm calling about your induction day. It's on Monday the third of June, and it starts at half past eight. Please go to reception on the ground floor and ask for me. Don't forget to bring your ID card and your bank details for the payroll. Your first meeting is with your new manager, Leo Martins, at ten o'clock. If you have any questions, just call me back on extension two-one-four. See you on Monday!"
+     "script": "HELENA: Hello, this is Helena Duarte from HR at Verdeo Snacks. I'm calling about your induction day. It's on Monday the second of June, and it starts at half past eight. Please go to reception on the ground floor and ask for me. Don't forget to bring your ID card and your bank details for the payroll. Your first meeting is with your new manager, Leo Martins, at ten o'clock. If you have any questions, just call me back on extension two-one-four. See you on Monday!"
     }
    ],
    "exercises": {
@@ -2337,45 +2403,39 @@ const BOOK = {
      ]
     },
     "u3a20": {
-     "title": "20 · The tour",
-     "note": "Number the places in the order they visit them (1–5).",
+     "title": "17 · The tour",
+     "note": "Number the places in the order they visit them (1–4).",
      "type": "gap",
      "audio": "3.3",
      "items": [
       {
-       "q": "reception → ___",
+       "q": "the marketing area → ___",
        "answer": [
         "1"
        ]
       },
       {
-       "q": "the marketing area → ___",
+       "q": "the lab → ___",
        "answer": [
         "2"
        ]
       },
       {
-       "q": "the lab → ___",
+       "q": "the canteen → ___",
        "answer": [
         "3"
        ]
       },
       {
-       "q": "the canteen → ___",
-       "answer": [
-        "4"
-       ]
-      },
-      {
        "q": "the warehouse → ___",
        "answer": [
-        "5"
+        "4"
        ]
       }
      ]
     },
     "u3a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "audio": "3.3",
      "items": [
@@ -2422,7 +2482,7 @@ const BOOK = {
      ]
     },
     "u3a22": {
-     "title": "22 · What Leo says",
+     "title": "19 · What Leo says",
      "type": "gap",
      "items": [
       {
@@ -2472,12 +2532,13 @@ const BOOK = {
       {
        "q": "Date: ___",
        "answer": [
-        "monday 3 june",
-        "3 june",
-        "monday the third of june",
-        "3rd june",
-        "june 3",
-        "monday 3rd june"
+        "monday 2 june",
+        "2 june",
+        "monday the second of june",
+        "2nd june",
+        "june 2",
+        "monday 2nd june",
+        "monday june 2"
        ]
       },
       {
@@ -2883,7 +2944,7 @@ const BOOK = {
      ]
     },
     "u3a16": {
-     "title": "16 · Nordhaven's profile",
+     "title": "21 · Nordhaven's profile",
      "note": "What is the content of each part?",
      "type": "quiz",
      "items": [
@@ -12065,32 +12126,46 @@ const BOOK = {
    "kind": "intro",
    "pages": [
     {
-     "img": "pages/p001.jpg",
-     "label": "Cover"
+     "img": "pages/p001.jpg?v=6b9f9c86",
+     "label": "Cover",
+     "hd": "d8f10562",
+     "vec": "9fa4f4a5"
     },
     {
-     "img": "pages/p002.jpg",
-     "label": "Credits & digital book"
+     "img": "pages/p002.jpg?v=d6b0e0dd",
+     "label": "Credits & digital book",
+     "hd": "6fd82174",
+     "vec": "d53fc454"
     },
     {
-     "img": "pages/p003.jpg",
-     "label": "How this book works"
+     "img": "pages/p003.jpg?v=e3bce581",
+     "label": "How this book works",
+     "hd": "2bf2204a",
+     "vec": "9e8bf3ee"
     },
     {
-     "img": "pages/p004.jpg",
-     "label": "Meet the team"
+     "img": "pages/p004.jpg?v=39a683df",
+     "label": "Meet the team",
+     "hd": "faef168f",
+     "vec": "74b45d87"
     },
     {
-     "img": "pages/p005.jpg",
-     "label": "Contents · Units 1–4"
+     "img": "pages/p005.jpg?v=7dbb6a25",
+     "label": "Contents · Units 1–4",
+     "hd": "0bc71e5b",
+     "vec": "9e4a1bf7"
     },
     {
-     "img": "pages/p006.jpg",
-     "label": "Contents · Units 5–8"
+     "img": "pages/p006.jpg?v=258ce104",
+     "label": "Contents · Units 5–8",
+     "hd": "a23f36dd",
+     "vec": "379f8972"
     },
     {
-     "img": "pages/p007.jpg?v=a053055d",
-     "label": "Contents · Units 9–12"
+     "img": "pages/p007.jpg?v=6650ccd2",
+     "label": "Contents · Units 9–12",
+     "hd": "a0d036d4",
+     "vec": "9edca272"
     }
    ],
    "tracks": [],
@@ -12102,12 +12177,16 @@ const BOOK = {
    "kind": "extras",
    "pages": [
     {
-     "img": "pages/p144.jpg",
-     "label": "p. 144 · Grammar overview"
+     "img": "pages/p144.jpg?v=73c440d7",
+     "label": "p. 144 · Grammar overview",
+     "hd": "06983530",
+     "vec": "006d41a4"
     },
     {
-     "img": "pages/p145.jpg",
-     "label": "p. 145 · Grammar overview"
+     "img": "pages/p145.jpg?v=b08485b1",
+     "label": "p. 145 · Grammar overview",
+     "hd": "aef9c149",
+     "vec": "8e3e6cff"
     },
     {
      "img": "pages/p146.jpg?v=6a73f107",
@@ -12170,16 +12249,22 @@ const BOOK = {
      "vec": "7120dbc2"
     },
     {
-     "img": "pages/p156.jpg",
-     "label": "p. 156 · Audioscripts"
+     "img": "pages/p156.jpg?v=135f840b",
+     "label": "p. 156 · Audioscripts",
+     "hd": "e52dd638",
+     "vec": "32b8d83b"
     },
     {
-     "img": "pages/p157.jpg",
-     "label": "p. 157 · Audioscripts"
+     "img": "pages/p157.jpg?v=5926c366",
+     "label": "p. 157 · Audioscripts",
+     "hd": "11ad3644",
+     "vec": "fbadbf76"
     },
     {
-     "img": "pages/p158.jpg",
-     "label": "p. 158 · Audioscripts"
+     "img": "pages/p158.jpg?v=994ec4fc",
+     "label": "p. 158 · Audioscripts",
+     "hd": "1ea592b0",
+     "vec": "dc537985"
     },
     {
      "img": "pages/p159.jpg?v=1a5f1bdc",
