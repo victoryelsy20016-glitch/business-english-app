@@ -1,4 +1,4 @@
-/* ===== TARJETAS DE VOCABULARIO (Unidades 1–5) =====
+/* ===== TARJETAS DE VOCABULARIO (Unidades 1–12) =====
    Cada tarjeta: w = palabra o expresión · d = definición · ex = ejemplo.
    Para añadir una unidad nueva, copia un bloque { unit: …, cards: [ … ] } y cambia el número.
    El repaso automático (cuándo vuelve a salir cada palabra) lo calcula la app. */
@@ -91,5 +91,138 @@ const WORDS = [
   { w: "Would Monday work for you?", d: "a polite way to suggest a new day or time", ex: "I'm afraid I can't make Thursday. Would Monday work for you instead?" },
   { w: "Could you spell that, please?", d: "a polite way to ask someone to say a word letter by letter", ex: "Visser? Could you spell that, please?" },
   { w: "recorded", d: "filmed or saved so that people can watch or listen later", ex: "The call is recorded, so you can watch it later." }
+ ]}
+ ,
+ { unit: 6, cards: [
+  { w: "book a flight", d: "reserve a seat on a plane", ex: "I booked a flight to Busan for Friday night." },
+  { w: "check in", d: "say you have arrived at a hotel or airport", ex: "You can check in online the night before." },
+  { w: "boarding pass", d: "the document you show to get on a plane", ex: "Can I see your passport and boarding pass, please?" },
+  { w: "connecting flight", d: "a second flight you take to complete a journey", ex: "My first flight was late, so I missed my connecting flight." },
+  { w: "delayed", d: "later than planned", ex: "The flight was delayed by two hours." },
+  { w: "jet lag", d: "tiredness after a long flight across time zones", ex: "I always have jet lag for two days after Asia." },
+  { w: "itinerary", d: "a detailed plan of a trip", ex: "I've sent you my itinerary for the trip." },
+  { w: "venue", d: "the place where an event happens", ex: "The venue has space for 300 guests." },
+  { w: "catering", d: "the food and drink at an event", ex: "The catering was excellent – especially the dessert." },
+  { w: "guest list", d: "the names of the people invited to an event", ex: "Can you send me the final guest list?" },
+  { w: "pick someone up", d: "collect someone, usually by car", ex: "Can you pick me up at the airport?" },
+  { w: "drop something off", d: "leave something or someone at a place", ex: "They'll drop your bag off at the hotel." },
+  { w: "set off", d: "start a journey", ex: "We need to set off early tomorrow." },
+  { w: "booked up", d: "completely reserved, with no free places", ex: "Good venues get booked up months in advance." },
+  { w: "You should try …", d: "a friendly way to recommend something", ex: "You should try the fish market while you're here." },
+  { w: "Is this your first time in …?", d: "a common question to start small talk", ex: "Is this your first time in Korea?" }
+ ]}
+ ,
+ { unit: 7, cards: [
+  { w: "make a complaint", d: "tell a company you are not happy", ex: "She made a complaint about the late delivery." },
+  { w: "faulty", d: "not working correctly", ex: "They sent me a faulty printer." },
+  { w: "damaged", d: "broken or harmed", ex: "Two boxes arrived damaged." },
+  { w: "refund", d: "money you give back to a customer", ex: "We'll give you a full refund." },
+  { w: "replacement", d: "a new product instead of a broken one", ex: "We'll send you a replacement tomorrow." },
+  { w: "compensation", d: "money or a service you give because of a problem", ex: "We'd like to offer you a discount as compensation." },
+  { w: "look into", d: "try to find out the facts about a problem", ex: "I'll look into it and call you back today." },
+  { w: "sort out", d: "solve a problem", ex: "Don't worry, we'll sort it out." },
+  { w: "escalate", d: "pass a problem to a more senior person", ex: "I'm escalating this to our technical team." },
+  { w: "goodwill gesture", d: "something you give to keep a good relationship", ex: "As a goodwill gesture, the next delivery is free." },
+  { w: "I'm afraid …", d: "a polite way to start bad news", ex: "I'm afraid there seems to be a problem with your order." },
+  { w: "Would you mind …?", d: "a polite way to ask someone to do something", ex: "Would you mind sending me some photos?" },
+  { w: "I completely understand.", d: "showing the customer you know how they feel", ex: "I completely understand – that must be very frustrating." },
+  { w: "What I can do is …", d: "a way to offer a solution", ex: "What I can do is send a new box today." },
+  { w: "Thank you for your patience.", d: "a polite way to thank a customer who waited", ex: "Thank you for your patience, Ms Seo." },
+  { w: "It won't happen again.", d: "a promise after a mistake", ex: "We've changed the process, so it won't happen again." }
+ ]}
+ ,
+ { unit: 8, cards: [
+  { w: "feature", d: "something a product has or does", ex: "The resealable pack is a useful feature." },
+  { w: "benefit", d: "how a feature helps the customer", ex: "The benefit is that it stays fresh for longer." },
+  { w: "shelf life", d: "how long a product can stay in a shop", ex: "The bars have a shelf life of nine months." },
+  { w: "price point", d: "the price at which a product is sold", ex: "Our price point is under 2,000 won." },
+  { w: "range", d: "a group of similar products from one company", ex: "Our range includes three Korean flavours." },
+  { w: "value for money", d: "good quality for the price", ex: "Customers say the bars are good value for money." },
+  { w: "durable", d: "strong and lasting a long time", ex: "It's the most durable bag I've ever had." },
+  { w: "user-friendly", d: "easy to use", ex: "The app is very user-friendly." },
+  { w: "eco-friendly", d: "not harmful to the environment", ex: "The packaging is 100% eco-friendly." },
+  { w: "competitor", d: "a company that sells similar products", ex: "Our main competitor launched a new bar last month." },
+  { w: "unique selling point (USP)", d: "what makes a product different and better", ex: "Our USP is high protein with no added sugar." },
+  { w: "much cheaper", d: "a lot cheaper", ex: "It's much cheaper than the imported brands." },
+  { w: "slightly more expensive", d: "a little more expensive", ex: "It's slightly more expensive, but far better." },
+  { w: "by far the best", d: "much better than all the others", ex: "It's by far the best-selling flavour." },
+  { w: "Let me show you how it works.", d: "a way to start a demo", ex: "Let me show you how it works – it only takes a minute." },
+  { w: "What this means for you is …", d: "a way to turn a feature into a benefit", ex: "What this means for you is less waste in your stores." }
+ ]}
+ ,
+ { unit: 9, cards: [
+  { w: "campaign", d: "planned activities to sell or promote something", ex: "Our summer campaign starts in June." },
+  { w: "target market", d: "the people you want to sell to", ex: "Our target market is young office workers." },
+  { w: "brand awareness", d: "how many people know a brand", ex: "The ads increased brand awareness by 40%." },
+  { w: "influencer", d: "a person with many followers who promotes products", ex: "The influencer posted three videos about our bars." },
+  { w: "reach", d: "how many people see an ad or a post", ex: "The video had a reach of two million people." },
+  { w: "engagement", d: "likes, comments and shares", ex: "Engagement was much higher on short videos." },
+  { w: "conversion rate", d: "the percentage of people who buy after seeing an ad", ex: "Our conversion rate was 3%." },
+  { w: "free sample", d: "a small product people can try", ex: "We gave out 5,000 free samples in the subway." },
+  { w: "word of mouth", d: "people telling friends about a product", ex: "Most new customers came by word of mouth." },
+  { w: "lead", d: "a person or company that might become a customer", ex: "The fair gave us 60 new leads." },
+  { w: "return on investment (ROI)", d: "what you earn compared with what you spend", ex: "The campaign had an ROI of five to one." },
+  { w: "go viral", d: "spread very fast online", ex: "Minji's video went viral in two days." },
+  { w: "sell out", d: "be completely sold", ex: "The bars sold out in eleven stores." },
+  { w: "exceed expectations", d: "be better than people hoped", ex: "The results exceeded our expectations." },
+  { w: "The figures show that …", d: "a way to introduce results", ex: "The figures show that sales rose by 65%." },
+  { w: "Imagine if …", d: "a way to start a pitch", ex: "Imagine if every office had healthy snacks." }
+ ]}
+ ,
+ { unit: 10, cards: [
+  { w: "negotiate", d: "discuss something to reach an agreement", ex: "We're negotiating a new contract with GoMart." },
+  { w: "terms", d: "the conditions of an agreement", ex: "Let's go through the terms of the contract." },
+  { w: "volume", d: "the amount of products in an order", ex: "The price depends on the volume." },
+  { w: "discount", d: "a lower price", ex: "We can offer a 5% discount for big orders." },
+  { w: "payment terms", d: "when the customer has to pay", ex: "Our payment terms are 30 days." },
+  { w: "exclusivity", d: "an agreement that only one company can sell a product", ex: "GoMart wants exclusivity in convenience stores." },
+  { w: "make a concession", d: "agree to something the other side wants", ex: "We made a concession on delivery." },
+  { w: "counter-offer", d: "a new offer in reply to an offer", ex: "They rejected our price and made a counter-offer." },
+  { w: "bottom line", d: "the lowest price you can accept", ex: "Our bottom line is 1,300 won per bar." },
+  { w: "walk away", d: "stop a negotiation without an agreement", ex: "If the price is too low, we'll walk away." },
+  { w: "deadlock", d: "a situation where nobody will change position", ex: "The talks reached a deadlock over exclusivity." },
+  { w: "compromise", d: "an agreement where both sides accept less", ex: "In the end, we reached a compromise." },
+  { w: "win-win", d: "good for both sides", ex: "We want a win-win deal." },
+  { w: "seal the deal", d: "finally agree and complete a deal", ex: "We sealed the deal with a handshake." },
+  { w: "What if we …?", d: "a way to make a new proposal", ex: "What if we shared the risk?" },
+  { w: "That's our final offer.", d: "a way to say you won't go further", ex: "1,350 won. That's our final offer." }
+ ]}
+ ,
+ { unit: 11, cards: [
+  { w: "rise / increase", d: "go up", ex: "Sales rose by 20% in March." },
+  { w: "fall / decrease", d: "go down", ex: "Costs fell slightly in the second quarter." },
+  { w: "peak", d: "reach the highest point", ex: "Sales peaked in May at 92,000 bars." },
+  { w: "level off", d: "stop rising or falling and stay the same", ex: "After the launch, sales levelled off." },
+  { w: "fluctuate", d: "go up and down", ex: "Prices fluctuated a lot during the year." },
+  { w: "dramatically", d: "very much and very fast", ex: "Online orders increased dramatically." },
+  { w: "steadily", d: "slowly and regularly", ex: "The number of stores grew steadily." },
+  { w: "slightly", d: "a little", ex: "Profits fell slightly in April." },
+  { w: "quarter", d: "a period of three months", ex: "Q3 was our best quarter." },
+  { w: "market share", d: "the part of a market that one company has", ex: "Our market share is now 4%." },
+  { w: "forecast", d: "a statement of what will probably happen", ex: "Our forecast is 70,000 bars a month." },
+  { w: "slide", d: "one page of a presentation", ex: "Let's move on to the next slide." },
+  { w: "Let's move on to …", d: "a signpost to start a new part", ex: "Let's move on to our partners." },
+  { w: "As you can see, …", d: "a way to point to a graph or slide", ex: "As you can see, sales doubled in May." },
+  { w: "To sum up, …", d: "a way to start your conclusion", ex: "To sum up: strong sales and a clear plan." },
+  { w: "That's a good question.", d: "a way to welcome a question and gain time", ex: "That's a good question. Let me show you the figures." }
+ ]}
+ ,
+ { unit: 12, cards: [
+  { w: "leadership style", d: "the way a person leads a team", ex: "Her leadership style is calm and supportive." },
+  { w: "delegate", d: "give part of your work to someone else", ex: "A good manager knows how to delegate." },
+  { w: "empower", d: "give people the confidence and freedom to decide", ex: "We want to empower our teams." },
+  { w: "motivate", d: "make someone want to work hard", ex: "What motivates you at work?" },
+  { w: "give feedback", d: "tell someone what they do well and what to improve", ex: "I'd like to give you some feedback on the launch." },
+  { w: "constructive", d: "helpful, with the aim of improving", ex: "Thank you for the constructive feedback." },
+  { w: "strengths and weaknesses", d: "what you are good and not so good at", ex: "What are your main strengths and weaknesses?" },
+  { w: "set a goal", d: "decide what you want to achieve", ex: "Let's set three goals for next quarter." },
+  { w: "promotion", d: "a move to a more important job", ex: "She got a promotion after two years." },
+  { w: "relocate", d: "move to live and work in another place", ex: "Would you be willing to relocate to Tokyo?" },
+  { w: "mentor", d: "an experienced person who advises someone", ex: "My first manager was also my mentor." },
+  { w: "work-life balance", d: "a healthy mix of work and private life", ex: "Good work-life balance is important to me." },
+  { w: "take on a challenge", d: "accept a difficult new task", ex: "I'm ready to take on a new challenge." },
+  { w: "One thing you could improve is …", d: "a polite way to give critical feedback", ex: "One thing you could improve is asking for help earlier." },
+  { w: "Where do you see yourself in five years?", d: "a common job interview question", ex: "So, where do you see yourself in five years?" },
+  { w: "I've been working as …", d: "a way to describe your current experience", ex: "I've been working as a marketing assistant for two years." }
  ]}
 ];

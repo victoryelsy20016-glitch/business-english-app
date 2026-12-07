@@ -1,0 +1,67 @@
+"""Back of the book for Units 6–12: grammar overview (pp. 147–150) and audioscripts (pp. 161–167)."""
+from kit import *
+from extras import back_page, as_block, AS_CSS
+import re, extras
+extras.SPEAKER = re.compile(r'^([A-ZÁÉÍÓÚÃÇ][A-ZÁÉÍÓÚÃÇ0-9 \-]+):\s*(.*)$')   # also JI-WOO, SPEAKER 1
+import content6, content7, content8, content9, content10, content11, content12, reviews
+
+def g(title, rows, note, widths=('58%', '42%'), head=('Form', 'Use')):
+    return box('gr', title, table(list(head), rows, 't keycol', list(widths)) + f'<p class="sm" style="margin-top:2mm">{note}</p>')
+
+def gpage(num, left, right):
+    return back_page(num, 'G', 'grammar overview', 'Grammar overview', f'<div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>')
+
+def p147():
+    l = g('6 · First conditional (p. 65)', [['<b>If</b> it <b>rains</b>, we<b>\'ll stay</b> inside.', 'real, possible future'], ['<b>Unless</b> we hurry, we\'ll be late.', 'unless = if not'],
+          ['<b>When</b> I land, I\'ll call you.', 'when = I\'m sure it will happen']], 'if / when / unless + Present Simple – never <i>will</i> after <i>if</i>.')
+    l += g('6 · Phrasal verbs for travel (p. 65)', [['pick <b>me</b> up · drop <b>it</b> off', 'separable: pronoun in the middle'], ['get on the plane · look around the city', 'not separable'],
+           ['check in / out · set off · take off · get in', 'travel verbs']], 'Learn phrasal verbs with an example sentence, not alone.')
+    r = g('7 · Polite language (p. 79)', [["<b>I'm afraid</b> there <b>seems to be</b> …", 'bad news, softly'], ['<b>Would you mind</b> + -ing?', 'polite request'],
+          ['<b>Could you possibly</b> …? · <b>I was wondering if</b> …', 'very polite request']], 'In writing, direct requests can sound rude.')
+    r += g('7 · Past Continuous and Past Simple (p. 79)', [['We <b>were loading</b> the truck …', 'background, longer action'], ['… <b>when</b> the system <b>crashed</b>.', 'short action that interrupts'],
+           ['<b>While</b> I <b>was talking</b>, the line <b>went</b> dead.', 'while + Past Continuous']], 'State verbs (be, know, seem) are not usually continuous.')
+    return gpage(147, l, r)
+
+def p148():
+    l = g('8 · Comparatives and superlatives (p. 89)', [['cheap<b>er</b> than · <b>more</b> expensive than', 'comparing two things'], ['<b>the</b> cheap<b>est</b> · <b>the most</b> popular', 'one of a group'],
+          ['<b>much / far</b> better · <b>slightly</b> cheaper', 'big / small difference'], ['<b>by far</b> the best', 'superlative + by far']], 'good – better – the best · bad – worse – the worst · no <i>very</i> with comparatives')
+    l += g('8 · (not) as … as (p. 89)', [["It's <b>as</b> good <b>as</b> the original.", 'the same'], ["It <b>isn't as</b> cheap <b>as</b> …", 'less'], ["It's <b>nearly as</b> sweet <b>as</b> …", 'a small difference']], '<i>as … as</i>, never <i>as … than</i>.')
+    r = g('9 · The past passive (p. 99)', [['The video <b>was posted</b> on Friday.', 'singular'], ['The bars <b>were made</b> in Brazil.', 'plural'], ['… <b>by</b> Minji', 'only if the person is important']],
+          'was / were + past participle · the action is more important than who did it.')
+    r += g('9 · Reported speech (p. 99)', [['"It\'s great." → She <b>said</b> it <b>was</b> great.', 'tense moves back'], ['He <b>told me</b> (that) …', 'tell + person'],
+           ['She <b>asked if</b> we <b>sold</b> online.', 'reported question: normal word order'], ['She <b>told me to send</b> it.', 'instruction: tell + to']], 'is → was · will → would · saw / have seen → had seen · can → could')
+    return gpage(148, l, r)
+
+def p149():
+    l = g('10 · First and second conditionals (p. 113)', [["<b>If</b> you <b>order</b> today, we<b>'ll</b> deliver.", 'first: real, likely'], ["<b>If</b> we <b>sold</b> cheaper, we<b>'d</b> lose money.", 'second: imaginary or softer'],
+          ["<b>If</b> I <b>were</b> you, I<b>'d</b> …", 'advice'], ['<b>as long as · provided that · unless</b>', 'conditions']], 'No <i>would</i> after <i>if</i>: <i>If we sold</i>, not <i>If we would sell</i>.')
+    r = g('11 · Describing trends (p. 123)', [['Sales <b>rose sharply</b>.', 'verb + adverb'], ['a <b>sharp rise</b> in sales', 'adjective + noun'],
+          ['rise <b>by</b> 20% · rise <b>to</b> 80k · a rise <b>of</b> 20%', 'prepositions']], 'rise · fall · peak · level off · fluctuate · stand at')
+    r += g('11 · Tenses for results (p. 123)', [['Last year sales <b>rose</b> by 20%.', 'Past Simple: finished time'], ['This year sales <b>have risen</b> by 30%.', 'Present Perfect: up to now']],
+           'last year, in May, in Q1 → Past Simple · this year, since May, so far → Present Perfect')
+    return gpage(149, l, r)
+
+def p150():
+    l = g('12 · Present Perfect Continuous (p. 133)', [["I<b>'ve been working</b> here for a year.", 'started in the past, continues now'], ['How long <b>have</b> you <b>been learning</b> English?', 'question'],
+          ["I<b>'ve written</b> three reports today.", 'simple form for results and numbers']], 'have / has + been + -ing · for, since, all day, lately')
+    r = g('12 · Mixed conditionals (p. 133)', [["If I <b>hadn't moved</b>, I <b>wouldn't speak</b> Korean now.", 'past condition → present result'],
+          ['If I <b>were</b> braver, I <b>would have applied</b>.', 'present condition → past result']], 'Draw a timeline: which part is past, which part is present?')
+    r += box('tip', 'All the conditionals', '<p><b>Zero</b> If you heat water, it boils.<br><b>First</b> If it rains, we\'ll stay in.<br><b>Second</b> If I won, I\'d travel.<br><b>Third</b> If I\'d known, I\'d have called.<br><b>Mixed</b> If I hadn\'t moved, I wouldn\'t be here now.</p>')
+    return gpage(150, l, r)
+
+def tpage_map(u, first):
+    return {f'{u}.1': first + 1, f'{u}.2': first + 5, f'{u}.3': first + 5, f'{u}.4': first + 7}
+
+UNITS = [(6, 62, content6, reviews.R2), (7, 76, content7, None), (8, 86, content8, None), (9, 96, content9, reviews.R3),
+         (10, 110, content10, None), (11, 120, content11, None), (12, 130, content12, reviews.R4)]
+
+def as_page(num, u, first, content, R):
+    tp = tpage_map(u, first)
+    if R: tp[R['track']['id']] = R['p'] + 1
+    b = ''.join(as_block(t, tp[t['id']]) for t in content.TRACKS)
+    css = AS_CSS.replace('font-size:11px;line-height:1.46', 'font-size:10.2px;line-height:1.4')
+    return back_page(num, 'A', 'audioscripts', 'Audioscripts', css + f'<div class="as">{b}</div>')
+
+PAGES = [(147, p147, 'Grammar overview'), (148, p148, 'Grammar overview'), (149, p149, 'Grammar overview'), (150, p150, 'Grammar overview')]
+for i, (u, first, c, R) in enumerate(UNITS):
+    PAGES.append((161 + i, (lambda u=u, first=first, c=c, R=R, n=161 + i: as_page(n, u, first, c, R)), 'Audioscripts'))
