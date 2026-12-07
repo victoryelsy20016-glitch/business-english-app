@@ -5097,63 +5097,6766 @@ const BOOK = {
    "title": "Business Travel & Events",
    "goals": "booking travel and hotels · dealing with travel problems · planning an event · small talk abroad · giving recommendations",
    "icon": "plane",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p062.jpg?v=7390d6fa",
+     "label": "p. 62 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 66.1,
+       "ex": "u6a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p063.jpg?v=83cd5f10",
+     "label": "p. 63 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "6.1",
+       "lex": "u6L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p064.jpg?v=d2e5d073",
+     "label": "p. 64 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u6a3"
+      },
+      {
+       "x": 96.4,
+       "y": 42.9,
+       "ex": "u6a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p065.jpg?v=b80e2d92",
+     "label": "p. 65 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u6a6"
+      },
+      {
+       "x": 3.6,
+       "y": 51.6,
+       "ex": "u6a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p066.jpg?v=3bb4f19f",
+     "label": "p. 66 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 71.2,
+       "ex": "u6a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u6a10"
+      },
+      {
+       "x": 96.4,
+       "y": 49.1,
+       "ex": "u6a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p067.jpg?v=685314af",
+     "label": "p. 67 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 40.7,
+       "audio": "6.2"
+      },
+      {
+       "x": 3.6,
+       "y": 45.3,
+       "ex": "u6a12"
+      },
+      {
+       "x": 96.4,
+       "y": 40.7,
+       "audio": "6.3",
+       "lex": "u6L13"
+      },
+      {
+       "x": 96.4,
+       "y": 57.3,
+       "audio": "6.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p068.jpg?v=0ef92322",
+     "label": "p. 68 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49.6,
+       "ex": "u6a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p069.jpg?v=2ebf7176",
+     "label": "p. 69 · Connected · Ep. 6",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49,
+       "audio": "6.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u6a20"
+      },
+      {
+       "x": 3.6,
+       "y": 69.5,
+       "audio": "6.4"
+      },
+      {
+       "x": 3.6,
+       "y": 74.1,
+       "ex": "u6a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u6a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p070.jpg?v=6907e7eb",
+     "label": "p. 70 · Real-world task"
+    },
+    {
+     "img": "pages/p071.jpg?v=e96d1444",
+     "label": "p. 71 · In a nutshell"
+    },
+    {
+     "img": "pages/p072.jpg?v=8a69af69",
+     "label": "p. 72 · Review 2 · Game"
+    },
+    {
+     "img": "pages/p073.jpg?v=2029e297",
+     "label": "p. 73 · Review 2 · Skills",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "r2a2"
+      },
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "audio": "R2"
+      },
+      {
+       "x": 96.4,
+       "y": 18,
+       "ex": "r2a4"
+      },
+      {
+       "x": 96.4,
+       "y": 39.9,
+       "ex": "r2a5"
+      }
+     ]
+    },
+    {
+     "img": "pages/p074.jpg?v=7e7f6bb2",
+     "label": "p. 74 · Review 2 · Mediation"
+    },
+    {
+     "img": "pages/p075.jpg?v=50d3bc84",
+     "label": "p. 75 · Review 2 · Culture"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "6.1",
+     "title": "Business travellers",
+     "src": "",
+     "script": "SARA: I fly to Frankfurt every month for work. My tip? Always check in online the night before. If you check in online, you can choose a good seat and you don't have to queue at the airport.\nKENJI: When I visit clients in Mexico, I always take a small gift from my city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\nAMARA: I organise conferences, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\nDAVID: I hate jet lag. When I fly to Asia, I set off on a morning flight and stay awake until ten p.m. local time. If you go to bed early, you wake up at three in the morning – every night for a week!"
+    },
+    {
+     "id": "6.2",
+     "title": "Small talk at the trade fair",
+     "src": "",
+     "script": "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\nLEO: Nice to meet you, Yuna. Leo Martins.\nYUNA: Is this your first time in Busan?\nLEO: It is, yes. I got in on Sunday night. It's a beautiful city – but I got a bit lost on my first night.\nYUNA: Ha! It happens to everyone. Where are you staying?\nLEO: Near Haeundae Beach. Can you recommend anywhere to eat?\nYUNA: If you like fish, you should try Jagalchi market. And if you like spicy food, you'll love dwaeji gukbap – it's a pork soup. It's a Busan speciality.\nLEO: That sounds great. I'll definitely try it. And how's the fair going for Hanbit?\nYUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\nLEO: Of course. Here's my card – and a sample."
+    },
+    {
+     "id": "6.3",
+     "title": "Linking sounds",
+     "src": "",
+     "script": "1 check in · 2 pick it up · 3 get on a plane · 4 set off early · 5 drop it off · 6 look around\n1 We need to check in at six. 2 Can you pick it up at the airport? 3 Let's get on the plane. 4 We'll set off early. 5 I'll drop it off at the hotel. 6 If you have time, look around the old town."
+    },
+    {
+     "id": "6.4",
+     "title": "Connected · Ep. 6: Lost in Busan",
+     "src": "",
+     "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, sent new invitations and called everyone. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
+    },
+    {
+     "id": "R2",
+     "title": "Review 2 · Ji-woo's voicemail",
+     "src": "",
+     "script": "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and Minji, the influencer, has agreed to say a few words at eight. Call me back when you can. Bye!"
+    }
+   ],
+   "exercises": {
+    "u6a1b": {
+     "title": "1b · Leo's itinerary",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Leo changes planes in ___.",
+       "answer": [
+        "tokyo"
+       ]
+      },
+      {
+       "q": "2. He stays at the hotel for ___ nights.",
+       "answer": [
+        "4",
+        "four"
+       ]
+      },
+      {
+       "q": "3. Verdeo's stand at the fair is ___.",
+       "answer": [
+        "b14",
+        "b 14",
+        "stand b14"
+       ]
+      },
+      {
+       "q": "4. The interviews are on Monday at ___.",
+       "answer": [
+        "10",
+        "10.00",
+        "10:00",
+        "10 am",
+        "10 a.m.",
+        "ten"
+       ]
+      }
+     ],
+     "note": "Use Leo's itinerary on page 62."
+    },
+    "u6L2a": {
+     "title": "2a · Business travellers",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What is Sara's tip?",
+       "options": [
+        "Arrive at the airport early.",
+        "Check in online the night before.",
+        "Always travel with hand luggage."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why does Kenji take a gift?",
+       "options": [
+        "People remember him.",
+        "It is a rule in Mexico.",
+        "His company pays for it."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What does Amara do when her flight is cancelled?",
+       "options": [
+        "She calls the airline.",
+        "She takes a train.",
+        "She calls the hotel first."
+       ],
+       "answer": 2
+      },
+      {
+       "q": "What is David's problem?",
+       "options": [
+        "He hates flying.",
+        "Jet lag.",
+        "Lost luggage."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What does David do to avoid it?",
+       "options": [
+        "He goes to bed early.",
+        "He takes a morning flight and stays awake until 10 p.m.",
+        "He sleeps on the plane."
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen to four business travellers and choose the correct answer.",
+     "audio": "6.1"
+    },
+    "u6a3": {
+     "title": "3 · Travel and events",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. boarding pass → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "2. connecting flight → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "3. jet lag → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "4. itinerary → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "5. venue → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "6. catering → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "7. guest list → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "8. stand → ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "a tiredness after a long flight · b the place where an event happens · c the names of people invited · d the document you show to get on a plane · e the space where a company shows its products at a fair · f a second flight to complete a journey · g a detailed plan of a trip · h the food and drink at an event"
+    },
+    "u6a4": {
+     "title": "4 · Leo's message",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Hi Hana, bad news! My flight is ___ – two hours late.",
+       "answer": [
+        "delayed"
+       ]
+      },
+      {
+       "q": "So I'll miss my ___ flight in Tokyo.",
+       "answer": [
+        "connecting"
+       ]
+      },
+      {
+       "q": "The airline will put me on the next one. I've got a new boarding ___.",
+       "answer": [
+        "pass"
+       ]
+      },
+      {
+       "q": "I'll ___ in at the hotel around midnight.",
+       "answer": [
+        "check"
+       ]
+      },
+      {
+       "q": "Can you send me the guest ___ for Monday's dinner?",
+       "answer": [
+        "list"
+       ]
+      },
+      {
+       "q": "PS I think I'll have terrible jet ___ tomorrow!",
+       "answer": [
+        "lag"
+       ]
+      }
+     ]
+    },
+    "u6a6": {
+     "title": "6 · The first conditional",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which tense do we use after if?",
+       "options": [
+        "will + infinitive",
+        "the Present Simple",
+        "the Past Simple"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which form do we use in the other part of the sentence?",
+       "options": [
+        "will / won't + infinitive",
+        "the Present Continuous",
+        "would + infinitive"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Unless you check in online, you'll queue.\" Unless means …",
+       "options": [
+        "if",
+        "if not",
+        "when"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "\"When I arrive, I'll call you.\" The speaker is …",
+       "options": [
+        "sure he will arrive",
+        "not sure he will arrive"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Look at the sentences on page 65."
+    },
+    "u6a7": {
+     "title": "7 · First conditional and phrasal verbs",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "If the flight ___ late, we'll miss the dinner.",
+       "options": [
+        "is",
+        "will be"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I'll call you when I ___ at the hotel.",
+       "options": [
+        "arrive",
+        "'ll arrive"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "___ you book today, the hotel will be full.",
+       "options": [
+        "If",
+        "Unless"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "If you have time, you ___ the fish market.",
+       "options": [
+        "love",
+        "'ll love"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The plane took ___ at 23.40.",
+       "options": [
+        "off",
+        "out"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Can you pick ___ at the airport?",
+       "options": [
+        "me up",
+        "up me"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We need to set ___ early tomorrow.",
+       "options": [
+        "off",
+        "on"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u6a9": {
+     "title": "9 · Planning a launch event",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Know why → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "Book early → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "Look after your guests → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "Keep it short → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "The day after → paragraph ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–E)."
+    },
+    "u6a10": {
+     "title": "10 · Five tips from the professionals",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Why do you need one clear goal for an event?",
+       "options": [
+        "It is cheaper.",
+        "If you don't know why, your guests won't know either.",
+        "The venue asks for it."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What happens if you book a venue early?",
+       "options": [
+        "You get a better price.",
+        "You can change the date.",
+        "The catering is free."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What should you send to guests from abroad?",
+       "options": [
+        "a gift",
+        "an itinerary and tips for getting around",
+        "a guest list"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "How long should speeches be?",
+       "options": [
+        "under ten minutes",
+        "about twenty minutes",
+        "one hour"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What should you do within 48 hours?",
+       "options": [
+        "pay the venue",
+        "thank the guests and send photos",
+        "plan the next event"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u6a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "completely reserved, with no free places → booked ___",
+       "answer": [
+        "up"
+       ]
+      },
+      {
+       "q": "food that some people can't or don't eat → dietary ___",
+       "answer": [
+        "needs"
+       ]
+      },
+      {
+       "q": "travel from place to place in a city → get ___",
+       "answer": [
+        "around"
+       ]
+      },
+      {
+       "q": "contact someone again after an event → follow ___",
+       "answer": [
+        "up"
+       ]
+      }
+     ]
+    },
+    "u6a12": {
+     "title": "12 · Small talk at the trade fair",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Is this your first ___ in Busan?",
+       "answer": [
+        "time"
+       ]
+      },
+      {
+       "q": "Where are you ___?",
+       "answer": [
+        "staying"
+       ]
+      },
+      {
+       "q": "Can you ___ anywhere to eat?",
+       "answer": [
+        "recommend"
+       ]
+      },
+      {
+       "q": "If you like fish, you should ___ Jagalchi market.",
+       "answer": [
+        "try"
+       ]
+      },
+      {
+       "q": "If you like spicy food, you'll ___ dwaeji gukbap.",
+       "answer": [
+        "love"
+       ]
+      },
+      {
+       "q": "That sounds great. I'll ___ try it.",
+       "answer": [
+        "definitely"
+       ]
+      }
+     ],
+     "note": "first time · staying · recommend · try · love · definitely",
+     "audio": "6.2"
+    },
+    "u6L13": {
+     "title": "13 · Linking sounds",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "check in – which sounds link?",
+       "options": [
+        "k + i",
+        "n + c"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "pick it up – how many links?",
+       "options": [
+        "one",
+        "two"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "get on a plane – which sounds link?",
+       "options": [
+        "t + o and n + a",
+        "g + e"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "look around – which sounds link?",
+       "options": [
+        "k + a",
+        "d + l"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "A consonant at the end of a word links to a vowel at the start of the next word.",
+     "audio": "6.3"
+    },
+    "u6a16": {
+     "title": "16 · Ji-woo's invitation",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Dear Ms Seo, We are delighted to invite you …”",
+       "options": [
+        "programme",
+        "reply",
+        "greeting and purpose",
+        "date, time and venue",
+        "closing"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Teal: “The party will take place on Friday 28 November …”",
+       "options": [
+        "programme",
+        "reply",
+        "greeting and purpose",
+        "date, time and venue",
+        "closing"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Amber: “After a short welcome at 7.30, our CEO …”",
+       "options": [
+        "programme",
+        "reply",
+        "greeting and purpose",
+        "date, time and venue",
+        "closing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Purple: “Please let us know by 14 November …”",
+       "options": [
+        "programme",
+        "reply",
+        "greeting and purpose",
+        "date, time and venue",
+        "closing"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Grey: “We look forward to seeing you …”",
+       "options": [
+        "programme",
+        "reply",
+        "greeting and purpose",
+        "date, time and venue",
+        "closing"
+       ],
+       "answer": 4
+      }
+     ]
+    },
+    "u6a20": {
+     "title": "20 · What happens to Leo?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "His phone died on the plane.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "His suitcase went to Tokyo.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He took the metro to the hotel.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "A taxi driver who spoke Portuguese helped him.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He bought a suit at the fair.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "His suitcase arrives at the end.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "6.4"
+    },
+    "u6a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Hana called Leo ten times.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It was sunny when Leo arrived.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Ji-woo solved a problem at a launch event.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Min-jun arrived early for his interview.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo wants to hire Ji-woo.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "6.4"
+    },
+    "u6a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "A taxi driver picked me ___.",
+       "answer": [
+        "up"
+       ]
+      },
+      {
+       "q": "If the airline doesn't find my bag, I'll ___ to buy a suit.",
+       "answer": [
+        "have"
+       ]
+      },
+      {
+       "q": "If they find it, they'll drop it ___ at your hotel.",
+       "answer": [
+        "off"
+       ]
+      },
+      {
+       "q": "What will you do if a big event ___ wrong?",
+       "answer": [
+        "goes"
+       ]
+      },
+      {
+       "q": "If you join Verdeo, what ___ you do in your first month?",
+       "answer": [
+        "will"
+       ]
+      },
+      {
+       "q": "Your suitcase has ___ from Tokyo!",
+       "answer": [
+        "arrived"
+       ]
+      }
+     ]
+    },
+    "u6can": {
+     "title": "In a nutshell · Unit 6",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can book travel and hotels and ask for services."
+      },
+      {
+       "q": "I can deal with travel problems."
+      },
+      {
+       "q": "I can talk about possible future situations with the first conditional."
+      },
+      {
+       "q": "I can make small talk with new contacts on safe topics."
+      },
+      {
+       "q": "I can give and ask for recommendations."
+      },
+      {
+       "q": "I can plan an event and write an invitation."
+      }
+     ]
+    },
+    "r2a2": {
+     "title": "Review 2 · 2 · Marina's email",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Why did they move the date?",
+       "options": [
+        "The venue was booked up on the 21st.",
+        "Marina was busy.",
+        "The weather was bad."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How many guests are coming from abroad?",
+       "options": [
+        "120",
+        "30",
+        "21"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What happens if the weather is good?",
+       "options": [
+        "The party will start earlier.",
+        "Drinks will be on the roof terrace.",
+        "They will invite more guests."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "When is Marina meeting Hanbit?",
+       "options": [
+        "on Wednesday",
+        "on Thursday",
+        "on Friday"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Read the email on page 73."
+    },
+    "r2a4": {
+     "title": "Review 2 · 4 · Ji-woo's voicemail",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Venue: the rooftop at the Lotte Hotel in ___",
+       "answer": [
+        "myeongdong"
+       ]
+      },
+      {
+       "q": "Date: Friday the ___",
+       "answer": [
+        "28th",
+        "28",
+        "twenty-eighth"
+       ]
+      },
+      {
+       "q": "Guests: about ___",
+       "answer": [
+        "120",
+        "a hundred and twenty",
+        "one hundred and twenty"
+       ]
+      },
+      {
+       "q": "Guest list needed by: ___",
+       "answer": [
+        "monday"
+       ]
+      },
+      {
+       "q": "Speaker at 8 p.m.: ___",
+       "answer": [
+        "minji"
+       ]
+      }
+     ],
+     "note": "Listen to Ji-woo's voicemail and complete the notes.",
+     "audio": "R2"
+    },
+    "r2a5": {
+     "title": "Review 2 · 5 · Language check",
+     "type": "gap",
+     "items": [
+      {
+       "q": "We didn't ___ a decision – let's meet again on Monday.",
+       "answer": [
+        "reach"
+       ]
+      },
+      {
+       "q": "Sorry, you're breaking ___. Can you hear me?",
+       "answer": [
+        "up"
+       ]
+      },
+      {
+       "q": "If you book early, you'll ___ a better price.",
+       "answer": [
+        "get"
+       ]
+      },
+      {
+       "q": "I'm ___ Tom at the airport at ten. It's all arranged.",
+       "answer": [
+        "meeting"
+       ]
+      },
+      {
+       "q": "Can you pick me ___ at the station?",
+       "answer": [
+        "up"
+       ]
+      },
+      {
+       "q": "Could I just ___? I haven't finished.",
+       "answer": [
+        "finish"
+       ]
+      }
+     ],
+     "note": "Complete the sentences with one word."
+    }
+   },
+   "card": "pages/card-u6.jpg?v=9bbc5030"
   },
   {
    "short": "Unit 7",
    "title": "Customer Service",
    "goals": "handling complaints · apologising and offering solutions · explaining what went wrong · replying to a complaint in writing",
    "icon": "headset",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p076.jpg?v=2512f974",
+     "label": "p. 76 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 66.1,
+       "ex": "u7a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p077.jpg?v=3afada81",
+     "label": "p. 77 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "7.1",
+       "lex": "u7L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p078.jpg?v=326ab2ce",
+     "label": "p. 78 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u7a3"
+      },
+      {
+       "x": 96.4,
+       "y": 40.9,
+       "ex": "u7a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p079.jpg?v=e0fbc8e8",
+     "label": "p. 79 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u7a6"
+      },
+      {
+       "x": 3.6,
+       "y": 53.1,
+       "ex": "u7a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p080.jpg?v=c8bbe7e3",
+     "label": "p. 80 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 72.4,
+       "ex": "u7a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u7a10"
+      },
+      {
+       "x": 96.4,
+       "y": 52.5,
+       "ex": "u7a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p081.jpg?v=421b29a6",
+     "label": "p. 81 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 37.9,
+       "audio": "7.2"
+      },
+      {
+       "x": 3.6,
+       "y": 42.5,
+       "ex": "u7a12"
+      },
+      {
+       "x": 96.4,
+       "y": 37.9,
+       "audio": "7.3",
+       "lex": "u7L13"
+      },
+      {
+       "x": 96.4,
+       "y": 59.7,
+       "audio": "7.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p082.jpg?v=6656c972",
+     "label": "p. 82 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 54.9,
+       "ex": "u7a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p083.jpg?v=5a484dbf",
+     "label": "p. 83 · Connected · Ep. 7",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49,
+       "audio": "7.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u7a20"
+      },
+      {
+       "x": 3.6,
+       "y": 67.5,
+       "audio": "7.4"
+      },
+      {
+       "x": 3.6,
+       "y": 72.1,
+       "ex": "u7a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u7a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p084.jpg?v=ca5bf39b",
+     "label": "p. 84 · Real-world task"
+    },
+    {
+     "img": "pages/p085.jpg?v=1db4afc1",
+     "label": "p. 85 · In a nutshell"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "7.1",
+     "title": "Three complaints",
+     "src": "",
+     "script": "CALL 1\nCUSTOMER: Hello. I ordered a coffee machine three weeks ago, and it still hasn't arrived. This is the third time I've called.\nAGENT: I'm so sorry about that. Could you give me your order number? … I see. I'm afraid it was sent to the wrong address. I'll send a new machine today, with free express delivery.\nCALL 2\nCUSTOMER: Hi. I've just received my invoice, and you've charged me twice for the same order.\nAGENT: Oh, I do apologise. Let me look into it … Yes, you're right. I'll refund the extra payment immediately. You'll see it in your account in three to five days. Thank you for telling us.\nCALL 3\nCUSTOMER: The new software stopped working while we were preparing a big presentation. My whole team can't work.\nAGENT: I completely understand – that must be very frustrating. I'm passing this to our technical team now, and they'll call you within thirty minutes."
+    },
+    {
+     "id": "7.2",
+     "title": "A call from Hanbit Foods",
+     "src": "",
+     "script": "YUNA: Leo, it's Yuna from Hanbit Foods. I'm afraid there seems to be a problem with your first delivery.\nLEO: Oh no. What's happened?\nYUNA: We were unpacking the boxes this morning when we noticed the labels. They're in Portuguese. And the flavours are wrong – there's no yuzu, no sesame. These are your Brazilian bars.\nLEO: I'm really sorry, Yuna. That's not what you ordered. Would you mind sending me some photos of the labels?\nYUNA: Of course. But our stores are expecting the Korean flavours next week.\nLEO: I completely understand. I'll find out what happened today. Could I possibly call you back by five o'clock with a solution?\nYUNA: Yes, please. I'll be in the office."
+    },
+    {
+     "id": "7.3",
+     "title": "Sounding sympathetic",
+     "src": "",
+     "script": "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\nEach sentence twice: first flat and bored, then warm and sympathetic, with a fall at the end."
+    },
+    {
+     "id": "7.4",
+     "title": "Connected · Ep. 7: The wrong delivery",
+     "src": "",
+     "script": "LEO: Diego, Emma, thanks for joining so quickly. So, what happened?\nDIEGO: OK. On Monday our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\nEMMA: And when the system came back, the labels for the two containers were swapped. Nobody noticed. We were moving forty containers that day.\nLEO: So Seoul got the Lisbon order …\nDIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago. She was very confused.\nLEO: I can imagine. OK. Hanbit's stores need the Korean bars by next Friday. What can we do?\nEMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\nLEO: Who pays for the air freight?\nEMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\nLEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\nLEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\nYUNA: I see. And the Korean flavours?\nLEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. And of course we'll collect the wrong boxes at no cost to you.\nYUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\nLEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\nYUNA: Ha! I'll ask my team. Maybe Mr Park will like them."
+    }
+   ],
+   "exercises": {
+    "u7a1b": {
+     "title": "1b · The complaint",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. The email is from ___ Foods.",
+       "answer": [
+        "hanbit"
+       ]
+      },
+      {
+       "q": "2. The order number is ___.",
+       "answer": [
+        "ko-2291",
+        "ko 2291",
+        "ko2291"
+       ]
+      },
+      {
+       "q": "3. The problem: the labels are in ___.",
+       "answer": [
+        "portuguese"
+       ]
+      },
+      {
+       "q": "4. The stores need the products by ___.",
+       "answer": [
+        "friday",
+        "next friday",
+        "friday 21 november",
+        "21 november"
+       ]
+      }
+     ],
+     "note": "Use the email on page 76."
+    },
+    "u7L2a": {
+     "title": "2a · Three complaints",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Call 1: What is the problem?",
+       "options": [
+        "The machine is broken.",
+        "The machine hasn't arrived.",
+        "The price is wrong."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Call 1: What does the agent offer?",
+       "options": [
+        "a refund",
+        "a new machine with free express delivery",
+        "a discount"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Call 2: What is the problem?",
+       "options": [
+        "a double payment",
+        "a late invoice",
+        "a wrong address"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Call 3: When did the software stop working?",
+       "options": [
+        "while they were preparing a presentation",
+        "during the night",
+        "after an update"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Call 3: What will happen?",
+       "options": [
+        "The agent will visit the office.",
+        "The technical team will call within 30 minutes.",
+        "The customer gets a refund."
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen to three customer service calls and choose the correct answer.",
+     "audio": "7.1"
+    },
+    "u7a3": {
+     "title": "3 · Problems and solutions",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. a refund → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "2. a replacement → ___",
+       "answer": [
+        "e"
+       ]
+      },
+      {
+       "q": "3. faulty → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "4. damaged → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "5. look into → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "6. sort out → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "7. compensation → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "8. a goodwill gesture → ___",
+       "answer": [
+        "f"
+       ]
+      }
+     ],
+     "note": "a not working correctly · b try to find out the facts · c money you give back · d money or a service because of a problem · e a new product instead of a broken one · f something you give to keep a good relationship · g broken or harmed · h solve"
+    },
+    "u7a4": {
+     "title": "4 · Leo's notes",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Hanbit received the wrong ___ – Brazilian bars.",
+       "answer": [
+        "delivery",
+        "order",
+        "products"
+       ]
+      },
+      {
+       "q": "I'll ___ into it with Diego today.",
+       "answer": [
+        "look"
+       ]
+      },
+      {
+       "q": "Some boxes are also ___ – broken in the corner.",
+       "answer": [
+        "damaged"
+       ]
+      },
+      {
+       "q": "Offer a full ___ or a replacement?",
+       "answer": [
+        "refund"
+       ]
+      },
+      {
+       "q": "Maybe a goodwill ___: free samples for their stores.",
+       "answer": [
+        "gesture"
+       ]
+      },
+      {
+       "q": "Promise: we'll ___ it out by Wednesday!",
+       "answer": [
+        "sort"
+       ]
+      }
+     ]
+    },
+    "u7a6": {
+     "title": "6 · Polite language and past tenses",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which sentence is the most polite?",
+       "options": [
+        "Send me the photos.",
+        "Would you mind sending me the photos?",
+        "You must send me the photos."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "After \"Would you mind …?\" we use …",
+       "options": [
+        "the infinitive",
+        "the -ing form",
+        "to + infinitive"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "\"We were loading the container when the system crashed.\" Which action was longer?",
+       "options": [
+        "were loading",
+        "crashed"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which tense do we use for the action that interrupts?",
+       "options": [
+        "Past Continuous",
+        "Past Simple"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Look at the sentences on page 79."
+    },
+    "u7a7": {
+     "title": "7 · Choose the correct form",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The system crashed while we ___ the order.",
+       "options": [
+        "were checking",
+        "checked"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "When the parcel arrived, the box ___ damaged.",
+       "options": [
+        "was",
+        "was being"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Would you mind ___ me the invoice again?",
+       "options": [
+        "sending",
+        "to send"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I was wondering ___ you could call me back.",
+       "options": [
+        "if",
+        "that"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I'm afraid there ___ to be a problem with your order.",
+       "options": [
+        "seems",
+        "is seeming"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We ___ the boxes when we noticed the labels.",
+       "options": [
+        "were unpacking",
+        "unpacked"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Could you ___ check the address?",
+       "options": [
+        "possibly",
+        "possible"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u7a9": {
+     "title": "9 · Turning angry customers into fans",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Listen first → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "A real apology → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "Complaints are good news → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "The danger of silence → paragraph ___",
+       "answer": [
+        "e"
+       ]
+      },
+      {
+       "q": "Solve and follow up → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–E)."
+    },
+    "u7a10": {
+     "title": "10 · Turning angry customers into fans",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What is the \"service recovery paradox\"?",
+       "options": [
+        "Customers who complain never come back.",
+        "Customers can be more loyal after a problem is solved well.",
+        "Good service is always expensive."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What should you do while the customer is explaining?",
+       "options": [
+        "interrupt with solutions",
+        "listen without interrupting",
+        "check the computer"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which apology is better?",
+       "options": [
+        "\"We're sorry if you were unhappy.\"",
+        "\"We're sorry, we made a mistake.\""
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why do good agents offer a choice?",
+       "options": [
+        "It is cheaper.",
+        "The customer feels in control.",
+        "The manager says so."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What happens to a complaint without an answer?",
+       "options": [
+        "It disappears.",
+        "It becomes a bad online review.",
+        "It goes to the manager."
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u7a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "faithful, buying from the same company again → ___",
+       "answer": [
+        "loyal"
+       ]
+      },
+      {
+       "q": "reasons you give to avoid blame → ___",
+       "answer": [
+        "excuses"
+       ]
+      },
+      {
+       "q": "honestly, really meaning it → ___",
+       "answer": [
+        "sincerely"
+       ]
+      },
+      {
+       "q": "angry and impatient because you can't do something → ___",
+       "answer": [
+        "frustrated"
+       ]
+      }
+     ]
+    },
+    "u7a12": {
+     "title": "12 · A call from Hanbit Foods",
+     "type": "gap",
+     "items": [
+      {
+       "q": "I'm afraid there ___ to be a problem with your first delivery.",
+       "answer": [
+        "seems"
+       ]
+      },
+      {
+       "q": "We ___ unpacking the boxes this morning when we noticed the labels.",
+       "answer": [
+        "were"
+       ]
+      },
+      {
+       "q": "I'm really ___, Yuna.",
+       "answer": [
+        "sorry"
+       ]
+      },
+      {
+       "q": "Would you ___ sending me some photos?",
+       "answer": [
+        "mind"
+       ]
+      },
+      {
+       "q": "I completely ___.",
+       "answer": [
+        "understand"
+       ]
+      },
+      {
+       "q": "Could I ___ call you back by five?",
+       "answer": [
+        "possibly"
+       ]
+      }
+     ],
+     "note": "seems · were · sorry · mind · understand · possibly",
+     "audio": "7.2"
+    },
+    "u7L13": {
+     "title": "13 · Sounding sympathetic",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which version sounds sympathetic? \"I'm really sorry about that.\"",
+       "options": [
+        "the first",
+        "the second"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Sympathetic speakers usually …",
+       "options": [
+        "speak fast and flat",
+        "speak a little slower, with a fall at the end"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which word is stressed? \"That must be VERY frustrating.\"",
+       "options": [
+        "must",
+        "very",
+        "that"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen. Which version sounds warm and sympathetic?",
+     "audio": "7.3"
+    },
+    "u7a16": {
+     "title": "16 · Leo's reply",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Dear Ms Seo, Thank you for letting us know …”",
+       "options": [
+        "explanation",
+        "apology",
+        "thanks",
+        "solution",
+        "closing"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Teal: “I am very sorry for the inconvenience …”",
+       "options": [
+        "explanation",
+        "apology",
+        "thanks",
+        "solution",
+        "closing"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “While our team was loading two containers …”",
+       "options": [
+        "explanation",
+        "apology",
+        "thanks",
+        "solution",
+        "closing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Purple: “The correct products will arrive by air …”",
+       "options": [
+        "explanation",
+        "apology",
+        "thanks",
+        "solution",
+        "closing"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Grey: “Thank you again for your patience …”",
+       "options": [
+        "explanation",
+        "apology",
+        "thanks",
+        "solution",
+        "closing"
+       ],
+       "answer": 4
+      }
+     ]
+    },
+    "u7a20": {
+     "title": "20 · What went wrong?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The team was loading two containers.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The system crashed.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "A truck had an accident.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The labels were swapped.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The Korean bars went to Lisbon.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Verdeo pays for the air freight.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "7.4"
+    },
+    "u7a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The containers were in Santos.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Nordhaven was moving four containers that day.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The Korean bars will arrive on Wednesday.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yuna is angry with Leo at the end.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo offers the Brazilian bars to Yuna's office.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "7.4"
+    },
+    "u7a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "While they were ___, the computer system crashed.",
+       "answer": [
+        "loading"
+       ]
+      },
+      {
+       "q": "Nobody ___.",
+       "answer": [
+        "noticed"
+       ]
+      },
+      {
+       "q": "The mistake ___ in our system.",
+       "answer": [
+        "happened"
+       ]
+      },
+      {
+       "q": "First, thank you for being so ___.",
+       "answer": [
+        "patient"
+       ]
+      },
+      {
+       "q": "We've found ___ what went wrong.",
+       "answer": [
+        "out"
+       ]
+      },
+      {
+       "q": "It's our job to ___ it.",
+       "answer": [
+        "fix"
+       ]
+      }
+     ]
+    },
+    "u7can": {
+     "title": "In a nutshell · Unit 7",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can listen to a complaint and show that I understand."
+      },
+      {
+       "q": "I can apologise sincerely and sound sympathetic."
+      },
+      {
+       "q": "I can explain what went wrong with the Past Continuous and Past Simple."
+      },
+      {
+       "q": "I can use polite language to make requests."
+      },
+      {
+       "q": "I can offer solutions such as a refund or a replacement."
+      },
+      {
+       "q": "I can reply to a complaint in writing."
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u7.jpg?v=13967a86"
   },
   {
    "short": "Unit 8",
    "title": "Products & Services",
    "goals": "describing products · comparing options · explaining features and benefits · giving a product demo",
    "icon": "box",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p086.jpg?v=5bc482fd",
+     "label": "p. 86 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 66.1,
+       "ex": "u8a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p087.jpg?v=8f5ec737",
+     "label": "p. 87 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "8.1",
+       "lex": "u8L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p088.jpg?v=1478b8f2",
+     "label": "p. 88 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u8a3"
+      },
+      {
+       "x": 96.4,
+       "y": 40.9,
+       "ex": "u8a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p089.jpg?v=3bdbca24",
+     "label": "p. 89 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u8a6"
+      },
+      {
+       "x": 3.6,
+       "y": 51.6,
+       "ex": "u8a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p090.jpg?v=fcfc4fed",
+     "label": "p. 90 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 64.4,
+       "ex": "u8a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u8a10"
+      },
+      {
+       "x": 96.4,
+       "y": 47.5,
+       "ex": "u8a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p091.jpg?v=50214aae",
+     "label": "p. 91 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 39.2,
+       "audio": "8.2"
+      },
+      {
+       "x": 3.6,
+       "y": 43.8,
+       "ex": "u8a12"
+      },
+      {
+       "x": 96.4,
+       "y": 39.2,
+       "audio": "8.3",
+       "lex": "u8L13"
+      },
+      {
+       "x": 96.4,
+       "y": 60,
+       "audio": "8.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p092.jpg?v=a3b09e98",
+     "label": "p. 92 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 40.3,
+       "ex": "u8a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p093.jpg?v=39a0315f",
+     "label": "p. 93 · Connected · Ep. 8",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49,
+       "audio": "8.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u8a20"
+      },
+      {
+       "x": 3.6,
+       "y": 68,
+       "audio": "8.4"
+      },
+      {
+       "x": 3.6,
+       "y": 72.6,
+       "ex": "u8a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u8a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p094.jpg?v=191865f2",
+     "label": "p. 94 · Real-world task"
+    },
+    {
+     "img": "pages/p095.jpg?v=c144724b",
+     "label": "p. 95 · In a nutshell"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "8.1",
+     "title": "Three products",
+     "src": "",
+     "script": "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\nSPEAKER 2: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again.\nSPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancelling is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."
+    },
+    {
+     "id": "8.2",
+     "title": "Features and benefits",
+     "src": "",
+     "script": "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.\nYUNA: Interesting. How are they different from the bars you sell in Brazil?\nJI-WOO: They're less sweet, because Korean customers told us they prefer that. And the bars are a bit smaller – forty grams instead of fifty.\nYUNA: Why smaller?\nJI-WOO: People here eat them between meals, so a smaller bar is the perfect snack. It also means we can keep the price under two thousand won.\nYUNA: That's important for us. And the shelf life?\nJI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less."
+    },
+    {
+     "id": "8.3",
+     "title": "Stress in compound nouns",
+     "src": "",
+     "script": "1 SHELF life · 2 PRICE point · 3 SNACK bar · 4 TRADE fair · 5 CUSTOMER service · 6 SALES team\n1 The shelf life is nine months. 2 What's the price point? 3 It's a healthy snack bar. 4 We met at a trade fair. 5 Call customer service. 6 Our sales team is in Seoul."
+    },
+    {
+     "id": "8.4",
+     "title": "Connected · Ep. 8: The taste test",
+     "src": "",
+     "script": "YUNA: Thank you for coming, Leo, Ji-woo. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\nLEO: Then let's keep it simple. Ji-woo, would you like to start?\nMR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs another snack bar.\nJI-WOO: Of course. This is our yuzu bar. Please try it.\nMR PARK: Hm. It's … good. Fresher than I expected.\nJI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\nMR PARK: Every company says \"healthy\". What makes you different?\nLEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\nMR PARK: \"By far the only one\"? Is that correct English, Mr Martins?\nLEO: Ha – no. It's the only one. Full stop.\nMR PARK: I like a man who admits his mistakes. And the packaging?\nJI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\nMR PARK: Hm. Yuna, put them in twenty stores. Three months. Then we'll see.\nYUNA: Yes, Mr Park.\nLEO: Thank you. You won't regret it.\nMR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."
+    }
+   ],
+   "exercises": {
+    "u8a1b": {
+     "title": "1b · The Verdeo Korea range",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. There are ___ flavours.",
+       "answer": [
+        "3",
+        "three"
+       ]
+      },
+      {
+       "q": "2. Each bar weighs ___ grams.",
+       "answer": [
+        "40",
+        "forty"
+       ]
+      },
+      {
+       "q": "3. The shelf life is ___ months.",
+       "answer": [
+        "9",
+        "nine"
+       ]
+      },
+      {
+       "q": "4. The packaging is made of recyclable ___.",
+       "answer": [
+        "paper"
+       ]
+      }
+     ],
+     "note": "Use the product card on page 86."
+    },
+    "u8L2a": {
+     "title": "2a · Three products",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The new chair is …",
+       "options": [
+        "cheaper than the old one",
+        "slightly more expensive but far more comfortable",
+        "exactly the same price"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What is special about the cloud storage plan?",
+       "options": [
+        "two terabytes for the price of one",
+        "it's free",
+        "it's the fastest"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The cloud plan is …",
+       "options": [
+        "less secure than the big names",
+        "just as secure as the big names"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The headphones are …",
+       "options": [
+        "cheaper than the basic ones",
+        "not as cheap as the basic ones"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What is the benefit of the headphones?",
+       "options": [
+        "You can work without distractions.",
+        "They are waterproof.",
+        "They have a long battery life."
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen to three product descriptions and choose the correct answer.",
+     "audio": "8.1"
+    },
+    "u8a3": {
+     "title": "3 · Describing products",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. feature → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "2. benefit → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "3. shelf life → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "4. price point → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "5. range → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "6. durable → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "7. user-friendly → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "8. eco-friendly → ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "a how long a product can stay in a shop · b a group of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps the customer · g strong, lasting a long time · h the price at which a product is sold"
+    },
+    "u8a4": {
+     "title": "4 · A product review",
+     "type": "gap",
+     "items": [
+      {
+       "q": "It's the most ___ bag I've ever had – it's ten years old!",
+       "answer": [
+        "durable"
+       ]
+      },
+      {
+       "q": "The app is very ___ – my mum uses it.",
+       "answer": [
+        "user-friendly"
+       ]
+      },
+      {
+       "q": "Great value for ___ at only €35.",
+       "answer": [
+        "money"
+       ]
+      },
+      {
+       "q": "My favourite ___ is the hidden pocket.",
+       "answer": [
+        "feature"
+       ]
+      },
+      {
+       "q": "The best ___ is that I never lose my keys now.",
+       "answer": [
+        "benefit"
+       ]
+      },
+      {
+       "q": "It's ___-friendly too: made from recycled bottles.",
+       "answer": [
+        "eco"
+       ]
+      }
+     ]
+    },
+    "u8a6": {
+     "title": "6 · Comparing",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "How do we make the comparative of a short adjective like cheap?",
+       "options": [
+        "more cheap",
+        "cheaper"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which word shows a big difference?",
+       "options": [
+        "slightly",
+        "much"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "\"It's not as sweet as the original\" means …",
+       "options": [
+        "it's sweeter",
+        "it's less sweet"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which is correct?",
+       "options": [
+        "the most good",
+        "the best"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Look at the sentences on page 89."
+    },
+    "u8a7": {
+     "title": "7 · Choose the correct form",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "This model is ___ than the old one.",
+       "options": [
+        "lighter",
+        "more light"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It's ___ the cheapest option on the market.",
+       "options": [
+        "by far",
+        "much"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The new bar is ___ as sweet as the old one.",
+       "options": [
+        "nearly",
+        "much"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "This plan is ___ more expensive – only €1 more.",
+       "options": [
+        "slightly",
+        "far"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It's the ___ product we've ever made.",
+       "options": [
+        "most popular",
+        "popularest"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Our delivery is ___ than theirs.",
+       "options": [
+        "faster",
+        "more fast"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It isn't ___ good as I expected.",
+       "options": [
+        "as",
+        "so much"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u8a9": {
+     "title": "9 · Don't sell the drill",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Two sellers → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "Three steps → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "Customers buy results → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "Keep it short → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–D)."
+    },
+    "u8a10": {
+     "title": "10 · Don't sell the drill – sell the hole",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What do customers really buy?",
+       "options": [
+        "features",
+        "what the features do for them",
+        "the cheapest product"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why is the second laptop seller better?",
+       "options": [
+        "He is cheaper.",
+        "He talks about benefits.",
+        "He knows more features."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What is the first step of a good demo?",
+       "options": [
+        "show all the features",
+        "find out what the customer needs",
+        "give the price"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "How many features should you show?",
+       "options": [
+        "two or three",
+        "all of them",
+        "ten"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "After how long did viewers stop watching online demos?",
+       "options": [
+        "30 seconds",
+        "two and a half minutes",
+        "ten minutes"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u8a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "a tool for making holes → a ___",
+       "answer": [
+        "drill"
+       ]
+      },
+      {
+       "q": "becomes slower → slows ___",
+       "answer": [
+        "down"
+       ]
+      },
+      {
+       "q": "change into other words → ___",
+       "answer": [
+        "translate"
+       ]
+      },
+      {
+       "q": "people who watch something → ___",
+       "answer": [
+        "viewers"
+       ]
+      }
+     ]
+    },
+    "u8a12": {
+     "title": "12 · Features and benefits",
+     "type": "gap",
+     "items": [
+      {
+       "q": "They're ___ sweet, because Korean customers prefer that.",
+       "answer": [
+        "less"
+       ]
+      },
+      {
+       "q": "The bars are a bit ___ – forty grams instead of fifty.",
+       "answer": [
+        "smaller"
+       ]
+      },
+      {
+       "q": "A smaller bar is the ___ snack.",
+       "answer": [
+        "perfect"
+       ]
+      },
+      {
+       "q": "It also ___ we can keep the price under 2,000 won.",
+       "answer": [
+        "means"
+       ]
+      },
+      {
+       "q": "That's much ___ than most fresh snacks.",
+       "answer": [
+        "longer"
+       ]
+      },
+      {
+       "q": "So your stores ___ less.",
+       "answer": [
+        "waste"
+       ]
+      }
+     ],
+     "note": "less · smaller · perfect · means · longer · waste",
+     "audio": "8.2"
+    },
+    "u8L13": {
+     "title": "13 · Stress in compound nouns",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "shelf life",
+       "options": [
+        "SHELF life",
+        "shelf LIFE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "price point",
+       "options": [
+        "PRICE point",
+        "price POINT"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "customer service",
+       "options": [
+        "CUSTOMER service",
+        "customer SERVICE"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "sales team",
+       "options": [
+        "SALES team",
+        "sales TEAM"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen. Where is the stress?",
+     "audio": "8.3"
+    },
+    "u8a16": {
+     "title": "16 · A product description",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Meet the Verdeo Yuzu Bar …”",
+       "options": [
+        "name and what it is",
+        "features and benefits",
+        "comparison",
+        "call to action"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “With 10 g of protein and no added sugar, it keeps you going …”",
+       "options": [
+        "name and what it is",
+        "features and benefits",
+        "comparison",
+        "call to action"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “It's less sweet than most snack bars, but just as tasty …”",
+       "options": [
+        "name and what it is",
+        "features and benefits",
+        "comparison",
+        "call to action"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “Try all three flavours – now in Hanbit stores.”",
+       "options": [
+        "name and what it is",
+        "features and benefits",
+        "comparison",
+        "call to action"
+       ],
+       "answer": 3
+      }
+     ]
+    },
+    "u8a20": {
+     "title": "20 · The taste test",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Mr Park tries the yuzu bar.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He thinks it is too sweet.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo makes a mistake in English.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mr Park orders 200 stores.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The test lasts three months.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mr Park wants a box of the black rice bars.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "8.4"
+    },
+    "u8a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Mr Park has thirty minutes.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The yuzu bar has 10 g of protein.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Verdeo's bar is more expensive than imported brands.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The pack can be closed again.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Mr Park likes people who admit mistakes.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "8.4"
+    },
+    "u8a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "It's ___ than I expected.",
+       "answer": [
+        "fresher"
+       ]
+      },
+      {
+       "q": "What this ___ for your customers is a healthy snack.",
+       "answer": [
+        "means"
+       ]
+      },
+      {
+       "q": "Our bar is ___ cheaper than the imported brands.",
+       "answer": [
+        "slightly"
+       ]
+      },
+      {
+       "q": "… but it's just as ___.",
+       "answer": [
+        "good"
+       ]
+      },
+      {
+       "q": "It's the ___ one made for this market.",
+       "answer": [
+        "only"
+       ]
+      },
+      {
+       "q": "So people can eat half now and half ___.",
+       "answer": [
+        "later"
+       ]
+      }
+     ]
+    },
+    "u8can": {
+     "title": "In a nutshell · Unit 8",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can describe a product and its features."
+      },
+      {
+       "q": "I can compare products with comparatives, superlatives and (not) as … as."
+      },
+      {
+       "q": "I can show big and small differences with much, slightly and by far."
+      },
+      {
+       "q": "I can turn features into benefits for the customer."
+      },
+      {
+       "q": "I can give a short product demo and answer questions."
+      },
+      {
+       "q": "I can write a clear product description."
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u8.jpg?v=43e36db4"
   },
   {
    "short": "Unit 9",
    "title": "Marketing & Sales",
    "goals": "describing a campaign · talking about results · reporting what customers said · pitching a product",
    "icon": "mega",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p096.jpg?v=8ae501fa",
+     "label": "p. 96 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 67.7,
+       "ex": "u9a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p097.jpg?v=2b703518",
+     "label": "p. 97 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "9.1",
+       "lex": "u9L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p098.jpg?v=74e6a31b",
+     "label": "p. 98 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u9a3"
+      },
+      {
+       "x": 96.4,
+       "y": 38.8,
+       "ex": "u9a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p099.jpg?v=d2040a78",
+     "label": "p. 99 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u9a6"
+      },
+      {
+       "x": 3.6,
+       "y": 51.9,
+       "ex": "u9a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p100.jpg?v=0f5ee8a9",
+     "label": "p. 100 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.1,
+       "ex": "u9a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u9a10"
+      },
+      {
+       "x": 96.4,
+       "y": 47.5,
+       "ex": "u9a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p101.jpg?v=2c7fa9a4",
+     "label": "p. 101 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 42.2,
+       "audio": "9.2"
+      },
+      {
+       "x": 3.6,
+       "y": 46.8,
+       "ex": "u9a12"
+      },
+      {
+       "x": 96.4,
+       "y": 42.2,
+       "audio": "9.3",
+       "lex": "u9L13"
+      },
+      {
+       "x": 96.4,
+       "y": 60.5,
+       "audio": "9.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p102.jpg?v=ae39c774",
+     "label": "p. 102 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49.6,
+       "ex": "u9a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p103.jpg?v=f859fb80",
+     "label": "p. 103 · Connected · Ep. 9",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49,
+       "audio": "9.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u9a20"
+      },
+      {
+       "x": 3.6,
+       "y": 68,
+       "audio": "9.4"
+      },
+      {
+       "x": 3.6,
+       "y": 72.6,
+       "ex": "u9a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u9a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p104.jpg?v=b9c0e67a",
+     "label": "p. 104 · Real-world task"
+    },
+    {
+     "img": "pages/p105.jpg?v=b4631fe3",
+     "label": "p. 105 · In a nutshell"
+    },
+    {
+     "img": "pages/p106.jpg?v=63feb422",
+     "label": "p. 106 · Review 3 · Game"
+    },
+    {
+     "img": "pages/p107.jpg?v=74ca8cd7",
+     "label": "p. 107 · Review 3 · Skills",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "r3a2"
+      },
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "audio": "R3"
+      },
+      {
+       "x": 96.4,
+       "y": 18,
+       "ex": "r3a4"
+      },
+      {
+       "x": 96.4,
+       "y": 37,
+       "ex": "r3a5"
+      }
+     ]
+    },
+    {
+     "img": "pages/p108.jpg?v=1cc03462",
+     "label": "p. 108 · Review 3 · Mediation"
+    },
+    {
+     "img": "pages/p109.jpg?v=d5f52b9d",
+     "label": "p. 109 · Review 3 · Culture"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "9.1",
+     "title": "What customers said",
+     "src": "",
+     "script": "JI-WOO: We asked fifty customers in the test stores about the bars. Here are some of the comments.\nCUSTOMER 1: I bought one because I saw it on Minji's channel. It's really tasty.\nCUSTOMER 2: The yuzu one is my favourite. But the box is hard to open.\nCUSTOMER 3: It's a bit expensive. I'll buy it again if there's a discount.\nCUSTOMER 4: I didn't know it was Brazilian! I thought it was a Korean brand.\nCUSTOMER 5: Do you sell it in convenience stores? I'd buy one every day on my way to work."
+    },
+    {
+     "id": "9.2",
+     "title": "Reporting results",
+     "src": "",
+     "script": "MARINA: So, Leo, how did the influencer test go?\nLEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times, and the engagement rate was 9.4%.\nMARINA: And sales?\nLEO: Sales in the twenty test stores went up by 65% in the first month. Ji-woo spoke to fifty customers, and almost two thirds said they had seen the bars on Minji's channel.\nMARINA: Any negative comments?\nLEO: A few people said the box was hard to open, and some told us it was a bit expensive. One customer asked if we sold the bars in convenience stores.\nMARINA: Convenience stores. Interesting. And the return on investment?\nLEO: Nearly five to one. We spent 12,500 dollars and sold about 60,000 dollars' worth of bars."
+    },
+    {
+     "id": "9.3",
+     "title": "Numbers and percentages",
+     "src": "",
+     "script": "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 0.5% – nought point five percent (zero point five percent)\n7 5:1 – five to one\n8 2027 – twenty twenty-seven"
+    },
+    {
+     "id": "9.4",
+     "title": "Connected · Ep. 9: Going viral",
+     "src": "",
+     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's last video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people asked where they could buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone. … Hello, Leo Martins.\nMS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director for new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\nJI-WOO: GoMart? Four thousand stores?\nLEO: She asked me to tell her our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
+    },
+    {
+     "id": "R3",
+     "title": "Review 3 · A customer call",
+     "src": "",
+     "script": "AGENT: Good afternoon, Verdeo customer service, this is Sara speaking.\nCUSTOMER: Hello. I bought a box of your sesame bars at GoMart yesterday, and two of the bars were broken.\nAGENT: I'm really sorry to hear that. Could you tell me the date on the box?\nCUSTOMER: Yes, it says best before the twelfth of June.\nAGENT: Thank you. What I can do is send you two new boxes – any flavour you like – free of charge.\nCUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\nAGENT: Of course. And would you mind telling me which store it was? We'd like to check the delivery.\nCUSTOMER: The one near Gangnam Station.\nAGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."
+    }
+   ],
+   "exercises": {
+    "u9a1b": {
+     "title": "1b · The campaign dashboard",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. The campaign ran for ___ weeks.",
+       "answer": [
+        "4",
+        "four"
+       ]
+      },
+      {
+       "q": "2. The videos were watched ___ million times.",
+       "answer": [
+        "1.8",
+        "1,8"
+       ]
+      },
+      {
+       "q": "3. Sales went up by ___%.",
+       "answer": [
+        "65"
+       ]
+      },
+      {
+       "q": "4. The budget was $___.",
+       "answer": [
+        "12,500",
+        "12500",
+        "12.500"
+       ]
+      }
+     ],
+     "note": "Use the dashboard on page 96."
+    },
+    "u9L2a": {
+     "title": "2a · What customers said",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Why did customer 1 buy a bar?",
+       "options": [
+        "She saw it on Minji's channel.",
+        "It was on special offer.",
+        "A friend recommended it."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is customer 2's problem?",
+       "options": [
+        "The price.",
+        "The box is hard to open.",
+        "The taste."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "When will customer 3 buy it again?",
+       "options": [
+        "next week",
+        "if there is a discount",
+        "never"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What surprised customer 4?",
+       "options": [
+        "It is Brazilian.",
+        "It is vegan.",
+        "It is new."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What does customer 5 want?",
+       "options": [
+        "a bigger bar",
+        "the bars in convenience stores",
+        "more flavours"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen to five customers and choose the correct answer.",
+     "audio": "9.1"
+    },
+    "u9a3": {
+     "title": "3 · Marketing and sales",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. target market → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "2. brand awareness → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "3. reach → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "4. engagement → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "5. conversion rate → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "6. word of mouth → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "7. lead → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "8. return on investment → ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "a how many people know a brand · b likes, comments and shares · c people telling friends about a product · d the people you want to sell to · e what you earn compared with what you spend · f a possible customer · g how many people see a post · h the percentage of people who buy"
+    },
+    "u9a4": {
+     "title": "4 · Ji-woo's post",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Our summer ___ starts today!",
+       "answer": [
+        "campaign"
+       ]
+      },
+      {
+       "q": "Our ___ market: young office workers in Seoul.",
+       "answer": [
+        "target"
+       ]
+      },
+      {
+       "q": "We're giving out 5,000 free ___ in the subway.",
+       "answer": [
+        "samples"
+       ]
+      },
+      {
+       "q": "We want to build brand ___ fast.",
+       "answer": [
+        "awareness"
+       ]
+      },
+      {
+       "q": "Please share this post – ___ of mouth is everything!",
+       "answer": [
+        "word"
+       ]
+      },
+      {
+       "q": "Last month's posts had great ___: 9% likes and comments.",
+       "answer": [
+        "engagement"
+       ]
+      }
+     ]
+    },
+    "u9a6": {
+     "title": "6 · The passive and reported speech",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "\"Three videos were posted.\" Do we know who posted them?",
+       "options": [
+        "Yes, it's important.",
+        "No, or it isn't important."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "How do we make the past passive?",
+       "options": [
+        "was / were + past participle",
+        "had + past participle",
+        "did + infinitive"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"It's tasty.\" → She said it ___ tasty.",
+       "options": [
+        "is",
+        "was"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which is correct?",
+       "options": [
+        "He told that the box was hard to open.",
+        "He said that the box was hard to open."
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Look at the sentences on page 99."
+    },
+    "u9a7": {
+     "title": "7 · Choose the correct form",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The campaign ___ in March.",
+       "options": [
+        "was launched",
+        "launched"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The bars ___ in Brazil.",
+       "options": [
+        "were made",
+        "made"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She ___ me that she loved the yuzu bar.",
+       "options": [
+        "told",
+        "said"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "He said he ___ the video the day before.",
+       "options": [
+        "had seen",
+        "has seen"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "They asked if we ___ online.",
+       "options": [
+        "sold",
+        "do we sell"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She told us ___ her the figures.",
+       "options": [
+        "to send",
+        "send"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The results ___ to the board last week.",
+       "options": [
+        "were presented",
+        "are presented"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u9a9": {
+     "title": "9 · The small campaign that went big",
+     "type": "gap",
+     "items": [
+      {
+       "q": "The idea → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "The results → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "The secret → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "The lesson → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–D)."
+    },
+    "u9a10": {
+     "title": "10 · The small campaign that went big",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Why didn't the company buy ads?",
+       "options": [
+        "It had a tiny budget.",
+        "Ads are illegal in Kenya.",
+        "It didn't want publicity."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What was in each box?",
+       "options": [
+        "a discount code",
+        "a handwritten card from the farmer",
+        "a free cup"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "How many office managers ordered tea in the first month?",
+       "options": [
+        "200",
+        "40",
+        "12"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What did the journalist ask?",
+       "options": [
+        "if she could visit the farm",
+        "for a free sample",
+        "for an interview in Berlin"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What did customers say they loved?",
+       "options": [
+        "the price",
+        "the story",
+        "the packaging"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u9a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "very small → ___",
+       "answer": [
+        "tiny"
+       ]
+      },
+      {
+       "q": "written by hand → ___",
+       "answer": [
+        "handwritten"
+       ]
+      },
+      {
+       "q": "was better than → ___ (every expectation)",
+       "answer": [
+        "exceeded"
+       ]
+      },
+      {
+       "q": "a person who writes for newspapers → ___",
+       "answer": [
+        "journalist"
+       ]
+      }
+     ]
+    },
+    "u9a12": {
+     "title": "12 · Reporting results",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Three videos ___ posted in four weeks.",
+       "answer": [
+        "were"
+       ]
+      },
+      {
+       "q": "They were ___ 1.8 million times.",
+       "answer": [
+        "watched"
+       ]
+      },
+      {
+       "q": "Sales went ___ by 65%.",
+       "answer": [
+        "up"
+       ]
+      },
+      {
+       "q": "Almost two thirds ___ they had seen the bars on Minji's channel.",
+       "answer": [
+        "said"
+       ]
+      },
+      {
+       "q": "Some ___ us it was a bit expensive.",
+       "answer": [
+        "told"
+       ]
+      },
+      {
+       "q": "One customer asked ___ we sold the bars in convenience stores.",
+       "answer": [
+        "if",
+        "whether"
+       ]
+      }
+     ],
+     "note": "were · watched · up · said · told · if",
+     "audio": "9.2"
+    },
+    "u9L13": {
+     "title": "13 · Numbers and percentages",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1.8 million",
+       "options": [
+        "one point eight million",
+        "one comma eight million"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "9.4%",
+       "options": [
+        "nine point four percent",
+        "nine point four percents"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "12,500",
+       "options": [
+        "twelve thousand five hundred",
+        "twelve thousands five hundreds"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2/3",
+       "options": [
+        "two thirds",
+        "two three"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen. How do we say these numbers?",
+     "audio": "9.3"
+    },
+    "u9a16": {
+     "title": "16 · A campaign report",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “The aim of the campaign was to …”",
+       "options": [
+        "aim",
+        "what we did",
+        "results",
+        "customer feedback",
+        "recommendations"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “Three videos were posted by …”",
+       "options": [
+        "aim",
+        "what we did",
+        "results",
+        "customer feedback",
+        "recommendations"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “Sales in the test stores rose by 65% …”",
+       "options": [
+        "aim",
+        "what we did",
+        "results",
+        "customer feedback",
+        "recommendations"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “Customers told us that the box was …”",
+       "options": [
+        "aim",
+        "what we did",
+        "results",
+        "customer feedback",
+        "recommendations"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Grey: “We recommend redesigning the box and …”",
+       "options": [
+        "aim",
+        "what we did",
+        "results",
+        "customer feedback",
+        "recommendations"
+       ],
+       "answer": 4
+      }
+     ]
+    },
+    "u9a20": {
+     "title": "20 · Going viral",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Minji's video was posted on Friday.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "It was watched three million times in a week.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The bars sold out in eleven stores.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ms Han saw the video herself on TV.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "GoMart has 4,000 stores.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo will meet Ms Han on Wednesday.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "9.4"
+    },
+    "u9a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "In the video, Minji is eating a bar on the subway.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Minji is laughing in the video.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ms Han is the director for new products.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ms Han asked for a long presentation.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Customers say the bars taste like home.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "9.4"
+    },
+    "u9a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "It ___ posted on Friday night.",
+       "answer": [
+        "was"
+       ]
+      },
+      {
+       "q": "Hundreds of people asked where they ___ buy the bars.",
+       "answer": [
+        "could"
+       ]
+      },
+      {
+       "q": "She said the bars ___ sold out in eleven stores.",
+       "answer": [
+        "had"
+       ]
+      },
+      {
+       "q": "My team ___ me it was your product.",
+       "answer": [
+        "told"
+       ]
+      },
+      {
+       "q": "The flavours were ___ here in Seoul.",
+       "answer": [
+        "created"
+       ]
+      },
+      {
+       "q": "She asked me to ___ her our story.",
+       "answer": [
+        "tell"
+       ]
+      }
+     ]
+    },
+    "u9can": {
+     "title": "In a nutshell · Unit 9",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can describe a marketing campaign and its aims."
+      },
+      {
+       "q": "I can talk about results with numbers and percentages."
+      },
+      {
+       "q": "I can use the past passive to describe what was done."
+      },
+      {
+       "q": "I can report what customers and colleagues said."
+      },
+      {
+       "q": "I can tell a story to make a sales pitch."
+      },
+      {
+       "q": "I can write a short campaign report."
+      }
+     ]
+    },
+    "r3a2": {
+     "title": "Review 3 · 2 · Jun's review",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Where did Jun first try the bar?",
+       "options": [
+        "at the office, from a colleague",
+        "at a trade fair",
+        "in a supermarket"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How is it different from most bars?",
+       "options": [
+        "It is cheaper.",
+        "It is much less sweet.",
+        "It is bigger."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What was the problem with the first box?",
+       "options": [
+        "It was late.",
+        "It was damaged.",
+        "It was the wrong flavour."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why isn't the review five stars?",
+       "options": [
+        "The pack is hard to open.",
+        "The agent was rude.",
+        "The price is high."
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Read the review on page 107."
+    },
+    "r3a4": {
+     "title": "Review 3 · 4 · A customer call",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Problem: two bars were ___",
+       "answer": [
+        "broken"
+       ]
+      },
+      {
+       "q": "Best before: the twelfth of ___",
+       "answer": [
+        "june"
+       ]
+      },
+      {
+       "q": "Solution: two new ___, free of charge",
+       "answer": [
+        "boxes"
+       ]
+      },
+      {
+       "q": "Flavour chosen: ___",
+       "answer": [
+        "yuzu"
+       ]
+      },
+      {
+       "q": "Store: near ___ Station",
+       "answer": [
+        "gangnam"
+       ]
+      }
+     ],
+     "note": "Listen to the call and complete the notes.",
+     "audio": "R3"
+    },
+    "r3a5": {
+     "title": "Review 3 · 5 · Language check",
+     "type": "gap",
+     "items": [
+      {
+       "q": "I'm afraid there ___ to be a problem with your order.",
+       "answer": [
+        "seems"
+       ]
+      },
+      {
+       "q": "Would you mind ___ me the photos?",
+       "answer": [
+        "sending"
+       ]
+      },
+      {
+       "q": "It's ___ far the best product on the market.",
+       "answer": [
+        "by"
+       ]
+      },
+      {
+       "q": "It isn't as cheap ___ the basic model.",
+       "answer": [
+        "as"
+       ]
+      },
+      {
+       "q": "The campaign was ___ in May.",
+       "answer": [
+        "launched"
+       ]
+      },
+      {
+       "q": "She ___ me that she loved the new flavour.",
+       "answer": [
+        "told"
+       ]
+      }
+     ],
+     "note": "Complete the sentences with one word."
+    }
+   },
+   "card": "pages/card-u9.jpg?v=9cf0fa42"
   },
   {
    "short": "Unit 10",
    "title": "Negotiating",
    "goals": "preparing a negotiation · making proposals · bargaining and conceding · dealing with conflict · closing a deal",
    "icon": "hands",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p110.jpg?v=8317bd0e",
+     "label": "p. 110 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 67.7,
+       "ex": "u10a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p111.jpg?v=1a372087",
+     "label": "p. 111 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "10.1",
+       "lex": "u10L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p112.jpg?v=c1a51901",
+     "label": "p. 112 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u10a3"
+      },
+      {
+       "x": 96.4,
+       "y": 36.8,
+       "ex": "u10a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p113.jpg?v=c17716c0",
+     "label": "p. 113 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u10a6"
+      },
+      {
+       "x": 3.6,
+       "y": 50.4,
+       "ex": "u10a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p114.jpg?v=edaf492c",
+     "label": "p. 114 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 64.9,
+       "ex": "u10a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u10a10"
+      },
+      {
+       "x": 96.4,
+       "y": 49.1,
+       "ex": "u10a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p115.jpg?v=105e48e7",
+     "label": "p. 115 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 40.7,
+       "audio": "10.2"
+      },
+      {
+       "x": 3.6,
+       "y": 45.3,
+       "ex": "u10a12"
+      },
+      {
+       "x": 96.4,
+       "y": 40.7,
+       "audio": "10.3",
+       "lex": "u10L13"
+      },
+      {
+       "x": 96.4,
+       "y": 63.9,
+       "audio": "10.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p116.jpg?v=249e0ce0",
+     "label": "p. 116 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 51.4,
+       "ex": "u10a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p117.jpg?v=9e57ea47",
+     "label": "p. 117 · Connected · Ep. 10",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 50.6,
+       "audio": "10.4"
+      },
+      {
+       "x": 3.6,
+       "y": 55.2,
+       "ex": "u10a20"
+      },
+      {
+       "x": 3.6,
+       "y": 71.5,
+       "audio": "10.4"
+      },
+      {
+       "x": 3.6,
+       "y": 76.1,
+       "ex": "u10a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u10a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p118.jpg?v=a786ec38",
+     "label": "p. 118 · Real-world task"
+    },
+    {
+     "img": "pages/p119.jpg?v=3f202024",
+     "label": "p. 119 · In a nutshell"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "10.1",
+     "title": "Preparing the negotiation",
+     "src": "",
+     "script": "RAFAEL: OK, Leo. GoMart. What's our bottom line?\nLEO: Our cost is about 1,100 won per bar, including shipping. So I'd say 1,300 is the minimum.\nRAFAEL: Agreed. What do they want?\nLEO: Ms Han wants a low price, of course. And she'll probably ask for exclusivity in convenience stores.\nRAFAEL: And our alternative? If there's no deal?\nLEO: We stay with Hanbit. It's not bad – sales are growing every month.\nRAFAEL: Good. So we don't need this deal. That makes us stronger. What can we offer if they push on price?\nLEO: Faster delivery, a marketing budget for the launch, maybe longer payment terms.\nRAFAEL: Fine. But remember: never give without getting something back."
+    },
+    {
+     "id": "10.2",
+     "title": "Making proposals",
+     "src": "",
+     "script": "MS HAN: We've looked at your proposal. 1,500 won is too high. We'd like 1,200.\nLEO: I understand. But if we sold at 1,200, we'd lose money on every bar.\nMS HAN: Then what can you do?\nRAFAEL: What if we looked at the volume? If you ordered 30,000 bars a month, we could go down to 1,400.\nMS HAN: 30,000 is a lot for a new brand. What about 20,000 at 1,350?\nLEO: 1,350 might be possible, as long as you agree to a twelve-month contract.\nMS HAN: Twelve months … only if you give us exclusivity in convenience stores.\nRAFAEL: Exclusivity is a big step. We'd need to discuss it with our CEO."
+    },
+    {
+     "id": "10.3",
+     "title": "Tentative intonation",
+     "src": "",
+     "script": "1 We were hoping for something a little lower. 2 That might be a bit difficult for us. 3 Would you consider a longer contract? 4 I'm not sure we could agree to that. 5 Perhaps we could meet in the middle?\nEach sentence is said with a soft, rising-falling voice: polite, not aggressive."
+    },
+    {
+     "id": "10.4",
+     "title": "Connected · Ep. 10: Final offer",
+     "src": "",
+     "script": "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\nLEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\nMS HAN: By the till? That space is very expensive.\nRAFAEL: We know. But if the bars were by the till, sales would be much higher. That's good for you too.\nMS HAN: Hm. In five hundred stores, yes. Not four thousand.\nLEO: Two thousand.\nMS HAN: One thousand. And the price is 1,300.\nRAFAEL: I'm sorry, Ms Han. 1,300 is too low with exclusivity. 1,350 is our final offer.\nMS HAN: Then I don't think we have a deal.\nLEO: That's a pity. Can I ask what's really important for you here? Is it the price, or the risk?\nMS HAN: … The risk. If a new brand doesn't sell, my stores lose money.\nLEO: OK. So what if we shared the risk? If the bars don't sell in the first three months, we'll take back the unsold stock. At no cost to you.\nMS HAN: You would take back the stock?\nLEO: We would. We believe in this product.\nMS HAN: … 1,350, one thousand stores by the till, exclusivity for twelve months, and you take back unsold stock for three months.\nRAFAEL: Agreed.\nMS HAN: Then I think we have a deal, Mr Martins.\nLEO: Thank you, Ms Han. I'll send you a summary today.\nRAFAEL: \"Shared the risk\"? Leo, I was ready to walk away.\nLEO: I know. That's why I asked her a question first. If I hadn't asked, we'd be on the plane home now."
+    }
+   ],
+   "exercises": {
+    "u10a1b": {
+     "title": "1b · The negotiation plan",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Our bottom line: ___ won per bar.",
+       "answer": [
+        "1,300",
+        "1300",
+        "1.300"
+       ]
+      },
+      {
+       "q": "2. Our first offer: ___ won.",
+       "answer": [
+        "1,500",
+        "1500",
+        "1.500"
+       ]
+      },
+      {
+       "q": "3. Our alternative if there is no deal: stay with ___.",
+       "answer": [
+        "hanbit"
+       ]
+      },
+      {
+       "q": "4. What GoMart will probably ask for: ___",
+       "answer": [
+        "exclusivity"
+       ]
+      }
+     ],
+     "note": "Use the plan on page 110."
+    },
+    "u10L2a": {
+     "title": "2a · Preparing the negotiation",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What is Verdeo's cost per bar?",
+       "options": [
+        "about 1,100 won",
+        "about 1,300 won",
+        "about 1,500 won"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What will Ms Han probably ask for?",
+       "options": [
+        "free samples",
+        "exclusivity in convenience stores",
+        "a lower volume"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What will Verdeo do if there's no deal?",
+       "options": [
+        "stop selling in Korea",
+        "stay with Hanbit",
+        "find another chain"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why does Rafael say they are stronger?",
+       "options": [
+        "They don't need the deal.",
+        "Their price is low.",
+        "Ms Han likes them."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is Rafael's rule?",
+       "options": [
+        "Always say yes.",
+        "Never give without getting something back.",
+        "Never talk about price first."
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen to Rafael and Leo and choose the correct answer.",
+     "audio": "10.1"
+    },
+    "u10a3": {
+     "title": "3 · Negotiating",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. terms → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "2. volume → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "3. bottom line → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "4. concession → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "5. counter-offer → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "6. deadlock → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "7. compromise → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "8. walk away → ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "a the lowest you can accept · b a new offer in reply · c the conditions of an agreement · d both sides accept less · e stop without a deal · f something you agree to give · g the amount in an order · h nobody will change position"
+    },
+    "u10a4": {
+     "title": "4 · Rafael's notes",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Their first offer was too low, so we made a ___-offer.",
+       "answer": [
+        "counter"
+       ]
+      },
+      {
+       "q": "They want ___: only GoMart in convenience stores.",
+       "answer": [
+        "exclusivity"
+       ]
+      },
+      {
+       "q": "We can't go below our bottom ___.",
+       "answer": [
+        "line"
+       ]
+      },
+      {
+       "q": "We made one ___: longer payment terms.",
+       "answer": [
+        "concession"
+       ]
+      },
+      {
+       "q": "Talks reached a ___ over price.",
+       "answer": [
+        "deadlock"
+       ]
+      },
+      {
+       "q": "In the end, a ___-win deal!",
+       "answer": [
+        "win"
+       ]
+      }
+     ]
+    },
+    "u10a6": {
+     "title": "6 · First or second conditional?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "\"If you order 20,000 bars, we'll give you a discount.\" The situation is …",
+       "options": [
+        "real and possible",
+        "imaginary or unlikely"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"If we sold at 1,200, we'd lose money.\" The situation is …",
+       "options": [
+        "real and possible",
+        "imaginary or unlikely"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which form follows if in the second conditional?",
+       "options": [
+        "the Present Simple",
+        "the Past Simple"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why do negotiators often use the second conditional?",
+       "options": [
+        "It sounds softer and less direct.",
+        "It is about the past."
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Look at the sentences on page 113."
+    },
+    "u10a7": {
+     "title": "7 · Choose the correct form",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "If we ___ a longer contract, we could lower the price.",
+       "options": [
+        "signed",
+        "will sign"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "If you order today, we ___ deliver on Monday.",
+       "options": [
+        "'ll",
+        "'d"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What would you do if they ___ no?",
+       "options": [
+        "said",
+        "say"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "If I ___ you, I'd accept the offer.",
+       "options": [
+        "were",
+        "am"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We won't agree ___ the price is right.",
+       "options": [
+        "unless",
+        "if"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "If we had more time, we ___ test the product first.",
+       "options": [
+        "would",
+        "will"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We can deliver weekly as ___ as you pay in 30 days.",
+       "options": [
+        "long",
+        "soon"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u10a9": {
+     "title": "9 · Four rules of win-win negotiation",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Interests, not positions → rule ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "Never give without getting → rule ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "Know your alternative → rule ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "People and problems → rule ___",
+       "answer": [
+        "4"
+       ]
+      }
+     ],
+     "note": "Write the number of the rule (1–4)."
+    },
+    "u10a10": {
+     "title": "10 · Four rules of win-win negotiation",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What is a BATNA?",
+       "options": [
+        "your first offer",
+        "what you will do if there is no deal",
+        "the other side's price"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why is a strong BATNA useful?",
+       "options": [
+        "You won't accept a bad deal because you're afraid.",
+        "You can ask for more money.",
+        "It makes negotiations shorter."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Our margins are very small\" is …",
+       "options": [
+        "a position",
+        "an interest"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Every concession should …",
+       "options": [
+        "be free",
+        "have a price"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Good negotiators are …",
+       "options": [
+        "hard on people, soft on problems",
+        "hard on problems, soft on people"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u10a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "feeling sure about yourself → ___",
+       "answer": [
+        "confidence"
+       ]
+      },
+      {
+       "q": "the profit a seller makes on each product → ___",
+       "answer": [
+        "margins"
+       ]
+      },
+      {
+       "q": "full of new, clever ideas → ___",
+       "answer": [
+        "creative"
+       ]
+      },
+      {
+       "q": "with strong feelings → ___",
+       "answer": [
+        "emotional"
+       ]
+      }
+     ]
+    },
+    "u10a12": {
+     "title": "12 · Making proposals",
+     "type": "gap",
+     "items": [
+      {
+       "q": "If we sold at 1,200, we'd ___ money on every bar.",
+       "answer": [
+        "lose"
+       ]
+      },
+      {
+       "q": "What ___ we looked at the volume?",
+       "answer": [
+        "if"
+       ]
+      },
+      {
+       "q": "If you ___ 30,000 bars a month, we could go down to 1,400.",
+       "answer": [
+        "ordered"
+       ]
+      },
+      {
+       "q": "1,350 might be possible, as ___ as you agree to a twelve-month contract.",
+       "answer": [
+        "long"
+       ]
+      },
+      {
+       "q": "Twelve months … only ___ you give us exclusivity.",
+       "answer": [
+        "if"
+       ]
+      },
+      {
+       "q": "We'd ___ to discuss it with our CEO.",
+       "answer": [
+        "need"
+       ]
+      }
+     ],
+     "note": "lose · if · ordered · long · if · need",
+     "audio": "10.2"
+    },
+    "u10L13": {
+     "title": "13 · Tentative intonation",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which version sounds polite and tentative?",
+       "options": [
+        "the first",
+        "the second"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tentative language uses words like …",
+       "options": [
+        "must, never",
+        "a little, might, perhaps"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "\"We were hoping for …\" is …",
+       "options": [
+        "more polite than \"We want …\"",
+        "less polite than \"We want …\""
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen. Which version sounds polite?",
+     "audio": "10.3"
+    },
+    "u10a16": {
+     "title": "16 · A deal summary email",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Thank you for a very productive meeting …”",
+       "options": [
+        "thanks",
+        "what we agreed",
+        "conditions",
+        "next steps",
+        "request for confirmation"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “Price: 1,350 won per bar. Volume: 20,000 bars a month …”",
+       "options": [
+        "thanks",
+        "what we agreed",
+        "conditions",
+        "next steps",
+        "request for confirmation"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “If bars remain unsold after 90 days, Verdeo will …”",
+       "options": [
+        "thanks",
+        "what we agreed",
+        "conditions",
+        "next steps",
+        "request for confirmation"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “Our lawyers will send the contract by …”",
+       "options": [
+        "thanks",
+        "what we agreed",
+        "conditions",
+        "next steps",
+        "request for confirmation"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "Grey: “Could you confirm that this summary is correct?”",
+       "options": [
+        "thanks",
+        "what we agreed",
+        "conditions",
+        "next steps",
+        "request for confirmation"
+       ],
+       "answer": 4
+      }
+     ]
+    },
+    "u10a20": {
+     "title": "20 · Final offer",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Verdeo offers exclusivity for twelve months.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ms Han agrees to 4,000 stores by the till.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Rafael says 1,350 is the final offer.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ms Han is worried about the risk.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Verdeo will take back unsold stock.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "They don't reach a deal.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "10.4"
+    },
+    "u10a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "The space by the till is cheap.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "They agree on 1,000 stores.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The final price is 1,300 won.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Rafael was ready to walk away.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo asked a question before making a new offer.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "10.4"
+    },
+    "u10a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "If the bars were by the till, sales ___ be much higher.",
+       "answer": [
+        "would"
+       ]
+      },
+      {
+       "q": "1,350 is our ___ offer.",
+       "answer": [
+        "final"
+       ]
+      },
+      {
+       "q": "Can I ask what's really ___ for you here?",
+       "answer": [
+        "important"
+       ]
+      },
+      {
+       "q": "So what ___ we shared the risk?",
+       "answer": [
+        "if"
+       ]
+      },
+      {
+       "q": "If the bars don't sell, we'll take ___ the unsold stock.",
+       "answer": [
+        "back"
+       ]
+      },
+      {
+       "q": "If I hadn't asked, we'd ___ on the plane home now.",
+       "answer": [
+        "be"
+       ]
+      }
+     ]
+    },
+    "u10can": {
+     "title": "In a nutshell · Unit 10",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can prepare a negotiation: my bottom line, interests and alternative."
+      },
+      {
+       "q": "I can make proposals and counter-offers."
+      },
+      {
+       "q": "I can use first and second conditionals to bargain."
+      },
+      {
+       "q": "I can make concessions and get something back."
+      },
+      {
+       "q": "I can deal with deadlock politely, with tentative language."
+      },
+      {
+       "q": "I can close a deal and summarise it in writing."
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u10.jpg?v=5bd7e44c"
   },
   {
    "short": "Unit 11",
    "title": "Presentations",
    "goals": "structuring a presentation · signposting · describing trends and graphs · handling questions · presenting online",
    "icon": "chart",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p120.jpg?v=e1d1134b",
+     "label": "p. 120 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 66.1,
+       "ex": "u11a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p121.jpg?v=9c0214e1",
+     "label": "p. 121 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "11.1",
+       "lex": "u11L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p122.jpg?v=42984d0f",
+     "label": "p. 122 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u11a3"
+      },
+      {
+       "x": 96.4,
+       "y": 34.8,
+       "ex": "u11a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p123.jpg?v=c09a0b4c",
+     "label": "p. 123 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u11a6"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u11a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p124.jpg?v=09424500",
+     "label": "p. 124 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 59,
+       "ex": "u11a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u11a10"
+      },
+      {
+       "x": 96.4,
+       "y": 49.1,
+       "ex": "u11a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p125.jpg?v=ea2c13c1",
+     "label": "p. 125 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 39.2,
+       "audio": "11.2"
+      },
+      {
+       "x": 3.6,
+       "y": 43.8,
+       "ex": "u11a12"
+      },
+      {
+       "x": 96.4,
+       "y": 39.2,
+       "audio": "11.3",
+       "lex": "u11L13"
+      },
+      {
+       "x": 96.4,
+       "y": 62.2,
+       "audio": "11.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p126.jpg?v=0aa6576e",
+     "label": "p. 126 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 50,
+       "ex": "u11a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p127.jpg?v=e7e754d8",
+     "label": "p. 127 · Connected · Ep. 11",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49,
+       "audio": "11.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u11a20"
+      },
+      {
+       "x": 3.6,
+       "y": 68,
+       "audio": "11.4"
+      },
+      {
+       "x": 3.6,
+       "y": 72.6,
+       "ex": "u11a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u11a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p128.jpg?v=23bc1d3e",
+     "label": "p. 128 · Real-world task"
+    },
+    {
+     "img": "pages/p129.jpg?v=d76d4045",
+     "label": "p. 129 · In a nutshell"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "11.1",
+     "title": "Describing graphs",
+     "src": "",
+     "script": "SPEAKER 1: As you can see, the number of users rose steadily from January to June and peaked in July at 120,000.\nSPEAKER 2: Costs fluctuated during the first half of the year, but then they fell sharply in the third quarter.\nSPEAKER 3: Our market share stood at 2% last year. It has increased slightly to 2.5% this year and has now levelled off.\nSPEAKER 4: There was a dramatic increase in online orders in November, from 5,000 to almost 20,000."
+    },
+    {
+     "id": "11.2",
+     "title": "Signposting",
+     "src": "",
+     "script": "LEO: Good morning, everyone, and thanks for joining. Today I'd like to talk about our first six months in Korea. I've divided my presentation into three parts. First, I'll show you the sales figures. Then I'll talk about our partners, Hanbit and GoMart. Finally, I'll look at the plan for next year. Please feel free to ask questions at the end.\nLEO: So, let's start with sales. … That brings me to the end of the first part. Let's move on to our partners. … To sum up, then: strong sales, two good partners and a clear plan. Thank you. I'm happy to take any questions."
+    },
+    {
+     "id": "11.3",
+     "title": "Pausing and emphasis",
+     "src": "",
+     "script": "In our first six months | sales rose steadily | and in May | they reached | ninety-two THOUSAND bars. | That's a rise | of more than | a THOUSAND percent.\nPause at each line. Stress the key word in each chunk."
+    },
+    {
+     "id": "11.4",
+     "title": "Connected · Ep. 11: The launch pitch",
+     "src": "",
+     "script": "MARINA: Leo, Seoul is on the line. Whenever you're ready.\nLEO: Thank you, Marina. Good evening from Seoul – and good morning, São Paulo. Let me share my screen. Can everyone see the first slide?\nRAFAEL: Yes, we can see it.\nLEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand percent in six months.\nMARINA: Impressive. And costs?\nLEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started using temperature trackers.\nRAFAEL: Leo, can I ask the hard question?\nLEO: Of course, Rafael.\nRAFAEL: In May you had the GoMart launch and a big campaign. What happens in the summer, when there's no campaign? Won't sales fall?\nLEO: That's a good question. And you're right – we expect sales to fall slightly in July and August. Our forecast is around 70,000 a month. But look at this: 40% of our buyers are repeat customers, and that number has risen steadily every month. So the base is real.\nRAFAEL: Hm. 70,000 at a lower marketing cost … that's still profitable.\nLEO: Which brings me to my third point: what's next. Japan has the same trends as Korea, and three distributors have already contacted us. So I'd like to propose one thing: an Asia office here in Seoul, to launch in Japan next year.\nMARINA: Thank you, Leo. Very clear. Can you stay on the call for five minutes after this? Just you and me.\nLEO: Of course.\nJI-WOO: Leo! You did it! Why does Marina want to talk to you alone?\nLEO: I have no idea, Ji-woo. No idea at all."
+    }
+   ],
+   "exercises": {
+    "u11a1b": {
+     "title": "1b · The slide",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Sales in December: ___ bars.",
+       "answer": [
+        "8,000",
+        "8000",
+        "8.000"
+       ]
+      },
+      {
+       "q": "2. The peak was in ___.",
+       "answer": [
+        "may"
+       ]
+      },
+      {
+       "q": "3. Peak sales: ___ bars.",
+       "answer": [
+        "92,000",
+        "92000",
+        "92.000"
+       ]
+      },
+      {
+       "q": "4. Repeat customers: ___%",
+       "answer": [
+        "40"
+       ]
+      }
+     ],
+     "note": "Use the slide on page 120."
+    },
+    "u11L2a": {
+     "title": "2a · Describing graphs",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Speaker 1: When did users peak?",
+       "options": [
+        "in June",
+        "in July",
+        "in January"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Speaker 2: What happened in the third quarter?",
+       "options": [
+        "Costs fell sharply.",
+        "Costs rose sharply.",
+        "Costs fluctuated."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Speaker 3: What is the market share now?",
+       "options": [
+        "2%",
+        "2.5%",
+        "3%"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Speaker 4: How many online orders were there at the end of November?",
+       "options": [
+        "5,000",
+        "about 15,000",
+        "almost 20,000"
+       ],
+       "answer": 2
+      }
+     ],
+     "note": "Listen to four people describing graphs and choose the correct answer.",
+     "audio": "11.1"
+    },
+    "u11a3": {
+     "title": "3 · Trends",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. rise / increase → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "2. fall / decrease → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "3. peak → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "4. level off → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "5. fluctuate → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "6. dramatically → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "7. steadily → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "8. slightly → ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "a reach the highest point · b go up and down · c go up · d slowly and regularly · e a little · f go down · g stop changing · h very much and very fast"
+    },
+    "u11a4": {
+     "title": "4 · Describe the graph",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Sales ___ steadily from January to April.",
+       "answer": [
+        "rose",
+        "increased",
+        "grew"
+       ]
+      },
+      {
+       "q": "They ___ in May at 90,000.",
+       "answer": [
+        "peaked"
+       ]
+      },
+      {
+       "q": "In June they fell ___ – only 2%.",
+       "answer": [
+        "slightly"
+       ]
+      },
+      {
+       "q": "Then they levelled ___ at about 88,000.",
+       "answer": [
+        "off"
+       ]
+      },
+      {
+       "q": "Prices ___ a lot during the year: up, down, up.",
+       "answer": [
+        "fluctuated"
+       ]
+      },
+      {
+       "q": "Online orders increased ___ – from 5,000 to 20,000.",
+       "answer": [
+        "dramatically",
+        "sharply"
+       ]
+      }
+     ]
+    },
+    "u11a6": {
+     "title": "6 · Trends and tenses for results",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "\"Sales rose sharply.\" Rose is a …",
+       "options": [
+        "verb",
+        "noun"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"There was a sharp rise in sales.\" Sharp is an …",
+       "options": [
+        "adjective",
+        "adverb"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which tense do we use for a finished period (last year, in May)?",
+       "options": [
+        "the Past Simple",
+        "the Present Perfect"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which tense do we use for a period that continues to now (this year, since May)?",
+       "options": [
+        "the Past Simple",
+        "the Present Perfect"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Look at the sentences on page 123."
+    },
+    "u11a7": {
+     "title": "7 · Choose the correct form",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Sales rose ___ in March.",
+       "options": [
+        "sharply",
+        "sharp"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "There was a ___ fall in costs.",
+       "options": [
+        "slight",
+        "slightly"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Prices increased ___ 10%.",
+       "options": [
+        "by",
+        "of"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "There was an increase ___ 10%.",
+       "options": [
+        "of",
+        "by"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Last year our market share ___ 2%.",
+       "options": [
+        "was",
+        "has been"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Since January, costs ___ steadily.",
+       "options": [
+        "have risen",
+        "rose"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sales ___ to 92,000 in May.",
+       "options": [
+        "rose",
+        "have risen"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u11a9": {
+     "title": "9 · Death by PowerPoint",
+     "type": "gap",
+     "items": [
+      {
+       "q": "The problem → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "Structure and signposts → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "Simple slides → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "Online → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–D)."
+    },
+    "u11a10": {
+     "title": "10 · Death by PowerPoint",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What is \"death by PowerPoint\"?",
+       "options": [
+        "a speaker who reads lots of slides full of text",
+        "a broken projector",
+        "a presentation without slides"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What is the simple structure?",
+       "options": [
+        "tell them what you will say, say it, tell them what you said",
+        "start with a joke",
+        "show the data first"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How many ideas per slide?",
+       "options": [
+        "one",
+        "three",
+        "as many as possible"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What should you do when you show a graph?",
+       "options": [
+        "read every number",
+        "tell people what to look at",
+        "show it very quickly"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Online, you should look at …",
+       "options": [
+        "the screen",
+        "the camera",
+        "your notes"
+       ],
+       "answer": 1
+      }
+     ]
+    },
+    "u11a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "words that show where you are in a talk → ___",
+       "answer": [
+        "signposts"
+       ]
+      },
+      {
+       "q": "the written text you read from → ___",
+       "answer": [
+        "script"
+       ]
+      },
+      {
+       "q": "help, give strength to → ___",
+       "answer": [
+        "support"
+       ]
+      },
+      {
+       "q": "get ready for → prepare ___",
+       "answer": [
+        "for"
+       ]
+      }
+     ]
+    },
+    "u11a12": {
+     "title": "12 · Signposting",
+     "type": "gap",
+     "items": [
+      {
+       "q": "I've divided my presentation into three ___.",
+       "answer": [
+        "parts"
+       ]
+      },
+      {
+       "q": "___, I'll show you the sales figures.",
+       "answer": [
+        "first"
+       ]
+      },
+      {
+       "q": "___, I'll look at the plan for next year.",
+       "answer": [
+        "finally"
+       ]
+      },
+      {
+       "q": "So, let's ___ with sales.",
+       "answer": [
+        "start"
+       ]
+      },
+      {
+       "q": "Let's move ___ to our partners.",
+       "answer": [
+        "on"
+       ]
+      },
+      {
+       "q": "To ___ up, then: strong sales, two good partners and a clear plan.",
+       "answer": [
+        "sum"
+       ]
+      }
+     ],
+     "note": "parts · First · Finally · start · on · sum",
+     "audio": "11.2"
+    },
+    "u11L13": {
+     "title": "13 · Pausing and emphasis",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Where does the speaker pause?",
+       "options": [
+        "between chunks of meaning",
+        "after every word"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Which word is stressed? \"ninety-two THOUSAND bars\"",
+       "options": [
+        "ninety-two",
+        "thousand",
+        "bars"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Why do presenters pause?",
+       "options": [
+        "to give the audience time to understand",
+        "because they forgot the text"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen. Mark the pauses and the stressed words.",
+     "audio": "11.3"
+    },
+    "u11a16": {
+     "title": "16 · Slides and speaker notes",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “Korea · six months in numbers”",
+       "options": [
+        "title slide",
+        "key number",
+        "reason",
+        "next step"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “+1,000% – 8,000 to 92,000 bars”",
+       "options": [
+        "title slide",
+        "key number",
+        "reason",
+        "next step"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “Why? Flavours · Influencer · GoMart”",
+       "options": [
+        "title slide",
+        "key number",
+        "reason",
+        "next step"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “Next: Japan 2027”",
+       "options": [
+        "title slide",
+        "key number",
+        "reason",
+        "next step"
+       ],
+       "answer": 3
+      }
+     ]
+    },
+    "u11a20": {
+     "title": "20 · The launch pitch",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Leo says he will talk about three things.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Sales peaked in December.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Shipping costs have fallen slightly.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo expects sales to fall in the summer.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo proposes an Asia office in Seoul.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Marina wants to talk to Rafael after the call.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "11.4"
+    },
+    "u11a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Sales rose by more than 1,000% in six months.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rafael's question is about the summer.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The summer forecast is 90,000 bars a month.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "40% of buyers are repeat customers.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "No Japanese distributors have contacted Verdeo.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "11.4"
+    },
+    "u11a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Can everyone see the first ___?",
+       "answer": [
+        "slide"
+       ]
+      },
+      {
+       "q": "I'd like to tell you ___ things today.",
+       "answer": [
+        "three"
+       ]
+      },
+      {
+       "q": "Then, after the influencer campaign, they rose ___.",
+       "answer": [
+        "dramatically"
+       ]
+      },
+      {
+       "q": "I'm ___ to that.",
+       "answer": [
+        "coming"
+       ]
+      },
+      {
+       "q": "That's a good ___.",
+       "answer": [
+        "question"
+       ]
+      },
+      {
+       "q": "Which ___ me to my third point.",
+       "answer": [
+        "brings"
+       ]
+      }
+     ]
+    },
+    "u11can": {
+     "title": "In a nutshell · Unit 11",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can structure a presentation with a clear beginning, middle and end."
+      },
+      {
+       "q": "I can use signposting language to guide my audience."
+      },
+      {
+       "q": "I can describe trends and graphs with verbs, nouns, adjectives and adverbs."
+      },
+      {
+       "q": "I can choose the right tense for results."
+      },
+      {
+       "q": "I can handle questions, including difficult ones."
+      },
+      {
+       "q": "I can present effectively online."
+      }
+     ]
+    }
+   },
+   "card": "pages/card-u11.jpg?v=6b35a593"
   },
   {
    "short": "Unit 12",
    "title": "Leadership & Career Development",
    "goals": "describing leadership styles · giving feedback · setting goals · job interviews · planning your career",
    "icon": "compass",
-   "pages": [],
-   "tracks": [],
-   "exercises": {}
+   "pages": [
+    {
+     "img": "pages/p130.jpg?v=3879113f",
+     "label": "p. 130 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 67.7,
+       "ex": "u12a1b"
+      }
+     ]
+    },
+    {
+     "img": "pages/p131.jpg?v=85100fa8",
+     "label": "p. 131 · Opener",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.2,
+       "audio": "12.1",
+       "lex": "u12L2a"
+      }
+     ]
+    },
+    {
+     "img": "pages/p132.jpg?v=ac15bb63",
+     "label": "p. 132 · Vocabulary",
+     "hotspots": [
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "ex": "u12a3"
+      },
+      {
+       "x": 96.4,
+       "y": 42.9,
+       "ex": "u12a4"
+      }
+     ]
+    },
+    {
+     "img": "pages/p133.jpg?v=1bf7f7c1",
+     "label": "p. 133 · Grammar",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "u12a6"
+      },
+      {
+       "x": 3.6,
+       "y": 47.3,
+       "ex": "u12a7"
+      }
+     ]
+    },
+    {
+     "img": "pages/p134.jpg?v=2829cbe6",
+     "label": "p. 134 · Reading",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 63.8,
+       "ex": "u12a9"
+      },
+      {
+       "x": 96.4,
+       "y": 32.3,
+       "ex": "u12a10"
+      },
+      {
+       "x": 96.4,
+       "y": 52.5,
+       "ex": "u12a11"
+      }
+     ]
+    },
+    {
+     "img": "pages/p135.jpg?v=82caa0a2",
+     "label": "p. 135 · Functional language & pronunciation",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 39.2,
+       "audio": "12.2"
+      },
+      {
+       "x": 3.6,
+       "y": 43.8,
+       "ex": "u12a12"
+      },
+      {
+       "x": 96.4,
+       "y": 39.2,
+       "audio": "12.3",
+       "lex": "u12L13"
+      },
+      {
+       "x": 96.4,
+       "y": 64.5,
+       "audio": "12.3"
+      }
+     ]
+    },
+    {
+     "img": "pages/p136.jpg?v=233de0a3",
+     "label": "p. 136 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 55.9,
+       "ex": "u12a16"
+      }
+     ]
+    },
+    {
+     "img": "pages/p137.jpg?v=25c1a9bf",
+     "label": "p. 137 · Connected · Ep. 12",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49,
+       "audio": "12.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.6,
+       "ex": "u12a20"
+      },
+      {
+       "x": 3.6,
+       "y": 70,
+       "audio": "12.4"
+      },
+      {
+       "x": 3.6,
+       "y": 74.6,
+       "ex": "u12a21"
+      },
+      {
+       "x": 96.4,
+       "y": 44.5,
+       "ex": "u12a22"
+      }
+     ]
+    },
+    {
+     "img": "pages/p138.jpg?v=f70992b5",
+     "label": "p. 138 · Real-world task"
+    },
+    {
+     "img": "pages/p139.jpg?v=ec3c824c",
+     "label": "p. 139 · In a nutshell"
+    },
+    {
+     "img": "pages/p140.jpg?v=20d61f05",
+     "label": "p. 140 · Review 4 · Game"
+    },
+    {
+     "img": "pages/p141.jpg?v=9e8df660",
+     "label": "p. 141 · Review 4 · Skills",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 13.4,
+       "ex": "r4a2"
+      },
+      {
+       "x": 96.4,
+       "y": 13.4,
+       "audio": "R4"
+      },
+      {
+       "x": 96.4,
+       "y": 18,
+       "ex": "r4a4"
+      },
+      {
+       "x": 96.4,
+       "y": 41.5,
+       "ex": "r4a5"
+      }
+     ]
+    },
+    {
+     "img": "pages/p142.jpg?v=d278dcaf",
+     "label": "p. 142 · Review 4 · Mediation"
+    },
+    {
+     "img": "pages/p143.jpg?v=9e634626",
+     "label": "p. 143 · Review 4 · Culture"
+    }
+   ],
+   "tracks": [
+    {
+     "id": "12.1",
+     "title": "My best boss",
+     "src": "",
+     "script": "SPEAKER 1: My best boss was a woman called Ruth. She never told me exactly what to do. She asked me what I thought, and then she let me decide. She made me feel trusted.\nSPEAKER 2: Mine was a hotel manager in Lisbon. He gave feedback every Friday – always one good thing and one thing to improve. I hated it at first, but I learned so much.\nSPEAKER 3: For me, it was my first manager. She encouraged me to apply for a job abroad. I was scared, but she kept saying, \"You're ready.\" If she hadn't pushed me, I wouldn't be working in Singapore today."
+    },
+    {
+     "id": "12.2",
+     "title": "Giving feedback",
+     "src": "",
+     "script": "LEO: Ji-woo, have you got ten minutes? I'd like to give you some feedback on the GoMart launch.\nJI-WOO: Sure. Should I be worried?\nLEO: Not at all. First, the store displays were excellent. GoMart said they were the best they'd seen this year. You've been managing fifty stores on your own – that's amazing.\nJI-WOO: Thank you!\nLEO: One thing you could improve is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll find more people.\nJI-WOO: You're right. I didn't want to look like I couldn't do it.\nLEO: I understand. But asking for help isn't a weakness. So, what would you like to do next?\nJI-WOO: I'd love to manage a campaign on my own.\nLEO: Then let's make that your goal for next quarter."
+    },
+    {
+     "id": "12.3",
+     "title": "Sounding confident",
+     "src": "",
+     "script": "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\nEach sentence is said twice: first unsure, with rising intonation, then confident, with a clear fall at the end."
+    },
+    {
+     "id": "12.4",
+     "title": "Connected · Ep. 12: One year later",
+     "src": "",
+     "script": "MARINA: So, Leo. One year in Seoul. How does it feel?\nLEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\nMARINA: The numbers agree with you. And the team?\nLEO: Twenty-two people now. Hana has been building the team since January. She's been interviewing all week for the Japan launch.\nHANA: And I've found our new Marketing Manager for Japan.\nMARINA: Really? Who?\nHANA: Someone you know. Ji-woo. Her interview yesterday was the best I've ever seen. I asked her to describe a difficult situation, and she talked about the wrong delivery: the situation, her task, what she did and the result. A perfect STAR answer.\nLEO: She's been doing half of that job for months already.\nMARINA: Then let's make it official. Ji-woo? Have you got a minute?\nJI-WOO: Yes? … Is something wrong?\nMARINA: The opposite. We'd like to offer you the Japan job.\nJI-WOO: Really? I … thank you! I won't let you down.\nMARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't be so tired now.\nJI-WOO: Leo told me the same thing. I've been practising.\nMARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't be launching in Japan now.\nLEO: And if my suitcase hadn't gone to Tokyo, I wouldn't own this shirt.\nHANA: You're still wearing that shirt?\nLEO: It's my lucky shirt. And today, I think we all got lucky."
+    },
+    {
+     "id": "R4",
+     "title": "Review 4 · Hana's welcome talk",
+     "src": "",
+     "script": "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twelve people today, and we plan to be twenty-five by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we want to open in Japan – but only if we find the right partner. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."
+    }
+   ],
+   "exercises": {
+    "u12a1b": {
+     "title": "1b · The profile",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. Leo's job now: Head of ___",
+       "answer": [
+        "asia"
+       ]
+      },
+      {
+       "q": "2. Based in: ___",
+       "answer": [
+        "seoul"
+       ]
+      },
+      {
+       "q": "3. He has been working for Verdeo for ___ years.",
+       "answer": [
+        "5",
+        "five"
+       ]
+      },
+      {
+       "q": "4. Team: ___ people",
+       "answer": [
+        "22",
+        "twenty-two"
+       ]
+      }
+     ],
+     "note": "Use the profile on page 130."
+    },
+    "u12L2a": {
+     "title": "2a · My best boss",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Speaker 1: What did Ruth do?",
+       "options": [
+        "She told her exactly what to do.",
+        "She let her decide.",
+        "She gave her more money."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Speaker 2: When did the hotel manager give feedback?",
+       "options": [
+        "every Friday",
+        "once a year",
+        "never"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Speaker 2: How did the speaker feel at first?",
+       "options": [
+        "She loved it.",
+        "She hated it.",
+        "She didn't notice."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Speaker 3: What did the first manager encourage her to do?",
+       "options": [
+        "apply for a job abroad",
+        "study a new language",
+        "start her own company"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Speaker 3: Where does she work today?",
+       "options": [
+        "Lisbon",
+        "Singapore",
+        "Seoul"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen to three people talking about their best boss and choose the correct answer.",
+     "audio": "12.1"
+    },
+    "u12a3": {
+     "title": "3 · Leadership and careers",
+     "type": "gap",
+     "items": [
+      {
+       "q": "1. delegate → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "2. empower → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "3. motivate → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "4. constructive → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "5. promotion → ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "6. relocate → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "7. mentor → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "8. work-life balance → ___",
+       "answer": [
+        "e"
+       ]
+      }
+     ],
+     "note": "a make someone want to work hard · b a move to a more important job · c give part of your work to someone · d an experienced adviser · e a healthy mix of work and private life · f give people freedom to decide · g move to live and work in another place · h helpful, with the aim of improving"
+    },
+    "u12a4": {
+     "title": "4 · Ji-woo's goals",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Get a ___ to manager in two years.",
+       "answer": [
+        "promotion"
+       ]
+      },
+      {
+       "q": "Learn to ___ – I can't do everything!",
+       "answer": [
+        "delegate"
+       ]
+      },
+      {
+       "q": "Ask Leo to be my ___.",
+       "answer": [
+        "mentor"
+       ]
+      },
+      {
+       "q": "Ask for ___ feedback every month.",
+       "answer": [
+        "constructive"
+       ]
+      },
+      {
+       "q": "Be ready to ___ to Tokyo if needed.",
+       "answer": [
+        "relocate"
+       ]
+      },
+      {
+       "q": "Better work-life ___: no emails after 9 p.m.!",
+       "answer": [
+        "balance"
+       ]
+      }
+     ]
+    },
+    "u12a6": {
+     "title": "6 · Present Perfect Continuous and mixed conditionals",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "\"I've been working here for a year.\" Do I still work here?",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How do we make the Present Perfect Continuous?",
+       "options": [
+        "have / has + been + -ing",
+        "had + been + -ing",
+        "have + -ing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"If you hadn't hired her, we wouldn't be in Japan now.\" The condition is …",
+       "options": [
+        "in the past",
+        "in the present"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "… and the result is …",
+       "options": [
+        "in the past",
+        "in the present"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Look at the sentences on page 133."
+    },
+    "u12a7": {
+     "title": "7 · Choose the correct form",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "I've ___ English for six years.",
+       "options": [
+        "been studying",
+        "studying"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How long ___ working here?",
+       "options": [
+        "have you been",
+        "are you"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "She's been ___ all morning – she's tired.",
+       "options": [
+        "interviewing",
+        "interviewed"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "I've ___ three reports today.",
+       "options": [
+        "written",
+        "been writing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "If I hadn't moved to Seoul, I ___ speak Korean now.",
+       "options": [
+        "wouldn't",
+        "won't"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "If she ___ the job last year, she would be in Tokyo now.",
+       "options": [
+        "had taken",
+        "took"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "If I were braver, I ___ for that promotion last year.",
+       "options": [
+        "would have applied",
+        "would apply"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u12a9": {
+     "title": "9 · What makes a good leader?",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Old ideas → paragraph ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "Feeling safe → paragraph ___",
+       "answer": [
+        "b"
+       ]
+      },
+      {
+       "q": "Three things good leaders do → paragraph ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "Culture → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      }
+     ],
+     "note": "Write the letter of the paragraph (A–D)."
+    },
+    "u12a10": {
+     "title": "10 · What makes a good leader?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "What did people use to think about leaders?",
+       "options": [
+        "They were born, not made.",
+        "They were quiet.",
+        "They were good listeners."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "What was the most important factor in successful teams?",
+       "options": [
+        "high salaries",
+        "psychological safety",
+        "long hours"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What does delegating mean?",
+       "options": [
+        "trusting people to do work their own way",
+        "doing everything yourself",
+        "giving feedback once a year"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "How often do good leaders give feedback?",
+       "options": [
+        "once a year",
+        "regularly",
+        "only when there is a problem"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "What do international leaders learn to do?",
+       "options": [
+        "adapt their style",
+        "use one style everywhere",
+        "avoid feedback"
+       ],
+       "answer": 0
+      }
+     ]
+    },
+    "u12a11": {
+     "title": "11 · Words from the text",
+     "type": "gap",
+     "items": [
+      {
+       "q": "a reason that helps something happen → ___",
+       "answer": [
+        "factor"
+       ]
+      },
+      {
+       "q": "not worried about how others will react → feeling ___",
+       "answer": [
+        "safe"
+       ]
+      },
+      {
+       "q": "help someone develop → help them ___",
+       "answer": [
+        "grow"
+       ]
+      },
+      {
+       "q": "change to suit a new situation → ___",
+       "answer": [
+        "adapt"
+       ]
+      }
+     ]
+    },
+    "u12a12": {
+     "title": "12 · Giving feedback",
+     "type": "gap",
+     "items": [
+      {
+       "q": "I'd like to give you some ___ on the GoMart launch.",
+       "answer": [
+        "feedback"
+       ]
+      },
+      {
+       "q": "The store displays were ___.",
+       "answer": [
+        "excellent"
+       ]
+      },
+      {
+       "q": "You've been ___ fifty stores on your own.",
+       "answer": [
+        "managing"
+       ]
+      },
+      {
+       "q": "One thing you could ___ is asking for help earlier.",
+       "answer": [
+        "improve"
+       ]
+      },
+      {
+       "q": "Asking for help isn't a ___.",
+       "answer": [
+        "weakness"
+       ]
+      },
+      {
+       "q": "Let's make that your ___ for next quarter.",
+       "answer": [
+        "goal"
+       ]
+      }
+     ],
+     "note": "feedback · excellent · managing · improve · weakness · goal",
+     "audio": "12.2"
+    },
+    "u12L13": {
+     "title": "13 · Sounding confident",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which version sounds confident?",
+       "options": [
+        "the first",
+        "the second"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Confident speakers end sentences with …",
+       "options": [
+        "a rise",
+        "a clear fall"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which word is stressed? \"My GREATEST strength is solving problems.\"",
+       "options": [
+        "my",
+        "greatest",
+        "is"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen. Which version sounds confident?",
+     "audio": "12.3"
+    },
+    "u12a16": {
+     "title": "16 · A cover letter",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Blue: “I am writing to apply for the position of …”",
+       "options": [
+        "reason for writing",
+        "experience",
+        "strengths and fit",
+        "closing"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Teal: “For the past three years, I have been working as …”",
+       "options": [
+        "reason for writing",
+        "experience",
+        "strengths and fit",
+        "closing"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Amber: “I am particularly good at … and I would bring …”",
+       "options": [
+        "reason for writing",
+        "experience",
+        "strengths and fit",
+        "closing"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Purple: “I would welcome the opportunity to discuss …”",
+       "options": [
+        "reason for writing",
+        "experience",
+        "strengths and fit",
+        "closing"
+       ],
+       "answer": 3
+      }
+     ]
+    },
+    "u12a20": {
+     "title": "20 · One year later",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Leo has been in Seoul for a year.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The team now has twelve people.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Hana has been interviewing for the Japan launch.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ji-woo talked about the wrong delivery in her interview.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Ji-woo says no to the job.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo is wearing the shirt from Busan.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ],
+     "audio": "12.4"
+    },
+    "u12a21": {
+     "title": "21 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Leo thinks it is the best job he has ever had.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana has been building the team since June.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Ji-woo's interview answer followed the STAR method.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Marina tells Ji-woo to delegate more.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Verdeo is launching in Japan because of Min-jun.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ],
+     "audio": "12.4"
+    },
+    "u12a22": {
+     "title": "22 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "We've been working non-___ since the GoMart deal.",
+       "answer": [
+        "stop"
+       ]
+      },
+      {
+       "q": "She's been ___ all week for the Japan launch.",
+       "answer": [
+        "interviewing"
+       ]
+      },
+      {
+       "q": "She's been doing half of that job for ___ already.",
+       "answer": [
+        "months"
+       ]
+      },
+      {
+       "q": "I won't let you ___.",
+       "answer": [
+        "down"
+       ]
+      },
+      {
+       "q": "If you'd asked for help last year, you ___ be so tired now.",
+       "answer": [
+        "wouldn't",
+        "would not"
+       ]
+      },
+      {
+       "q": "If you hadn't hired Ji-woo, we wouldn't be ___ in Japan now.",
+       "answer": [
+        "launching"
+       ]
+      }
+     ]
+    },
+    "u12can": {
+     "title": "In a nutshell · Unit 12",
+     "note": "How well can you do these things now? Tap one answer for each.",
+     "type": "cando",
+     "items": [
+      {
+       "q": "I can describe leadership styles."
+      },
+      {
+       "q": "I can give and receive constructive feedback."
+      },
+      {
+       "q": "I can talk about my experience with the Present Perfect Continuous."
+      },
+      {
+       "q": "I can imagine different pasts and presents with mixed conditionals."
+      },
+      {
+       "q": "I can answer interview questions with the STAR method."
+      },
+      {
+       "q": "I can write a cover letter."
+      }
+     ]
+    },
+    "r4a2": {
+     "title": "Review 4 · 2 · The job advert",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Which country is Verdeo launching in next?",
+       "options": [
+        "Korea",
+        "Japan",
+        "China"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "How big is the team?",
+       "options": [
+        "four people",
+        "twelve people",
+        "twenty-five people"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Is Japanese necessary?",
+       "options": [
+        "Yes, it is a must.",
+        "No, it is a plus."
+       ],
+       "answer": 1
+      },
+      {
+       "q": "How will the interviews take place?",
+       "options": [
+        "in Seoul",
+        "online",
+        "in São Paulo"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Read the job advert on page 141."
+    },
+    "r4a4": {
+     "title": "Review 4 · 4 · Hana's welcome talk",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Hana's job: Head of ___",
+       "answer": [
+        "people"
+       ]
+      },
+      {
+       "q": "Team now: ___ people",
+       "answer": [
+        "12",
+        "twelve"
+       ]
+      },
+      {
+       "q": "Team in December: ___",
+       "answer": [
+        "25",
+        "twenty-five"
+       ]
+      },
+      {
+       "q": "Sales growth last year: more than ___%",
+       "answer": [
+        "1000",
+        "1,000",
+        "a thousand",
+        "one thousand"
+       ]
+      },
+      {
+       "q": "New market: ___ – if they find the right partner",
+       "answer": [
+        "japan"
+       ]
+      }
+     ],
+     "note": "Listen to Hana's talk and complete the notes.",
+     "audio": "R4"
+    },
+    "r4a5": {
+     "title": "Review 4 · 5 · Language check",
+     "type": "gap",
+     "items": [
+      {
+       "q": "If you order 20,000 bars, we'll ___ you a discount.",
+       "answer": [
+        "give"
+       ]
+      },
+      {
+       "q": "If I ___ you, I would accept the offer.",
+       "answer": [
+        "were"
+       ]
+      },
+      {
+       "q": "Sales rose ___ 20% in March.",
+       "answer": [
+        "by"
+       ]
+      },
+      {
+       "q": "Let's move ___ to the next slide.",
+       "answer": [
+        "on"
+       ]
+      },
+      {
+       "q": "I've been ___ here for a year now.",
+       "answer": [
+        "working"
+       ]
+      },
+      {
+       "q": "If I hadn't missed that flight, I ___ have met her.",
+       "answer": [
+        "wouldn't",
+        "would not"
+       ]
+      }
+     ],
+     "note": "Complete the sentences with one word."
+    }
+   },
+   "card": "pages/card-u12.jpg?v=bb3091dd"
   },
   {
    "short": "Start here",
@@ -5210,6 +11913,22 @@ const BOOK = {
      "label": "p. 146 · Grammar overview"
     },
     {
+     "img": "pages/p147.jpg?v=932163fa",
+     "label": "p. 147 · Grammar overview"
+    },
+    {
+     "img": "pages/p148.jpg?v=46966f6d",
+     "label": "p. 148 · Grammar overview"
+    },
+    {
+     "img": "pages/p149.jpg?v=f7b53bf6",
+     "label": "p. 149 · Grammar overview"
+    },
+    {
+     "img": "pages/p150.jpg?v=fd9d5634",
+     "label": "p. 150 · Grammar overview"
+    },
+    {
      "img": "pages/p156.jpg",
      "label": "p. 156 · Audioscripts"
     },
@@ -5228,6 +11947,34 @@ const BOOK = {
     {
      "img": "pages/p160.jpg?v=9e9ac3b4",
      "label": "p. 160 · Audioscripts"
+    },
+    {
+     "img": "pages/p161.jpg?v=4cc875fb",
+     "label": "p. 161 · Audioscripts"
+    },
+    {
+     "img": "pages/p162.jpg?v=5b5e74b6",
+     "label": "p. 162 · Audioscripts"
+    },
+    {
+     "img": "pages/p163.jpg?v=4bf73317",
+     "label": "p. 163 · Audioscripts"
+    },
+    {
+     "img": "pages/p164.jpg?v=c6f664c3",
+     "label": "p. 164 · Audioscripts"
+    },
+    {
+     "img": "pages/p165.jpg?v=2bd1ba03",
+     "label": "p. 165 · Audioscripts"
+    },
+    {
+     "img": "pages/p166.jpg?v=bfcfb02a",
+     "label": "p. 166 · Audioscripts"
+    },
+    {
+     "img": "pages/p167.jpg?v=c55173b4",
+     "label": "p. 167 · Audioscripts"
     }
    ],
    "tracks": [],
