@@ -11888,7 +11888,7 @@ const BOOK = {
      "label": "Contents · Units 5–8"
     },
     {
-     "img": "pages/p007.jpg",
+     "img": "pages/p007.jpg?v=a053055d",
      "label": "Contents · Units 9–12"
     }
    ],
@@ -11897,7 +11897,7 @@ const BOOK = {
   },
   {
    "short": "Extras",
-   "title": "Grammar overview & audioscripts",
+   "title": "Grammar overview, wordlist & audioscripts",
    "kind": "extras",
    "pages": [
     {
@@ -11927,6 +11927,26 @@ const BOOK = {
     {
      "img": "pages/p150.jpg?v=fd9d5634",
      "label": "p. 150 · Grammar overview"
+    },
+    {
+     "img": "pages/p151.jpg?v=3efc05a1",
+     "label": "p. 151 · Wordlist"
+    },
+    {
+     "img": "pages/p152.jpg?v=eda93a25",
+     "label": "p. 152 · Wordlist"
+    },
+    {
+     "img": "pages/p153.jpg?v=e39a0d78",
+     "label": "p. 153 · Wordlist"
+    },
+    {
+     "img": "pages/p154.jpg?v=eb596916",
+     "label": "p. 154 · Wordlist"
+    },
+    {
+     "img": "pages/p155.jpg?v=09a745a8",
+     "label": "p. 155 · Wordlist"
     },
     {
      "img": "pages/p156.jpg",
