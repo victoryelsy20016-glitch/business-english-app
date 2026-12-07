@@ -55,13 +55,13 @@ EX = {
  'u12a3': gap('3 · Leadership and careers', [('1. delegate → ___', ['c']), ('2. empower → ___', ['f']), ('3. motivate → ___', ['a']), ('4. constructive → ___', ['h']),
    ('5. promotion → ___', ['b']), ('6. relocate → ___', ['g']), ('7. mentor → ___', ['d']), ('8. work-life balance → ___', ['e'])],
    note='a make someone want to work hard · b a move to a more important job · c give part of your work to someone · d an experienced adviser · e a healthy mix of work and private life · f give people freedom to decide · g move to live and work in another place · h helpful, with the aim of improving'),
- 'u12a4': gap("4 · Ji-woo's goals", [('Get a ___ to manager in two years.', ['promotion']), ('Learn to ___ – I can\'t do everything!', ['delegate']),
+ 'u12a4': gap("4 · Ji-woo's goals", [('Get a ___ to manager in the next year.', ['promotion']), ('Learn to ___ – I can\'t do everything!', ['delegate']),
    ('Ask Leo to be my ___.', ['mentor']), ('Ask for ___ feedback every month.', ['constructive']),
    ('Be ready to ___ to Tokyo if needed.', ['relocate']), ('Better work-life ___: no emails after 9 p.m.!', ['balance'])]),
  'u12a6': quiz('6 · Present Perfect Continuous and mixed conditionals', [
    ('"I\'ve been working here for a year." Do I still work here?', ['Yes', 'No'], 0),
    ('How do we make the Present Perfect Continuous?', ['have / has + been + -ing', 'had + been + -ing', 'have + -ing'], 0),
-   ('"If you hadn\'t hired her, we wouldn\'t be in Japan now." The condition is …', ['in the past', 'in the present'], 0),
+   ('"If Leo hadn\'t gone to Busan, he wouldn\'t know Yuna now." The condition is …', ['in the past', 'in the present'], 0),
    ('… and the result is …', ['in the past', 'in the present'], 1)],
    note='Look at the sentences on page 133.'),
  'u12a7': quiz('7 · Choose the correct form', [
@@ -88,17 +88,17 @@ EX = {
  'u12L13': quiz('13 · Sounding confident', [
    ('Which version sounds confident?', ['the first', 'the second'], 1), ('Confident speakers end sentences with …', ['a rise', 'a clear fall'], 1),
    ('Which word is stressed? "My GREATEST strength is solving problems."', ['my', 'greatest', 'is'], 1)], note='Listen. Which version sounds confident?', audio='12.3'),
- 'u12a16': quiz('16 · A cover letter', [
+ 'u12a16': quiz('21 · A cover letter', [
    ('Blue: “I am writing to apply for the position of …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 0),
    ('Teal: “For the past three years, I have been working as …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 1),
    ('Amber: “I am particularly good at … and I would bring …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 2),
    ('Purple: “I would welcome the opportunity to discuss …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 3)]),
- 'u12a20': quiz('20 · One year later', [
-   ('Leo has been in Seoul for a year.', YN, 0), ('The team now has twelve people.', YN, 1), ('Hana has been interviewing for the Japan launch.', YN, 0),
+ 'u12a20': quiz('17 · One year later', [
+   ('Leo has been in Seoul for a year.', YN, 0), ('Marina is unhappy with the numbers.', YN, 1), ('Hana has been interviewing for the Japan launch.', YN, 0),
    ('Ji-woo talked about the wrong delivery in her interview.', YN, 0), ('Ji-woo says no to the job.', YN, 1), ('Leo is wearing the shirt from Busan.', YN, 0)], audio='12.4'),
- 'u12a21': quiz('21 · True or false?', [('Leo thinks it is the best job he has ever had.', TF, 0), ('Hana has been building the team since June.', TF, 1),
+ 'u12a21': quiz('18 · True or false?', [('Leo thinks it is the best job he has ever had.', TF, 0), ('Hana has been building the team since June.', TF, 1),
    ("Ji-woo's interview answer followed the STAR method.", TF, 0), ('Marina tells Ji-woo to delegate more.', TF, 0), ('Verdeo is launching in Japan because of Min-jun.', TF, 1)], audio='12.4'),
- 'u12a22': gap('22 · What they say', [("We've been working non-___ since the GoMart deal.", ['stop']), ("She's been ___ all week for the Japan launch.", ['interviewing']),
+ 'u12a22': gap('19 · What they say', [("We've been working non-___ since the GoMart deal.", ['stop']), ("She's been ___ all week for the Japan launch.", ['interviewing']),
    ("She's been doing half of that job for ___ already.", ['months']), ("I won't let you ___.", ['down']),
    ("If you'd asked for help last year, you ___ be so tired now.", ["wouldn't", 'would not']), ("If you hadn't hired Ji-woo, we wouldn't be ___ in Japan now.", ['launching'])]),
  'u12can': cando('In a nutshell · Unit 12', ['describe leadership styles.', 'give and receive constructive feedback.', 'talk about my experience with the Present Perfect Continuous.',
@@ -115,9 +115,9 @@ OVERVIEW = {
    ('Listening', '12.1 My best boss · 12.2 Giving feedback · 12.3 Sounding confident · 12.4 Connected, Episode 12'),
    ('Writing', 'A cover letter (150–180 words)'), ('Real-world task', 'The job interview'),
    ('CEFR (B2)', 'Can give and respond to feedback constructively; can present their experience and strengths clearly in an interview; can write a convincing cover letter.')],
- 'plan': [('Lesson 1', 'Opener (pp. 130–131) · Vocabulary (p. 132) · Grammar (p. 133)'), ('Lesson 2', 'Reading (p. 134) · Functional language and pronunciation (p. 135) · Writing: activities 16–17 (p. 136)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 12 (p. 137) · Real-world task (p. 138) · In a nutshell (p. 139)')],
- 'short': 'Set the reading (p. 134) and the cover letter (activity 18) as homework. Do the interviews in pairs at the same time.',
+ 'plan': [('Lesson 1', 'Opener (pp. 130–131) · Vocabulary (p. 132) · Grammar (p. 133)'), ('Lesson 2', 'Reading (p. 134) · Functional language and pronunciation (p. 135) · Connected, Episode 12: activities 16–17 (p. 136)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 137) · Real-world task (p. 138) · In a nutshell (p. 139)')],
+ 'short': 'Set the reading (p. 134) and the cover letter (activity 23) as homework. Do the interviews in pairs at the same time.',
  'before': ['Find two or three real job adverts in English for your students\' fields.', 'Print Photocopiable 23 (interview cards) for the real-world task.', 'This is the last unit – plan a small celebration for the end of the course!'],
  'warmer': ('Warmer · My best boss', '<p>Students think of the best boss or teacher they have had. In pairs, they say three things that person did. Collect the ideas: they will be the start of the reading discussion.</p>'),
 }
@@ -137,7 +137,7 @@ PAGES = {
    it(5, 'Your goals', 'Individual → pairs · 5 min', 5, "<p>Students write three career goals with words from the table and share them.</p>"),
    bx('bc', 'Business culture · Feedback styles', "<p>Some cultures give direct negative feedback (<i>This is wrong.</i>); others soften it a lot (<i>Maybe we could look at this again?</i>). Some give positive feedback freely; others rarely. Discuss: <i>How do people give feedback in your country or company?</i></p>")]},
  '133': {'title': "Grammar · I've been working here for a year", 'items': [
-   it(6, 'The rules', 'Individual → pairs · 6 min', 6, A('1 Yes  2 have / has + been + -ing  3 in the past  4 in the present') + X('CONCEPT CHECK', "<i>If you hadn't hired her, we wouldn't be in Japan now.</i> Did they hire her? (Yes.) Are they in Japan now? (Yes.)")),
+   it(6, 'The rules', 'Individual → pairs · 6 min', 6, A('1 Yes  2 have / has + been + -ing  3 in the past  4 in the present') + X('CONCEPT CHECK', "<i>If Leo hadn't gone to Busan, he wouldn't know Yuna now.</i> Did he go to Busan? (Yes.) Does he know Yuna now? (Yes.)")),
    it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 been studying  2 have you been  3 interviewing  4 written  5 wouldn't  6 had taken  7 would have applied") + X('WATCH OUT', "Item 4: we use the simple form for a number of finished things: <i>I've written three reports</i>, not <i>I've been writing three reports</i>.")),
    it(8, 'Your story', 'Pairs · 5 min', 5, "<p>Students talk about how long they have been doing things and imagine different pasts: <i>If I hadn't studied …, I wouldn't be … now.</i></p>"),
    bx('ul', 'Mixed conditionals', "<p>Two types: past → present (<i>If I hadn't moved, I wouldn't speak Korean now</i>) and present → past (<i>If I were braver, I would have applied</i>). Draw a timeline to show the two times.</p>")]},
@@ -152,18 +152,18 @@ PAGES = {
    it(13, 'Sounding confident', 'Individual · 4 min · Audio 12.3', 4, A('1 the second  2 a clear fall  3 greatest')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 12.3', 3, "<p>Students say the sentences in an unsure voice and then a confident voice. The partner gives feedback.</p>"),
    it(15, 'STAR answers', 'Pairs · 8 min', 8, "<p>Students prepare a STAR answer to one interview question and tell it in one minute.</p>")]},
- '136': {'title': 'Writing · A cover letter', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Do employers read cover letters? What makes them stop reading?</i></p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue reason for writing · teal experience · amber strengths and fit · purple closing')),
-   it(17, 'Formal phrases', 'Pairs · 4 min', 4, A('I am writing to apply for … · For the past three years, I have been … · I am particularly good at … · I would welcome the opportunity to …')),
-   it(18, 'Write a cover letter', 'Individual · 15 min', 15, "<p>Students answer the job advert in 150–180 words.</p>" + X('MODEL ANSWER', "Dear Ms Tanaka, I am writing to apply for the position of Events Coordinator advertised on your website. For the past three years, I have been working as an assistant at a conference centre in Porto, where I have been organising events for up to 400 guests. Last year I managed a three-day trade fair on my own, and the client booked us again for this year. I am particularly good at solving problems under pressure, and I enjoy working with international teams in English and Spanish. I believe I would bring energy, organisation and a calm head to your team. I would welcome the opportunity to discuss my application at an interview. Thank you for your time. Yours sincerely, Inês Costa"))]},
- '137': {'title': 'Connected · Episode 12: One year later', 'items': [
+ '136': {'title': 'Connected · Episode 12: One year later', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> After his presentation, Leo became Head of Asia and moved to Seoul. Hana joined Verdeo as Head of People. Now it is one year later …</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what has changed for each character.</p>"),
-   it(20, 'One year later', 'Individual · 4 min · Audio 12.4', 4, A('Yes: 1, 3, 4, 6 · No: 2 (22 people), 5 (she accepts)')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 12.4', 5, A('1 T  2 F – since January  3 T  4 T  5 F – because of Ji-woo')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A("1 stop  2 interviewing  3 months  4 down  5 wouldn't  6 launching")),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Students say which character has changed most and why. Finish the story: <i>Where will they be in five years?</i></p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what has changed for each character.</p>"),
+   it(17, 'One year later', 'Individual · 4 min · Audio 12.4', 4, A('Yes: 1, 3, 4, 6 · No: 2 (she is very happy), 5 (she accepts)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 12.4', 5, A('1 T  2 F – since January  3 T  4 T  5 F – because of Ji-woo')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A("1 stop  2 interviewing  3 months  4 down  5 wouldn't  6 launching")),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Students say which character has changed most and why. Finish the story: <i>Where will they be in five years?</i></p>")]},
+ '137': {'title': 'Writing · A cover letter', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Do employers read cover letters? What makes them stop reading?</i></p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue reason for writing · teal experience · amber strengths and fit · purple closing')),
+   it(22, 'Formal phrases', 'Pairs · 4 min', 4, A('I am writing to apply for … · For the past three years, I have been … · I am particularly good at … · I would welcome the opportunity to …')),
+   it(23, 'Write a cover letter', 'Individual · 15 min', 15, "<p>Students answer the job advert in 150–180 words.</p>" + X('MODEL ANSWER', "Dear Ms Tanaka, I am writing to apply for the position of Events Coordinator advertised on your website. For the past three years, I have been working as an assistant at a conference centre in Porto, where I have been organising events for up to 400 guests. Last year I managed a three-day trade fair on my own, and the client booked us again for this year. I am particularly good at solving problems under pressure, and I enjoy working with international teams in English and Spanish. I believe I would bring energy, organisation and a calm head to your team. I would welcome the opportunity to discuss my application at an interview. Thank you for your time. Yours sincerely, Inês Costa"))]},
  '138': {'title': 'Real-world task · The job interview', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Pairs: interviewer and candidate. Hand out the interview cards (Photocopiable 23).</p>"),
    it(24, 'Prepare', 'Individual · 10 min', 10, "<p>Candidates prepare STAR answers; interviewers prepare five questions and one difficult follow-up.</p>"),

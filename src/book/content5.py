@@ -19,8 +19,8 @@ TRACKS = [
   "HANA: Leo? Hi! … Leo, you're breaking up. Can you hear me?\nLEO: Hana? Sorry – is that better? I'm at home, and the Wi-Fi is terrible today.\nHANA: Better. Oh – now your screen has frozen.\n"
   "LEO: Hang on, I'll switch off my camera. … OK?\nHANA: Yes, I can hear you now.\nLEO: Great. Listen, Hana, I'm really sorry, but I'm afraid I can't make Thursday. Marina has moved the launch meeting to Thursday evening.\n"
   "HANA: Oh no. The candidates are all ready.\nLEO: I know. I'm flying to Busan on Friday night, so … would Monday work for you instead? We could meet them in person, in Busan. You're coming to the trade fair, right?\n"
-  "HANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the fourteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\n"
-  "LEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the fourteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\n"
+  "HANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the thirteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\n"
+  "LEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the thirteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\n"
   "HANA: Ji-woo: J-I, hyphen, W-O-O. Park: P-A-R-K.\nLEO: Got it. And where are you staying?\nHANA: At the Haeundae Grand. And you?\nLEO: The Haeundae Bay Hotel. B-A-Y.\n"
   "HANA: Oh, they're very close. … Leo, your battery icon is red.\nLEO: Oh no – it's going to die! OK, I'll send you the details by email. Bye, Hana!\n"
   "HANA: Bye! And Leo – do you know your way around Busan?\nLEO: Don't worry, I'm going to download a map. What could possibly go wrong?"},
@@ -74,16 +74,16 @@ EX = {
    ('5', ['0162', '0612'], 0), ('6', ['G', 'J'], 1)], note='Listen and choose what you hear.', audio='5.3'),
  'u5a14': quiz('14 · Letter sounds', [(f'Which group is “{l}” in?', LET, g) for l, g in
    [('A', 0), ('B', 1), ('F', 2), ('I', 3), ('J', 0), ('E', 1), ('M', 2), ('O', 4), ('Q', 5), ('R', 6), ('G', 1), ('X', 2), ('W', 5), ('Y', 3)]], audio='5.3'),
- 'u5a16': quiz("16 · Leo's email", [
+ 'u5a16': quiz("21 · Leo's email", [
    ("Blue: “I'm really sorry, but I'm afraid I can't do the interviews …”", ['suggesting new times', 'thanks and closing', 'apologising and giving a reason', 'asking for confirmation'], 2),
    ('Teal: “Would Friday work for you instead? …”', ['suggesting new times', 'thanks and closing', 'apologising and giving a reason', 'asking for confirmation'], 0),
    ('Amber: “Could you let me know which option is better for you? …”', ['suggesting new times', 'thanks and closing', 'apologising and giving a reason', 'asking for confirmation'], 3),
    ('Purple: “Sorry again, and thanks for being so flexible!”', ['suggesting new times', 'thanks and closing', 'apologising and giving a reason', 'asking for confirmation'], 1)]),
- 'u5a20': quiz('20 · Which problems do they have?', [("Leo's screen freezes.", ['Yes', 'No'], 0), ("Hana can't hear Leo – he's breaking up.", ['Yes', 'No'], 0),
+ 'u5a20': quiz('17 · Which problems do they have?', [("Leo's screen freezes.", ['Yes', 'No'], 0), ("Hana can't hear Leo – he's breaking up.", ['Yes', 'No'], 0),
    ("There's a lot of background noise.", ['Yes', 'No'], 1), ("Leo's battery is going to die.", ['Yes', 'No'], 0), ('Tom joins the call by mistake.', ['Yes', 'No'], 1)], audio='5.4'),
- 'u5a21': gap("21 · Hana's notes", [('New day: ___ the 14th', ['monday']), ('Place: ___, at the trade fair', ['busan']), ('Time: ___ a.m.', ['10', 'ten']),
+ 'u5a21': gap("18 · Hana's notes", [('New day: ___ the 13th', ['monday']), ('Place: ___, at the trade fair', ['busan']), ('Time: ___ a.m.', ['10', 'ten']),
    ('Candidates: Ji-woo ___ and Min-jun Lee', ['park']), ("Leo's hotel: Haeundae ___ Hotel", ['bay'])], audio='5.4'),
- 'u5a22': gap('22 · What they say', [("Leo? You're ___ up. Can you hear me?", ['breaking']), ("I'm afraid I can't ___ Thursday.", ['make']),
+ 'u5a22': gap('19 · What they say', [("Leo? You're ___ up. Can you hear me?", ['breaking']), ("I'm afraid I can't ___ Thursday.", ['make']),
    ('Would Monday ___ for you instead?', ['work']), ('Sorry, did you ___ nine or ten?', ['say']), ('Could you ___ that, please?', ['spell']),
    ("I'll ___ you the details by email.", ['send'])]),
  'u5can': cando('In a nutshell · Unit 5', ['arrange, move and cancel calls and meetings.', 'deal with technical problems on a call.', 'check and clarify numbers, dates and spelling.',
@@ -96,13 +96,13 @@ OVERVIEW = {
    ('Vocabulary', 'Calls and scheduling: bring forward, put back, call off, fit someone in, put someone through, break up, freeze …'),
    ('Grammar', 'Future forms: Present Continuous for arrangements, going to for plans and evidence, will for decisions, offers and predictions'),
    ('Functional language', 'Answering, asking for someone, taking and leaving messages, technical problems, checking and clarifying'),
-   ('Pronunciation', 'Numbers, dates and spelling; the alphabet in sound groups'), ('Reading', 'Nine time zones, one team – the Nordhaven newsletter'),
+   ('Pronunciation', 'Numbers, dates and spelling; the alphabet in sound groups'), ('Reading', 'Three time zones, one team – the Nordhaven newsletter'),
    ('Listening', '5.1 Four short calls · 5.2 A message for Leo · 5.3 Numbers and spelling · 5.4 Connected, Episode 5'),
    ('Writing', 'An email to move an appointment (70–100 words)'), ('Real-world task', 'One call, three time zones – find a slot and confirm it'),
    ('CEFR (B2)', 'Can use the phone and video calls effectively for routine and less routine business; can check and confirm details; can rearrange appointments politely.')],
- 'plan': [('Lesson 1', 'Opener (pp. 52–53) · Vocabulary (p. 54) · Grammar (p. 55)'), ('Lesson 2', 'Reading (p. 56) · Functional language and pronunciation (p. 57) · Writing: activities 16–17 (p. 58)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 5 (p. 59) · Real-world task (p. 60) · In a nutshell (p. 61)')],
- 'short': 'Set the reading (p. 56) and the email (activity 18) as homework. In the real-world task, skip the problem card (activity 26).',
+ 'plan': [('Lesson 1', 'Opener (pp. 52–53) · Vocabulary (p. 54) · Grammar (p. 55)'), ('Lesson 2', 'Reading (p. 56) · Functional language and pronunciation (p. 57) · Connected, Episode 5: activities 16–17 (p. 58)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 59) · Real-world task (p. 60) · In a nutshell (p. 61)')],
+ 'short': 'Set the reading (p. 56) and the email (activity 23) as homework. In the real-world task, skip the problem card (activity 26).',
  'before': ['Check the time difference between your city and two others (São Paulo, Rotterdam, Seoul on p. 60).', 'Print Photocopiable 9 (message pads) and cut up the problem cards on Photocopiable 10.', 'If possible, let students make real calls from different rooms – or sit back to back.'],
  'warmer': ('Warmer · Back to back', '<p>Two students sit back to back. Student A reads a phone number, an email address and a date; Student B writes them down and reads them back. Then swap. Ask: <i>Why is this harder than face to face?</i></p>'),
 }
@@ -127,7 +127,7 @@ PAGES = {
    it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 I'll call  2 I'm meeting  3 're going to  4 I'll send  5 're going to  6 Are you doing  7 will like") + X('WATCH OUT', 'Many learners use the Present Simple for decisions: <i>I call you back</i>. Correct it every time in this unit!')),
    it(8, 'Find a time', 'Pairs · 5 min', 5, "<p>Students use their real diaries or phones. They must agree a time and say it back: <i>So that's Tuesday at four.</i></p>"),
    bx('ul', 'Contractions', "<p>Drill <i>I'll /aɪl/, we'll, she's going to /ˈɡəʊɪŋ tə/</i>. Weak <i>to</i> /tə/ makes speech sound natural.</p>")]},
- '56': {'title': 'Reading · Nine time zones, one team', 'items': [
+ '56': {'title': 'Reading · Three time zones, one team', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What time is it now in Tokyo? In New York?</i> Students guess, then check on their phones.</p>"),
    it(9, 'Which tip?', 'Individual · 4 min', 4, A('1 A  2 C  3 E  4 B  5 D')),
    it(10, 'True or false?', 'Individual · 4 min', 4, A('1 T (the Netherlands, Singapore, Brazil)  2 F – they change the time every month.  3 T  4 F – only for the first five minutes.')),
@@ -139,18 +139,18 @@ PAGES = {
    it(14, 'Letter groups', 'Individual · 4 min · Audio 5.3', 4, A('/eɪ/ A H J K · /iː/ B C D E G P T V · /e/ F L M N S X Z · /aɪ/ I Y · /əʊ/ O · /uː/ Q U W · /ɑː/ R') + X('WATCH OUT', 'Spanish and Portuguese speakers often confuse E /iː/ and I /aɪ/, and G /dʒiː/ and J /dʒeɪ/.')),
    it(15, 'Role-play', 'Pairs · 6 min', 6, "<p>Students sit back to back. Student B uses a message pad (Photocopiable 9). Check that B reads the message back at the end.</p>"),
    bx('ul', 'Strategy · Asking for clarification', "<p>Teach a spelling alphabet for difficult letters: <i>B for Bravo, V for Victor, M for Mike, N for November</i>.</p>")]},
- '58': {'title': 'Writing · Can we move our call?', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What do you write when you need to change a meeting? Do you call or email?</i></p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue c · teal a · amber d · purple b')),
-   it(17, 'Times and future forms', 'Pairs · 4 min', 4, A("He gives both times: <i>8.00–10.00 São Paulo time (20.00–22.00 in Seoul)</i>. Future forms: <i>it's going to finish very late</i> (prediction from evidence); <i>I'll send a new invitation</i> (promise).")),
-   it(18, 'Write an email', 'Individual · 12 min', 12, "<p>Students choose situation A or B and write 70–100 words. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (apology + reason + two options + confirmation) · Language (future forms, polite phrases) · Time zones clear · Organisation. Mark out of 5 each.') + X('MODEL ANSWER (A)', "Dear Ms Taylor, I'm really sorry, but I'm afraid I can't make our call on Thursday at 10.00. I'm flying to Lisbon that day for a conference. Would Wednesday at the same time work for you instead? Alternatively, I could do Friday at 15.00 your time (16.00 for me). Could you let me know which is better? I'll send a new invitation as soon as you confirm. Thanks for your understanding. Best regards, …"))]},
- '59': {'title': 'Connected · Episode 5: Can we move the call?', 'items': [
+ '58': {'title': 'Connected · Episode 5: Can we move the call?', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Marina said yes to Busan! Leo is going to the trade fair. But Marina has also moved the launch meeting – and it clashes with the job interviews Hana organised.</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: a bad connection; Leo needs to change a time. Write students' ideas on the board.</p>"),
-   it(20, 'Which problems?', 'Individual · 4 min · Audio 5.4', 4, A("Leo's screen freezes ✓ · he's breaking up ✓ · his battery is going to die ✓ (no background noise; Tom doesn't join)")),
-   it(21, "Hana's notes", 'Individual · 5 min · Audio 5.4', 5, A('1 Monday  2 Busan  3 10  4 Park  5 Bay')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 breaking  2 make  3 work  4 say  5 spell  6 send')),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Groups list two advantages of each. Ask: <i>Have you ever had a job interview on video? How did it go?</i></p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: a bad connection; Leo needs to change a time. Write students' ideas on the board.</p>"),
+   it(17, 'Which problems?', 'Individual · 4 min · Audio 5.4', 4, A("Leo's screen freezes ✓ · he's breaking up ✓ · his battery is going to die ✓ (no background noise; Tom doesn't join)")),
+   it(18, "Hana's notes", 'Individual · 5 min · Audio 5.4', 5, A('1 Monday  2 Busan  3 10  4 Park  5 Bay')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 breaking  2 make  3 work  4 say  5 spell  6 send')),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Groups list two advantages of each. Ask: <i>Have you ever had a job interview on video? How did it go?</i></p>")]},
+ '59': {'title': 'Writing · Can we move our call?', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What do you write when you need to change a meeting? Do you call or email?</i></p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue c · teal a · amber d · purple b')),
+   it(22, 'Times and future forms', 'Pairs · 4 min', 4, A("He gives both times: <i>8.00–10.00 São Paulo time (20.00–22.00 in Seoul)</i>. Future forms: <i>it's going to finish very late</i> (prediction from evidence); <i>I'll send a new invitation</i> (promise).")),
+   it(23, 'Write an email', 'Individual · 12 min', 12, "<p>Students choose situation A or B and write 70–100 words. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (apology + reason + two options + confirmation) · Language (future forms, polite phrases) · Time zones clear · Organisation. Mark out of 5 each.') + X('MODEL ANSWER (A)', "Dear Ms Taylor, I'm really sorry, but I'm afraid I can't make our call on Thursday at 10.00. I'm flying to Lisbon that day for a conference. Would Wednesday at the same time work for you instead? Alternatively, I could do Friday at 15.00 your time (16.00 for me). Could you let me know which is better? I'll send a new invitation as soon as you confirm. Thanks for your understanding. Best regards, …"))]},
  '60': {'title': 'Real-world task · One call, three time zones', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Groups of three. Each student looks only at one card. Write on the board: <b>São Paulo UTC−3 · Rotterdam UTC+2 · Seoul UTC+9</b>.</p>"),
    it(24, 'Your diary', 'Groups · 3 min', 3, "<p>Students change their free times to UTC first (a good maths warm-up!).</p>"),

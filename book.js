@@ -3039,7 +3039,7 @@ const BOOK = {
    "icon": "table",
    "pages": [
     {
-     "img": "pages/p042.jpg?v=b396a9c0",
+     "img": "pages/p042.jpg?v=a647b54a",
      "label": "p. 42 · Opener",
      "hotspots": [
       {
@@ -3048,8 +3048,8 @@ const BOOK = {
        "ex": "u4a1b"
       }
      ],
-     "hd": "609a1a08",
-     "vec": "1b84f33d"
+     "hd": "a1fd39e7",
+     "vec": "ec15a028"
     },
     {
      "img": "pages/p043.jpg?v=089d6209",
@@ -3066,7 +3066,7 @@ const BOOK = {
      "vec": "4b2f5317"
     },
     {
-     "img": "pages/p044.jpg?v=4ca32488",
+     "img": "pages/p044.jpg?v=a07fe44c",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3080,8 +3080,8 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "7dac3c8e",
-     "vec": "1b34832b"
+     "hd": "e87ea6ed",
+     "vec": "61f6f45e"
     },
     {
      "img": "pages/p045.jpg?v=1a8938aa",
@@ -3125,7 +3125,7 @@ const BOOK = {
      "vec": "3da9806a"
     },
     {
-     "img": "pages/p047.jpg?v=c1896ce5",
+     "img": "pages/p047.jpg?v=7c7e22c9",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3154,25 +3154,12 @@ const BOOK = {
        "audio": "4.3"
       }
      ],
-     "hd": "4d0c6b50",
-     "vec": "6cff24d4"
+     "hd": "dd769130",
+     "vec": "0e19294d"
     },
     {
-     "img": "pages/p048.jpg?v=eda32131",
-     "label": "p. 48 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 52.4,
-       "ex": "u4a16"
-      }
-     ],
-     "hd": "da5613b9",
-     "vec": "4366ed87"
-    },
-    {
-     "img": "pages/p049.jpg?v=a8c91371",
-     "label": "p. 49 · Connected · Ep. 4",
+     "img": "pages/p048.jpg?v=6f85dfe5",
+     "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
        "x": 3.6,
@@ -3200,8 +3187,21 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "9ec4d80e",
-     "vec": "8b96f16c"
+     "hd": "f8c53d41",
+     "vec": "0fd682c9"
+    },
+    {
+     "img": "pages/p049.jpg?v=c51b6a58",
+     "label": "p. 49 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 52.4,
+       "ex": "u4a16"
+      }
+     ],
+     "hd": "4fded91c",
+     "vec": "67ff2db0"
     },
     {
      "img": "pages/p050.jpg?v=e578532e",
@@ -3240,13 +3240,13 @@ const BOOK = {
      "id": "4.3",
      "title": "Stress for contrast",
      "src": "",
-     "script": "1 A: Is the launch in September? B: No, it's in OCTOBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
+     "script": "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
     },
     {
      "id": "4.4",
      "title": "Connected · Ep. 4: Any other business?",
      "src": "",
-     "script": "MARINA: Good morning, everyone. Let's get started – we've got a lot to cover. Rafael is taking the minutes, and Hana is joining us from Seoul. Can you hear us, Hana?\nHANA: Loud and clear. Good evening from Seoul!\nMARINA: Great. First point: the launch. Leo, what do you think?\nLEO: Well, I think we should launch in all of Korea in September. The market is ready, and –\nRAFAEL: Sorry to interrupt, but that's a lot of money. The budget isn't enough for the whole country.\nLEO: I see what you mean, but if we wait, our competitors might get there first.\nMARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in October? Then we can see how it goes.\nLEO: OK … Seoul in October. That could work.\nMARINA: Good. Second point: influencers. Rafael?\nRAFAEL: Leo wants three influencers. In my opinion, we should start with one. We don't know yet if it works in Korea.\nLEO: Could I just add something? One influencer for one month is fine – as a test.\nMARINA: Perfect. One influencer, one month, then we decide. Hana, the recruitment update?\nHANA: Yes. We've got a shortlist of three candidates for the marketing assistant job. I'd like to interview them next week. Leo, could you join the interviews online?\nLEO: Absolutely.\nMARINA: Great. So, to sum up: we launch in Seoul in October, we test one influencer, and Hana interviews three candidates next week. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\nLEO: Er, yes, actually. There's a big food trade fair in Busan in October. I think I should go. We could meet distributors and –\nMARINA: Busan? … Write me a one-page proposal. If the numbers work, you can go.\nLEO: Thank you!\nMARINA: Right, that's it. Thanks, everyone – and we finished on time!"
+     "script": "MARINA: Good morning, everyone. Let's get started – we've got a lot to cover. Rafael is taking the minutes, and Hana is joining us from Seoul. Can you hear us, Hana?\nHANA: Loud and clear. Good evening from Seoul!\nMARINA: Great. First point: the launch. Leo, what do you think?\nLEO: Well, I think we should launch in all of Korea in September. The market is ready, and –\nRAFAEL: Sorry to interrupt, but that's a lot of money. The budget isn't enough for the whole country.\nLEO: I see what you mean, but if we wait, our competitors might get there first.\nMARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in November? Then we can see how it goes.\nLEO: OK … Seoul in November. That could work.\nMARINA: Good. Second point: influencers. Rafael?\nRAFAEL: Leo wants three influencers. In my opinion, we should start with one. We don't know yet if it works in Korea.\nLEO: Could I just add something? One influencer for one month is fine – as a test.\nMARINA: Perfect. One influencer, one month, then we decide. Hana, the recruitment update?\nHANA: Yes. I've started the search for the marketing assistant. Good candidates take time in Seoul, so I'd like to do the interviews in October. Leo, could you join them?\nLEO: Absolutely.\nMARINA: Great. So, to sum up: we launch in Seoul in November, we test one influencer, and Hana does the interviews in October. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\nLEO: Er, yes, actually. There's a big food trade fair in Busan in October. I think I should go. We could meet distributors and –\nMARINA: Busan? … Write me a one-page proposal. If the numbers work, you can go.\nLEO: Thank you!\nMARINA: Right, that's it. Thanks, everyone – and we finished on time!"
     }
    ],
    "exercises": {
@@ -3255,7 +3255,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. The meeting is on ___ 14 May.",
+       "q": "1. The meeting is on ___ 13 May.",
        "answer": [
         "tuesday"
        ]
@@ -3393,7 +3393,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "6. set → ___",
+       "q": "6. meet → ___",
        "answer": [
         "a deadline",
         "a"
@@ -3736,10 +3736,10 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Is the launch in September? – No, it's in October.",
+       "q": "Is the launch in September? – No, it's in November.",
        "options": [
         "it's",
-        "October",
+        "November",
         "in"
        ],
        "answer": 1
@@ -3776,7 +3776,7 @@ const BOOK = {
      "audio": "4.3"
     },
     "u4a16": {
-     "title": "16 · Rafael's follow-up email",
+     "title": "21 · Rafael's follow-up email",
      "type": "quiz",
      "items": [
       {
@@ -3813,7 +3813,7 @@ const BOOK = {
        "answer": 4
       },
       {
-       "q": "Purple: “Our next meeting is on Tuesday 21 May …”",
+       "q": "Purple: “Our next meeting is on Tuesday 20 May …”",
        "options": [
         "decisions",
         "next meeting",
@@ -3837,7 +3837,7 @@ const BOOK = {
      ]
     },
     "u4a20": {
-     "title": "20 · What do they decide?",
+     "title": "17 · What do they decide?",
      "type": "quiz",
      "items": [
       {
@@ -3849,7 +3849,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "to launch in Seoul first, in October",
+       "q": "to launch in Seoul first, in November",
        "options": [
         "Yes, they decide this",
         "No"
@@ -3873,7 +3873,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "to interview three candidates next week",
+       "q": "to interview candidates in October",
        "options": [
         "Yes, they decide this",
         "No"
@@ -3892,19 +3892,11 @@ const BOOK = {
      "audio": "4.4"
     },
     "u4a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
-       "q": "Rafael is taking the minutes.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Hana is in the meeting room in São Paulo.",
+       "q": "Marina says yes to the Busan trip at once.",
        "options": [
         "True",
         "False"
@@ -3912,7 +3904,15 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Rafael thinks the influencer plan is too expensive.",
+       "q": "The meeting finishes on time.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Rafael wants to start with one influencer.",
        "options": [
         "True",
         "False"
@@ -3939,7 +3939,7 @@ const BOOK = {
      "audio": "4.4"
     },
     "u4a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -4016,7 +4016,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg?v=7984cc26",
+     "img": "pages/p052.jpg?v=ef5278cc",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4025,8 +4025,8 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "7cd94049",
-     "vec": "b2f0e04b"
+     "hd": "2d8a57c0",
+     "vec": "37a3b207"
     },
     {
      "img": "pages/p053.jpg?v=d7b91fe9",
@@ -4079,7 +4079,7 @@ const BOOK = {
      "vec": "849b2a8f"
     },
     {
-     "img": "pages/p056.jpg?v=61db59bb",
+     "img": "pages/p056.jpg?v=f637942c",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4098,8 +4098,8 @@ const BOOK = {
        "ex": "u5a11"
       }
      ],
-     "hd": "9b5aa78d",
-     "vec": "52d99a69"
+     "hd": "2b91a63e",
+     "vec": "41316e34"
     },
     {
      "img": "pages/p057.jpg?v=d378b56d",
@@ -4140,21 +4140,8 @@ const BOOK = {
      "vec": "c4aae0ef"
     },
     {
-     "img": "pages/p058.jpg?v=873eab75",
-     "label": "p. 58 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 47.1,
-       "ex": "u5a16"
-      }
-     ],
-     "hd": "0a259f72",
-     "vec": "eed55f63"
-    },
-    {
-     "img": "pages/p059.jpg?v=f08b4a97",
-     "label": "p. 59 · Connected · Ep. 5",
+     "img": "pages/p058.jpg?v=357d67f4",
+     "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
        "x": 3.6,
@@ -4182,8 +4169,21 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "86342e3a",
-     "vec": "9b37f6f5"
+     "hd": "51d85740",
+     "vec": "1ad8b267"
+    },
+    {
+     "img": "pages/p059.jpg?v=8e6d7337",
+     "label": "p. 59 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 47.1,
+       "ex": "u5a16"
+      }
+     ],
+     "hd": "f9201598",
+     "vec": "eebb1af3"
     },
     {
      "img": "pages/p060.jpg?v=921c761d",
@@ -4228,7 +4228,7 @@ const BOOK = {
      "id": "5.4",
      "title": "Connected · Ep. 5: Can we move the call?",
      "src": "",
-     "script": "HANA: Leo? Hi! … Leo, you're breaking up. Can you hear me?\nLEO: Hana? Sorry – is that better? I'm at home, and the Wi-Fi is terrible today.\nHANA: Better. Oh – now your screen has frozen.\nLEO: Hang on, I'll switch off my camera. … OK?\nHANA: Yes, I can hear you now.\nLEO: Great. Listen, Hana, I'm really sorry, but I'm afraid I can't make Thursday. Marina has moved the launch meeting to Thursday evening.\nHANA: Oh no. The candidates are all ready.\nLEO: I know. I'm flying to Busan on Friday night, so … would Monday work for you instead? We could meet them in person, in Busan. You're coming to the trade fair, right?\nHANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the fourteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\nLEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the fourteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\nHANA: Ji-woo: J-I, hyphen, W-O-O. Park: P-A-R-K.\nLEO: Got it. And where are you staying?\nHANA: At the Haeundae Grand. And you?\nLEO: The Haeundae Bay Hotel. B-A-Y.\nHANA: Oh, they're very close. … Leo, your battery icon is red.\nLEO: Oh no – it's going to die! OK, I'll send you the details by email. Bye, Hana!\nHANA: Bye! And Leo – do you know your way around Busan?\nLEO: Don't worry, I'm going to download a map. What could possibly go wrong?"
+     "script": "HANA: Leo? Hi! … Leo, you're breaking up. Can you hear me?\nLEO: Hana? Sorry – is that better? I'm at home, and the Wi-Fi is terrible today.\nHANA: Better. Oh – now your screen has frozen.\nLEO: Hang on, I'll switch off my camera. … OK?\nHANA: Yes, I can hear you now.\nLEO: Great. Listen, Hana, I'm really sorry, but I'm afraid I can't make Thursday. Marina has moved the launch meeting to Thursday evening.\nHANA: Oh no. The candidates are all ready.\nLEO: I know. I'm flying to Busan on Friday night, so … would Monday work for you instead? We could meet them in person, in Busan. You're coming to the trade fair, right?\nHANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the thirteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\nLEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the thirteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\nHANA: Ji-woo: J-I, hyphen, W-O-O. Park: P-A-R-K.\nLEO: Got it. And where are you staying?\nHANA: At the Haeundae Grand. And you?\nLEO: The Haeundae Bay Hotel. B-A-Y.\nHANA: Oh, they're very close. … Leo, your battery icon is red.\nLEO: Oh no – it's going to die! OK, I'll send you the details by email. Bye, Hana!\nHANA: Bye! And Leo – do you know your way around Busan?\nLEO: Don't worry, I'm going to download a map. What could possibly go wrong?"
     }
    ],
    "exercises": {
@@ -4933,7 +4933,7 @@ const BOOK = {
      "audio": "5.3"
     },
     "u5a16": {
-     "title": "16 · Leo's email",
+     "title": "21 · Leo's email",
      "type": "quiz",
      "items": [
       {
@@ -4979,7 +4979,7 @@ const BOOK = {
      ]
     },
     "u5a20": {
-     "title": "20 · Which problems do they have?",
+     "title": "17 · Which problems do they have?",
      "type": "quiz",
      "items": [
       {
@@ -5026,11 +5026,11 @@ const BOOK = {
      "audio": "5.4"
     },
     "u5a21": {
-     "title": "21 · Hana's notes",
+     "title": "18 · Hana's notes",
      "type": "gap",
      "items": [
       {
-       "q": "New day: ___ the 14th",
+       "q": "New day: ___ the 13th",
        "answer": [
         "monday"
        ]
@@ -5064,7 +5064,7 @@ const BOOK = {
      "audio": "5.4"
     },
     "u5a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -5141,7 +5141,7 @@ const BOOK = {
    "icon": "plane",
    "pages": [
     {
-     "img": "pages/p062.jpg?v=c4ead70d",
+     "img": "pages/p062.jpg?v=a73fdfd2",
      "label": "p. 62 · Opener",
      "hotspots": [
       {
@@ -5150,11 +5150,11 @@ const BOOK = {
        "ex": "u6a1b"
       }
      ],
-     "hd": "9e36b314",
-     "vec": "1e5af181"
+     "hd": "96e90ce4",
+     "vec": "ac73021d"
     },
     {
-     "img": "pages/p063.jpg?v=07d19757",
+     "img": "pages/p063.jpg?v=55bcf0e0",
      "label": "p. 63 · Opener",
      "hotspots": [
       {
@@ -5164,11 +5164,11 @@ const BOOK = {
        "lex": "u6L2a"
       }
      ],
-     "hd": "74182440",
-     "vec": "39bdb264"
+     "hd": "c28af86b",
+     "vec": "6a6cbd3d"
     },
     {
-     "img": "pages/p064.jpg?v=d2e5d073",
+     "img": "pages/p064.jpg?v=87fd75fb",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5182,8 +5182,8 @@ const BOOK = {
        "ex": "u6a4"
       }
      ],
-     "hd": "7b2731e0",
-     "vec": "978d9a5e"
+     "hd": "163a0820",
+     "vec": "7446c802"
     },
     {
      "img": "pages/p065.jpg?v=b80e2d92",
@@ -5256,21 +5256,8 @@ const BOOK = {
      "vec": "c5564ccb"
     },
     {
-     "img": "pages/p068.jpg?v=0ef92322",
-     "label": "p. 68 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 49.6,
-       "ex": "u6a16"
-      }
-     ],
-     "hd": "db707080",
-     "vec": "b1f1e09b"
-    },
-    {
-     "img": "pages/p069.jpg?v=ce1615f4",
-     "label": "p. 69 · Connected · Ep. 6",
+     "img": "pages/p068.jpg?v=3742d965",
+     "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
        "x": 3.6,
@@ -5298,8 +5285,21 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "10a8f173",
-     "vec": "56967dad"
+     "hd": "47b11c0f",
+     "vec": "34344c41"
+    },
+    {
+     "img": "pages/p069.jpg?v=c5cfb469",
+     "label": "p. 69 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49.6,
+       "ex": "u6a16"
+      }
+     ],
+     "hd": "95a7f185",
+     "vec": "693a092b"
     },
     {
      "img": "pages/p070.jpg?v=0ea91fd6",
@@ -5320,7 +5320,7 @@ const BOOK = {
      "vec": "8c539ae3"
     },
     {
-     "img": "pages/p073.jpg?v=2029e297",
+     "img": "pages/p073.jpg?v=1f993521",
      "label": "p. 73 · Review 2 · Skills",
      "hotspots": [
       {
@@ -5344,8 +5344,8 @@ const BOOK = {
        "ex": "r2a5"
       }
      ],
-     "hd": "dcf01383",
-     "vec": "795713bf"
+     "hd": "c162c242",
+     "vec": "5b10476c"
     },
     {
      "img": "pages/p074.jpg?v=7e7f6bb2",
@@ -5371,7 +5371,7 @@ const BOOK = {
      "id": "6.2",
      "title": "Small talk at the trade fair",
      "src": "",
-     "script": "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\nLEO: Nice to meet you, Yuna. Leo Martins.\nYUNA: Is this your first time in Busan?\nLEO: It is, yes. I got in on Sunday night. It's a beautiful city – but I got a bit lost on my first night.\nYUNA: Ha! It happens to everyone. Where are you staying?\nLEO: Near Haeundae Beach. Can you recommend anywhere to eat?\nYUNA: If you like fish, you should try Jagalchi market. And if you like spicy food, you'll love dwaeji gukbap – it's a pork soup. It's a Busan speciality.\nLEO: That sounds great. I'll definitely try it. And how's the fair going for Hanbit?\nYUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\nLEO: Of course. Here's my card – and a sample."
+     "script": "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\nLEO: Nice to meet you, Yuna. Leo Martins.\nYUNA: Is this your first time in Busan?\nLEO: It is, yes. I got in on Sunday night. It's a beautiful city.\nYUNA: Ha! It happens to everyone. Where are you staying?\nLEO: Near Haeundae Beach. Can you recommend anywhere to eat?\nYUNA: If you like fish, you should try Jagalchi market. And if you like spicy food, you'll love dwaeji gukbap – it's a pork soup. It's a Busan speciality.\nLEO: That sounds great. I'll definitely try it. And how's the fair going for Hanbit?\nYUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\nLEO: Of course. Here's my card – and a sample."
     },
     {
      "id": "6.3",
@@ -5389,7 +5389,7 @@ const BOOK = {
      "id": "R2",
      "title": "Review 2 · Ji-woo's voicemail",
      "src": "",
-     "script": "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and Minji, the influencer, has agreed to say a few words at eight. Call me back when you can. Bye!"
+     "script": "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and our CEO, Marina Lopes, will say a few words at half past seven. Call me back when you can. Bye!"
     }
    ],
    "exercises": {
@@ -5545,7 +5545,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Hi Hana, bad news! My flight is ___ – two hours late.",
+       "q": "Hi Hana, bad news! My flight is ___ – seven hours late.",
        "answer": [
         "delayed"
        ]
@@ -5889,7 +5889,7 @@ const BOOK = {
      "audio": "6.3"
     },
     "u6a16": {
-     "title": "16 · Ji-woo's invitation",
+     "title": "21 · Ji-woo's invitation",
      "type": "quiz",
      "items": [
       {
@@ -5950,7 +5950,7 @@ const BOOK = {
      ]
     },
     "u6a20": {
-     "title": "20 · What happens to Leo?",
+     "title": "17 · What happens to Leo?",
      "type": "quiz",
      "items": [
       {
@@ -6005,7 +6005,7 @@ const BOOK = {
      "audio": "6.4"
     },
     "u6a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
@@ -6052,7 +6052,7 @@ const BOOK = {
      "audio": "6.4"
     },
     "u6a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -6194,9 +6194,11 @@ const BOOK = {
        ]
       },
       {
-       "q": "Speaker at 8 p.m.: ___",
+       "q": "Speaker at 7.30 p.m.: ___",
        "answer": [
-        "minji"
+        "marina",
+        "marina lopes",
+        "the ceo"
        ]
       }
      ],
@@ -6284,7 +6286,7 @@ const BOOK = {
      "vec": "6f2d2638"
     },
     {
-     "img": "pages/p078.jpg?v=326ab2ce",
+     "img": "pages/p078.jpg?v=9dbf5077",
      "label": "p. 78 · Vocabulary",
      "hotspots": [
       {
@@ -6298,8 +6300,8 @@ const BOOK = {
        "ex": "u7a4"
       }
      ],
-     "hd": "c7efffc5",
-     "vec": "cb3f142e"
+     "hd": "d5603e0f",
+     "vec": "a0d98196"
     },
     {
      "img": "pages/p079.jpg?v=e0fbc8e8",
@@ -6372,8 +6374,41 @@ const BOOK = {
      "vec": "a742e230"
     },
     {
-     "img": "pages/p082.jpg?v=6656c972",
-     "label": "p. 82 · Writing",
+     "img": "pages/p082.jpg?v=d0921ae7",
+     "label": "p. 82 · Connected · Ep. 7",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 48.8,
+       "audio": "7.4"
+      },
+      {
+       "x": 3.6,
+       "y": 53.4,
+       "ex": "u7a20"
+      },
+      {
+       "x": 3.6,
+       "y": 67.4,
+       "audio": "7.4"
+      },
+      {
+       "x": 3.6,
+       "y": 72,
+       "ex": "u7a21"
+      },
+      {
+       "x": 96.4,
+       "y": 42.8,
+       "ex": "u7a22"
+      }
+     ],
+     "hd": "bfca5c4a",
+     "vec": "41fbd2ca"
+    },
+    {
+     "img": "pages/p083.jpg?v=a0a052b6",
+     "label": "p. 83 · Writing",
      "hotspots": [
       {
        "x": 3.6,
@@ -6381,41 +6416,8 @@ const BOOK = {
        "ex": "u7a16"
       }
      ],
-     "hd": "f05aa879",
-     "vec": "34e4f4e8"
-    },
-    {
-     "img": "pages/p083.jpg?v=f4716382",
-     "label": "p. 83 · Connected · Ep. 7",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 49,
-       "audio": "7.4"
-      },
-      {
-       "x": 3.6,
-       "y": 53.6,
-       "ex": "u7a20"
-      },
-      {
-       "x": 3.6,
-       "y": 67.5,
-       "audio": "7.4"
-      },
-      {
-       "x": 3.6,
-       "y": 72.1,
-       "ex": "u7a21"
-      },
-      {
-       "x": 96.4,
-       "y": 44.5,
-       "ex": "u7a22"
-      }
-     ],
-     "hd": "ad48ea07",
-     "vec": "66b14d3e"
+     "hd": "f072eea4",
+     "vec": "8c157e62"
     },
     {
      "img": "pages/p084.jpg?v=6140cdef",
@@ -6453,7 +6455,7 @@ const BOOK = {
      "id": "7.4",
      "title": "Connected · Ep. 7: The wrong delivery",
      "src": "",
-     "script": "LEO: Diego, Emma, thanks for joining so quickly. So, what happened?\nDIEGO: OK. On Monday our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\nEMMA: And when the system came back, the labels for the two containers were swapped. Nobody noticed. We were moving forty containers that day.\nLEO: So Seoul got the Lisbon order …\nDIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago. She was very confused.\nLEO: I can imagine. OK. Hanbit's stores need the Korean bars by next Friday. What can we do?\nEMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\nLEO: Who pays for the air freight?\nEMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\nLEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\nLEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\nYUNA: I see. And the Korean flavours?\nLEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. And of course we'll collect the wrong boxes at no cost to you.\nYUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\nLEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\nYUNA: Ha! I'll ask my team. Maybe Mr Park will like them."
+     "script": "LEO: Diego, Emma, thanks for joining so quickly. So, what happened?\nDIEGO: OK. On the third of October our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\nEMMA: And when the system came back, the labels for the two containers were swapped. Nobody noticed. We were moving forty containers that day.\nLEO: So Seoul got the Lisbon order …\nDIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago – she checked the papers and was very confused.\nLEO: I can imagine. OK. Hanbit's stores need the Korean bars by next Friday. What can we do?\nEMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\nLEO: Who pays for the air freight?\nEMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\nLEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\nLEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\nYUNA: I see. And the Korean flavours?\nLEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. And of course we'll collect the wrong boxes at no cost to you.\nYUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\nLEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\nYUNA: Ha! I'll ask my team. Maybe Mr Park will like them."
     }
    ],
    "exercises": {
@@ -6606,11 +6608,9 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Hanbit received the wrong ___ – Brazilian bars.",
+       "q": "The Korean flavours are ___ – Hanbit got Brazilian bars.",
        "answer": [
-        "delivery",
-        "order",
-        "products"
+        "missing"
        ]
       },
       {
@@ -6620,7 +6620,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Some boxes are also ___ – broken in the corner.",
+       "q": "Some boxes are also ___.",
        "answer": [
         "damaged"
        ]
@@ -6632,13 +6632,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "Maybe a goodwill ___: free samples for their stores.",
+       "q": "Maybe a goodwill ___: free samples.",
        "answer": [
         "gesture"
        ]
       },
       {
-       "q": "Promise: we'll ___ it out by Wednesday!",
+       "q": "We'll ___ it out by Wednesday!",
        "answer": [
         "sort"
        ]
@@ -6943,7 +6943,7 @@ const BOOK = {
      "audio": "7.3"
     },
     "u7a16": {
-     "title": "16 · Leo's reply",
+     "title": "21 · Leo's reply",
      "type": "quiz",
      "items": [
       {
@@ -7004,7 +7004,7 @@ const BOOK = {
      ]
     },
     "u7a20": {
-     "title": "20 · What went wrong?",
+     "title": "17 · What went wrong?",
      "type": "quiz",
      "items": [
       {
@@ -7059,7 +7059,7 @@ const BOOK = {
      "audio": "7.4"
     },
     "u7a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
@@ -7106,7 +7106,7 @@ const BOOK = {
      "audio": "7.4"
     },
     "u7a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -7210,7 +7210,7 @@ const BOOK = {
      "vec": "f863ebe8"
     },
     {
-     "img": "pages/p088.jpg?v=1478b8f2",
+     "img": "pages/p088.jpg?v=507ae617",
      "label": "p. 88 · Vocabulary",
      "hotspots": [
       {
@@ -7224,8 +7224,8 @@ const BOOK = {
        "ex": "u8a4"
       }
      ],
-     "hd": "fed413eb",
-     "vec": "e90c04b3"
+     "hd": "af067965",
+     "vec": "d4670177"
     },
     {
      "img": "pages/p089.jpg?v=3bdbca24",
@@ -7298,21 +7298,8 @@ const BOOK = {
      "vec": "fe2d9d3d"
     },
     {
-     "img": "pages/p092.jpg?v=a3b09e98",
-     "label": "p. 92 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 40.3,
-       "ex": "u8a16"
-      }
-     ],
-     "hd": "591fd926",
-     "vec": "aed76022"
-    },
-    {
-     "img": "pages/p093.jpg?v=40eecb1b",
-     "label": "p. 93 · Connected · Ep. 8",
+     "img": "pages/p092.jpg?v=f41fcd50",
+     "label": "p. 92 · Connected · Ep. 8",
      "hotspots": [
       {
        "x": 3.6,
@@ -7340,8 +7327,21 @@ const BOOK = {
        "ex": "u8a22"
       }
      ],
-     "hd": "5bb7a1f6",
-     "vec": "72aae36f"
+     "hd": "c339f133",
+     "vec": "d90d4eb9"
+    },
+    {
+     "img": "pages/p093.jpg?v=28b35822",
+     "label": "p. 93 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 40.3,
+       "ex": "u8a16"
+      }
+     ],
+     "hd": "61ee9563",
+     "vec": "1e332a19"
     },
     {
      "img": "pages/p094.jpg?v=60651bfc",
@@ -7534,7 +7534,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "The app is very ___ – my mum uses it.",
+       "q": "The zips are very ___ – my mum uses them easily.",
        "answer": [
         "user-friendly"
        ]
@@ -7863,7 +7863,7 @@ const BOOK = {
      "audio": "8.3"
     },
     "u8a16": {
-     "title": "16 · A product description",
+     "title": "21 · A product description",
      "type": "quiz",
      "items": [
       {
@@ -7909,7 +7909,7 @@ const BOOK = {
      ]
     },
     "u8a20": {
-     "title": "20 · The taste test",
+     "title": "17 · The taste test",
      "type": "quiz",
      "items": [
       {
@@ -7937,7 +7937,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Mr Park orders 200 stores.",
+       "q": "Mr Park puts the bars in 200 stores.",
        "options": [
         "Yes",
         "No"
@@ -7964,7 +7964,7 @@ const BOOK = {
      "audio": "8.4"
     },
     "u8a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
@@ -7976,7 +7976,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "The yuzu bar has 10 g of protein.",
+       "q": "Ji-woo starts the presentation.",
        "options": [
         "True",
         "False"
@@ -7984,7 +7984,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Verdeo's bar is more expensive than imported brands.",
+       "q": "Mr Park has tried Verdeo bars before.",
        "options": [
         "True",
         "False"
@@ -7992,12 +7992,12 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "The pack can be closed again.",
+       "q": "Yuna is not at the meeting.",
        "options": [
         "True",
         "False"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Mr Park likes people who admit mistakes.",
@@ -8011,7 +8011,7 @@ const BOOK = {
      "audio": "8.4"
     },
     "u8a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -8045,9 +8045,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "So people can eat half now and half ___.",
+       "q": "Leave me a ___.",
        "answer": [
-        "later"
+        "box"
        ]
       }
      ]
@@ -8101,7 +8101,7 @@ const BOOK = {
      "vec": "04ab9733"
     },
     {
-     "img": "pages/p097.jpg?v=6438edf8",
+     "img": "pages/p097.jpg?v=bb3b8cb7",
      "label": "p. 97 · Opener",
      "hotspots": [
       {
@@ -8111,8 +8111,8 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "c1755503",
-     "vec": "23f5d63b"
+     "hd": "55e9aaa8",
+     "vec": "077bee6f"
     },
     {
      "img": "pages/p098.jpg?v=74e6a31b",
@@ -8203,21 +8203,8 @@ const BOOK = {
      "vec": "dd65c6b6"
     },
     {
-     "img": "pages/p102.jpg?v=ae39c774",
-     "label": "p. 102 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 49.6,
-       "ex": "u9a16"
-      }
-     ],
-     "hd": "2f3359a9",
-     "vec": "212f4dc9"
-    },
-    {
-     "img": "pages/p103.jpg?v=3c84d97f",
-     "label": "p. 103 · Connected · Ep. 9",
+     "img": "pages/p102.jpg?v=4ec03540",
+     "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
        "x": 3.6,
@@ -8245,8 +8232,21 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "ea3796b6",
-     "vec": "ae9a660c"
+     "hd": "a6523d0e",
+     "vec": "0c3db06f"
+    },
+    {
+     "img": "pages/p103.jpg?v=e1b72239",
+     "label": "p. 103 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 49.6,
+       "ex": "u9a16"
+      }
+     ],
+     "hd": "70ffd715",
+     "vec": "19426749"
     },
     {
      "img": "pages/p104.jpg?v=5430e3f0",
@@ -8336,7 +8336,7 @@ const BOOK = {
      "id": "R3",
      "title": "Review 3 · A customer call",
      "src": "",
-     "script": "AGENT: Good afternoon, Verdeo customer service, this is Sara speaking.\nCUSTOMER: Hello. I bought a box of your sesame bars at GoMart yesterday, and two of the bars were broken.\nAGENT: I'm really sorry to hear that. Could you tell me the date on the box?\nCUSTOMER: Yes, it says best before the twelfth of June.\nAGENT: Thank you. What I can do is send you two new boxes – any flavour you like – free of charge.\nCUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\nAGENT: Of course. And would you mind telling me which store it was? We'd like to check the delivery.\nCUSTOMER: The one near Gangnam Station.\nAGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."
+     "script": "AGENT: Good afternoon, Verdeo customer service, this is Sara speaking.\nCUSTOMER: Hello. I bought a box of your sesame bars at a Hanbit store yesterday, and two of the bars were broken.\nAGENT: I'm really sorry to hear that. Could you tell me the date on the box?\nCUSTOMER: Yes, it says best before the twelfth of June.\nAGENT: Thank you. What I can do is send you two new boxes – any flavour you like – free of charge.\nCUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\nAGENT: Of course. And would you mind telling me which store it was? We'd like to check the delivery.\nCUSTOMER: The Hanbit store near Gangnam Station.\nAGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."
     }
    ],
    "exercises": {
@@ -8825,7 +8825,7 @@ const BOOK = {
      "audio": "9.3"
     },
     "u9a16": {
-     "title": "16 · A campaign report",
+     "title": "21 · A campaign report",
      "type": "quiz",
      "items": [
       {
@@ -8886,7 +8886,7 @@ const BOOK = {
      ]
     },
     "u9a20": {
-     "title": "20 · Going viral",
+     "title": "17 · Going viral",
      "type": "quiz",
      "items": [
       {
@@ -8941,7 +8941,7 @@ const BOOK = {
      "audio": "9.4"
     },
     "u9a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
@@ -8988,7 +8988,7 @@ const BOOK = {
      "audio": "9.4"
     },
     "u9a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -9189,7 +9189,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p110.jpg?v=039b74a6",
+     "img": "pages/p110.jpg?v=049a42cd",
      "label": "p. 110 · Opener",
      "hotspots": [
       {
@@ -9198,8 +9198,8 @@ const BOOK = {
        "ex": "u10a1b"
       }
      ],
-     "hd": "ee312d1e",
-     "vec": "f36032cc"
+     "hd": "e6780767",
+     "vec": "830a39a4"
     },
     {
      "img": "pages/p111.jpg?v=983f4e8d",
@@ -9304,21 +9304,8 @@ const BOOK = {
      "vec": "1afaef25"
     },
     {
-     "img": "pages/p116.jpg?v=249e0ce0",
-     "label": "p. 116 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 51.4,
-       "ex": "u10a16"
-      }
-     ],
-     "hd": "0234d5e1",
-     "vec": "35bf101a"
-    },
-    {
-     "img": "pages/p117.jpg?v=375d78b1",
-     "label": "p. 117 · Connected · Ep. 10",
+     "img": "pages/p116.jpg?v=f8a7d1dc",
+     "label": "p. 116 · Connected · Ep. 10",
      "hotspots": [
       {
        "x": 3.6,
@@ -9346,8 +9333,21 @@ const BOOK = {
        "ex": "u10a22"
       }
      ],
-     "hd": "e2d69051",
-     "vec": "06bd50e5"
+     "hd": "9ed4e327",
+     "vec": "078328dd"
+    },
+    {
+     "img": "pages/p117.jpg?v=66cafa5d",
+     "label": "p. 117 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 51.4,
+       "ex": "u10a16"
+      }
+     ],
+     "hd": "e95ba337",
+     "vec": "5cdc600d"
     },
     {
      "img": "pages/p118.jpg?v=0595a3ea",
@@ -9394,15 +9394,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Our bottom line: ___ won per bar.",
-       "answer": [
-        "1,300",
-        "1300",
-        "1.300"
-       ]
-      },
-      {
-       "q": "2. Our first offer: ___ won.",
+       "q": "1. Our first offer: ___ won per bar.",
        "answer": [
         "1,500",
         "1500",
@@ -9410,15 +9402,11 @@ const BOOK = {
        ]
       },
       {
-       "q": "3. Our alternative if there is no deal: stay with ___.",
+       "q": "2. Our cost: about ___ won per bar.",
        "answer": [
-        "hanbit"
-       ]
-      },
-      {
-       "q": "4. What GoMart will probably ask for: ___",
-       "answer": [
-        "exclusivity"
+        "1,100",
+        "1100",
+        "1.100"
        ]
       }
      ],
@@ -9861,7 +9849,7 @@ const BOOK = {
      "audio": "10.3"
     },
     "u10a16": {
-     "title": "16 · A deal summary email",
+     "title": "21 · A deal summary email",
      "type": "quiz",
      "items": [
       {
@@ -9922,7 +9910,7 @@ const BOOK = {
      ]
     },
     "u10a20": {
-     "title": "20 · Final offer",
+     "title": "17 · Final offer",
      "type": "quiz",
      "items": [
       {
@@ -9977,7 +9965,7 @@ const BOOK = {
      "audio": "10.4"
     },
     "u10a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
@@ -10024,7 +10012,7 @@ const BOOK = {
      "audio": "10.4"
     },
     "u10a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -10216,40 +10204,27 @@ const BOOK = {
      "vec": "0ea94202"
     },
     {
-     "img": "pages/p126.jpg?v=0aa6576e",
-     "label": "p. 126 · Writing",
+     "img": "pages/p126.jpg?v=f7d759bb",
+     "label": "p. 126 · Connected · Ep. 11",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 50,
-       "ex": "u11a16"
-      }
-     ],
-     "hd": "03fab1f5",
-     "vec": "e9a99fcf"
-    },
-    {
-     "img": "pages/p127.jpg?v=bd5fa7f4",
-     "label": "p. 127 · Connected · Ep. 11",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 49,
+       "y": 50.6,
        "audio": "11.4"
       },
       {
        "x": 3.6,
-       "y": 53.6,
+       "y": 55.2,
        "ex": "u11a20"
       },
       {
        "x": 3.6,
-       "y": 68,
+       "y": 69.5,
        "audio": "11.4"
       },
       {
        "x": 3.6,
-       "y": 72.6,
+       "y": 74.1,
        "ex": "u11a21"
       },
       {
@@ -10258,8 +10233,21 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "4125adc7",
-     "vec": "6fbee25d"
+     "hd": "7f06e6b1",
+     "vec": "af0b8a0d"
+    },
+    {
+     "img": "pages/p127.jpg?v=3f1ec039",
+     "label": "p. 127 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 50,
+       "ex": "u11a16"
+      }
+     ],
+     "hd": "ae58b9e7",
+     "vec": "65c7f9ed"
     },
     {
      "img": "pages/p128.jpg?v=23bc1d3e",
@@ -10771,7 +10759,7 @@ const BOOK = {
      "audio": "11.3"
     },
     "u11a16": {
-     "title": "16 · Slides and speaker notes",
+     "title": "21 · Slides and speaker notes",
      "type": "quiz",
      "items": [
       {
@@ -10817,7 +10805,7 @@ const BOOK = {
      ]
     },
     "u11a20": {
-     "title": "20 · The launch pitch",
+     "title": "17 · The launch pitch",
      "type": "quiz",
      "items": [
       {
@@ -10872,16 +10860,16 @@ const BOOK = {
      "audio": "11.4"
     },
     "u11a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
-       "q": "Sales rose by more than 1,000% in six months.",
+       "q": "Costs have risen faster than sales.",
        "options": [
         "True",
         "False"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Rafael's question is about the summer.",
@@ -10900,12 +10888,12 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "40% of buyers are repeat customers.",
+       "q": "Leo presents in the morning, Seoul time.",
        "options": [
         "True",
         "False"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "No Japanese distributors have contacted Verdeo.",
@@ -10919,7 +10907,7 @@ const BOOK = {
      "audio": "11.4"
     },
     "u11a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -11023,7 +11011,7 @@ const BOOK = {
      "vec": "f1732778"
     },
     {
-     "img": "pages/p132.jpg?v=ac15bb63",
+     "img": "pages/p132.jpg?v=cc6f4648",
      "label": "p. 132 · Vocabulary",
      "hotspots": [
       {
@@ -11037,11 +11025,11 @@ const BOOK = {
        "ex": "u12a4"
       }
      ],
-     "hd": "690d4d69",
-     "vec": "3e9cd689"
+     "hd": "2a5aa533",
+     "vec": "0834a0ab"
     },
     {
-     "img": "pages/p133.jpg?v=1bf7f7c1",
+     "img": "pages/p133.jpg?v=9d81326b",
      "label": "p. 133 · Grammar",
      "hotspots": [
       {
@@ -11055,8 +11043,8 @@ const BOOK = {
        "ex": "u12a7"
       }
      ],
-     "hd": "a0a1cba1",
-     "vec": "11b9d7e7"
+     "hd": "c40d8dea",
+     "vec": "bcfbb440"
     },
     {
      "img": "pages/p134.jpg?v=a6514efc",
@@ -11111,21 +11099,8 @@ const BOOK = {
      "vec": "abbee9eb"
     },
     {
-     "img": "pages/p136.jpg?v=233de0a3",
-     "label": "p. 136 · Writing",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 55.9,
-       "ex": "u12a16"
-      }
-     ],
-     "hd": "ee091010",
-     "vec": "20428e71"
-    },
-    {
-     "img": "pages/p137.jpg?v=e9746d26",
-     "label": "p. 137 · Connected · Ep. 12",
+     "img": "pages/p136.jpg?v=15c50d8e",
+     "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
        "x": 3.6,
@@ -11153,8 +11128,21 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "4bf33490",
-     "vec": "06b24c6f"
+     "hd": "1d4c84c3",
+     "vec": "a4487ebc"
+    },
+    {
+     "img": "pages/p137.jpg?v=47049f4d",
+     "label": "p. 137 · Writing",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 55.9,
+       "ex": "u12a16"
+      }
+     ],
+     "hd": "c6006e97",
+     "vec": "ca4f090b"
     },
     {
      "img": "pages/p138.jpg?v=1d6554de",
@@ -11175,7 +11163,7 @@ const BOOK = {
      "vec": "bfc93a03"
     },
     {
-     "img": "pages/p141.jpg?v=9e8df660",
+     "img": "pages/p141.jpg?v=9723d88e",
      "label": "p. 141 · Review 4 · Skills",
      "hotspots": [
       {
@@ -11199,8 +11187,8 @@ const BOOK = {
        "ex": "r4a5"
       }
      ],
-     "hd": "163b07a0",
-     "vec": "c32d8f76"
+     "hd": "fe79fd25",
+     "vec": "ed2092b1"
     },
     {
      "img": "pages/p142.jpg?v=d278dcaf",
@@ -11244,7 +11232,7 @@ const BOOK = {
      "id": "R4",
      "title": "Review 4 · Hana's welcome talk",
      "src": "",
-     "script": "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twelve people today, and we plan to be twenty-five by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we want to open in Japan – but only if we find the right partner. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."
+     "script": "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."
     }
    ],
    "exercises": {
@@ -11394,7 +11382,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Get a ___ to manager in two years.",
+       "q": "Get a ___ to manager in the next year.",
        "answer": [
         "promotion"
        ]
@@ -11453,7 +11441,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "\"If you hadn't hired her, we wouldn't be in Japan now.\" The condition is …",
+       "q": "\"If Leo hadn't gone to Busan, he wouldn't know Yuna now.\" The condition is …",
        "options": [
         "in the past",
         "in the present"
@@ -11723,7 +11711,7 @@ const BOOK = {
      "audio": "12.3"
     },
     "u12a16": {
-     "title": "16 · A cover letter",
+     "title": "21 · A cover letter",
      "type": "quiz",
      "items": [
       {
@@ -11769,7 +11757,7 @@ const BOOK = {
      ]
     },
     "u12a20": {
-     "title": "20 · One year later",
+     "title": "17 · One year later",
      "type": "quiz",
      "items": [
       {
@@ -11781,7 +11769,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "The team now has twelve people.",
+       "q": "Marina is unhappy with the numbers.",
        "options": [
         "Yes",
         "No"
@@ -11824,7 +11812,7 @@ const BOOK = {
      "audio": "12.4"
     },
     "u12a21": {
-     "title": "21 · True or false?",
+     "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
@@ -11871,7 +11859,7 @@ const BOOK = {
      "audio": "12.4"
     },
     "u12a22": {
-     "title": "22 · What they say",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
@@ -11975,7 +11963,7 @@ const BOOK = {
         "online",
         "in São Paulo"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
      "note": "Read the job advert on page 141."
@@ -11993,15 +11981,15 @@ const BOOK = {
       {
        "q": "Team now: ___ people",
        "answer": [
-        "12",
-        "twelve"
+        "22",
+        "twenty-two"
        ]
       },
       {
        "q": "Team in December: ___",
        "answer": [
-        "25",
-        "twenty-five"
+        "30",
+        "thirty"
        ]
       },
       {
@@ -12014,7 +12002,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "New market: ___ – if they find the right partner",
+       "q": "New market this year: ___",
        "answer": [
         "japan"
        ]
@@ -12158,22 +12146,22 @@ const BOOK = {
      "vec": "b73dda33"
     },
     {
-     "img": "pages/p152.jpg?v=eda93a25",
+     "img": "pages/p152.jpg?v=0119dac8",
      "label": "p. 152 · Wordlist",
-     "hd": "ceb1a199",
-     "vec": "84cc229f"
+     "hd": "3d347c3e",
+     "vec": "d300cfcd"
     },
     {
-     "img": "pages/p153.jpg?v=e39a0d78",
+     "img": "pages/p153.jpg?v=8b8e48a0",
      "label": "p. 153 · Wordlist",
-     "hd": "d19f76e6",
-     "vec": "6d56b128"
+     "hd": "dc81f863",
+     "vec": "84f5a5d0"
     },
     {
-     "img": "pages/p154.jpg?v=eb596916",
+     "img": "pages/p154.jpg?v=587c9801",
      "label": "p. 154 · Wordlist",
-     "hd": "d22d66fc",
-     "vec": "1cd131cb"
+     "hd": "8f66fdf5",
+     "vec": "11028e8b"
     },
     {
      "img": "pages/p155.jpg?v=09a745a8",
@@ -12194,58 +12182,58 @@ const BOOK = {
      "label": "p. 158 · Audioscripts"
     },
     {
-     "img": "pages/p159.jpg?v=24ac0e2f",
+     "img": "pages/p159.jpg?v=1a5f1bdc",
      "label": "p. 159 · Audioscripts",
-     "hd": "d13dc05c",
-     "vec": "572454c0"
+     "hd": "7bb434ef",
+     "vec": "7bee7496"
     },
     {
-     "img": "pages/p160.jpg?v=9e9ac3b4",
+     "img": "pages/p160.jpg?v=bb068937",
      "label": "p. 160 · Audioscripts",
-     "hd": "6af3afea",
-     "vec": "93e84488"
+     "hd": "60125cdd",
+     "vec": "610ec625"
     },
     {
-     "img": "pages/p161.jpg?v=4cc875fb",
+     "img": "pages/p161.jpg?v=d2f85926",
      "label": "p. 161 · Audioscripts",
-     "hd": "9ffc7406",
-     "vec": "7f07e8b5"
+     "hd": "355d980d",
+     "vec": "9c404b73"
     },
     {
-     "img": "pages/p162.jpg?v=5b5e74b6",
+     "img": "pages/p162.jpg?v=835b5231",
      "label": "p. 162 · Audioscripts",
-     "hd": "43e2d752",
-     "vec": "75ad4513"
+     "hd": "181099c3",
+     "vec": "1dc866c3"
     },
     {
-     "img": "pages/p163.jpg?v=4bf73317",
+     "img": "pages/p163.jpg?v=35219b25",
      "label": "p. 163 · Audioscripts",
-     "hd": "71cafc1f",
-     "vec": "a9acb7d3"
+     "hd": "0caedb29",
+     "vec": "2f1a8462"
     },
     {
-     "img": "pages/p164.jpg?v=c6f664c3",
+     "img": "pages/p164.jpg?v=dc3b36e5",
      "label": "p. 164 · Audioscripts",
-     "hd": "2e949a3f",
-     "vec": "17087e77"
+     "hd": "fb138db4",
+     "vec": "523ad0bb"
     },
     {
-     "img": "pages/p165.jpg?v=2bd1ba03",
+     "img": "pages/p165.jpg?v=4706b6bb",
      "label": "p. 165 · Audioscripts",
-     "hd": "795dac67",
-     "vec": "ee55b49e"
+     "hd": "80aeb54d",
+     "vec": "25f3aa49"
     },
     {
-     "img": "pages/p166.jpg?v=7cba632e",
+     "img": "pages/p166.jpg?v=151e8ac4",
      "label": "p. 166 · Audioscripts",
-     "hd": "4ef86058",
-     "vec": "2b20d1a1"
+     "hd": "f02aadd9",
+     "vec": "4563a380"
     },
     {
-     "img": "pages/p167.jpg?v=c55173b4",
+     "img": "pages/p167.jpg?v=ad7cbbcc",
      "label": "p. 167 · Audioscripts",
-     "hd": "15313e85",
-     "vec": "7f68f893"
+     "hd": "d9c7125b",
+     "vec": "5f496a62"
     }
    ],
    "tracks": [],

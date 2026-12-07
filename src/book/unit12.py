@@ -34,17 +34,17 @@ def p132():
             ('mentor', 'an experienced adviser'), ('work-life balance', 'a healthy mix of work and private life')]
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u12a3', body=match(['delegate', 'empower', 'motivate', 'constructive', 'promotion', 'relocate', 'mentor', 'work-life balance'],
                 ['make someone want to work hard', 'a more important job', 'give part of your work to someone', 'an experienced adviser', 'a mix of work and private life', 'give people freedom to decide', 'move to another place', 'helpful, to improve'])),
-             ex(4, "Complete Ji-woo's goals with words from the table.", 'i', 5, hs='u12a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.2px;margin-top:2.4mm;width:96%">My goals this year<br>1 Get a {B()} to manager in two years.<br>2 Learn to {B()} – I can\'t do everything!<br>3 Ask Leo to be my {B()}.<br>4 Ask for {B()} feedback every month.<br>5 Be ready to {B()} to Tokyo.<br>6 Better work-life {B()}: no emails after 9 p.m.!</div>'),
+             ex(4, "Complete Ji-woo's goals with words from the table.", 'i', 5, hs='u12a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.2px;margin-top:2.4mm;width:96%">My goals this year<br>1 Get a {B()} to manager in the next year.<br>2 Learn to {B()} – I can\'t do everything!<br>3 Ask Leo to be my {B()}.<br>4 Ask for {B()} feedback every month.<br>5 Be ready to {B()} to Tokyo.<br>6 Better work-life {B()}: no emails after 9 p.m.!</div>'),
              ex(5, 'Write three goals for your career or studies. Use words from the table. Share them with a partner.', 'ip', 5)]
     return UN.vocab(132, 'leadership and careers', 'Lead the way', rows,
         ('Feedback styles', 'Some cultures give direct negative feedback ("This is wrong."); others soften it a lot ("Maybe we could look at this again?"). In some places, people praise a lot; in others, "not bad" is a big compliment! In international teams, ask people how they like to receive feedback.'), right)
 
 def p133():
     left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u12a6', body=table(['Present Perfect Continuous', 'Mixed conditionals'], [
-        ["I<b>'ve been working</b> here for a year.", "If you <b>hadn't hired</b> Ji-woo, we <b>wouldn't be</b> in Japan now."],
-        ["Hana <b>has been interviewing</b> all week.", "If she<b>'d asked</b> for help, she <b>wouldn't be</b> so tired now."],
+        ["I<b>'ve been working</b> here for a year.", "If Leo <b>hadn't gone</b> to Busan, he <b>wouldn't know</b> Yuna now."],
+        ["Hana <b>has been interviewing</b> all week.", "If he<b>'d slept</b> on the plane, he <b>wouldn't be</b> so tired now."],
         ["How long <b>have</b> you <b>been learning</b> English?", "If I <b>were</b> braver, I <b>would have applied</b> for the job."]], 't mt') +
-        ol(['In <i>I\'ve been working here for a year</i>, do I still work here?', 'How do we make the Present Perfect Continuous?', "In <i>If you hadn't hired Ji-woo, …</i>, is the condition in the past or the present?", '… and is the result in the past or the present?'])),
+        ol(['In <i>I\'ve been working here for a year</i>, do I still work here?', 'How do we make the Present Perfect Continuous?', "In <i>If Leo hadn't gone to Busan, …</i>, is the condition in the past or the present?", '… and is the result in the past or the present?'])),
         ex(7, 'Choose the correct form.', 'i', 5, hs='u12a7', body=ol(["I've <b>been studying / studying</b> English for six years.", 'How long <b>have you been / are you</b> working here?', "She's been <b>interviewing / interviewed</b> all morning.",
             "I've <b>written / been writing</b> three reports today.", "If I hadn't moved to Seoul, I <b>wouldn't / won't</b> speak Korean now.", 'If she <b>had taken / took</b> the job last year, she would be in Tokyo now.',
             'If I were braver, I <b>would have applied / would apply</b> for that promotion last year.']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
@@ -88,27 +88,27 @@ def p135():
 def p136():
     m = mail('<b>To</b> careers@verdeo.com · <b>Subject</b> Application: Marketing Manager, Japan launch', [
         '<span class="hl1">Dear Ms Kim,<br>I am writing to apply for the position of Marketing Manager for the Japan launch, advertised on the Verdeo intranet.</span>',
-        '<span class="hl2">For the past two years, I have been working as Marketing Assistant in the Seoul office. I have been managing our convenience store campaigns, and last year I organised the launch in 50 GoMart stores, which increased sales by 40%.</span>',
+        '<span class="hl2">For the past year and a half, I have been working as Marketing Assistant in the Seoul office. I have been managing our convenience store campaigns, and last year I organised the launch in 50 GoMart stores, which increased sales by 40%.</span>',
         '<span class="hl3">I am particularly good at solving problems under pressure, and I enjoy working with partners from different cultures. I speak Korean, English and some Japanese, and I would be happy to relocate to Tokyo.</span>',
         '<span class="hl4">I would welcome the opportunity to discuss my application at an interview. Thank you for your time.<br>Yours sincerely,<br>Ji-woo Park</span>'])
     ad = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.2px;margin:2.4mm 0 4mm;width:96%">JOB · Events Coordinator<br>Global conference company · Lisbon<br>– events for 300+ guests<br>– English + one other language<br>– problem-solver, team player<br>– apply with CV + cover letter</div>'
-    left = [m, ex(16, 'Match each colour in the letter to its content.', 'i', 3, hs='u12a16', body=opts(['a reason for writing', 'c strengths and fit', 'b experience', 'd closing'])),
-            ex(17, "Find the Present Perfect Continuous in Ji-woo's letter. Why does she use it?", 'p', 4)]
+    left = [m, ex(21, 'Match each colour in the letter to its content.', 'i', 3, hs='u12a16', body=opts(['a reason for writing', 'c strengths and fit', 'b experience', 'd closing'])),
+            ex(22, "Find the Present Perfect Continuous in Ji-woo's letter. Why does she use it?", 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Reason</b> I am writing to apply for the position of … advertised on / in …<br><b>Experience</b> For the past … years, I have been working as … · In my current role, I …<br><b>Strengths</b> I am particularly good at … · I would bring … to your team.<br><b>Closing</b> I would welcome the opportunity to … · Thank you for your time. · Yours sincerely,</p>"),
              box('str', 'Strategy · Match the advert', '<p>Underline the three most important things in the job advert. Then give one example from your experience for each – with a number if you can. Keep it to one page.</p>'),
-             ex(18, 'Read the job advert. Write a cover letter (150–180 words). Use the four parts of the model.', 'i', 15, body=ad + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(136, 'planning your career', 'Writing', 'A cover letter', left, right, intro='A cover letter answers one question for the employer: why you, for this job? Keep it short, specific and confident.')
+             ex(23, 'Read the job advert. Write a cover letter (150–180 words). Use the four parts of the model.', 'i', 15, body=ad + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(137, 'planning your career', 'Writing', 'A cover letter', left, right, intro='A cover letter answers one question for the employer: why you, for this job? Keep it short, specific and confident.')
 
 def p137():
-    left = [ex(19, 'Look at the photo. What has changed since Episode 6 in Busan?', 'p', 3),
-            ex(20, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='12.4', hs='u12a20', body=ticks(['Leo has been in Seoul for a year.', 'The team now has twelve people.', 'Hana has been interviewing for the Japan launch.', 'Ji-woo talked about the wrong delivery in her interview.', 'Ji-woo says no to the job.', 'Leo is wearing the shirt from Busan.'])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='12.4', hs='u12a21', body=ol(["Leo thinks it's the best job he has ever had.", 'Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', 'Verdeo is launching in Japan because of Min-jun.']))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u12a22', body=ol([f"We've been working non-{B()} since the GoMart deal.", f"She's been {B()} all week for the Japan launch.", f"She's been doing half of that job for {B()} already.",
+    left = [ex(16, 'Look at the photo. What has changed since Episode 6 in Busan?', 'p', 3),
+            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='12.4', hs='u12a20', body=ticks(['Leo has been in Seoul for a year.', 'Marina is unhappy with the numbers.', 'Hana has been interviewing for the Japan launch.', 'Ji-woo talked about the wrong delivery in her interview.', 'Ji-woo says no to the job.', 'Leo is wearing the shirt from Busan.'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='12.4', hs='u12a21', body=ol(["Leo thinks it's the best job he has ever had.", 'Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', 'Verdeo is launching in Japan because of Min-jun.']))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 167.', 'i', 4, hs='u12a22', body=ol([f"We've been working non-{B()} since the GoMart deal.", f"She's been {B()} all week for the Japan launch.", f"She's been doing half of that job for {B()} already.",
                 f"I won't let you {B()}.", f"If you'd asked for help last year, you {B()} be so tired now.", f"If you hadn't hired Ji-woo, we wouldn't be {B()} in Japan now."])),
-             ex(23, 'Discuss. Which character has changed most since Unit 1? Where will they be in five years?', 'g', 5)]
-    return UN.connected(137, 12, 'One year later', "A year has passed. Leo has been Head of Asia in Seoul since last June, and Hana has joined Verdeo as Head of People. Marina is visiting the Seoul office – the team now has twenty-two people.",
+             ex(20, 'Discuss. Which character has changed most since Unit 1? Where will they be in five years?', 'g', 5)]
+    return UN.connected(136, 12, 'One year later', "A year has passed. Leo has been Head of Asia in Seoul since last June, and Hana has joined Verdeo as Head of People. Marina is visiting the Seoul office.",
         ('u12-connected', 'The Seoul team celebrating: Leo, Hana, Ji-woo and Marina', 'Photorealistic photo, cheerful celebration in a bright Seoul office: a Brazilian man in his thirties in a white shirt (Leo), a Korean woman in her thirties (Hana), a young Korean woman holding flowers and smiling (Ji-woo), and a Brazilian woman in her fifties with short grey hair (Marina) raising coffee cups in a toast, a diverse team in the background, 16:9'),
-        left, right, '<p><b>The end.</b> Thank you for following Leo, Hana and Ji-woo! Review 4 follows on page 140.</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p><b>The end.</b> Thank you for following Leo, Hana and Ji-woo! Review 4 follows on page 140.</p>')
 
 def p138():
     left = [ex(24, 'Prepare. Candidates: prepare two STAR answers. Interviewers: prepare five questions and one follow-up.', 'i', 10, body=table(['STAR', 'My notes'], [['Situation', ''], ['Task', ''], ['Action', ''], ['Result', '']], 't mt keycol', ['30%', '70%']))]
@@ -133,7 +133,7 @@ def p139():
          'imagine different pasts and presents with mixed conditionals.', 'answer interview questions with the STAR method.', 'write a cover letter.'])
 
 PAGES = [(130, p130, 'Opener'), (131, p131, 'Opener'), (132, p132, 'Vocabulary'), (133, p133, 'Grammar'), (134, p134, 'Reading'),
-         (135, p135, 'Functional language & pronunciation'), (136, p136, 'Writing'), (137, p137, 'Connected · Ep. 12'), (138, p138, 'Real-world task'), (139, p139, 'In a nutshell')]
+         (135, p135, 'Functional language & pronunciation'), (136, p137, 'Connected · Ep. 12'), (137, p136, 'Writing'), (138, p138, 'Real-world task'), (139, p139, 'In a nutshell')]
 
 import reviews as _rv
 PAGES = PAGES + _rv.pages(_rv.R4)

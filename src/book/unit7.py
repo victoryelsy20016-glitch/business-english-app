@@ -40,7 +40,7 @@ def p78():
             ('escalate', 'pass a problem to a more senior person')]
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u7a3', body=match(['a refund', 'a replacement', 'faulty', 'damaged', 'look into', 'sort out', 'compensation', 'a goodwill gesture'],
                 ['not working correctly', 'try to find out the facts', 'money you give back', 'money or a service because of a problem', 'a new product instead of a broken one', 'something to keep a good relationship', 'broken or harmed', 'solve'])),
-             ex(4, "Complete Leo's notes with words from the table.", 'i', 5, hs='u7a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.4px;margin-top:2.4mm;width:96%">Hanbit received the wrong {B()} (1) – Brazilian bars.<br>I\'ll {B()} (2) into it with Diego today.<br>Some boxes are also {B()} (3).<br>Offer a full {B()} (4) or a replacement?<br>Maybe a goodwill {B()} (5): free samples.<br>We\'ll {B()} (6) it out by Wednesday!</div>'),
+             ex(4, "Complete Leo's notes with words from the table.", 'i', 5, hs='u7a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.4px;margin-top:2.4mm;width:96%">The Korean flavours are {B()} (1) – Hanbit got Brazilian bars.<br>I\'ll {B()} (2) into it with Diego today.<br>Some boxes are also {B()} (3).<br>Offer a full {B()} (4) or a replacement?<br>Maybe a goodwill {B()} (5): free samples.<br>We\'ll {B()} (6) it out by Wednesday!</div>'),
              ex(5, 'Tell a partner about a problem you had with a product or service. What did the company do? What should it do?', 'p', 5)]
     return UN.vocab(78, 'problems and solutions', 'What seems to be the problem?', rows,
         ('Complaining across cultures', 'In some countries, customers complain directly and expect a fast answer. In others, people prefer not to complain at all – they just don\'t come back. A silent customer is not always a happy customer! How do people complain in your country: face to face, by phone, online?'), right)
@@ -101,23 +101,23 @@ def p82():
         '<span class="hl4">The correct products will arrive by air on Wednesday 19 November, and we will collect the wrong boxes at no cost to you. As a goodwill gesture, we would like to offer you 500 free samples for your stores.</span>',
         '<span class="hl6">Thank you again for your patience. Please do not hesitate to contact me if you have any questions.<br>Kind regards,<br>Leo Martins</span>'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.6px;margin:2.4mm 0 4mm;width:96%">Customer: Mr Alves<br>– hotel booking paid twice (€180)<br>– why? system update 3 March<br>– solution: refund in 5 days<br>– gesture: free breakfast next stay</div>'
-    left = [m, ex(16, 'Match each colour in the email to its content.', 'i', 3, hs='u7a16', body=opts(['a explanation', 'd solution', 'b apology', 'e closing', 'c thanks'])),
-            ex(17, 'Find five formal phrases in Leo\'s email. Which ones would you use in a phone call?', 'p', 4)]
+    left = [m, ex(21, 'Match each colour in the email to its content.', 'i', 3, hs='u7a16', body=opts(['a explanation', 'd solution', 'b apology', 'e closing', 'c thanks'])),
+            ex(22, 'Find five formal phrases in Leo\'s email. Which ones would you use in a phone call?', 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Thanks</b> Thank you for letting us know about … · Thank you for your email.<br><b>Apology</b> I am very sorry for the inconvenience. · Please accept our apologies for …<br><b>Explanation</b> We have looked into the matter. · While we were …, …<br><b>Solution</b> We will … by … · As a goodwill gesture, …<br><b>Closing</b> Please do not hesitate to contact me. · Thank you again for your patience.</p>"),
              box('str', 'Strategy · Reply fast, promise carefully', '<p>Answer within 24 hours, even if you don\'t have the full solution yet. Never promise a date you can\'t keep – a second disappointment is worse than the first.</p>'),
-             ex(18, 'Read the notes. Write a reply to the customer (120–150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(82, 'replying to a complaint', 'Writing', 'A reply to a complaint', left, right, intro='A good reply turns a problem into trust: thank, apologise, explain briefly, solve – and close warmly.')
+             ex(23, 'Read the notes. Write a reply to the customer (120–150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(83, 'replying to a complaint', 'Writing', 'A reply to a complaint', left, right, intro='A good reply turns a problem into trust: thank, apologise, explain briefly, solve – and close warmly.')
 
 def p83():
-    left = [ex(19, 'Look at the photo. Who are the people? What do you think the problem is?', 'p', 3),
-            ex(20, 'Listen to the episode. What went wrong? Tick (✓) the true sentences.', 'i', 4, audio='7.4', hs='u7a20', body=ticks(['The team was loading two containers.', 'The system crashed.', 'A truck had an accident.', 'The labels were swapped.', 'The Korean bars went to Lisbon.', 'Verdeo pays for the air freight.'])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='7.4', hs='u7a21', body=ol(['The containers were in Santos.', 'Nordhaven was moving four containers that day.', 'The Korean bars will arrive on Wednesday.', 'Yuna is angry with Leo at the end.', "Leo offers the Brazilian bars to Yuna's office."]))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u7a22', body=ol([f'While they were {B()}, the computer system crashed.', f'Nobody {B()}.', f'The mistake {B()} in our system.',
+    left = [ex(16, 'Look at the photo. How does Leo feel? What do you think went wrong – and who is responsible?', 'p', 3),
+            ex(17, 'Listen to the episode. What went wrong? Tick (✓) the true sentences.', 'i', 4, audio='7.4', hs='u7a20', body=ticks(['The team was loading two containers.', 'The system crashed.', 'A truck had an accident.', 'The labels were swapped.', 'The Korean bars went to Lisbon.', 'Verdeo pays for the air freight.'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='7.4', hs='u7a21', body=ol(['The containers were in Santos.', 'Nordhaven was moving four containers that day.', 'The Korean bars will arrive on Wednesday.', 'Yuna is angry with Leo at the end.', "Leo offers the Brazilian bars to Yuna's office."]))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 162.', 'i', 4, hs='u7a22', body=ol([f'While they were {B()}, the computer system crashed.', f'Nobody {B()}.', f'The mistake {B()} in our system.',
                 f'First, thank you for being so {B()}.', f"We've found {B('s')} what went wrong.", f"It's our job to {B('s')} it."])),
-             ex(23, 'Discuss. Which LAST steps does Leo use with Yuna? Would you buy from Verdeo again?', 'g', 5)]
-    return UN.connected(83, 7, 'The wrong delivery', "Verdeo's first shipment of Korean flavours has arrived at Hanbit Foods in Seoul. But Yuna isn't happy. Leo calls an urgent video meeting with Diego in logistics and Emma from Nordhaven Shipping.",
+             ex(20, 'Discuss. Which LAST steps does Leo use with Yuna? Would you buy from Verdeo again?', 'g', 5)]
+    return UN.connected(82, 7, 'The wrong delivery', "Hanbit has received Verdeo's first shipment – but Yuna isn't happy. Leo calls an urgent video meeting.",
         ('u7-connected', 'Leo on a video call with Diego and Emma, serious faces', 'Photorealistic photo, a Brazilian man in his early thirties with short dark hair (Leo) at a desk in a small Seoul office at night, on a video call on his laptop with two people on screen: a Brazilian man in a warehouse with containers behind him (Diego) and a Dutch woman in her thirties with blond hair in an office (Emma), serious but calm faces, a box of snack bars with Portuguese labels on the desk, 16:9'),
-        left, right, '<p>Episode 8: <i>The taste test</i> – Leo and Ji-woo present the new flavours to Hanbit\'s toughest manager.</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p>Episode 8: <i>The taste test</i> – Leo and Ji-woo present the new flavours to Hanbit\'s toughest manager.</p>')
 
 def p84():
     left = [ex(24, 'Prepare. Customers: read your card and prepare your story. Agents: prepare one phrase for each LAST step.', 'p', 6, body='<div class="wbox" style="font-size:12px;line-height:1.6">• What happened? When? How do you feel?<br>• What do you want: a refund, a replacement, an apology?<br>• Agents: explain what went wrong with the Past Continuous.</div>'),
@@ -142,4 +142,4 @@ def p85():
          'use polite language to make requests.', 'offer solutions such as a refund or a replacement.', 'reply to a complaint in writing.'])
 
 PAGES = [(76, p76, 'Opener'), (77, p77, 'Opener'), (78, p78, 'Vocabulary'), (79, p79, 'Grammar'), (80, p80, 'Reading'),
-         (81, p81, 'Functional language & pronunciation'), (82, p82, 'Writing'), (83, p83, 'Connected · Ep. 7'), (84, p84, 'Real-world task'), (85, p85, 'In a nutshell')]
+         (81, p81, 'Functional language & pronunciation'), (82, p83, 'Connected · Ep. 7'), (83, p82, 'Writing'), (84, p84, 'Real-world task'), (85, p85, 'In a nutshell')]

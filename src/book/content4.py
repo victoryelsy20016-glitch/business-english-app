@@ -33,7 +33,7 @@ TRACKS = [
   "LEO: That's a good point. Why don't we test two designs with Korean customers?\n"
   "BIA: OK. So, to sum up: two designs, one online test, then we decide."},
  {'id': '4.3', 'title': 'Stress for contrast', 'src': '', 'script':
-  "1 A: Is the launch in September? B: No, it's in OCTOBER.\n"
+  "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n"
   "2 A: So we need two influencers? B: No, we need THREE.\n"
   "3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n"
   "4 A: Should we test it in Seoul? B: No, we should test it ONLINE."},
@@ -44,15 +44,15 @@ TRACKS = [
   "LEO: Well, I think we should launch in all of Korea in September. The market is ready, and –\n"
   "RAFAEL: Sorry to interrupt, but that's a lot of money. The budget isn't enough for the whole country.\n"
   "LEO: I see what you mean, but if we wait, our competitors might get there first.\n"
-  "MARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in October? Then we can see how it goes.\n"
-  "LEO: OK … Seoul in October. That could work.\n"
+  "MARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in November? Then we can see how it goes.\n"
+  "LEO: OK … Seoul in November. That could work.\n"
   "MARINA: Good. Second point: influencers. Rafael?\n"
   "RAFAEL: Leo wants three influencers. In my opinion, we should start with one. We don't know yet if it works in Korea.\n"
   "LEO: Could I just add something? One influencer for one month is fine – as a test.\n"
   "MARINA: Perfect. One influencer, one month, then we decide. Hana, the recruitment update?\n"
-  "HANA: Yes. We've got a shortlist of three candidates for the marketing assistant job. I'd like to interview them next week. Leo, could you join the interviews online?\n"
+  "HANA: Yes. I've started the search for the marketing assistant. Good candidates take time in Seoul, so I'd like to do the interviews in October. Leo, could you join them?\n"
   "LEO: Absolutely.\n"
-  "MARINA: Great. So, to sum up: we launch in Seoul in October, we test one influencer, and Hana interviews three candidates next week. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\n"
+  "MARINA: Great. So, to sum up: we launch in Seoul in November, we test one influencer, and Hana does the interviews in October. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\n"
   "LEO: Er, yes, actually. There's a big food trade fair in Busan in October. I think I should go. We could meet distributors and –\n"
   "MARINA: Busan? … Write me a one-page proposal. If the numbers work, you can go.\n"
   "LEO: Thank you!\n"
@@ -60,7 +60,7 @@ TRACKS = [
 ]
 
 EX = {
- 'u4a1b': gap('1b · The agenda', [('1. The meeting is on ___ 14 May.', ['tuesday']), ('2. It lasts ___ hour(s).', ['one', '1', 'an']),
+ 'u4a1b': gap('1b · The agenda', [('1. The meeting is on ___ 13 May.', ['tuesday']), ('2. It lasts ___ hour(s).', ['one', '1', 'an']),
    ('3. ___ is chairing the meeting.', ['marina', 'marina lopes']), ('4. ___ is taking the minutes.', ['rafael', 'rafael costa']),
    ('5. AOB means ___.', ['any other business'])], note='Use the agenda on page 42.'),
  'u4L2a': quiz('2a · Meetings at Verdeo', [
@@ -72,7 +72,7 @@ EX = {
    ("What is the problem in Leo's meeting?", ['It starts too early.', 'Nobody comes.', 'The same people talk and they never reach a decision.'], 2)],
    note='Listen to the four people and choose the correct answer.', audio='4.1'),
  'u4a3': gap('3 · Meeting collocations', [('1. chair → ___', ['a meeting', 'g']), ('2. take → ___', ['the minutes', 'c']), ('3. reach → ___', ['an agreement', 'e']),
-   ('4. raise → ___', ['an issue', 'b']), ('5. run → ___', ['over time', 'h']), ('6. set → ___', ['a deadline', 'a']),
+   ('4. raise → ___', ['an issue', 'b']), ('5. run → ___', ['over time', 'h']), ('6. meet → ___', ['a deadline', 'a']),
    ('7. stick to → ___', ['the agenda', 'd']), ('8. follow up on → ___', ['the action points', 'action points', 'f'])],
    note='a deadline · an issue · the minutes · the agenda · an agreement · the action points · a meeting · over time'),
  'u4a4': gap("4 · Rafael's message", [('Our meeting yesterday ___ over time again.', ['ran']), ("We didn't ___ a decision on the budget.", ['reach', 'make']),
@@ -107,24 +107,24 @@ EX = {
    ("___. Why don't we test two designs?", ["that's a good point", 'that is a good point']), ('OK. So, ___: two designs, one online test, then we decide.', ['to sum up'])],
    note="I see what you mean · Can I just come in here · What do you think · Could I just finish · That's a good point · to sum up", audio='4.2'),
  'u4L13': quiz('13 · Stress for contrast', [
-   ("Is the launch in September? – No, it's in October.", ["it's", 'October', 'in'], 1),
+   ("Is the launch in September? – No, it's in November.", ["it's", 'November', 'in'], 1),
    ('So we need two influencers? – No, we need three.', ['need', 'we', 'three'], 2),
    ('Is Marina taking the minutes? – No, Rafael is taking them.', ['Rafael', 'taking', 'them'], 0),
    ('Should we test it in Seoul? – No, we should test it online.', ['should', 'test', 'online'], 2)],
    note='Listen. Which word is stressed in each answer?', audio='4.3'),
- 'u4a16': quiz("16 · Rafael's follow-up email", [
+ 'u4a16': quiz("21 · Rafael's follow-up email", [
    ('Blue: “Hi everyone, thanks for a really useful meeting …”', ['decisions', 'next meeting', 'closing', 'greeting and purpose', 'who does what, when'], 3),
    ('Teal: “We agreed to launch in Seoul first …”', ['decisions', 'next meeting', 'closing', 'greeting and purpose', 'who does what, when'], 0),
    ('Amber: “Action points · Leo: send the influencer proposal …”', ['decisions', 'next meeting', 'closing', 'greeting and purpose', 'who does what, when'], 4),
-   ('Purple: “Our next meeting is on Tuesday 21 May …”', ['decisions', 'next meeting', 'closing', 'greeting and purpose', 'who does what, when'], 1),
+   ('Purple: “Our next meeting is on Tuesday 20 May …”', ['decisions', 'next meeting', 'closing', 'greeting and purpose', 'who does what, when'], 1),
    ('Grey: “Please let me know if I\'ve missed anything …”', ['decisions', 'next meeting', 'closing', 'greeting and purpose', 'who does what, when'], 2)]),
- 'u4a20': quiz('20 · What do they decide?', [
-   ('to launch in all of Korea in September', YN, 1), ('to launch in Seoul first, in October', YN, 0), ('to test one influencer for a month', YN, 0),
-   ('to stop the TV campaign in Brazil', YN, 1), ('to interview three candidates next week', YN, 0), ('to hire two marketing assistants', YN, 1)], audio='4.4'),
- 'u4a21': quiz('21 · True or false?', [('Rafael is taking the minutes.', TF, 0), ('Hana is in the meeting room in São Paulo.', TF, 1),
-   ('Rafael thinks the influencer plan is too expensive.', TF, 0), ('Marina speaks first on every point.', TF, 1),
+ 'u4a20': quiz('17 · What do they decide?', [
+   ('to launch in all of Korea in September', YN, 1), ('to launch in Seoul first, in November', YN, 0), ('to test one influencer for a month', YN, 0),
+   ('to stop the TV campaign in Brazil', YN, 1), ('to interview candidates in October', YN, 0), ('to hire two marketing assistants', YN, 1)], audio='4.4'),
+ 'u4a21': quiz('18 · True or false?', [('Marina says yes to the Busan trip at once.', TF, 1), ('The meeting finishes on time.', TF, 0),
+   ('Rafael wants to start with one influencer.', TF, 0), ('Marina speaks first on every point.', TF, 1),
    ('Leo wants to go to a trade fair in Busan.', TF, 0)], audio='4.4'),
- 'u4a22': gap('22 · What they say', [("Let's ___ started. We've got a lot to cover.", ['get']), ('Leo, what do you ___?', ['think']),
+ 'u4a22': gap('19 · What they say', [("Let's ___ started. We've got a lot to cover.", ['get']), ('Leo, what do you ___?', ['think']),
    ("Sorry to ___, but that's a lot of money.", ['interrupt']), ('I see what you ___, but …', ['mean']), ('So, to ___ up: …', ['sum']),
    ('Is there any other ___?', ['business'])]),
  'u4can': cando('In a nutshell · Unit 4', ['prepare and understand a meeting agenda.', 'ask for and give opinions in a meeting.', 'agree and disagree politely.',
@@ -146,9 +146,9 @@ OVERVIEW = {
    ('Listening', "4.1 Meetings at Verdeo · 4.2 Leo's team meeting · 4.3 Stress for contrast · 4.4 Connected, Episode 4"),
    ('Writing', 'A follow-up email with decisions and action points (80–120 words)'), ('Real-world task', 'The 15-minute meeting – role-play a meeting and agree on action points'),
    ('CEFR (B2)', 'Can take an active part in a meeting, giving and justifying opinions; can interrupt and disagree politely; can summarise decisions and action points.')],
- 'plan': [('Lesson 1', 'Opener (pp. 42–43) · Vocabulary (p. 44) · Grammar (p. 45)'), ('Lesson 2', 'Reading (p. 46) · Functional language and pronunciation (p. 47) · Writing: activities 16–17 (p. 48)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 4 (p. 49) · Real-world task (p. 50) · In a nutshell (p. 51)')],
- 'short': 'Set the reading (p. 46) and the follow-up email (activity 18) as homework. Do the real-world task with one situation for the whole class.',
+ 'plan': [('Lesson 1', 'Opener (pp. 42–43) · Vocabulary (p. 44) · Grammar (p. 45)'), ('Lesson 2', 'Reading (p. 46) · Functional language and pronunciation (p. 47) · Connected, Episode 4: activities 16–17 (p. 48)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 49) · Real-world task (p. 50) · In a nutshell (p. 51)')],
+ 'short': 'Set the reading (p. 46) and the follow-up email (activity 23) as homework. Do the real-world task with one situation for the whole class.',
  'before': ['Bring a real agenda from your school or company (or use the one on p. 42).', 'Print Photocopiable 7 (role cards) for the real-world task.', 'Have a timer ready: the meeting on p. 50 must finish after 15 minutes!'],
  'warmer': ('Warmer · Meeting bingo', '<p>Students write five words they connect with meetings (<i>boring, coffee, agenda, late, laptop …</i>). Read out a short description of your worst meeting ever. Students tick their words when they hear them. First to tick all five shouts <i>Bingo!</i></p>'),
 }
@@ -156,9 +156,9 @@ OVERVIEW = {
 PAGES = {
  '42': {'title': "Opener · Let's get started", 'items': [
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a planning meeting, a team meeting, a meeting with the boss. Then pairs count their meetings in a typical week. Ask: <i>Who has the most meetings? Are they all necessary?</i></p>"),
-   it('1b', 'Read the agenda', 'Individual · 3 min', 3, A('1 Tuesday 14 May, from 9.30 to 10.30 – one hour.  2 Marina Lopes is chairing; Rafael Costa is taking the minutes.  3 In Room 3 and online – some people join online (Hana is in Seoul).  4 Any other business.') + X('FOCUS', 'Pre-teach <i>chair</i> (verb) and <i>minutes</i> (notes of a meeting). Both come back on p. 44.')),
+   it('1b', 'Read the agenda', 'Individual · 3 min', 3, A('1 Tuesday 13 May, from 9.30 to 10.30 – one hour.  2 Marina Lopes is chairing; Rafael Costa is taking the minutes.  3 In Room 3 and online – some people join online (Hana is in Seoul).  4 Any other business.') + X('FOCUS', 'Pre-teach <i>chair</i> (verb) and <i>minutes</i> (notes of a meeting). Both come back on p. 44.')),
    it('1c', 'Useful or a waste of time?', 'Pairs · 4 min', 4, "<p>Students give one example of each. Collect ideas on the board in two columns. Keep them for activity 8 (p. 45).</p>" + X('SUPPORT', 'Board frame: <i>… meetings are useful because … · … meetings are a waste of time because …</i>')),
-   bx('bc', 'Teaching tip · The Verdeo story', "<p>Episode 4 (p. 49) is the meeting on this agenda. Ask students to remember the four points – they will hear how the meeting goes.</p>")]},
+   bx('bc', 'Teaching tip · The Verdeo story', "<p>Episode 4 (p. 48) is the meeting on this agenda. Ask students to remember the four points – they will hear how the meeting goes.</p>")]},
  '43': {'title': 'Opener · Meetings at Verdeo', 'items': [
    it('2a', 'Listen and complete the table', 'Individual · 6 min · Audio 4.1', 6, "<p>Students look at pictures A–D first and predict the problems. Play the audio once, then again for checking.</p>" + A('<b>A Ana</b> stand-up meeting · every morning (at seven) · noise from the machines<br><b>B Rafael</b> budget review · once a month · runs over time (nearly 3 hours)<br><b>C Helena</b> hybrid meetings · every week · bad sound (people at home can\'t hear)<br><b>D Leo</b> team meeting · every Friday · the same people talk; no decision')),
    it('2b', 'Your meetings', 'Pairs · 4 min', 4, "<p>Pairs choose one problem and suggest a solution. Accept all ideas – students will learn better ways to make suggestions on p. 45.</p>"),
@@ -182,22 +182,22 @@ PAGES = {
  '47': {'title': 'Functional language · Can I just come in here?', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Go through the table. Ask: <i>Which expressions are the most polite? Which would you use with your boss?</i> Drill the interrupting phrases with a rising, friendly tone.</p>"),
    it(12, "Leo's team meeting", 'Individual → pairs · 6 min · Audio 4.2', 6, A("1 What do you think  2 Can I just come in here  3 Could I just finish  4 I see what you mean  5 That's a good point  6 to sum up") + X('FOCUS', 'Ask: <i>How does Leo stop the disagreement?</i> (He makes a suggestion: <i>Why don\'t we …?</i>)')),
-   it(13, 'Stress for contrast', 'Individual · 4 min · Audio 4.3', 4, A('1 October  2 three  3 Rafael  4 online') + X('TIP', 'Students tap the table on the stressed word. Then they correct false statements about the class: <i>Is Ana from Brazil? – No, she\'s from CHILE.</i>')),
+   it(13, 'Stress for contrast', 'Individual · 4 min · Audio 4.3', 4, A('1 November  2 three  3 Rafael  4 online') + X('TIP', 'Students tap the table on the stressed word. Then they correct false statements about the class: <i>Is Ana from Brazil? – No, she\'s from CHILE.</i>')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 4.3', 3, "<p>Pairs write two new mini-dialogues about their company or city and perform them.</p>"),
    it(15, 'Role-play', 'Groups · 8 min', 8, "<p>Groups of three. Remind the chair to ask everyone and to summarise at the end. Monitor and note good phrases for feedback.</p>" + X('MIXED ABILITY', 'Weaker students can keep the Useful language table open; stronger students close the book.')),
-   bx('ul', 'Strategy · Listening for action points', "<p>Play the end of Episode 4 later and ask students to write who, what and when. This prepares the writing on p. 48.</p>")]},
- '48': {'title': 'Writing · A follow-up email', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Who usually writes the minutes in your meetings? Does anyone read them?</i></p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue d · teal a · amber e · purple b · grey c')),
-   it(17, 'Decisions and action points', 'Pairs · 4 min', 4, A('Decisions: <i>We agreed to …, We decided to …</i> – Past Simple, because the decisions are finished. Action points: name + verb + deadline (<i>Leo: send … by Friday</i>).')),
-   it(18, 'Write a follow-up email', 'Individual · 15 min', 15, "<p>Students use the sticky note. They write 80–120 words in five parts. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (decisions + 2 action points + next meeting) · Language (agreed / decided; deadlines) · Organisation (5 parts) · Register (friendly, professional). Mark out of 5 each.') + X('MODEL ANSWER', "Hi all, thanks for a quick and useful meeting today. We decided not to do the weekend trip because it's too expensive. Instead, we agreed to do a cooking class on 28 June. Action points: Sara – book the venue by Friday. Tom – ask everyone about dietary needs by Wednesday. Our next meeting is on 10 June at 2 p.m. Let me know if I've missed anything. Best, …"))]},
- '49': {'title': 'Connected · Episode 4: Any other business?', 'items': [
+   bx('ul', 'Strategy · Listening for action points', "<p>Play the end of Episode 4 later and ask students to write who, what and when. This prepares the writing on p. 49.</p>")]},
+ '48': {'title': 'Connected · Episode 4: Any other business?', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Leo works in Marketing at Verdeo Snacks in São Paulo. Hana (HR consultant, Seoul) is helping him to hire an assistant for the Korea launch. In this episode, Leo has his first big meeting with the CEO.</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Marina is chairing; Leo looks a little nervous. Students predict one thing Leo says.</p>"),
-   it(20, 'What do they decide?', 'Individual · 4 min · Audio 4.4', 4, A('to launch in Seoul first, in October · to test one influencer for a month · to interview three candidates next week')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 4.4', 5, A('1 T  2 F – she joins online from Seoul.  3 T  4 F – she asks Leo and Rafael first.  5 T')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 get  2 think  3 interrupt  4 mean  5 sum  6 business')),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Marina is a good chair because she sticks to the agenda, asks everyone, makes suggestions, summarises and finishes on time.</p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Leo looks a little nervous – it is his first big meeting with the CEO. Students predict one thing Leo says.</p>"),
+   it(17, 'What do they decide?', 'Individual · 4 min · Audio 4.4', 4, A('to launch in Seoul first, in November · to test one influencer for a month · to interview candidates in October')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 4.4', 5, A('1 F – she asks for a one-page proposal first.  2 T  3 T  4 F – she asks Leo and Rafael first.  5 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 get  2 think  3 interrupt  4 mean  5 sum  6 business')),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Marina is a good chair because she sticks to the agenda, asks everyone, makes suggestions, summarises and finishes on time.</p>")]},
+ '49': {'title': 'Writing · A follow-up email', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Who usually writes the minutes in your meetings? Does anyone read them?</i></p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue d · teal a · amber e · purple b · grey c')),
+   it(22, 'Decisions and action points', 'Pairs · 4 min', 4, A('Decisions: <i>We agreed to …, We decided to …</i> – Past Simple, because the decisions are finished. Action points: name + verb + deadline (<i>Leo: send … by Friday</i>).')),
+   it(23, 'Write a follow-up email', 'Individual · 15 min', 15, "<p>Students use the sticky note. They write 80–120 words in five parts. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (decisions + 2 action points + next meeting) · Language (agreed / decided; deadlines) · Organisation (5 parts) · Register (friendly, professional). Mark out of 5 each.') + X('MODEL ANSWER', "Hi all, thanks for a quick and useful meeting today. We decided not to do the weekend trip because it's too expensive. Instead, we agreed to do a cooking class on 28 June. Action points: Sara – book the venue by Friday. Tom – ask everyone about dietary needs by Wednesday. Our next meeting is on 10 June at 2 p.m. Let me know if I've missed anything. Best, …"))]},
  '50': {'title': 'Real-world task · The 15-minute meeting', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Read the scenario together. Put students in groups of four. If you have extra students, make them observers for activity 27.</p>"),
    it(24, 'Prepare', 'Groups · 7 min', 7, "<p>Each group chooses a situation and writes an agenda with three points + AOB. Check that the points are clear and short.</p>"),

@@ -50,7 +50,7 @@ def p150():
     return gpage(150, l, r)
 
 def tpage_map(u, first):
-    return {f'{u}.1': first + 1, f'{u}.2': first + 5, f'{u}.3': first + 5, f'{u}.4': first + 7}
+    return {f'{u}.1': first + 1, f'{u}.2': first + 5, f'{u}.3': first + 5, f'{u}.4': first + 6}
 
 UNITS = [(6, 62, content6, reviews.R2), (7, 76, content7, None), (8, 86, content8, None), (9, 96, content9, reviews.R3),
          (10, 110, content10, None), (11, 120, content11, None), (12, 130, content12, reviews.R4)]
@@ -74,7 +74,7 @@ def _words():
     s = re.sub(r'(\{|,)\s*(unit|cards|w|d|ex):', r'\1"\2":', s)
     return json.loads(s)
 WL_TITLES = {1: 'Professional Introductions & Networking', 2: 'Workplace Communication', 3: 'Company & Roles', 4: 'Meetings',
-             5: 'Telephoning & Virtual Communication', 6: 'Business Travel & Events', 7: 'Customer Service', 8: 'Products & Services',
+             5: 'Phone & Video Calls', 6: 'Business Travel & Events', 7: 'Customer Service', 8: 'Products & Services',
              9: 'Marketing & Sales', 10: 'Negotiating', 11: 'Presentations', 12: 'Leadership & Career Development'}
 WL_CSS = '''<style>.wl{columns:2;column-gap:7mm;column-fill:auto;height:252mm}
 .wl h3{font:800 12.4px Montserrat;color:#16223c;border-bottom:1.2px solid #e8a038;padding-bottom:1.1mm;margin:0 0 1.6mm;break-after:avoid;line-height:1.3}

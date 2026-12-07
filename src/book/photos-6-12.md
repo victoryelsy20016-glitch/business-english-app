@@ -2,6 +2,55 @@
 
 Genera cada foto con tu IA, guárdala en `src/book/img/` con el nombre indicado (por ejemplo `u6-hero.jpg`) y vuelve a ejecutar `python3 src/book/integrate2.py`.
 
+## u6-hero.jpg
+*A busy food trade fair in Busan: stands, visitors and samples*
+
+```
+Photorealistic editorial photo, busy international food trade fair in a large modern exhibition hall in Busan, rows of colourful stands, a small stand with healthy snack bars and a green logo, visitors in business clothes tasting samples and exchanging business cards, Korean signs in the background, bright light, candid, 3:2
+```
+
+## u6-airport.jpg
+*A departures board with delays at an airport*
+
+```
+Photorealistic photo, airport departures board with several flights marked DELAYED in amber, a businesswoman with a small suitcase checking her phone in front of it, modern European airport, soft morning light, 4:3
+```
+
+## u6-event.jpg
+*A conference room being set up for an event*
+
+```
+Photorealistic photo, large hotel conference room being set up for an event, round tables with white tablecloths, a stage with a screen, an event organiser woman with a headset and a tablet giving instructions to staff, warm light, 4:3
+```
+
+## u6-reading.jpg
+*A launch event: a short speech, guests with drinks*
+
+```
+Photorealistic photo, elegant product launch event on a rooftop at dusk, a young woman giving a short speech with a microphone, guests holding drinks and listening, city lights in the background, warm festive mood, 3:2
+```
+
+## u6-connected.jpg
+*Leo at a trade fair café, tired but smiling; Hana and a young Korean woman*
+
+```
+Photorealistic photo, café area of a busy trade fair in Busan, a Brazilian man in his early thirties with short dark hair in a brand-new white shirt (Leo) looking tired but smiling, a Korean woman in her thirties with a laptop (Hana) laughing, a confident young Korean woman in her twenties with a folder (Ji-woo) waiting at the next table, natural light, 16:9
+```
+
+## u6-task.jpg
+*An event team planning around a table with a floor plan*
+
+```
+Photorealistic wide banner photo, four diverse colleagues planning an event around a table covered with a venue floor plan, sticky notes and a laptop showing a budget, one pointing at the plan, bright modern office, candid, 5:1 panoramic
+```
+
+## r2-culture.jpg
+*Three world clocks above a busy office*
+
+```
+Photorealistic photo, three wall clocks labelled São Paulo, Rotterdam and Seoul above a modern open-plan office, a woman on a late-evening video call with colleagues in daylight on screen, warm lamp light, 3:2
+```
+
 ## u7-hero.jpg
 *A customer service team with headsets in a bright office*
 

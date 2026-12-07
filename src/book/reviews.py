@@ -120,12 +120,12 @@ R2 = {
  'read_items': ['Why did they move the date?', 'How many guests will come from abroad?', 'What happens if the weather is good?', 'When is Marina meeting Hanbit?'],
  'read_talk': 'Have you ever helped to organise an event? What went well – and what went wrong?',
  'listen_q': 'Listen to Ji-woo\'s voicemail for Leo. Complete the notes.',
- 'listen_rows': ['Venue', 'Date and time', 'Number of guests', 'Guest list needed by', 'Speaker at 8 p.m.'],
+ 'listen_rows': ['Venue', 'Date and time', 'Number of guests', 'Guest list needed by', 'Speaker at 7.30 p.m.'],
  'check': [("We didn't ___ a decision – let's meet again on Monday.", ['reach']), ('Sorry, you\'re breaking ___. Can you hear me?', ['up']),
            ("If you book early, you'll ___ a better price.", ['get']), ("I'm ___ Tom at the airport at ten. It's all arranged.", ['meeting']),
            ('Can you pick me ___ at the station?', ['up']), ("Could I just ___? I haven't finished.", ['finish'])],
  'track': {'id': 'R2', 'title': "Review 2 · Ji-woo's voicemail", 'src': '', 'script':
-   "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and Minji, the influencer, has agreed to say a few words at eight. Call me back when you can. Bye!"},
+   "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and our CEO, Marina Lopes, will say a few words at half past seven. Call me back when you can. Bye!"},
  'read_title': "Marina's email", 'read_quiz': [
    ('Why did they move the date?', ['The venue was booked up on the 21st.', 'Marina was busy.', 'The weather was bad.'], 0),
    ('How many guests are coming from abroad?', ['120', '30', '21'], 1),
@@ -133,7 +133,7 @@ R2 = {
    ('When is Marina meeting Hanbit?', ['on Wednesday', 'on Thursday', 'on Friday'], 1)], 'read_note': 'Read the email on page 73.',
  'listen_title': "Ji-woo's voicemail", 'listen_note': "Listen to Ji-woo's voicemail and complete the notes.",
  'listen_gap': [('Venue: the rooftop at the Lotte Hotel in ___', ['myeongdong']), ('Date: Friday the ___', ['28th', '28', 'twenty-eighth']),
-   ('Guests: about ___', ['120', 'a hundred and twenty', 'one hundred and twenty']), ('Guest list needed by: ___', ['monday']), ('Speaker at 8 p.m.: ___', ['minji'])],
+   ('Guests: about ___', ['120', 'a hundred and twenty', 'one hundred and twenty']), ('Guest list needed by: ___', ['monday']), ('Speaker at 7.30 p.m.: ___', ['marina', 'marina lopes', 'the ceo'])],
  'med_title': 'Explain it simply',
  'med1_q': 'Leo has to change his hotel booking. Read the hotel\'s policy. Then write him a short, friendly chat message (40–60 words) with the most important points.',
  'med1_src': ('Haeundae Bay Hotel · Cancellation policy (extract)', 'Reservations may be modified or cancelled free of charge up to 48 hours prior to the scheduled date of arrival. Cancellations received within 48 hours of arrival, or failure to arrive, will incur a charge equivalent to the first night of the stay. Modifications are subject to availability. Guests requiring early check-in (before 15.00) are advised to contact reception in advance; a supplementary fee may apply.'),
@@ -155,7 +155,7 @@ R2 = {
  'progress': 'What can you do better in English now than at the start of Unit 4? Write two things.',
  'tb_game': 'Before playing, revise the functions quickly on the board: interrupting, suggestions, future forms, small talk, the first conditional.',
  'tb_read': '1 The venue was booked up on the 21st.  2 30  3 Drinks will be on the roof terrace.  4 on Thursday',
- 'tb_listen': 'Venue: the rooftop at the Lotte Hotel in Myeongdong · Date: Friday the 28th, 7–10 p.m. · Guests: about 120 · Guest list: by Monday · Speaker: Minji',
+ 'tb_listen': 'Venue: the rooftop at the Lotte Hotel in Myeongdong · Date: Friday the 28th, 7–10 p.m. · Guests: about 120 · Guest list: by Monday · Speaker: Marina Lopes (the CEO)',
  'tb_med1': "Hi Leo! Quick info about the hotel: you can change or cancel for free until 48 hours before you arrive. After that, you pay one night. Changes depend on free rooms. If you want to check in before 3 p.m., call reception first – it may cost extra. Hope that helps!",
  'tb_med2': 'Basically, option A is the best. It\'s early in São Paulo – 7 a.m. – but it\'s 11 in Rotterdam and 7 p.m. in Seoul, so nobody works at midnight. Option C is bad for Rotterdam because it\'s midnight there. Does that make sense?',
  'tb_cul': '1 9 p.m.  2 So the same people don\'t always join at midnight.  3 They record meetings and use written updates.  4 times when nobody expects an answer',
@@ -187,13 +187,13 @@ R3 = {
            ('The campaign was ___ in May.', ['launched']), ('She ___ me that she loved the new flavour.', ['told'])],
  'track': {'id': 'R3', 'title': 'Review 3 · A customer call', 'src': '', 'script':
    "AGENT: Good afternoon, Verdeo customer service, this is Sara speaking.\n"
-   "CUSTOMER: Hello. I bought a box of your sesame bars at GoMart yesterday, and two of the bars were broken.\n"
+   "CUSTOMER: Hello. I bought a box of your sesame bars at a Hanbit store yesterday, and two of the bars were broken.\n"
    "AGENT: I'm really sorry to hear that. Could you tell me the date on the box?\n"
    "CUSTOMER: Yes, it says best before the twelfth of June.\n"
    "AGENT: Thank you. What I can do is send you two new boxes – any flavour you like – free of charge.\n"
    "CUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\n"
    "AGENT: Of course. And would you mind telling me which store it was? We'd like to check the delivery.\n"
-   "CUSTOMER: The one near Gangnam Station.\n"
+   "CUSTOMER: The Hanbit store near Gangnam Station.\n"
    "AGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."},
  'read_title': "Jun's review", 'read_quiz': [
    ('Where did Jun first try the bar?', ['at the office, from a colleague', 'at a trade fair', 'in a supermarket'], 0),
@@ -246,25 +246,25 @@ R4 = {
  'read_q': 'Read the job advert. Then answer the questions.',
  'read_doc': mail('<b>Verdeo Snacks · Seoul</b> · Job advert', [
      "<b>Marketing Manager, Japan launch</b> – Verdeo has been growing fast in Korea, and next year we're launching in Japan.",
-     "You'll lead a team of four, work closely with our Head of Asia and present results to the board every quarter. You have at least three years' marketing experience, excellent English and you love working across cultures. Japanese is a plus, not a must.",
-     "Apply by 31 January with your CV and a cover letter. Interviews will take place online in February."]),
+     "You'll lead a team of four, work closely with our Head of Asia and present results to the board every quarter. You have at least one year's marketing experience in Asia, excellent English and you love working across cultures. Japanese is a plus, not a must.",
+     "Apply by 31 May with your CV and a cover letter. Interviews will take place in Seoul in June."]),
  'read_items': ['Which country is Verdeo launching in next?', 'How big is the team?', 'Is Japanese necessary?', 'How will the interviews take place?'],
  'read_talk': 'Would you like this job? Which part would you find easy and which part difficult?',
  'listen_q': "Listen to Hana's welcome talk to the Seoul team. Complete the notes.",
- 'listen_rows': ["Hana's job", 'Team now', 'Team in December', 'Sales growth last year', 'New market and condition'],
+ 'listen_rows': ["Hana's job", 'Team now', 'Team in December', 'Sales growth last year', 'New market this year'],
  'check': [("If you order 20,000 bars, we'll ___ you a discount.", ['give']), ('If I ___ you, I would accept the offer.', ['were']),
            ('Sales rose ___ 20% in March.', ['by']), ("Let's move ___ to the next slide.", ['on']),
            ("I've been ___ here for a year now.", ['working']), ("If I hadn't missed that flight, I ___ have met her.", ["wouldn't", 'would not'])],
  'track': {'id': 'R4', 'title': "Review 4 · Hana's welcome talk", 'src': '', 'script':
-   "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twelve people today, and we plan to be twenty-five by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we want to open in Japan – but only if we find the right partner. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."},
+   "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."},
  'read_title': 'The job advert', 'read_quiz': [
    ('Which country is Verdeo launching in next?', ['Korea', 'Japan', 'China'], 1),
    ('How big is the team?', ['four people', 'twelve people', 'twenty-five people'], 0),
    ('Is Japanese necessary?', ['Yes, it is a must.', 'No, it is a plus.'], 1),
-   ('How will the interviews take place?', ['in Seoul', 'online', 'in São Paulo'], 1)], 'read_note': 'Read the job advert on page 141.',
+   ('How will the interviews take place?', ['in Seoul', 'online', 'in São Paulo'], 0)], 'read_note': 'Read the job advert on page 141.',
  'listen_title': "Hana's welcome talk", 'listen_note': "Listen to Hana's talk and complete the notes.",
- 'listen_gap': [("Hana's job: Head of ___", ['people']), ('Team now: ___ people', ['12', 'twelve']), ('Team in December: ___', ['25', 'twenty-five']),
-   ('Sales growth last year: more than ___%', ['1000', '1,000', 'a thousand', 'one thousand']), ('New market: ___ – if they find the right partner', ['japan'])],
+ 'listen_gap': [("Hana's job: Head of ___", ['people']), ('Team now: ___ people', ['22', 'twenty-two']), ('Team in December: ___', ['30', 'thirty']),
+   ('Sales growth last year: more than ___%', ['1000', '1,000', 'a thousand', 'one thousand']), ('New market this year: ___', ['japan'])],
  'med_title': 'Make it clear',
  'med1_q': 'A new colleague asks about the GoMart contract. Read the extract. Write a short, friendly chat message (40–60 words) that explains it simply.',
  'med1_src': ('Supply agreement · Clause 7 (extract)', 'The Supplier shall grant the Buyer exclusive distribution rights within the convenience store channel in the Republic of Korea for a period of twelve (12) months from the Effective Date. In the event that Products remain unsold ninety (90) days following delivery, the Supplier undertakes to repurchase such Products at the original invoice price. Payment shall be effected within thirty (30) days of receipt of invoice.'),
@@ -285,8 +285,8 @@ R4 = {
  'cul_box': ('Building your network', 'In many international companies, jobs are found through contacts. A short message after a conference, a thank-you after a project and a regular update to old colleagues keep your network alive.'),
  'progress': 'Look back at Unit 1. What can you do in English now that you couldn\'t do then? Write three things.',
  'tb_game': 'This is the last game of the book – make it a celebration. Revise conditionals, trends, signposting, feedback and the STAR method before you start.',
- 'tb_read': '1 Japan  2 four people  3 No, it is a plus.  4 online',
- 'tb_listen': "Head of People · 12 · 25 · more than 1,000% · Japan, only if they find the right partner",
+ 'tb_read': '1 Japan  2 four people  3 No, it is a plus.  4 in Seoul',
+ 'tb_listen': "Head of People · 22 · 30 · more than 1,000% · Japan",
  'tb_med1': "Hi! The GoMart contract in simple words: only GoMart can sell our bars in convenience stores in Korea for 12 months. If bars are still unsold 90 days after delivery, we buy them back at the same price. GoMart pays us within 30 days of the invoice. Easy!",
  'tb_med2': 'Sales started slowly in December, then rose sharply from February and peaked in May at about 90,000 bars. In the summer they fell slightly and levelled off at around 65,000 a month. So the trend is very positive.',
  'tb_cul': "1 Employers want people who can use English with confidence.  2 people who can lead meetings, handle complaints, present and build relationships  3 silence  4 use English every week, not just in class",

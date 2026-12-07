@@ -19,11 +19,11 @@ def p96():
 
 def p97():
     collage = f'''<div class="frame" style="left:15mm;top:22mm;width:180mm;height:72mm">{photo('u9-store', 'Shoppers at a Seoul store shelf with Verdeo bars and a survey', 'Photorealistic photo, inside a Seoul supermarket, a young Korean woman with a tablet asking shoppers questions next to a shelf of snack bars in colourful paper packs, three customers of different ages smiling and talking, bright light, wide 5:2')}<div class="cap"><b>Ji-woo Park</b> · customer survey, Hanbit test stores</div></div>
-<div class="wcard" style="left:22mm;top:101mm;width:52mm;transform:rotate(-2deg)"><b>1</b> "I saw it on Minji's channel. Really tasty!"</div>
-<div class="wcard" style="left:80mm;top:104mm;width:52mm;transform:rotate(1.5deg)"><b>2</b> "Yuzu is my favourite. But the box …"</div>
-<div class="wcard" style="left:138mm;top:101mm;width:52mm;transform:rotate(-1deg)"><b>3</b> "A bit expensive. Maybe with a discount."</div>
-<div class="wcard" style="left:44mm;top:130mm;width:56mm;transform:rotate(1deg)"><b>4</b> "Brazilian? I thought it was Korean!"</div>
-<div class="wcard" style="left:108mm;top:132mm;width:62mm;transform:rotate(-1.5deg)"><b>5</b> "Do you sell it in convenience stores?"</div>'''
+<div class="wcard" style="left:22mm;top:101mm;width:52mm;transform:rotate(-2deg)"><b>1</b> "I saw it on Minji's channel …"</div>
+<div class="wcard" style="left:80mm;top:104mm;width:52mm;transform:rotate(1.5deg)"><b>2</b> "Yuzu is my favourite …"</div>
+<div class="wcard" style="left:138mm;top:101mm;width:52mm;transform:rotate(-1deg)"><b>3</b> "A bit …"</div>
+<div class="wcard" style="left:44mm;top:130mm;width:56mm;transform:rotate(1deg)"><b>4</b> "Brazilian? …"</div>
+<div class="wcard" style="left:108mm;top:132mm;width:62mm;transform:rotate(-1.5deg)"><b>5</b> "Do you sell it …?"</div>'''
     return UN.opener2(97, collage, [
         lex(ex(2, 'Listen to five customers. Complete their comments 1–5.', 'i', 6, sub='a', audio='9.1', body=table(['', 'What they like', 'Problem or wish'], [['1', 'tasty', ''], ['2', '', 'box hard to open'], ['3', '', ''], ['4', '', ''], ['5', '', '']], 't mt')), 'u9L2a'),
         ex(2, 'Which two comments are the most useful for Verdeo? What should they do?', 'p', 4, sub='b')])
@@ -94,23 +94,23 @@ def p102():
         '<span class="hl4"><b>Feedback</b> Customers told us that the box was hard to open. Many said they had discovered us on Minji\'s channel.</span>',
         '<span class="hl6"><b>Recommendations</b> We recommend redesigning the box and talking to convenience store chains.</span>'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Cold brew coffee · Lisbon<br>– aim: students know it<br>– May: 3,000 samples, 2 unis + video<br>– video 240k views, sales +38%<br>– "love the taste" / "can too big"<br>– café: "deliver twice a week?"</div>'
-    left = [m, ex(16, 'Match each colour in the report to its content.', 'i', 3, hs='u9a16', body=opts(['a aim', 'd customer feedback', 'b what we did', 'e recommendations', 'c results'])),
-            ex(17, 'Find examples of the passive and of reported speech in the report. Why are they useful in reports?', 'p', 4)]
+    left = [m, ex(21, 'Match each colour in the report to its content.', 'i', 3, hs='u9a16', body=opts(['a aim', 'd customer feedback', 'b what we did', 'e recommendations', 'c results'])),
+            ex(22, 'Find examples of the passive and of reported speech in the report. Why are they useful in reports?', 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Aim</b> The aim of the campaign was to …<br><b>What we did</b> … were given out / posted / sent …<br><b>Results</b> Sales rose / fell by … · … was / were seen by …<br><b>Feedback</b> Customers told us that … · Many said (that) … · One customer asked if …<br><b>Recommendations</b> We recommend + -ing … · We suggest …</p>"),
              box('str', 'Strategy · Headings and numbers', '<p>Busy managers scan reports. Use short headings, put the most important number in the first line of each part, and keep opinions for the recommendations.</p>'),
-             ex(18, 'Read the notes. Write a campaign report (about 150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(102, 'describing results', 'Writing', 'A campaign report', left, right, intro='A short report tells busy readers what you did, what happened and what to do next – in less than a minute.')
+             ex(23, 'Read the notes. Write a campaign report (about 150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(103, 'describing results', 'Writing', 'A campaign report', left, right, intro='A short report tells busy readers what you did, what happened and what to do next – in less than a minute.')
 
 def p103():
-    left = [ex(19, 'Look at the photo. Why are Ji-woo and Leo so excited?', 'p', 3),
-            ex(20, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='9.4', hs='u9a20', body=ticks(["Minji's video was posted on Friday.", 'It was watched three million times in a week.', 'The bars sold out in eleven stores.', 'Ms Han saw the video herself on TV.', 'GoMart has 4,000 stores.', 'Leo will meet Ms Han on Wednesday.'])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='9.4', hs='u9a21', body=ol(['In the video, Minji is eating a bar on the subway.', 'Minji is laughing in the video.', 'Ms Han is the director for new products.', 'Ms Han asked for a long presentation.', 'Customers say the bars taste like home.']))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u9a22', body=ol([f'It {B("s")} posted on Friday night.', f'Hundreds of people asked where they {B()} buy the bars.', f'She said the bars {B("s")} sold out in eleven stores.',
+    left = [ex(16, 'Look at the photo. Why are Ji-woo and Leo so excited?', 'p', 3),
+            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='9.4', hs='u9a20', body=ticks(["Minji's video was posted on Friday.", 'It was watched three million times in a week.', 'The bars sold out in eleven stores.', 'Ms Han saw the video herself on TV.', 'GoMart has 4,000 stores.', 'Leo will meet Ms Han on Wednesday.'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='9.4', hs='u9a21', body=ol(['In the video, Minji is eating a bar on the subway.', 'Minji is laughing in the video.', 'Ms Han is the director for new products.', 'Ms Han asked for a long presentation.', 'Customers say the bars taste like home.']))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 164.', 'i', 4, hs='u9a22', body=ol([f'It {B("s")} posted on Friday night.', f'Hundreds of people asked where they {B()} buy the bars.', f'She said the bars {B("s")} sold out in eleven stores.',
                 f'My team {B()} me it was your product.', f'The flavours were {B()} here in Seoul.', f'She asked me to {B()} her our story.'])),
-             ex(23, 'Discuss. Why does Ms Han want a story, not a product presentation? Write the first sentence of Leo\'s pitch.', 'g', 5)]
-    return UN.connected(103, 9, 'Going viral', "The bars are in twenty Hanbit stores, and the influencer test with Minji is almost finished. It's Monday morning at the small Verdeo office in Seoul. Ji-woo has news.",
+             ex(20, 'Discuss. Why does Ms Han want a story, not a product presentation? Write the first sentence of Leo\'s pitch.', 'g', 5)]
+    return UN.connected(102, 9, 'Going viral', "The bars are in twenty Hanbit stores, and the influencer test with Minji is almost finished. It's Monday morning at the small Verdeo office in Seoul. Ji-woo has news.",
         ('u9-connected', 'Ji-woo excitedly showing Leo a viral video on her phone', 'Photorealistic photo, small bright startup office in Seoul, a young Korean woman (Ji-woo) excitedly showing her phone to a Brazilian man in his early thirties (Leo) who looks amazed, a laptop on the desk with a social media page full of comments, boxes of snack bars in yellow packs, morning light, 16:9'),
-        left, right, '<p>Episode 10: <i>Final offer</i> – Leo and Rafael negotiate with GoMart. Can they reach a deal?</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p>Episode 10: <i>Final offer</i> – Leo and Rafael negotiate with GoMart. Can they reach a deal?</p>')
 
 def p104():
     left = [ex(24, 'Prepare a 60-second pitch for a product (your own or a card from your teacher).', 'i', 10, body=table(['Part', 'Your notes'], [['Hook · Imagine if …', ''], ['Story · a customer and a problem', ''], ['Proof · two figures', ''], ['Next step', '']], 't mt'))]
@@ -135,7 +135,7 @@ def p105():
          'report what customers and colleagues said.', 'tell a story to make a sales pitch.', 'write a short campaign report.'])
 
 PAGES = [(96, p96, 'Opener'), (97, p97, 'Opener'), (98, p98, 'Vocabulary'), (99, p99, 'Grammar'), (100, p100, 'Reading'),
-         (101, p101, 'Functional language & pronunciation'), (102, p102, 'Writing'), (103, p103, 'Connected · Ep. 9'), (104, p104, 'Real-world task'), (105, p105, 'In a nutshell')]
+         (101, p101, 'Functional language & pronunciation'), (102, p103, 'Connected · Ep. 9'), (103, p102, 'Writing'), (104, p104, 'Real-world task'), (105, p105, 'In a nutshell')]
 
 import reviews as _rv
 PAGES = PAGES + _rv.pages(_rv.R3)

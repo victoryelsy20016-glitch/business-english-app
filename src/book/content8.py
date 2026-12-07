@@ -51,7 +51,7 @@ EX = {
  'u8a3': gap('3 · Describing products', [('1. feature → ___', ['c']), ('2. benefit → ___', ['f']), ('3. shelf life → ___', ['a']), ('4. price point → ___', ['h']),
    ('5. range → ___', ['b']), ('6. durable → ___', ['g']), ('7. user-friendly → ___', ['d']), ('8. eco-friendly → ___', ['e'])],
    note="a how long a product can stay in a shop · b a group of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps the customer · g strong, lasting a long time · h the price at which a product is sold"),
- 'u8a4': gap('4 · A product review', [("It's the most ___ bag I've ever had – it's ten years old!", ['durable']), ('The app is very ___ – my mum uses it.', ['user-friendly']),
+ 'u8a4': gap('4 · A product review', [("It's the most ___ bag I've ever had – it's ten years old!", ['durable']), ('The zips are very ___ – my mum uses them easily.', ['user-friendly']),
    ('Great value for ___ at only €35.', ['money']), ('My favourite ___ is the hidden pocket.', ['feature']),
    ('The best ___ is that I never lose my keys now.', ['benefit']), ("It's ___-friendly too: made from recycled bottles.", ['eco'])]),
  'u8a6': quiz('6 · Comparing', [
@@ -84,19 +84,19 @@ EX = {
    ('shelf life', ['SHELF life', 'shelf LIFE'], 0), ('price point', ['PRICE point', 'price POINT'], 0),
    ('customer service', ['CUSTOMER service', 'customer SERVICE'], 0), ('sales team', ['SALES team', 'sales TEAM'], 0)],
    note='Listen. Where is the stress?', audio='8.3'),
- 'u8a16': quiz('16 · A product description', [
+ 'u8a16': quiz('21 · A product description', [
    ('Blue: “Meet the Verdeo Yuzu Bar …”', ['name and what it is', 'features and benefits', 'comparison', 'call to action'], 0),
    ('Teal: “With 10 g of protein and no added sugar, it keeps you going …”', ['name and what it is', 'features and benefits', 'comparison', 'call to action'], 1),
    ('Amber: “It\'s less sweet than most snack bars, but just as tasty …”', ['name and what it is', 'features and benefits', 'comparison', 'call to action'], 2),
    ('Purple: “Try all three flavours – now in Hanbit stores.”', ['name and what it is', 'features and benefits', 'comparison', 'call to action'], 3)]),
- 'u8a20': quiz('20 · The taste test', [
+ 'u8a20': quiz('17 · The taste test', [
    ('Mr Park tries the yuzu bar.', YN, 0), ('He thinks it is too sweet.', YN, 1), ('Leo makes a mistake in English.', YN, 0),
-   ('Mr Park orders 200 stores.', YN, 1), ('The test lasts three months.', YN, 0), ('Mr Park wants a box of the black rice bars.', YN, 0)], audio='8.4'),
- 'u8a21': quiz('21 · True or false?', [('Mr Park has thirty minutes.', TF, 1), ('The yuzu bar has 10 g of protein.', TF, 0),
-   ("Verdeo's bar is more expensive than imported brands.", TF, 1), ('The pack can be closed again.', TF, 0), ('Mr Park likes people who admit mistakes.', TF, 0)], audio='8.4'),
- 'u8a22': gap('22 · What they say', [("It's ___ than I expected.", ['fresher']), ('What this ___ for your customers is a healthy snack.', ['means']),
+   ('Mr Park puts the bars in 200 stores.', YN, 1), ('The test lasts three months.', YN, 0), ('Mr Park wants a box of the black rice bars.', YN, 0)], audio='8.4'),
+ 'u8a21': quiz('18 · True or false?', [('Mr Park has thirty minutes.', TF, 1), ('Ji-woo starts the presentation.', TF, 0),
+   ('Mr Park has tried Verdeo bars before.', TF, 1), ('Yuna is not at the meeting.', TF, 1), ('Mr Park likes people who admit mistakes.', TF, 0)], audio='8.4'),
+ 'u8a22': gap('19 · What they say', [("It's ___ than I expected.", ['fresher']), ('What this ___ for your customers is a healthy snack.', ['means']),
    ('Our bar is ___ cheaper than the imported brands.', ['slightly']), ("… but it's just as ___.", ['good']),
-   ("It's the ___ one made for this market.", ['only']), ('So people can eat half now and half ___.', ['later'])]),
+   ("It's the ___ one made for this market.", ['only']), ('Leave me a ___.', ['box'])]),
  'u8can': cando('In a nutshell · Unit 8', ['describe a product and its features.', 'compare products with comparatives, superlatives and (not) as … as.', 'show big and small differences with much, slightly and by far.',
    'turn features into benefits for the customer.', 'give a short product demo and answer questions.', 'write a clear product description.']),
 }
@@ -111,9 +111,9 @@ OVERVIEW = {
    ('Listening', '8.1 Three products · 8.2 Features and benefits · 8.3 Stress in compound nouns · 8.4 Connected, Episode 8'),
    ('Writing', 'A product description (100–120 words)'), ('Real-world task', 'The two-minute demo'),
    ('CEFR (B2)', 'Can describe and compare products in detail; can present the advantages of a product clearly and answer questions about it.')],
- 'plan': [('Lesson 1', 'Opener (pp. 86–87) · Vocabulary (p. 88) · Grammar (p. 89)'), ('Lesson 2', 'Reading (p. 90) · Functional language and pronunciation (p. 91) · Writing: activities 16–17 (p. 92)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 8 (p. 93) · Real-world task (p. 94) · In a nutshell (p. 95)')],
- 'short': 'Set the reading (p. 90) and the product description (activity 18) as homework. In the task, groups present one minute each.',
+ 'plan': [('Lesson 1', 'Opener (pp. 86–87) · Vocabulary (p. 88) · Grammar (p. 89)'), ('Lesson 2', 'Reading (p. 90) · Functional language and pronunciation (p. 91) · Connected, Episode 8: activities 16–17 (p. 92)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 93) · Real-world task (p. 94) · In a nutshell (p. 95)')],
+ 'short': 'Set the reading (p. 90) and the product description (activity 23) as homework. In the task, groups present one minute each.',
  'before': ['Bring two or three everyday products to class (a pen, a phone case, a water bottle) for comparisons.', 'Print Photocopiable 15 (product cards) for the real-world task.', 'Optional: bring a snack for a real "taste test"!'],
  'warmer': ('Warmer · Better or worse?', '<p>Hold up two objects (e.g. two pens). Students compare them in as many ways as they can in one minute: <i>This one is lighter. That one is more expensive.</i> The pair with the most correct sentences wins.</p>'),
 }
@@ -149,18 +149,18 @@ PAGES = {
    it(13, 'Stress in compound nouns', 'Individual · 4 min · Audio 8.3', 4, A('The first word is stressed in all four: SHELF life, PRICE point, CUSTOMER service, SALES team.') + X('TIP', 'Contrast: a <i>GREEN house</i> (a plant house) vs a <i>green HOUSE</i> (a house that is green).')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 8.3', 3, "<p>Pairs make sentences with six compound nouns from the unit and check the stress.</p>"),
    it(15, 'Mini-demo', 'Pairs · 8 min', 8, "<p>Students choose an object from their bag and give a one-minute demo with two features and two benefits.</p>" + X('MIXED ABILITY', 'Weaker students write their benefit sentences first; stronger students take a "tough customer" question.'))]},
- '92': {'title': 'Writing · A product description', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Do you read product descriptions online? What makes you click \"buy\"?</i></p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue name and what it is · teal features and benefits · amber comparison · purple call to action')),
-   it(17, 'Persuasive language', 'Pairs · 4 min', 4, A('keeps you going · just as tasty · perfect for … · now in Hanbit stores · try all three')),
-   it(18, 'Write a description', 'Individual · 15 min', 15, "<p>Students describe the product in the notes in 100–120 words. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (3 features + benefits) · Language (comparatives, modifiers) · Organisation (4 parts) · Style (short, positive). Mark out of 5 each.') + X('MODEL ANSWER', "Meet the AirLite backpack – the perfect bag for people who travel for work. At just 900 grams, it's much lighter than most laptop bags, so your shoulders won't hurt after a long day. The padded pocket fits a 16-inch laptop, which means your computer is always safe. It's made from recycled bottles and it's waterproof, so it's just as good for the planet as it is in the rain. And with a five-year guarantee, it's by far the most durable bag in its price range. Try it now – free delivery this week!"))]},
- '93': {'title': 'Connected · Episode 8: The taste test', 'items': [
+ '92': {'title': 'Connected · Episode 8: The taste test', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> After the wrong delivery, the Korean bars arrived on time. Now Leo and Ji-woo meet Hanbit's category manager, Mr Park, who decides which products go into the stores.</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Mr Park looks serious, maybe difficult. Students predict his first question.</p>"),
-   it(20, 'The taste test', 'Individual · 4 min · Audio 8.4', 4, A('Yes: 1, 3, 5, 6 · No: 2 (he says it\'s fresher than expected), 4 (twenty stores)')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 8.4', 5, A('1 F – fifteen minutes  2 T  3 F – slightly cheaper  4 T  5 T')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 fresher  2 means  3 slightly  4 good  5 only  6 later') + X('LANGUAGE NOTE', 'Ask: <i>What was wrong with "by far the only one"?</i> (<i>by far</i> goes with a superlative: <i>by far the best</i>. <i>The only one</i> is not a superlative.)')),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Ji-woo lets him taste first, gives clear benefits; Leo admits his mistake with humour.</p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Mr Park looks serious, maybe difficult. Students predict his first question.</p>"),
+   it(17, 'The taste test', 'Individual · 4 min · Audio 8.4', 4, A('Yes: 1, 3, 5, 6 · No: 2 (he says it\'s fresher than expected), 4 (twenty stores)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 8.4', 5, A('1 F – fifteen minutes  2 T  3 F – it is fresher than he expected  4 F – she invites him  5 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 fresher  2 means  3 slightly  4 good  5 only  6 box') + X('LANGUAGE NOTE', 'Ask: <i>What was wrong with "by far the only one"?</i> (<i>by far</i> goes with a superlative: <i>by far the best</i>. <i>The only one</i> is not a superlative.)')),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Ji-woo lets him taste first, gives clear benefits; Leo admits his mistake with humour.</p>")]},
+ '93': {'title': 'Writing · A product description', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Do you read product descriptions online? What makes you click \"buy\"?</i></p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue name and what it is · teal features and benefits · amber comparison · purple call to action')),
+   it(22, 'Persuasive language', 'Pairs · 4 min', 4, A('keeps you going · just as tasty · perfect for … · now in Hanbit stores · try all three')),
+   it(23, 'Write a description', 'Individual · 15 min', 15, "<p>Students describe the product in the notes in 100–120 words. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (3 features + benefits) · Language (comparatives, modifiers) · Organisation (4 parts) · Style (short, positive). Mark out of 5 each.') + X('MODEL ANSWER', "Meet the AirLite backpack – the perfect bag for people who travel for work. At just 900 grams, it's much lighter than most laptop bags, so your shoulders won't hurt after a long day. The padded pocket fits a 16-inch laptop, which means your computer is always safe. It's made from recycled bottles and it's waterproof, so it's just as good for the planet as it is in the rain. And with a five-year guarantee, it's by far the most durable bag in its price range. Try it now – free delivery this week!"))]},
  '94': {'title': 'Real-world task · The two-minute demo', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Read the scenario. Groups of three. Hand out the product cards (Photocopiable 15) or let groups invent a product.</p>"),
    it(24, 'Prepare', 'Groups · 10 min', 10, "<p>Groups choose three features, write a benefit for each and one comparison with a competitor.</p>"),

@@ -39,7 +39,7 @@ def p88():
             ('unique selling point (USP)', 'what makes a product different')]
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u8a3', body=match(['feature', 'benefit', 'shelf life', 'price point', 'range', 'durable', 'user-friendly', 'eco-friendly'],
                 ['how long it stays good in a shop', 'a group of similar products', 'something a product has or does', 'easy to use', 'not harmful to the environment', 'how a feature helps you', 'strong, lasting', 'the price at which it is sold'])),
-             ex(4, 'Complete the online review with words from the table.', 'i', 5, hs='u8a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>★★★★★</b> Anna, Lisbon · <i>Urban backpack</i></div><div class="db">It\'s the most {B()} (1) bag I\'ve ever had – it\'s ten years old! The app is very {B()} (2) – even my mum uses it. Great value for {B()} (3) at only €35. My favourite {B()} (4) is the hidden pocket, and the best {B()} (5) is that I never lose my keys now. It\'s {B("s")} (6)-friendly too: made from recycled bottles.</div></div>'),
+             ex(4, 'Complete the online review with words from the table.', 'i', 5, hs='u8a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>★★★★★</b> Anna, Lisbon · <i>Urban backpack</i></div><div class="db">It\'s the most {B()} (1) bag I\'ve ever had – it\'s ten years old! The zips are very {B()} (2) – even my mum uses them easily. Great value for {B()} (3) at only €35. My favourite {B()} (4) is the hidden pocket, and the best {B()} (5) is that I never lose my keys now. It\'s {B("s")} (6)-friendly too: made from recycled bottles.</div></div>'),
              ex(5, 'Describe an object without saying its name. Use three words from the table. Your partner guesses.', 'p', 5)]
     return UN.vocab(88, 'product features', 'What makes it special?', rows,
         ('Quality and price', 'In some markets, a high price means high quality, and customers don\'t trust cheap products. In others, value for money is everything. Some customers pay more for a famous brand; others prefer local products. What do people in your country pay more for?'), right)
@@ -97,23 +97,23 @@ def p92():
         "<span class=\"hl3\">It's less sweet than most snack bars, but just as tasty – and it's much better for you than a chocolate bar.</span>",
         '<span class="hl4">Try all three flavours – now in Hanbit stores and online.</span>'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.6px;margin:2.4mm 0 4mm;width:96%">AirLite backpack<br>– 900 g (most laptop bags 1.5 kg)<br>– padded pocket, 16" laptop<br>– waterproof, recycled bottles<br>– 5-year guarantee · €79</div>'
-    left = [m, ex(16, 'Match each colour in the description to its content.', 'i', 3, hs='u8a16', body=opts(['a name and what it is', 'c comparison', 'b features and benefits', 'd call to action'])),
-            ex(17, 'Underline the phrases that make the product sound attractive. Which ones turn features into benefits?', 'p', 4)]
+    left = [m, ex(21, 'Match each colour in the description to its content.', 'i', 3, hs='u8a16', body=opts(['a name and what it is', 'c comparison', 'b features and benefits', 'd call to action'])),
+            ex(22, 'Underline the phrases that make the product sound attractive. Which ones turn features into benefits?', 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Introducing</b> Meet the … · Introducing … – the perfect … for …<br><b>Features → benefits</b> With …, it … · …, which means … · …, so you can …<br><b>Comparing</b> It's much … than … · It's just as … as … · It's by far the …<br><b>Call to action</b> Try it now. · Order today and get … · Now available in …</p>"),
              box('str', 'Strategy · Write for scanners', '<p>Online, people scan before they read. Start with the name and the main benefit, use short sentences, put numbers in figures (<i>10 g, 5 years</i>) and finish with one clear call to action.</p>'),
-             ex(18, 'Read the notes. Write a product description (100–120 words). Use the four parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(92, 'describing products', 'Writing', 'A product description', left, right, intro='A good product description tells the customer three things fast: what it is, why it is better and what to do next.')
+             ex(23, 'Read the notes. Write a product description (100–120 words). Use the four parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(93, 'describing products', 'Writing', 'A product description', left, right, intro='A good product description tells the customer three things fast: what it is, why it is better and what to do next.')
 
 def p93():
-    left = [ex(19, 'Look at the photo. Who do you think the older man is? How does Ji-woo feel?', 'p', 3),
-            ex(20, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='8.4', hs='u8a20', body=ticks(['Mr Park tries the yuzu bar.', 'He thinks it is too sweet.', 'Leo makes a mistake in English.', 'Mr Park orders 200 stores.', 'The test lasts three months.', 'Mr Park wants a box of the black rice bars.'])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='8.4', hs='u8a21', body=ol(['Mr Park has thirty minutes.', 'The yuzu bar has 10 g of protein.', "Verdeo's bar is more expensive than imported brands.", 'The pack can be closed again.', 'Mr Park likes people who admit mistakes.']))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u8a22', body=ol([f"It's {B()} than I expected.", f'What this {B()} for your customers is a healthy snack.', f'Our bar is {B()} cheaper than the imported brands.',
-                f"… but it's just as {B()}.", f"It's the {B()} one made for this market.", f'So people can eat half now and half {B()}.'])),
-             ex(23, "Discuss. Why does Mr Park say yes? What was wrong with Leo's English – and why did it help?", 'g', 5)]
-    return UN.connected(93, 8, 'The taste test', "The Korean bars arrived on time for the launch. Now Leo and Ji-woo are at Hanbit Foods' head office. Yuna has invited her boss, Mr Park, who decides which products go into Hanbit's stores.",
+    left = [ex(16, 'Look at the photo. Who do you think the older man is? How does Ji-woo feel?', 'p', 3),
+            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='8.4', hs='u8a20', body=ticks(['Mr Park tries the yuzu bar.', 'He thinks it is too sweet.', 'Leo makes a mistake in English.', 'Mr Park puts the bars in 200 stores.', 'The test lasts three months.', 'Mr Park wants a box of the black rice bars.'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='8.4', hs='u8a21', body=ol(['Mr Park has thirty minutes.', 'Ji-woo starts the presentation.', 'Mr Park has tried Verdeo bars before.', 'Yuna is not at the meeting.', 'Mr Park likes people who admit mistakes.']))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 163.', 'i', 4, hs='u8a22', body=ol([f"It's {B()} than I expected.", f'What this {B()} for your customers is a healthy snack.', f'Our bar is {B()} cheaper than the imported brands.',
+                f"… but it's just as {B()}.", f"It's the {B()} one made for this market.", f'Leave me a {B()}.'])),
+             ex(20, "Discuss. Why does Mr Park say yes? What was wrong with Leo's English – and why did it help?", 'g', 5)]
+    return UN.connected(92, 8, 'The taste test', "The Korean bars arrived on time for the launch. Now Leo and Ji-woo are at Hanbit Foods' head office. Yuna has invited someone important.",
         ('u8-connected', 'Ji-woo presenting snack bars to a serious older Korean man and Yuna', 'Photorealistic photo, meeting room at a Korean food company head office, a confident young Korean woman (Ji-woo) presenting snack bars on a plate, a serious Korean man in his sixties in a dark suit (Mr Park) tasting one with a thoughtful face, a Korean woman in her thirties (Yuna) and a Brazilian man in his early thirties (Leo) watching, natural light, 16:9'),
-        left, right, '<p>Episode 9: <i>Going viral</i> – an influencer posts a video about Verdeo, and suddenly everybody wants the bars.</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p>Episode 9: <i>Going viral</i> – an influencer posts a video about Verdeo, and suddenly everybody wants the bars.</p>')
 
 def p94():
     left = [ex(24, 'Prepare. Choose a product. Write three features, a benefit for each and one comparison with a competitor.', 'g', 10, body=table(['Feature', '→ which means / so you can …'], [['', ''], ['', ''], ['', '']], 't mt'))]
@@ -138,4 +138,4 @@ def p95():
          'turn features into benefits for the customer.', 'give a short product demo and answer questions.', 'write a clear product description.'])
 
 PAGES = [(86, p86, 'Opener'), (87, p87, 'Opener'), (88, p88, 'Vocabulary'), (89, p89, 'Grammar'), (90, p90, 'Reading'),
-         (91, p91, 'Functional language & pronunciation'), (92, p92, 'Writing'), (93, p93, 'Connected · Ep. 8'), (94, p94, 'Real-world task'), (95, p95, 'In a nutshell')]
+         (91, p91, 'Functional language & pronunciation'), (92, p93, 'Connected · Ep. 8'), (93, p92, 'Writing'), (94, p94, 'Real-world task'), (95, p95, 'In a nutshell')]
