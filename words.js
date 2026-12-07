@@ -1,4 +1,4 @@
-/* ===== TARJETAS DE VOCABULARIO (Bloque 1 · Unidades 1–3) =====
+/* ===== TARJETAS DE VOCABULARIO (Unidades 1–5) =====
    Cada tarjeta: w = palabra o expresión · d = definición · ex = ejemplo.
    Para añadir una unidad nueva, copia un bloque { unit: …, cards: [ … ] } y cambia el número.
    El repaso automático (cuándo vuelve a salir cada palabra) lo calcula la app. */
@@ -55,5 +55,41 @@ const WORDS = [
   { w: "show someone around", d: "take a visitor to see the different parts of a place", ex: "Welcome to Verdeo! Let me show you around." },
   { w: "plant-based", d: "made from plants, without meat or other animal products", ex: "We make plant-based snack bars and crackers." },
   { w: "launch", d: "the moment a company starts selling a new product or enters a new market", ex: "Our next step is a launch in South Korea." }
+ ]} ,
+ { unit: 4, cards: [
+  { w: "agenda", d: "a list of the points to discuss in a meeting", ex: "Please send the agenda the day before the meeting." },
+  { w: "chair a meeting", d: "lead a meeting and control the discussion", ex: "Marina is chairing the meeting on Tuesday." },
+  { w: "take the minutes", d: "write the official notes of what is said and decided in a meeting", ex: "Rafael took the minutes – they're in the shared folder." },
+  { w: "reach an agreement", d: "finally agree on something after a discussion", ex: "After an hour, we reached an agreement on the budget." },
+  { w: "raise an issue", d: "start talking about a problem so people can discuss it", ex: "I'd like to raise an issue about the delivery dates." },
+  { w: "run over time", d: "continue for longer than planned", ex: "Our meeting ran over time again." },
+  { w: "set a deadline", d: "decide the date when something must be finished", ex: "Let's set a deadline for the proposal: Friday at noon." },
+  { w: "stick to the agenda", d: "only talk about the points on the agenda", ex: "Next time, let's stick to the agenda!" },
+  { w: "action points", d: "the tasks that people agree to do after a meeting", ex: "Please read your action points before Friday." },
+  { w: "postpone", d: "move an event to a later time", ex: "Marina wants to postpone the decision until next week." },
+  { w: "AOB (any other business)", d: "the last point of an agenda, for topics that are not on the list", ex: "Is there any other business before we finish?" },
+  { w: "decline", d: "say no to an invitation", ex: "If there's no agenda, you can decline the invitation." },
+  { w: "stand-up meeting", d: "a very short meeting where everyone stands, often at the start of the day", ex: "Our stand-up meeting takes only fifteen minutes." },
+  { w: "Can I just come in here?", d: "a polite way to interrupt someone in a meeting", ex: "Sorry, can I just come in here? I have some new figures." },
+  { w: "I see what you mean, but …", d: "a polite way to disagree after showing you understand", ex: "I see what you mean, but we need to stand out on the shelf." },
+  { w: "to sum up", d: "words you use to give a short summary at the end", ex: "So, to sum up: two designs, one online test, then we decide." }
+ ]},
+ { unit: 5, cards: [
+  { w: "bring forward", d: "move a meeting or event to an earlier time", ex: "Can we bring the call forward to 1 p.m.?" },
+  { w: "put back", d: "move a meeting or event to a later time", ex: "The meeting was on Monday, but they've put it back to Thursday." },
+  { w: "call off", d: "cancel an event that was planned", ex: "There's no meeting this week – they've called it off." },
+  { w: "fit someone in", d: "find time to see someone when you are very busy", ex: "Marina is very busy, but she can fit you in at 4." },
+  { w: "put someone through", d: "connect a caller to another person on the phone", ex: "Could you put me through to Tom Clarke, please?" },
+  { w: "hold on", d: "wait for a short time on the phone", ex: "Hold on, please. I'll see if he's free." },
+  { w: "call someone back", d: "phone someone again, or phone someone who called you", ex: "He's in a meeting. Can he call you back?" },
+  { w: "break up", d: "when a voice on a call is not clear because the connection is bad", ex: "Sorry, you're breaking up. Can you hear me?" },
+  { w: "freeze", d: "when the picture on a screen stops moving", ex: "My screen has frozen – I'll call you back." },
+  { w: "background noise", d: "sounds around you that make it hard to hear on a call", ex: "There's a lot of background noise here. Let me go outside." },
+  { w: "switch off your camera", d: "turn your camera off during a video call", ex: "The connection is slow, so I'll switch off my camera." },
+  { w: "time difference", d: "the difference in hours between two places in the world", ex: "Don't forget the time difference when you call Seoul." },
+  { w: "leave a message", d: "record a message or ask someone to pass on information", ex: "He isn't here. Would you like to leave a message?" },
+  { w: "Would Monday work for you?", d: "a polite way to suggest a new day or time", ex: "I'm afraid I can't make Thursday. Would Monday work for you instead?" },
+  { w: "Could you spell that, please?", d: "a polite way to ask someone to say a word letter by letter", ex: "Visser? Could you spell that, please?" },
+  { w: "recorded", d: "filmed or saved so that people can watch or listen later", ex: "The call is recorded, so you can watch it later." }
  ]}
 ];
