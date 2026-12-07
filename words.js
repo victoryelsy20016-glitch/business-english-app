@@ -19,7 +19,16 @@ const WORDS = [
   { w: "contract", d: "a formal business agreement", ex: "We signed a two-year contract with a hospital group." },
   { w: "keep in touch", d: "continue to contact someone after you meet", ex: "It was great to meet you. Let's keep in touch." },
   { w: "What brings you here?", d: "a friendly question to ask why someone is at an event", ex: "So, what brings you here? Are you speaking today?" },
-  { w: "It's been a pleasure meeting you.", d: "a polite way to end a first conversation", ex: "Oh, the next session is starting. It's been a pleasure meeting you." }
+  { w: "It's been a pleasure meeting you.", d: "a polite way to end a first conversation", ex: "Oh, the next session is starting. It's been a pleasure meeting you." },
+  { w: "recruit", d: "find and hire new people for a company", ex: "Hana helps tech companies in Seoul to recruit people from abroad." },
+  { w: "start-up", d: "a new, small company, often in technology", ex: "Leo works for a food-tech start-up in São Paulo." },
+  { w: "summit", d: "a big conference where important people meet", ex: "Leo met Hana and Tom at a tech summit." },
+  { w: "session", d: "one talk or workshop at a conference", ex: "Sorry, I have to go – the next session is starting." },
+  { w: "business card", d: "a small card with your name, job and contact details", ex: "Have you got a business card? I'll email you next week." },
+  { w: "Do you mind if I join you?", d: "a polite way to ask if you can sit with someone", ex: "Hi, do you mind if I join you? I don't know anyone here yet." },
+  { w: "I don't think we've met.", d: "a friendly way to start talking to someone new", ex: "Excuse me, I don't think we've met. I'm Sofía." },
+  { w: "That must be challenging.", d: "a way to show interest in what someone does", ex: "You recruit people from ten countries? That must be challenging." },
+  { w: "How long have you been with them?", d: "a question about how long someone has worked for a company", ex: "You work for a shipping company? How long have you been with them?" }
  ]},
  { unit: 2, cards: [
   { w: "attach", d: "add a file to an email or message", ex: "I've attached the new price list." },
@@ -36,7 +45,17 @@ const WORDS = [
   { w: "Would you mind …?", d: "a polite way to ask someone to do something", ex: "Would you mind sending me the link?" },
   { w: "I was wondering if …", d: "a very polite way to start a request", ex: "I was wondering if you could send me a short job description." },
   { w: "Can I get back to you on that?", d: "a polite way to say you need time before you answer", ex: "Good question. Can I get back to you on that?" },
-  { w: "be on mute", d: "have your microphone switched off in a video call", ex: "Sorry, Leo, you're on mute – we can't hear you." }
+  { w: "be on mute", d: "have your microphone switched off in a video call", ex: "Sorry, Leo, you're on mute – we can't hear you." },
+  { w: "quote", d: "a document that says how much a job or service will cost", ex: "Our sales team would like to send you a quote for shipping to Busan." },
+  { w: "shipment", d: "goods that are sent together, often by sea or air", ex: "We're preparing a quote for your shipment to Busan." },
+  { w: "container", d: "a very large metal box for moving goods by ship, train or truck", ex: "We need two containers for the first order." },
+  { w: "goods", d: "products that are made to be sold", ex: "Do you know when the goods will be ready?" },
+  { w: "job description", d: "a document that lists the main tasks of a job", ex: "Could you send me a short job description for the assistant?" },
+  { w: "reach someone", d: "contact someone by phone or email", ex: "You can reach me on my mobile until six." },
+  { w: "interrupt", d: "stop someone while they are speaking", ex: "Sorry to interrupt, but the client is on the phone." },
+  { w: "Could you let me know …?", d: "a polite way to ask for information", ex: "Could you let me know how many containers you need?" },
+  { w: "I'll put it in the chat.", d: "say you will write something in the online meeting chat", ex: "The link? Sure, I'll put it in the chat now." },
+  { w: "No worries.", d: "an informal way to say 'it's not a problem'", ex: "Sorry I didn't reply. – No worries." }
  ]},
  { unit: 3, cards: [
   { w: "be founded", d: "be started as a new company or organisation", ex: "Verdeo Snacks was founded in 2018." },
@@ -54,8 +73,17 @@ const WORDS = [
   { w: "induction", d: "a short programme that introduces new staff to a company", ex: "Your induction day starts at 8:30 at reception." },
   { w: "show someone around", d: "take a visitor to see the different parts of a place", ex: "Welcome to Verdeo! Let me show you around." },
   { w: "plant-based", d: "made from plants, without meat or other animal products", ex: "We make plant-based snack bars and crackers." },
-  { w: "launch", d: "the moment a company starts selling a new product or enters a new market", ex: "Our next step is a launch in South Korea." }
- ]} ,
+  { w: "launch", d: "the moment a company starts selling a new product or enters a new market", ex: "Our next step is a launch in South Korea." },
+  { w: "production line", d: "a line of machines and workers that make a product step by step", ex: "We're testing a new production line for protein bars." },
+  { w: "invoice", d: "a document that asks a customer to pay for goods or services", ex: "Rafael prepares invoices and pays our suppliers." },
+  { w: "supplier", d: "a company that sells goods or materials to another company", ex: "We pay our suppliers at the end of every month." },
+  { w: "budget", d: "the amount of money you can spend on something", ex: "This month I'm helping with the budget for the Asia launch." },
+  { w: "recruitment", d: "the process of finding and hiring new staff", ex: "As HR manager, Helena is responsible for recruitment and training." },
+  { w: "warehouse", d: "a large building where goods are stored", ex: "Finally, the warehouse – this is where Diego works." },
+  { w: "packaging", d: "the box, paper or plastic that a product is sold in", ex: "The marketing team is designing the new packaging for Korea." },
+  { w: "flavour", d: "the taste of a food", ex: "All our new flavours are tested in the lab first." },
+  { w: "company culture", d: "the values and way of working that people share in a company", ex: "Candidates in Seoul always ask about the company culture." }
+ ]},
  { unit: 4, cards: [
   { w: "agenda", d: "a list of the points to discuss in a meeting", ex: "Please send the agenda the day before the meeting." },
   { w: "chair a meeting", d: "lead a meeting and control the discussion", ex: "Marina is chairing the meeting on Tuesday." },
@@ -72,7 +100,16 @@ const WORDS = [
   { w: "stand-up meeting", d: "a very short meeting where everyone stands, often at the start of the day", ex: "Our stand-up meeting takes only fifteen minutes." },
   { w: "Can I just come in here?", d: "a polite way to interrupt someone in a meeting", ex: "Sorry, can I just come in here? I have some new figures." },
   { w: "I see what you mean, but …", d: "a polite way to disagree after showing you understand", ex: "I see what you mean, but we need to stand out on the shelf." },
-  { w: "to sum up", d: "words you use to give a short summary at the end", ex: "So, to sum up: two designs, one online test, then we decide." }
+  { w: "to sum up", d: "words you use to give a short summary at the end", ex: "So, to sum up: two designs, one online test, then we decide." },
+  { w: "hybrid meeting", d: "a meeting with some people in the room and some online", ex: "In hybrid meetings, the people at home often can't hear well." },
+  { w: "department head", d: "the manager of a department", ex: "Rafael organises the budget review with all the department heads." },
+  { w: "shortlist", d: "a short list of the best candidates, chosen from many", ex: "We've got a shortlist of three candidates for the job." },
+  { w: "stand out", d: "be easy to see or notice because it is different", ex: "We need packaging that stands out on the shelf." },
+  { w: "rush", d: "do something too quickly, without enough planning", ex: "I don't think we should rush. Let's start in Seoul." },
+  { w: "Let's get started.", d: "a way to begin a meeting", ex: "Good morning, everyone. Let's get started – we've got a lot to cover." },
+  { w: "Sorry to interrupt, but …", d: "a polite way to stop someone and give your view", ex: "Sorry to interrupt, but that's a lot of money." },
+  { w: "Could I just finish?", d: "a polite way to continue when someone interrupts you", ex: "Could I just finish? Green shows the bars are plant-based." },
+  { w: "Why don't we …?", d: "a way to make a suggestion", ex: "Why don't we test two designs with Korean customers?" }
  ]},
  { unit: 5, cards: [
   { w: "bring forward", d: "move a meeting or event to an earlier time", ex: "Can we bring the call forward to 1 p.m.?" },
@@ -90,9 +127,17 @@ const WORDS = [
   { w: "leave a message", d: "record a message or ask someone to pass on information", ex: "He isn't here. Would you like to leave a message?" },
   { w: "Would Monday work for you?", d: "a polite way to suggest a new day or time", ex: "I'm afraid I can't make Thursday. Would Monday work for you instead?" },
   { w: "Could you spell that, please?", d: "a polite way to ask someone to say a word letter by letter", ex: "Visser? Could you spell that, please?" },
-  { w: "recorded", d: "filmed or saved so that people can watch or listen later", ex: "The call is recorded, so you can watch it later." }
- ]}
- ,
+  { w: "recorded", d: "filmed or saved so that people can watch or listen later", ex: "The call is recorded, so you can watch it later." },
+  { w: "Is this a good time?", d: "a polite question at the start of a call", ex: "Hi Tom! Is this a good time to talk?" },
+  { w: "take a message", d: "write down information for someone who is not there", ex: "I'm afraid he's in a meeting. Can I take a message?" },
+  { w: "can't make (a day or time)", d: "be unable to come to a meeting at that time", ex: "I'm really sorry, but I can't make Thursday." },
+  { w: "You've reached …", d: "the start of a voicemail greeting", ex: "You've reached Leo Martins at Verdeo Snacks. Please leave a message." },
+  { w: "Sorry, did you say …?", d: "a way to check a number, date or name", ex: "Sorry, did you say oh one six two?" },
+  { w: "I'm afraid he's in a meeting.", d: "a polite way to say someone can't answer the phone now", ex: "I'm afraid he's in a meeting. Can I help you?" },
+  { w: "in person", d: "face to face, not by phone or online", ex: "We could meet the candidates in person, in Busan." },
+  { w: "noisy", d: "with a lot of loud sound", ex: "Sorry, it's really noisy here. Can I call you back?" },
+  { w: "my battery is dying", d: "my phone or laptop is about to stop because it has no power", ex: "I have to go – my battery is dying!" }
+ ]},
  { unit: 6, cards: [
   { w: "book a flight", d: "reserve a seat on a plane", ex: "I booked a flight to Busan for Friday night." },
   { w: "check in", d: "say you have arrived at a hotel or airport", ex: "You can check in online the night before." },
@@ -109,9 +154,17 @@ const WORDS = [
   { w: "set off", d: "start a journey", ex: "We need to set off early tomorrow." },
   { w: "booked up", d: "completely reserved, with no free places", ex: "Good venues get booked up months in advance." },
   { w: "You should try …", d: "a friendly way to recommend something", ex: "You should try the fish market while you're here." },
-  { w: "Is this your first time in …?", d: "a common question to start small talk", ex: "Is this your first time in Korea?" }
- ]}
- ,
+  { w: "Is this your first time in …?", d: "a common question to start small talk", ex: "Is this your first time in Korea?" },
+  { w: "trade fair", d: "a big event where companies show and sell their products", ex: "Leo met Yuna at a food trade fair in Busan." },
+  { w: "queue", d: "wait in a line of people", ex: "If you check in online, you don't have to queue at the airport." },
+  { w: "cancelled", d: "not happening any more", ex: "The worst thing is a cancelled flight." },
+  { w: "be on the road", d: "travel a lot for work", ex: "I organise conferences, so I'm always on the road." },
+  { w: "fill up", d: "become full", ex: "Hotels fill up fast during a big event." },
+  { w: "get in", d: "arrive, especially at a city or airport", ex: "I got in on Sunday night." },
+  { w: "baggage hall", d: "the place at an airport where you collect your suitcases", ex: "When I got to the baggage hall, my suitcase wasn't there." },
+  { w: "local speciality", d: "a food that a place is famous for", ex: "Pork soup is a Busan speciality." },
+  { w: "I'll definitely try it.", d: "a way to accept a recommendation", ex: "That sounds great. I'll definitely try it." }
+ ]},
  { unit: 7, cards: [
   { w: "make a complaint", d: "tell a company you are not happy", ex: "She made a complaint about the late delivery." },
   { w: "faulty", d: "not working correctly", ex: "They sent me a faulty printer." },
@@ -128,9 +181,17 @@ const WORDS = [
   { w: "I completely understand.", d: "showing the customer you know how they feel", ex: "I completely understand – that must be very frustrating." },
   { w: "What I can do is …", d: "a way to offer a solution", ex: "What I can do is send a new box today." },
   { w: "Thank you for your patience.", d: "a polite way to thank a customer who waited", ex: "Thank you for your patience, Ms Seo." },
-  { w: "It won't happen again.", d: "a promise after a mistake", ex: "We've changed the process, so it won't happen again." }
- ]}
- ,
+  { w: "It won't happen again.", d: "a promise after a mistake", ex: "We've changed the process, so it won't happen again." },
+  { w: "order number", d: "the number that identifies a customer's order", ex: "Could you give me your order number, please?" },
+  { w: "express delivery", d: "a very fast way of sending something", ex: "I'll send a new machine today, with free express delivery." },
+  { w: "be charged twice", d: "have to pay two times for the same thing by mistake", ex: "I've been charged twice for the same order." },
+  { w: "air freight", d: "goods sent by plane, or the cost of sending them", ex: "Who pays for the air freight?" },
+  { w: "swap", d: "exchange one thing for another, sometimes by mistake", ex: "The labels for the two containers were swapped." },
+  { w: "frustrating", d: "making you feel annoyed because something doesn't work", ex: "The software stopped working. It's very frustrating." },
+  { w: "I do apologise.", d: "a strong, formal way to say sorry", ex: "I do apologise – you're right. I'll refund you immediately." },
+  { w: "That must be very frustrating.", d: "a way to show you understand how a customer feels", ex: "Your whole team can't work? That must be very frustrating." },
+  { w: "Thank you for telling us.", d: "a way to thank a customer for reporting a problem", ex: "Thank you for telling us. We'll check the delivery." }
+ ]},
  { unit: 8, cards: [
   { w: "feature", d: "something a product has or does", ex: "The resealable pack is a useful feature." },
   { w: "benefit", d: "how a feature helps the customer", ex: "The benefit is that it stays fresh for longer." },
@@ -147,9 +208,17 @@ const WORDS = [
   { w: "slightly more expensive", d: "a little more expensive", ex: "It's slightly more expensive, but far better." },
   { w: "by far the best", d: "much better than all the others", ex: "It's by far the best-selling flavour." },
   { w: "Let me show you how it works.", d: "a way to start a demo", ex: "Let me show you how it works – it only takes a minute." },
-  { w: "What this means for you is …", d: "a way to turn a feature into a benefit", ex: "What this means for you is less waste in your stores." }
- ]}
- ,
+  { w: "What this means for you is …", d: "a way to turn a feature into a benefit", ex: "What this means for you is less waste in your stores." },
+  { w: "adjust", d: "change something a little so that it works better for you", ex: "You can adjust the height, the back and the arms." },
+  { w: "recyclable", d: "can be used again after it is processed", ex: "The packs are made of recyclable paper." },
+  { w: "no added sugar", d: "without extra sugar put in during production", ex: "It has ten grams of protein and no added sugar." },
+  { w: "distraction", d: "something that stops you concentrating", ex: "You can work on a plane without any distractions." },
+  { w: "category manager", d: "a manager who chooses the products a store sells in one area", ex: "Mr Park is Hanbit's category manager for snacks." },
+  { w: "just as good as …", d: "equally good", ex: "Our bar is cheaper, but it's just as good as the imported brands." },
+  { w: "not as … as", d: "less than (in a comparison)", ex: "These headphones aren't as cheap as the basic ones." },
+  { w: "the best value on the market", d: "the product that gives you most for your money", ex: "Our storage plan is the best value on the market." },
+  { w: "You won't regret it.", d: "a way to say a decision will be good", ex: "Thank you for the chance. You won't regret it." }
+ ]},
  { unit: 9, cards: [
   { w: "campaign", d: "planned activities to sell or promote something", ex: "Our summer campaign starts in June." },
   { w: "target market", d: "the people you want to sell to", ex: "Our target market is young office workers." },
@@ -166,9 +235,17 @@ const WORDS = [
   { w: "sell out", d: "be completely sold", ex: "The bars sold out in eleven stores." },
   { w: "exceed expectations", d: "be better than people hoped", ex: "The results exceeded our expectations." },
   { w: "The figures show that …", d: "a way to introduce results", ex: "The figures show that sales rose by 65%." },
-  { w: "Imagine if …", d: "a way to start a pitch", ex: "Imagine if every office had healthy snacks." }
- ]}
- ,
+  { w: "Imagine if …", d: "a way to start a pitch", ex: "Imagine if every office had healthy snacks." },
+  { w: "convenience store", d: "a small shop that is open long hours and sells food and drinks", ex: "GoMart has four thousand convenience stores." },
+  { w: "stock", d: "the products a company or shop has ready to sell", ex: "The bars sold out, so we need more stock – fast." },
+  { w: "discount", d: "a reduction in the normal price", ex: "I'll buy it again if there's a discount." },
+  { w: "survey", d: "a set of questions you ask many people", ex: "Ji-woo did a survey of fifty customers in the test stores." },
+  { w: "follower", d: "a person who follows someone on social media", ex: "Minji has more than a million followers." },
+  { w: "post", d: "put a video, photo or text online", ex: "Three videos were posted in four weeks." },
+  { w: "go up by", d: "increase by a certain amount", ex: "Sales went up by 65% in the first month." },
+  { w: "tell a story", d: "describe events in an interesting way", ex: "She asked me to tell her our story – not the product." },
+  { w: "We'd be delighted.", d: "a very polite way to accept an invitation", ex: "Can you come on Wednesday? – We'd be delighted." }
+ ]},
  { unit: 10, cards: [
   { w: "negotiate", d: "discuss something to reach an agreement", ex: "We're negotiating a new contract with GoMart." },
   { w: "terms", d: "the conditions of an agreement", ex: "Let's go through the terms of the contract." },
@@ -185,9 +262,17 @@ const WORDS = [
   { w: "win-win", d: "good for both sides", ex: "We want a win-win deal." },
   { w: "seal the deal", d: "finally agree and complete a deal", ex: "We sealed the deal with a handshake." },
   { w: "What if we …?", d: "a way to make a new proposal", ex: "What if we shared the risk?" },
-  { w: "That's our final offer.", d: "a way to say you won't go further", ex: "1,350 won. That's our final offer." }
- ]}
- ,
+  { w: "That's our final offer.", d: "a way to say you won't go further", ex: "1,350 won. That's our final offer." },
+  { w: "alternative", d: "another possible choice if there is no agreement", ex: "Our alternative is to stay with Hanbit." },
+  { w: "push on price", d: "try hard to get a lower price", ex: "What can we offer if they push on price?" },
+  { w: "share the risk", d: "agree that both sides pay if something goes wrong", ex: "What if we shared the risk?" },
+  { w: "unsold stock", d: "products that nobody has bought", ex: "We'll take back the unsold stock at no cost to you." },
+  { w: "as long as", d: "only if", ex: "1,350 might be possible, as long as you sign for twelve months." },
+  { w: "meet in the middle", d: "agree on something between two positions", ex: "You want 1,200, we want 1,500. Perhaps we could meet in the middle?" },
+  { w: "We were hoping for something a little lower.", d: "a polite way to say a price is too high", ex: "Thank you for the offer. We were hoping for something a little lower." },
+  { w: "That might be a bit difficult for us.", d: "a polite way to say no", ex: "Exclusivity in all stores? That might be a bit difficult for us." },
+  { w: "I think we have a deal.", d: "a way to say you agree and the negotiation is finished", ex: "1,350 and one thousand stores? Then I think we have a deal." }
+ ]},
  { unit: 11, cards: [
   { w: "rise / increase", d: "go up", ex: "Sales rose by 20% in March." },
   { w: "fall / decrease", d: "go down", ex: "Costs fell slightly in the second quarter." },
@@ -204,9 +289,17 @@ const WORDS = [
   { w: "Let's move on to …", d: "a signpost to start a new part", ex: "Let's move on to our partners." },
   { w: "As you can see, …", d: "a way to point to a graph or slide", ex: "As you can see, sales doubled in May." },
   { w: "To sum up, …", d: "a way to start your conclusion", ex: "To sum up: strong sales and a clear plan." },
-  { w: "That's a good question.", d: "a way to welcome a question and gain time", ex: "That's a good question. Let me show you the figures." }
- ]}
- ,
+  { w: "That's a good question.", d: "a way to welcome a question and gain time", ex: "That's a good question. Let me show you the figures." },
+  { w: "share your screen", d: "let others in a video call see what is on your screen", ex: "Let me share my screen. Can everyone see the first slide?" },
+  { w: "audience", d: "the people who watch or listen to a presentation", ex: "Look at your audience, not at your slides." },
+  { w: "sharply", d: "suddenly and by a large amount", ex: "Costs fell sharply in the third quarter." },
+  { w: "stand at", d: "be at a particular level or number", ex: "Our market share stood at 2% last year." },
+  { w: "repeat customer", d: "a customer who buys again", ex: "40% of our buyers are repeat customers." },
+  { w: "profitable", d: "making money", ex: "70,000 bars a month is still profitable." },
+  { w: "I've divided my presentation into …", d: "a signpost that explains the structure of a talk", ex: "I've divided my presentation into three parts." },
+  { w: "Please feel free to ask questions.", d: "a way to invite questions from the audience", ex: "Please feel free to ask questions at the end." },
+  { w: "That brings me to …", d: "a signpost to move to the next point", ex: "That brings me to my third point: what's next." }
+ ]},
  { unit: 12, cards: [
   { w: "leadership style", d: "the way a person leads a team", ex: "Her leadership style is calm and supportive." },
   { w: "delegate", d: "give part of your work to someone else", ex: "A good manager knows how to delegate." },
@@ -223,6 +316,15 @@ const WORDS = [
   { w: "take on a challenge", d: "accept a difficult new task", ex: "I'm ready to take on a new challenge." },
   { w: "One thing you could improve is …", d: "a polite way to give critical feedback", ex: "One thing you could improve is asking for help earlier." },
   { w: "Where do you see yourself in five years?", d: "a common job interview question", ex: "So, where do you see yourself in five years?" },
-  { w: "I've been working as …", d: "a way to describe your current experience", ex: "I've been working as a marketing assistant for two years." }
+  { w: "I've been working as …", d: "a way to describe your current experience", ex: "I've been working as a marketing assistant for two years." },
+  { w: "encourage", d: "give someone confidence to do something", ex: "She encouraged me to apply for a job abroad." },
+  { w: "trust", d: "believe that someone is honest and can do a job well", ex: "My best boss made me feel trusted." },
+  { w: "apply for a job", d: "formally ask to be considered for a job", ex: "Ji-woo applied for the Marketing Manager job in Japan." },
+  { w: "cover letter", d: "a letter you send with your CV to explain why you want a job", ex: "Keep your cover letter short – one page is enough." },
+  { w: "STAR method", d: "a way to answer interview questions: Situation, Task, Action, Result", ex: "Ji-woo used the STAR method to describe the wrong delivery." },
+  { w: "let someone down", d: "disappoint someone who trusted you", ex: "Thank you for the job! I won't let you down." },
+  { w: "work non-stop", d: "work all the time without a break", ex: "We've been working non-stop since the GoMart deal." },
+  { w: "I'd love to …", d: "a polite, enthusiastic way to say what you want to do", ex: "I'd love to manage a campaign on my own." },
+  { w: "I'm very interested in this position.", d: "a way to show interest in a job in an interview or letter", ex: "I'm very interested in this position because I love working with people." }
  ]}
 ];
