@@ -11,7 +11,10 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>/* if this browser cannot run the app, show why instead of a blank screen */
-window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.push((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0));var b=document.getElementById('bootErr');if(!b){b=document.createElement('div');b.id='bootErr';b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff3f0;color:#7a1d10;border:2px solid #d9442a;border-radius:12px;padding:12px 14px;font:14px/1.4 -apple-system,sans-serif;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b);}b.textContent='The app could not start on this device. Please send a screenshot of this message.\n\n'+navigator.userAgent+'\n\n'+window.__errs.join('\n');}catch(x){}});</script>
+window.__errs=[];function __rep(m){try{window.__errs.push(m);var b=document.getElementById('bootErr');if(!b){b=document.createElement('div');b.id='bootErr';b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff3f0;color:#7a1d10;border:2px solid #d9442a;border-radius:12px;padding:12px 14px;font:14px/1.4 -apple-system,sans-serif;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b);}b.textContent='The app could not start on this device. Please send a screenshot of this message.\n\n'+navigator.userAgent+'\n\n'+window.__errs.join('\n');}catch(x){}}
+window.addEventListener('error',function(e){__rep((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0));});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;__rep('Promise: '+(r&&(r.stack||r.message)||r));});
+setTimeout(function(){var it=document.getElementById('intro');if(it&&/(^| )pre( |$)/.test(it.className)){it.className='';__rep('Start-up stopped at the logo screen');}},9000);</script>
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: calm, professional textbook companion
@@ -2268,7 +2271,9 @@ function playIntro(){   // the logo picks up exactly where the phone's own launc
   const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 3800); };
   if (img.complete && img.naturalWidth){ if (it.classList.contains('pre') || !it.classList.contains('on')) go(); else { it.classList.remove('on'); go(); } return; }
   it.classList.remove('on'); it.classList.add('pre');
-  (img.decode ? img.decode() : new Promise(r => img.onload = r)).catch(() => {}).then(go);
+  let started = false; const once = () => { if (!started){ started = true; go(); } };
+  (img.decode ? img.decode() : new Promise(r => img.onload = r)).catch(() => {}).then(once);
+  setTimeout(once, 1200);   // older Safari can leave decode() waiting for ever: never wait more than a moment
 }
 
 (function splash(){
