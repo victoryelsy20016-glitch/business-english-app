@@ -26,6 +26,7 @@ setTimeout(function(){var it=document.getElementById('intro');if(it&&/(^| )pre( 
 :root[data-theme=dark]{color-scheme:dark;--bg:#10151c;--card:#18202b;--ink:#eef2f6;--muted:#9aa8b8;--line:#2a3442;--soft:#1f2a38}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overscroll-behavior-y:none}
+body.inunit{overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 12px;display:flex;align-items:center;gap:12px}
@@ -206,7 +207,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .side .tb.play{background:var(--accent);color:#13223a;margin-bottom:4px}
 .side.min .tb:not(.tog){display:none}
 .side .tog svg{transition:transform .2s}.side.min .tog svg{transform:rotate(180deg)}
-.pop{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 124px);z-index:8;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:8px;display:none;max-height:60vh;overflow:auto}
+.pop{position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top) + 124px);z-index:8;max-width:420px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:8px;display:none;max-height:60vh;max-height:60dvh;overflow:auto}
 .pop{display:block !important;visibility:hidden;pointer-events:none;clip-path:inset(0 0 100% 0 round 14px);transform:translateY(-14px);
   transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1),visibility 0s linear .5s}
 .pop{touch-action:pan-y;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
@@ -236,7 +237,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 @keyframes pulse{50%{box-shadow:0 0 0 calc(8px / var(--s,1)) rgba(30,168,152,.25)}}
 .exsheet{position:fixed;inset:0;z-index:45;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
 .exsheet.on{display:flex}
-.exin{overscroll-behavior:contain;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:86vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));position:relative}
+.exin{overscroll-behavior:contain;background:var(--card);color:var(--ink);width:100%;max-width:640px;max-height:86vh;max-height:86dvh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 18px calc(24px + env(safe-area-inset-bottom));position:relative}
 .exin #exClose{position:absolute;right:8px;top:8px;color:var(--ink)}
 .exin h3{margin:6px 92px 6px 0;font-size:19px}
 .exnote{color:var(--muted);font-size:14.5px;margin:0 0 14px}
@@ -286,7 +287,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wbody b{font-size:15px;line-height:1.25;color:var(--brand)}
 :root[data-theme=dark] .wbody b{color:#cfe0f5}
 .wcard.tap{text-decoration:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s ease, box-shadow .12s ease}
-.wcard.tap:hover{box-shadow:0 6px 18px rgba(19,34,58,.14)}
+@media (hover:hover) and (pointer:fine){.wcard.tap:hover{box-shadow:0 6px 18px rgba(19,34,58,.14)}}
 .wcard.tap:active{transform:scale(.97);box-shadow:0 2px 8px rgba(19,34,58,.18)}
 .wcard.tap:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wcard.soon{opacity:.7}
@@ -346,7 +347,7 @@ body.fs #zoomOut{bottom:calc(76px + env(safe-area-inset-bottom)) !important}
 .top .iconbtn{width:40px;min-width:40px}
 .setsheet{position:fixed;inset:0;z-index:45;background:rgba(10,18,30,.45);display:none;align-items:flex-end;justify-content:center}
 .setsheet.on{display:flex;overscroll-behavior:contain}
-.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.setin{background:var(--card);color:var(--ink);width:100%;max-width:640px;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));max-height:85vh;max-height:85dvh;overflow:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .setin .sethd,.setin .setnote,.setin .setrow{transform-origin:50% 50%;padding-left:8px;padding-right:8px;margin-left:-8px;margin-right:-8px;transform:translateZ(0);transition:transform .28s cubic-bezier(.22,1,.36,1),background-color .2s ease;border-radius:12px}
 .setin .hov{background:var(--soft);border-top-color:transparent}
 .setin.waving .hov{transform:translateZ(0) scale(1.04)}
@@ -391,7 +392,7 @@ body.fs #zoomOut{bottom:calc(76px + env(safe-area-inset-bottom)) !important}
 @keyframes libup{from{clip-path:inset(0 0 0 0 round 18px)}to{clip-path:inset(0 0 100% 0 round 18px);transform:translateY(-14px)}}
 .libh{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:2px 6px 8px}
 .libitem{width:100%;display:flex;align-items:center;gap:14px;border:none;background:none;color:inherit;font:inherit;text-align:left;padding:10px 8px;border-radius:12px;cursor:pointer}
-.libitem:hover{background:var(--bg)}
+@media (hover:hover) and (pointer:fine){.libitem:hover{background:var(--bg)}}
 .libitem.on{background:var(--bg)}
 .bkc.big{width:46px;height:64px;transform:perspective(240px) rotateY(-10deg)}
 .lt{flex:1;min-width:0}.lt b{display:block;font-size:15px}.lt small{display:block;color:var(--muted);font-size:13.5px}
@@ -640,7 +641,6 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   /* navigation moves up into the header */
   .tabs{top:0;bottom:auto;left:50%;right:auto;transform:translateX(-50%);background:none;border:none;padding:calc(env(safe-area-inset-top) + 8px) 0 0;height:calc(env(safe-area-inset-top) + 64px);z-index:6}
   .tabs a{flex:none;width:86px;min-height:0;padding:6px 0 4px;border-radius:12px;color:rgba(255,255,255,.62);font-size:12px}
-  .tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
   .tabs a.on,:root[data-theme=dark] .tabs a.on{color:#fff;background:rgba(255,255,255,.13)}
   .mini{bottom:16px}
   .tfab{bottom:24px;right:24px}
@@ -655,8 +655,11 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   .vbar{padding:6px max(8px,calc(50% - 420px))}
   /* exercises & settings open as a centred window instead of a bottom sheet */
   .exsheet,.setsheet{align-items:center}
-  .exin,.setin{border-radius:18px;max-height:88vh;padding-bottom:24px}
+  .exin,.setin{border-radius:18px;max-height:88vh;max-height:88dvh;padding-bottom:24px}
   .toast{bottom:40px}
+}
+@media (min-width:900px) and (orientation:landscape) and (hover:hover) and (pointer:fine){
+  .tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}
 }
 
 /* ===== Units menu: drops down from the tool bar, with a soft sound ===== */
@@ -670,7 +673,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .uback{position:fixed;left:0;right:0;bottom:0;top:var(--menuTop,170px);z-index:30;background:rgba(10,18,30,.30);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .7s ease}
 .uback.on{opacity:1;pointer-events:auto}
 .uback{transition-duration:.5s}
-.umenu{position:fixed;left:0;right:0;top:var(--menuTop,170px);z-index:31;max-height:calc(100dvh - var(--menuTop,170px) - 86px);overflow:auto;overscroll-behavior:contain;
+.umenu{position:fixed;left:0;right:0;top:var(--menuTop,170px);z-index:31;max-height:calc(100vh - var(--menuTop,170px) - 86px);max-height:calc(100dvh - var(--menuTop,170px) - 86px);overflow:auto;overscroll-behavior:contain;
   background:var(--card);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid var(--line);border-radius:0 0 24px 24px;box-shadow:0 22px 44px rgba(10,18,30,.24);
   clip-path:inset(0 0 100% 0 round 0 0 24px 24px);transform:translateY(-14px);pointer-events:none;visibility:hidden;
   transition:clip-path .5s cubic-bezier(.45,.05,.25,1),transform .5s cubic-bezier(.45,.05,.25,1),visibility 0s linear .5s}
@@ -2703,26 +2706,40 @@ setTimeout(remSync, 4000);
 function setFS(on){
   document.body.classList.toggle('fs', on);
   $('fsBtn').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen');
-  const de = document.documentElement;
+  const de = document.documentElement, P = x => { try { x && x.catch && x.catch(() => {}); } catch {} };
   try {
-    if (on && !document.fullscreenElement && de.requestFullscreen) de.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-    if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    if (on && !fsEl()){
+      if (de.requestFullscreen) P(de.requestFullscreen({ navigationUI: 'hide' }));
+      else if (de.webkitRequestFullscreen) de.webkitRequestFullscreen();          // Safari on iPad (iPadOS 12–16.3)
+    }
+    if (!on && fsEl()){
+      if (document.exitFullscreen) P(document.exitFullscreen());
+      else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }
   } catch {}
   requestAnimationFrame(() => { if ($('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } placeBars(); });
+  setTimeout(() => { if ($('pagewrap') && $('v-unit').classList.contains('on')) fit(); }, 400);   // Safari resizes a moment later
 }
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('fs')) setFS(false); });
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { if (!fsEl() && document.body.classList.contains('fs')) setFS(false); }));
+/* reading: dragging on the page never makes the whole screen bounce (Safari before 16 ignores overscroll-behavior) */
+document.addEventListener('touchmove', e => {
+  if (!document.body.classList.contains('inunit') || e.touches.length === 0) return;
+  if (e.target.closest && e.target.closest('#stage, .vbar, .fsnav')) e.preventDefault();
+}, { passive: false });
 document.addEventListener('click', e => {
   if (e.target.closest('#fsBtn')) setFS(!document.body.classList.contains('fs'));
   else if (e.target.closest('#fsPrev')) turn(-1);
   else if (e.target.closest('#fsNext')) turn(1);
 });
 addEventListener('hashchange', () => { if (!/^#unit-/.test(location.hash) && document.body.classList.contains('fs')) setFS(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fs') && !document.fullscreenElement) setFS(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fs') && !fsEl()) setFS(false); });
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
 if (current >= 0) load(current, false);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-  try { navigator.serviceWorker.register('sw.js').catch(()=>{});
+  try { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => {}); });
+    }).catch(()=>{});
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
     navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}
 }
@@ -2730,3 +2747,4 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 </script>
 </body>
 </html>
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement || null;
