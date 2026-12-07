@@ -100,23 +100,23 @@ def p126():
               + slide('hl3', 'Why? Flavours · Influencer · GoMart', 'three reasons') + slide('hl4', 'Next: Japan 2027', 'an Asia office in Seoul'))
     notes = '<div class="doc" style="margin-top:2mm"><div class="dh"><b>Speaker notes · slide 2</b></div><div class="db">As you can see, sales started slowly in December. After the influencer campaign they rose dramatically, and in May they peaked at 92,000. That\'s a rise of more than a thousand percent.</div></div>'
     card = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Online shop · this year<br>– orders: 2,000 (Jan) → 7,500 (now)<br>– why? new app, free delivery, summer campaign<br>– forecast: 10,000/month by Dec</div>'
-    left = [slides, notes, ex(16, 'Match each colour to its slide type.', 'i', 3, hs='u11a16', body=opts(['a title slide', 'c reason', 'b key number', 'd next step'])),
-            ex(17, 'Compare the slide and the speaker notes. What is on the slide? What is only in the notes?', 'p', 4)]
+    left = [slides, notes, ex(21, 'Match each colour to its slide type.', 'i', 3, hs='u11a16', body=opts(['a title slide', 'c reason', 'b key number', 'd next step'])),
+            ex(22, 'Compare the slide and the speaker notes. What is on the slide? What is only in the notes?', 'p', 4)]
     right = [box('ul', 'Useful phrases for notes', "<p><b>Start</b> Today I'd like to show you …<br><b>Graph</b> As you can see, … rose / fell / peaked …<br><b>Reasons</b> There are three reasons: … · This was because …<br><b>End</b> To sum up, … · So the next step is …</p>"),
              box('str', 'Strategy · Slides vs notes', '<p>Slides: one idea, a big number, under ten words. Notes: full sentences, signposts and the story behind the number. If you can read your slide in two seconds, it\'s a good slide.</p>'),
-             ex(18, 'Read the data card. Write three slides and short speaker notes for each.', 'i', 15, body=card + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(126, 'structuring a presentation', 'Writing', 'Slides and speaker notes', left, right, intro='Good slides are short. The story is in what you say – so write your speaker notes as carefully as your slides.')
+             ex(23, 'Read the data card. Write three slides and short speaker notes for each.', 'i', 15, body=card + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(127, 'structuring a presentation', 'Writing', 'Slides and speaker notes', left, right, intro='Good slides are short. The story is in what you say – so write your speaker notes as carefully as your slides.')
 
 def p127():
-    left = [ex(19, 'Look at the photo. Who is Leo presenting to? How do you think he feels?', 'p', 3),
-            ex(20, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='11.4', hs='u11a20', body=ticks(['Leo says he will talk about three things.', 'Sales peaked in December.', 'Shipping costs have fallen slightly.', 'Leo expects sales to fall in the summer.', 'Leo proposes an Asia office in Seoul.', 'Marina wants to talk to Rafael after the call.'])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='11.4', hs='u11a21', body=ol(['Sales rose by more than 1,000% in six months.', "Rafael's question is about the summer.", 'The summer forecast is 90,000 bars a month.', '40% of buyers are repeat customers.', 'No Japanese distributors have contacted Verdeo.']))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u11a22', body=ol([f'Can everyone see the first {B()}?', f"I'd like to tell you {B()} things today.", f'Then, after the influencer campaign, they rose {B()}.',
+    left = [ex(16, 'Look at the photo. What do you think Leo will ask the board for? How do you think he feels?', 'p', 3),
+            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='11.4', hs='u11a20', body=ticks(['Leo says he will talk about three things.', 'Sales peaked in December.', 'Shipping costs have fallen slightly.', 'Leo expects sales to fall in the summer.', 'Leo proposes an Asia office in Seoul.', 'Marina wants to talk to Rafael after the call.'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='11.4', hs='u11a21', body=ol(['Costs have risen faster than sales.', "Rafael's question is about the summer.", 'The summer forecast is 90,000 bars a month.', 'Leo presents in the morning, Seoul time.', 'No Japanese distributors have contacted Verdeo.']))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 166.', 'i', 4, hs='u11a22', body=ol([f'Can everyone see the first {B()}?', f"I'd like to tell you {B()} things today.", f'Then, after the influencer campaign, they rose {B()}.',
                 f"I'm {B()} to that.", f"That's a good {B()}.", f'Which {B()} me to my third point.'])),
-             ex(23, 'Discuss. Why was the presentation successful? Why do you think Marina wants to talk to Leo alone?', 'g', 5)]
-    return UN.connected(127, 11, 'The launch pitch', "It's June. The bars are now in 1,000 GoMart stores. Leo presents the first six months in Korea to Marina, Rafael and the board in São Paulo – online, from the Seoul office, late in the evening.",
+             ex(20, 'Discuss. Why was the presentation successful? Why do you think Marina wants to talk to Leo alone?', 'g', 5)]
+    return UN.connected(126, 11, 'The launch pitch', "It's June. The bars are now in 1,000 GoMart stores. Leo presents the first six months in Korea to Marina, Rafael and the board in São Paulo – online, from the Seoul office, late in the evening.",
         ('u11-connected', 'Leo presenting online from a Seoul office at night, graph on screen', 'Photorealistic photo, a Brazilian man in his early thirties (Leo) presenting confidently on a video call from a small Seoul office at night, laptop camera, a second screen with a rising sales graph, city lights through the window, a young Korean woman (Ji-woo) watching nervously from the back, 16:9'),
-        left, right, '<p>Episode 12: <i>One year later</i> – a lot has changed for Leo, Hana and Ji-woo. The final episode.</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p>Episode 12: <i>One year later</i> – a lot has changed for Leo, Hana and Ji-woo. The final episode.</p>')
 
 def p128():
     left = [ex(24, 'Prepare a three-minute presentation of the data on your card. Plan three parts, one graph, signposts and a conclusion.', 'g', 12, body=table(['Part', 'Key message', 'Signpost'], [['1', '', 'First, …'], ['2', '', "Let's move on to …"], ['3', '', 'To sum up, …']], 't mt'))]
@@ -141,4 +141,4 @@ def p129():
          'choose the right tense for results.', 'handle questions, including difficult ones.', 'present effectively online.'])
 
 PAGES = [(120, p120, 'Opener'), (121, p121, 'Opener'), (122, p122, 'Vocabulary'), (123, p123, 'Grammar'), (124, p124, 'Reading'),
-         (125, p125, 'Functional language & pronunciation'), (126, p126, 'Writing'), (127, p127, 'Connected · Ep. 11'), (128, p128, 'Real-world task'), (129, p129, 'In a nutshell')]
+         (125, p125, 'Functional language & pronunciation'), (126, p127, 'Connected · Ep. 11'), (127, p126, 'Writing'), (128, p128, 'Real-world task'), (129, p129, 'In a nutshell')]

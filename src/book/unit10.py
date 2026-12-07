@@ -4,14 +4,14 @@ UN = Unit(10, 'Negotiating', 110)
 
 def p110():
     card = card_doc('Negotiation plan · GoMart', 'Verdeo × GoMart contract', [
-        '<b>Our first offer</b> 1,500 won per bar', '<b>Our bottom line</b> 1,300 won', '<b>Our alternative</b> stay with Hanbit (sales growing)',
-        '<b>They will want</b> low price · exclusivity', '<b>We can offer</b> fast delivery · marketing budget'])
+        '<b>Our first offer</b> 1,500 won per bar', '<b>Our cost</b> about 1,100 won per bar', '<b>Our bottom line</b> ?', '<b>Our alternative</b> ?',
+        '<b>They will want</b> ?', '<b>We can offer</b> ?'])
     return UN.opener1(110, ['preparing a negotiation', 'making proposals', 'bargaining and conceding', 'dealing with conflict', 'closing a deal'],
         'Negotiating', "Let's make<br>a deal",
         ('u10-hero', 'Two teams negotiating across a table in a Seoul office', 'Photorealistic editorial photo, business negotiation in a modern Seoul office tower, two small teams facing each other across a long table with documents and laptops, a calm Korean woman in her fifties in a dark suit on one side, a Brazilian man and colleague on the other, city skyline through the window, serious but friendly mood, 3:2', 'center 40%'),
         card, [
         ex(1, 'Look at the photo. Who do you think is buying and who is selling? Who looks more confident?', 'p', 3, sub='a'),
-        ex(1, "Read Verdeo's negotiation plan. Then answer the questions.", 'i', 3, sub='b', hs='u10a1b', body=ol(["What is Verdeo's bottom line?", 'What is their first offer?', 'What will they do if there is no deal?', 'What will GoMart probably ask for?'])),
+        ex(1, "Read Verdeo's negotiation plan. Then answer the questions.", 'i', 3, sub='b', hs='u10a1b', body=ol(["What is Verdeo's first offer?", 'How much does one bar cost Verdeo?', 'What do you think their bottom line is?', 'What do you think GoMart will ask for?'])),
         ex(1, 'When did you last negotiate something? Did you get a good deal?', 'p', 4, sub='c')],
         card_style='left:19mm;top:63mm;width:80mm')
 
@@ -90,24 +90,24 @@ def p116():
         '<span class="hl3">If bars remain unsold after 90 days, Verdeo will take back the stock at the original price.</span>',
         '<span class="hl4">Our lawyers will send you the contract by Friday 6 March.</span>',
         '<span class="hl6">Could you please confirm that this summary is correct?<br>Kind regards,<br>Leo Martins</span>'])
-    note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Deal with Ms Rossi (Milan)<br>– €4.20 / unit<br>– 5,000 units/month, 18 months<br>– delivery every 2 weeks<br>– payment 45 days<br>– displays free if orders &gt; 5,000<br>– contract by Fri 14 March</div>'
-    left = [m, ex(16, 'Match each colour in the email to its content.', 'i', 3, hs='u10a16', body=opts(['a thanks', 'd next steps', 'b what we agreed', 'e request for confirmation', 'c conditions'])),
-            ex(17, 'Underline the condition in the email. How else could you say it with <i>as long as</i> or <i>provided that</i>?', 'p', 4)]
+    note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Deal with Ms Rossi (Milan)<br>– €4.20 / unit<br>– 5,000 units/month, 18 months<br>– delivery every 2 weeks<br>– payment 45 days<br>– displays free if orders &gt; 5,000<br>– contract by Fri 13 March</div>'
+    left = [m, ex(21, 'Match each colour in the email to its content.', 'i', 3, hs='u10a16', body=opts(['a thanks', 'd next steps', 'b what we agreed', 'e request for confirmation', 'c conditions'])),
+            ex(22, 'Underline the condition in the email. How else could you say it with <i>as long as</i> or <i>provided that</i>?', 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Opening</b> Thank you for a very productive meeting. · I am writing to confirm what we agreed.<br><b>Agreement</b> Price: … · Volume: … · Delivery: … · Payment: …<br><b>Conditions</b> If …, … will … · as long as … · provided that …<br><b>Next steps</b> Our team will send … by …<br><b>Confirmation</b> Could you please confirm that this summary is correct?</p>"),
              box('str', 'Strategy · Write it down the same day', '<p>Memories change fast after a negotiation. A clear summary on the same day avoids misunderstandings – especially when people come from different cultures or speak different first languages.</p>'),
-             ex(18, 'Read the notes. Write a deal summary email (120–150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(116, 'closing a deal', 'Writing', 'A deal summary', left, right, intro='After a negotiation, a short written summary makes the deal clear for everybody – and gives the other side a chance to correct mistakes.')
+             ex(23, 'Read the notes. Write a deal summary email (120–150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(117, 'closing a deal', 'Writing', 'A deal summary', left, right, intro='After a negotiation, a short written summary makes the deal clear for everybody – and gives the other side a chance to correct mistakes.')
 
 def p117():
-    left = [ex(19, 'Look at the photo. Who looks happy and who looks worried? What do you think will happen?', 'p', 3),
-            ex(20, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='10.4', hs='u10a20', body=ticks(['Verdeo offers exclusivity for twelve months.', 'Ms Han agrees to 4,000 stores by the till.', 'Rafael says 1,350 is the final offer.', 'Ms Han is worried about the risk.', 'Verdeo will take back unsold stock.', "They don't reach a deal."])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='10.4', hs='u10a21', body=ol(['The space by the till is cheap.', 'They agree on 1,000 stores.', 'The final price is 1,300 won.', 'Rafael was ready to walk away.', 'Leo asked a question before making a new offer.']))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u10a22', body=ol([f'If the bars were by the till, sales {B()} be much higher.', f'1,350 is our {B()} offer.', f"Can I ask what's really {B()} for you here?",
+    left = [ex(16, 'Look at the photo. Who looks happy and who looks worried? What do you think will happen?', 'p', 3),
+            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='10.4', hs='u10a20', body=ticks(['Verdeo offers exclusivity for twelve months.', 'Ms Han agrees to 4,000 stores by the till.', 'Rafael says 1,350 is the final offer.', 'Ms Han is worried about the risk.', 'Verdeo will take back unsold stock.', "They don't reach a deal."])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='10.4', hs='u10a21', body=ol(['The space by the till is cheap.', 'They agree on 1,000 stores.', 'The final price is 1,300 won.', 'Rafael was ready to walk away.', 'Leo asked a question before making a new offer.']))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 165.', 'i', 4, hs='u10a22', body=ol([f'If the bars were by the till, sales {B()} be much higher.', f'1,350 is our {B()} offer.', f"Can I ask what's really {B()} for you here?",
                 f'So what {B("s")} we shared the risk?', f"If the bars don't sell, we'll take {B()} the unsold stock.", f"If I hadn't asked, we'd {B('s')} on the plane home now."])),
-             ex(23, 'Discuss. How did Leo break the deadlock? Was it a win-win deal?', 'g', 5)]
-    return UN.connected(117, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Leo and Rafael have flown in from São Paulo. There's one big question left: exclusivity.",
+             ex(20, 'Discuss. How did Leo break the deadlock? Was it a win-win deal?', 'g', 5)]
+    return UN.connected(116, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Leo and Rafael have flown in from São Paulo. There's one big question left: exclusivity.",
         ('u10-connected', 'Tense negotiation: Ms Han, Leo and Rafael at a table', 'Photorealistic photo, tense moment in a negotiation in a Seoul office, a calm Korean businesswoman in her fifties (Ms Han) with folded hands, a Brazilian man in his early thirties (Leo) leaning forward asking a question, a Brazilian man in his forties with glasses (Rafael) looking worried, contract papers on the table, 16:9'),
-        left, right, '<p>Episode 11: <i>The launch pitch</i> – Leo presents the Korea results to the board – and asks for something big.</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p>Episode 11: <i>The launch pitch</i> – Leo presents the Korea results to the board – and asks for something big.</p>')
 
 def p118():
     left = [ex(24, 'Prepare. Read your role card. Write your bottom line, your interests, your alternative and three things you can trade.', 'i', 8, body=table(['', 'My notes'], [['Bottom line', ''], ['Interests', ''], ['Alternative', ''], ['Things to trade', '']], 't mt keycol', ['35%', '65%']))]
@@ -132,4 +132,4 @@ def p119():
          'make concessions and get something back.', 'deal with deadlock politely, with tentative language.', 'close a deal and summarise it in writing.'])
 
 PAGES = [(110, p110, 'Opener'), (111, p111, 'Opener'), (112, p112, 'Vocabulary'), (113, p113, 'Grammar'), (114, p114, 'Reading'),
-         (115, p115, 'Functional language & pronunciation'), (116, p116, 'Writing'), (117, p117, 'Connected · Ep. 10'), (118, p118, 'Real-world task'), (119, p119, 'In a nutshell')]
+         (115, p115, 'Functional language & pronunciation'), (116, p117, 'Connected · Ep. 10'), (117, p116, 'Writing'), (118, p118, 'Real-world task'), (119, p119, 'In a nutshell')]

@@ -4,8 +4,8 @@ UN = Unit(6, 'Business Travel & Events', 62)
 
 def p62():
     card = card_doc('Trip itinerary · Leo Martins', 'Food Expo Busan', [
-        '<b>Fri 11 Oct</b> 23.40 São Paulo (GRU) → Tokyo (NRT)', '<b>Sun 13 Oct</b> 18.20 Tokyo → Busan (PUS), arr. 20.25',
-        '<b>Hotel</b> Haeundae Bay Hotel · 4 nights', '<b>Mon 14 Oct</b> Food Expo · Verdeo stand <b>B14</b>', '<b>Mon 14 Oct</b> 10.00 interviews with Hana Kim'])
+        '<b>Fri 10 Oct</b> 23.40 São Paulo (GRU) → Tokyo (NRT)', '<b>Sun 12 Oct</b> 18.20 Tokyo → Busan (PUS), arr. 20.25',
+        '<b>Hotel</b> Haeundae Bay Hotel · 4 nights', '<b>Mon 13 Oct</b> Food Expo · Verdeo stand <b>B14</b>', '<b>Mon 13 Oct</b> 10.00 interviews with Hana Kim'])
     return UN.opener1(62, ['booking travel and hotels', 'dealing with travel problems', 'planning an event', 'small talk abroad', 'giving recommendations'],
         'Business Travel & Events', 'Safe<br>travels',
         ('u6-hero', 'A busy food trade fair in Busan: stands, visitors and samples', 'Photorealistic editorial photo, busy international food trade fair in a large modern exhibition hall in Busan, rows of colourful stands, a small stand with healthy snack bars and a green logo, visitors in business clothes tasting samples and exchanging business cards, Korean signs in the background, bright light, candid, 3:2', 'center 40%'),
@@ -29,7 +29,7 @@ def p63():
 <div class="tag" style="left:111mm;top:103mm;z-index:2">D</div>
 <div class="sticky" style="left:113mm;top:105mm;width:76mm;transform:rotate(2.2deg)">Asia trip – jet lag plan<br>– morning flight ✈<br>– NO sleep before 10 p.m.!<br>– coffee, daylight, walk ☀</div>'''
     return UN.opener2(63, collage, [
-        lex(ex(2, 'Four business travellers give tips. Listen and complete the table.', 'i', 6, sub='a', audio='6.1', body=table(['', 'Where?', 'Tip'], [['A Sara', 'Frankfurt', ''], ['B Kenji', '', 'take a small gift'], ['C Amara', 'conferences', ''], ['D David', '', '']], 't mt')), 'u6L2a'),
+        lex(ex(2, 'Four business travellers give tips. Listen and complete the table.', 'i', 6, sub='a', audio='6.1', body=table(['', 'Where?', 'Tip'], [['A Sara', 'Frankfurt', ''], ['B Kenji', '', 'take a small gift'], ['C Amara', 'on the road', ''], ['D David', '', '']], 't mt')), 'u6L2a'),
         ex(2, 'Which tip is the most useful for you? What is your best travel tip?', 'p', 4, sub='b')])
 
 def p64():
@@ -39,7 +39,7 @@ def p64():
             ('trade fair · stand', 'a big product event · a company\'s space there'), ('catering', 'the food and drink at an event'), ('guest list', 'the names of the people invited')]
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u6a3', body=match(['boarding pass', 'connecting flight', 'jet lag', 'itinerary', 'venue', 'catering', 'guest list', 'stand'],
                 ['tiredness after a long flight', 'the place where an event happens', 'the names of people invited', 'you show it to get on a plane', "a company's space at a fair", 'a second flight', 'a detailed plan of a trip', 'food and drink at an event'])),
-             ex(4, "Complete Leo's message to Hana with words from the table.", 'i', 5, hs='u6a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Leo Martins</b> → Hana Kim</div><div class="db">Hi Hana, bad news! My flight is {B()} (1) – two hours late. So I\'ll miss my {B()} (2) flight in Tokyo. The airline will put me on the next one – I\'ve got a new boarding {B()} (3). I\'ll {B()} (4) in at the hotel around midnight. Can you send me the guest {B()} (5) for Monday\'s dinner? PS I think I\'ll have terrible jet {B()} (6) tomorrow! 😴</div></div>'),
+             ex(4, "Complete Leo's message to Hana with words from the table.", 'i', 5, hs='u6a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Leo Martins</b> → Hana Kim</div><div class="db">Hi Hana, bad news! My flight is {B()} (1) – seven hours late. So I\'ll miss my {B()} (2) flight in Tokyo. The airline will put me on the next one – I\'ve got a new boarding {B()} (3). I\'ll {B()} (4) in at the hotel around midnight. Can you send me the guest {B()} (5) for Monday\'s dinner? PS I think I\'ll have terrible jet {B()} (6) tomorrow! 😴</div></div>'),
              ex(5, 'Tell a partner about your last trip. Use at least five words from the table.', 'p', 5)]
     return UN.vocab(64, 'travel, hotels and events', 'On the road', rows,
         ('Gifts and hospitality', 'In Korea and Japan, people often give and receive gifts with both hands and may not open them at once. In Brazil or Mexico, people usually open a gift immediately and say thank you. In some countries, business gifts are not allowed at all. What is a good business gift from your country? What would you never give?'), right)
@@ -101,23 +101,23 @@ def p68():
         '<span class="hl4">Please let us know by 14 November whether you will be able to attend, and tell us about any dietary needs.</span>',
         '<span class="hl6">We look forward to seeing you there.<br>Kind regards,<br>Ji-woo Park · Marketing Assistant, Verdeo Snacks</span>'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:14px;margin:2.4mm 0 4mm;width:96%">End-of-year dinner<br>– Fri 12 Dec, 7 p.m.<br>– Casa Verde, Rua Augusta 24<br>– CEO: results 7.45 / dinner 8.30<br>– reply to Ana by 1 Dec<br>– smart casual</div>'
-    left = [m, ex(16, 'Match each colour in the invitation to its content.', 'i', 3, hs='u6a16', body=opts(['a programme', 'd date, time and venue', 'b reply', 'e greeting and purpose', 'c closing'])),
-            ex(17, 'Find four formal phrases in the invitation. How would you say them in a message to a friend?', 'p', 4)]
+    left = [m, ex(21, 'Match each colour in the invitation to its content.', 'i', 3, hs='u6a16', body=opts(['a programme', 'd date, time and venue', 'b reply', 'e greeting and purpose', 'c closing'])),
+            ex(22, 'Find four formal phrases in the invitation. How would you say them in a message to a friend?', 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Purpose</b> We are delighted / pleased to invite you to …<br><b>Details</b> The event will take place on … at … · It starts at … and ends at …<br><b>Programme</b> After a welcome drink, … · There will be …<br><b>Reply</b> Please let us know by … whether you will be able to attend. · Please RSVP by …<br><b>Closing</b> We look forward to seeing you. · Kind regards,</p>"),
              box('str', 'Strategy · Make it easy to say yes', '<p>Put the date, time and place in the first two lines. Say clearly how and by when to reply – and ask about dietary needs or access.</p>'),
-             ex(18, 'Read the notes. Write the invitation (100–130 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(68, 'planning an event', 'Writing', 'An invitation', left, right, intro='A good invitation answers every question before the guest asks it: what, when, where, why – and how to reply.')
+             ex(23, 'Read the notes. Write the invitation (100–130 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+    return UN.two(69, 'planning an event', 'Writing', 'An invitation', left, right, intro='A good invitation answers every question before the guest asks it: what, when, where, why – and how to reply.')
 
 def p69():
-    left = [ex(19, 'Look at the photo. How does Leo look? What do you think happened to him?', 'p', 3),
-            ex(20, 'Listen to the episode. What happens to Leo? Tick (✓) the true sentences.', 'i', 4, audio='6.4', hs='u6a20', body=ticks(['His phone died on the plane.', 'His suitcase went to Tokyo.', 'He took the metro to the hotel.', 'A taxi driver who spoke Portuguese helped him.', 'He bought a suit at the fair.', 'His suitcase arrives at the end.'])),
-            ex(21, 'Listen again. True or false?', 'i', 5, audio='6.4', hs='u6a21', body=ol(['Hana called Leo ten times.', 'It was sunny when Leo arrived.', 'Ji-woo solved a problem at a launch event.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
-    right = [ex(22, 'Complete what they say. Then check in the audioscript.', 'i', 4, hs='u6a22', body=ol([f'A taxi driver picked me {B("s")}.', f"If the airline doesn't find my bag, I'll {B()} to buy a suit.", f"If they find it, they'll drop it {B('s')} at your hotel.",
+    left = [ex(16, 'Look at the photo. How does Leo look? What do you think happened to him?', 'p', 3),
+            ex(17, 'Listen to the episode. What happens to Leo? Tick (✓) the true sentences.', 'i', 4, audio='6.4', hs='u6a20', body=ticks(['His phone died on the plane.', 'His suitcase went to Tokyo.', 'He took the metro to the hotel.', 'A taxi driver who spoke Portuguese helped him.', 'He bought a suit at the fair.', 'His suitcase arrives at the end.'])),
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='6.4', hs='u6a21', body=ol(['Hana called Leo ten times.', 'It was sunny when Leo arrived.', 'Ji-woo solved a problem at a launch event.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 161.', 'i', 4, hs='u6a22', body=ol([f'A taxi driver picked me {B("s")}.', f"If the airline doesn't find my bag, I'll {B()} to buy a suit.", f"If they find it, they'll drop it {B('s')} at your hotel.",
                 f'What will you do if a big event {B()} wrong?', f'If you join Verdeo, what {B()} you do in your first month?', f'Your suitcase has {B()} from Tokyo!'])),
-             ex(23, 'Discuss. Why does Leo choose Ji-woo? What question would you ask in a job interview?', 'g', 5)]
-    return UN.connected(69, 6, 'Lost in Busan', 'Leo has arrived in Busan for the food trade fair. He is meeting Hana at the Verdeo stand before the interviews for the marketing assistant job. But his journey was … interesting.',
+             ex(20, 'Discuss. Who would you hire, Ji-woo or Min-jun? Why? What question would you ask in a job interview?', 'g', 5)]
+    return UN.connected(68, 6, 'Lost in Busan', 'Leo has arrived in Busan for the food trade fair. He is meeting Hana at the Verdeo stand before the interviews for the marketing assistant job. But his journey was … interesting.',
         ('u6-connected', 'Leo at a trade fair café, tired but smiling; Hana and a young Korean woman', 'Photorealistic photo, café area of a busy trade fair in Busan, a Brazilian man in his early thirties with short dark hair in a brand-new white shirt (Leo) looking tired but smiling, a Korean woman in her thirties with a laptop (Hana) laughing, a confident young Korean woman in her twenties with a folder (Ji-woo) waiting at the next table, natural light, 16:9'),
-        left, right, '<p>Episode 7: <i>The wrong delivery</i> – the first Verdeo shipment arrives in Seoul. But something is wrong …</p><p class="sm">The audioscript is at the back of the book.</p>')
+        left, right, '<p>Episode 7: <i>The wrong delivery</i> – the first Verdeo shipment arrives in Seoul. But something is wrong …</p>')
 
 def p70():
     left = [ex(24, 'Plan. In groups, read the brief and plan the event: venue, programme, catering, a gift for guests and the budget.', 'g', 10, body='<div class="wbox" style="font-size:12px;line-height:1.6">• Launch party for a new product, 120 guests (30 from abroad)<br>• Friday evening, 3 hours · budget €12,000<br>• Goal: meet new distributors and journalists</div>'),
@@ -143,7 +143,7 @@ def p71():
          'make small talk with new contacts on safe topics.', 'give and ask for recommendations.', 'plan an event and write an invitation.'])
 
 PAGES = [(62, p62, 'Opener'), (63, p63, 'Opener'), (64, p64, 'Vocabulary'), (65, p65, 'Grammar'), (66, p66, 'Reading'),
-         (67, p67, 'Functional language & pronunciation'), (68, p68, 'Writing'), (69, p69, 'Connected · Ep. 6'), (70, p70, 'Real-world task'), (71, p71, 'In a nutshell')]
+         (67, p67, 'Functional language & pronunciation'), (68, p69, 'Connected · Ep. 6'), (69, p68, 'Writing'), (70, p70, 'Real-world task'), (71, p71, 'In a nutshell')]
 
 import reviews as _rv
 PAGES = PAGES + _rv.pages(_rv.R2)

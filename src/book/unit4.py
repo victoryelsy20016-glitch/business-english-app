@@ -13,7 +13,7 @@ def p42():
 <div class="wcard" style="left:19mm;top:63mm;width:74mm">
  <div class="wk">Verdeo Snacks · Agenda</div>
  <div style="font:700 13.4px Montserrat;margin-bottom:1mm">Asia launch – planning meeting</div>
- <div style="color:#5d6b7e;font-size:11.2px;margin-bottom:1.6mm">Tuesday 14 May · 9.30–10.30 · Room 3 + online<br>Chair: Marina Lopes · Minutes: Rafael Costa</div>
+ <div style="color:#5d6b7e;font-size:11.2px;margin-bottom:1.6mm">Tuesday 13 May · 9.30–10.30 · Room 3 + online<br>Chair: Marina Lopes · Minutes: Rafael Costa</div>
  <div><b>1</b> Launch date and cities</div><div><b>2</b> Marketing budget</div><div><b>3</b> Recruitment update (Hana Kim)</div><div><b>4</b> AOB</div>
 </div>
 <div class="lower">
@@ -66,7 +66,7 @@ def p44():
     left = f'''<table class="t"><colgroup><col style="width:46%"><col></colgroup><tr><th>Expression</th><th>Meaning</th></tr>{rows}</table>
 <div style="height:4mm"></div>
 {box('cul', 'Business culture · Who speaks first?', '<p>In some meetings the most senior person speaks first and the others follow. In others, the boss speaks last so that everyone else feels free to give an opinion. Some teams use a round: everyone speaks once before the discussion starts. What happens in your meetings? Who speaks most – and who never speaks?</p>')}'''
-    right = f'''{ex(3, 'Match the verbs 1–8 with a–h to make collocations.', 'i', 4, hs='u4a3', body='<div style="display:flex;gap:6mm;margin-top:2mm;font-size:13px;line-height:1.75"><div>1 chair<br>2 take<br>3 reach<br>4 raise<br>5 run<br>6 set<br>7 stick to<br>8 follow up on</div><div>a a deadline<br>b an issue<br>c the minutes<br>d the agenda<br>e an agreement<br>f the action points<br>g a meeting<br>h over time</div></div>')}
+    right = f'''{ex(3, 'Match the verbs 1–8 with a–h to make collocations.', 'i', 4, hs='u4a3', body='<div style="display:flex;gap:6mm;margin-top:2mm;font-size:13px;line-height:1.75"><div>1 chair<br>2 take<br>3 reach<br>4 raise<br>5 run<br>6 meet<br>7 stick to<br>8 follow up on</div><div>a a deadline<br>b an issue<br>c the minutes<br>d the agenda<br>e an agreement<br>f the action points<br>g a meeting<br>h over time</div></div>')}
 {ex(4, 'Complete Rafael\'s message with words from the table.', 'i', 5, hs='u4a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Rafael Costa</b> · Marketing team chat</div><div class="db">Hi all, quick update. Our meeting yesterday {B()} (1) over time again – two hours! We didn\'t {B()} (2) a decision on the budget, so Marina wants to {B()} (3) it until next week. I took the {B()} (4) – they\'re in the shared folder. Please read your {B()} (5) points before Friday. And next time, let\'s {B()} (6) to the agenda! 😉</div></div>')}
 {ex(5, 'Think about the last meeting you went to. Who chaired it? Did it stick to the agenda? Did you reach a decision? Tell a partner.', 'p', 5)}'''
     body = f'''<div class="kick">Vocabulary</div><h1>Meetings and decisions</h1>
@@ -118,7 +118,7 @@ def p47():
     left = f'''{ex(12, 'Listen to part of Leo\'s Friday team meeting about the packaging for Korea. Complete the conversation with expressions from the box. Then listen and check.', 'ip', 6, audio='4.2', hs='u4a12', body=f'''<div class="wbox">I see what you mean · Can I just come in here · What do you think · Could I just finish · That's a good point · to sum up</div>
 <div style="font-size:12.4px;line-height:1.58"><b>LEO</b> So, the packaging for Korea. (1) {B()}, Bia?<br><b>BIA</b> I think we should use green. It's our brand colour and –<br><b>CAIO</b> Sorry. (2) {B()}? In Korea, green is everywhere on snacks.<br><b>BIA</b> (3) {B()}? Green shows that the bars are plant-based.<br><b>CAIO</b> (4) {B()}, but we need to stand out on the shelf.<br><b>LEO</b> (5) {B()}. Why don't we test two designs with Korean customers?<br><b>BIA</b> OK. So, (6) {B()}: two designs, one online test, then we decide.</div>''')}
 {box('str', 'Strategy · Listening for action points', '<p>At the end of a meeting, listen for three things: <b>who</b> (<i>Leo will …</i>), <b>what</b> (<i>… send the proposal …</i>) and <b>when</b> (<i>… by Friday</i>). Check at once: <i>So, I\'ll send it by Friday, right?</i></p>')}'''
-    right = f'''{ex(13, 'Stress for contrast. Listen. Which word is stressed in each answer?', 'i', 4, audio='4.3', hs='u4L13', body=ol(['A Is the launch in <i>September</i>? – B No, it\'s in <b>October</b>.', 'A So we need <i>two</i> influencers? – B No, we need <b>three</b>.', 'A Is Marina taking the minutes? – B No, <b>Rafael</b> is taking them.', 'A Should we test it in Seoul? – B No, we should test it <b>online</b>.']) + '<p style="font-size:11.2px;color:#5d6b7e">We stress the word that corrects or contrasts with what the other person said.</p>')}
+    right = f'''{ex(13, 'Stress for contrast. Listen. Which word is stressed in each answer?', 'i', 4, audio='4.3', hs='u4L13', body=ol(['A Is the launch in <i>September</i>? – B No, it\'s in <b>November</b>.', 'A So we need <i>two</i> influencers? – B No, we need <b>three</b>.', 'A Is Marina taking the minutes? – B No, <b>Rafael</b> is taking them.', 'A Should we test it in Seoul? – B No, we should test it <b>online</b>.']) + '<p style="font-size:11.2px;color:#5d6b7e">We stress the word that corrects or contrasts with what the other person said.</p>')}
 {ex(14, 'Listen again and repeat the answers. Then make your own mini-dialogues.', 'p', 3, audio='4.3')}
 {ex(15, 'Role-play. Discuss the plan. Use the expressions in the table.', 'g', 8, body='<div class="cards"><div class="card"><b>A (chair)</b> Your team has €5,000 for a team event. Ask everyone\'s opinion and summarise.</div><div class="card"><b>B</b> You want a weekend trip. Interrupt politely if needed.</div><div class="card"><b>C</b> You think a training course is better. Disagree politely.</div></div>')}
 '''
@@ -128,36 +128,36 @@ def p47():
     return P(47, 'agreeing and disagreeing politely', body)
 
 def p48():
-    mail = '''<div class="doc"><div class="dh"><b>To</b> Marketing team · <b>Cc</b> Marina Lopes<br><b>Subject</b> Action points – Asia launch meeting, 14 May</div><div class="db">
+    mail = '''<div class="doc"><div class="dh"><b>To</b> Marketing team · <b>Cc</b> Marina Lopes<br><b>Subject</b> Action points – Asia launch meeting, 13 May</div><div class="db">
 <p class="m"><span class="hl1">Hi everyone,<br>Thanks for a really useful meeting this morning. Here's a quick summary.</span></p>
-<p class="m"><span class="hl2">We agreed to launch in Seoul first, in October, not in all of Korea. We decided to test one influencer for one month before we spend more.</span></p>
-<p class="m"><span class="hl3"><b>Action points</b><br>• Leo: send the influencer proposal to Marina by Friday<br>• Rafael: prepare a new budget by Wednesday<br>• Hana: arrange interviews for the marketing assistant next week</span></p>
-<p class="m"><span class="hl4">Our next meeting is on Tuesday 21 May at 9.30.</span></p>
+<p class="m"><span class="hl2">We agreed to launch in Seoul first, in November, not in all of Korea. We decided to test one influencer for one month before we spend more.</span></p>
+<p class="m"><span class="hl3"><b>Action points</b><br>• Leo: send the influencer proposal to Marina by Friday<br>• Rafael: prepare a new budget by Wednesday<br>• Hana: plan the interviews for the marketing assistant in October</span></p>
+<p class="m"><span class="hl4">Our next meeting is on Tuesday 20 May at 9.30.</span></p>
 <p class="m" style="margin:0"><span class="hl6">Please let me know if I've missed anything.<br>Best, Rafael</span></p></div></div>'''
     left = f'''{mail}
-{ex(16, 'Match each colour in the email to its content.', 'i', 3, hs='u4a16', body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6mm 5mm;margin-top:2mm;font-size:12.8px"><div>a decisions</div><div>d greeting and purpose</div><div>b next meeting</div><div>e who does what, when</div><div>c closing</div></div>')}
-{ex(17, 'Find the expressions Rafael uses for decisions and for action points. Which tense does he use for decisions? Why?', 'p', 4)}'''
+{ex(21, 'Match each colour in the email to its content.', 'i', 3, hs='u4a16', body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6mm 5mm;margin-top:2mm;font-size:12.8px"><div>a decisions</div><div>d greeting and purpose</div><div>b next meeting</div><div>e who does what, when</div><div>c closing</div></div>')}
+{ex(22, 'Find the expressions Rafael uses for decisions and for action points. Which tense does he use for decisions? Why?', 'p', 4)}'''
     notes = '''<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:14px;margin:2.4mm 0 4mm;width:96%">Team event – meeting 3 June<br>– weekend trip ✗ too expensive<br>– cooking class ✓ 28 June<br>– Sara: book venue (Fri)<br>– Tom: ask about dietary needs (Wed)<br>– next mtg 10 June 2 p.m.</div>'''
     right = f'''{box('ul', 'Useful phrases', '<p><b>Opening</b> Thanks for … this morning. · Here\'s a quick summary.<br><b>Decisions</b> We agreed to … · We decided (not) to … · … is still open.<br><b>Action points</b> Leo: send … by Friday · Could you … by …?<br><b>Next meeting</b> Our next meeting is on … at …<br><b>Closing</b> Let me know if I\'ve missed anything.</p>')}
 {box('str', 'Strategy · Who, what, when', '<p>Make action points easy to scan: one line for each task, with a <b>name</b>, a <b>verb</b> and a <b>deadline</b>. Send them the same day – people forget fast!</p>')}
-{ex(18, 'Read the notes from a meeting. Write a follow-up email to the team (80–120 words). Use the five parts of the model.', 'i', 15, body=notes + '<div class="lines"><div></div><div></div><div></div><div></div></div>')}'''
+{ex(23, 'Read the notes from a meeting. Write a follow-up email to the team (80–120 words). Use the five parts of the model.', 'i', 15, body=notes + '<div class="lines"><div></div><div></div><div></div><div></div></div>')}'''
     body = f'''<div class="kick">Writing</div><h1>A follow-up email</h1><div class="intro">After a meeting, a short email with decisions and action points makes sure everyone does what they agreed – and nobody forgets.</div>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}</div><div class="col">{right}</div></div>'''
-    return P(48, 'summarising action points', body)
+    return P(49, 'summarising action points', body)
 
 def p49():
-    left = f'''{ex(19, 'Look at the photo. Who is chairing the meeting? How do you think Leo feels?', 'p', 3)}
-{ex(20, 'Listen to the episode. What do they decide? Tick (✓) three things.', 'i', 4, audio='4.4', hs='u4a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ to launch in all of Korea in September<br>☐ to launch in Seoul first, in October<br>☐ to test one influencer for a month<br>☐ to stop the TV campaign in Brazil<br>☐ to interview three candidates next week<br>☐ to hire two marketing assistants</div>')}
-{ex(21, 'Listen again. True or false?', 'i', 5, audio='4.4', hs='u4a21', body=ol(['Rafael is taking the minutes.', 'Hana is in the meeting room in São Paulo.', 'Rafael thinks the influencer plan is too expensive.', 'Marina speaks first on every point.', 'Leo wants to go to a trade fair in Busan.']))}'''
-    right = f'''{ex(22, 'Complete what they say. Then check in the audioscript on page 159.', 'i', 4, hs='u4a22', body=ol([f'Let\'s {B()} started. We\'ve got a lot to cover.', f'Leo, what do you {B()}?', f'Sorry to {B()}, but that\'s a lot of money.', f'I see what you {B()}, but …', f'So, to {B()} up: …', f'Is there any other {B()}?']))}
-{ex(23, 'Discuss. Was Marina a good chair? Why? Would you like to have her as a boss?', 'g', 5)}
-{box('tip', 'Next in Connected', '<p>Episode 5: <i>Can we move the call?</i> – Leo has to change his plans before his trip, but the video call with Hana doesn\'t go well.</p><p class="sm">The audioscript is on page 159.</p>')}'''
+    left = f'''{ex(16, 'Look at the photo. How do you think Leo feels before his first meeting with the CEO?', 'p', 3)}
+{ex(17, 'Listen to the episode. What do they decide? Tick (✓) three things.', 'i', 4, audio='4.4', hs='u4a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ to launch in all of Korea in September<br>☐ to launch in Seoul first, in November<br>☐ to test one influencer for a month<br>☐ to stop the TV campaign in Brazil<br>☐ to interview candidates in October<br>☐ to hire two marketing assistants</div>')}
+{ex(18, 'Listen again. True or false?', 'i', 5, audio='4.4', hs='u4a21', body=ol(['Marina says yes to the Busan trip at once.', 'The meeting finishes on time.', 'Rafael wants to start with one influencer.', 'Marina speaks first on every point.', 'Leo wants to go to a trade fair in Busan.']))}'''
+    right = f'''{ex(19, 'Complete what they say. Then check in the audioscript on page 159.', 'i', 4, hs='u4a22', body=ol([f'Let\'s {B()} started. We\'ve got a lot to cover.', f'Leo, what do you {B()}?', f'Sorry to {B()}, but that\'s a lot of money.', f'I see what you {B()}, but …', f'So, to {B()} up: …', f'Is there any other {B()}?']))}
+{ex(20, 'Discuss. Was Marina a good chair? Why? Would you like to have her as a boss?', 'g', 5)}
+{box('tip', 'Next in Connected', '<p>Episode 5: <i>Can we move the call?</i> – Leo has to change his plans before his trip, but the video call with Hana doesn\'t go well.</p>')}'''
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 4</span>
 <h1 style="margin-top:3mm">Any other business?</h1>
 <div class="intro">Three weeks later. Leo has his first big meeting with the CEO, Marina Lopes, about the Asia launch. Rafael from Finance is there too, and Hana joins online from Seoul.</div>
 {photo('u4-connected', 'Leo presenting to Marina (CEO) and Rafael; Hana on a screen', 'Photorealistic photo, meeting room in a São Paulo office: a Brazilian man in his early thirties with short dark hair and a teal shirt (Leo) presenting with a slightly nervous smile, a confident Brazilian woman in her fifties with short grey hair (CEO) listening at the head of the table, a young man with glasses taking notes on a laptop, a Korean woman in her thirties visible on a wall screen, natural light, 16:9', 'round', 'height:66mm;margin-bottom:4.4mm', pos='center 30%')}
 <div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>'''
-    return P(49, 'Connected · Episode 4', body)
+    return P(48, 'Connected · Episode 4', body)
 
 def p50():
     left = f'''{ex(24, 'Prepare. In groups of four, choose a situation from the box. Write a short agenda with three points + AOB.', 'g', 7, body='<div class="wbox" style="font-size:12px;line-height:1.6">• Your company has €20,000 to improve the office.<br>• Your department must cut travel costs by 30%.<br>• Your school wants a new online learning tool.</div>')}
@@ -189,4 +189,4 @@ def p51():
     return P(51, 'in a nutshell', body).replace('<table class="t cando">', '<table class="t cando" data-ex="u4can" style="margin-top:0">', 1)
 
 PAGES = [(42, p42, 'Opener'), (43, p43, 'Opener'), (44, p44, 'Vocabulary'), (45, p45, 'Grammar'), (46, p46, 'Reading'),
-         (47, p47, 'Functional language & pronunciation'), (48, p48, 'Writing'), (49, p49, 'Connected · Ep. 4'), (50, p50, 'Real-world task'), (51, p51, 'In a nutshell')]
+         (47, p47, 'Functional language & pronunciation'), (48, p49, 'Connected · Ep. 4'), (49, p48, 'Writing'), (50, p50, 'Real-world task'), (51, p51, 'In a nutshell')]

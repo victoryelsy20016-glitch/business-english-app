@@ -89,18 +89,18 @@ EX = {
    ('1.8 million', ['one point eight million', 'one comma eight million'], 0), ('9.4%', ['nine point four percent', 'nine point four percents'], 0),
    ('12,500', ['twelve thousand five hundred', 'twelve thousands five hundreds'], 0), ('2/3', ['two thirds', 'two three'], 0)],
    note='Listen. How do we say these numbers?', audio='9.3'),
- 'u9a16': quiz('16 · A campaign report', [
+ 'u9a16': quiz('21 · A campaign report', [
    ('Blue: “The aim of the campaign was to …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 0),
    ('Teal: “Three videos were posted by …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 1),
    ('Amber: “Sales in the test stores rose by 65% …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 2),
    ('Purple: “Customers told us that the box was …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 3),
    ('Grey: “We recommend redesigning the box and …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 4)]),
- 'u9a20': quiz('20 · Going viral', [
+ 'u9a20': quiz('17 · Going viral', [
    ("Minji's video was posted on Friday.", YN, 0), ('It was watched three million times in a week.', YN, 1), ('The bars sold out in eleven stores.', YN, 0),
    ('Ms Han saw the video herself on TV.', YN, 1), ('GoMart has 4,000 stores.', YN, 0), ('Leo will meet Ms Han on Wednesday.', YN, 0)], audio='9.4'),
- 'u9a21': quiz('21 · True or false?', [("In the video, Minji is eating a bar on the subway.", TF, 0), ('Minji is laughing in the video.', TF, 0),
+ 'u9a21': quiz('18 · True or false?', [("In the video, Minji is eating a bar on the subway.", TF, 0), ('Minji is laughing in the video.', TF, 0),
    ('Ms Han is the director for new products.', TF, 0), ('Ms Han asked for a long presentation.', TF, 1), ('Customers say the bars taste like home.', TF, 0)], audio='9.4'),
- 'u9a22': gap('22 · What they say', [('It ___ posted on Friday night.', ['was']), ('Hundreds of people asked where they ___ buy the bars.', ['could']),
+ 'u9a22': gap('19 · What they say', [('It ___ posted on Friday night.', ['was']), ('Hundreds of people asked where they ___ buy the bars.', ['could']),
    ('She said the bars ___ sold out in eleven stores.', ['had']), ('My team ___ me it was your product.', ['told']),
    ('The flavours were ___ here in Seoul.', ['created']), ('She asked me to ___ her our story.', ['tell'])]),
  'u9can': cando('In a nutshell · Unit 9', ['describe a marketing campaign and its aims.', 'talk about results with numbers and percentages.', 'use the past passive to describe what was done.',
@@ -117,9 +117,9 @@ OVERVIEW = {
    ('Listening', '9.1 What customers said · 9.2 Reporting results · 9.3 Numbers and percentages · 9.4 Connected, Episode 9'),
    ('Writing', 'A short campaign report (about 150 words)'), ('Real-world task', 'The 60-second pitch'),
    ('CEFR (B2)', 'Can report results and what other people said accurately; can give a clear, persuasive short presentation of a product.')],
- 'plan': [('Lesson 1', 'Opener (pp. 96–97) · Vocabulary (p. 98) · Grammar (p. 99)'), ('Lesson 2', 'Reading (p. 100) · Functional language and pronunciation (p. 101) · Writing: activities 16–17 (p. 102)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 9 (p. 103) · Real-world task (p. 104) · In a nutshell (p. 105)')],
- 'short': 'Set the reading (p. 100) and the campaign report (activity 18) as homework. In the task, give students one product to pitch.',
+ 'plan': [('Lesson 1', 'Opener (pp. 96–97) · Vocabulary (p. 98) · Grammar (p. 99)'), ('Lesson 2', 'Reading (p. 100) · Functional language and pronunciation (p. 101) · Connected, Episode 9: activities 16–17 (p. 102)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 103) · Real-world task (p. 104) · In a nutshell (p. 105)')],
+ 'short': 'Set the reading (p. 100) and the campaign report (activity 23) as homework. In the task, give students one product to pitch.',
  'before': ['Find a short, famous advert from your students\' country to discuss.', 'Print Photocopiable 17 (pitch cards) for the real-world task.', 'Prepare a few real figures from a company or your school for number practice.'],
  'warmer': ('Warmer · The advert I remember', '<p>Students describe an advert they still remember – from TV, social media or the street. Why do they remember it? Was it the story, the music, a person, a joke? Collect ideas: most good adverts tell a story.</p>'),
 }
@@ -131,7 +131,7 @@ PAGES = {
    it('1c', 'Your opinion', 'Pairs · 4 min', 4, "<p>Students say which is better: ads, influencers or word of mouth. Keep their ideas for the reading.</p>")]},
  '97': {'title': 'Opener · What did customers say?', 'items': [
    it('2a', 'Listen and complete', 'Individual · 6 min · Audio 9.1', 6, A('1 saw it on Minji\'s channel · tasty  2 yuzu favourite · box hard to open  3 a bit expensive · will buy with a discount  4 thought it was Korean  5 wants it in convenience stores')),
-   it('2b', 'What should Verdeo do?', 'Pairs · 4 min', 4, "<p>Pairs choose the two most useful comments and suggest actions. Keep the ideas for the campaign report on p. 102.</p>")]},
+   it('2b', 'What should Verdeo do?', 'Pairs · 4 min', 4, "<p>Pairs choose the two most useful comments and suggest actions. Keep the ideas for the campaign report on p. 103.</p>")]},
  '98': {'title': 'Vocabulary · Marketing and sales', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Go through the table. Ask: <i>Which words are about social media? Which are about money?</i> Check the stress: <i>enGAGEment, conVERsion, AWAREness</i>.</p>"),
    it(3, 'Match', 'Individual · 4 min', 4, A('1 d  2 a  3 g  4 b  5 h  6 c  7 f  8 e')),
@@ -154,18 +154,18 @@ PAGES = {
    it(13, 'Numbers and percentages', 'Individual · 4 min · Audio 9.3', 4, A('1 one point eight million  2 nine point four percent  3 twelve thousand five hundred  4 two thirds') + X('WATCH OUT', 'No <i>-s</i>: <i>two million</i>, <i>five thousand</i>, <i>percent</i>. Decimals with <i>point</i>, not <i>comma</i>.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 9.3', 3, "<p>Student A writes six numbers; Student B says them. Then swap.</p>"),
    it(15, 'Report results', 'Pairs · 8 min', 8, "<p>Students use the data card to report a campaign in one minute, with the passive, two numbers and one customer comment.</p>")]},
- '102': {'title': 'Writing · A campaign report', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Who reads reports? What do busy managers want to see first?</i> (results and recommendations)</p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue aim · teal what we did · amber results · purple customer feedback · grey recommendations')),
-   it(17, 'Report language', 'Pairs · 4 min', 4, A('Passive: were posted, were watched, was spent. Reported speech: customers told us that …, many said they had …')),
-   it(18, 'Write a report', 'Individual · 15 min', 15, "<p>Students write about 150 words from the notes. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (5 parts) · Language (passive, reported speech, numbers) · Organisation (headings) · Style (short, factual). Mark out of 5 each.') + X('MODEL ANSWER', "Aim: to make the new cold brew coffee known to students in Lisbon. What we did: 3,000 free samples were given out at two universities in May, and a short video was posted on social media. Results: the video was watched 240,000 times, and sales in the 30 test cafés rose by 38%. Feedback: many students said they loved the taste, but some told us the can was too big. One café owner asked if we could deliver twice a week. Recommendations: we recommend a smaller can and a second campaign in September, when the new students arrive."))]},
- '103': {'title': 'Connected · Episode 9: Going viral', 'items': [
+ '102': {'title': 'Connected · Episode 9: Going viral', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Mr Park put the bars in twenty Hanbit stores for three months. Verdeo paid the influencer Minji to post three videos …</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: they are excited, looking at a phone – maybe good news about the video.</p>"),
-   it(20, 'Going viral', 'Individual · 4 min · Audio 9.4', 4, A('Yes: 1, 3, 5, 6 · No: 2 (in two days), 4 (her daughter showed her)')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 9.4', 5, A('1 T  2 T  3 T  4 F – ten minutes  5 T')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 was  2 could  3 had  4 told  5 created  6 tell')),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: people remember stories, not facts; a story shows who you are. Students suggest the first sentence of Leo's pitch.</p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: they are excited, looking at a phone – maybe good news about the video.</p>"),
+   it(17, 'Going viral', 'Individual · 4 min · Audio 9.4', 4, A('Yes: 1, 3, 5, 6 · No: 2 (in two days), 4 (her daughter showed her)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 9.4', 5, A('1 T  2 T  3 T  4 F – ten minutes  5 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 was  2 could  3 had  4 told  5 created  6 tell')),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: people remember stories, not facts; a story shows who you are. Students suggest the first sentence of Leo's pitch.</p>")]},
+ '103': {'title': 'Writing · A campaign report', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Who reads reports? What do busy managers want to see first?</i> (results and recommendations)</p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue aim · teal what we did · amber results · purple customer feedback · grey recommendations')),
+   it(22, 'Report language', 'Pairs · 4 min', 4, A('Passive: were posted, were watched, was spent. Reported speech: customers told us that …, many said they had …')),
+   it(23, 'Write a report', 'Individual · 15 min', 15, "<p>Students write about 150 words from the notes. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (5 parts) · Language (passive, reported speech, numbers) · Organisation (headings) · Style (short, factual). Mark out of 5 each.') + X('MODEL ANSWER', "Aim: to make the new cold brew coffee known to students in Lisbon. What we did: 3,000 free samples were given out at two universities in May, and a short video was posted on social media. Results: the video was watched 240,000 times, and sales in the 30 test cafés rose by 38%. Feedback: many students said they loved the taste, but some told us the can was too big. One café owner asked if we could deliver twice a week. Recommendations: we recommend a smaller can and a second campaign in September, when the new students arrive."))]},
  '104': {'title': 'Real-world task · The 60-second pitch', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Read the scenario. Students work alone or in pairs. Hand out the pitch cards (Photocopiable 17).</p>"),
    it(24, 'Prepare', 'Individual · 10 min', 10, "<p>Students prepare a hook, a short customer story, two figures and a clear next step.</p>"),

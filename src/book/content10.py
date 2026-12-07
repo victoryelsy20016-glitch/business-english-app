@@ -50,8 +50,7 @@ TRACKS = [
 ]
 
 EX = {
- 'u10a1b': gap('1b · The negotiation plan', [('1. Our bottom line: ___ won per bar.', ['1,300', '1300', '1.300']), ('2. Our first offer: ___ won.', ['1,500', '1500', '1.500']),
-   ('3. Our alternative if there is no deal: stay with ___.', ['hanbit']), ('4. What GoMart will probably ask for: ___', ['exclusivity'])], note='Use the plan on page 110.'),
+ 'u10a1b': gap('1b · The negotiation plan', [('1. Our first offer: ___ won per bar.', ['1,500', '1500', '1.500']), ('2. Our cost: about ___ won per bar.', ['1,100', '1100', '1.100'])], note='Use the plan on page 110.'),
  'u10L2a': quiz('2a · Preparing the negotiation', [
    ("What is Verdeo's cost per bar?", ['about 1,100 won', 'about 1,300 won', 'about 1,500 won'], 0),
    ('What will Ms Han probably ask for?', ['free samples', 'exclusivity in convenience stores', 'a lower volume'], 1),
@@ -95,18 +94,18 @@ EX = {
  'u10L13': quiz('13 · Tentative intonation', [
    ('Which version sounds polite and tentative?', ['the first', 'the second'], 1), ('Tentative language uses words like …', ['must, never', 'a little, might, perhaps'], 1),
    ('"We were hoping for …" is …', ['more polite than "We want …"', 'less polite than "We want …"'], 0)], note='Listen. Which version sounds polite?', audio='10.3'),
- 'u10a16': quiz('16 · A deal summary email', [
+ 'u10a16': quiz('21 · A deal summary email', [
    ('Blue: “Thank you for a very productive meeting …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 0),
    ('Teal: “Price: 1,350 won per bar. Volume: 20,000 bars a month …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 1),
    ('Amber: “If bars remain unsold after 90 days, Verdeo will …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 2),
    ('Purple: “Our lawyers will send the contract by …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 3),
    ('Grey: “Could you confirm that this summary is correct?”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 4)]),
- 'u10a20': quiz('20 · Final offer', [
+ 'u10a20': quiz('17 · Final offer', [
    ('Verdeo offers exclusivity for twelve months.', YN, 0), ('Ms Han agrees to 4,000 stores by the till.', YN, 1), ('Rafael says 1,350 is the final offer.', YN, 0),
    ('Ms Han is worried about the risk.', YN, 0), ('Verdeo will take back unsold stock.', YN, 0), ('They don\'t reach a deal.', YN, 1)], audio='10.4'),
- 'u10a21': quiz('21 · True or false?', [('The space by the till is cheap.', TF, 1), ('They agree on 1,000 stores.', TF, 0),
+ 'u10a21': quiz('18 · True or false?', [('The space by the till is cheap.', TF, 1), ('They agree on 1,000 stores.', TF, 0),
    ('The final price is 1,300 won.', TF, 1), ('Rafael was ready to walk away.', TF, 0), ('Leo asked a question before making a new offer.', TF, 0)], audio='10.4'),
- 'u10a22': gap('22 · What they say', [("If the bars were by the till, sales ___ be much higher.", ['would']), ('1,350 is our ___ offer.', ['final']),
+ 'u10a22': gap('19 · What they say', [("If the bars were by the till, sales ___ be much higher.", ['would']), ('1,350 is our ___ offer.', ['final']),
    ("Can I ask what's really ___ for you here?", ['important']), ('So what ___ we shared the risk?', ['if']),
    ("If the bars don't sell, we'll take ___ the unsold stock.", ['back']), ("If I hadn't asked, we'd ___ on the plane home now.", ['be'])]),
  'u10can': cando('In a nutshell · Unit 10', ['prepare a negotiation: my bottom line, interests and alternative.', 'make proposals and counter-offers.', 'use first and second conditionals to bargain.',
@@ -123,9 +122,9 @@ OVERVIEW = {
    ('Listening', '10.1 Preparing the negotiation · 10.2 Making proposals · 10.3 Tentative intonation · 10.4 Connected, Episode 10'),
    ('Writing', 'A deal summary email (120–150 words)'), ('Real-world task', 'Negotiate a supply deal'),
    ('CEFR (B2)', 'Can negotiate a solution, making proposals and concessions; can use hypothetical language to soften positions; can summarise an agreement in writing.')],
- 'plan': [('Lesson 1', 'Opener (pp. 110–111) · Vocabulary (p. 112) · Grammar (p. 113)'), ('Lesson 2', 'Reading (p. 114) · Functional language and pronunciation (p. 115) · Writing: activities 16–17 (p. 116)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 10 (p. 117) · Real-world task (p. 118) · In a nutshell (p. 119)')],
- 'short': 'Set the reading (p. 114) and the deal summary (activity 18) as homework. Shorten the real-world task to one round.',
+ 'plan': [('Lesson 1', 'Opener (pp. 110–111) · Vocabulary (p. 112) · Grammar (p. 113)'), ('Lesson 2', 'Reading (p. 114) · Functional language and pronunciation (p. 115) · Connected, Episode 10: activities 16–17 (p. 116)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 117) · Real-world task (p. 118) · In a nutshell (p. 119)')],
+ 'short': 'Set the reading (p. 114) and the deal summary (activity 23) as homework. Shorten the real-world task to one round.',
  'before': ['Print Photocopiable 19 (supplier and buyer role cards) for the real-world task.', 'Think of an everyday negotiation you had (buying a car, a flat, a salary) to tell the class.', 'Have a timer ready – negotiations need deadlines!'],
  'warmer': ('Warmer · Everyday deals', '<p>Ask: <i>When did you last negotiate something – at a market, with a landlord, with your children?</i> Pairs share. Who got the better deal? How?</p>'),
 }
@@ -133,7 +132,7 @@ OVERVIEW = {
 PAGES = {
  '110': {'title': "Opener · Let's make a deal", 'items': [
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a negotiation, two teams, a contract, a handshake. Ask: <i>Who looks more confident? Why?</i></p>"),
-   it('1b', 'Read the plan', 'Individual · 3 min', 3, A('1 1,300  2 1,500  3 Hanbit  4 exclusivity') + X('FOCUS', 'Pre-teach <i>bottom line</i> and <i>exclusivity</i>. Ask: <i>Why is our first offer higher than our bottom line?</i>')),
+   it('1b', 'Read the plan', 'Individual · 3 min', 3, A('1 1,500 won  2 about 1,100 won  3–4 open answers – students check in 2a') + X('FOCUS', 'Pre-teach <i>bottom line</i> and <i>exclusivity</i>. Ask: <i>Why is our first offer higher than our bottom line?</i>')),
    it('1c', 'Your experience', 'Pairs · 4 min', 4, "<p>Students talk about a negotiation they had. Collect tips on the board.</p>")]},
  '111': {'title': 'Opener · Before the meeting', 'items': [
    it('2a', 'Listen and complete', 'Individual · 6 min · Audio 10.1', 6, A('bottom line 1,300 won · they want a low price and exclusivity · alternative: stay with Hanbit · offers: faster delivery, marketing budget, longer payment terms')),
@@ -160,18 +159,18 @@ PAGES = {
    it(13, 'Tentative intonation', 'Individual · 4 min · Audio 10.3', 4, A('1 the second  2 a little, might, perhaps  3 more polite') + X('TIP', 'Students say <i>We want a lower price</i> and then <i>We were hoping for something a little lower</i>. Which would make them say yes?')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 10.3', 3, "<p>Pairs soften direct sentences from the teacher: <i>That's too expensive.</i> → <i>That might be a bit expensive for us.</i></p>"),
    it(15, 'Mini-negotiation', 'Pairs · 8 min', 8, "<p>Students negotiate a used bike or a holiday flat with the cards. They must make two proposals and one concession.</p>")]},
- '116': {'title': 'Writing · A deal summary', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Why should you summarise a deal in writing on the same day?</i> (No misunderstandings – especially across cultures.)</p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue thanks · teal what we agreed · amber conditions · purple next steps · grey request for confirmation')),
-   it(17, 'Conditions', 'Pairs · 4 min', 4, A('If bars remain unsold …, Verdeo will … · as long as … · provided that …')),
-   it(18, 'Write a summary', 'Individual · 15 min', 15, "<p>Students write 120–150 words from the notes. Can be set as homework.</p>" + X('MODEL ANSWER', "Dear Ms Rossi, Thank you for a very productive meeting today. Here is a summary of what we agreed. Price: €4.20 per unit. Volume: 5,000 units a month for 18 months. Delivery: every two weeks to your Milan warehouse. Payment: within 45 days. As long as monthly orders stay above 5,000 units, we will cover the cost of in-store displays. Our legal team will send you the contract by Friday 14 March. Could you please confirm that this summary is correct? Kind regards, Pedro Lima"))]},
- '117': {'title': 'Connected · Episode 10: Final offer', 'items': [
+ '116': {'title': 'Connected · Episode 10: Final offer', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> After Minji's video went viral, GoMart's Ms Han invited Leo to pitch. Now Leo and Rafael are negotiating the contract for 4,000 convenience stores.</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict the result: deal, no deal, or a surprise?</p>"),
-   it(20, 'Final offer', 'Individual · 4 min · Audio 10.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (1,000 stores), 6 (they reach a deal)')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 10.4', 5, A('1 F – very expensive  2 T  3 F – 1,350  4 T  5 T')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 would  2 final  3 important  4 if  5 back  6 be') + X('GRAMMAR PREVIEW', "<i>If I hadn't asked, we'd be on the plane home now</i> is a mixed conditional – students will meet it in Unit 12.")),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Leo asked about the real interest (risk) and found a creative solution; both sides gave something.</p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict the result: deal, no deal, or a surprise?</p>"),
+   it(17, 'Final offer', 'Individual · 4 min · Audio 10.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (1,000 stores), 6 (they reach a deal)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 10.4', 5, A('1 F – very expensive  2 T  3 F – 1,350  4 T  5 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 would  2 final  3 important  4 if  5 back  6 be') + X('GRAMMAR PREVIEW', "<i>If I hadn't asked, we'd be on the plane home now</i> is a mixed conditional – students will meet it in Unit 12.")),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Leo asked about the real interest (risk) and found a creative solution; both sides gave something.</p>")]},
+ '117': {'title': 'Writing · A deal summary', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Why should you summarise a deal in writing on the same day?</i> (No misunderstandings – especially across cultures.)</p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue thanks · teal what we agreed · amber conditions · purple next steps · grey request for confirmation')),
+   it(22, 'Conditions', 'Pairs · 4 min', 4, A('If bars remain unsold …, Verdeo will … · as long as … · provided that …')),
+   it(23, 'Write a summary', 'Individual · 15 min', 15, "<p>Students write 120–150 words from the notes. Can be set as homework.</p>" + X('MODEL ANSWER', "Dear Ms Rossi, Thank you for a very productive meeting today. Here is a summary of what we agreed. Price: €4.20 per unit. Volume: 5,000 units a month for 18 months. Delivery: every two weeks to your Milan warehouse. Payment: within 45 days. As long as monthly orders stay above 5,000 units, we will cover the cost of in-store displays. Our legal team will send you the contract by Friday 14 March. Could you please confirm that this summary is correct? Kind regards, Pedro Lima"))]},
  '118': {'title': 'Real-world task · Negotiate a supply deal', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Pairs: supplier and buyer. Hand out the role cards (Photocopiable 19). Give ten minutes for the negotiation.</p>"),
    it(24, 'Prepare', 'Individual · 8 min', 8, "<p>Students note their bottom line, their interests, their alternative and three things they can offer.</p>"),

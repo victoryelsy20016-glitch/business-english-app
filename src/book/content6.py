@@ -13,7 +13,7 @@ TRACKS = [
   "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\n"
   "LEO: Nice to meet you, Yuna. Leo Martins.\n"
   "YUNA: Is this your first time in Busan?\n"
-  "LEO: It is, yes. I got in on Sunday night. It's a beautiful city – but I got a bit lost on my first night.\n"
+  "LEO: It is, yes. I got in on Sunday night. It's a beautiful city.\n"
   "YUNA: Ha! It happens to everyone. Where are you staying?\n"
   "LEO: Near Haeundae Beach. Can you recommend anywhere to eat?\n"
   "YUNA: If you like fish, you should try Jagalchi market. And if you like spicy food, you'll love dwaeji gukbap – it's a pork soup. It's a Busan speciality.\n"
@@ -57,7 +57,7 @@ EX = {
  'u6a3': gap('3 · Travel and events', [('1. boarding pass → ___', ['d']), ('2. connecting flight → ___', ['f']), ('3. jet lag → ___', ['a']), ('4. itinerary → ___', ['g']),
    ('5. venue → ___', ['b']), ('6. catering → ___', ['h']), ('7. guest list → ___', ['c']), ('8. stand → ___', ['e'])],
    note='a tiredness after a long flight · b the place where an event happens · c the names of people invited · d the document you show to get on a plane · e the space where a company shows its products at a fair · f a second flight to complete a journey · g a detailed plan of a trip · h the food and drink at an event'),
- 'u6a4': gap("4 · Leo's message", [('Hi Hana, bad news! My flight is ___ – two hours late.', ['delayed']), ("So I'll miss my ___ flight in Tokyo.", ['connecting']),
+ 'u6a4': gap("4 · Leo's message", [('Hi Hana, bad news! My flight is ___ – seven hours late.', ['delayed']), ("So I'll miss my ___ flight in Tokyo.", ['connecting']),
    ("The airline will put me on the next one. I've got a new boarding ___.", ['pass']), ("I'll ___ in at the hotel around midnight.", ['check']),
    ("Can you send me the guest ___ for Monday's dinner?", ['list']), ('PS I think I\'ll have terrible jet ___ tomorrow!', ['lag'])]),
  'u6a6': quiz('6 · The first conditional', [
@@ -92,18 +92,18 @@ EX = {
    ('check in – which sounds link?', ['k + i', 'n + c'], 0), ('pick it up – how many links?', ['one', 'two'], 1),
    ('get on a plane – which sounds link?', ['t + o and n + a', 'g + e'], 0), ('look around – which sounds link?', ['k + a', 'd + l'], 0)],
    note='A consonant at the end of a word links to a vowel at the start of the next word.', audio='6.3'),
- 'u6a16': quiz("16 · Ji-woo's invitation", [
+ 'u6a16': quiz("21 · Ji-woo's invitation", [
    ('Blue: “Dear Ms Seo, We are delighted to invite you …”', ['programme', 'reply', 'greeting and purpose', 'date, time and venue', 'closing'], 2),
    ('Teal: “The party will take place on Friday 28 November …”', ['programme', 'reply', 'greeting and purpose', 'date, time and venue', 'closing'], 3),
    ('Amber: “After a short welcome at 7.30, our CEO …”', ['programme', 'reply', 'greeting and purpose', 'date, time and venue', 'closing'], 0),
    ('Purple: “Please let us know by 14 November …”', ['programme', 'reply', 'greeting and purpose', 'date, time and venue', 'closing'], 1),
    ('Grey: “We look forward to seeing you …”', ['programme', 'reply', 'greeting and purpose', 'date, time and venue', 'closing'], 4)]),
- 'u6a20': quiz('20 · What happens to Leo?', [
+ 'u6a20': quiz('17 · What happens to Leo?', [
    ('His phone died on the plane.', YN, 0), ('His suitcase went to Tokyo.', YN, 0), ('He took the metro to the hotel.', YN, 1),
    ('A taxi driver who spoke Portuguese helped him.', YN, 0), ('He bought a suit at the fair.', YN, 1), ('His suitcase arrives at the end.', YN, 0)], audio='6.4'),
- 'u6a21': quiz('21 · True or false?', [('Hana called Leo ten times.', TF, 0), ('It was sunny when Leo arrived.', TF, 1),
+ 'u6a21': quiz('18 · True or false?', [('Hana called Leo ten times.', TF, 0), ('It was sunny when Leo arrived.', TF, 1),
    ('Ji-woo solved a problem at a launch event.', TF, 0), ('Min-jun arrived early for his interview.', TF, 1), ('Leo wants to hire Ji-woo.', TF, 0)], audio='6.4'),
- 'u6a22': gap('22 · What they say', [('A taxi driver picked me ___.', ['up']), ("If the airline doesn't find my bag, I'll ___ to buy a suit.", ['have']),
+ 'u6a22': gap('19 · What they say', [('A taxi driver picked me ___.', ['up']), ("If the airline doesn't find my bag, I'll ___ to buy a suit.", ['have']),
    ("If they find it, they'll drop it ___ at your hotel.", ['off']), ('What will you do if a big event ___ wrong?', ['goes']),
    ("If you join Verdeo, what ___ you do in your first month?", ['will']), ('Your suitcase has ___ from Tokyo!', ['arrived'])]),
  'u6can': cando('In a nutshell · Unit 6', ['book travel and hotels and ask for services.', 'deal with travel problems.', 'talk about possible future situations with the first conditional.',
@@ -120,9 +120,9 @@ OVERVIEW = {
    ('Listening', '6.1 Business travellers · 6.2 Small talk at the trade fair · 6.3 Linking sounds · 6.4 Connected, Episode 6'),
    ('Writing', 'An invitation to a company event (100–130 words)'), ('Real-world task', 'Plan a launch event for 120 guests and present it'),
    ('CEFR (B2)', 'Can deal with most situations when travelling for work; can make small talk with new contacts; can present a plan with possible consequences.')],
- 'plan': [('Lesson 1', 'Opener (pp. 62–63) · Vocabulary (p. 64) · Grammar (p. 65)'), ('Lesson 2', 'Reading (p. 66) · Functional language and pronunciation (p. 67) · Writing: activities 16–17 (p. 68)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 6 (p. 69) · Real-world task (p. 70) · In a nutshell (p. 71)')],
- 'short': 'Set the reading (p. 66) and the invitation (activity 18) as homework. Do the real-world task with one budget for the whole class.',
+ 'plan': [('Lesson 1', 'Opener (pp. 62–63) · Vocabulary (p. 64) · Grammar (p. 65)'), ('Lesson 2', 'Reading (p. 66) · Functional language and pronunciation (p. 67) · Connected, Episode 6: activities 16–17 (p. 68)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 69) · Real-world task (p. 70) · In a nutshell (p. 71)')],
+ 'short': 'Set the reading (p. 66) and the invitation (activity 23) as homework. Do the real-world task with one budget for the whole class.',
  'before': ['Bring a real boarding pass, hotel booking or event invitation if you have one.', 'Print Photocopiable 11 (event planning cards) for the real-world task.', 'Find out about gift customs in your students\' main business partner countries.'],
  'warmer': ('Warmer · The best and worst trip', '<p>Tell students about your best and worst trip in two sentences each. Students guess which details are true. Then in pairs they share their own best and worst trips and choose the funniest one for the class.</p>'),
 }
@@ -132,9 +132,9 @@ PAGES = {
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a trade fair, stands, visitors, samples, business cards. Ask: <i>Have you ever been to a trade fair? What did you do there?</i></p>"),
    it('1b', "Read Leo's itinerary", 'Individual · 3 min', 3, A('1 Tokyo  2 four  3 B14  4 10.00 (10 a.m.)') + X('FOCUS', 'Pre-teach <i>itinerary</i> and <i>stand</i>. Both come back on p. 64.')),
    it('1c', 'Your travel', 'Pairs · 4 min', 4, "<p>Students ask and answer the three questions. Collect the most common travel problems on the board – they come back in activity 8.</p>"),
-   bx('bc', 'Teaching tip · The Verdeo story', "<p>At the end of Episode 5, Leo's phone was going to die and he was flying to Busan. Ask: <i>What do you think will happen in Busan?</i> Keep the predictions for p. 69.</p>")]},
+   bx('bc', 'Teaching tip · The Verdeo story', "<p>At the end of Episode 5, Leo's phone was going to die and he was flying to Busan. Ask: <i>What do you think will happen in Busan?</i> Keep the predictions for p. 68.</p>")]},
  '63': {'title': 'Opener · On the road', 'items': [
-   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 6.1', 6, "<p>Students look at A–D and predict each person's tip. Play the audio twice.</p>" + A('<b>Sara</b> Frankfurt · check in online the night before<br><b>Kenji</b> Mexico · take a small gift (not too expensive)<br><b>Amara</b> conferences · if a flight is cancelled, call the hotel first<br><b>David</b> Asia · morning flight, stay awake until 10 p.m.')),
+   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 6.1', 6, "<p>Students look at A–D and predict each person's tip. Play the audio twice.</p>" + A('<b>Sara</b> Frankfurt · check in online the night before<br><b>Kenji</b> Mexico · take a small gift (not too expensive)<br><b>Amara</b> on the road · if a flight is cancelled, call the hotel first<br><b>David</b> Asia · morning flight, stay awake until 10 p.m.')),
    it('2b', 'Your tips', 'Pairs · 4 min', 4, "<p>Pairs agree on the best tip and add one of their own. Write the best tips on the board – students can use them in the real-world task.</p>"),
    bx('st', 'Audioscript 6.1', "<p><b>Sara</b> If you check in online, you can choose a good seat … <b>Kenji</b> If you bring a gift, people remember you … <b>Amara</b> If my flight is cancelled, I call the hotel first … <b>David</b> If you go to bed early, you wake up at three in the morning.</p><p class='sm'>Notice: these are real conditionals; they prepare the grammar on p. 65.</p>")]},
  '64': {'title': 'Vocabulary · Travel, hotels and events', 'items': [
@@ -159,18 +159,18 @@ PAGES = {
    it(13, 'Linking sounds', 'Individual · 4 min · Audio 6.3', 4, A('1 k + i  2 two (k + i, t + u)  3 t + o and n + a  4 k + a') + X('TIP', 'Students draw a curve between the linked sounds, then say the phrases fast: <i>pi-ki-tup</i>.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 6.3', 3, "<p>Pairs repeat the sentences, then make new ones with <i>pick it up, drop it off, check in</i>.</p>"),
    it(15, 'Mingle', 'Whole class · 8 min', 8, "<p>Students stand up and imagine they are at a trade fair. Each conversation lasts two minutes: start, keep it going with safe topics, give one recommendation, end politely, move on.</p>" + X('MIXED ABILITY', 'Weaker students can keep the table open. Stronger students must use two first conditionals.'))]},
- '68': {'title': 'Writing · An invitation', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What information do you need before you say yes to an invitation?</i></p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue greeting and purpose · teal date, time and venue · amber programme · purple reply · grey closing')),
-   it(17, 'Formal phrases', 'Pairs · 4 min', 4, A('We are delighted to invite you … · The party will take place on … · Please let us know by … whether you will be able to attend. · We look forward to seeing you.')),
-   it(18, 'Write an invitation', 'Individual · 15 min', 15, "<p>Students use the event card. They write 100–130 words in five parts. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (all details) · Language (formal phrases, future forms) · Organisation (5 parts) · Register (friendly but formal). Mark out of 5 each.') + X('MODEL ANSWER', "Dear colleagues, We are delighted to invite you to our end-of-year dinner. It will take place on Friday 12 December at 7 p.m. at Casa Verde, 24 Rua Augusta. After a welcome drink, our CEO will present the year's results, and dinner will be served at 8.30. Dress code: smart casual. Please let Ana know by 1 December if you can come and if you have any dietary needs. We look forward to celebrating with you! Best wishes, The Events Team"))]},
- '69': {'title': 'Connected · Episode 6: Lost in Busan', 'items': [
+ '68': {'title': 'Connected · Episode 6: Lost in Busan', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Leo is in Busan for a food trade fair. Hana has organised interviews with two candidates for the marketing assistant job. At the end of Episode 5, Leo's phone was dying …</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Leo looks tired; he is wearing a new shirt; maybe he got lost. Compare with the predictions from p. 62.</p>"),
-   it(20, 'What happens to Leo?', 'Individual · 4 min · Audio 6.4', 4, A('Yes: 1, 2, 4, 6 · No: 3 (he tried to walk, then a taxi), 5 (a shirt from the hotel shop)')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 6.4', 5, A('1 T  2 F – it was raining.  3 T  4 F – he arrived an hour late.  5 T')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 up  2 have  3 off  4 goes  5 will  6 arrived')),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Ji-woo stays calm, solves problems fast and has a clear plan. Ask students for one interview question they would add.</p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Leo looks tired; he is wearing a new shirt; maybe he got lost. Compare with the predictions from p. 62.</p>"),
+   it(17, 'What happens to Leo?', 'Individual · 4 min · Audio 6.4', 4, A('Yes: 1, 2, 4, 6 · No: 3 (he tried to walk, then a taxi), 5 (a shirt from the hotel shop)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 6.4', 5, A('1 T  2 F – it was raining.  3 T  4 F – he arrived an hour late.  5 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 up  2 have  3 off  4 goes  5 will  6 arrived')),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Most groups choose Ji-woo: she stays calm, solves problems fast and has a clear plan – and Min-jun arrived late. Ask students for one interview question they would add.</p>")]},
+ '69': {'title': 'Writing · An invitation', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What information do you need before you say yes to an invitation?</i></p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue greeting and purpose · teal date, time and venue · amber programme · purple reply · grey closing')),
+   it(22, 'Formal phrases', 'Pairs · 4 min', 4, A('We are delighted to invite you … · The party will take place on … · Please let us know by … whether you will be able to attend. · We look forward to seeing you.')),
+   it(23, 'Write an invitation', 'Individual · 15 min', 15, "<p>Students use the event card. They write 100–130 words in five parts. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (all details) · Language (formal phrases, future forms) · Organisation (5 parts) · Register (friendly but formal). Mark out of 5 each.') + X('MODEL ANSWER', "Dear colleagues, We are delighted to invite you to our end-of-year dinner. It will take place on Friday 12 December at 7 p.m. at Casa Verde, 24 Rua Augusta. After a welcome drink, our CEO will present the year's results, and dinner will be served at 8.30. Dress code: smart casual. Please let Ana know by 1 December if you can come and if you have any dietary needs. We look forward to celebrating with you! Best wishes, The Events Team"))]},
  '70': {'title': 'Real-world task · Plan a launch event', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Read the scenario. Put students in groups of three or four. Hand out the planning cards (Photocopiable 11).</p>"),
    it(24, 'Plan', 'Groups · 10 min', 10, "<p>Groups choose a venue, a programme, catering and a gift for guests, and stay inside the budget. Remind them to think about guests from abroad.</p>"),

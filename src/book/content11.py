@@ -78,17 +78,17 @@ EX = {
  'u11L13': quiz('13 · Pausing and emphasis', [
    ('Where does the speaker pause?', ['between chunks of meaning', 'after every word'], 0), ('Which word is stressed? "ninety-two THOUSAND bars"', ['ninety-two', 'thousand', 'bars'], 1),
    ('Why do presenters pause?', ['to give the audience time to understand', 'because they forgot the text'], 0)], note='Listen. Mark the pauses and the stressed words.', audio='11.3'),
- 'u11a16': quiz('16 · Slides and speaker notes', [
+ 'u11a16': quiz('21 · Slides and speaker notes', [
    ('Blue: “Korea · six months in numbers”', ['title slide', 'key number', 'reason', 'next step'], 0),
    ('Teal: “+1,000% – 8,000 to 92,000 bars”', ['title slide', 'key number', 'reason', 'next step'], 1),
    ('Amber: “Why? Flavours · Influencer · GoMart”', ['title slide', 'key number', 'reason', 'next step'], 2),
    ('Purple: “Next: Japan 2027”', ['title slide', 'key number', 'reason', 'next step'], 3)]),
- 'u11a20': quiz('20 · The launch pitch', [
+ 'u11a20': quiz('17 · The launch pitch', [
    ('Leo says he will talk about three things.', YN, 0), ('Sales peaked in December.', YN, 1), ('Shipping costs have fallen slightly.', YN, 0),
    ('Leo expects sales to fall in the summer.', YN, 0), ('Leo proposes an Asia office in Seoul.', YN, 0), ('Marina wants to talk to Rafael after the call.', YN, 1)], audio='11.4'),
- 'u11a21': quiz('21 · True or false?', [('Sales rose by more than 1,000% in six months.', TF, 0), ("Rafael's question is about the summer.", TF, 0),
-   ('The summer forecast is 90,000 bars a month.', TF, 1), ('40% of buyers are repeat customers.', TF, 0), ('No Japanese distributors have contacted Verdeo.', TF, 1)], audio='11.4'),
- 'u11a22': gap('22 · What they say', [("Can everyone see the first ___?", ['slide']), ("I'd like to tell you ___ things today.", ['three']),
+ 'u11a21': quiz('18 · True or false?', [('Costs have risen faster than sales.', TF, 1), ("Rafael's question is about the summer.", TF, 0),
+   ('The summer forecast is 90,000 bars a month.', TF, 1), ('Leo presents in the morning, Seoul time.', TF, 1), ('No Japanese distributors have contacted Verdeo.', TF, 1)], audio='11.4'),
+ 'u11a22': gap('19 · What they say', [("Can everyone see the first ___?", ['slide']), ("I'd like to tell you ___ things today.", ['three']),
    ('Then, after the influencer campaign, they rose ___.', ['dramatically']), ("I'm ___ to that.", ['coming']),
    ("That's a good ___.", ['question']), ('Which ___ me to my third point.', ['brings'])]),
  'u11can': cando('In a nutshell · Unit 11', ['structure a presentation with a clear beginning, middle and end.', 'use signposting language to guide my audience.', 'describe trends and graphs with verbs, nouns, adjectives and adverbs.',
@@ -105,9 +105,9 @@ OVERVIEW = {
    ('Listening', '11.1 Describing graphs · 11.2 Signposting · 11.3 Pausing and emphasis · 11.4 Connected, Episode 11'),
    ('Writing', 'Three slides and speaker notes'), ('Real-world task', 'Present the results'),
    ('CEFR (B2)', 'Can give a clear, well-structured presentation with signposting; can describe trends in data accurately; can handle questions with some spontaneity.')],
- 'plan': [('Lesson 1', 'Opener (pp. 120–121) · Vocabulary (p. 122) · Grammar (p. 123)'), ('Lesson 2', 'Reading (p. 124) · Functional language and pronunciation (p. 125) · Writing: activities 16–17 (p. 126)'),
-   ('Lesson 3', 'Writing: activity 18 · Connected, Episode 11 (p. 127) · Real-world task (p. 128) · In a nutshell (p. 129)')],
- 'short': 'Set the reading (p. 124) and the slides (activity 18) as homework. In the task, each group presents one graph only.',
+ 'plan': [('Lesson 1', 'Opener (pp. 120–121) · Vocabulary (p. 122) · Grammar (p. 123)'), ('Lesson 2', 'Reading (p. 124) · Functional language and pronunciation (p. 125) · Connected, Episode 11: activities 16–17 (p. 126)'),
+   ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 127) · Real-world task (p. 128) · In a nutshell (p. 129)')],
+ 'short': 'Set the reading (p. 124) and the slides (activity 23) as homework. In the task, each group presents one graph only.',
  'before': ['Bring a real graph from a newspaper or your company.', 'Print Photocopiable 21 (data cards) for the real-world task.', 'If possible, prepare a short presentation with very bad slides – students love correcting them.'],
  'warmer': ('Warmer · The worst presentation', '<p>Students describe the worst presentation they have ever seen – what made it so bad? Collect ideas on the board (too much text, too long, reading the slides …). Keep the list for the reading on p. 124.</p>'),
 }
@@ -142,18 +142,18 @@ PAGES = {
    it(13, 'Pausing and emphasis', 'Individual · 4 min · Audio 11.3', 4, A('1 between chunks of meaning  2 thousand  3 to give the audience time to understand') + X('TIP', 'Students mark | for pauses and underline stressed words in the next sentence, then read it aloud.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 11.3', 3, "<p>Pairs read the text with pauses and emphasis. The partner gives feedback: too fast, too slow, just right?</p>"),
    it(15, 'Handling questions', 'Groups · 8 min', 8, "<p>One student presents a graph for one minute; the group asks difficult questions. The presenter uses the phrases from the table.</p>")]},
- '126': {'title': 'Writing · Slides and speaker notes', 'items': [
-   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>How many words should a slide have?</i> Collect answers – the model has fewer than ten per slide.</p>"),
-   it(16, 'Match the colours', 'Individual · 3 min', 3, A('blue title slide · teal key number · amber reason · purple next step')),
-   it(17, 'Speaker notes', 'Pairs · 4 min', 4, A('Notes use full sentences with signposts and trend language; slides use only key words and numbers.')),
-   it(18, 'Write slides and notes', 'Individual · 15 min', 15, "<p>Students prepare three slides and short notes from the data card.</p>" + X('MODEL NOTES', "Slide 1: Today I'd like to show you how our online shop has grown this year. Slide 2: As you can see, orders have risen steadily since January – from 2,000 to 7,500 a month. That's an increase of 275%. Slide 3: There are three reasons: the new app, free delivery and our summer campaign. To sum up, the trend is very positive, and we expect 10,000 orders a month by December."))]},
- '127': {'title': 'Connected · Episode 11: The launch pitch', 'items': [
+ '126': {'title': 'Connected · Episode 11: The launch pitch', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Verdeo signed the GoMart deal. Six months after the launch, Leo presents the Korea results to Marina, Rafael and the board – online, from Seoul.</p>"),
-   it(19, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict Leo's three main points.</p>"),
-   it(20, 'The launch pitch', 'Individual · 4 min · Audio 11.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (in May), 6 (with Leo)')),
-   it(21, 'True or false?', 'Individual · 5 min · Audio 11.4', 5, A('1 T  2 T  3 F – about 70,000  4 T  5 F – three have contacted Verdeo')),
-   it(22, 'What they say', 'Individual · 4 min', 4, A('1 slide  2 three  3 dramatically  4 coming  5 question  6 brings')),
-   it(23, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: rule of three, a clear graph, an honest answer to a hard question, a clear proposal at the end.</p>")]},
+   it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what Leo will ask the board for. Collect ideas; check after the episode (an Asia office in Seoul).</p>"),
+   it(17, 'The launch pitch', 'Individual · 4 min · Audio 11.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (in May), 6 (with Leo)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 11.4', 5, A('1 F – costs have risen much more slowly  2 T  3 F – about 70,000  4 F – it is late in the evening in Seoul  5 F – three have contacted Verdeo')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 slide  2 three  3 dramatically  4 coming  5 question  6 brings')),
+   it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: rule of three, a clear graph, an honest answer to a hard question, a clear proposal at the end.</p>")]},
+ '127': {'title': 'Writing · Slides and speaker notes', 'items': [
+   it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>How many words should a slide have?</i> Collect answers – the model has fewer than ten per slide.</p>"),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue title slide · teal key number · amber reason · purple next step')),
+   it(22, 'Speaker notes', 'Pairs · 4 min', 4, A('Notes use full sentences with signposts and trend language; slides use only key words and numbers.')),
+   it(23, 'Write slides and notes', 'Individual · 15 min', 15, "<p>Students prepare three slides and short notes from the data card.</p>" + X('MODEL NOTES', "Slide 1: Today I'd like to show you how our online shop has grown this year. Slide 2: As you can see, orders have risen steadily since January – from 2,000 to 7,500 a month. That's an increase of 275%. Slide 3: There are three reasons: the new app, free delivery and our summer campaign. To sum up, the trend is very positive, and we expect 10,000 orders a month by December."))]},
  '128': {'title': 'Real-world task · Present the results', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Groups of three. Hand out the data cards (Photocopiable 21). Each group presents in three minutes.</p>"),
    it(24, 'Prepare', 'Groups · 12 min', 12, "<p>Groups prepare an introduction with three parts, one graph, signposts and a conclusion.</p>"),

@@ -11,7 +11,7 @@ def p52():
 <div class="opt">Can you<br>hear me?</div>
 <div class="frame" style="left:15mm;right:15mm;top:59mm;height:103mm">{photo('u5-hero', 'Man with a headset on a video call at a desk, laptop and city view', 'Photorealistic editorial photo, Brazilian man in his early thirties with short dark hair and a teal shirt wearing a light headset, smiling and waving at his laptop on a video call, modern office desk by a window with São Paulo skyline, notebook and coffee, natural light, 3:2')}</div>
 <div class="wcard" style="right:18mm;top:84mm;width:80mm">
- <div class="wk">Leo's week · 7–11 October</div>
+ <div class="wk">Leo's week · 6–10 October</div>
  <div style="color:#5d6b7e;font-size:10.6px;margin-bottom:1.6mm">All times São Paulo (Rotterdam +5 h · Seoul +12 h)</div>
  <table style="width:100%;font-size:11.6px;line-height:1.5;border-collapse:collapse">
  <tr><td style="font-weight:700;width:11mm;vertical-align:top">Mon</td><td>9.00 Call with Tom <span style="color:#5d6b7e">(14.00 Rotterdam)</span></td></tr>
@@ -86,20 +86,20 @@ def p55():
 
 def p56():
     text = '''<div class="text"><div class="tk">Text 5.1 · From the Nordhaven Shipping newsletter</div>
-<h3>Nine time zones, one team</h3>
+<h3>Three time zones, one team</h3>
 <p>Our customer team works from Rotterdam, Singapore and São Paulo. Here are five lessons we've learnt – some of them the hard way.</p>
 <p><span class="pl">A</span><b>Share the pain.</b> If the same people always join calls at 7 a.m. or 10 p.m., they get tired – and quiet. We change the meeting time every month, so everyone has some early and some late calls.</p>
 <p><span class="pl">B</span><b>Always write the time zone.</b> '3 p.m.' means nothing in a global team. Write '15.00 CET / 22.00 SGT' and send a calendar invitation, so it appears in everyone's own time.</p>
 <p><span class="pl">C</span><b>Not everything needs a call.</b> Updates and simple questions work well in writing or in a short recorded video. Save live calls for discussions and decisions.</p>
 <p><span class="pl">D</span><b>Agree on the camera.</b> Some people love video, others hate it. We keep cameras on for the first five minutes to say hello, then people can switch them off.</p>
 <p><span class="pl">E</span><b>Check, then check again.</b> On a bad line, it's easy to hear 15 instead of 50. Repeat important numbers and dates, and send a short summary after every call.</p>
-<p style="margin:0;color:#5d6b7e;font-size:11.4px">Emma Visser, Customer Team Lead</p></div>'''
+<p style="margin:0;color:#5d6b7e;font-size:11.4px">Emma Visser, Sales Manager</p></div>'''
     left = f'''{text}'''
     right = f'''{photo('u5-reading', 'Woman on a late-evening video call, world clocks on the wall', 'Photorealistic photo, Dutch woman in her late thirties with blond hair tied back, working late in a home office in the evening, on a video call on her laptop with colleagues, three wall clocks labelled with cities behind her, warm desk lamp, cosy and professional, 3:2', 'round', 'height:50mm;margin-bottom:4mm')}
 {ex(9, 'Read the text. Which tip (A–E) helps in each situation?', 'i', 4, hs='u5a9', body=ol(['A colleague in Singapore is always tired in your 9 a.m. meetings.', 'You only want to tell the team that the report is ready.', 'A customer thinks the price is €15, not €50.', 'Half the team arrives one hour late for a call.', 'A new colleague feels shy on camera.'], 'li tight'))}
 {ex(10, 'True or false? Correct the false sentences.', 'i', 4, hs='u5a10', body=ol(['The team has offices in three countries.', 'Nordhaven always has meetings at the same time.', 'Calls are best for discussions and decisions.', 'Cameras must be on for the whole meeting.'], 'li tight'))}
 {ex(11, 'Find words in the text that mean …', 'i', 3, hs='u5a11', body=ol(['the difficult or unpleasant part (A)', 'filmed and saved to watch later (C)', 'turn off (D)', 'a phone connection (E)'], 'li tight'))}'''
-    body = f'''<div class="kick">Reading</div><h1>Nine time zones, one team</h1>
+    body = f'''<div class="kick">Reading</div><h1>Three time zones, one team</h1>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}
 {box('tip', 'Over to you', '<p>Which tip is the most useful for you? Do you work or study with people in other time zones? What problems do you have?</p>', style='margin-top:4mm')}</div><div class="col">{right}</div></div>'''
     return P(56, 'working across time zones', body)
@@ -129,33 +129,33 @@ def p58():
     mail = '''<div class="doc"><div class="dh"><b>To</b> Hana Kim<br><b>Subject</b> Can we move Thursday's interviews?</div><div class="db">
 <p><span class="hl6">Hi Hana,</span></p>
 <p><span class="hl1">I'm really sorry, but I'm afraid I can't do the interviews on Thursday. Marina has moved the launch meeting to Thursday evening, and it's going to finish very late.</span></p>
-<p><span class="hl2">Would Friday work for you instead? I could do 8.00–10.00 São Paulo time (20.00–22.00 in Seoul). Alternatively, we could meet the candidates in person in Busan on Monday the 14th.</span></p>
+<p><span class="hl2">Would Friday work for you instead? I could do 8.00–10.00 São Paulo time (20.00–22.00 in Seoul). Alternatively, we could meet the candidates in person in Busan on Monday the 13th.</span></p>
 <p><span class="hl3">Could you let me know which option is better for you? I'll send a new invitation as soon as you confirm.</span></p>
 <p style="margin:0"><span class="hl4">Sorry again, and thanks for being so flexible!<br>Best, Leo</span></p></div></div>'''
     left = f'''{mail}
-{ex(16, 'Match each colour in the email to its content.', 'i', 3, hs='u5a16', body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6mm 5mm;margin-top:2mm;font-size:12.8px"><div>a suggesting new times</div><div>c apologising and giving a reason</div><div>b thanks and closing</div><div>d asking for confirmation</div></div>')}
-{ex(17, 'How does Leo make the time clear for Hana? Find two future forms in the email. Why does he use them?', 'p', 4)}'''
+{ex(21, 'Match each colour in the email to its content.', 'i', 3, hs='u5a16', body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6mm 5mm;margin-top:2mm;font-size:12.8px"><div>a suggesting new times</div><div>c apologising and giving a reason</div><div>b thanks and closing</div><div>d asking for confirmation</div></div>')}
+{ex(22, 'How does Leo make the time clear for Hana? Find two future forms in the email. Why does he use them?', 'p', 4)}'''
     right = f'''{box('ul', 'Useful phrases', '<p><b>Apologising</b> I\'m really sorry, but … · I\'m afraid I can\'t make …<br><b>Reason</b> Something urgent has come up. · I\'m going to be travelling.<br><b>New time</b> Would … work for you instead? · How about …? · I could do …<br><b>Confirming</b> Could you let me know …? · Please confirm …<br><b>Closing</b> Thanks for being so flexible. · Sorry for any inconvenience.</p>')}
 {box('str', 'Strategy · Always add the time zone', '<p>Write times in both zones: <i>8.00 São Paulo / 20.00 Seoul</i>. Offer two options so the other person can choose quickly – and send a new calendar invitation when they confirm.</p>')}
-{ex(18, 'Choose a situation. Write an email (70–100 words) to move the call. Use the four parts of the model.', 'i', 12, body='<div class="wbox" style="font-size:12px;line-height:1.6"><b>A</b> You have a call with a client in London on Thursday at 10.00 (their time), but you have to fly that day.<br><b>B</b> You have a team call with a colleague in Mexico City tomorrow, but you\'re ill.</div><div class="lines"><div></div><div></div><div></div><div></div><div></div></div>')}'''
+{ex(23, 'Choose a situation. Write an email (70–100 words) to move the call. Use the four parts of the model.', 'i', 12, body='<div class="wbox" style="font-size:12px;line-height:1.6"><b>A</b> You have a call with a client in London on Thursday at 10.00 (their time), but you have to fly that day.<br><b>B</b> You have a team call with a colleague in Mexico City tomorrow, but you\'re ill.</div><div class="lines"><div></div><div></div><div></div><div></div><div></div></div>')}'''
     body = f'''<div class="kick">Writing</div><h1>Can we move our call?</h1><div class="intro">Plans change. A clear, polite email helps you move a meeting without problems – and keeps a good relationship.</div>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}</div><div class="col">{right}</div></div>'''
-    return P(58, 'changing appointments', body)
+    return P(59, 'changing appointments', body)
 
 def p59():
-    notes = f'''<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Hana's notes</b></div><div class="db" style="line-height:2">New day: {B()} (1) the 14th<br>Place: {B()} (2), at the trade fair<br>Time: {B()} (3) a.m.<br>Candidates: Ji-woo {B()} (4) and Min-jun Lee<br>Leo's hotel: Haeundae {B()} (5) Hotel</div></div>'''
-    left = f'''{ex(19, 'Look at the photo. What problem is Leo having? What do you think he needs to ask Hana?', 'p', 3)}
-{ex(20, 'Listen to the episode. Tick (✓) the problems they have.', 'i', 4, audio='5.4', hs='u5a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ Leo\'s screen freezes.<br>☐ Hana can\'t hear Leo – he\'s breaking up.<br>☐ There\'s a lot of background noise.<br>☐ Leo\'s battery is going to die.<br>☐ Tom joins the call by mistake.</div>')}
-{ex(21, 'Listen again and complete Hana\'s notes.', 'i', 5, audio='5.4', hs='u5a21', body=notes)}'''
-    right = f'''{ex(22, 'Complete what they say. Then check in the audioscript on page 160.', 'i', 4, hs='u5a22', body=ol([f'Leo? You\'re {B()} up. Can you hear me?', f'I\'m afraid I can\'t {B()} Thursday.', f'Would Monday {B()} for you instead?', f'Sorry, did you {B()} nine or ten?', f'Could you {B()} that, please?', f'I\'ll {B()} you the details by email.']))}
-{ex(23, 'Discuss. Are job interviews better on video or in person? Why?', 'g', 5)}
-{box('tip', 'Next in Connected', '<p>Episode 6: <i>Lost in Busan</i> – Leo arrives in Korea for the trade fair. What could possibly go wrong?</p><p class="sm">The audioscript is on page 160.</p>')}'''
+    notes = f'''<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Hana's notes</b></div><div class="db" style="line-height:2">New day: {B()} (1) the 13th<br>Place: {B()} (2), at the trade fair<br>Time: {B()} (3) a.m.<br>Candidates: Ji-woo {B()} (4) and Min-jun Lee<br>Leo's hotel: Haeundae {B()} (5) Hotel</div></div>'''
+    left = f'''{ex(16, 'Look at the photo. What problem is Leo having? What do you think he needs to ask Hana?', 'p', 3)}
+{ex(17, 'Listen to the episode. Tick (✓) the problems they have.', 'i', 4, audio='5.4', hs='u5a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ Leo\'s screen freezes.<br>☐ Hana can\'t hear Leo – he\'s breaking up.<br>☐ There\'s a lot of background noise.<br>☐ Leo\'s battery is going to die.<br>☐ Tom joins the call by mistake.</div>')}
+{ex(18, 'Listen again and complete Hana\'s notes.', 'i', 5, audio='5.4', hs='u5a21', body=notes)}'''
+    right = f'''{ex(19, 'Complete what they say. Then check in the audioscript on page 160.', 'i', 4, hs='u5a22', body=ol([f'Leo? You\'re {B()} up. Can you hear me?', f'I\'m afraid I can\'t {B()} Thursday.', f'Would Monday {B()} for you instead?', f'Sorry, did you {B()} nine or ten?', f'Could you {B()} that, please?', f'I\'ll {B()} you the details by email.']))}
+{ex(20, 'Discuss. Are job interviews better on video or in person? Why?', 'g', 5)}
+{box('tip', 'Next in Connected', '<p>Episode 6: <i>Lost in Busan</i> – Leo arrives in Korea for the trade fair. What could possibly go wrong?</p>')}'''
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 5</span>
 <h1 style="margin-top:3mm">Can we move the call?</h1>
-<div class="intro">October. Leo is flying to Busan on Friday for a food trade fair. Before he goes, he needs to talk to Hana about the interviews for his new marketing assistant – but the connection isn't on his side.</div>
+<div class="intro">October. Leo is flying to Busan on Friday for a food trade fair. Before he goes, he needs to talk to Hana about the interviews for his new marketing assistant.</div>
 {photo('u5-connected', 'Leo on a laptop video call, frustrated; Hana on screen', 'Photorealistic photo, Brazilian man in his early thirties with short dark hair and a teal shirt sitting at a desk with a packed suitcase next to him, leaning towards his laptop with a frustrated smile, the laptop screen shows a Korean woman in her thirties in a Seoul office with a frozen, pixelated image, evening light, 16:9', 'round', 'height:64mm;margin-bottom:4.4mm', pos='center 25%')}
 <div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>'''
-    return P(59, 'Connected · Episode 5', body)
+    return P(58, 'Connected · Episode 5', body)
 
 def p60():
     cards = '''<div class="cards" style="margin-top:2.4mm;font-size:11px;white-space:nowrap">
@@ -192,4 +192,4 @@ def p61():
     return P(61, 'in a nutshell', body)
 
 PAGES = [(52, p52, 'Opener'), (53, p53, 'Opener'), (54, p54, 'Vocabulary'), (55, p55, 'Grammar'), (56, p56, 'Reading'),
-         (57, p57, 'Functional language & pronunciation'), (58, p58, 'Writing'), (59, p59, 'Connected · Ep. 5'), (60, p60, 'Real-world task'), (61, p61, 'In a nutshell')]
+         (57, p57, 'Functional language & pronunciation'), (58, p59, 'Connected · Ep. 5'), (59, p58, 'Writing'), (60, p60, 'Real-world task'), (61, p61, 'In a nutshell')]
