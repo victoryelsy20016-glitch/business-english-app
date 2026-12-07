@@ -1,6 +1,7 @@
 """Sharper pages for tablets and zoom: renders every page that has a source in two extra sizes,
-1920 px and 2560 px wide (WebP), next to the normal 1281-px JPG the app already uses.
-The app picks the size by itself (screen size, pixel density and zoom).
+1920 px and 2560 px wide (WebP), next to the normal 1281-px JPG the app already uses,
+plus a vector copy (SVG, pages/vec/) that stays perfectly sharp at any zoom.
+The app picks the version by itself (screen size, pixel density and zoom).
 Run:  python3 src/book/hires.py            (all pages with a source)
       python3 src/book/hires.py 62 63      (only those page numbers)
 Then commit pages/hd/ and book.js."""
@@ -12,17 +13,31 @@ import kit
 from render import CHROME
 from playwright.sync_api import sync_playwright
 from PIL import Image, ImageChops, ImageStat
+import base64, io
 
 MODS = ['unit4', 'unit5', 'unit6', 'unit7', 'unit8', 'unit9', 'unit10', 'unit11', 'unit12', 'extras', 'extras2']
 SIZES = [(1920, 2717), (2560, 3623)]                 # same proportions as 1281 x 1813
-OUT = os.path.join(ROOT, 'pages', 'hd'); TMP = tempfile.mkdtemp(prefix='bep-hd-')
-os.makedirs(OUT, exist_ok=True)
+OUT = os.path.join(ROOT, 'pages', 'hd'); OUTV = os.path.join(ROOT, 'pages', 'vec'); TMP = tempfile.mkdtemp(prefix='bep-hd-')
+os.makedirs(OUT, exist_ok=True); os.makedirs(OUTV, exist_ok=True)
 
 def pages():
     out = {}
     for m in MODS:
         for n, fn, _ in importlib.import_module(m).PAGES: out[n] = fn
     return out
+
+def slim_svg(path):
+    """Photos inside the SVG: re-save big ones as JPEG (max 1800 px, quality 80) so the vector page stays light."""
+    s = open(path).read()
+    def rep(m):
+        raw = base64.b64decode(m.group(2))
+        if len(raw) < 150_000: return m.group(0)
+        im = Image.open(io.BytesIO(raw)).convert('RGB')
+        if max(im.size) > 1800: im.thumbnail((1800, 1800), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=80, optimize=True, progressive=True)
+        return m.group(0) if b.tell() >= len(raw) else 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
+    s2 = re.sub(r'data:image/(jpeg);base64,([A-Za-z0-9+/=]+)', rep, s)
+    if s2 != s: open(path, 'w').write(s2)
 
 def raster(job):
     n, pdf = job
@@ -33,6 +48,9 @@ def raster(job):
         im = Image.open(base + '.png').convert('RGB')
         im.save(os.path.join(OUT, f'p{n:03d}-{w}.webp'), 'WEBP', quality=84, method=6)
         os.unlink(base + '.png')
+    # vector copy: text and drawings stay sharp at any zoom (photos inside keep their own resolution)
+    subprocess.run(['pdftocairo', '-svg', pdf, os.path.join(OUTV, f'p{n:03d}.svg')], check=True, stderr=subprocess.DEVNULL)
+    slim_svg(os.path.join(OUTV, f'p{n:03d}.svg'))
     # check: the same source at the app's normal size must give exactly today's page (same text, same photos)
     old = os.path.join(ROOT, 'pages', f'p{n:03d}.jpg'); chk = os.path.join(TMP, f'p{n:03d}-chk')
     if os.path.exists(old):
@@ -66,5 +84,7 @@ if __name__ == '__main__':
             if n in done:
                 h = hashlib.md5(b''.join(open(os.path.join(OUT, f'p{n:03d}-{w}.webp'), 'rb').read() for w, _ in SIZES)).hexdigest()[:8]
                 p['hd'] = h
+            sv = os.path.join(OUTV, f'p{n:03d}.svg')
+            if n in done and os.path.exists(sv): p['vec'] = hashlib.md5(open(sv, 'rb').read()).hexdigest()[:8]
     open(os.path.join(ROOT, 'book.js'), 'w', encoding='utf-8').write(head + 'const BOOK = ' + json.dumps(BOOK, ensure_ascii=False, indent=1) + ';\n')
     print('book.js: pages with sharp copies', len(done))
