@@ -1069,7 +1069,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 <script src="words.js"></script>
 <script src="teacher.js"></script>
 <script>
-{
+(function(){   /* one function scope for the whole app (a bare { } block confused older Safari: "Can't find variable: $") */
 const $ = id => document.getElementById(id);
 const audio = $('audio');
 const flat = [];
@@ -2720,7 +2720,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
     navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}
 }
-}
+})();
 </script>
 </body>
 </html>
