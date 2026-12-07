@@ -5099,7 +5099,7 @@ const BOOK = {
    "icon": "plane",
    "pages": [
     {
-     "img": "pages/p062.jpg?v=7390d6fa",
+     "img": "pages/p062.jpg?v=c4ead70d",
      "label": "p. 62 · Opener",
      "hotspots": [
       {
@@ -5110,7 +5110,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p063.jpg?v=83cd5f10",
+     "img": "pages/p063.jpg?v=07d19757",
      "label": "p. 63 · Opener",
      "hotspots": [
       {
@@ -5154,7 +5154,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p066.jpg?v=3bb4f19f",
+     "img": "pages/p066.jpg?v=97e8049e",
      "label": "p. 66 · Reading",
      "hotspots": [
       {
@@ -5213,7 +5213,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p069.jpg?v=2ebf7176",
+     "img": "pages/p069.jpg?v=ce1615f4",
      "label": "p. 69 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5244,7 +5244,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p070.jpg?v=6907e7eb",
+     "img": "pages/p070.jpg?v=0ea91fd6",
      "label": "p. 70 · Real-world task"
     },
     {
@@ -5286,7 +5286,7 @@ const BOOK = {
      "label": "p. 74 · Review 2 · Mediation"
     },
     {
-     "img": "pages/p075.jpg?v=50d3bc84",
+     "img": "pages/p075.jpg?v=0be4f3e8",
      "label": "p. 75 · Review 2 · Culture"
     }
    ],
@@ -6177,7 +6177,7 @@ const BOOK = {
      "note": "Complete the sentences with one word."
     }
    },
-   "card": "pages/card-u6.jpg?v=9bbc5030"
+   "card": "pages/card-u6.jpg?v=553f1c52"
   },
   {
    "short": "Unit 7",
@@ -6186,7 +6186,7 @@ const BOOK = {
    "icon": "headset",
    "pages": [
     {
-     "img": "pages/p076.jpg?v=2512f974",
+     "img": "pages/p076.jpg?v=085c5a02",
      "label": "p. 76 · Opener",
      "hotspots": [
       {
@@ -6197,7 +6197,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p077.jpg?v=3afada81",
+     "img": "pages/p077.jpg?v=bacbf2eb",
      "label": "p. 77 · Opener",
      "hotspots": [
       {
@@ -6241,7 +6241,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p080.jpg?v=c8bbe7e3",
+     "img": "pages/p080.jpg?v=0b1690fc",
      "label": "p. 80 · Reading",
      "hotspots": [
       {
@@ -6300,7 +6300,7 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p083.jpg?v=5a484dbf",
+     "img": "pages/p083.jpg?v=f4716382",
      "label": "p. 83 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -7082,7 +7082,7 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u7.jpg?v=13967a86"
+   "card": "pages/card-u7.jpg?v=893aa054"
   },
   {
    "short": "Unit 8",
