@@ -10,6 +10,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<script>/* if this browser cannot run the app, show why instead of a blank screen */
+window.__errs=[];window.addEventListener('error',function(e){try{window.__errs.push((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0));var b=document.getElementById('bootErr');if(!b){b=document.createElement('div');b.id='bootErr';b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff3f0;color:#7a1d10;border:2px solid #d9442a;border-radius:12px;padding:12px 14px;font:14px/1.4 -apple-system,sans-serif;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b);}b.textContent='The app could not start on this device. Please send a screenshot of this message.\n\n'+navigator.userAgent+'\n\n'+window.__errs.join('\n');}catch(x){}});</script>
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: calm, professional textbook companion
