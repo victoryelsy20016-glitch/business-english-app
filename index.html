@@ -1344,6 +1344,7 @@ function appGuideHTML(){
     <li><b>Pronunciation:</b> students repeat each word after the voice. If the voice is not English: <i>iPhone/iPad Settings → Accessibility → Spoken Content → Voices → English</i>; Android: <i>Settings → Text-to-speech</i>.</li></ul>
   <div class="kicker">2 · My progress</div>
   <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
+    <li><b>Reading on a phone:</b> the <b>full screen</b> button (four corners) hides everything except the tools and the page. Pinch and double tap zoom as usual.</li>
     <li><b>Daily reminder (Settings):</b> students choose a time and turn on notifications (on iPhone/iPad the app must first be added to the Home Screen). The reminder only arrives on days they have not studied yet, and says how many words are waiting. <b>Add to my calendar</b> works on any phone.</li>
     <li><b>Average score:</b> the best result of each exercise. Students can repeat an exercise to improve it.</li>
     <li><b>What's left</b> lists the exercises not done yet; <b>Try again to improve</b> lists those under 70%. Tapping one opens it on its page.</li>
@@ -2567,7 +2568,7 @@ function fitPop(el){   // the list uses all the room down to the bottom tabs, so
   const top = parseFloat(getComputedStyle(el).top) || 0, nav = document.querySelector('.tabs'),
         bottom = nav && nav.offsetParent !== null ? nav.getBoundingClientRect().top : innerHeight;
   el.style.maxHeight = Math.max(180, bottom - top - 10) + 'px';
-  requestAnimationFrame(() => { el.style.touchAction = el.scrollHeight <= el.clientHeight + 2 ? 'none' : ''; });   // a list that fits gives every slide to the magnifier
+  el.style.touchAction = 'none';   // every slide goes to the magnifier; a long list scrolls by itself when the finger nears the top or bottom edge
 }
 addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(fitPop));
 let pw = null, popDragged = false;
@@ -2575,9 +2576,9 @@ const ROWS = '.pop h3, .pop a, .pop button.it, .setin .sethd, .setin .setnote, .
 const popRows = pop => [...pop.querySelectorAll('.hov')];
 function popFrame(){
   if (!pw) return;
-  const pop = pw.pop, r = pop.getBoundingClientRect(), edge = 64;
-  if (pw.ty > r.bottom - edge) pop.scrollTop += Math.min(1, (pw.ty - (r.bottom - edge)) / edge) * 11;
-  else if (pw.ty < r.top + edge) pop.scrollTop -= Math.min(1, ((r.top + edge) - pw.ty) / edge) * 11;
+  const pop = pw.pop, r = pop.getBoundingClientRect(), edge = 80;
+  if (pw.ty > r.bottom - edge) pop.scrollTop += Math.min(1.6, (pw.ty - (r.bottom - edge)) / edge) * 12;
+  else if (pw.ty < r.top + edge) pop.scrollTop -= Math.min(1.6, ((r.top + edge) - pw.ty) / edge) * 12;
   const hit = document.elementFromPoint(r.left + r.width / 2, Math.min(Math.max(pw.ty, r.top + 2), r.bottom - 2)), row = hit && hit.closest(ROWS);
   if (row && row !== pw.row){ if (pw.row) pw.row.classList.remove('hov'); row.classList.add('hov'); pw.row = row; tick(CLICK.wave * (.92 + Math.random() * .16), 3300 + Math.random() * 400); }
   pw.raf = requestAnimationFrame(popFrame);
@@ -2592,7 +2593,7 @@ function popScrub(){   // press and hold: the magnifier takes over the finger
 document.addEventListener('pointerdown', e => {
   if (e.target.closest('input, select, textarea')) return;
   const pop = e.target.closest('.pop.on, .setsheet.on .setin'); if (!pop) return;
-  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, scrub: false, row: null, raf: 0, mouse: e.pointerType === 'mouse', fits: pop.scrollHeight <= pop.clientHeight + 2};
+  pw = {pop, x: e.clientX, y: e.clientY, tx: e.clientX, ty: e.clientY, scrub: false, row: null, raf: 0, mouse: e.pointerType === 'mouse', fits: pop.classList.contains('pop') || pop.scrollHeight <= pop.clientHeight + 2};
   if (!pw.mouse && !pw.fits) pw.hold = setTimeout(popScrub, 300);   // only a real press-and-hold (finger still for about half a second) magnifies; any slide scrolls the list
 });
 document.addEventListener('pointermove', e => {
