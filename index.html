@@ -1458,8 +1458,8 @@ function celebrate(){
   msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on');
   clearTimeout(celebrate.h); celebrate.h = setTimeout(() => msg.classList.remove('on'), 2300);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const c = fx.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
-  fx.width = W * dpr; fx.height = H * dpr; fx.style.display = 'block'; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+  fx.width = W * dpr; fx.height = H * dpr; const c = fx.getContext('2d'); if (!c) return; fx.style.display = 'block'; c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const cols = ['#13223a', '#e8a038', '#1ea898', '#2a6fd6', '#f3c27a', '#6fd6c8'];
   const P = Array.from({ length: 150 }, (_, i) => { const left = i % 2 === 0, a = (left ? -1 : 1) * (Math.PI / 2 - .35 - Math.random() * .7);
     const v = 9 + Math.random() * 9; return { x: left ? -10 : W + 10, y: H * .62, vx: Math.cos(a - Math.PI / 2) * v * (left ? -1 : 1) * -1, vy: -Math.abs(Math.sin(a)) * v - 4,
@@ -1473,7 +1473,7 @@ function celebrate(){
       c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.fillStyle = p.col;
       if (p.round){ c.beginPath(); c.arc(0, 0, p.w / 2.4, 0, 7); c.fill(); } else c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
       c.restore(); });
-    if (t < dur) celebrate.r = requestAnimationFrame(step); else { c.clearRect(0, 0, W, H); fx.style.display = 'none'; } };
+    if (t < dur) celebrate.r = requestAnimationFrame(step); else { c.clearRect(0, 0, W, H); fx.style.display = 'none'; fx.width = fx.height = 0; } };
   celebrate.r = requestAnimationFrame(step);
 }
 const RESET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>';
@@ -1578,6 +1578,7 @@ function showPage(n, animate){
   const vis = visible();
   V.page = vis[0]; V.lastPi = V.page; store.set('page-unit-' + (V.k+1), V.page);
   vis.forEach(i => markSeen(V.k, i)); store.set('lastUnit', V.k);
+  $('pagewrap').querySelectorAll('canvas').forEach(cv => { cv.width = cv.height = 0; });   // give the drawing memory back at once (older iPads run out)
   $('pagewrap').innerHTML = V.slots.map(i => i == null ? '<div class="page blank"></div>' : pageHTML(i)).join('');
   const first = vis[0], last = vis[vis.length - 1];
   tFabSync(vis);
@@ -1712,16 +1713,21 @@ function fit(){
     pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
   wrap.style.width = (PW * base * n) + 'px'; wrap.style.height = (PH * base) + 'px';
   wrap.classList.toggle('spread', V.spread);
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  wrap.querySelectorAll('canvas.ink').forEach(cv => {
-    cv.width = PW * dpr; cv.height = PH * dpr; cv.style.width = PW + 'px'; cv.style.height = PH + 'px';
-    cv.classList.toggle('live', !!V.tool); });
+  wrap.querySelectorAll('canvas.ink').forEach(cv => { sizeInk(cv); cv.classList.toggle('live', !!V.tool); });
   if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = clampv(V.tx, b.ax); V.ty = clampv(V.ty, b.ay); } else { V.zoom = 1; V.tx = V.ty = 0; }
   applyT(); redraw(); renderNotes();
 }
+/* a page only gets a full-size drawing layer when it has marks or a pen is in use: saves a lot of memory on older tablets */
+function sizeInk(cv){
+  cv.style.width = PW + 'px'; cv.style.height = PH + 'px';
+  const need = !!V.tool || annPage(+cv.dataset.pi).strokes.length > 0;
+  const dpr = need ? Math.min(2, window.devicePixelRatio || 1) : 0, w = Math.round(PW * dpr), h = Math.round(PH * dpr);
+  if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+}
 function redraw(){
   document.querySelectorAll('#pagewrap canvas.ink').forEach(cv => {
-    const g = cv.getContext('2d'), dpr = cv.width / PW;
+    if (!cv.width) return;
+    const g = cv.getContext('2d'); if (!g) return; const dpr = cv.width / PW;
     g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,PW,PH);
     annPage(+cv.dataset.pi).strokes.forEach(st => {
       g.lineCap = g.lineJoin = 'round';
@@ -1741,7 +1747,7 @@ function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('
 function setTool(t){
   V.tool = V.tool === t ? null : t;
   document.querySelectorAll('.side [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === V.tool));
-  document.querySelectorAll('#pagewrap canvas.ink').forEach(cv => cv.classList.toggle('live', !!V.tool));
+  document.querySelectorAll('#pagewrap canvas.ink').forEach(cv => { sizeInk(cv); cv.classList.toggle('live', !!V.tool); }); redraw();
   toast({pen:'Pen: write on the page', hl:'Highlighter: mark the text', eraser:'Eraser: rub out marks', note:'Tap the page to add a note'}[V.tool] || 'Tools off');
 }
 function markPlaying(){ document.querySelectorAll('.hs.aud').forEach(b => b.classList.toggle('playing', +b.dataset.hp === current && !audio.paused)); syncInline(); }
