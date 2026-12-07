@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v105';
+const VERSION = 'bep-v106';
 const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'teacher.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
 
@@ -28,6 +28,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/audio/')) return; // los audios se cargan de internet
+  if (url.pathname.startsWith('/api/')) return;   // recordatorios: siempre del servidor, nunca de la copia
   if (url.pathname.includes('/pages/')) {
     // página del libro: si el móvil ya tiene esta versión (?v=…) la muestra al instante;
     // si la página ha cambiado, descarga la nueva; sin internet, usa la última copia guardada
@@ -46,4 +47,20 @@ self.addEventListener('fetch', e => {
     if (!cached) return net.catch(() => caches.match('index.html'));
     return Promise.race([net.catch(() => cached), new Promise(res => setTimeout(() => res(cached), 3000))]);
   })());
+});
+
+// Recordatorio diario: muestra la notificación y, al tocarla, abre la app en las tarjetas de vocabulario.
+self.addEventListener('push', e => {
+  let d = {}; try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Business English in Practice', {
+    body: d.body || 'Time for your English!', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+    tag: 'bep-reminder', renotify: true, data: { url: d.url || './#words' } }));
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || './#words', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) { c.navigate(target).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(target);
+  }));
 });

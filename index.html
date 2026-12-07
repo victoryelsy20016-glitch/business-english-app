@@ -342,6 +342,10 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .setrow button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;min-width:84px}
 .setrow button.ask{background:#c0392b;color:#fff;border-color:#c0392b}
 .setrow.all span{font-weight:800}
+.setrow.remt input{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);min-width:118px}
+.setrow.remcal{flex-wrap:wrap}.setrow.remcal span{min-width:200px}.rembtns{display:flex;gap:8px;flex-wrap:wrap}.rembtns button{min-width:0}
+.setrow[hidden]{display:none}
+#remBtn.on{background:#1d6b3f;color:#fff;border-color:#1d6b3f}#remBtn:disabled{opacity:.5;cursor:default}
 /* book switcher */
 .mini{display:none !important}
 .bookbtn{flex:none;display:flex;align-items:center;gap:3px;border:none;background:none;padding:0;cursor:pointer;color:#fff;border-radius:12px}
@@ -999,6 +1003,12 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   <div class="sethd"><h3>Settings</h3><button class="iconbtn" data-setclose="1" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="setsec">Teacher mode</div>
   <div id="tchBox"></div>
+  <div class="setsec">Daily reminder</div>
+  <p class="setnote">Choose a time and get a reminder to study every day, like Duolingo. If you have already studied that day, the app does not remind you.</p>
+  <div class="setrow remt"><span>Reminder time<small>Your local time</small></span><input type="time" id="remTime" value="19:00" aria-label="Reminder time"></div>
+  <div class="setrow"><span id="remTxt">Notifications<small>Checking…</small></span><button id="remBtn" disabled>Turn on</button></div>
+  <div class="setrow remtest" id="remTestRow" hidden><span>Check that it works<small>Sends a reminder now</small></span><button id="remTest">Send a test</button></div>
+  <div class="setrow remcal"><span>Add to my calendar<small>A daily event with an alert. Works on any phone, even without notifications.</small></span><div class="rembtns"><button id="calIcs">iPhone / Outlook</button><button id="calG">Google</button></div></div>
   <div class="setsec">Offline reading</div>
   <p class="setnote">The whole book is saved on this device so you can read it without internet.</p>
   <div class="setrow"><span id="offTxt">Checking…<small></small></span><button id="offBtn">Download</button></div>
@@ -1100,7 +1110,7 @@ const DAY = 864e5;
 const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const dayNum = (d = new Date()) => Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(2024, 0, 1)) / DAY);
 /* study days: an exercise answered, a card reviewed or a track played counts as a day of study */
-function logDay(){ const d = store.get('days', []), k = dayKey(); if (!d.includes(k)){ d.push(k); store.set('days', d.slice(-800)); } }
+function logDay(){ const d = store.get('days', []), k = dayKey(); if (!d.includes(k)){ d.push(k); store.set('days', d.slice(-800)); } if (typeof remSyncSoon === 'function') remSyncSoon(); }
 function streaks(){
   const set = new Set(store.get('days', [])), now = new Date();
   const back = n => dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - n));
@@ -1319,6 +1329,7 @@ function appGuideHTML(){
     <li><b>Pronunciation:</b> students repeat each word after the voice. If the voice is not English: <i>iPhone/iPad Settings → Accessibility → Spoken Content → Voices → English</i>; Android: <i>Settings → Text-to-speech</i>.</li></ul>
   <div class="kicker">2 · My progress</div>
   <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
+    <li><b>Daily reminder (Settings):</b> students choose a time and turn on notifications (on iPhone/iPad the app must first be added to the Home Screen). The reminder only arrives on days they have not studied yet, and says how many words are waiting. <b>Add to my calendar</b> works on any phone.</li>
     <li><b>Average score:</b> the best result of each exercise. Students can repeat an exercise to improve it.</li>
     <li><b>What's left</b> lists the exercises not done yet; <b>Try again to improve</b> lists those under 70%. Tapping one opens it on its page.</li>
     <li><b>Self-assessment:</b> the answers to <i>In a nutshell</i> at the end of each unit.</li></ul>
@@ -2181,7 +2192,7 @@ function openSettings(){
     + `<div class="setrow all"><span>Whole book</span><button data-rst="all">Reset all</button></div>`;
   $('setSheet').querySelectorAll('.hov').forEach(x => x.classList.remove('hov')); $('setSheet').classList.add('on');
   offlineCount().then(r => offShow(r.have, r.total));
-  tchShow();
+  tchShow(); remShow();
 }
 function tchShow(){
   $('tchBox').innerHTML = isTeacher()
@@ -2582,6 +2593,81 @@ function popEnd(){
 }
 ['pointerup', 'pointercancel'].forEach(ev => document.addEventListener(ev, popEnd));
 document.addEventListener('click', e => { if (popDragged && e.target.closest('.pop, .setin')){ e.stopPropagation(); e.preventDefault(); popDragged = false; } }, true);
+/* ===== Daily reminder: push notifications (installed app) + calendar event (any phone) ===== */
+const REM = { key: null, ready: false };
+const remTime = () => store.get('remTime', '19:00');
+const isIOS = () => /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const u8 = b64 => { const s = atob((b64 + '='.repeat((4 - b64.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, ch => ch.charCodeAt(0)); };
+async function remSub(){ try { const r = await navigator.serviceWorker.ready; return await r.pushManager.getSubscription(); } catch { return null; } }
+function remPayload(sub){
+  const s = streaks();
+  const dues = Object.values(SRS).map(v => new Date(2024, 0, 1 + v.due).getTime()).filter(Number.isFinite).sort((a, b) => a - b);
+  return { sub: sub.toJSON(), time: remTime(), tz: Intl.DateTimeFormat().resolvedOptions().timeZone, lastStudy: s.today ? dayKey() : '', streak: s.cur, dues };
+}
+async function remSync(){
+  if (!store.get('remPush', false) || !pushSupported()) return;
+  const sub = await remSub(); if (!sub) return;
+  try { await fetch('api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(remPayload(sub)), keepalive: true }); } catch {}
+}
+let remT; function remSyncSoon(){ clearTimeout(remT); remT = setTimeout(remSync, 1500); }
+async function remShow(){
+  if (!$('remTxt')) return;
+  $('remTime').value = remTime();
+  const txt = (a, b) => { $('remTxt').innerHTML = `${a}<small>${b}</small>`; }, btn = $('remBtn'), test = $('remTestRow');
+  btn.disabled = true; btn.classList.remove('on'); btn.textContent = 'Turn on'; test.hidden = true;
+  if (isIOS() && !isStandalone()) return txt('Notifications', 'On iPhone/iPad, first add the app to your Home Screen: Share <b>⎙</b> → <b>Add to Home Screen</b>. Then open it from there and come back here.');
+  if (!pushSupported()) return txt('Notifications', 'This browser cannot show notifications. Use the calendar reminder below.');
+  if (Notification.permission === 'denied') return txt('Notifications are blocked', 'Allow notifications for this app in your phone settings, then come back here.');
+  if (!REM.key){ try { const j = await (await fetch('api/push', { cache: 'no-store' })).json(); REM.ready = j.ready; REM.key = j.key; } catch {} }
+  if (!REM.ready) return txt('Notifications', 'Not available yet. Use the calendar reminder below for now.');
+  const on = store.get('remPush', false) && !!(await remSub()) && Notification.permission === 'granted';
+  btn.disabled = false;
+  if (on){ btn.classList.add('on'); btn.textContent = 'On ✓'; test.hidden = false; txt('Notifications are on', `Every day at ${remTime()} if you have not studied yet. Tap to turn off.`); }
+  else txt('Notifications', `A reminder on this device every day at ${remTime()}.`);
+}
+async function remToggle(){
+  const btn = $('remBtn'); btn.disabled = true;
+  try {
+    if (store.get('remPush', false) && await remSub()){
+      const sub = await remSub(); store.set('remPush', false);
+      try { await fetch('api/push', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ endpoint: sub.endpoint }) }); } catch {}
+      await sub.unsubscribe().catch(() => {}); toast('Reminders off'); return remShow();
+    }
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted'){ toast('Notifications not allowed'); return remShow(); }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: u8(REM.key) });
+    const r = await fetch('api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(remPayload(sub)) });
+    if (!r.ok) throw new Error('server');
+    store.set('remPush', true); toast(`Reminders on · every day at ${remTime()}`); sfx('ok');
+  } catch (e) { toast('Could not turn on reminders. Check your connection and try again.'); }
+  remShow();
+}
+async function remTest(){
+  const sub = await remSub(); if (!sub) return remShow();
+  $('remTest').textContent = 'Sending…';
+  try { const r = await fetch('api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ test: true, sub: sub.toJSON() }) });
+    toast(r.ok ? 'Sent! It should arrive in a few seconds.' : 'The reminder could not be sent. Try turning it off and on again.'); } catch { toast('No connection'); }
+  $('remTest').textContent = 'Send a test';
+}
+function calGoogle(){
+  const [h, m] = remTime().split(':'), d = new Date(), day = dayKey(d).replace(/-/g, '');
+  const endMin = (+h * 60 + +m + 10), end = String(Math.floor(endMin / 60) % 24).padStart(2, '0') + String(endMin % 60).padStart(2, '0');
+  const q = new URLSearchParams({ action: 'TEMPLATE', text: '📚 Business English – 5 minutes', details: 'Review your words and keep your streak going: ' + location.origin + '/#words',
+    dates: `${day}T${h}${m}00/${day}T${end}00`, recur: 'RRULE:FREQ=DAILY', ctz: Intl.DateTimeFormat().resolvedOptions().timeZone });
+  window.open('https://calendar.google.com/calendar/render?' + q, '_blank');
+}
+document.addEventListener('change', e => { if (e.target.id === 'remTime' && /^\d{2}:\d{2}$/.test(e.target.value)){ store.set('remTime', e.target.value); remSync(); remShow(); toast('Reminder time: ' + e.target.value); } });
+document.addEventListener('click', e => {
+  if (e.target.closest('#remBtn')) remToggle();
+  else if (e.target.closest('#remTest')) remTest();
+  else if (e.target.closest('#calIcs')) location.href = 'api/reminder?t=' + encodeURIComponent(remTime());
+  else if (e.target.closest('#calG')) calGoogle();
+});
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') remSync(); });
+setTimeout(remSync, 4000);
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
 if (current >= 0) load(current, false);

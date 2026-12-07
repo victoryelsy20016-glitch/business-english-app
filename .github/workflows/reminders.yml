@@ -1,0 +1,13 @@
+# Every 15 minutes, asks the app to send the daily study reminders that are due.
+# (Vercel's free plan only allows one scheduled job a day, so GitHub does the timing.)
+name: Daily study reminders
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 60 https://business-english-app-movil.vercel.app/api/push-send || true
