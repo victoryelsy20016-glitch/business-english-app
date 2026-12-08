@@ -925,8 +925,11 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .prow i{font-style:normal;font-size:22px;color:var(--muted)}
 .vgrab{display:none}
 /* back swipe from the left edge (like iPhone) */
-#edgeBack{position:fixed;left:0;top:0;bottom:0;width:22px;z-index:8;touch-action:none;display:none}
-body.canback #edgeBack{display:block}
+#homeBar{position:fixed;left:0;right:0;bottom:var(--tabsH,0px);height:30px;z-index:9;touch-action:none;display:none;align-items:center;justify-content:center;cursor:grab}
+#homeBar i{display:block;width:128px;height:5px;border-radius:3px;background:rgba(20,32,50,.55);box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+:root[data-theme=dark] #homeBar i{background:rgba(235,240,247,.7);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+body.canback:not(.fs) #homeBar{display:flex}
+body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.35)}
 /* ===== can-do report ===== */
 .rep{position:fixed;inset:0;z-index:48;background:rgba(10,18,30,.5);display:none;align-items:flex-end;justify-content:center}
 .rep.on{display:flex}
@@ -984,6 +987,13 @@ body.canback #edgeBack{display:block}
 .rtext p{margin:0 0 10px;font-size:15.5px;line-height:1.62}
 .rtext p:first-child::first-letter{font-size:1.15em;font-weight:800;color:#c0812a}
 .rcefr{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;color:#5d6b7e;background:var(--bg);border-radius:999px;padding:4px 10px}
+.rpraise{font:800 22px/1.2 Montserrat,Inter,sans-serif;margin:2px 0 10px;color:#2e8b57}
+.rpraise.top{background:linear-gradient(90deg,#c0812a,#e8a038,#c0812a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rpraise.mid{color:#c0812a}.rpraise.low{color:#c0392b}
+.rtext b{font-weight:800}
+.rpages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px;font-size:12.5px;color:var(--muted)}
+.rpages span{margin-right:2px}
+.rpages button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1130,7 +1140,7 @@ body.canback #edgeBack{display:block}
   <button class="iconbtn" id="exClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div id="exBody"></div></div></div>
 <div class="rep" id="rep" role="dialog" aria-label="My report"><div class="repin" id="repIn"></div></div>
-<div id="edgeBack" aria-hidden="true"></div>
+<div id="homeBar" role="button" aria-label="Swipe up to close"><i></i></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Now playing">
   <header><button class="iconbtn" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button></header>
   <div class="body">
@@ -1609,7 +1619,10 @@ function renderGrid(){
   const html = `<div class="gsec">Start here</div><div class="wgrid">${wcard(intro)}</div>
     <div class="gsec">Units</div><div class="wgrid">${units.map(k => wcard(k)).join('')}</div>
     <div class="gsec">At the back of the book</div><div class="wgrid">${wcard(extras)}</div>`;
-  $('homeGrid').innerHTML = practiceHTML() + html; $('bookGrid').innerHTML = html; requestAnimationFrame(equalCards);
+  const hh = practiceHTML() + html;
+  if (renderGrid.h !== hh){ $('homeGrid').innerHTML = hh; renderGrid.h = hh; }
+  if (renderGrid.b !== html){ $('bookGrid').innerHTML = html; renderGrid.b = html; }
+  requestAnimationFrame(equalCards);
 }
 /* ===== Digital book viewer: real book pages + audio, exercises, pen, highlighter, eraser, notes ===== */
 const PW = 640, PH = Math.round(640 * 1813 / 1281);
@@ -2444,10 +2457,11 @@ function playIntro(){   // the logo picks up exactly where the phone's own launc
   $('spGo').addEventListener('click', () => { sp.classList.add('out'); document.body.style.overflow = '';
     setTimeout(() => { sp.classList.add('gone'); equalCards(); }, 450); });
   if (/^#unit-/.test(location.hash) && new URLSearchParams(location.search).has('direct')){ sp.classList.add('gone'); $('intro').classList.remove('on', 'pre'); return; }
-  const AWAY = 10 * 60 * 1000;   // after 10 minutes away, the course starts again from the welcome screen
+  const AWAY = 5 * 60 * 1000;   // after 5 minutes away, the course starts again from the welcome screen
   const remember = () => store.set('lastSeen', {t: Date.now(), hash: location.hash || '#home', inside: sp.classList.contains('gone')});
   const last = store.get('lastSeen', null);
-  if (last && last.inside && Date.now() - last.t < AWAY){   // reopened soon: straight back to the same page
+  let alive = false; try { alive = sessionStorage.getItem('bep-alive') === '1'; sessionStorage.setItem('bep-alive', '1'); } catch {}
+  if (alive && last && last.inside && Date.now() - last.t < AWAY){   // the system reloaded the app soon after: straight back to the same page (an app swiped away starts on the welcome screen)
     sp.classList.add('gone'); document.body.style.overflow = '';
     if (last.hash && location.hash !== last.hash) location.replace(last.hash);
     playIntro();   // opening the app always shows the logo animation, then fades into the page you were on
@@ -2942,12 +2956,14 @@ function openReport(k, id){
   const by = j => ex.items.map((it, i) => v[i] === j ? canText(it.q) : null).filter(Boolean);
   const C = by(2), H = by(1), N = by(0);
   const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const paras = reportText(u, C, H, N);
-  REP = { u, C, H, N, date, paras };
+  const paras = reportText(u, C, H, N), head = reportHead(C.length, H.length, ex.items.length), pages = reviewPages(k, ex, v);
+  REP = { u, C, H, N, date, paras, head, pages };
   $('repIn').innerHTML = `<div class="grab"></div>
     <div class="rring"><div class="rcard">
       <div class="rhead"><span class="rlogo"><img src="icons/logo-mark.png" alt=""></span><span><small>My report · ${esc(u.short)}</small><b>${esc(u.title)}</b><em>${date}</em></span></div>
-      <div class="rtext">${paras.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      <div class="rpraise ${head.cls}">${esc(head.t)}</div>
+      <div class="rtext">${paras.map(p => `<p>${esc(p).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</p>`).join('')}</div>
+      ${pages.length ? `<div class="rpages"><span>Pages to review</span>${pages.map(o => `<button data-repgo="${k}:${o.pi}" title="${esc(o.label)}">p. ${o.n}</button>`).join('')}</div>` : ''}
       <span class="rcefr">CEFR · B2 Upper-Intermediate</span>
     </div></div>
     <div class="racts"><button class="rshare" data-repshare="1">Share as PDF</button><button class="rdone" data-repclose="1">Done</button></div>`;
@@ -2958,8 +2974,23 @@ function openReport(k, id){
 /* a short "can do" summary in the style of a Cambridge report, written from the learner's own answers */
 const you = t => t.charAt(0).toLowerCase() + t.slice(1).replace(/\bmyself\b/g, 'yourself').replace(/\bmy\b/g, 'your').replace(/\bI\b/g, 'you');
 const andList = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+function reportHead(c, h, total){
+  const p = (c + h * .5) / total;
+  return p === 1 ? { t: 'Perfect!', cls: 'top' } : p >= .75 ? { t: 'Well done!', cls: 'good' } : p >= .5 ? { t: 'Good job!', cls: 'good' }
+    : p >= .25 ? { t: "Keep going – you're getting there!", cls: 'mid' } : { t: "Don't give up – every practice brings you closer!", cls: 'low' };
+}
+/* the pages to look at again: the lessons behind the skills not yet secure, and exercises under 70% or not done */
+function reviewPages(k, ex, v){
+  const u = BOOK.units[k], set = new Set();
+  const KW = [[/writ|profile|e-?mail|letter|report|summary/i, /writing/i], [/convers|follow-up|formal|polite|request|call|phone|meeting|opinion|negotiat|small talk|interrupt|clarif|tour|visitor|complain|apolog/i, /conversation|functional|pronunciation/i],
+              [/tense|passive|conditional|future|question|comparativ|reported/i, /grammar/i], [/read|text|article/i, /reading/i], [/listen|understand|voicemail|message/i, /connected/i],
+              [/present|pitch|demo|task|show/i, /task/i], [/./, /vocabulary/i]];
+  ex.items.forEach((it, i) => { if (v[i] === 2) return; for (const [a, b] of KW) if (a.test(it.q)){ const pi = u.pages.findIndex(p => b.test(p.label)); if (pi >= 0){ set.add(pi); break; } } });
+  unitExList(k).forEach(o => { const e = u.exercises[o.id]; if (e.type === 'cando') return; const sc = SCORES[o.id]; if (sc && sc.b < 70) set.add(o.pi); });
+  return [...set].sort((a, b) => a - b).slice(0, 8).map(pi => { const m = /pages\/p(\d+)/.exec(u.pages[pi].img); return { pi, n: m ? +m[1] : pi + 1, label: u.pages[pi].label }; });
+}
 function reportText(u, C, H, N){
-  const P = [], c = C.map(you), h = H.map(you), n = N.map(you), unit = `${u.short}, ${u.title}`;
+  const P = [], c = C.map(you), h = H.map(you), n = N.map(you), unit = `**${u.short} · ${u.title}**`;
   if (c.length) P.push(`At the end of ${unit}, you can confidently ${andList(c)}.` + (h.length ? ` With a little support, you can also ${andList(h)}.` : ''));
   else if (h.length) P.push(`At the end of ${unit}, you can ${andList(h)} with a little support from your notes, your teacher or the Useful language boxes.`);
   else P.push(`You have started ${unit}. Every skill in this unit is still new for you, and that is a normal first step.`);
@@ -2985,6 +3016,13 @@ function reportPDF(r){
     function wrap(text, x, y, max, lh){ const words = text.split(' '); let line = '';
       for (const w of words){ const t = line ? line + ' ' + w : w; if (g.measureText(t).width > max && line){ DRAW && g.fillText(line, x, y); y += lh; line = w; } else line = t; }
       if (line){ DRAW && g.fillText(line, x, y); y += lh; } return y; }
+    function rich(text, x, y, max, lh){   // wraps text, **bold** parts in bold
+      const words = []; text.split(/(\*\*.+?\*\*)/).forEach(part => { const b = /^\*\*/.test(part); part.replace(/\*\*/g, '').split(' ').filter(Boolean).forEach((w, j) => words.push({ w, b, glue: j === 0 && /^[,.;:!?]/.test(w) && words.length > 0 })); });
+      const font = b => `${b ? 800 : 400} 34px ${'Inter, "Segoe UI", Roboto, Arial, sans-serif'}`, sp = () => { g.font = font(false); return g.measureText(' ').width; };
+      let line = [], lw = 0; const flush = () => { let cx = x; line.forEach((o, i) => { if (o.glue && i) cx -= sp(); g.font = font(o.b); DRAW && g.fillText(o.w, cx, y); cx += g.measureText(o.w).width + sp(); }); y += lh; line = []; lw = 0; };
+      words.forEach(o => { g.font = font(o.b); const ww = g.measureText(o.w).width; if (lw + ww > max && line.length) flush(); line.push(o); lw += ww + sp(); });
+      if (line.length) flush(); return y;
+    }
     function rr(x, y, w, h, rad){ g.beginPath(); g.moveTo(x + rad, y); g.arcTo(x + w, y, x + w, y + h, rad); g.arcTo(x + w, y + h, x, y + h, rad); g.arcTo(x, y + h, x, y, rad); g.arcTo(x, y, x + w, y, rad); g.closePath(); }
     const F = 'Inter, "Segoe UI", Roboto, Arial, sans-serif', M = 'Montserrat, Inter, Arial, sans-serif';
     function text(){   // returns the bottom of the content
@@ -2992,8 +3030,10 @@ function reportPDF(r){
       g.fillStyle = '#16202e'; g.font = `800 46px ${M}`; let y = wrap(r.u.title, 340, 298, W - 340 - 150, 54);
       g.fillStyle = '#5d6b7e'; g.font = `400 28px ${F}`; DRAW && g.fillText(r.date, 340, y + 4);
       y = Math.max(y + 70, 450); if (DRAW){ g.strokeStyle = '#e6eaf0'; g.lineWidth = 2; g.beginPath(); g.moveTo(160, y); g.lineTo(W - 160, y); g.stroke(); } y += 80;
-      g.fillStyle = '#16202e'; g.font = `400 34px ${F}`;
-      r.paras.forEach(p => { y = wrap(p, 160, y, W - 320, 54) + 30; });
+      g.fillStyle = r.head.cls === 'low' ? '#c0392b' : r.head.cls === 'mid' || r.head.cls === 'top' ? '#c0812a' : '#2e8b57'; g.font = `800 44px ${M}`; DRAW && g.fillText(r.head.t, 160, y); y += 70;
+      g.fillStyle = '#16202e';
+      r.paras.forEach(p => { y = rich(p, 160, y, W - 320, 54) + 30; });
+      if (r.pages.length){ g.fillStyle = '#7b8796'; g.font = `500 26px ${F}`; y = wrap('Pages to review: ' + r.pages.map(o => 'p. ' + o.n).join(' · '), 160, y, W - 320, 40) + 20; }
       g.font = `700 24px ${F}`; const lab = 'CEFR · B2 Upper-Intermediate', lw = g.measureText(lab).width + 60;
       if (DRAW){ g.fillStyle = '#eef1f5'; rr(160, y + 4, lw, 56, 28); g.fill(); g.fillStyle = '#5d6b7e'; g.fillText(lab, 190, y + 41); }
       return y + 60;
@@ -3177,14 +3217,33 @@ function zoomIn(el, o){
   if (viewOf(location.hash) === 'unit') $('side').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
   a.onfinish = a.oncancel = () => { el.style.transformOrigin = ''; requestAnimationFrame(placeBars); };
 }
-function zoomOut(el, o, sc, under){
-  const ur = under.getBoundingClientRect(), top = ur.top - sc;
-  Object.assign(el.style, { top: top + 'px', left: ur.left + 'px', width: ur.width + 'px', height: (innerHeight - top) + 'px', transformOrigin: `${o.x - ur.left}px ${o.y - top}px` });
-  el.classList.add('vghost'); if (sc) el.scrollTop = 0;
-  const inner = el.firstElementChild; if (inner && sc) el.style.height = (innerHeight + sc) + 'px';
-  const a = el.animate([{ transform: 'scale(1)', opacity: 1, borderRadius: '0px' }, { transform: 'scale(.85)', opacity: 0, borderRadius: '28px' }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)' });
-  under.animate([{ transform: 'scale(.97)', opacity: .7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 460, easing: SPRING });
-  a.onfinish = a.oncancel = () => { el.classList.remove('vghost'); ['top', 'left', 'width', 'height', 'transformOrigin'].forEach(k => el.style[k] = ''); };
+function cardRect(view, hash){
+  const a = [...view.querySelectorAll(`a[href="${hash}"]`)].map(x => x.closest('.wcard') || x).find(x => { const r = x.getBoundingClientRect(); return r.width && r.top < innerHeight - 40 && r.bottom > 40; });
+  return a ? a.getBoundingClientRect() : null;
+}
+function flyHome(el, under, hash, L){
+  const r = cardRect(under, hash) || { left: innerWidth / 2 - 50, top: innerHeight / 2 - 70, width: 100, height: 140 };
+  const s = r.width / L.width, tx = r.left - L.left, ty = r.top - L.top, visH = Math.min(L.height, innerHeight - L.top), clipB = Math.max(0, L.height - r.height / s);
+  el.style.transformOrigin = '0 0';
+  const from = { transform: el.style.transform || 'translate(0px,0px) scale(1)', clipPath: el.style.clipPath || `inset(0px 0px ${L.height - visH}px 0px round 0px)`, opacity: 1 };
+  const to = { transform: `translate(${tx}px,${ty}px) scale(${s})`, clipPath: `inset(0px 0px ${clipB}px 0px round ${16 / s}px)` };
+  const a = el.animate([from, { ...to, opacity: 1, offset: .8 }, { ...to, opacity: 0 }], { duration: 640, easing: 'cubic-bezier(.3,.75,.25,1)', fill: 'forwards' });
+  const card = (() => { const c = [...under.querySelectorAll(`a[href="${hash}"]`)].map(x => x.closest('.wcard') || x)[0]; return c; })();
+  if (card) card.animate([{ transform: 'scale(1)' }, { transform: 'scale(1)', offset: .7 }, { transform: 'scale(1.04)', offset: .85 }, { transform: 'scale(1)' }], { duration: 640, easing: 'ease-out' });
+  return a;
+}
+function ghostOf(el, top, left, width, height){
+  Object.assign(el.style, { top: top + 'px', left: left + 'px', width: width + 'px', height: height + 'px' });
+  el.classList.add('vghost'); document.body.classList.add('closing');
+}
+function unghost(el){
+  el.getAnimations().forEach(a => a.cancel()); el.classList.remove('vghost', 'vtop'); document.body.classList.remove('closing');
+  ['top', 'left', 'width', 'height', 'transformOrigin', 'transform', 'clipPath', 'transition', 'opacity'].forEach(k => el.style[k] = '');
+}
+function zoomOut(el, o, sc, under, hash){
+  const ur = under.getBoundingClientRect(), top = ur.top - sc, L = { left: ur.left, top, width: ur.width, height: innerHeight - top + sc };
+  ghostOf(el, top, ur.left, ur.width, L.height);
+  flyHome(el, under, hash, L).onfinish = () => unghost(el);
 }
 addEventListener('hashchange', e => {
   let oldH = '#home'; try { oldH = new URL(e.oldURL).hash || '#home'; } catch {}
@@ -3198,57 +3257,66 @@ addEventListener('hashchange', e => {
   const recent = lastDown && Date.now() - lastDown.t < 1500;
   const kind = back || (!isRoot(oldH) && isRoot(newH)) ? 'close' : (recent && lastDown.tab) || (isRoot(oldH) && isRoot(newH)) ? 'lateral' : 'open';
   if (kind === 'open'){ const o = recent ? { x: lastDown.x, y: lastDown.y } : { x: innerWidth / 2, y: innerHeight * .45 }; ORIGIN[newH] = o; zoomIn(newV, o); }
-  else if (kind === 'close') zoomOut(oldV, originFor(newV, oldH), lastScroll, newV);
+  else if (kind === 'close') zoomOut(oldV, originFor(newV, oldH), lastScroll, newV, oldH);
   else newV.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
 });
 function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; location.hash = t; }
 
-/* interactive pop: swipe from the left edge, the screen follows the finger and the previous one moves in with a little parallax */
+/* close a screen with a swipe up from the bar at the bottom: the page shrinks with the finger and flies back into its card */
+function setTabsH(){ const tb = document.querySelector('.tabs'); document.documentElement.style.setProperty('--tabsH', (tb && tb.getBoundingClientRect().top > innerHeight / 2 ? tb.offsetHeight : 0) + 'px'); }
+setTabsH(); addEventListener('resize', setTabsH);
 (() => {
-  const strip = $('edgeBack'); let ps = null;
+  const bar = $('homeBar'); let ps = null;
   const prep = h => { const v = viewOf(h); try { if (v === 'home' || v === 'book') renderGrid(); if (v === 'progress') renderProgress(); if (v === 'words') renderWords(); } catch {} };
-  const movers = () => viewOf(location.hash) === 'unit' ? [$('side'), $('zoomOut')].filter(Boolean) : [];
+  const fixed = () => [$('side'), $('zoomOut')].filter(Boolean);
   function start(){
-    const cur = document.querySelector('.view.on'), target = NAV.length > 1 ? NAV[NAV.length - 2] : '#home', tv = $('v-' + viewOf(target));
+    const cur = document.querySelector('.view.on'), hash = location.hash || '#home', target = NAV.length > 1 ? NAV[NAV.length - 2] : '#home', tv = $('v-' + viewOf(target));
     if (!cur || !tv || tv === cur) return false;
     prep(target);
-    const r = cur.getBoundingClientRect(), top = r.top + scrollY;
-    Object.assign(tv.style, { top: top + 'px', left: r.left + 'px', width: r.width + 'px', height: (innerHeight - top) + 'px', transform: 'translateX(-30%)', filter: 'brightness(.88)' });
-    tv.classList.add('vunder'); cur.classList.add('vtop');
-    Object.assign(ps, { cur, tv, target, w: innerWidth });
+    const r = cur.getBoundingClientRect(), natTop = r.top + scrollY;
+    const L = { left: r.left, top: r.top, width: r.width, height: Math.max(r.height, innerHeight - r.top) };
+    Object.assign(tv.style, { top: natTop + 'px', left: r.left + 'px', width: r.width + 'px', height: (innerHeight - natTop) + 'px', filter: 'brightness(.8)' });
+    tv.classList.add('vunder');
+    ghostOf(cur, L.top, L.left, L.width, L.height);
+    cur.style.transformOrigin = '0 0';
+    fixed().forEach(m => { m.style.transition = 'opacity .15s'; m.style.opacity = '0'; });
+    Object.assign(ps, { cur, tv, target, hash, L, visH: Math.min(L.height, innerHeight - L.top) });
     return true;
   }
-  function frame(dx, s = ps){
-    const p = Math.max(0, Math.min(1, dx / s.w));
-    s.cur.style.transform = `translate3d(${dx}px,0,0)`; movers().forEach(m => m.style.transform = `translate3d(${dx}px,0,0)`);
-    s.tv.style.transform = `translate3d(${-30 * (1 - p)}%,0,0)`; s.tv.style.filter = `brightness(${.88 + .12 * p})`;
+  function frame(dy, s = ps){
+    const p = Math.max(0, Math.min(1, -dy / (innerHeight * .55))), k = 1 - .5 * p, L = s.L;
+    const fingerY = s.y + dy, x = L.width * (1 - k) / 2, y = fingerY - L.top - s.visH * k - 40 * p;
+    s.cur.style.transform = `translate(${x}px,${y}px) scale(${k})`;
+    s.cur.style.clipPath = `inset(0px 0px ${L.height - s.visH}px 0px round ${(30 * p) / k}px)`;
+    s.tv.style.filter = `brightness(${.8 + .2 * p})`;
   }
-  function cleanup(cur, tv){
-    cur.classList.remove('vtop'); tv.classList.remove('vunder');
-    [cur, tv, ...movers()].forEach(el => { ['transform', 'transition', 'filter', 'top', 'left', 'width', 'height'].forEach(k => el.style[k] = ''); });
-    [$('side'), $('zoomOut')].forEach(m => { if (m){ m.style.transform = ''; m.style.transition = ''; } });
+  function cancel(s){
+    s.cur.style.transition = 'transform .45s cubic-bezier(.32,.72,0,1), clip-path .45s cubic-bezier(.32,.72,0,1)';
+    s.cur.style.transform = 'translate(0px,0px) scale(1)'; s.cur.style.clipPath = `inset(0px 0px ${s.L.height - s.visH}px 0px round 0px)`;
+    s.tv.style.transition = 'filter .45s'; s.tv.style.filter = 'brightness(.8)';
+    setTimeout(() => { unghost(s.cur); s.tv.classList.remove('vunder'); ['top', 'left', 'width', 'height', 'filter', 'transition'].forEach(k => s.tv.style[k] = '');
+      fixed().forEach(m => { m.style.opacity = ''; m.style.transition = ''; }); scrollTo(0, 0); }, 470);
   }
-  strip.addEventListener('pointerdown', e => { if (!document.body.classList.contains('canback')) return; ps = { x: e.clientX, y: e.clientY, go: false, lx: e.clientX, lt: e.timeStamp, v: 0, dx: 0 }; strip.setPointerCapture(e.pointerId); });
-  strip.addEventListener('pointermove', e => {
-    if (!ps) return; const dx = e.clientX - ps.x, dy = e.clientY - ps.y;
-    if (!ps.go){ if (dx > 8 && dx > Math.abs(dy)) { ps.go = start(); if (!ps.go){ ps = null; return; } } else return; }
-    const dt = e.timeStamp - ps.lt; if (dt > 0) ps.v = (e.clientX - ps.lx) / dt; ps.lx = e.clientX; ps.lt = e.timeStamp;
-    ps.dx = Math.max(0, dx); frame(ps.dx);
+  function finish(s){
+    s.tv.style.transition = 'filter .3s'; s.tv.style.filter = 'brightness(1)';
+    NAVPOP = true; location.hash = s.target;            // the screen underneath becomes the real one
+    s.tv.classList.remove('vunder'); ['top', 'left', 'width', 'height', 'filter', 'transition'].forEach(k => s.tv.style[k] = '');
+    fixed().forEach(m => { m.style.opacity = ''; m.style.transition = ''; });
+    flyHome(s.cur, s.tv, s.hash, s.L).onfinish = () => unghost(s.cur);
+  }
+  bar.addEventListener('pointerdown', e => { ps = { x: e.clientX, y: e.clientY, go: false, ly: e.clientY, lt: e.timeStamp, v: 0, dy: 0 }; bar.setPointerCapture(e.pointerId); });
+  bar.addEventListener('pointermove', e => {
+    if (!ps) return; const dy = e.clientY - ps.y, dx = e.clientX - ps.x;
+    if (!ps.go){ if (-dy > 8 && -dy > Math.abs(dx)) { ps.go = start(); if (!ps.go){ ps = null; return; } } else return; }
+    const dt = e.timeStamp - ps.lt; if (dt > 0) ps.v = (e.clientY - ps.ly) / dt; ps.ly = e.clientY; ps.lt = e.timeStamp;
+    ps.dy = Math.min(0, dy); frame(ps.dy);
   });
   const end = e => {
     if (!ps) return; const s = ps; ps = null;
-    if (!s.go){ strip.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); strip.style.pointerEvents = ''; if (el && e.type === 'pointerup') el.click(); return; }
-    const done = e.type === 'pointerup' && (s.dx > s.w * .4 || s.v > .45);
-    const dur = Math.round(Math.max(180, Math.min(380, (done ? s.w - s.dx : s.dx) / Math.max(.6, Math.abs(s.v)) )));
-    const ease = `transform ${dur}ms cubic-bezier(.2,.9,.3,1), filter ${dur}ms`;
-    [s.cur, s.tv, ...movers()].forEach(el => el.style.transition = ease);
-    requestAnimationFrame(() => frame(done ? s.w : 0, s));
-    setTimeout(() => {
-      if (done){ NAVPOP = true; location.hash = s.target; requestAnimationFrame(() => cleanup(s.cur, s.tv)); }
-      else cleanup(s.cur, s.tv);
-    }, dur + 20);
+    if (!s.go){ bar.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); bar.style.pointerEvents = ''; if (el && e.type === 'pointerup') el.click(); return; }
+    if (e.type === 'pointerup' && (-s.dy > 110 || s.v < -.5)) finish(s); else cancel(s);
   };
-  strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
+  bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
 })();
 
 /* ===== search: a card with a rounded edge; drag it up (or tap the handle) to close ===== */
