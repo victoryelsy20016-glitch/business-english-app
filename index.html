@@ -930,7 +930,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 #v-search{transition:none}
 #v-search.leaving{transition:transform .26s cubic-bezier(.4,0,.6,1),opacity .26s;transform:translateY(-100%);opacity:0}
 /* back swipe from the left edge (like iPhone) */
-#edgeBack{position:fixed;left:0;top:0;bottom:0;width:16px;z-index:8;touch-action:none;display:none}
+#edgeBack{position:fixed;left:0;top:0;bottom:0;width:30px;z-index:8;touch-action:none;display:none}
 body.inunit #edgeBack{display:block}
 #v-unit.swiping{box-shadow:-10px 0 28px rgba(0,0,0,.22);background:var(--bg)}
 /* ===== can-do report ===== */
@@ -965,6 +965,13 @@ body.inunit #edgeBack{display:block}
 .racts .rshare{background:var(--bg);color:var(--ink)}.racts .rdone{background:var(--brand);color:#fff}
 @media (prefers-reduced-motion:reduce){.rring::before,.rlogo::before{animation:none}}
 @media (min-width:700px){.rep{align-items:center}.repin{border-radius:22px}}
+/* ===== every panel closes with a swipe: dropdowns (Contents, audio list, units, books) slide back up ===== */
+.pop::after,.umin::after,.libin::after{content:"";display:block;position:sticky;bottom:-1px;height:26px;margin-top:4px;
+  background:linear-gradient(var(--muted),var(--muted)) center 12px/44px 4px no-repeat,linear-gradient(0deg,var(--card) 70%,transparent);opacity:.9;pointer-events:none}
+.umin::after{background:linear-gradient(var(--muted),var(--muted)) center 12px/44px 4px no-repeat}
+.dragging{transition:none !important}
+.dgrab{display:block;width:46px;height:5px;border-radius:3px;background:rgba(255,255,255,.5);margin:0 auto 12px}
+.stin>.dgrab{background:var(--line);flex:none;margin-top:2px}
 </style>
 </head>
 <body>
@@ -2985,6 +2992,69 @@ addEventListener('hashchange', e => { try { const h = new URL(e.oldURL).hash; if
   g.addEventListener('pointercancel', () => { st = null; $('v-search').style.transform = ''; });
 })();
 
+/* ===== swipe to close every panel ===== */
+(() => {
+  // dropdowns that open from the top: drag the bar at their bottom upwards
+  const UP = [
+    [() => $('toc'), el => el.classList.contains('on'), () => $('toc').classList.remove('on')],
+    [() => $('audioPop'), el => el.classList.contains('on'), () => $('audioPop').classList.remove('on')],
+    [() => $('lib').querySelector('.libin'), () => $('lib').classList.contains('on'), () => closeLib()],
+    [() => $('uMenu'), el => el.classList.contains('on'), () => unitsMenu(false)],
+  ];
+  let dg = null;
+  const stopMagnifier = () => { if (typeof pw !== 'undefined' && pw){ clearTimeout(pw.hold); cancelAnimationFrame(pw.raf); pw.pop.classList.remove('waving'); pw = null; } };
+  document.addEventListener('touchstart', e => {
+    if (e.touches.length > 1) return; const t = e.touches[0];
+    for (const [get, open, close] of UP){
+      const el = get(); if (!el || !open(el)) continue;
+      const r = el.getBoundingClientRect(); if (t.clientX < r.left || t.clientX > r.right) continue;
+      const bottom = Math.min(r.bottom, innerHeight);
+      const atEnd = el.scrollHeight - el.scrollTop - el.clientHeight < 2;
+      if (t.clientY > bottom - 40 && t.clientY < bottom + 12 || (atEnd && t.clientY > r.top && t.clientY < bottom && !el.classList.contains('pop'))){
+        dg = { el, close, y: t.clientY, x: t.clientX, dy: 0, go: false, grab: t.clientY > bottom - 40 }; if (dg.grab) stopMagnifier(); return; }
+    }
+  }, { capture: true, passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!dg) return; const t = e.touches[0], dy = t.clientY - dg.y, dx = t.clientX - dg.x;
+    if (!dg.go){ if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return; if (dy > 0 || Math.abs(dx) > Math.abs(dy)){ dg = null; return; } dg.go = true; stopMagnifier(); dg.el.classList.add('dragging'); }
+    dg.dy = Math.min(0, dy); dg.el.style.transform = `translateY(${dg.dy}px)`; dg.el.style.opacity = String(Math.max(.35, 1 + dg.dy / 400)); e.preventDefault();
+  }, { capture: true, passive: false });
+  const end = () => { if (!dg) return; const { el, close, go, dy, grab } = dg; dg = null;
+    if (!go){ if (grab) { el.style.transform = ''; } return; }
+    el.classList.remove('dragging'); el.style.opacity = '';
+    if (dy < -45){ el.style.transition = 'transform .18s ease-in, opacity .18s'; el.style.transform = `translateY(${dy - 60}px)`; el.style.opacity = '0';
+      setTimeout(() => { close(); setTimeout(() => { el.style.transition = ''; el.style.transform = ''; el.style.opacity = ''; }, 520); }, 170); }
+    else { el.style.transition = 'transform .2s ease-out'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 220); }
+  };
+  document.addEventListener('touchend', end, true); document.addEventListener('touchcancel', end, true);
+
+  // dialogs and full screens: drag down (from anywhere on a dialog, from the top bar on the vocabulary cards)
+  function down(box, panelOf, close, topOnly){
+    let st = null;
+    box.addEventListener('touchstart', e => {
+      const p = panelOf(); if (!p || e.touches.length > 1 || e.target.closest('input, textarea, select')) return;
+      const t = e.touches[0], r = p.getBoundingClientRect();
+      if (topOnly && t.clientY - r.top > 70) return;
+      if (!topOnly && p.scrollTop > 0) return;
+      st = { p, y: t.clientY, x: t.clientX, dy: 0, go: false };
+    }, { passive: true });
+    box.addEventListener('touchmove', e => {
+      if (!st) return; const t = e.touches[0], dy = t.clientY - st.y, dx = t.clientX - st.x;
+      if (!st.go){ if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return; if (dy < 0 || Math.abs(dx) > Math.abs(dy)){ st = null; return; } st.go = true; st.p.style.transition = 'none'; }
+      st.dy = Math.max(0, dy); st.p.style.transform = `translateY(${st.dy}px)`; e.preventDefault();
+    }, { passive: false });
+    const fin = () => { if (!st) return; const { p, go, dy } = st; st = null; if (!go) return;
+      if (dy > 110){ p.style.transition = 'transform .2s ease-in'; p.style.transform = 'translateY(110vh)'; setTimeout(() => { close(); p.style.transition = ''; p.style.transform = ''; }, 190); }
+      else { p.style.transition = 'transform .2s ease-out'; p.style.transform = ''; setTimeout(() => p.style.transition = '', 220); } };
+    box.addEventListener('touchend', fin); box.addEventListener('touchcancel', fin);
+  }
+  down($('unitDone'), () => $('unitDone').firstElementChild, () => $('unitDone').classList.remove('on'));
+  down($('tWelcome'), () => $('tWelcome').querySelector('.twin'), () => $('tWelcome').classList.remove('on'));
+  down($('study'), () => $('stIn'), () => closeStudy(), true);
+  const tw = $('tWelcome').querySelector('.twin'); if (tw && !tw.querySelector('.dgrab')) tw.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>');
+  new MutationObserver(() => { const st = $('stIn'); if ($('study').classList.contains('on') && !st.querySelector(':scope > .dgrab')) st.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>'); })
+    .observe($('stIn'), { childList: true });
+})();
 /* ===== swipe from the left edge of a unit page: back to Home (as on iPhone) ===== */
 (() => { const strip = $('edgeBack'), view = $('v-unit'); let es = null;
   strip.addEventListener('pointerdown', e => { es = { x: e.clientX, y: e.clientY, dx: 0, go: false }; strip.setPointerCapture(e.pointerId); });
