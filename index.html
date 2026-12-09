@@ -364,7 +364,10 @@ body.fs #zoomOut{bottom:calc(76px + env(safe-area-inset-bottom)) !important}
 .setrow.remcal{flex-wrap:wrap}.setrow.remcal span{min-width:200px}.rembtns{display:flex;gap:8px;flex-wrap:wrap}.rembtns button{min-width:0}
 .setrow[hidden]{display:none}
 .setrow button.tgl.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.clkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;padding:2px 0 12px}
+.clkgrid{display:none;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;padding:2px 0 12px}.clkgrid.open{display:grid}
+.clkpick{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:12px 0;cursor:pointer;text-align:left}
+.clkpick span{flex:1;font-size:15px}.clkpick b{color:var(--muted);font-weight:700;font-size:14px}.clkpick svg{width:18px;height:18px;transition:transform .2s;color:var(--muted)}
+.clkpick.open svg{transform:rotate(180deg)}.clkpick:disabled{opacity:.45}
 .clkgrid button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .clkgrid button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
 .clkgrid.dis button{opacity:.45}
@@ -2680,7 +2683,7 @@ function tick(vol, freq, style = CLKS){
 }
 /* typing on the phone keyboard: a soft key sound and/or a tiny vibration, like a phone keyboard */
 function keyFeedback(){
-  if (KEYV) try { navigator.vibrate && navigator.vibrate(8); } catch {}
+  if (KEYV) try { navigator.vibrate && navigator.vibrate(18); } catch {}   // very short pulses are skipped by many phone motors
   if (KEYS && SFX) try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state === 'suspended') actx.resume();
     const t = actx.currentTime + .002; noiseHit(actx, t, .012, 'bandpass', 1900 + Math.random() * 300, 1.4, .32, 5); blip(actx, t, 240, 150, .025, 'sine', .08); } catch {}
 }
@@ -2688,8 +2691,10 @@ document.addEventListener('input', e => { if (e.target.matches && e.target.match
 function soundBox(){
   const box = $('sndBox'); if (!box) return;
   const tg = (id, on) => `<button id="${id}" class="tgl${on ? ' on' : ''}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>`;
+  const openG = box.dataset.open === '1';
   box.innerHTML = `<div class="setrow"><span>Click sound<small>The little sound when you tap a button</small></span>${tg('clkTgl', TAPSND)}</div>
-    <div class="clkgrid${TAPSND ? '' : ' dis'}">${CLICKSET.map((c, i) => `<button data-clk="${i}" class="${i === CLKS ? 'on' : ''}">${c[0]}</button>`).join('')}</div>
+    <button class="clkpick${openG ? ' open' : ''}" id="clkPick" aria-expanded="${openG}"${TAPSND ? '' : ' disabled'}><span>Sound</span><b>${CLICKSET[CLKS][0]}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="clkgrid${openG && TAPSND ? ' open' : ''}">${CLICKSET.map((c, i) => `<button data-clk="${i}" class="${i === CLKS ? 'on' : ''}">${c[0]}</button>`).join('')}</div>
     <div class="setrow"><span>Keyboard sound<small>A soft key sound while you type</small></span>${tg('keyTgl', KEYS)}</div>
     <div class="setrow"><span>Keyboard vibration<small>A light buzz on each key (Android phones; iPhone does not allow it in web apps)</small></span>${tg('vibTgl', KEYV)}</div>`;
 }
@@ -2697,9 +2702,10 @@ document.addEventListener('click', e => {
   if (!e.target.closest('#sndBox')) return;
   const c = e.target.closest('[data-clk]');
   if (c){ CLKS = +c.dataset.clk; store.set('clkStyle', CLKS); if (!TAPSND){ TAPSND = true; store.set('clk', true); } soundBox(); tapPlayed = Date.now(); tick(CLICK.tap, 3400); return; }
+  if (e.target.closest('#clkPick')){ const b = $('sndBox'); b.dataset.open = b.dataset.open === '1' ? '0' : '1'; soundBox(); return; }
   if (e.target.closest('#clkTgl')){ TAPSND = !TAPSND; store.set('clk', TAPSND); soundBox(); if (TAPSND){ tapPlayed = Date.now(); tick(CLICK.tap, 3400); } return; }
   if (e.target.closest('#keyTgl')){ KEYS = !KEYS; store.set('keySnd', KEYS); soundBox(); if (KEYS) keyFeedback(); return; }
-  if (e.target.closest('#vibTgl')){ KEYV = !KEYV; store.set('keyVib', KEYV); soundBox(); if (KEYV) try { navigator.vibrate && navigator.vibrate(12); } catch {} return; }
+  if (e.target.closest('#vibTgl')){ KEYV = !KEYV; store.set('keyVib', KEYV); soundBox(); if (KEYV){ let ok = false; try { ok = navigator.vibrate && navigator.vibrate(40); } catch {} if (!ok) toast('This phone or browser does not allow vibration here'); } return; }
 });
 function menuSound(open){ tick(CLICK.menu, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
 const TAPPABLE = 'button, a[href], [role=button], .hs, .wcard, summary, label, select, input[type=checkbox], input[type=radio]';
@@ -3315,7 +3321,7 @@ function snapshot(view, sc, withSide){
   c.style.top = (vt.top - sc - L.top) + 'px'; c.style.transform = ''; c.style.transition = '';
   w.appendChild(c);
   if (withSide) [$('side'), $('zoomOut')].forEach(el => { if (!el || getComputedStyle(el).display === 'none') return; const q = el.getBoundingClientRect(); if (!q.width) return;
-    const cl = el.cloneNode(true); cl.removeAttribute('id'); cl.classList.remove('vinvis'); cl.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    const cl = el.cloneNode(true); cl.classList.remove('vinvis');   // ids kept: the bar's own styles (#sideMin hidden…) must apply to the copy too
     Object.entries({ position: 'absolute', left: (q.left - L.left) + 'px', top: (q.top - L.top) + 'px', width: q.width + 'px', height: q.height + 'px', margin: '0', transform: 'none', right: 'auto', bottom: 'auto', 'z-index': '5' }).forEach(([k, v]) => cl.style.setProperty(k, v, 'important')); w.appendChild(cl); });
   document.body.appendChild(w);
   // a sticky bar would stick to the copy's own edge: pin it where it really is on screen
@@ -3347,8 +3353,8 @@ function zoomIn(view, o, hash){
   const px = snapshot(view, 0, unit), L = px.L, f = fitTo(L, r);
   px.style.transform = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`; px.style.clipPath = f.clip; px.style.opacity = '0';
   requestAnimationFrame(() => requestAnimationFrame(() => {       // let the copy reach the graphics card first: no dropped first frames
-    px.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out', fill: 'forwards' });
-    const a = px.animate([{ transform: px.style.transform, clipPath: f.clip }, { transform: 'translate(0px,0px) scale(1)', clipPath: FULL }], { duration: 480, easing: CLOSE_EASE, fill: 'forwards' });
+    px.animate([{ opacity: 0 }, { opacity: 1, offset: .4 }, { opacity: 1 }], { duration: 440, easing: 'linear', fill: 'forwards' });
+    const a = px.animate([{ transform: px.style.transform, clipPath: f.clip }, { transform: 'translate(0px,0px) scale(1)', clipPath: FULL }], { duration: 440, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' });
     a.onfinish = () => { view.classList.remove('vinvis'); sideEls().forEach(e => e.classList.remove('vinvis')); requestAnimationFrame(() => px.remove()); };
   }));
   }));
@@ -3356,8 +3362,8 @@ function zoomIn(view, o, hash){
 /* closing: like an app going back to its icon — the screen shrinks into its card */
 function flyInto(px, under, hash, from){
   const r = cardRectIn(under, hash), f = fitTo(px.L, r), to = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`;
-  const a = px.animate([{ transform: from || 'translate(0px,0px) scale(1)', clipPath: FULL }, { transform: to, clipPath: f.clip }], { duration: 460, easing: CLOSE_EASE, fill: 'forwards' });   // no bounce at the end: it lands and stays
-  px.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 460, easing: 'ease-in', fill: 'forwards' });
+  const D = 420, a = px.animate([{ transform: from || 'translate(0px,0px) scale(1)', clipPath: FULL }, { transform: to, clipPath: f.clip }], { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' });   // no bounce, no long crawl at the end
+  px.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0, offset: .9 }, { opacity: 0 }], { duration: D, easing: 'linear', fill: 'forwards' });   // the card shows through while it is still moving: no swap at the end
   a.onfinish = () => px.remove();
 }
 setTimeout(() => { const v = document.querySelector('.view.on'); if (v){ const q = v.getBoundingClientRect(); VIEWTOP[v.id] = { top: q.top + scrollY, left: q.left, width: q.width }; } }, 300);
