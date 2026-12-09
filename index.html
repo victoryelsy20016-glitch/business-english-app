@@ -261,11 +261,6 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .wimg{position:relative;aspect-ratio:4/3;background:var(--brand);overflow:hidden}
 .wimg img{width:100%;height:100%;object-fit:cover;display:block}
-@keyframes livepic{0%,100%{transform:scale(1.03) translate3d(0,0,0)}50%{transform:scale(1.09) translate3d(-1.6%,-1.2%,0)}}
-.wcard.live .wimg img,.uth.live img{animation:livepic 9s ease-in-out infinite;will-change:transform}
-.wcard.live:nth-child(3n+2) .wimg img{animation-duration:10.5s;animation-direction:reverse}
-.wcard.live:nth-child(3n) .wimg img{animation-duration:8s;animation-delay:-3s}
-@media (prefers-reduced-motion:reduce){.wcard.live .wimg img,.uth.live img{animation:none}}
 .wimg .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(140deg,#1f3a5c,#13223a);color:#fff}
 .wimg .ph b{font-size:72px;line-height:1;color:var(--accent);font-family:Montserrat,Inter,sans-serif;font-weight:800}
 .wimg .ph span{font-size:12px;opacity:.75;margin-top:4px}
@@ -368,6 +363,11 @@ body.fs #zoomOut{bottom:calc(76px + env(safe-area-inset-bottom)) !important}
 .setrow.remt input{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);min-width:118px}
 .setrow.remcal{flex-wrap:wrap}.setrow.remcal span{min-width:200px}.rembtns{display:flex;gap:8px;flex-wrap:wrap}.rembtns button{min-width:0}
 .setrow[hidden]{display:none}
+.setrow button.tgl.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.clkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;padding:2px 0 12px}
+.clkgrid button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 6px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.clkgrid button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.clkgrid.dis button{opacity:.45}
 #remBtn.on{background:#1d6b3f;color:#fff;border-color:#1d6b3f}#remBtn:disabled{opacity:.5;cursor:default}
 /* book switcher */
 .mini{display:none !important}
@@ -1127,6 +1127,8 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 <button class="zoomx" id="zoomOut" aria-label="Fit page to screen" title="Fit page"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/></svg></button>
 <div class="setsheet" id="setSheet" role="dialog" aria-label="Settings"><div class="setin">
   <div class="sethd"><h3>Settings</h3><button class="iconbtn" data-setclose="1" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="setsec">Sounds</div>
+  <div id="sndBox"></div>
   <div class="setsec">Teacher mode</div>
   <div id="tchBox"></div>
   <div class="setsec">Daily reminder</div>
@@ -2371,6 +2373,7 @@ function teacherWelcome(){
 }
 /* settings: reset progress per unit or for the whole book */
 function openSettings(){
+  soundBox();
   const units = BOOK.units.map((u, k) => k).filter(k => !BOOK.units[k].kind && BOOK.units[k].pages.length);
   $('setList').innerHTML = units.map(k => { const c = exCount(k);
     return `<div class="setrow"><span>${esc(BOOK.units[k].short)} · ${esc(BOOK.units[k].title)}<small>${c.done} / ${c.total} exercises done</small></span><button data-rst="${k}">Reset</button></div>`; }).join('')
@@ -2647,18 +2650,57 @@ let UNSFX;
 /* UI click: the soft "wheel notch" tic. Levels are matched to the app's other sounds:
    a tap click peaks a little above the marimba notes but is so short that it feels quieter. */
 const CLICK = {tap: .4, menu: .45, wave: .32};
-function tick(vol, freq){
-  if (!SFX) return;   // the app's own sound switch in Settings
+/* click sounds to choose from in Settings; each one is made on the spot (no files to download) */
+let TAPSND = store.get('clk', true), CLKS = store.get('clkStyle', 0), KEYS = store.get('keySnd', false), KEYV = store.get('keyVib', false);
+const noiseHit = (a, t, len, type, freq, q, vol, pow = 6) => { const buf = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * len)), a.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, pow);
+  const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); n.buffer = buf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
+  n.connect(f); f.connect(g); g.connect(a.destination); n.start(t); };
+const blip = (a, t, f0, f1, len, wave, vol) => { const o = a.createOscillator(), g = a.createGain(); o.type = wave; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + len);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .002); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + len + .02); };
+const CLICKSET = [
+  ['Notch',      (a, t, v, k) => noiseHit(a, t, .009, 'bandpass', 3400 * k, 2, v)],
+  ['Soft tap',   (a, t, v, k) => blip(a, t, 1300 * k, 900 * k, .035, 'sine', v * .35)],
+  ['Wood',       (a, t, v, k) => { blip(a, t, 820 * k, 760 * k, .06, 'sine', v * .4); noiseHit(a, t, .006, 'bandpass', 2200 * k, 3, v * .5); }],
+  ['Pop',        (a, t, v, k) => blip(a, t, 700 * k, 180 * k, .06, 'sine', v * .45)],
+  ['Glass',      (a, t, v, k) => { blip(a, t, 2600 * k, 2550 * k, .09, 'sine', v * .16); blip(a, t, 5200 * k, 5150 * k, .05, 'sine', v * .06); }],
+  ['Bubble',     (a, t, v, k) => blip(a, t, 380 * k, 1000 * k, .05, 'sine', v * .38)],
+  ['Typewriter', (a, t, v, k) => { noiseHit(a, t, .014, 'highpass', 3000 * k, .7, v * .7, 4); blip(a, t, 160, 90, .04, 'sine', v * .4); }],
+  ['Tick',       (a, t, v, k) => noiseHit(a, t, .004, 'highpass', 6000 * k, .7, v * .9, 3)],
+  ['Drop',       (a, t, v, k) => blip(a, t, 1100 * k, 480 * k, .05, 'triangle', v * .3)],
+  ['Pluck',      (a, t, v, k) => { blip(a, t, 660 * k, 655 * k, .07, 'triangle', v * .3); blip(a, t, 1320 * k, 1310 * k, .03, 'sine', v * .1); }],
+];
+function tick(vol, freq, style = CLKS){
+  if (!SFX || !TAPSND) return;   // the app's sound switch and the click-sound switch in Settings
   try {
-    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     if (actx.state === 'suspended') actx.resume();
-    const a = actx, t = a.currentTime + .002, buf = a.createBuffer(1, Math.floor(a.sampleRate * .009), a.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
-    const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-    n.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 2; g.gain.value = vol;
-    n.connect(f); f.connect(g); g.connect(a.destination); n.start(t);
+    (CLICKSET[style] || CLICKSET[0])[1](actx, actx.currentTime + .002, vol, (freq || 3400) / 3400);
   } catch {}
 }
+/* typing on the phone keyboard: a soft key sound and/or a tiny vibration, like a phone keyboard */
+function keyFeedback(){
+  if (KEYV) try { navigator.vibrate && navigator.vibrate(8); } catch {}
+  if (KEYS && SFX) try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime + .002; noiseHit(actx, t, .012, 'bandpass', 1900 + Math.random() * 300, 1.4, .32, 5); blip(actx, t, 240, 150, .025, 'sine', .08); } catch {}
+}
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[type=text], input:not([type]), input[type=search], input[type=email], textarea, [contenteditable]')) keyFeedback(); }, true);
+function soundBox(){
+  const box = $('sndBox'); if (!box) return;
+  const tg = (id, on) => `<button id="${id}" class="tgl${on ? ' on' : ''}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>`;
+  box.innerHTML = `<div class="setrow"><span>Click sound<small>The little sound when you tap a button</small></span>${tg('clkTgl', TAPSND)}</div>
+    <div class="clkgrid${TAPSND ? '' : ' dis'}">${CLICKSET.map((c, i) => `<button data-clk="${i}" class="${i === CLKS ? 'on' : ''}">${c[0]}</button>`).join('')}</div>
+    <div class="setrow"><span>Keyboard sound<small>A soft key sound while you type</small></span>${tg('keyTgl', KEYS)}</div>
+    <div class="setrow"><span>Keyboard vibration<small>A light buzz on each key (Android phones; iPhone does not allow it in web apps)</small></span>${tg('vibTgl', KEYV)}</div>`;
+}
+document.addEventListener('click', e => {
+  if (!e.target.closest('#sndBox')) return;
+  const c = e.target.closest('[data-clk]');
+  if (c){ CLKS = +c.dataset.clk; store.set('clkStyle', CLKS); if (!TAPSND){ TAPSND = true; store.set('clk', true); } soundBox(); tapPlayed = Date.now(); tick(CLICK.tap, 3400); return; }
+  if (e.target.closest('#clkTgl')){ TAPSND = !TAPSND; store.set('clk', TAPSND); soundBox(); if (TAPSND){ tapPlayed = Date.now(); tick(CLICK.tap, 3400); } return; }
+  if (e.target.closest('#keyTgl')){ KEYS = !KEYS; store.set('keySnd', KEYS); soundBox(); if (KEYS) keyFeedback(); return; }
+  if (e.target.closest('#vibTgl')){ KEYV = !KEYV; store.set('keyVib', KEYV); soundBox(); if (KEYV) try { navigator.vibrate && navigator.vibrate(12); } catch {} return; }
+});
 function menuSound(open){ tick(CLICK.menu, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
 const TAPPABLE = 'button, a[href], [role=button], .hs, .wcard, summary, label, select, input[type=checkbox], input[type=radio]';
 let tapDown = null, tapPlayed = 0;
@@ -2667,13 +2709,13 @@ document.addEventListener('pointerdown', e => { wakeAudio(); tapDown = { x: e.cl
 document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running') actx.resume().catch(() => {}); });
 document.addEventListener('pointerup', e => {   // the click sound plays the moment the finger lifts, not after the browser's click
   const el = e.target.closest(TAPPABLE);
-  if (!el || !tapDown || el.disabled || el.closest('#unitsBtn') || Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y) > 10 || e.timeStamp - tapDown.t > 700) return;
+  if (!el || !tapDown || el.disabled || el.closest('#unitsBtn, #sndBox') || Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y) > 10 || e.timeStamp - tapDown.t > 700) return;
   if ((typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;
   tick(CLICK.tap, 3400); tapPlayed = Date.now();
 }, true);
 document.addEventListener('click', e => {
   const el = e.target.closest(TAPPABLE);
-  if (!el || el.disabled || el.closest('#unitsBtn') || Date.now() - tapPlayed < 600 || (typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;   // keyboard / mouse clicks
+  if (!el || el.disabled || el.closest('#unitsBtn, #sndBox') || Date.now() - tapPlayed < 600 || (typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;   // keyboard / mouse clicks
   tick(CLICK.tap, 3400);
 }, true);
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -3258,12 +3300,6 @@ document.addEventListener('pointerdown', e => {
   lastDown = { x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now(), tab: !!e.target.closest('.tabs'), r: { left: cr.left, top: cr.top, width: cr.width, height: cr.height, right: cr.right, bottom: cr.bottom } };
 }, true);
 document.body.classList.toggle('canback', viewOf(location.hash) !== 'home' && viewOf(location.hash) !== 'search');
-(() => {   // living thumbnails: a slow loop of movement, only while the card is on screen
-  if (!('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin: '40px' });
-  const seen = new WeakSet(), scan = () => document.querySelectorAll('.wcard, .uth').forEach(c => { if (c.querySelector('img') && !seen.has(c)){ seen.add(c); io.observe(c); } });
-  let q = 0; new MutationObserver(() => { if (!q) q = setTimeout(() => { q = 0; scan(); }, 250); }).observe(document.body, { childList: true, subtree: true }); scan();
-})();
 function cardFor(view, hash){ return [...view.querySelectorAll(`a[href="${hash}"]`)].map(x => x.closest('.wcard') || x).find(x => x.offsetParent) || null; }
 const SCROLLS = {}, VIEWTOP = {};
 /* a light copy of a screen, as it looks now, that moves instead of the real one: one layer for the graphics card, so it stays smooth */
@@ -3273,14 +3309,19 @@ function snapshot(view, sc, withSide){
   L.top = Math.max(L.top, Math.min(vt.top, 0)); L.height = innerHeight - L.top;
   const w = document.createElement('div'); w.className = 'vproxy';
   Object.assign(w.style, { left: L.left + 'px', top: L.top + 'px', width: L.width + 'px', height: L.height + 'px' });
-  const c = view.cloneNode(true); c.removeAttribute('id'); c.classList.add('on'); c.classList.remove('vhide', 'vunder', 'vinvis');
-  c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); c.querySelectorAll('canvas, audio, video').forEach(x => x.remove());
+  // the copy keeps its ids so the page's own styles (#v-unit, #stage…) still apply; it comes after the real screen, so lookups by id still find the real one
+  const c = view.cloneNode(true); c.classList.add('on'); c.classList.remove('vhide', 'vunder', 'vinvis');
+  c.querySelectorAll('[name]').forEach(x => x.removeAttribute('name')); c.querySelectorAll('canvas, audio, video').forEach(x => x.remove());
   c.style.top = (vt.top - sc - L.top) + 'px'; c.style.transform = ''; c.style.transition = '';
   w.appendChild(c);
   if (withSide) [$('side'), $('zoomOut')].forEach(el => { if (!el || getComputedStyle(el).display === 'none') return; const q = el.getBoundingClientRect(); if (!q.width) return;
-    const cl = el.cloneNode(true); cl.removeAttribute('id'); cl.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
-    Object.assign(cl.style, { position: 'absolute', left: (q.left - L.left) + 'px', top: (q.top - L.top) + 'px', width: q.width + 'px', height: q.height + 'px', margin: '0', transform: 'none', right: 'auto', bottom: 'auto' }); w.appendChild(cl); });
-  document.body.appendChild(w); w.L = L; return w;
+    const cl = el.cloneNode(true); cl.removeAttribute('id'); cl.classList.remove('vinvis'); cl.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    Object.entries({ position: 'absolute', left: (q.left - L.left) + 'px', top: (q.top - L.top) + 'px', width: q.width + 'px', height: q.height + 'px', margin: '0', transform: 'none', right: 'auto', bottom: 'auto', 'z-index': '5' }).forEach(([k, v]) => cl.style.setProperty(k, v, 'important')); w.appendChild(cl); });
+  document.body.appendChild(w);
+  // a sticky bar would stick to the copy's own edge: pin it where it really is on screen
+  const rv = view.querySelectorAll('.vbar'), cv = c.querySelectorAll('.vbar');
+  cv.forEach((b, i) => { const r = rv[i]; if (!r) return; b.style.position = 'relative'; b.style.top = '0px'; b.style.top = (r.getBoundingClientRect().top - b.getBoundingClientRect().top) + 'px'; });
+  w.L = L; return w;
 }
 const sideEls = () => [$('side'), $('zoomOut')].filter(Boolean);
 function cardRectIn(view, hash, o){
@@ -3297,14 +3338,19 @@ const fitTo = (L, r) => { const s = r.width / L.width, cut = Math.max(0, L.heigh
 const FULL = 'inset(0px 0px 0px 0px round 0px)', CLOSE_EASE = 'cubic-bezier(.32,.72,0,1)';
 /* opening: the screen grows out of the card you tapped */
 function zoomIn(view, o, hash){
-  const unit = viewOf(hash) === 'unit', px = snapshot(view, 0, unit), L = px.L, r = o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
-  const f = fitTo(L, r);
+  const unit = viewOf(hash) === 'unit', r = o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
   view.classList.add('vinvis'); if (unit) sideEls().forEach(e => e.classList.add('vinvis'));
+  requestAnimationFrame(() => requestAnimationFrame(() => {   // wait until the screen and its bars are in their final place, then copy it
+  if (scrollY) scrollTo(0, 0);   // a new screen always opens at its top
+  try { placeBars(); } catch {}
+  { const q = view.getBoundingClientRect(); VIEWTOP[view.id] = { top: q.top + scrollY, left: q.left, width: q.width }; }
+  const px = snapshot(view, 0, unit), L = px.L, f = fitTo(L, r);
   px.style.transform = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`; px.style.clipPath = f.clip; px.style.opacity = '0';
   requestAnimationFrame(() => requestAnimationFrame(() => {       // let the copy reach the graphics card first: no dropped first frames
     px.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out', fill: 'forwards' });
     const a = px.animate([{ transform: px.style.transform, clipPath: f.clip }, { transform: 'translate(0px,0px) scale(1)', clipPath: FULL }], { duration: 480, easing: CLOSE_EASE, fill: 'forwards' });
     a.onfinish = () => { view.classList.remove('vinvis'); sideEls().forEach(e => e.classList.remove('vinvis')); requestAnimationFrame(() => px.remove()); };
+  }));
   }));
 }
 /* closing: like an app going back to its icon — the screen shrinks into its card */
