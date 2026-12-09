@@ -1047,6 +1047,30 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .flamebox .fstk svg{width:20px;height:20px}
 .flamebox .bigbtn{margin-top:10px}
 @media (prefers-reduced-motion:reduce){.bigflame svg,.bigflame i,.wsum .rv.hot,.pbadge.hot,.flamebox,.flameov{animation:none}}
+/* v137: notification bell + guided hint */
+#bellBtn{margin-left:auto;position:relative}#bellBtn+#setBtn{margin-left:0}
+#bellBtn .bn{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:#e5484d;color:#fff;font:800 11px/18px system-ui,sans-serif;text-align:center;padding:0 5px;box-shadow:0 0 0 2px #13223a}
+#bellBtn.ring svg{animation:bring 1.4s ease-in-out infinite;transform-origin:50% 12%}
+@keyframes bring{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(14deg)}20%{transform:rotate(-12deg)}30%{transform:rotate(9deg)}40%{transform:rotate(-6deg)}50%{transform:rotate(3deg)}}
+.bellov{position:fixed;inset:0;z-index:60;background:rgba(10,18,30,.35);display:none}.bellov.on{display:block}
+.bellpanel{position:absolute;top:64px;left:10px;right:10px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;animation:fpop .25s ease-out}
+.bellpanel h3{margin:0;padding:14px 16px 8px;font-size:16px}
+.bellpanel .bi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--line);padding:12px 16px;color:inherit;cursor:pointer;font:inherit}
+.bellpanel .bi:active{background:var(--soft)}
+.bellpanel .bic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fdeceb;color:#d9534f}
+.bellpanel .bic.g{background:#fdebd3;color:#e8731a}.bellpanel .bic.n{background:#dff5e6;color:#14803f}
+.bellpanel .bic svg{width:20px;height:20px}
+.bellpanel .bt{flex:1;line-height:1.25}.bellpanel .bt b{display:block;font-size:14.5px}.bellpanel .bt small{display:block;font-size:13px;color:var(--muted)}
+.bellpanel .bt em{font-style:normal;font-size:12px;font-weight:700;color:var(--accent)}
+.bellpanel .bempty{padding:6px 16px 18px;color:var(--muted);font-size:14px}
+.hintb{position:absolute;z-index:5;background:#13223a;color:#fff;font-weight:700;font-size:13px;line-height:1.25;padding:9px 12px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:hintbob 1s ease-in-out infinite;white-space:nowrap}
+.hintb::before{content:"";position:absolute;left:var(--ax,24px);width:12px;height:12px;background:#13223a;transform:rotate(45deg)}
+.hintb.down{top:calc(100% + 10px)}.hintb.down::before{top:-5px}.wsum .rv.hot span.hintb,.wsum .rv span.hintb{color:#fff!important;font-weight:700!important;font-size:13px!important;display:block!important}.hintb.down{left:50%;translate:-50% 0}.hintb.down::before{left:calc(50% - 6px)}
+.hintb.up{bottom:calc(100% + 8px);left:50%;translate:-50% 0}.hintb.up::before{bottom:-5px;left:calc(50% - 6px)}
+@keyframes hintbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.hintw{position:relative}
+.hl{animation:rvring 1.4s ease-out infinite;border-radius:999px}
+@media (prefers-reduced-motion:reduce){#bellBtn.ring svg,.hintb,.hl,.bellpanel{animation:none}}
 </style>
 </head>
 <body>
@@ -1069,6 +1093,7 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 <div class="top">
   <button class="bookbtn" id="libBtn" aria-label="My books: switch book" aria-haspopup="true" aria-expanded="false"><span class="logo"><img src="icons/logo-mark.png" alt="" width="40" height="40"></span><svg class="bkchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
   <div class="brand"><strong>Business English</strong><span>in Practice · B2<em class="tpill">Teacher</em></span></div>
+  <button class="iconbtn" id="bellBtn" aria-label="Notifications" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 9H3c0-1 3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="bn" hidden></span></button>
   <button class="iconbtn" id="setBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   <button class="iconbtn" id="themeBtn" aria-label="Night mode"></button>
   <button class="iconbtn" id="quitBtn" aria-label="Close the app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1165,6 +1190,7 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 <div class="pop" id="audioPop"></div>
 
 
+<div class="bellov" id="bellOv"><div class="bellpanel" id="bellPanel" role="dialog" aria-label="Notifications"></div></div>
 <div class="toast" id="toast"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="congrats" aria-live="polite">Congratulations!</div>
@@ -1343,7 +1369,40 @@ const wordsTxt = n => n + ' word' + (n === 1 ? '' : 's');
 const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
 function nextReviewText(){ const u = upcoming(1)[0]; return u ? `Next review: ${wordsTxt(u.n)} ${ivLabel(u.k)}.` : 'Study some new words to start your reviews.'; }
 function upcomingHTML(){ const u = upcoming(3); return u.length ? `<p class="wcome">Coming up: ${u.map(o => `<b>${capFirst(ivLabel(o.k))}</b> ${wordsTxt(o.n)}`).join(' · ')}</p>` : ''; }
-function updateAppBadge(){   // red badge on the app icon (installed app) with the words waiting for review
+let HINT = null;
+function notices(){
+  if (typeof ALLW === 'undefined' || !ALLW.length) return [];
+  const st = deckStats(ALLW), sk = streaks(), L = [];
+  if (st.due) L.push({ k: 'review', ic: 'r', title: 'Vocabulary cards', text: `${wordsTxt(st.due)} to review today`, go: 'Tap to open your review' });
+  if (!st.due && st.fresh && !cardsToday()) L.push({ k: 'study', ic: 'n', title: 'Vocabulary cards', text: `${Math.min(st.fresh, NEW_PER_SESSION)} new words are ready`, go: 'Tap to start learning' });
+  if (!sk.today && sk.cur) L.push({ k: 'study', ic: 'g', title: 'My progress', text: `Study today to keep your ${sk.cur}-day streak`, go: 'Tap to study now' });
+  return L;
+}
+function updateBell(){
+  const b = $('bellBtn'); if (!b) return; const n = notices().length, bn = b.querySelector('.bn');
+  bn.hidden = !n; bn.textContent = n; b.classList.toggle('ring', n > 0); b.setAttribute('aria-label', n ? `Notifications: ${n} new` : 'Notifications');
+}
+function openBell(){
+  const L = notices(), ics = { r: IC_CARDS, n: IC_CARDS, g: IC_FLAME };
+  $('bellPanel').innerHTML = `<h3>Notifications</h3>` + (L.length ? L.map((o, i) => `<button class="bi" data-notice="${i}"><span class="bic ${o.ic === 'r' ? '' : o.ic}">${ics[o.ic]}</span><span class="bt"><b>${esc(o.title)}</b><small>${esc(o.text)}</small><em>${esc(o.go)} ›</em></span></button>`).join('') : `<div class="bempty">You're all caught up ✓</div>`);
+  $('bellOv').classList.add('on');
+}
+function clearHint(){ HINT = null; document.querySelectorAll('.hintb').forEach(e => e.remove()); document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); }
+function showHint(){
+  if (!HINT) return; const k = HINT; clearTimeout(showHint.h); showHint.h = setTimeout(clearHint, 9000);
+  const body = $('wordsBody'); if (!body) return;
+  if (k === 'review'){ const t = body.querySelector('.rv'); if (!t) return; t.insertAdjacentHTML('beforeend', '<span class="hintb down">Tap here to start your review</span>'); t.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  else { const bt = body.querySelector('.bigbtn[data-study]'); if (!bt) return; bt.classList.add('hl'); bt.parentNode.classList.add('hintw'); bt.insertAdjacentHTML('beforebegin', '<span class="hintb up">Tap here to start</span>'); bt.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('#bellBtn')){ openBell(); return; }
+  const ni = e.target.closest('[data-notice]');
+  if (ni){ const o = notices()[+ni.dataset.notice]; $('bellOv').classList.remove('on'); if (!o) return; HINT = o.k; const on = location.hash === '#words'; location.hash = '#words'; if (on) renderWords(); return; }
+  if (e.target.id === 'bellOv') $('bellOv').classList.remove('on');
+  else if (HINT && !e.target.closest('#bellBtn')) clearHint();
+});
+function updateAppBadge(){
+  updateBell();   // red badge on the app icon (installed app) with the words waiting for review
   try { if (!('setAppBadge' in navigator) || typeof ALLW === 'undefined') return; const n = deckStats(ALLW).due; (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch {}
 }
 const FLAME_BIG = '<svg viewBox="0 0 64 64"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset=".6" stop-color="#ff9d1c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff3a8"/></linearGradient></defs><path fill="url(#fg1)" d="M32 4c2 9 6 13 11 19 5 6 9 12 9 20 0 11-9 19-20 19S12 54 12 43c0-6 3-11 7-15 1 4 3 6 6 7-2-9 0-19 7-31z"/><path fill="url(#fg2)" d="M32 30c1 5 5 8 8 12 2 3 3 5 3 8 0 6-5 10-11 10s-11-4-11-10c0-4 2-7 5-10 1 3 3 4 4 4-1-5 0-9 2-14z"/></svg>';
@@ -1413,6 +1472,7 @@ function renderWords(){
         <div class="wlist" id="wl${d.unit}" hidden>${d.cards.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
           <span><b>${esc(c.w)}</b><small>${esc(c.d)}</small></span><i class="lv l${levelOf(c)}">${LEVELS[levelOf(c)]}</i></div>`).join('')}</div></div>`; }).join('')}
     <p class="wtip">Tip: repeat each word out loud after you hear it. Pronunciation uses your device's English voice.</p>`;
+  showHint();
 }
 /* study session */
 let STUDY = null;
