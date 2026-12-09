@@ -17,7 +17,7 @@ function message(v){
   const title = s >= 2 ? `🔥 Keep your ${s}-day streak going!` : 'Time for your English! 📚';
   const body = due ? `You have ${due} word${due === 1 ? '' : 's'} to review. It only takes 5 minutes.`
     : s >= 2 ? 'Do one exercise or a few new words to keep your streak.' : 'A few minutes a day makes a big difference. Learn some new words today.';
-  return { title, body, url: './#words' };
+  return { title, body, url: './#words', badge: due };
 }
 
 module.exports = async (req, res) => {
