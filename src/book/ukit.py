@@ -67,7 +67,7 @@ class Unit:
         body = f'''<div class="kick">In a nutshell</div><h1>Useful language and grammar</h1>
 <div class="cols"><div class="col">{nut}</div><div class="col">{gr}{ap}</div></div>
 <div class="kick" style="color:#2a6fd6;margin:1mm 0 2mm">How well can you do these things now?</div>
-<table class="t cando"><tr><th>I can …</th><th style="text-align:center">Not yet</th><th style="text-align:center">With help</th><th style="text-align:center;width:24mm">Confidently</th></tr>{rows}</table>
+<table class="t cando" data-ex="u{self.u}can"><tr><th>I can …</th><th style="text-align:center">Not yet</th><th style="text-align:center">With help</th><th style="text-align:center;width:24mm">Confidently</th></tr>{rows}</table>
 <div class="refl"><div>The most useful thing I learnt:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
         return self.P(num, 'in a nutshell', body)
 

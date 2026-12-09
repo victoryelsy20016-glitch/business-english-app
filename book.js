@@ -5372,7 +5372,14 @@ const BOOK = {
      "img": "pages/p071.jpg?v=e96d1444",
      "label": "p. 71 · In a nutshell",
      "hd": "c7e36717",
-     "vec": "970a7edd"
+     "vec": "970a7edd",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 60,
+       "ex": "u6can"
+      }
+     ]
     },
     {
      "img": "pages/p072.jpg?v=8a69af69",
@@ -6490,7 +6497,14 @@ const BOOK = {
      "img": "pages/p085.jpg?v=1db4afc1",
      "label": "p. 85 · In a nutshell",
      "hd": "60c92229",
-     "vec": "15b081e8"
+     "vec": "15b081e8",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 61.8,
+       "ex": "u7can"
+      }
+     ]
     }
    ],
    "tracks": [
@@ -7414,7 +7428,14 @@ const BOOK = {
      "img": "pages/p095.jpg?v=c144724b",
      "label": "p. 95 · In a nutshell",
      "hd": "1427c9af",
-     "vec": "2901bbb1"
+     "vec": "2901bbb1",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 60.6,
+       "ex": "u8can"
+      }
+     ]
     }
    ],
    "tracks": [
@@ -8319,7 +8340,14 @@ const BOOK = {
      "img": "pages/p105.jpg?v=b4631fe3",
      "label": "p. 105 · In a nutshell",
      "hd": "ed4bcce2",
-     "vec": "f7095538"
+     "vec": "f7095538",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 58.4,
+       "ex": "u9can"
+      }
+     ]
     },
     {
      "img": "pages/p106.jpg?v=63feb422",
@@ -9420,7 +9448,14 @@ const BOOK = {
      "img": "pages/p119.jpg?v=3f202024",
      "label": "p. 119 · In a nutshell",
      "hd": "87f69506",
-     "vec": "4c180f72"
+     "vec": "4c180f72",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 60.9,
+       "ex": "u10can"
+      }
+     ]
     }
    ],
    "tracks": [
@@ -10320,7 +10355,14 @@ const BOOK = {
      "img": "pages/p129.jpg?v=d76d4045",
      "label": "p. 129 · In a nutshell",
      "hd": "2a9cbec6",
-     "vec": "3f6f48c7"
+     "vec": "3f6f48c7",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 60.6,
+       "ex": "u11can"
+      }
+     ]
     }
    ],
    "tracks": [
@@ -11215,7 +11257,14 @@ const BOOK = {
      "img": "pages/p139.jpg?v=ec3c824c",
      "label": "p. 139 · In a nutshell",
      "hd": "fad0bbb5",
-     "vec": "6b38f0ce"
+     "vec": "6b38f0ce",
+     "hotspots": [
+      {
+       "x": 3.6,
+       "y": 62.3,
+       "ex": "u12can"
+      }
+     ]
     },
     {
      "img": "pages/p140.jpg?v=20d61f05",
