@@ -261,6 +261,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wcard{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .wimg{position:relative;aspect-ratio:4/3;background:var(--brand);overflow:hidden}
 .wimg img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes livepic{0%,100%{transform:scale(1.03) translate3d(0,0,0)}50%{transform:scale(1.09) translate3d(-1.6%,-1.2%,0)}}
+.wcard.live .wimg img,.uth.live img{animation:livepic 9s ease-in-out infinite;will-change:transform}
+.wcard.live:nth-child(3n+2) .wimg img{animation-duration:10.5s;animation-direction:reverse}
+.wcard.live:nth-child(3n) .wimg img{animation-duration:8s;animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.wcard.live .wimg img,.uth.live img{animation:none}}
 .wimg .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(140deg,#1f3a5c,#13223a);color:#fff}
 .wimg .ph b{font-size:72px;line-height:1;color:var(--accent);font-family:Montserrat,Inter,sans-serif;font-weight:800}
 .wimg .ph span{font-size:12px;opacity:.75;margin-top:4px}
@@ -3253,6 +3258,12 @@ document.addEventListener('pointerdown', e => {
   lastDown = { x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now(), tab: !!e.target.closest('.tabs'), r: { left: cr.left, top: cr.top, width: cr.width, height: cr.height, right: cr.right, bottom: cr.bottom } };
 }, true);
 document.body.classList.toggle('canback', viewOf(location.hash) !== 'home' && viewOf(location.hash) !== 'search');
+(() => {   // living thumbnails: a slow loop of movement, only while the card is on screen
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin: '40px' });
+  const seen = new WeakSet(), scan = () => document.querySelectorAll('.wcard, .uth').forEach(c => { if (c.querySelector('img') && !seen.has(c)){ seen.add(c); io.observe(c); } });
+  let q = 0; new MutationObserver(() => { if (!q) q = setTimeout(() => { q = 0; scan(); }, 250); }).observe(document.body, { childList: true, subtree: true }); scan();
+})();
 function cardFor(view, hash){ return [...view.querySelectorAll(`a[href="${hash}"]`)].map(x => x.closest('.wcard') || x).find(x => x.offsetParent) || null; }
 const SCROLLS = {}, VIEWTOP = {};
 /* a light copy of a screen, as it looks now, that moves instead of the real one: one layer for the graphics card, so it stays smooth */
@@ -3280,26 +3291,27 @@ function cardRectIn(view, hash, o){
   o = o || ORIGIN[hash] || { x: innerWidth / 2, y: innerHeight * .45 };
   return o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
 }
-const fitTo = (L, r) => { const s = r.width / L.width, vis = Math.min(L.height, innerHeight - L.top); return { s, tx: r.left - L.left, ty: r.top - L.top - (vis * s - r.height) / 2 }; };
+/* the screen ends exactly the size of the card: same width (scale), same height (the bottom is cut), same rounded corners */
+const fitTo = (L, r) => { const s = r.width / L.width, cut = Math.max(0, L.height - r.height / s);
+  return { s, tx: r.left - L.left, ty: r.top - L.top, clip: `inset(0px 0px ${cut}px 0px round ${14 / s}px)` }; };
+const FULL = 'inset(0px 0px 0px 0px round 0px)', CLOSE_EASE = 'cubic-bezier(.32,.72,0,1)';
 /* opening: the screen grows out of the card you tapped */
 function zoomIn(view, o, hash){
   const unit = viewOf(hash) === 'unit', px = snapshot(view, 0, unit), L = px.L, r = o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
   const f = fitTo(L, r);
   view.classList.add('vinvis'); if (unit) sideEls().forEach(e => e.classList.add('vinvis'));
-  px.style.transform = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`; px.style.opacity = '0';
+  px.style.transform = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`; px.style.clipPath = f.clip; px.style.opacity = '0';
   requestAnimationFrame(() => requestAnimationFrame(() => {       // let the copy reach the graphics card first: no dropped first frames
-    px.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
-    const a = px.animate([{ transform: px.style.transform }, { transform: 'translate(0px,0px) scale(1)' }], { duration: 560, easing: SPRING, fill: 'forwards' });
+    px.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out', fill: 'forwards' });
+    const a = px.animate([{ transform: px.style.transform, clipPath: f.clip }, { transform: 'translate(0px,0px) scale(1)', clipPath: FULL }], { duration: 480, easing: CLOSE_EASE, fill: 'forwards' });
     a.onfinish = () => { view.classList.remove('vinvis'); sideEls().forEach(e => e.classList.remove('vinvis')); requestAnimationFrame(() => px.remove()); };
   }));
 }
 /* closing: like an app going back to its icon — the screen shrinks into its card */
 function flyInto(px, under, hash, from){
   const r = cardRectIn(under, hash), f = fitTo(px.L, r), to = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`;
-  const a = px.animate([{ transform: from || 'translate(0px,0px) scale(1)' }, { transform: to }], { duration: 520, easing: SPRING, fill: 'forwards' });
-  px.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: 520, easing: 'linear', fill: 'forwards' });
-  const card = cardFor(under, hash);
-  if (card) card.animate([{ transform: 'scale(1)' }, { transform: 'scale(1)', offset: .55 }, { transform: 'scale(1.035)', offset: .78 }, { transform: 'scale(1)' }], { duration: 640, easing: 'ease-out' });
+  const a = px.animate([{ transform: from || 'translate(0px,0px) scale(1)', clipPath: FULL }, { transform: to, clipPath: f.clip }], { duration: 460, easing: CLOSE_EASE, fill: 'forwards' });   // no bounce at the end: it lands and stays
+  px.animate([{ opacity: 1 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 460, easing: 'ease-in', fill: 'forwards' });
   a.onfinish = () => px.remove();
 }
 setTimeout(() => { const v = document.querySelector('.view.on'); if (v){ const q = v.getBoundingClientRect(); VIEWTOP[v.id] = { top: q.top + scrollY, left: q.left, width: q.width }; } }, 300);
