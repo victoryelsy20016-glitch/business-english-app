@@ -220,7 +220,7 @@ def p27():
         'Interactive exercises for this unit: vocabulary, indirect questions, the voicemail and Episode 2.',
         ['choose the right channel for different messages.', 'make polite requests and answer them.', 'ask for information with indirect questions.',
          'leave and understand a voicemail.', 'write a clear, polite request email.', 'say no or ask for more time without sounding rude.'])
-    return h.replace('<table class="t cando">', '<table class="t cando" data-ex="u2can">')
+    return h
 
 PAGES = [(18, p18, 'Opener'), (19, p19, 'Opener'), (20, p20, 'Vocabulary'), (21, p21, 'Grammar'), (22, p22, 'Reading'), (23, p23, 'Conversations & pronunciation'),
          (24, p24, 'Connected · Episode 2'), (25, p25, 'Writing'), (26, p26, 'Real-world task'), (27, p27, 'In a nutshell')]

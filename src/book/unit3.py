@@ -199,7 +199,7 @@ def p37():
         'Interactive exercises for this unit: departments, Present Simple or Continuous, the passive and Episode 3.',
         ['describe a company: what it does, where it is based and how big it is.', 'explain departments, roles and who reports to whom.', 'talk about routines and current projects.',
          'describe a process using the passive.', 'show visitors around and introduce colleagues.', 'write a short company profile.'])
-    return h.replace('<table class="t cando">', '<table class="t cando" data-ex="u3can">')
+    return h
 
 PAGES = [(28, p28, 'Opener'), (29, p29, 'Opener'), (30, p30, 'Vocabulary'), (31, p31, 'Grammar'), (32, p32, 'Reading'), (33, p33, 'Functional language'),
          (34, p34, 'Connected · Ep. 3'), (35, p35, 'Writing'), (36, p36, 'Real-world task'), (37, p37, 'In a nutshell')]
