@@ -3441,7 +3441,7 @@ function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; loc
   });
   const end = e => {
     if (!ps) return; const s = ps; ps = null;
-    if (!s.go){ strip.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); strip.style.pointerEvents = ''; if (el && e.type === 'pointerup') el.click(); return; }
+    if (!s.go){ strip.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); strip.style.pointerEvents = ''; if (el && e.type === 'pointerup'){ const t = (el.closest && el.closest('button,a,input,label,select,summary,[role="button"],[onclick]')) || el; if (typeof t.click === 'function') t.click(); else t.dispatchEvent(new MouseEvent('click', {bubbles:true, cancelable:true, view:window})); } return; }
     settle(s, e.type === 'pointerup' && (s.dx > s.w * .28 || s.v > .25));
   };
   strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
