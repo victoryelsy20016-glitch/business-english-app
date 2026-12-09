@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v133';
+const VERSION = 'bep-v134';
 const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'teacher.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
 
@@ -52,9 +52,10 @@ self.addEventListener('fetch', e => {
 // Recordatorio diario: muestra la notificación y, al tocarla, abre la app en las tarjetas de vocabulario.
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Business English in Practice', {
+  e.waitUntil(Promise.all([self.registration.showNotification(d.title || 'Business English in Practice', {
     body: d.body || 'Time for your English!', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
-    tag: 'bep-reminder', renotify: true, data: { url: d.url || './#words' } }));
+    tag: 'bep-reminder', renotify: true, data: { url: d.url || './#words' } }),
+    (d.badge && self.navigator && self.navigator.setAppBadge) ? self.navigator.setAppBadge(d.badge).catch(() => {}) : null]));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

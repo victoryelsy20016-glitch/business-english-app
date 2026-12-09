@@ -1005,6 +1005,48 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .rpages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px;font-size:12.5px;color:var(--muted)}
 .rpages span{margin-right:2px}
 .rpages button{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+/* v134: green "done" + "New", red review alert, daily goal + flame celebration */
+.wdb button:disabled{background:#e3f4e8;color:#1f7a47;font-weight:800;opacity:1}
+:root[data-theme=dark] .wdb button:disabled{background:#183326;color:#8fdcae}
+.lv.l0{background:#dff5e6;color:#14803f;font-weight:800}
+:root[data-theme=dark] .lv.l0{background:#163a2b;color:#7fe0a8}
+.fcf small em{color:#16a34a;font-weight:800}
+.ptt small.ok{color:#1f7a47;font-weight:700}.ptt small.alert{color:#d9534f;font-weight:800}
+.pbadge.hot{animation:rvpulse 1.6s ease-out infinite}
+@keyframes rvpulse{0%{box-shadow:0 0 0 2px var(--bg),0 0 0 0 rgba(217,83,79,.6)}70%{box-shadow:0 0 0 2px var(--bg),0 0 0 12px rgba(217,83,79,0)}100%{box-shadow:0 0 0 2px var(--bg),0 0 0 0 rgba(217,83,79,0)}}
+.wsum .rv{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wsum .rv:active{transform:scale(.97)}
+.wsum .rv.hot{border-color:#d9534f!important;background:#fdeceb!important;animation:rvring 1.6s ease-out infinite}
+.wsum .rv.hot b{color:#d9534f!important}
+.wsum .rv.hot span{color:#b3322d!important;font-weight:700}
+:root[data-theme=dark] .wsum .rv.hot{background:#3a1d1d!important}
+:root[data-theme=dark] .wsum .rv.hot b{color:#ff8a85!important}
+:root[data-theme=dark] .wsum .rv.hot span{color:#ffb3af!important}
+.wsum .rv .rvdot{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;background:#d9534f}
+@keyframes rvring{0%{box-shadow:0 0 0 0 rgba(217,83,79,.55)}70%{box-shadow:0 0 0 12px rgba(217,83,79,0)}100%{box-shadow:0 0 0 0 rgba(217,83,79,0)}}
+.wcome{font-size:13px;color:var(--muted);margin:2px 2px 10px}.wcome b{color:var(--ink)}
+.wgoal{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.wgoal .gfl{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--soft);color:var(--muted)}
+.wgoal.on .gfl{background:#fdebd3;color:#e8731a}
+.wgoal .gfl svg{width:20px;height:20px}
+.wgoal .gtx{flex:1;line-height:1.25}.wgoal .gtx b{display:block;font-size:14px}.wgoal .gtx small{display:block;font-size:12.5px;color:var(--muted)}
+.wgoal .pbar{margin-top:6px}.wgoal.on .pbar i{background:#2e9e5b}
+.flameov{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;background:rgba(19,34,58,.72);animation:fovin .25s ease-out}
+@keyframes fovin{from{opacity:0}to{opacity:1}}
+.flamebox{width:min(86vw,340px);background:var(--card);color:var(--ink);border-radius:24px;padding:26px 20px 20px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:fpop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fpop{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.bigflame{width:112px;height:112px;margin:-6px auto 4px;position:relative}
+.bigflame svg{width:100%;height:100%;overflow:visible;transform-origin:50% 90%;animation:fflick 1.1s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(255,120,20,.55))}
+.bigflame i{position:absolute;bottom:18px;width:7px;height:7px;border-radius:50%;background:#ffc14d;opacity:0;animation:fspark 1.6s ease-out infinite}
+.bigflame i:nth-of-type(1){left:18px;animation-delay:.2s}.bigflame i:nth-of-type(2){left:54px;animation-delay:.6s;background:#ff8a3d}.bigflame i:nth-of-type(3){right:16px;animation-delay:1s}
+@keyframes fflick{0%,100%{transform:scale(1) rotate(-2deg)}25%{transform:scale(1.06,.97) rotate(2deg)}50%{transform:scale(.97,1.07) rotate(-1deg)}75%{transform:scale(1.04,1) rotate(2deg)}}
+@keyframes fspark{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:1}100%{transform:translateY(-90px) scale(.3);opacity:0}}
+.flamebox>b{display:block;font-size:26px;margin:4px 0 2px}
+.flamebox>span{display:block;color:var(--muted);font-size:15px}
+.flamebox .fstk{display:inline-flex;align-items:center;gap:6px;background:#fdebd3;color:#a65a10;font-weight:800;border-radius:999px;padding:7px 16px;margin:12px 0 6px}
+.flamebox .fstk svg{width:20px;height:20px}
+.flamebox .bigbtn{margin-top:10px}
+@media (prefers-reduced-motion:reduce){.bigflame svg,.bigflame i,.wsum .rv.hot,.pbadge.hot,.flamebox,.flameov{animation:none}}
 </style>
 </head>
 <body>
@@ -1287,6 +1329,35 @@ function buildQueue(unit){
 }
 function nextBox(c, r){ const b = SRS[c.id] ? SRS[c.id].b : 0; return r === 0 ? 0 : Math.min(IV.length - 1, Math.max(1, b + r)); }
 const ivLabel = d => d <= 0 ? 'today' : d === 1 ? 'tomorrow' : d < 30 ? 'in ' + d + ' days' : 'in ' + Math.round(d / 30) + ' month' + (d >= 45 ? 's' : '');
+/* v134 · daily goal (4 cards), flame celebration, upcoming reviews, icon badge */
+const DAILY_GOAL = 4;
+const goalRec = () => { const o = store.get('cardsday', null); return o && o.k === dayKey() ? o : { k: dayKey(), n: 0, shown: false }; };
+const cardsToday = () => goalRec().n;
+function addCardToday(){ const o = goalRec(); o.n++; let fire = false; if (o.n >= DAILY_GOAL && !o.shown){ o.shown = true; fire = true; } store.set('cardsday', o); return fire; }
+function upcoming(max = 4){
+  const t = dayNum(), m = {};
+  ALLW.forEach(c => { const s = SRS[c.id]; if (s && s.due > t) m[s.due - t] = (m[s.due - t] || 0) + 1; });
+  return Object.keys(m).map(Number).sort((a, b) => a - b).slice(0, max).map(k => ({ k, n: m[k] }));
+}
+const wordsTxt = n => n + ' word' + (n === 1 ? '' : 's');
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+function nextReviewText(){ const u = upcoming(1)[0]; return u ? `Next review: ${wordsTxt(u.n)} ${ivLabel(u.k)}.` : 'Study some new words to start your reviews.'; }
+function upcomingHTML(){ const u = upcoming(3); return u.length ? `<p class="wcome">Coming up: ${u.map(o => `<b>${capFirst(ivLabel(o.k))}</b> ${wordsTxt(o.n)}`).join(' · ')}</p>` : ''; }
+function updateAppBadge(){   // red badge on the app icon (installed app) with the words waiting for review
+  try { if (!('setAppBadge' in navigator) || typeof ALLW === 'undefined') return; const n = deckStats(ALLW).due; (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch {}
+}
+const FLAME_BIG = '<svg viewBox="0 0 64 64"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset=".6" stop-color="#ff9d1c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff3a8"/></linearGradient></defs><path fill="url(#fg1)" d="M32 4c2 9 6 13 11 19 5 6 9 12 9 20 0 11-9 19-20 19S12 54 12 43c0-6 3-11 7-15 1 4 3 6 6 7-2-9 0-19 7-31z"/><path fill="url(#fg2)" d="M32 30c1 5 5 8 8 12 2 3 3 5 3 8 0 6-5 10-11 10s-11-4-11-10c0-4 2-7 5-10 1 3 3 4 4 4-1-5 0-9 2-14z"/></svg>';
+function showFlame(){
+  document.querySelector('.flameov')?.remove();
+  const s = streaks(), n = cardsToday(), ov = document.createElement('div');
+  ov.className = 'flameov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Daily goal reached');
+  ov.innerHTML = `<div class="flamebox"><div class="bigflame">${FLAME_BIG}<i></i><i></i><i></i></div>
+    <b>Excellent work!</b><span>${n} cards studied today. Keep it up!</span>
+    <div class="fstk">${IC_FLAME}${s.cur || 1}-day streak</div><button class="bigbtn" type="button">Keep going</button></div>`;
+  document.body.appendChild(ov); sfx('fire'); try { navigator.vibrate && navigator.vibrate([60, 40, 90]); } catch {}
+  clearTimeout(showFlame.h); showFlame.h = setTimeout(() => ov.remove(), 6500);
+  ov.addEventListener('click', () => { clearTimeout(showFlame.h); ov.remove(); });
+}
 /* pronunciation: the phone's own English voice (British if there is one) */
 let VOICE = null;
 function pickVoice(){
@@ -1316,21 +1387,24 @@ const IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function practiceHTML(){
   if (!ALLW.length) return '';
   const st = deckStats(ALLW), s = streaks();
-  const wsub = st.due ? `${st.due} to review today` : st.fresh ? `${Math.min(st.fresh, NEW_PER_SESSION)} new words ready` : 'All done for today ✓';
+  const up = upcoming(1)[0], allDone = !st.due && !st.fresh && !up;
+  const wsub = st.due ? `${st.due} to review today` : up && up.k === 1 ? `${wordsTxt(up.n)} to review tomorrow` : st.fresh ? `${Math.min(st.fresh, NEW_PER_SESSION)} new words ready` : up ? `${wordsTxt(up.n)} to review ${ivLabel(up.k)}` : 'All done for today ✓';
   const psub = s.cur ? `${s.cur}-day streak${s.today ? ' ✓' : ' · study today!'}` : 'Start your streak today';
   return `<div class="gsec">Practice</div><div class="ptiles">
-    <a class="ptile tap" href="#words"><span class="pti">${IC_CARDS}</span><span class="ptt"><b>Vocabulary cards</b><small>${esc(wsub)}</small></span>${st.due ? `<em class="pbadge">${st.due}</em>` : ''}</a>
+    <a class="ptile tap" href="#words"><span class="pti">${IC_CARDS}</span><span class="ptt"><b>Vocabulary cards</b><small class="${st.due ? 'alert' : allDone ? 'ok' : ''}">${esc(wsub)}</small></span>${st.due ? `<em class="pbadge hot">${st.due}</em>` : ''}</a>
     <a class="ptile tap" href="#progress"><span class="pti fl${s.today ? ' lit' : ''}">${IC_FLAME}</span><span class="ptt"><b>My progress</b><small>${esc(psub)}</small></span></a></div>`;
 }
 /* Vocabulary view */
 function renderWords(){
-  const st = deckStats(ALLW), n = buildQueue(0).length;
+  const st = deckStats(ALLW), n = buildQueue(0).length, sk = streaks(), gc = cardsToday(), gdone = gc >= DAILY_GOAL;
   $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>${tGuideBtn()}
     <p class="lead">Key words from every unit. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
-    <div class="wsum"><div><b>${st.fresh}</b><span>new</span></div><div><b>${st.due}</b><span>to review</span></div><div class="lg"><b>${st.studied - st.learned}</b><span>learning</span></div><div class="ld"><b>${st.learned}</b><span>learned</span></div></div>
+    <div class="wgoal${gdone ? ' on' : ''}"><span class="gfl">${IC_FLAME}</span><span class="gtx"><b>${sk.cur ? sk.cur + '-day streak' : 'Start your streak today'}</b><small>${gdone ? 'Daily goal done ✓' : `${gc} / ${DAILY_GOAL} cards today · reach ${DAILY_GOAL} to light your flame`}</small><span class="pbar"><i style="width:${Math.min(100, gc / DAILY_GOAL * 100)}%"></i></span></span></div>
+    <div class="wsum"><div><b>${st.fresh}</b><span>new</span></div><div class="rv${st.due ? ' hot' : ''}" data-review="1" role="button" tabindex="0" aria-label="Review ${st.due} words"><b>${st.due}</b><span>to review</span>${st.due ? '<i class="rvdot"></i>' : ''}</div><div class="lg"><b>${st.studied - st.learned}</b><span>learning</span></div><div class="ld"><b>${st.learned}</b><span>learned</span></div></div>
+    ${upcomingHTML()}
     <p class="wexp">A word is <b>learned</b> after 2 correct reviews on different days – about 3 days if you tap <i>Good</i>, 2 if you tap <i>Easy</i>.</p>
     ${n ? `<button class="bigbtn" data-study="0">Study now · ${n} card${n > 1 ? 's' : ''}</button>`
-        : `<div class="wdone">${CHECK}<span><b>All done for today</b><small>Come back tomorrow for your next review.</small></span></div>`}
+        : `<div class="wdone">${CHECK}<span><b>All done for today</b><small>${esc(upcoming(1).length ? nextReviewText() : 'Come back tomorrow for your next review.')}</small></span></div>`}
     <div class="gsec">By unit</div>
     ${DECKS.map(d => { const u = BOOK.units[d.unit - 1], s = deckStats(d.cards), q = buildQueue(d.unit).length, pc = Math.round(s.learned / s.total * 100), ps = Math.round(s.studied / s.total * 100);
       return `<div class="wdeck"><div class="wdh"><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
@@ -1342,13 +1416,14 @@ function renderWords(){
 }
 /* study session */
 let STUDY = null;
-function startStudy(unit){
-  const q = buildQueue(unit); if (!q.length){ toast('Nothing to review right now'); return; }
-  STUDY = { q, i: 0, flip: false, ok: 0, again: 0, unit }; $('study').classList.add('on'); document.body.style.overflow = 'hidden'; renderStudy();
+function startStudy(unit, dueOnly){
+  const q = dueOnly ? ALLW.filter(isDue).sort((a, b) => SRS[a.id].due - SRS[b.id].due) : buildQueue(unit);
+  if (!q.length){ toast(dueOnly ? 'Nothing to review today. ' + nextReviewText() : 'Nothing to review right now'); return; }
+  STUDY = { q, i: 0, flip: false, ok: 0, again: 0, unit: dueOnly ? 0 : unit }; $('study').classList.add('on'); document.body.style.overflow = 'hidden'; renderStudy();
 }
 function closeStudy(){
   $('study').classList.remove('on'); document.body.style.overflow = ''; try { speechSynthesis.cancel(); } catch {}
-  STUDY = null; if ($('v-words').classList.contains('on')) renderWords(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
+  STUDY = null; updateAppBadge(); if ($('v-words').classList.contains('on')) renderWords(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
 }
 function renderStudy(){
   const S = STUDY, c = S.q[S.i];
@@ -1386,8 +1461,10 @@ function flipCard(){
 function rateCard(r){
   const S = STUDY, c = S && S.q[S.i]; if (!c || !S.flip) return;
   const b = nextBox(c, r); SRS[c.id] = { b, due: dayNum() + IV[b] }; store.set('srs', SRS); logDay();
+  const fire = r > 0 ? addCardToday() : false; updateAppBadge();
   if (r === 0){ S.again++; S.q.splice(Math.min(S.q.length, S.i + 4), 0, c); } else S.ok++;
   sfx(r === 0 ? 'bad' : 'ok'); S.i++; S.flip = false; renderStudy();
+  if (fire) setTimeout(showFlame, 380);
 }
 document.addEventListener('keydown', e => {
   if (!STUDY || !$('study').classList.contains('on')) return;
@@ -1555,8 +1632,10 @@ async function saveCert(){
   } catch (e){ if (e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = CERT.url; a.download = CERT.file; document.body.appendChild(a); a.click(); a.remove(); toast('Certificate saved');
 }
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rv[data-review]')){ e.preventDefault(); startStudy(0, true); } });
 document.addEventListener('click', e => {
   const sy = e.target.closest('[data-say]'); if (sy){ e.preventDefault(); say(sy.dataset.say, sy); return; }
+  if (e.target.closest('[data-review]')){ startStudy(0, true); return; }
   const st = e.target.closest('[data-study]'); if (st){ startStudy(+st.dataset.study); return; }
   if (e.target.closest('[data-stclose]')){ closeStudy(); return; }
   const rt = e.target.closest('[data-rate]'); if (rt){ rateCard(+rt.dataset.rate); return; }
@@ -2202,6 +2281,7 @@ function sfx(kind){
     else if (kind === 'bad'){ tone(196, 0, .22, 'triangle', .16); tone(165, .12, .28, 'triangle', .14); }
     else if (kind === 'mixed'){ marimba(392, 0, -.2, .08); marimba(523, .1, .2, .08); }
     else if (kind === 'win'){ [392, 523, 659, 784].forEach((f, i) => marimba(f, i * .1, -.3 + i * .2)); }
+    else if (kind === 'fire'){ [523, 659, 784, 1047].forEach((f, i) => bell(f, i * .11, .9, .06)); marimba(1319, .5, 0, .08); }
   } catch {}
 }
 function liveScore(box, good, n){
@@ -2947,9 +3027,18 @@ addEventListener('hashchange', () => { if (!/^#unit-/.test(location.hash) && doc
 addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fs') && !document.fullscreenElement) setFS(false); });
 window.addEventListener('hashchange', route);
 applyTeacher(); renderAll(); route();
+updateAppBadge();
+{ let lastDay = dayKey();     // new day while the app was left open → refresh "to review" and the badge
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; updateAppBadge();
+    if (dayKey() !== lastDay && !STUDY){ lastDay = dayKey(); renderAll(); if ($('v-words').classList.contains('on')) renderWords(); } }); }
 if (current >= 0) load(current, false);
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
-  try { navigator.serviceWorker.register('sw.js').catch(()=>{});
+  try {
+    const hadCtl = !!navigator.serviceWorker.controller; let updPending = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {      // a new version of the app has taken over → load it
+      if (!hadCtl) return; if ((typeof STUDY !== 'undefined' && STUDY) || !audio.paused){ updPending = true; return; } location.reload(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && updPending) location.reload(); });
+    navigator.serviceWorker.register('sw.js').then(reg => { document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); }); }).catch(()=>{});
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
     navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}
 }
