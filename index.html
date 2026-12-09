@@ -933,7 +933,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .prow i{font-style:normal;font-size:22px;color:var(--muted)}
 .vgrab{display:none}
 /* back swipe from the left edge (like iPhone) */
-#edgeBack{position:fixed;left:0;top:0;bottom:0;width:24px;z-index:9;touch-action:none;display:none}
+#edgeBack{position:fixed;left:0;top:0;bottom:0;width:34px;z-index:32;touch-action:none;display:none}
 body.canback:not(.fs) #edgeBack{display:block}
 .vproxy{position:fixed;z-index:30;overflow:hidden;background:var(--bg);pointer-events:none;will-change:transform,opacity;contain:layout paint;transform-origin:0 0;backface-visibility:hidden}
 .vproxy>.view{display:block !important;position:absolute !important;left:0;width:100%;margin:0 !important;animation:none !important}
@@ -3352,16 +3352,23 @@ function zoomIn(view, o, hash){
   { const q = view.getBoundingClientRect(); VIEWTOP[view.id] = { top: q.top + scrollY, left: q.left, width: q.width }; }
   const px = snapshot(view, 0, unit), L = px.L, f = fitTo(L, r);
   px.style.transform = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`; px.style.clipPath = f.clip; px.style.opacity = '0';
-  requestAnimationFrame(() => requestAnimationFrame(() => {       // let the copy reach the graphics card first: no dropped first frames
+  ready(px).then(() => {       // pictures decoded and the copy on the graphics card first: no dropped first frames
     px.animate([{ opacity: 0 }, { opacity: 1, offset: .4 }, { opacity: 1 }], { duration: 440, easing: 'linear', fill: 'forwards' });
     const a = px.animate([{ transform: px.style.transform, clipPath: f.clip }, { transform: 'translate(0px,0px) scale(1)', clipPath: FULL }], { duration: 440, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' });
     a.onfinish = () => { view.classList.remove('vinvis'); sideEls().forEach(e => e.classList.remove('vinvis')); requestAnimationFrame(() => px.remove()); };
-  }));
+  });
   }));
 }
 /* closing: like an app going back to its icon — the screen shrinks into its card */
+/* the copy's pictures are decoded before it moves (otherwise the first close can stutter); never waits more than 160 ms */
+const ready = px => Promise.race([Promise.all([...px.querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : 0)), new Promise(r => setTimeout(r, 160))])
+  .then(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
 function flyInto(px, under, hash, from){
   const r = cardRectIn(under, hash), f = fitTo(px.L, r), to = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`;
+  px.style.willChange = 'transform, opacity, clip-path';
+  ready(px).then(() => flyGo(px, f, to, from));
+}
+function flyGo(px, f, to, from){
   const D = 420, a = px.animate([{ transform: from || 'translate(0px,0px) scale(1)', clipPath: FULL }, { transform: to, clipPath: f.clip }], { duration: D, easing: 'cubic-bezier(.25,.8,.25,1)', fill: 'forwards' });   // no bounce, no long crawl at the end
   px.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0, offset: .9 }, { opacity: 0 }], { duration: D, easing: 'linear', fill: 'forwards' });   // the card shows through while it is still moving: no swap at the end
   a.onfinish = () => px.remove();
@@ -3428,14 +3435,14 @@ function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; loc
   strip.addEventListener('pointerdown', e => { ps = { x: e.clientX, y: e.clientY, go: false, lx: e.clientX, lt: e.timeStamp, v: 0, dx: 0 }; strip.setPointerCapture(e.pointerId); });
   strip.addEventListener('pointermove', e => {
     if (!ps) return; const dx = e.clientX - ps.x, dy = e.clientY - ps.y;
-    if (!ps.go){ if (dx > 6 && dx > Math.abs(dy)) { ps.go = start(); if (!ps.go){ ps = null; return; } } else { if (Math.abs(dy) > 14) ps = null; return; } }
+    if (!ps.go){ if (dx > 8 && dx > Math.abs(dy) * .7) { ps.go = start(); if (!ps.go){ ps = null; return; } } else { if (Math.abs(dy) > 28 && Math.abs(dy) > dx * 1.4) ps = null; return; } }   // a slanted swipe counts too
     const dt = e.timeStamp - ps.lt; if (dt > 0) ps.v = (e.clientX - ps.lx) / dt; ps.lx = e.clientX; ps.lt = e.timeStamp;
     ps.dx = Math.max(0, dx); frame(ps.dx);
   });
   const end = e => {
     if (!ps) return; const s = ps; ps = null;
     if (!s.go){ strip.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); strip.style.pointerEvents = ''; if (el && e.type === 'pointerup') el.click(); return; }
-    settle(s, e.type === 'pointerup' && (s.dx > s.w * .35 || s.v > .35));
+    settle(s, e.type === 'pointerup' && (s.dx > s.w * .28 || s.v > .25));
   };
   strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
 })();
