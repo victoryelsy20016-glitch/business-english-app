@@ -540,12 +540,12 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 #intro.hold .inw{animation:none;opacity:1}
 #intro.hold .inc::after{animation:none;opacity:0}
 #intro.pre{display:flex}#intro.pre .inw{animation:none}
-#intro.on{display:flex;animation:introout .7s ease 3s forwards}
+#intro.on{display:flex;animation:introout 0s linear 1.5s forwards}
 /* the logo appears softly, a light sweeps across it and a gold glow breathes once (like the Start button), then it fades into the welcome screen */
-#intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwglow 2.4s ease-in-out .4s 1}
+#intro .inw{position:relative;width:61.11vw;max-width:300px;aspect-ratio:1;transform:translateY(2.78vw);animation:inwglow 1.3s ease-in-out .1s 1}
 #intro .inc{position:relative;width:100%;height:100%;overflow:hidden;background:#fff;clip-path:polygon(100.00% 50.00%,99.92% 57.13%,99.69% 61.68%,99.31% 65.56%,98.78% 69.04%,98.09% 72.23%,97.25% 75.18%,96.26% 77.92%,95.12% 80.48%,93.82% 82.86%,92.38% 85.08%,90.78% 87.13%,89.04% 89.04%,87.13% 90.78%,85.08% 92.38%,82.86% 93.82%,80.48% 95.12%,77.92% 96.26%,75.18% 97.25%,72.23% 98.09%,69.04% 98.78%,65.56% 99.31%,61.68% 99.69%,57.13% 99.92%,50.00% 100.00%,42.87% 99.92%,38.32% 99.69%,34.44% 99.31%,30.96% 98.78%,27.77% 98.09%,24.82% 97.25%,22.08% 96.26%,19.52% 95.12%,17.14% 93.82%,14.92% 92.38%,12.87% 90.78%,10.96% 89.04%,9.22% 87.13%,7.62% 85.08%,6.18% 82.86%,4.88% 80.48%,3.74% 77.92%,2.75% 75.18%,1.91% 72.23%,1.22% 69.04%,0.69% 65.56%,0.31% 61.68%,0.08% 57.13%,0.00% 50.00%,0.08% 42.87%,0.31% 38.32%,0.69% 34.44%,1.22% 30.96%,1.91% 27.77%,2.75% 24.82%,3.74% 22.08%,4.88% 19.52%,6.18% 17.14%,7.62% 14.92%,9.22% 12.87%,10.96% 10.96%,12.87% 9.22%,14.92% 7.62%,17.14% 6.18%,19.52% 4.88%,22.08% 3.74%,24.82% 2.75%,27.77% 1.91%,30.96% 1.22%,34.44% 0.69%,38.32% 0.31%,42.87% 0.08%,50.00% 0.00%,57.13% 0.08%,61.68% 0.31%,65.56% 0.69%,69.04% 1.22%,72.23% 1.91%,75.18% 2.75%,77.92% 3.74%,80.48% 4.88%,82.86% 6.18%,85.08% 7.62%,87.13% 9.22%,89.04% 10.96%,90.78% 12.87%,92.38% 14.92%,93.82% 17.14%,95.12% 19.52%,96.26% 22.08%,97.25% 24.82%,98.09% 27.77%,98.78% 30.96%,99.31% 34.44%,99.69% 38.32%,99.92% 42.87%)}
 #intro .inl{position:absolute;width:116.7%;height:116.7%;left:-8.35%;top:-8.35%;display:block}
-#intro .inc::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1.7s ease-in-out .5s 1 both}
+#intro .inc::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:inwshine 1s ease-in-out .2s 1 both}
 @keyframes inwin{from{opacity:0;transform:translateY(2.78vw) scale(.9)}to{opacity:1;transform:translateY(2.78vw) scale(1)}}
 @keyframes inwglow{0%,100%{filter:drop-shadow(0 0 0 rgba(232,160,56,0))}50%{filter:drop-shadow(0 0 9px rgba(232,160,56,.6)) drop-shadow(0 0 32px rgba(232,160,56,.5))}}
 @keyframes inwshine{0%{left:-75%}100%{left:140%}}
@@ -925,10 +925,13 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .prow i{font-style:normal;font-size:22px;color:var(--muted)}
 .vgrab{display:none}
 /* back swipe from the left edge (like iPhone) */
-#homeBar{position:fixed;left:0;right:0;bottom:var(--tabsH,0px);height:26px;z-index:9;touch-action:none;display:none;align-items:center;justify-content:center;cursor:grab}
-#homeBar i{display:none}
-:root[data-theme=dark] #homeBar i{background:rgba(235,240,247,.7);box-shadow:0 0 0 1px rgba(0,0,0,.4)}
-body.canback:not(.fs) #homeBar{display:flex}
+#edgeBack{position:fixed;left:0;top:0;bottom:0;width:24px;z-index:9;touch-action:none;display:none}
+body.canback:not(.fs) #edgeBack{display:block}
+.vproxy{position:fixed;z-index:30;overflow:hidden;background:var(--bg);pointer-events:none;will-change:transform,opacity;contain:layout paint;transform-origin:0 0;backface-visibility:hidden}
+.vproxy>.view{display:block !important;position:absolute !important;left:0;width:100%;margin:0 !important;animation:none !important}
+#pdim{position:fixed;inset:0;z-index:29;background:#0b1422;opacity:0;pointer-events:none;will-change:opacity;display:none}
+.view.vhide{display:none !important}
+.view.vinvis,.vinvis{visibility:hidden !important}
 body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26px;overflow:hidden}
 /* ===== can-do report ===== */
 .rep{position:fixed;inset:0;z-index:48;background:rgba(10,18,30,.5);display:none;align-items:flex-end;justify-content:center}
@@ -1140,7 +1143,7 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
   <button class="iconbtn" id="exClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div id="exBody"></div></div></div>
 <div class="rep" id="rep" role="dialog" aria-label="My report"><div class="repin" id="repIn"></div></div>
-<div id="homeBar" role="button" aria-label="Swipe up to close"><i></i></div>
+<div id="edgeBack" aria-hidden="true"></div><div id="pdim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Now playing">
   <header><button class="iconbtn" id="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button></header>
   <div class="body">
@@ -1587,8 +1590,8 @@ function wcard(k, wide){
   const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), c = exCount(k), isUnit = !u.kind;
   const st = !ready ? 'soon' : pr >= 100 ? 'done' : c.done > 0 ? 'prog' : 'start';
   const cov = u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg' : BOOK.coverSmall;
-  const img = u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">`
-    : u.kind ? `<img src="${esc(cov)}"${HD2(cov)} alt="" loading="lazy" style="object-position:50% 10%">`
+  const img = u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" decoding="async">`
+    : u.kind ? `<img src="${esc(cov)}"${HD2(cov)} alt="" decoding="async" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
   const kick = isUnit ? `Unit <b>${k + 1}</b>` : esc(u.kind === 'intro' ? 'Introduction' : u.short);
   const stat = !isUnit ? `<span class="wst new">${u.kind === 'intro' ? 'Read first' : 'Reference'}</span>` : st === 'soon' ? '<span class="wst">Coming soon</span>'
@@ -2053,9 +2056,9 @@ function bindViewer(){
       try { st.setPointerCapture(g.id); } catch {}
     }
     const dt = e.timeStamp - g.lt; if (dt > 0) g.v = (C.fwd ? -1 : 1) * (e.clientX - g.lx) / dt; g.lx = e.clientX; g.lt = e.timeStamp;
-    curlDraw(C.W + (C.fwd ? dx : -dx), C.cy + dy);
+    curlDraw(C.W + (C.fwd ? dx : -dx) * 1.3, C.cy + dy);
   });
-  const release = ok => { if (g && C.on) curlFinish(ok && (C.px < C.W * 0.55 || g.v > 0.35), false); g = null; };
+  const release = ok => { if (g && C.on) curlFinish(ok && (C.px < C.W * 0.72 || g.v > 0.22), false); g = null; };
   st.addEventListener('pointerup', () => release(true)); st.addEventListener('pointercancel', () => release(false));
   st.addEventListener('pointerdown', e => {
     const cv = e.target.closest('canvas.ink'); if (!cv || !V.tool) return;
@@ -2422,7 +2425,7 @@ function showWelcome(withLogo){
 $('intro').addEventListener('animationend', e => { if (e.animationName === 'introout') $('intro').classList.remove('on'); });   // hide the moment the fade ends
 function playIntro(){   // the logo picks up exactly where the phone's own launch screen leaves it (same size and place), then light sweep, gold glow and a soft fade
   const it = $('intro'), img = it.querySelector('img'); clearTimeout(it._t);
-  const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 3800); };
+  const go = () => { it.classList.remove('pre'); void it.offsetWidth; it.classList.add('on'); it._t = setTimeout(() => it.classList.remove('on'), 1700); };
   if (img.complete && img.naturalWidth){ if (it.classList.contains('pre') || !it.classList.contains('on')) go(); else { it.classList.remove('on'); go(); } return; }
   it.classList.remove('on'); it.classList.add('pre');
   let started = false; const once = () => { if (!started){ started = true; go(); } };
@@ -2653,9 +2656,19 @@ function tick(vol, freq){
 }
 function menuSound(open){ tick(CLICK.menu, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
 const TAPPABLE = 'button, a[href], [role=button], .hs, .wcard, summary, label, select, input[type=checkbox], input[type=radio]';
+let tapDown = null, tapPlayed = 0;
+const wakeAudio = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state !== 'running') actx.resume(); } catch {} };
+document.addEventListener('pointerdown', e => { wakeAudio(); tapDown = { x: e.clientX, y: e.clientY, t: e.timeStamp }; }, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && actx && actx.state !== 'running') actx.resume().catch(() => {}); });
+document.addEventListener('pointerup', e => {   // the click sound plays the moment the finger lifts, not after the browser's click
+  const el = e.target.closest(TAPPABLE);
+  if (!el || !tapDown || el.disabled || el.closest('#unitsBtn') || Math.hypot(e.clientX - tapDown.x, e.clientY - tapDown.y) > 10 || e.timeStamp - tapDown.t > 700) return;
+  if ((typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;
+  tick(CLICK.tap, 3400); tapPlayed = Date.now();
+}, true);
 document.addEventListener('click', e => {
   const el = e.target.closest(TAPPABLE);
-  if (!el || el.disabled || el.closest('#unitsBtn') || (typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;   // the units button has its own click; a finger slide is not a tap
+  if (!el || el.disabled || el.closest('#unitsBtn') || Date.now() - tapPlayed < 600 || (typeof waveDragged !== 'undefined' && waveDragged) || (typeof popDragged !== 'undefined' && popDragged)) return;   // keyboard / mouse clicks
   tick(CLICK.tap, 3400);
 }, true);
 const LOCK = '<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -2665,7 +2678,7 @@ function renderUnits(){
   $('uCount').textContent = ready + ' of ' + units.length + ' units ready';
   $('uGrid').innerHTML = units.map((k, i) => { const u = BOOK.units[k], ok = u.pages.length > 0, on = k === V.k && $('v-unit').classList.contains('on');
     return `<button class="ut${ok ? '' : ' soon'}${on ? ' cur' : ''}" style="--i:${i}" ${ok ? `data-goto="${k}"` : 'aria-disabled="true"'} aria-label="Unit ${k + 1}: ${esc(u.title)}${ok ? '' : ' (coming soon)'}">
-      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy" draggable="false">` : `<i>${k + 1}</i>`}<em>Unit ${k + 1}</em>${ok ? '' : LOCK}</span>
+      <span class="uth">${ok && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" decoding="async" draggable="false">` : `<i>${k + 1}</i>`}<em>Unit ${k + 1}</em>${ok ? '' : LOCK}</span>
       <small>Unit ${k + 1}${ok ? '' : ' · soon'}</small><b>${esc(u.title)}</b></button>`; }).join('');
 }
 function unitsMenu(open, quiet){
@@ -2682,7 +2695,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#uBack')){ unitsMenu(false); return; }
   const go = e.target.closest('[data-goto]');
   if (go){ const k = +go.dataset.goto; unitsMenu(false, true);
-    if (!(k === V.k && $('v-unit').classList.contains('on'))) setTimeout(() => { location.hash = '#unit-' + (k + 1); }, 180); }
+    if (!(k === V.k && $('v-unit').classList.contains('on'))){ store.set('page-unit-' + (k + 1), 0); V.startAt = 'first'; setTimeout(() => { location.hash = '#unit-' + (k + 1); }, 120); } }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') unitsMenu(false); });
 /* Dock-style wave: slide a finger over the units and they grow as it passes, with a freewheel "tic-tic-tic".
@@ -2966,13 +2979,28 @@ const CAN_G = {
  u11can: ['structuring a presentation with a clear beginning, middle and end', 'guiding your audience with signposting language', 'describing trends and graphs with a range of verbs, nouns, adjectives and adverbs', 'choosing the right tense to talk about results', 'handling questions, even difficult ones', 'presenting effectively online'],
  u12can: ['describing leadership styles', 'giving and receiving constructive feedback', 'talking about your experience with the Present Perfect Continuous', 'imagining different pasts and presents with mixed conditionals', 'answering interview questions with the STAR method', 'writing a cover letter'],
 };
+/* short versions for a concise report */
+const CAN_S = {
+ u1can: ['introducing yourself and your role', 'talking about your career', 'conversations with new contacts', 'follow-up questions', 'formal and semi-formal English', 'professional profiles'],
+ u2can: ['choosing the right channel', 'polite requests', 'indirect questions', 'voicemail', 'request emails', 'saying no politely'],
+ u3can: ['describing a company', 'roles and reporting lines', 'routines and current projects', 'processes with the passive', 'company tours', 'company profiles'],
+ u4can: ['meeting agendas', 'giving opinions in meetings', 'polite agreement and disagreement', 'handling interruptions', 'making suggestions', 'action points'],
+ u5can: ['scheduling calls', 'technical problems on calls', 'checking numbers and spelling', 'phone messages', 'future forms', 'rescheduling emails'],
+ u6can: ['booking travel', 'travel problems', 'the first conditional', 'small talk', 'recommendations', 'event invitations'],
+ u7can: ['listening to complaints', 'sincere apologies', 'explaining what went wrong', 'polite requests', 'offering solutions', 'written replies to complaints'],
+ u8can: ['describing products', 'comparing products', 'big and small differences', 'features into benefits', 'product demos', 'product descriptions'],
+ u9can: ['describing campaigns', 'results and percentages', 'the past passive', 'reported speech', 'storytelling in sales', 'campaign reports'],
+ u10can: ['preparing a negotiation', 'proposals and counter-offers', 'bargaining with conditionals', 'concessions', 'handling deadlock', 'closing a deal'],
+ u11can: ['structuring a presentation', 'signposting', 'describing trends', 'tenses for results', 'handling questions', 'presenting online'],
+ u12can: ['leadership styles', 'constructive feedback', 'the Present Perfect Continuous', 'mixed conditionals', 'STAR interview answers', 'cover letters'],
+};
 function seeded(str){ let h = 2166136261; for (const c of str){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
   return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const pickR = (rnd, a) => a[Math.floor(rnd() * a.length)];
 /* a personal report: the can-do statements retold in other words, a headline that depends on the exact result,
    and sentences chosen so that two learners with similar answers do not get the same text */
 function writeReport(k, id, v){
-  const u = BOOK.units[k], ex = u.exercises[id], G = CAN_G[id] || ex.items.map(it => you(canText(it.q)));
+  const u = BOOK.units[k], ex = u.exercises[id], G = CAN_S[id] || CAN_G[id] || ex.items.map(it => you(canText(it.q)));
   const C = [], H = [], N = []; ex.items.forEach((it, i) => (v[i] === 2 ? C : v[i] === 1 ? H : N).push(G[i]));
   let uid = store.get('uid', null); if (!uid){ uid = Math.random().toString(36).slice(2); store.set('uid', uid); }
   const R = seeded(uid + id + v.join('') + new Date().toDateString()), P = (...a) => pickR(R, a);
@@ -2984,29 +3012,15 @@ function writeReport(k, id, v){
     : r >= .33 ? { t: P("You're on your way!", 'A good start – keep it up!', 'Progress is showing!'), cls: 'mid' }
     : r >= .17 ? { t: P("Keep going – you're getting there!", 'Step by step, you are getting there!'), cls: 'mid' }
     : { t: P("Don't give up – every practice brings you closer!", 'Every expert started here – keep practising!'), cls: 'low' };
-  const unit = `**${u.short} · ${u.title}**`, is = a => a.length > 1 ? 'are' : 'is', cnt = exCount(k), sc = unitScore(k), paras = [];
-  let p1; const C2 = C.length > 2 ? C.splice(2) : [];
-  if (C.length) p1 = P(`In ${unit} you have built real confidence in ${andList(C)}.`,
-                       `${unit} has clearly paid off: you are now comfortable ${andList(C)}.`,
-                       `Your answers for ${unit} show that ${andList(C)} ${is(C)} now ${P('a genuine strength', 'firmly in your toolkit', 'something you do with ease')}.`,
-                       `After ${unit}, you feel at home ${andList(C)}.`);
-  else if (H.length) p1 = P(`You have made a promising start in ${unit}.`, `${unit} is starting to come together for you.`);
-  else p1 = P(`${unit} is still new territory for you, and that is perfectly normal at this point.`, `You are at the beginning of ${unit} – the best moment to build good habits.`);
-  if (C2.length) p1 += ' ' + P(`${cap(andList(C2))} ${is(C2)} ${P('well under control too', 'another clear strength', 'going really well too')}.`, `On top of that, you handle ${andList(C2)} with ease.`);
-  if (cnt.done) p1 += ' ' + P(`You have worked through ${cnt.done} of the ${cnt.total} activities in the app${sc != null ? `, with ${sc}% of your answers right` : ''}.`,
-                              `So far you have completed ${cnt.done} activities out of ${cnt.total}${sc != null ? ` and got ${sc}% of the answers right – ${sc >= 80 ? 'an excellent result' : sc >= 60 ? 'a solid base' : 'a good place to build from'}` : ''}.`);
-  else p1 += ' ' + P('Try the interactive activities in the app as well: they will show you exactly where you stand.', 'The interactive activities in the app are a quick way to check this for yourself.');
-  paras.push(p1);
-  let p2 = '';
-  if (H.length) p2 += P(`With a little support – a model to follow or the Useful language boxes – you can also manage ${andList(H)}.`,
-                        `You are almost there with ${andList(H)}: you can do ${H.length > 1 ? 'these' : 'this'} with some help, and a little more practice will make ${H.length > 1 ? 'them' : 'it'} automatic.`,
-                        `${cap(andList(H))} ${is(H)} coming along well, although you still rely on some support.`);
-  if (N.length) p2 += (p2 ? ' ' : '') + P(`The next step is ${andList(N)}.`, `To complete the picture, focus now on ${andList(N)}.`,
-                        `${cap(andList(N))} still need${N.length > 1 ? '' : 's'} attention – this is where your next effort will make the biggest difference.`)
-                  + P(' Go back to the pages below, repeat the activities and then assess yourself again.', ' Revisit the pages below and try those activities once more before you move on.', ' A second look at the pages below will help a lot.');
-  else if (H.length) p2 += ' ' + P('A quick review of the pages below and you will be ready for the next unit.', 'One more look at the pages below should make you fully confident.');
-  else p2 = P('You have reached every goal of this unit and you are ready to move on.', 'Keep using this language at work and it will stay with you – you are ready for the next unit.');
-  paras.push(p2);
+  const unit = `**${u.short} · ${u.title}**`, is = a => a.length > 1 ? 'are' : 'is', cnt = exCount(k), sc = unitScore(k), out = [];
+  if (C.length) out.push(P(`In ${unit}, you are now confident with ${andList(C)}.`, `${unit} has paid off: ${andList(C)} ${is(C)} now a strength.`,
+                           `You handle ${andList(C)} with ease after ${unit}.`));
+  else out.push(P(`${unit} is still new for you – a normal first step.`, `You are at the start of ${unit}.`));
+  if (H.length) out.push(P(`With a little support, you also manage ${andList(H)}.`, `${cap(andList(H))} ${is(H)} nearly there.`, `You are close with ${andList(H)}.`));
+  if (N.length) out.push(P(`Next, focus on ${andList(N)}.`, `Your next step: ${andList(N)}.`, `Now put your energy into ${andList(N)}.`));
+  else if (!H.length) out.push(P('You are ready for the next unit.', 'On to the next unit!'));
+  if (cnt.done) out.push(`${cnt.done} of ${cnt.total} ${cnt.total === 1 ? 'activity' : 'activities'} done${sc != null ? `, ${sc}% right` : ''}.`);
+  const paras = [out.join(' ')];
   return { head, paras };
 }
 /* the pages to look at again: the lessons behind the skills not yet secure, and exercises under 70% or not done */
@@ -3222,8 +3236,8 @@ swipeClose($('repIn'), () => $('rep').classList.remove('on'));
 const REDUCED = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPRING = (() => {   // a real spring curve (critically damped with a hint of bounce) where the browser supports it
   try { if (!CSS.supports('animation-timing-function', 'linear(0, 1)')) throw 0;
-    const pts = [], w = 2 * Math.PI / .5, z = .78, wd = w * Math.sqrt(1 - z * z);
-    for (let i = 0; i <= 40; i++){ const t = i / 40 * .9, x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); pts.push(+x.toFixed(4)); }
+    const pts = [], w = 2 * Math.PI / .55, z = .86, wd = w * Math.sqrt(1 - z * z);
+    for (let i = 0; i <= 48; i++){ const t = i / 48 * .9, x = 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + z * w / wd * Math.sin(wd * t)); pts.push(+x.toFixed(4)); }
     pts[pts.length - 1] = 1; return `linear(${pts.join(',')})`;
   } catch { return 'cubic-bezier(.2,.9,.25,1)'; }
 })();
@@ -3240,140 +3254,126 @@ document.addEventListener('pointerdown', e => {
 }, true);
 document.body.classList.toggle('canback', viewOf(location.hash) !== 'home' && viewOf(location.hash) !== 'search');
 function cardFor(view, hash){ return [...view.querySelectorAll(`a[href="${hash}"]`)].map(x => x.closest('.wcard') || x).find(x => x.offsetParent) || null; }
-/* the rectangle a screen opens from and closes into: its card (scrolled into view if needed), else the place that was tapped */
-function targetRect(view, hash, scroll){
-  const c = cardFor(view, hash);
-  if (c){
-    let r = c.getBoundingClientRect();
-    if (scroll && (r.top < 70 || r.bottom > innerHeight - 70)){ scrollTo(0, Math.max(0, scrollY + r.top - (innerHeight - r.height) / 2)); r = c.getBoundingClientRect(); }
-    if (r.width && r.bottom > 0 && r.top < innerHeight) return r;
-  }
-  const o = ORIGIN[hash] || { x: innerWidth / 2, y: innerHeight * .45 };
-  return { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
-}
-/* opening: the screen grows out of the card you tapped (only clipping and fading, so nothing on the page moves or jumps) */
-function zoomIn(el, o, hash){
-  const r = el.getBoundingClientRect();
-  const cr = o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90, right: o.x + 60, bottom: o.y + 45 };
-  const vh = Math.min(r.height, innerHeight - r.top);
-  const t = Math.max(0, cr.top - r.top), l = Math.max(0, cr.left - r.left), rr = Math.max(0, r.right - cr.right), bb = Math.max(0, r.height - (cr.bottom - r.top));
-  const a = el.animate([
-    { clipPath: `inset(${t}px ${rr}px ${bb}px ${l}px round 18px)`, opacity: .35 },
-    { clipPath: `inset(0px 0px ${r.height - vh}px 0px round 0px)`, opacity: 1, offset: .7 },
-    { clipPath: `inset(0px 0px ${r.height - vh}px 0px round 0px)`, opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.85,.25,1)' });
-  const side = viewOf(location.hash) === 'unit' ? [$('side'), $('zoomOut')].filter(Boolean) : [];
-  side.forEach(m => m.animate([{ opacity: 0 }, { opacity: 0, offset: .45 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' }));
-}
-/* closing: like an app going back to its icon — the screen shrinks into its card (transform and opacity only: smooth) */
-function flyHome(el, under, hash, L){
-  const r = targetRect(under, hash, true), s = r.width / L.width;
-  const tx = r.left - L.left, ty = r.top - L.top - (Math.min(L.height, innerHeight - L.top) * s - r.height) / 2;
-  el.style.transformOrigin = '0 0';
-  const from = el.style.transform || 'translate(0px,0px) scale(1)', to = `translate(${tx}px,${ty}px) scale(${s})`;
-  const a = el.animate([{ transform: from, opacity: 1 }, { transform: to, opacity: 1, offset: .72 }, { transform: to, opacity: 0 }],
-                       { duration: 560, easing: SPRING === 'cubic-bezier(.2,.9,.25,1)' ? 'cubic-bezier(.25,.9,.3,1)' : SPRING, fill: 'forwards' });
-  const card = cardFor(under, hash);
-  if (card) card.animate([{ transform: 'scale(1)', offset: 0 }, { transform: 'scale(1)', offset: .62 }, { transform: 'scale(1.035)', offset: .8 }, { transform: 'scale(1)' }], { duration: 700, easing: 'ease-out' });
-  return a;
-}
-function ghostOf(el, top, left, width, height){
-  Object.assign(el.style, { top: top + 'px', left: left + 'px', width: width + 'px', height: height + 'px' });
-  el.classList.add('vghost'); document.body.classList.add('closing');
-}
-function unghost(el){
-  el.getAnimations().forEach(a => a.cancel()); el.classList.remove('vghost', 'vtop'); document.body.classList.remove('closing');
-  ['top', 'left', 'width', 'height', 'transformOrigin', 'transform', 'clipPath', 'transition', 'opacity'].forEach(k => el.style[k] = '');
-}
 const SCROLLS = {}, VIEWTOP = {};
-function zoomOut(el, sc, under, hash, back){
-  const ur = under.getBoundingClientRect(), top = ur.top + scrollY - sc, L = { left: ur.left, top, width: ur.width, height: innerHeight - top };
-  if (SCROLLS[back]) scrollTo(0, SCROLLS[back]);   // the list is where you left it, with the card in the same place
-  ghostOf(el, top, ur.left, ur.width, L.height);
-  flyHome(el, under, hash, L).onfinish = () => unghost(el);
+/* a light copy of a screen, as it looks now, that moves instead of the real one: one layer for the graphics card, so it stays smooth */
+function snapshot(view, sc, withSide){
+  const vt = VIEWTOP[view.id] || (() => { const q = view.getBoundingClientRect(); return { top: q.top + scrollY, left: q.left, width: q.width }; })();
+  const L = { left: vt.left, top: vt.top - sc, width: vt.width };
+  L.top = Math.max(L.top, Math.min(vt.top, 0)); L.height = innerHeight - L.top;
+  const w = document.createElement('div'); w.className = 'vproxy';
+  Object.assign(w.style, { left: L.left + 'px', top: L.top + 'px', width: L.width + 'px', height: L.height + 'px' });
+  const c = view.cloneNode(true); c.removeAttribute('id'); c.classList.add('on'); c.classList.remove('vhide', 'vunder', 'vinvis');
+  c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); c.querySelectorAll('canvas, audio, video').forEach(x => x.remove());
+  c.style.top = (vt.top - sc - L.top) + 'px'; c.style.transform = ''; c.style.transition = '';
+  w.appendChild(c);
+  if (withSide) [$('side'), $('zoomOut')].forEach(el => { if (!el || getComputedStyle(el).display === 'none') return; const q = el.getBoundingClientRect(); if (!q.width) return;
+    const cl = el.cloneNode(true); cl.removeAttribute('id'); cl.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+    Object.assign(cl.style, { position: 'absolute', left: (q.left - L.left) + 'px', top: (q.top - L.top) + 'px', width: q.width + 'px', height: q.height + 'px', margin: '0', transform: 'none', right: 'auto', bottom: 'auto' }); w.appendChild(cl); });
+  document.body.appendChild(w); w.L = L; return w;
 }
-let lastView = null;
+const sideEls = () => [$('side'), $('zoomOut')].filter(Boolean);
+function cardRectIn(view, hash, o){
+  const c = cardFor(view, hash);
+  if (c){ let r = c.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > innerHeight - 70){ scrollTo(0, Math.max(0, scrollY + r.top - (innerHeight - r.height) / 2)); r = c.getBoundingClientRect(); }
+    if (r.width) return r; }
+  o = o || ORIGIN[hash] || { x: innerWidth / 2, y: innerHeight * .45 };
+  return o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
+}
+const fitTo = (L, r) => { const s = r.width / L.width, vis = Math.min(L.height, innerHeight - L.top); return { s, tx: r.left - L.left, ty: r.top - L.top - (vis * s - r.height) / 2 }; };
+/* opening: the screen grows out of the card you tapped */
+function zoomIn(view, o, hash){
+  const unit = viewOf(hash) === 'unit', px = snapshot(view, 0, unit), L = px.L, r = o.r && o.r.width > 30 ? o.r : { left: o.x - 60, top: o.y - 45, width: 120, height: 90 };
+  const f = fitTo(L, r);
+  view.classList.add('vinvis'); if (unit) sideEls().forEach(e => e.classList.add('vinvis'));
+  px.style.transform = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`; px.style.opacity = '0';
+  requestAnimationFrame(() => requestAnimationFrame(() => {       // let the copy reach the graphics card first: no dropped first frames
+    px.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out', fill: 'forwards' });
+    const a = px.animate([{ transform: px.style.transform }, { transform: 'translate(0px,0px) scale(1)' }], { duration: 560, easing: SPRING, fill: 'forwards' });
+    a.onfinish = () => { view.classList.remove('vinvis'); sideEls().forEach(e => e.classList.remove('vinvis')); requestAnimationFrame(() => px.remove()); };
+  }));
+}
+/* closing: like an app going back to its icon — the screen shrinks into its card */
+function flyInto(px, under, hash, from){
+  const r = cardRectIn(under, hash), f = fitTo(px.L, r), to = `translate(${f.tx}px,${f.ty}px) scale(${f.s})`;
+  const a = px.animate([{ transform: from || 'translate(0px,0px) scale(1)' }, { transform: to }], { duration: 520, easing: SPRING, fill: 'forwards' });
+  px.animate([{ opacity: 1 }, { opacity: 1, offset: .55 }, { opacity: 0 }], { duration: 520, easing: 'linear', fill: 'forwards' });
+  const card = cardFor(under, hash);
+  if (card) card.animate([{ transform: 'scale(1)' }, { transform: 'scale(1)', offset: .55 }, { transform: 'scale(1.035)', offset: .78 }, { transform: 'scale(1)' }], { duration: 640, easing: 'ease-out' });
+  a.onfinish = () => px.remove();
+}
 setTimeout(() => { const v = document.querySelector('.view.on'); if (v){ const q = v.getBoundingClientRect(); VIEWTOP[v.id] = { top: q.top + scrollY, left: q.left, width: q.width }; } }, 300);
 addEventListener('hashchange', e => {
   let oldH = '#home'; try { oldH = new URL(e.oldURL).hash || '#home'; } catch {}
   const newH = location.hash || '#home', back = NAV.length > 1 && NAV[NAV.length - 2] === newH;
   SCROLLS[oldH] = lastScroll;
-  { const nv = $('v-' + viewOf(newH)); if (nv && !nv.classList.contains('vunder')){ const q = nv.getBoundingClientRect(); VIEWTOP[nv.id] = { top: q.top + scrollY, left: q.left, width: q.width }; } }
   if (back) NAV.pop(); else if (isRoot(newH)) NAV = [newH]; else if (NAV[NAV.length - 1] !== newH) NAV.push(newH);
   document.body.classList.toggle('canback', viewOf(newH) !== 'home' && viewOf(newH) !== 'search');
   if (viewOf(newH) === 'search') sizeSearch();
   if (NAVPOP){ NAVPOP = false; return; }
   if (REDUCED() || !Element.prototype.animate) return;
   const oldV = $('v-' + viewOf(oldH)), newV = $('v-' + viewOf(newH)); if (!newV || !oldV || oldV === newV) return;
+  { const q = newV.getBoundingClientRect(); VIEWTOP[newV.id] = { top: q.top + scrollY, left: q.left, width: q.width }; }
   const recent = lastDown && Date.now() - lastDown.t < 1500;
   const kind = back || (!isRoot(oldH) && isRoot(newH)) ? 'close' : (recent && lastDown.tab) || (isRoot(oldH) && isRoot(newH)) ? 'lateral' : 'open';
-  if (kind === 'open'){
-    const o = recent ? { x: lastDown.x, y: lastDown.y, r: lastDown.r } : { x: innerWidth / 2, y: innerHeight * .45 }; ORIGIN[newH] = o;
-    zoomIn(newV, o, newH);
+  if (kind === 'open'){ const o = recent ? { x: lastDown.x, y: lastDown.y, r: lastDown.r } : { x: innerWidth / 2, y: innerHeight * .45 }; ORIGIN[newH] = o; zoomIn(newV, o, newH); }
+  else if (kind === 'close'){
+    const px = snapshot(oldV, SCROLLS[oldH] || 0, viewOf(oldH) === 'unit');
+    if (SCROLLS[newH]) scrollTo(0, SCROLLS[newH]);
+    flyInto(px, newV, oldH);
   }
-  else if (kind === 'close') zoomOut(oldV, lastScroll, newV, oldH, newH);
-  else newV.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+  else newV.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
 });
 function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; location.hash = t; }
 
-/* close a screen like an iPhone app: swipe up from the bottom (the tab bar or just above it); the page follows the finger, then flies into its card */
-function setTabsH(){ const tb = document.querySelector('.tabs'); document.documentElement.style.setProperty('--tabsH', (tb && tb.getBoundingClientRect().top > innerHeight / 2 ? tb.offsetHeight : 0) + 'px'); }
-setTabsH(); addEventListener('resize', setTabsH);
+/* back like on iPhone: swipe from the left edge; the screen follows the finger and the previous one slides in underneath */
 (() => {
-  const bar = $('homeBar'), tabs = document.querySelector('.tabs'); let ps = null, eatClick = false;
+  const strip = $('edgeBack'), dim = $('pdim'); let ps = null;
   const prep = h => { const v = viewOf(h); try { if (v === 'home' || v === 'book') renderGrid(); if (v === 'progress') renderProgress(); if (v === 'words') renderWords(); } catch {} };
-  const fixed = () => [$('side'), $('zoomOut')].filter(Boolean);
   function start(){
     const cur = document.querySelector('.view.on'), hash = location.hash || '#home', target = NAV.length > 1 ? NAV[NAV.length - 2] : '#home', tv = $('v-' + viewOf(target));
     if (!cur || !tv || tv === cur) return false;
     prep(target);
-    const r = cur.getBoundingClientRect(), sc = scrollY;
-    const L = { left: r.left, top: r.top, width: r.width, height: innerHeight - r.top };
-    ghostOf(cur, L.top, L.left, L.width, L.height); cur.style.transformOrigin = '50% 100%';
-    tv.classList.add('vunder'); scrollTo(0, SCROLLS[target] || 0);   // the list underneath, laid out for real, exactly where you left it
-    fixed().forEach(m => { m.style.transition = 'opacity .12s'; m.style.opacity = '0'; });
-    Object.assign(ps, { cur, tv, target, hash, L, sc });
+    const sc = scrollY, unit = viewOf(hash) === 'unit';
+    { const q = cur.getBoundingClientRect(); VIEWTOP[cur.id] = { top: q.top + scrollY, left: q.left, width: q.width }; }
+    const px = snapshot(cur, sc, unit);
+    cur.classList.add('vhide'); if (unit) sideEls().forEach(e => e.classList.add('vinvis'));
+    tv.classList.add('vunder'); scrollTo(0, SCROLLS[target] || 0);
+    tv.style.willChange = 'transform'; tv.style.transform = 'translate3d(-28%,0,0)';
+    dim.style.display = 'block'; dim.style.opacity = '.22';
+    px.style.boxShadow = '-14px 0 32px rgba(0,0,0,.22)';
+    Object.assign(ps, { cur, tv, target, hash, px, sc, unit, w: innerWidth });
     return true;
   }
-  function frame(dy, dx, s = ps){
-    const d = -dy, p = 1 - 1 / (1 + d / (innerHeight * .42));      // resists more the further you pull, like iOS
-    const k = 1 - .62 * p, y = -d * .55 * (1 - p * .35);
-    s.cur.style.transform = `translate(${dx * .35}px,${y}px) scale(${k})`;
+  function frame(dx, s = ps){
+    const p = Math.max(0, Math.min(1, dx / s.w));
+    s.px.style.transform = `translate3d(${dx}px,0,0)`; s.tv.style.transform = `translate3d(${-28 * (1 - p)}%,0,0)`; dim.style.opacity = String(.22 * (1 - p));
   }
-  function cancel(s){
-    s.cur.style.transition = 'transform .5s cubic-bezier(.32,.72,0,1)'; s.cur.style.transform = 'translate(0px,0px) scale(1)';
-    setTimeout(() => { s.tv.classList.remove('vunder'); unghost(s.cur); scrollTo(0, s.sc || 0);
-      fixed().forEach(m => { m.style.opacity = ''; m.style.transition = ''; }); }, 510);
+  function settle(s, done){
+    const dur = done ? Math.max(200, Math.min(360, (s.w - s.dx) / Math.max(.7, s.v) )) : 320, ease = 'cubic-bezier(.2,.9,.3,1)';
+    s.px.animate([{ transform: `translate3d(${s.dx}px,0,0)` }, { transform: `translate3d(${done ? s.w : 0}px,0,0)` }], { duration: dur, easing: ease, fill: 'forwards' });
+    s.tv.animate([{ transform: s.tv.style.transform }, { transform: `translate3d(${done ? 0 : -28}%,0,0)` }], { duration: dur, easing: ease, fill: 'forwards' });
+    const a = dim.animate([{ opacity: dim.style.opacity }, { opacity: done ? 0 : .22 }], { duration: dur, easing: ease, fill: 'forwards' });
+    a.onfinish = () => {
+      const tidy = () => { s.tv.getAnimations().forEach(x => x.cancel()); dim.getAnimations().forEach(x => x.cancel()); dim.style.display = 'none';
+        s.tv.style.transform = ''; s.tv.style.willChange = ''; s.tv.classList.remove('vunder'); s.cur.classList.remove('vhide'); sideEls().forEach(e => e.classList.remove('vinvis')); s.px.remove(); };
+      if (done){ NAVPOP = true; addEventListener('hashchange', () => { scrollTo(0, SCROLLS[s.target] || 0); tidy(); }, { once: true }); location.hash = s.target; }
+      else { tidy(); scrollTo(0, s.sc); }
+    };
   }
-  function finish(s){
-    // turn the current gesture transform into the top-left based one the flight uses
-    const cs = getComputedStyle(s.cur).transform, m = new DOMMatrix(cs === 'none' ? undefined : cs), k = m.a;
-    const ox = s.L.width / 2, oy = s.L.height;                        // transform-origin 50% 100%
-    const tx = m.e + ox * (1 - k), ty = m.f + oy * (1 - k);
-    s.cur.style.transformOrigin = '0 0'; s.cur.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
-    NAVPOP = true;
-    addEventListener('hashchange', () => {                             // after the app has switched screens
-      s.tv.classList.remove('vunder'); scrollTo(0, SCROLLS[s.target] || 0);
-      fixed().forEach(el => { el.style.opacity = ''; el.style.transition = ''; });
-      flyHome(s.cur, s.tv, s.hash, s.L).onfinish = () => unghost(s.cur);
-    }, { once: true });
-    location.hash = s.target;                                          // the screen underneath becomes the real one
-  }
-  const down = (e, src) => { if (!document.body.classList.contains('canback') || (src === tabs && tabs.getBoundingClientRect().top < innerHeight / 2)) return; ps = { src, x: e.clientX, y: e.clientY, go: false, ly: e.clientY, lt: e.timeStamp, v: 0, dy: 0, dx: 0, id: e.pointerId }; if (src === bar) bar.setPointerCapture(e.pointerId); };
-  const move = e => {
-    if (!ps || e.pointerId !== ps.id) return; const dy = e.clientY - ps.y, dx = e.clientX - ps.x;
-    if (!ps.go){ if (-dy > 10 && -dy > Math.abs(dx)) { ps.go = start(); if (!ps.go){ ps = null; return; } try { ps.src.setPointerCapture(e.pointerId); } catch {} } else { if (Math.abs(dx) > 14 || dy > 14) ps = null; return; } }
-    const dt = e.timeStamp - ps.lt; if (dt > 0) ps.v = (e.clientY - ps.ly) / dt; ps.ly = e.clientY; ps.lt = e.timeStamp;
-    ps.dy = Math.min(0, dy); ps.dx = dx; frame(ps.dy, ps.dx);
-  };
+  strip.addEventListener('pointerdown', e => { ps = { x: e.clientX, y: e.clientY, go: false, lx: e.clientX, lt: e.timeStamp, v: 0, dx: 0 }; strip.setPointerCapture(e.pointerId); });
+  strip.addEventListener('pointermove', e => {
+    if (!ps) return; const dx = e.clientX - ps.x, dy = e.clientY - ps.y;
+    if (!ps.go){ if (dx > 6 && dx > Math.abs(dy)) { ps.go = start(); if (!ps.go){ ps = null; return; } } else { if (Math.abs(dy) > 14) ps = null; return; } }
+    const dt = e.timeStamp - ps.lt; if (dt > 0) ps.v = (e.clientX - ps.lx) / dt; ps.lx = e.clientX; ps.lt = e.timeStamp;
+    ps.dx = Math.max(0, dx); frame(ps.dx);
+  });
   const end = e => {
-    if (!ps || e.pointerId !== ps.id) return; const s = ps; ps = null;
-    if (!s.go){ if (s.src === bar && e.type === 'pointerup'){ bar.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); bar.style.pointerEvents = ''; if (el) el.click(); } return; }
-    if (s.src === tabs){ eatClick = true; setTimeout(() => eatClick = false, 400); }
-    if (e.type === 'pointerup' && (-s.dy > innerHeight * .2 || s.v < -.6)) finish(s); else cancel(s);
+    if (!ps) return; const s = ps; ps = null;
+    if (!s.go){ strip.style.pointerEvents = 'none'; const el = document.elementFromPoint(s.x, s.y); strip.style.pointerEvents = ''; if (el && e.type === 'pointerup') el.click(); return; }
+    settle(s, e.type === 'pointerup' && (s.dx > s.w * .35 || s.v > .35));
   };
-  bar.addEventListener('pointerdown', e => down(e, bar)); bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
-  if (tabs){ tabs.style.touchAction = 'none'; tabs.addEventListener('pointerdown', e => down(e, tabs)); tabs.addEventListener('pointermove', move); tabs.addEventListener('pointerup', end); tabs.addEventListener('pointercancel', end);
-    tabs.addEventListener('click', e => { if (eatClick){ e.preventDefault(); e.stopPropagation(); eatClick = false; } }, true); }
+  strip.addEventListener('pointerup', end); strip.addEventListener('pointercancel', end);
 })();
 
 /* ===== search: a card with a rounded edge; drag it up (or tap the handle) to close ===== */
