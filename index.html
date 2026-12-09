@@ -1330,12 +1330,10 @@ function buildQueue(unit){
 function nextBox(c, r){ const b = SRS[c.id] ? SRS[c.id].b : 0; return r === 0 ? 0 : Math.min(IV.length - 1, Math.max(1, b + r)); }
 const ivLabel = d => d <= 0 ? 'today' : d === 1 ? 'tomorrow' : d < 30 ? 'in ' + d + ' days' : 'in ' + Math.round(d / 30) + ' month' + (d >= 45 ? 's' : '');
 /* v134 · daily goal (4 cards), flame celebration, upcoming reviews, icon badge */
-const DAILY_GOAL = 4;   // units finished in one day
-const goalRec = () => { const o = store.get('cardsday', null); return o && o.k === dayKey() ? o : { k: dayKey(), u: [], shown: false }; };
-const unitsDone = () => (goalRec().u || []).filter(u => !buildQueue(u).length).length;
-const cardsToday = unitsDone;
-function addCardToday(c){ const o = goalRec(); o.u = o.u || []; if (c && !o.u.includes(c.unit)) o.u.push(c.unit); store.set('cardsday', o);
-  if (!o.shown && unitsDone() >= DAILY_GOAL){ o.shown = true; store.set('cardsday', o); return true; } return false; }
+const DAILY_GOAL = 75;   // cards (3 units of 25 words) in one day
+const goalRec = () => { const o = store.get('cardsday', null); return o && o.k === dayKey() ? o : { k: dayKey(), n: 0, shown: false }; };
+const cardsToday = () => goalRec().n;
+function addCardToday(){ const o = goalRec(); o.n = (o.n || 0) + 1; let fire = false; if (o.n >= DAILY_GOAL && !o.shown){ o.shown = true; fire = true; } store.set('cardsday', o); return fire; }
 function upcoming(max = 4){
   const t = dayNum(), m = {};
   ALLW.forEach(c => { const s = SRS[c.id]; if (s && s.due > t) m[s.due - t] = (m[s.due - t] || 0) + 1; });
@@ -1354,7 +1352,7 @@ function showFlame(){
   const s = streaks(), n = cardsToday(), ov = document.createElement('div');
   ov.className = 'flameov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Daily goal reached');
   ov.innerHTML = `<div class="flamebox"><div class="bigflame">${FLAME_BIG}<i></i><i></i><i></i></div>
-    <b>Excellent work!</b><span>${n} units completed today. Incredible!</span>
+    <b>Excellent work!</b><span>${n} words studied today. Incredible!</span>
     <div class="fstk">${IC_FLAME}${s.cur || 1}-day streak</div><button class="bigbtn" type="button">Keep going</button></div>`;
   document.body.appendChild(ov); sfx('fire'); try { navigator.vibrate && navigator.vibrate([60, 40, 90]); } catch {}
   clearTimeout(showFlame.h); showFlame.h = setTimeout(() => ov.remove(), 6500);
@@ -1401,7 +1399,7 @@ function renderWords(){
   const st = deckStats(ALLW), n = buildQueue(0).length, sk = streaks(), gc = cardsToday(), gdone = gc >= DAILY_GOAL;
   $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>${tGuideBtn()}
     <p class="lead">Key words from every unit. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
-    <div class="wgoal${gdone ? ' on' : ''}"><span class="gfl">${IC_FLAME}</span><span class="gtx"><b>${sk.cur ? sk.cur + '-day streak' : 'Start your streak today'}</b><small>${gdone ? 'Daily goal done ✓' : `${gc} / ${DAILY_GOAL} units finished today · finish ${DAILY_GOAL} to light your flame`}</small><span class="pbar"><i style="width:${Math.min(100, gc / DAILY_GOAL * 100)}%"></i></span></span></div>
+    <div class="wgoal${gdone ? ' on' : ''}"><span class="gfl">${IC_FLAME}</span><span class="gtx"><b>${sk.cur ? sk.cur + '-day streak' : 'Start your streak today'}</b><small>${gdone ? 'Daily goal done ✓' : `${gc} / ${DAILY_GOAL} words today · reach ${DAILY_GOAL} to light your flame`}</small><span class="pbar"><i style="width:${Math.min(100, gc / DAILY_GOAL * 100)}%"></i></span></span></div>
     <div class="wsum"><div><b>${st.fresh}</b><span>new</span></div><div class="rv${st.due ? ' hot' : ''}" data-review="1" role="button" tabindex="0" aria-label="Review ${st.due} words"><b>${st.due}</b><span>to review</span>${st.due ? '<i class="rvdot"></i>' : ''}</div><div class="lg"><b>${st.studied - st.learned}</b><span>learning</span></div><div class="ld"><b>${st.learned}</b><span>learned</span></div></div>
     ${upcomingHTML()}
     <p class="wexp">A word is <b>learned</b> after 2 correct reviews on different days – about 3 days if you tap <i>Good</i>, 2 if you tap <i>Easy</i>.</p>
@@ -1463,7 +1461,7 @@ function flipCard(){
 function rateCard(r){
   const S = STUDY, c = S && S.q[S.i]; if (!c || !S.flip) return;
   const b = nextBox(c, r); SRS[c.id] = { b, due: dayNum() + IV[b] }; store.set('srs', SRS); logDay();
-  const fire = r > 0 ? addCardToday(c) : false; updateAppBadge();
+  const fire = r > 0 ? addCardToday() : false; updateAppBadge();
   if (r === 0){ S.again++; S.q.splice(Math.min(S.q.length, S.i + 4), 0, c); } else S.ok++;
   sfx(r === 0 ? 'bad' : 'ok'); S.i++; S.flip = false; renderStudy();
   if (fire) setTimeout(showFlame, 380);
