@@ -1078,6 +1078,36 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .hintw{position:relative}
 .hl{animation:rvring 1.4s ease-out infinite;border-radius:999px}
 @media (prefers-reduced-motion:reduce){#bellBtn.ring svg,.hintb,.hl,.bellpanel{animation:none}}
+/* ===== classic transport player (flat hi-fi deck look: brushed-grey panel, plain transport glyphs, LCD time) ===== */
+.ipl{background:linear-gradient(#e9eaec,#d6d8db);border:1px solid #a9adb3;border-radius:8px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.18);padding:12px;gap:10px}
+:root[data-theme=dark] .ipl{background:linear-gradient(#34383d,#272a2e);border-color:#4a4f56;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.ipl.playing{border-color:#a9adb3}:root[data-theme=dark] .ipl.playing{border-color:#4a4f56}
+.ipl .iin b{font-size:14px;letter-spacing:.2px}.ipl .iin>span{font-size:13px}
+.ipl .iseek{order:2;gap:8px}
+.ipl .iseek span{font:600 13px/1 "SF Mono",ui-monospace,Menlo,Consolas,monospace;color:#1c2b1c;background:#c4d1b4;border:1px solid #8c9a7c;border-radius:3px;padding:5px 6px;min-width:46px;text-align:center;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+:root[data-theme=dark] .ipl .iseek span{color:#b9f0a0;background:#16200f;border-color:#2a3a20}
+.ipl .iseek input{accent-color:#555a61}
+.ipl .iskip{order:3}
+.ipl .ipp,.ipl .iskip button,.ctrls .c,.big{border:1px solid #8d9199;border-bottom-color:#6f737a;background:linear-gradient(#fbfbfc,#d3d5d9);color:#2b2f35;box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(0,0,0,.25);border-radius:6px}
+.ipl .ipp:active,.ipl .iskip button:active,.ctrls .c:active,.big:active{background:linear-gradient(#c6c9ce,#dcdee1);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+:root[data-theme=dark] .ipl .ipp,:root[data-theme=dark] .ipl .iskip button,:root[data-theme=dark] .ctrls .c,:root[data-theme=dark] .big{background:linear-gradient(#4a4f56,#363a40);border-color:#262a2e;color:#e8eaed;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.ipl .ipp,.big{width:64px;height:44px;border-radius:6px}
+.ipl.playing .ipp{background:linear-gradient(#c6c9ce,#dcdee1);color:#2b2f35;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+:root[data-theme=dark] .ipl.playing .ipp{background:linear-gradient(#2a2d32,#3a3e44)}
+.ipl .ipp svg,.big svg{width:22px;height:22px}
+.ipl{position:relative}.ipl .iin{order:0}.ipl .ipp{order:1;position:absolute;right:12px;top:10px}
+.ipl .iin{padding-right:76px}
+.ipl .iskip{gap:6px}.ipl .iskip button{max-width:none;min-height:40px;font:700 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:3px}
+.ipl .iskip button svg{width:15px;height:15px}
+.ctrls{gap:8px}.ctrls .c{width:56px;height:44px;border-radius:6px;font:700 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif}
+.ctrls .c svg{width:20px;height:20px}
+.art{border-radius:8px;background:linear-gradient(#3b4047,#25282d)}
+.pill{border-radius:5px;border:1px solid #8d9199;background:linear-gradient(#fbfbfc,#d3d5d9);color:#2b2f35;font-weight:600;min-height:38px}
+.pill.on{background:linear-gradient(#aeb2b8,#c9ccd0);color:#14171a;border-color:#6f737a;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+:root[data-theme=dark] .pill{background:linear-gradient(#4a4f56,#363a40);border-color:#262a2e;color:#e8eaed}
+:root[data-theme=dark] .pill.on{background:linear-gradient(#25282c,#33373c);color:#fff}
+.pp{border-radius:6px;width:48px;height:38px;background:linear-gradient(#4a4f56,#2c3035);border:1px solid #1e2124}
+input[type=range]{accent-color:#555a61}
 </style>
 </head>
 <body>
@@ -2097,10 +2127,11 @@ function goEx(d, k){
 /* listening sheet: opens over the page (never leaves the book) */
 function playerHTML(t){
   const i = flat.indexOf(t);
-  return `<div class="ipl" data-ipl="${i}"><button class="ipp" data-iplay="${i}" aria-label="Play or pause">${SPK}</button>
+  const RW = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM22 6v12l-9-6z"/></svg>', FF = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM2 6v12l9-6z"/></svg>';
+  return `<div class="ipl" data-ipl="${i}"><button class="ipp" data-iplay="${i}" aria-label="Play or pause">${ICON_PLAY}</button>
       <div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}</span></div>
       <div class="iseek"><span class="icur">0:00</span><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"><span class="idur">0:00</span></div>
-      <div class="iskip"><button data-iskip="-10" aria-label="Back 10 seconds">−10</button><button data-iskip="-5" aria-label="Back 5 seconds">−5</button><button data-iskip="5" aria-label="Forward 5 seconds">+5</button><button data-iskip="10" aria-label="Forward 10 seconds">+10</button></div></div>`;
+      <div class="iskip"><button data-iskip="-10" aria-label="Back 10 seconds">${RW}10</button><button data-iskip="-5" aria-label="Back 5 seconds">${RW}5</button><button data-iskip="5" aria-label="Forward 5 seconds">5${FF}</button><button data-iskip="10" aria-label="Forward 10 seconds">10${FF}</button></div></div>`;
 }
 function openListen(id, exId){
   if (exId && BOOK.units[V.k] && BOOK.units[V.k].exercises[exId]) { openEx(exId); return; }
@@ -2113,7 +2144,7 @@ let iDrag = false;
 function syncInline(){
   document.querySelectorAll('#exBody .ipl').forEach(el => {
     const i = +el.dataset.ipl, on = i === current && !audio.paused;
-    el.querySelector('.ipp').innerHTML = on ? ICON_PAUSE : SPK; el.classList.toggle('playing', on);
+    el.querySelector('.ipp').innerHTML = on ? ICON_PAUSE : ICON_PLAY; el.classList.toggle('playing', on);
     const mine = i === current && audio.duration, r = el.querySelector('.irng');
     if (!iDrag) r.value = mine ? audio.currentTime / audio.duration * 1000 : 0;
     el.querySelector('.icur').textContent = mine ? fmt(audio.currentTime) : '0:00';
