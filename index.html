@@ -605,8 +605,15 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .ipl.playing .ipp{background:#e8a038;color:#13223a}
 .ipp svg{width:24px;height:24px}
 .iin{flex:1;min-width:0}.iin b{display:block;font-size:16px}.iin>span{display:block;font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ibar{height:3px;background:transparent;border-radius:2px;margin-top:6px;overflow:hidden}.ipl.playing .ibar{background:#d8e2ee}
-.ibar i{display:block;height:100%;width:0;background:#e8a038}
+.ipl{flex-wrap:wrap}
+.iin{flex:1 1 0}
+.iseek{flex:1 0 100%;display:flex;align-items:center;gap:10px;margin-top:2px}
+.iseek input{flex:1;min-width:0;height:36px;margin:0;touch-action:none;accent-color:#e8a038}
+.iseek span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px}
+.iseek span:last-child{text-align:right}
+.iskip{flex:1 0 100%;display:flex;justify-content:center;gap:8px}
+.iskip button{flex:1;max-width:84px;min-height:44px;border-radius:12px;border:1px solid #cfdbea;background:#fff;color:#13223a;font-weight:800;font-size:15px;cursor:pointer}
+:root[data-theme=dark] .iskip button{background:#2a3748;border-color:#3a4a60;color:#fff}
 /* night mode */
 :root[data-theme=dark] .top{background:#0b1018;border-bottom:1px solid #1f2a38}
 :root[data-theme=dark] .logo{background:#fff}
@@ -2091,7 +2098,9 @@ function goEx(d, k){
 function playerHTML(t){
   const i = flat.indexOf(t);
   return `<div class="ipl" data-ipl="${i}"><button class="ipp" data-iplay="${i}" aria-label="Play or pause">${SPK}</button>
-      <div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}</span><div class="ibar"><i></i></div></div></div>`;
+      <div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}</span></div>
+      <div class="iseek"><span class="icur">0:00</span><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"><span class="idur">0:00</span></div>
+      <div class="iskip"><button data-iskip="-10" aria-label="Back 10 seconds">−10</button><button data-iskip="-5" aria-label="Back 5 seconds">−5</button><button data-iskip="5" aria-label="Forward 5 seconds">+5</button><button data-iskip="10" aria-label="Forward 10 seconds">+10</button></div></div>`;
 }
 function openListen(id, exId){
   if (exId && BOOK.units[V.k] && BOOK.units[V.k].exercises[exId]) { openEx(exId); return; }
@@ -2100,11 +2109,15 @@ function openListen(id, exId){
   $('exBody').innerHTML = `<h3>Track ${esc(t.id)}</h3><p class="exnote">${esc(t.title)}</p>${playerHTML(t)}`;
   $('exSheet').classList.add('on'); syncInline();
 }
+let iDrag = false;
 function syncInline(){
   document.querySelectorAll('#exBody .ipl').forEach(el => {
     const i = +el.dataset.ipl, on = i === current && !audio.paused;
     el.querySelector('.ipp').innerHTML = on ? ICON_PAUSE : SPK; el.classList.toggle('playing', on);
-    el.querySelector('.ibar i').style.width = (i === current && audio.duration ? audio.currentTime / audio.duration * 100 : 0) + '%';
+    const mine = i === current && audio.duration, r = el.querySelector('.irng');
+    if (!iDrag) r.value = mine ? audio.currentTime / audio.duration * 1000 : 0;
+    el.querySelector('.icur').textContent = mine ? fmt(audio.currentTime) : '0:00';
+    el.querySelector('.idur').textContent = mine ? fmt(audio.duration) : '0:00';
   });
 }
 function bindViewer(){
@@ -2232,7 +2245,23 @@ function erase([x,y], pi){
   a.strokes = a.strokes.filter(s => !s.p.some(([px,py]) => Math.hypot(px-x, py-y) < 10));
   if (a.strokes.length !== before) redraw();
 }
+document.addEventListener('input', e => {
+  const r = e.target.closest('.irng'); if (!r) return;
+  const el = r.closest('.ipl'), i = +el.dataset.ipl, t = flat[i];
+  if (!t || !t.src){ toast('Audio coming soon'); r.value = 0; return; }
+  if (i !== current){ load(i, false); }
+  iDrag = true;
+  const go = () => { if (audio.duration) audio.currentTime = r.value / 1000 * audio.duration; };
+  audio.duration ? go() : audio.addEventListener('loadedmetadata', go, { once: true });
+  el.querySelector('.icur').textContent = fmt(r.value / 1000 * (audio.duration || 0));
+});
+document.addEventListener('change', e => { if (e.target.closest('.irng')){ iDrag = false; syncInline(); } });
 document.addEventListener('click', e => {
+  const sk = e.target.closest('[data-iskip]');
+  if (sk){ const i = +sk.closest('.ipl').dataset.ipl, t = flat[i];
+    if (!t || !t.src){ toast('Audio coming soon'); return; }
+    if (i !== current){ load(i, false); audio.play().catch(()=>{}); return; }
+    audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + +sk.dataset.iskip)); syncInline(); return; }
   const ls = e.target.closest('[data-listen]');
   if (ls){ $('audioPop').classList.remove('on'); openListen(ls.dataset.listen, ls.dataset.lex); return; }
   const ip = e.target.closest('[data-iplay]');
