@@ -103,7 +103,7 @@ const BOOK = {
      "vec": "0db36e73"
     },
     {
-     "img": "pages/p013.jpg?v=33d978b7",
+     "img": "pages/p013.jpg?v=2ec773a5",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -129,8 +129,8 @@ const BOOK = {
        "lex": "u1L15"
       }
      ],
-     "hd": "af31bce9",
-     "vec": "e1a1598f"
+     "hd": "94a8e529",
+     "vec": "8dfc720f"
     },
     {
      "img": "pages/p014.jpg?v=db59a485",
