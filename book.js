@@ -103,7 +103,7 @@ const BOOK = {
      "vec": "0db36e73"
     },
     {
-     "img": "pages/p013.jpg?v=2ec773a5",
+     "img": "pages/p013.jpg?v=98b9c341",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -129,11 +129,11 @@ const BOOK = {
        "lex": "u1L15"
       }
      ],
-     "hd": "94a8e529",
-     "vec": "8dfc720f"
+     "hd": "5f29bce4",
+     "vec": "171aa4d4"
     },
     {
-     "img": "pages/p014.jpg?v=db59a485",
+     "img": "pages/p014.jpg?v=89d09965",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,8 +158,8 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "3245ac4d",
-     "vec": "8c0b4028"
+     "hd": "5d796aad",
+     "vec": "98be25a1"
     },
     {
      "img": "pages/p015.jpg?v=d318e719",
@@ -1130,7 +1130,7 @@ const BOOK = {
      "vec": "f1ef4783"
     },
     {
-     "img": "pages/p023.jpg?v=0232fadf",
+     "img": "pages/p023.jpg?v=3f198e68",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1156,11 +1156,11 @@ const BOOK = {
        "lex": "u2L13"
       }
      ],
-     "hd": "58c1064f",
-     "vec": "1569b1e7"
+     "hd": "73cf070d",
+     "vec": "bfc5ee3b"
     },
     {
-     "img": "pages/p024.jpg?v=ddd85697",
+     "img": "pages/p024.jpg?v=e96b3556",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1185,8 +1185,8 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "632107ab",
-     "vec": "f23d2ca4"
+     "hd": "b7197caf",
+     "vec": "7df99cf6"
     },
     {
      "img": "pages/p025.jpg?v=29a9a5d7",
@@ -1969,7 +1969,7 @@ const BOOK = {
      "vec": "fdf9503e"
     },
     {
-     "img": "pages/p033.jpg?v=30f61df9",
+     "img": "pages/p033.jpg?v=94b62498",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -1990,11 +1990,11 @@ const BOOK = {
        "lex": "u3L15"
       }
      ],
-     "hd": "60537596",
-     "vec": "ba8e0b96"
+     "hd": "aa9d9125",
+     "vec": "9966cb08"
     },
     {
-     "img": "pages/p034.jpg?v=0b3fd07a",
+     "img": "pages/p034.jpg?v=c6e67af2",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2023,8 +2023,8 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "d71a5f6f",
-     "vec": "959ab8a4"
+     "hd": "3fc44a77",
+     "vec": "4e7cd6a4"
     },
     {
      "img": "pages/p035.jpg?v=6b33f15b",
@@ -3186,7 +3186,7 @@ const BOOK = {
      "vec": "3da9806a"
     },
     {
-     "img": "pages/p047.jpg?v=7c7e22c9",
+     "img": "pages/p047.jpg?v=db6b031b",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3215,11 +3215,11 @@ const BOOK = {
        "audio": "4.3"
       }
      ],
-     "hd": "dd769130",
-     "vec": "0e19294d"
+     "hd": "cb6f5685",
+     "vec": "0931849c"
     },
     {
-     "img": "pages/p048.jpg?v=6f85dfe5",
+     "img": "pages/p048.jpg?v=857fae9e",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3248,8 +3248,8 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "f8c53d41",
-     "vec": "0fd682c9"
+     "hd": "03b8ceb1",
+     "vec": "318e14a0"
     },
     {
      "img": "pages/p049.jpg?v=c51b6a58",
@@ -4163,7 +4163,7 @@ const BOOK = {
      "vec": "41316e34"
     },
     {
-     "img": "pages/p057.jpg?v=d378b56d",
+     "img": "pages/p057.jpg?v=7bf04de7",
      "label": "p. 57 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -4197,11 +4197,11 @@ const BOOK = {
        "ex": "u5a14"
       }
      ],
-     "hd": "ae93d953",
-     "vec": "c4aae0ef"
+     "hd": "245e6831",
+     "vec": "ab971d72"
     },
     {
-     "img": "pages/p058.jpg?v=357d67f4",
+     "img": "pages/p058.jpg?v=93ef1fe7",
      "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4230,8 +4230,8 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "51d85740",
-     "vec": "1ad8b267"
+     "hd": "fa653ae2",
+     "vec": "9325c4fa"
     },
     {
      "img": "pages/p059.jpg?v=8e6d7337",
@@ -5288,7 +5288,7 @@ const BOOK = {
      "vec": "73002922"
     },
     {
-     "img": "pages/p067.jpg?v=685314af",
+     "img": "pages/p067.jpg?v=d8b596b5",
      "label": "p. 67 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -5313,11 +5313,11 @@ const BOOK = {
        "audio": "6.3"
       }
      ],
-     "hd": "1da8fe9e",
-     "vec": "c5564ccb"
+     "hd": "195c8c55",
+     "vec": "50b661e9"
     },
     {
-     "img": "pages/p068.jpg?v=3742d965",
+     "img": "pages/p068.jpg?v=509cbad5",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5346,8 +5346,8 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "47b11c0f",
-     "vec": "34344c41"
+     "hd": "c9af7dc3",
+     "vec": "3775d045"
     },
     {
      "img": "pages/p069.jpg?v=c5cfb469",
@@ -6413,7 +6413,7 @@ const BOOK = {
      "vec": "21fd63e8"
     },
     {
-     "img": "pages/p081.jpg?v=421b29a6",
+     "img": "pages/p081.jpg?v=702f0409",
      "label": "p. 81 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -6438,11 +6438,11 @@ const BOOK = {
        "audio": "7.3"
       }
      ],
-     "hd": "015d030f",
-     "vec": "a742e230"
+     "hd": "ce75154f",
+     "vec": "7759444b"
     },
     {
-     "img": "pages/p082.jpg?v=d0921ae7",
+     "img": "pages/p082.jpg?v=5885b1e3",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -6471,8 +6471,8 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "bfca5c4a",
-     "vec": "41fbd2ca"
+     "hd": "c45b107c",
+     "vec": "9bb203c8"
     },
     {
      "img": "pages/p083.jpg?v=a0a052b6",
@@ -7344,7 +7344,7 @@ const BOOK = {
      "vec": "6414b471"
     },
     {
-     "img": "pages/p091.jpg?v=50214aae",
+     "img": "pages/p091.jpg?v=08192144",
      "label": "p. 91 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -7369,11 +7369,11 @@ const BOOK = {
        "audio": "8.3"
       }
      ],
-     "hd": "b1a58037",
-     "vec": "fe2d9d3d"
+     "hd": "12fbde9a",
+     "vec": "7a163357"
     },
     {
-     "img": "pages/p092.jpg?v=f41fcd50",
+     "img": "pages/p092.jpg?v=5a9ceebb",
      "label": "p. 92 · Connected · Ep. 8",
      "hotspots": [
       {
@@ -7402,8 +7402,8 @@ const BOOK = {
        "ex": "u8a22"
       }
      ],
-     "hd": "c339f133",
-     "vec": "d90d4eb9"
+     "hd": "2f2e93e4",
+     "vec": "fd79ed91"
     },
     {
      "img": "pages/p093.jpg?v=28b35822",
@@ -8256,7 +8256,7 @@ const BOOK = {
      "vec": "80f595ed"
     },
     {
-     "img": "pages/p101.jpg?v=2c7fa9a4",
+     "img": "pages/p101.jpg?v=feab0855",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -8281,11 +8281,11 @@ const BOOK = {
        "audio": "9.3"
       }
      ],
-     "hd": "0e97699b",
-     "vec": "dd65c6b6"
+     "hd": "54e48733",
+     "vec": "55145122"
     },
     {
-     "img": "pages/p102.jpg?v=4ec03540",
+     "img": "pages/p102.jpg?v=620b13ba",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8314,8 +8314,8 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "a6523d0e",
-     "vec": "0c3db06f"
+     "hd": "d7697aee",
+     "vec": "d32f139a"
     },
     {
      "img": "pages/p103.jpg?v=e1b72239",
@@ -9364,7 +9364,7 @@ const BOOK = {
      "vec": "ea329c43"
     },
     {
-     "img": "pages/p115.jpg?v=105e48e7",
+     "img": "pages/p115.jpg?v=dfd3d66d",
      "label": "p. 115 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -9389,11 +9389,11 @@ const BOOK = {
        "audio": "10.3"
       }
      ],
-     "hd": "9d9ec0c2",
-     "vec": "1afaef25"
+     "hd": "679f1e10",
+     "vec": "4343d0d7"
     },
     {
-     "img": "pages/p116.jpg?v=f8a7d1dc",
+     "img": "pages/p116.jpg?v=034a6d3e",
      "label": "p. 116 · Connected · Ep. 10",
      "hotspots": [
       {
@@ -9422,8 +9422,8 @@ const BOOK = {
        "ex": "u10a22"
       }
      ],
-     "hd": "9ed4e327",
-     "vec": "078328dd"
+     "hd": "94f1079f",
+     "vec": "a292deaa"
     },
     {
      "img": "pages/p117.jpg?v=66cafa5d",
@@ -10271,7 +10271,7 @@ const BOOK = {
      "vec": "e1992116"
     },
     {
-     "img": "pages/p125.jpg?v=ea2c13c1",
+     "img": "pages/p125.jpg?v=4e74d0f4",
      "label": "p. 125 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -10296,11 +10296,11 @@ const BOOK = {
        "audio": "11.3"
       }
      ],
-     "hd": "00b703ec",
-     "vec": "0ea94202"
+     "hd": "88ee4072",
+     "vec": "6aa5496d"
     },
     {
-     "img": "pages/p126.jpg?v=f7d759bb",
+     "img": "pages/p126.jpg?v=7f29545e",
      "label": "p. 126 · Connected · Ep. 11",
      "hotspots": [
       {
@@ -10329,8 +10329,8 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "7f06e6b1",
-     "vec": "af0b8a0d"
+     "hd": "02a6d426",
+     "vec": "880f6308"
     },
     {
      "img": "pages/p127.jpg?v=3f1ec039",
@@ -11173,7 +11173,7 @@ const BOOK = {
      "vec": "a919e369"
     },
     {
-     "img": "pages/p135.jpg?v=82caa0a2",
+     "img": "pages/p135.jpg?v=7a9f5235",
      "label": "p. 135 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -11198,11 +11198,11 @@ const BOOK = {
        "audio": "12.3"
       }
      ],
-     "hd": "88b377c8",
-     "vec": "abbee9eb"
+     "hd": "bc797ccd",
+     "vec": "85361fed"
     },
     {
-     "img": "pages/p136.jpg?v=15c50d8e",
+     "img": "pages/p136.jpg?v=59b44336",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
@@ -11231,8 +11231,8 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "1d4c84c3",
-     "vec": "a4487ebc"
+     "hd": "b65c64d9",
+     "vec": "1e212e0d"
     },
     {
      "img": "pages/p137.jpg?v=47049f4d",
