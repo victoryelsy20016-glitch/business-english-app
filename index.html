@@ -2874,7 +2874,7 @@ const CLICKSET = [
   ['Pluck',      (a, t, v, k) => { blip(a, t, 660 * k, 655 * k, .07, 'triangle', v * .3); blip(a, t, 1320 * k, 1310 * k, .03, 'sine', v * .1); }],
 ];
 function tick(vol, freq, style = CLKS){
-  if (!SFX || !TAPSND) return;   // the app's sound switch and the click-sound switch in Settings
+  if (!TAPSND) return;   // the click-sound switch in Settings (independent of the exercise sound button)
   try {
     actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     if (actx.state === 'suspended') actx.resume();
@@ -2884,13 +2884,13 @@ function tick(vol, freq, style = CLKS){
 /* typing on the phone keyboard: a soft key sound and/or a tiny vibration, like a phone keyboard */
 function keyFeedback(){
   if (KEYV) try { navigator.vibrate && navigator.vibrate(18); } catch {}   // very short pulses are skipped by many phone motors
-  if (KEYS && SFX) try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+  if (KEYS) try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
     if (actx.state !== 'running'){ actx.resume(); return; }   // resume() is async: a click scheduled now would be dropped
     const t = actx.currentTime + .002; noiseHit(actx, t, .012, 'bandpass', 1900 + Math.random() * 300, 1.4, .32, 5); blip(actx, t, 240, 150, .025, 'sine', .08); } catch {}
 }
 document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[type=text], input:not([type]), input[type=search], input[type=email], textarea, [contenteditable]')) keyFeedback(); }, true);
 /* unlock the audio on the first tap, so the very first key click is heard too */
-document.addEventListener('pointerdown', () => { if (!KEYS || !SFX) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state !== 'running') actx.resume(); } catch {} }, { passive: true });
+document.addEventListener('pointerdown', () => { if (!KEYS && !TAPSND) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state !== 'running') actx.resume(); } catch {} }, { passive: true });
 function soundBox(){
   const box = $('sndBox'); if (!box) return;
   const tg = (id, on) => `<button id="${id}" class="tgl${on ? ' on' : ''}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>`;
