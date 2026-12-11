@@ -240,6 +240,14 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .exin #exClose{position:absolute;right:8px;top:8px;color:var(--ink)}
 .exin h3{margin:6px 92px 6px 0;font-size:19px}
 .exnote{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+/* floating exercise window (dragged by its top bar): no dark backdrop, the page behind stays usable */
+.exsheet.float{background:transparent;pointer-events:none}
+.exsheet.float .exin{pointer-events:auto;position:fixed;margin:0;max-width:none;border-radius:18px;max-height:86vh;box-shadow:0 18px 50px rgba(10,18,30,.38),0 0 0 1px rgba(10,18,30,.06);animation:none !important}
+.exin>.grab{cursor:grab;touch-action:none;width:56px;height:6px;background:var(--muted);opacity:.45}
+.exin>.grab::after{left:-60px;right:-60px;top:-16px;bottom:-14px}
+.exin>.grab:hover{opacity:.7}
+.exin.dragging{user-select:none;-webkit-user-select:none}
+.exin.dragging>.grab{cursor:grabbing;opacity:.8}
 .exin .abtn{margin-bottom:14px}
 .coverimg{flex:none;display:block;width:118px;border-radius:8px;overflow:hidden;box-shadow:6px 8px 0 rgba(0,0,0,.25)}
 .coverimg img{display:block;width:100%;height:auto}
@@ -3423,7 +3431,47 @@ function swipeClose(panel, close){
   box.addEventListener('touchend', end); box.addEventListener('touchcancel', end);
 }
 swipeClose($('setSheet').querySelector('.setin'), () => $('setSheet').classList.remove('on'));
-swipeClose($('exSheet').querySelector('.exin'), () => $('exSheet').classList.remove('on'));
+/* exercise / player window: drag it by the bar at the top (finger or mouse) and leave it wherever you like,
+   so the page underneath stays visible. Double-tap the bar to put it back in the centre. */
+(function(){
+  const sh = $('exSheet'), box = sh.querySelector('.exin'); if (!box) return;
+  if (!box.querySelector(':scope > .grab')) box.insertAdjacentHTML('afterbegin', '<div class="grab"></div>');
+  const grab = box.querySelector(':scope > .grab'); grab.title = 'Drag to move · double-tap to centre';
+  const KEY = 'exPos';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  const save = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} };
+  const clamp = (l, t) => { const w = box.offsetWidth, vw = innerWidth, vh = innerHeight, keep = 90;
+    return [Math.min(Math.max(l, keep - w), vw - keep), Math.min(Math.max(t, 0), vh - 56)]; };
+  const place = (l, t) => { [l, t] = clamp(l, t); box.style.left = l + 'px'; box.style.top = t + 'px'; return [l, t]; };
+  const float = (l, t, w) => { box.style.width = Math.min(w, innerWidth) + 'px'; sh.classList.add('float'); return place(l, t); };
+  const unfloat = () => { sh.classList.remove('float'); box.style.left = box.style.top = box.style.width = ''; };
+  const restore = () => { const p = load(); if (!p) { unfloat(); return; }
+    const w = Math.min(p.w || 640, innerWidth); float(p.l * innerWidth, p.t * innerHeight, w); };
+  let d = null, lastTap = 0;
+  grab.addEventListener('pointerdown', e => {
+    if (e.button > 0) return; e.preventDefault(); e.stopPropagation();
+    const r = box.getBoundingClientRect();
+    d = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, w: r.width, go: false };
+    try { grab.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  grab.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.go){ if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
+      d.go = true; box.classList.add('dragging');
+      if (!sh.classList.contains('float')) float(e.clientX - d.ox, e.clientY - d.oy, d.w); }
+    place(e.clientX - d.ox, e.clientY - d.oy); e.preventDefault();
+  });
+  const end = e => {
+    if (!d || (e && e.pointerId !== d.id)) return; const moved = d.go; d = null; box.classList.remove('dragging');
+    if (moved){ const r = box.getBoundingClientRect(); save({ l: r.left / innerWidth, t: r.top / innerHeight, w: r.width }); return; }
+    const now = Date.now(); if (now - lastTap < 350){ save(null); unfloat(); lastTap = 0; } else lastTap = now;
+  };
+  grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
+  grab.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+  let wasOn = false;
+  new MutationObserver(() => { const on = sh.classList.contains('on'); if (on && !wasOn) restore(); wasOn = on; }).observe(sh, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('resize', () => { if (sh.classList.contains('float')){ box.style.width = Math.min(box.offsetWidth, innerWidth) + 'px'; place(box.offsetLeft, box.offsetTop); } });
+})();
 swipeClose($('repIn'), () => $('rep').classList.remove('on'));
 (() => { const sh = $('sheet'), hd = sh && sh.querySelector('header'); if (!hd) return;   // now playing: drag the header down
   let st = null;
