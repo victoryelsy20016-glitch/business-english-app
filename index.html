@@ -2854,7 +2854,7 @@ let UNSFX;
    a tap click peaks a little above the marimba notes but is so short that it feels quieter. */
 const CLICK = {tap: .4, menu: .45, wave: .32};
 /* click sounds to choose from in Settings; each one is made on the spot (no files to download) */
-let TAPSND = store.get('clk', true), CLKS = store.get('clkStyle', 0), KEYS = store.get('keySnd', true), KEYV = store.get('keyVib', false);
+let TAPSND = store.get('clk', true), CLKS = store.get('clkStyle', 0), KEYS = store.get('keySnd2', true), KEYV = store.get('keyVib', false);
 const noiseHit = (a, t, len, type, freq, q, vol, pow = 6) => { const buf = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * len)), a.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, pow);
   const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); n.buffer = buf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
@@ -2907,7 +2907,7 @@ document.addEventListener('click', e => {
   if (c){ CLKS = +c.dataset.clk; store.set('clkStyle', CLKS); if (!TAPSND){ TAPSND = true; store.set('clk', true); } soundBox(); tapPlayed = Date.now(); tick(CLICK.tap, 3400); return; }
   if (e.target.closest('#clkPick')){ const b = $('sndBox'); b.dataset.open = b.dataset.open === '1' ? '0' : '1'; soundBox(); return; }
   if (e.target.closest('#clkTgl')){ TAPSND = !TAPSND; store.set('clk', TAPSND); soundBox(); if (TAPSND){ tapPlayed = Date.now(); tick(CLICK.tap, 3400); } return; }
-  if (e.target.closest('#keyTgl')){ KEYS = !KEYS; store.set('keySnd', KEYS); soundBox(); if (KEYS) keyFeedback(); return; }
+  if (e.target.closest('#keyTgl')){ KEYS = !KEYS; store.set('keySnd2', KEYS); soundBox(); if (KEYS) keyFeedback(); return; }
   if (e.target.closest('#vibTgl')){ KEYV = !KEYV; store.set('keyVib', KEYV); soundBox(); if (KEYV){ let ok = false; try { ok = navigator.vibrate && navigator.vibrate(40); } catch {} if (!ok) toast('This phone or browser does not allow vibration here'); } return; }
 });
 function menuSound(open){ tick(CLICK.menu, open ? 3500 : 3100); try { navigator.vibrate && navigator.vibrate(5); } catch {} }
