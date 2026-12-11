@@ -2854,7 +2854,7 @@ let UNSFX;
    a tap click peaks a little above the marimba notes but is so short that it feels quieter. */
 const CLICK = {tap: .4, menu: .45, wave: .32};
 /* click sounds to choose from in Settings; each one is made on the spot (no files to download) */
-let TAPSND = store.get('clk', true), CLKS = store.get('clkStyle', 0), KEYS = store.get('keySnd', false), KEYV = store.get('keyVib', false);
+let TAPSND = store.get('clk', true), CLKS = store.get('clkStyle', 0), KEYS = store.get('keySnd', true), KEYV = store.get('keyVib', false);
 const noiseHit = (a, t, len, type, freq, q, vol, pow = 6) => { const buf = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * len)), a.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, pow);
   const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); n.buffer = buf; f.type = type; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
@@ -2884,10 +2884,13 @@ function tick(vol, freq, style = CLKS){
 /* typing on the phone keyboard: a soft key sound and/or a tiny vibration, like a phone keyboard */
 function keyFeedback(){
   if (KEYV) try { navigator.vibrate && navigator.vibrate(18); } catch {}   // very short pulses are skipped by many phone motors
-  if (KEYS && SFX) try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state === 'suspended') actx.resume();
+  if (KEYS && SFX) try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
+    if (actx.state !== 'running'){ actx.resume(); return; }   // resume() is async: a click scheduled now would be dropped
     const t = actx.currentTime + .002; noiseHit(actx, t, .012, 'bandpass', 1900 + Math.random() * 300, 1.4, .32, 5); blip(actx, t, 240, 150, .025, 'sine', .08); } catch {}
 }
 document.addEventListener('input', e => { if (e.target.matches && e.target.matches('input[type=text], input:not([type]), input[type=search], input[type=email], textarea, [contenteditable]')) keyFeedback(); }, true);
+/* unlock the audio on the first tap, so the very first key click is heard too */
+document.addEventListener('pointerdown', () => { if (!KEYS || !SFX) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (actx.state !== 'running') actx.resume(); } catch {} }, { passive: true });
 function soundBox(){
   const box = $('sndBox'); if (!box) return;
   const tg = (id, on) => `<button id="${id}" class="tgl${on ? ' on' : ''}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>`;
