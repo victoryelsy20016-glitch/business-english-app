@@ -1852,7 +1852,7 @@ function wcard(k, wide){
     : st === 'done' ? `<span class="wst ok">${CHECK}Completed</span>`
     : st === 'prog' ? `<span class="wst on">${c.done} / ${c.total} · ${pr}%</span>`
     : '<span class="wst new">Start</span>';
-  const meta = ready ? (isUnit ? `${c.total} exercises · ${u.pages.length} pp.` : `${u.pages.length} pages`) : '';
+  const meta = ready ? (isUnit ? `${c.total} exercises` : `${u.pages.length} pages`) : '';
   const tag = ready ? 'a' : 'div', href = ready ? ` href="#unit-${k + 1}" aria-label="${esc(u.short + ' – ' + u.title)}"` : ' aria-disabled="true"';
   return `<${tag} class="wcard ${isUnit && st === 'done' ? 'done' : ''} ${wide ? 'wide' : ''} ${ready ? 'tap' : 'soon'}"${href}>
     <div class="wimg">${img}${isTeacher() && ready && HAS_T() && TEACH[k + 1] ? `<span class="tcap" title="Teacher's notes">${CAP}</span>` : ''}
