@@ -2796,7 +2796,7 @@ const BOOK = {
      "audio": "3.1",
      "items": [
       {
-       "q": "Ana · Current project → ___",
+       "q": "Ana (usual: checks the production lines) · Current project → ___",
        "answer": [
         "testing a new line for protein bars",
         "a new line for protein bars",
@@ -2831,7 +2831,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Helena · Usual responsibilities → ___",
+       "q": "Helena (current: hiring 20 new people) · Usual responsibilities → ___",
        "answer": [
         "interviews candidates and organises induction days",
         "interviews candidates and organizes induction days",
