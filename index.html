@@ -1131,7 +1131,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root:not([data-theme=dark]) .wsum .rv.hot b,:root:not([data-theme=dark]) .wsum .rv.hot span{color:#1f5fa8!important}
 :root:not([data-theme=dark]) .wsum .rv .rvdot{background:#1f5fa8}
 :root:not([data-theme=dark]) .wcome,:root:not([data-theme=dark]) .wcome b,:root:not([data-theme=dark]) .wtip{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
-:root:not([data-theme=dark]) #wordsBody .bigbtn{background:#1f5fa8;color:#fff}
+:root:not([data-theme=dark]) #wordsBody .bigbtn{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
 :root:not([data-theme=dark]) .wdh small{color:var(--muted)}:root:not([data-theme=dark]) .wdh em{color:#1f5fa8}
 :root:not([data-theme=dark]) #wordsBody .pbar i{background:#1f5fa8}:root:not([data-theme=dark]) #wordsBody .pbar.two i.st{background:#c9d6e6}
 :root:not([data-theme=dark]) .wgoal.on .gfl{background:#eef4fb;color:#1f5fa8}
@@ -1580,7 +1580,7 @@ function practiceHTML(){
 function renderWords(){
   const st = deckStats(ALLW), n = buildQueue(0).length, sk = streaks(), gc = cardsToday(), gdone = gc >= DAILY_GOAL;
   $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>${tGuideBtn()}
-    <div class="phero"><div class="pfl${gdone ? ' lit' : ''}">${IC_FLAME}<b>${sk.cur}</b></div>
+    <div class="phero"><div class="pfl${sk.today ? ' lit' : ''}">${IC_FLAME}<b>${sk.cur}</b></div>
       <div class="pst"><b>${sk.cur ? sk.cur + '-day streak' : 'Start your streak today'}</b>
         <small>${gdone ? 'Daily goal done ✓' : `${gc} / ${DAILY_GOAL} words today · reach ${DAILY_GOAL} to light your flame`}</small></div>
       <span class="pbar"><i style="width:${Math.min(100, gc / DAILY_GOAL * 100)}%"></i></span></div>
