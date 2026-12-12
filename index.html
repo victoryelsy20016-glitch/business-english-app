@@ -1783,7 +1783,7 @@ const CAP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 function wcard(k, wide){
   const u = BOOK.units[k], ready = u.pages.length > 0, pr = progress(k), c = exCount(k), isUnit = !u.kind;
   const st = !ready ? 'soon' : pr >= 100 ? 'done' : c.done > 0 ? 'prog' : 'start';
-  const cov = u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg' : BOOK.coverSmall;
+  const cov = u.kind === 'intro' && isTeacher() ? 'pages/tb-cover-sm.jpg?v=b1p' : BOOK.coverSmall;
   const img = u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" decoding="async">`
     : u.kind ? `<img src="${esc(cov)}"${HD2(cov)} alt="" decoding="async" style="object-position:50% 10%">`
     : `<div class="ph"><b>${k + 1}</b><span>${esc(u.short)}</span></div>`;
@@ -1830,7 +1830,7 @@ function saveAnn(){ store.set(annKey(), V.ann); }
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const EXI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>';
 /* book page number from the image name (p008.jpg → 8): even pages sit on the left of a spread */
-const pimg = p => (p.img === 'pages/p001.jpg' && isTeacher()) ? 'pages/tb-cover.jpg' : p.img;   // teachers see the Teacher's Book cover
+const pimg = p => (p.img === 'pages/p001.jpg' && isTeacher()) ? 'pages/tb-cover.jpg?v=b1p' : p.img;   // teachers see the Teacher's Book cover
 const pnum = p => +((String(p.img).match(/p(\d+)\.\w+(?:\?.*)?$/) || [])[1] || 0);
 /* ===== Sharp pages: each page with a source has 3 sizes (1281-px JPG, 1920 and 2560-px WebP). The app takes the
    smallest one that is still sharp for this screen: its size, its pixel density and the zoom. Phones at normal size keep the JPG. ===== */
@@ -1868,7 +1868,7 @@ function spreadOf(i){
 }
 const visible = () => (V.slots || [V.page]).filter(x => x != null);
 
-const HD2 = s => { const u = BOOK.units.find(x => x.card === s), hd = (u && u.card2) || (s === BOOK.coverSmall ? BOOK.coverSmall2 : s === 'pages/tb-cover-sm.jpg' ? BOOK.tbCoverSmall2 : '');
+const HD2 = s => { const u = BOOK.units.find(x => x.card === s), hd = (u && u.card2) || (s === BOOK.coverSmall ? BOOK.coverSmall2 : s === 'pages/tb-cover-sm.jpg?v=b1p' ? BOOK.tbCoverSmall2 : '');
   return hd ? ` srcset="${esc(s)} 1x, ${esc(hd)} 2x"` : ''; };
 function openBook(k){
   const start = V.startAt; V.startAt = null;
@@ -2474,8 +2474,8 @@ setTimeout(() => offlineSync(), 2500);
 
 /* ===== My books: the book icon in the header switches between books (more books can be added to LIBRARY) ===== */
 const LIBRARY = [
-  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B2", cover: 'pages/cover-sm.jpg' },
-  { id: 'tb', title: 'Business English in Practice', ed: "Teacher's Book · B2", cover: 'pages/tb-cover-sm.jpg', code: true },
+  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B2", cover: 'pages/cover-sm.jpg?v=b1p' },
+  { id: 'tb', title: 'Business English in Practice', ed: "Teacher's Book · B2", cover: 'pages/tb-cover-sm.jpg?v=b1p', code: true },
 ];
 const curBook = () => isTeacher() ? 'tb' : 'sb';
 new MutationObserver(() => { $('libDim').className = 'libdim ' + [...$('lib').classList].filter(c => c === 'on' || c === 'closing').join(' '); }).observe($('lib'), {attributes: true, attributeFilter: ['class']});
@@ -2517,7 +2517,7 @@ function switchBook(id, first){
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
-  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg' : 'pages/cover-sm.jpg', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
+  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg?v=b1p' : 'pages/cover-sm.jpg?v=b1p', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
 const HAS_T = () => typeof TEACH !== 'undefined';
