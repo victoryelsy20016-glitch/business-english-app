@@ -132,7 +132,7 @@ def p23():
     right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body=ol([
                  'Could you send me the file? <span style="white-space:nowrap">&nbsp; a / b</span>', 'Would you mind waiting a moment? <span style="white-space:nowrap">&nbsp; a / b</span>', 'Sorry, could you repeat that? <span style="white-space:nowrap">&nbsp; a / b</span>', 'Thanks so much! <span style="white-space:nowrap">&nbsp; a / b</span>'], 'li tight')
                  + '<p style="font-size:11.2px;color:#5d6b7e">A friendly voice goes up and down more. A flat voice can sound bored or even rude – even when the words are polite.</p>'), 'u2L13'),
-             lex(ex(14, 'Listen again and repeat the friendly versions.', 'p', 3, audio='2.3'), 'u2L13'),
+             ex(14, 'Listen again and repeat the friendly versions.', 'p', 3, audio='2.3b'),
              ex(15, 'Role-play. Student A makes a request; Student B says yes, says no politely or asks for more time. Then swap.', 'p', 6,
                 body='<div class="cards"><div class="card"><b>A</b> You need: the sales figures by tomorrow · a lift to the airport · a colleague to join a call at 7 a.m.</div><div class="card"><b>B</b> You are very busy this week, but you want to help if you can. Be polite!</div></div>')]
     body = f'''<style>table.t.vt td{{padding:1mm 2mm;font-size:11.2px}}table.t.vt th{{padding:1.4mm 2mm}}</style>
