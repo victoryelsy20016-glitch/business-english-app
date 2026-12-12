@@ -79,7 +79,30 @@ Las líneas entre corchetes del guion no se leen: marcan un cambio de ambiente. 
 | 11.4 | inicio | Videollamada de noche: oficina vacía; Marina y Rafael comprimidos |
 | 11.4 | [After the call, in the Seoul office] | Tono de salida de la llamada; puerta, pasos rápidos de Ji-woo |
 
-## 3. Voces de los hablantes sin nombre
+## 3. Voces de los personajes fijos
+
+Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 2026: ninguna coincide con las de la tabla del apartado 4.
+
+| Personaje | Voz | Id |
+|---|---|---|
+| Presentador | Daniel | `onwK4e9ZLuTAKqWW03F9` |
+| Pronunciación | Alice | `Xb7hH8MSUJpSbSDYk0k2` |
+| Leo | Mauricio | `IFeCtZxfT5JDihOgQeYQ` |
+| Hana | Minzy (antes Hanna, `Zjb2Dbq5IbWDKpVOllIo`) | `y3J9lm4KG5NLFtSFEB5A` |
+| Tom | Johnny | `6YQkOhRW8EDwEvWNYbpG` |
+| Emma | — | `Urzzrj6GPqPfS6icfZ9j` |
+| Sara | Mag | — |
+| Ahmed | Ahmed | — |
+| Ana | Lauren | `DODLEQrClDo8wCz460ld` |
+| Rafael | Mauricio (**la misma que Leo**) | `IFeCtZxfT5JDihOgQeYQ` |
+| Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
+| Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
+
+**Choque pendiente:** Rafael y Leo comparten voz y hablan juntos en 4.1, 4.4, 10.1, 10.2, 10.4 y 11.4. Rafael necesita otra voz antes de grabar la unidad 4; su monólogo de 3.1 habría que regenerarlo con ella.
+
+**Sin voz asignada todavía:** Marina, Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2), Kenji y Amara (6.1) y RECEPTIONIST (5.2). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
+
+## 4. Voces de los hablantes sin nombre
 
 Los rótulos del guion (SPEAKER 1, CUSTOMER…) no cambian, porque los ejercicios los citan.
 Las voces coreanas de la lista (Hanna, Minzy) se dejan para los personajes fijos.
