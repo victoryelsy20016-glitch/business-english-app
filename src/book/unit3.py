@@ -91,7 +91,7 @@ def p31():
                  "<p><b>Present Continuous</b> (<i>am/is/are + -ing</i>) for things happening now, temporary situations and current projects.<br><i>I<b>'m working</b> on the Asia launch this month.</i><br><span class=\"sm\">now · at the moment · currently · this week/month/year · right now</span></p><hr>"
                  "<p><b>State verbs</b> are not usually used in the continuous: <i>know, need, want, like, belong, own, depend, mean</i>.<br><i>I <b>need</b> the report.</i> ✗ <i>I'm needing …</i></p>"),
              box('tip', 'Trends', '<p>Use the Present Continuous to talk about changes that are happening now:<br><i>More and more companies <b>are offering</b> hybrid work.<br>Our sales <b>are growing</b> in the north.</i></p>'),
-             box('tip', 'Common errors at B2', '<div class="errs"><span class="x">I\'m working here since 2020.</span><span class="ok">I\'ve worked here since 2020.</span>'
+             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">I\'m working here since 2020.</span><span class="ok">I\'ve worked here since 2020.</span>'
                  '<span class="x">She is work in Finance.</span><span class="ok">She works in Finance.</span><span class="x">We are needing more staff.</span><span class="ok">We need more staff.</span>'
                  '<span class="x">Currently I work on a new project.</span><span class="ok">… I\'m working on …</span></div>')]
     return '<style>table.t.vt td{padding:1.2mm 2mm}</style>' + UN.two(31, 'talking about current projects', 'Language focus · Grammar', 'Usually or at the moment?', left, right)

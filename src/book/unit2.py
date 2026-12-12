@@ -93,7 +93,7 @@ def p21():
                  '<p>For yes/no questions, use <b>if</b> or <b>whether</b>.<br><i>Do you know <b>if</b> Hana is free?</i></p><hr>'
                  '<p><b>Polite requests</b> – from less to more polite:<br>Can you …? → Could you …? → Would you mind + <b>-ing</b>? → I was wondering if you could …</p>'),
              box('tip', "Answering 'Would you mind …?'", "<p><i>Would you mind sending me the file?</i><br>✓ <b>No, not at all. / Of course not.</b> = Yes, I'll do it!<br>✗ <i>Yes, I mind.</i> = No (very direct)</p>"),
-             box('tip', 'Common errors at B2', '<div class="errs"><span class="x">Could you tell me where is the office?</span><span class="ok">… where the office is?</span>'
+             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">Could you tell me where is the office?</span><span class="ok">… where the office is?</span>'
                  '<span class="x">Do you know when does it start?</span><span class="ok">… when it starts?</span><span class="x">Would you mind to send it?</span><span class="ok">… mind sending it?</span>'
                  '<span class="x">Do you know is she free?</span><span class="ok">… if she is free?</span></div>')]
     return '<style>table.t.vt td{padding:1.2mm 2mm}</style>' + UN.two(21, 'asking for information', 'Language focus · Grammar', 'Asking politely', left, right)

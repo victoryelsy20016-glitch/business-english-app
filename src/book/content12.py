@@ -114,7 +114,7 @@ OVERVIEW = {
    ('Reading', 'What makes a good leader?'),
    ('Listening', '12.1 My best boss · 12.2 Giving feedback · 12.3 Sounding confident · 12.4 Connected, Episode 12'),
    ('Writing', 'A cover letter (150–180 words)'), ('Real-world task', 'The job interview'),
-   ('CEFR (B2)', 'Can give and respond to feedback constructively; can present their experience and strengths clearly in an interview; can write a convincing cover letter.')],
+   ('CEFR (B1+)', 'Can give and respond to simple feedback politely; can talk about their experience and strengths in an interview; can write a short cover letter following a model.')],
  'plan': [('Lesson 1', 'Opener (pp. 130–131) · Vocabulary (p. 132) · Grammar (p. 133)'), ('Lesson 2', 'Reading (p. 134) · Functional language and pronunciation (p. 135) · Connected, Episode 12: activities 16–17 (p. 136)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 137) · Real-world task (p. 138) · In a nutshell (p. 139)')],
  'short': 'Set the reading (p. 134) and the cover letter (activity 23) as homework. Do the interviews in pairs at the same time.',

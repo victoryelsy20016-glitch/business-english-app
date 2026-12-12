@@ -120,7 +120,7 @@ OVERVIEW = {
    ('Reading', 'Turning angry customers into fans'),
    ('Listening', '7.1 Three complaints · 7.2 A call from Hanbit Foods · 7.3 Sounding sympathetic · 7.4 Connected, Episode 7'),
    ('Writing', 'A reply to a complaint (120–150 words)'), ('Real-world task', 'The complaints desk – role-play three complaints'),
-   ('CEFR (B2)', 'Can deal with complaints politely and effectively; can explain what went wrong and propose solutions; can write a clear reply to a complaint.')],
+   ('CEFR (B1+)', 'Can deal with a routine complaint politely; can explain in simple terms what went wrong and offer a solution; can write a short, clear reply to a complaint.')],
  'plan': [('Lesson 1', 'Opener (pp. 76–77) · Vocabulary (p. 78) · Grammar (p. 79)'), ('Lesson 2', 'Reading (p. 80) · Functional language and pronunciation (p. 81) · Connected, Episode 7: activities 16–17 (p. 82)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 83) · Real-world task (p. 84) · In a nutshell (p. 85)')],
  'short': 'Set the reading (p. 80) and the reply (activity 23) as homework. In the real-world task, each pair does one complaint only.',
