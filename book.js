@@ -526,68 +526,96 @@ const BOOK = {
     },
     "u1L2a": {
      "title": "2a · The welcome session",
-     "note": "Listen to the four people and choose the correct answer.",
-     "type": "quiz",
+     "note": "Listen. Complete the table: job, company / industry and city.",
+     "type": "gap",
      "audio": "1.1",
      "items": [
       {
-       "q": "Who is an accountant?",
-       "options": [
-        "Rania",
-        "Lucas",
-        "Mei",
-        "David"
-       ],
-       "answer": 0
+       "q": "Rania · Job → ___",
+       "answer": [
+        "accountant",
+        "an accountant"
+       ]
       },
       {
-       "q": "Who works for an airline?",
-       "options": [
-        "Rania",
-        "Lucas",
-        "Mei",
-        "David"
-       ],
-       "answer": 1
+       "q": "Rania · Company / industry → ___",
+       "answer": [
+        "engineering company",
+        "an engineering company",
+        "engineering"
+       ]
       },
       {
-       "q": "Who is a product designer?",
-       "options": [
-        "Rania",
-        "Lucas",
-        "Mei",
-        "David"
-       ],
-       "answer": 2
+       "q": "Rania · City → ___",
+       "answer": [
+        "Cairo"
+       ]
       },
       {
-       "q": "Who is responsible for training?",
-       "options": [
-        "Rania",
-        "Lucas",
-        "Mei",
-        "David"
-       ],
-       "answer": 3
+       "q": "Lucas · Job → ___",
+       "answer": [
+        "customer service",
+        "works in customer service"
+       ]
       },
       {
-       "q": "Where is Mei's company?",
-       "options": [
-        "Cairo",
-        "Lisbon",
-        "Taipei",
+       "q": "Lucas · Company / industry → ___",
+       "answer": [
+        "airline",
+        "an airline"
+       ]
+      },
+      {
+       "q": "Lucas · City → ___",
+       "answer": [
+        "Lisbon"
+       ]
+      },
+      {
+       "q": "Mei · Job → ___",
+       "answer": [
+        "product designer",
+        "a product designer",
+        "designer"
+       ]
+      },
+      {
+       "q": "Mei · Company / industry → ___",
+       "answer": [
+        "games studio",
+        "a games studio",
+        "games",
+        "gaming"
+       ]
+      },
+      {
+       "q": "Mei · City → ___",
+       "answer": [
+        "Taipei"
+       ]
+      },
+      {
+       "q": "David · Job → ___",
+       "answer": [
+        "training",
+        "responsible for training",
+        "training manager"
+       ]
+      },
+      {
+       "q": "David · Company / industry → ___",
+       "answer": [
+        "hotel group",
+        "a hotel group",
+        "hotel",
+        "hotels"
+       ]
+      },
+      {
+       "q": "David · City → ___",
+       "answer": [
         "Prague"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "Why is Rania a bit nervous?",
-       "options": [
-        "It's her first conference abroad",
-        "She has to give a talk",
-        "She doesn't know anyone"
-       ],
-       "answer": 0
+       ]
       }
      ]
     },
