@@ -124,9 +124,9 @@ def p13():
     left = [ex(12, 'Sara and Ahmed meet at a coffee break. Complete the dialogue with expressions from the Useful language box. Then listen and check.', 'ip', 6, audio='1.2', hs='u1a12', body=dl),
             ex(13, 'Practise the dialogue with a partner. Then change the jobs and cities and practise again.', 'p', 4)]
     right = [lex(ex(14, 'Sentence stress. Listen. Which words are stressed? Then listen and repeat.', 'ip', 5, audio='1.3',
-                    body=table([], [['Nice to <b>MEET</b> you.', 'What do you <b>DO</b>?'], ['Have you got a <b>CARD</b>?', "It's been a <b>PLEA</b>sure."]], 't mt') +
+                    body=table([], [['Nice to meet you.', 'What do you do?'], ['Have you got a card?', "It's been a pleasure."]], 't mt') +
                     '<p style="font-size:11.2px;color:#5d6b7e">The stressed words carry the meaning. Small words like <i>to, you, a</i> are short and quiet.</p>'), 'u1L14'),
-             lex(ex(15, 'Up or down? Mark ↗ or ↘ at the end of each question. Listen and check. Then ask your partner.', 'p', 4, audio='1.3',
+             lex(ex(15, 'Up or down? Mark ↗ or ↘ at the end of each question. Listen and check. Then ask your partner.', 'p', 4, audio='1.3b',
                     body=ol([f'What brings you here? {B('s')}', f'Have you been to this event before? {B('s')}', f'How long have you worked there? {B('s')}', f'Oh, really? {B('s')}'], 'li tight') +
                     '<p style="font-size:11.2px;color:#5d6b7e">Wh- questions usually go down ↘. Yes/no questions and showing interest usually go up ↗.</p>'), 'u1L15'),
              box('str', 'Strategy · Follow their lead', '<p>If the other person uses your first name or more relaxed language, you can do the same. Not sure? Start a little more formally – it is easier to relax than to become more formal later.</p>')]
@@ -144,7 +144,7 @@ def p14():
                 'Where did Hana and Tom meet? <b>a</b> in London <b>b</b> at the summit <b>c</b> in Seoul',
                 'How well do Hana and Tom know each other? <b>a</b> old colleagues <b>b</b> they met a few minutes ago <b>c</b> they are friends',
                 'Why does the conversation end? <b>a</b> Hana has to make a call <b>b</b> a session is starting <b>c</b> Leo needs to leave'], 'li tight')),
-            lex(ex(18, 'Listen again and complete the table.', 'i', 5, audio='1.4', body=table(['', 'Job', 'Industry', 'One extra detail'], [['Leo', '', '', ''], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt keycol', ['16%', '28%', '28%', '28%'])), 'u1L22')]
+            lex(ex(18, 'Listen again and complete the table.', 'i', 5, audio='1.4b', body=table(['', 'Job', 'Industry', 'One extra detail'], [['Leo', '', '', ''], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt keycol', ['16%', '28%', '28%', '28%'])), 'u1L22')]
     tk = ["Do you mind if I join you?", "May I introduce myself?", "What brings you to …?", "That must be challenging.", "I'd love to hear more about …", "Let's keep in touch.", "Sorry to interrupt, but …", "It's been really nice talking to you."]
     right = [ex(19, 'Which expressions do the speakers use? Tick (✓) them. Then check in the audioscript on page 156.', 'i', 3, hs='u1a23', body=opts(['☐ ' + t for t in tk])),
              ex(20, 'What do you think happens next? Will Leo and Hana work together? Tell your partner.', 'p', 3),

@@ -103,7 +103,7 @@ const BOOK = {
      "vec": "0db36e73"
     },
     {
-     "img": "pages/p013.jpg?v=33d978b7",
+     "img": "pages/p013.jpg?v=a7d22f9e",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -129,11 +129,11 @@ const BOOK = {
        "lex": "u1L15"
       }
      ],
-     "hd": "af31bce9",
-     "vec": "e1a1598f"
+     "hd": "dcb3645a",
+     "vec": "d058c3b1"
     },
     {
-     "img": "pages/p014.jpg?v=db59a485",
+     "img": "pages/p014.jpg?v=fe4f9cc0",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,8 +158,8 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "3245ac4d",
-     "vec": "8c0b4028"
+     "hd": "8d0225e9",
+     "vec": "2f4256db"
     },
     {
      "img": "pages/p015.jpg?v=d318e719",
@@ -1172,7 +1172,7 @@ const BOOK = {
      "vec": "1569b1e7"
     },
     {
-     "img": "pages/p024.jpg?v=ddd85697",
+     "img": "pages/p024.jpg?v=aa1548ee",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1197,8 +1197,8 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "632107ab",
-     "vec": "f23d2ca4"
+     "hd": "507c9a69",
+     "vec": "cbad7abd"
     },
     {
      "img": "pages/p025.jpg?v=29a9a5d7",

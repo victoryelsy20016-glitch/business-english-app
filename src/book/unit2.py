@@ -154,7 +154,7 @@ def p24():
             ex(17, 'Listen to the episode. Choose the correct answer.', 'i', 4, audio='2.4', hs='u2a20', body=ol([
                 'Leo thanks Hana for <b>a</b> staying late <b>b</b> sending the link <b>c</b> reading his email.', 'The recruitment process usually takes about <b>a</b> two weeks <b>b</b> six weeks <b>c</b> three months.',
                 'Tom joins the call because he wants <b>a</b> a link <b>b</b> a job <b>c</b> the delivery dates.'], 'li tight')),
-            lex(ex(18, "Listen again and complete Hana's notes.", 'i', 5, audio='2.4', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends job description', ''], ['Office or home?', ''], ['Next call', '']], 't mt', ['48%', '52%'])), 'u2L21')]
+            lex(ex(18, "Listen again and complete Hana's notes.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends job description', ''], ['Office or home?', ''], ['Next call', '']], 't mt', ['48%', '52%'])), 'u2L21')]
     right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check in the audioscript on page 157.', 'i', 3, hs='u2a22', body=ol([
                 f'Could you tell me how long the process usually takes? {B("s")}', f'I was wondering if you could send me a short job description. {B("s")}', f'Can I get back to you on that? {B("s")}',
                 f'Would you mind sending me the link? {B("s")}', f"Not at all. I'll put it in the chat now. {B('s')}", f"Let's touch base again next Friday. {B('s')}"], 'li tight')),
