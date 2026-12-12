@@ -25,7 +25,7 @@ TRACKS = [
   "RAFAEL: Exclusivity is a big step. We'd need to discuss it with our CEO."},
  {'id': '10.3', 'title': 'Tentative intonation', 'src': '', 'script':
   "1 We were hoping for something a little lower. 2 That might be a bit difficult for us. 3 Would you consider a longer contract? 4 I'm not sure we could agree to that. 5 Perhaps we could meet in the middle?\n"
-  "Each sentence is said twice: first flat and direct, then soft and tentative, with a rising-falling voice."},
+  "You hear each sentence twice (a and b). One version is flat and direct; the other is soft and tentative, with a rising-falling voice."},
  {'id': '10.4', 'title': 'Connected · Ep. 10: Final offer', 'src': '', 'script':
   "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\n"
   "LEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\n"
@@ -50,7 +50,7 @@ TRACKS = [
 ]
 
 EX = {
- 'u10a1b': gap('1b · The negotiation plan', [('1. Our first offer: ___ won per bar.', ['1,500', '1500', '1.500']), ('2. Our cost: about ___ won per bar.', ['1,250', '1250', '1.250', '1,100', '1100', '1.100'])], note='Use the plan on page 110.'),
+ 'u10a1b': gap('1b · The negotiation plan', [('1. Our first offer: ___ won per bar.', ['1,500', '1500', '1.500']), ('2. Our cost: about ___ won per bar.', ['1,250', '1250', '1.250']), ('The plan is for a contract with ___.', ['GoMart', 'Go Mart']), ('How many points of the plan are still open (?)? ___', ['4', 'four'])], note='Use the plan on page 110.'),
  'u10L2a': quiz('2a · Preparing the negotiation', [
    ("What is Verdeo's cost per bar?", ['about 1,250 won', 'about 1,300 won', 'about 1,500 won'], 0),
    ('What will Ms Han probably ask for?', ['free samples', 'exclusivity in convenience stores', 'a lower volume'], 1),
@@ -92,8 +92,10 @@ EX = {
    ('If you ___ 30,000 bars a month, we could go down to 1,400.', ['ordered']), ('1,350 might be possible, as ___ as you agree to a twelve-month contract.', ['long']),
    ('Twelve months … only ___ you give us exclusivity.', ['if']), ("We'd ___ to discuss it with our CEO.", ['need'])], note='lose · if · ordered · long · if · need', audio='10.2'),
  'u10L13': quiz('13 · Tentative intonation', [
-   ('Which version sounds polite and tentative?', ['the first', 'the second'], 1), ('Tentative language uses words like …', ['must, never', 'a little, might, perhaps'], 1),
-   ('"We were hoping for …" is …', ['more polite than "We want …"', 'less polite than "We want …"'], 0)], note='Listen. Which version sounds polite?', audio='10.3'),
+   ('1. We were hoping for something a little lower.', ['a', 'b'], 1), ('2. That might be a bit difficult for us.', ['a', 'b'], 1),
+   ('3. Would you consider a longer contract?', ['a', 'b'], 0), ("4. I'm not sure we could agree to that.", ['a', 'b'], 1),
+   ('5. Perhaps we could meet in the middle?', ['a', 'b'], 0)],
+   note='Listen. You hear each sentence twice (a and b). Which version sounds polite and tentative?', audio='10.3'),
  'u10a16': quiz('21 · A deal summary email', [
    ('Blue: “Thank you for a very productive meeting …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 0),
    ('Teal: “Price: 1,350 won per bar. Volume: 20,000 bars a month …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 1),
@@ -156,7 +158,7 @@ PAGES = {
  '115': {'title': 'Functional language · What if we …?', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Go through the table. Ask students to find the phrases that ask for something back.</p>"),
    it(12, 'Making proposals', 'Individual → pairs · 6 min · Audio 10.2', 6, A('1 lose  2 if  3 ordered  4 long  5 if  6 need')),
-   it(13, 'Tentative intonation', 'Individual · 4 min · Audio 10.3', 4, A('1 the second  2 a little, might, perhaps  3 more polite') + X('TIP', 'Students say <i>We want a lower price</i> and then <i>We were hoping for something a little lower</i>. Which would make them say yes?')),
+   it(13, 'Tentative intonation', 'Individual · 4 min · Audio 10.3', 4, A('1 b  2 b  3 a  4 b  5 a') + X('TIP', 'Students say <i>We want a lower price</i> and then <i>We were hoping for something a little lower</i>. Which would make them say yes?')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 10.3', 3, "<p>Pairs soften direct sentences from the teacher: <i>That's too expensive.</i> → <i>That might be a bit expensive for us.</i></p>"),
    it(15, 'Mini-negotiation', 'Pairs · 8 min', 8, "<p>Students negotiate a used bike or a holiday flat with the cards. They must make two proposals and one concession.</p>")]},
  '116': {'title': 'Connected · Episode 10: Final offer', 'items': [

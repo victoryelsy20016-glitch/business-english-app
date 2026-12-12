@@ -24,7 +24,7 @@ TRACKS = [
   "YUNA: Yes, please. I'll be in the office."},
  {'id': '7.3', 'title': 'Sounding sympathetic', 'src': '', 'script':
   "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\n"
-  "Each sentence twice: first flat and bored, then warm and sympathetic, with a fall at the end."},
+  "You hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end."},
  {'id': '7.4', 'title': 'Connected · Ep. 7: The wrong delivery', 'src': '', 'script':
   "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\n"
   "DIEGO: OK. On the third of October our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\n"
@@ -89,10 +89,10 @@ EX = {
    ("I'm really ___, Yuna.", ['sorry']), ('Would you ___ sending me some photos?', ['mind']), ('I completely ___.', ['understand']),
    ('Could I ___ call you back by five?', ['possibly'])], note='seems · were · sorry · mind · understand · possibly', audio='7.2'),
  'u7L13': quiz('13 · Sounding sympathetic', [
-   ('Which version sounds sympathetic? "I\'m really sorry about that."', ['the first', 'the second'], 1),
-   ('Sympathetic speakers usually …', ['speak fast and flat', 'speak a little slower, with a fall at the end'], 1),
-   ('Which word is stressed? "That must be VERY frustrating."', ['must', 'very', 'that'], 1)],
-   note='Listen. Which version sounds warm and sympathetic?', audio='7.3'),
+   ("1. I'm really sorry about that.", ['a', 'b'], 1), ('2. I do apologise.', ['a', 'b'], 0), ('3. I completely understand.', ['a', 'b'], 1),
+   ('4. That must be very frustrating.', ['a', 'b'], 0), ('5. Let me sort it out for you.', ['a', 'b'], 1),
+   ('Which word is stressed in sentence 4?', ['must', 'very', 'that'], 1)],
+   note='Listen. You hear each sentence twice (a and b). Which version sounds warm and sympathetic?', audio='7.3'),
  'u7a16': quiz("21 · Leo's reply", [
    ('Blue: “Dear Ms Seo, Thank you for letting us know …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 2),
    ('Teal: “I am very sorry for the inconvenience …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 1),
@@ -156,7 +156,7 @@ PAGES = {
  '81': {'title': 'Functional language · I completely understand', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Introduce LAST: <b>L</b>isten, <b>A</b>pologise, <b>S</b>olve, <b>T</b>hank. Students find each step in the table.</p>"),
    it(12, 'A call from Hanbit Foods', 'Individual → pairs · 6 min · Audio 7.2', 6, A('1 seems  2 were  3 sorry  4 mind  5 understand  6 possibly') + X('FOCUS', 'Ask: <i>Which LAST steps does Leo use?</i> (Listen, Apologise, Solve – he promises to call back. Thank comes in Episode 7.)')),
-   it(13, 'Sounding sympathetic', 'Individual · 4 min · Audio 7.3', 4, A('1 the second  2 a little slower, with a fall at the end  3 very') + X('TIP', 'Students say the sentences with a "flat" voice and then a "warm" voice. The partner guesses which.')),
+   it(13, 'Sounding sympathetic', 'Individual · 4 min · Audio 7.3', 4, A('1 b  2 a  3 b  4 a  5 b · In the app: the stressed word in 4 is <i>very</i>') + X('TIP', 'Students say the sentences with a "flat" voice and then a "warm" voice. The partner guesses which.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 7.3', 3, "<p>Pairs repeat the sentences, then react to short complaints from the teacher: <i>My hotel room was dirty.</i> – <i>Oh, I'm really sorry about that.</i></p>"),
    it(15, 'Role-play', 'Pairs · 8 min', 8, "<p>Students use the cards. The agent must use all four LAST steps; the customer gives one point for each.</p>" + X('MIXED ABILITY', 'Weaker students keep the table open; stronger customers can be more difficult!'))]},
  '82': {'title': 'Connected · Episode 7: The wrong delivery', 'items': [

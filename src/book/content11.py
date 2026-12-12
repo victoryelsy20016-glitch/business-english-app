@@ -92,7 +92,7 @@ EX = {
    ('Then, after the influencer campaign, they rose ___.', ['dramatically']), ("I'm ___ to that.", ['coming']),
    ("That's a good ___.", ['question']), ('Which ___ me to my third point.', ['brings'])]),
  'u11can': cando('In a nutshell · Unit 11', ['structure a presentation with a clear beginning, middle and end.', 'use signposting language to guide my audience.', 'describe trends and graphs with verbs, nouns, adjectives and adverbs.',
-   'choose the right tense for results.', 'handle questions, including difficult ones.', 'present effectively online.']),
+   'choose the right tense for results.', 'answer questions politely after a presentation.', 'present effectively online.']),
 }
 
 OVERVIEW = {

@@ -7,7 +7,7 @@ Formato general: locución de Daniel ("Listening X point Y. [Título]. You are g
 
 Voz modelo para las cuatro pistas: **Alice** (británica, clara) `Xb7hH8MSUJpSbSDYk0k2`. Daniel dice solo el número ("One.", "Two."…).
 Entre las dos versiones de una frase: 1 s. Entre frases: 2 s. Sin ambiente.
-La segunda versión es siempre la correcta, salvo en 2.3, que sigue la clave a / b de la app.
+La versión correcta (a o b) cambia de una frase a otra y sigue la clave de la app; así el alumno tiene que escuchar.
 
 ### 2.3 · Polite intonation (clave de la app: 1 b · 2 a · 3 a · 4 b)
 
@@ -23,39 +23,48 @@ Ya está grabada (respaldo). Comprobar solo que sigue este orden; no regenerar s
 Daniel: "One. A." [frase] "B." [frase] … hasta la 4.
 **2.3b** (escucha y repite): las cuatro frases, solo la versión amable, con 3 s de pausa tras cada una.
 
-### 7.3 · Sounding sympathetic (clave: "the second")
+### 7.3 · Sounding sympathetic (clave de la app: 1 b · 2 a · 3 b · 4 a · 5 b)
 
-Cada frase dos veces: primero plana, rápida y sin interés; después cálida, un poco más lenta y con caída al final.
+Cada frase dos veces. La versión que no es cálida va plana, rápida y sin interés; la cálida, un poco más lenta y con caída al final.
+Daniel: "One. A." [frase] "B." [frase] … hasta la 5.
 
-1. I'm really sorry about that.
-2. I do apologise.
-3. I completely understand.
-4. That must be VERY frustrating. (acento en "very" en las dos versiones)
-5. Let me sort it out for you.
+| N.º | Frase | Versión a | Versión b |
+|---|---|---|---|
+| 1 | I'm really sorry about that. | plana | cálida |
+| 2 | I do apologise. | cálida | plana |
+| 3 | I completely understand. | plana | cálida |
+| 4 | That must be VERY frustrating. (acento en "very" en las dos) | cálida | plana |
+| 5 | Let me sort it out for you. | plana | cálida |
 
 **7.3b** (escucha y repite): las cinco frases, solo la versión cálida, con 3 s de pausa.
 
-### 10.3 · Tentative intonation (clave: "the second")
+### 10.3 · Tentative intonation (clave de la app: 1 b · 2 b · 3 a · 4 b · 5 a)
 
-Cada frase dos veces: primero plana y directa, con caída seca; después suave y tentativa, con subida y bajada.
+Cada frase dos veces. La versión directa va plana, con caída seca; la tentativa, suave, con subida y bajada.
+Daniel: "One. A." [frase] "B." [frase] … hasta la 5.
 
-1. We were hoping for something a little lower.
-2. That might be a bit difficult for us.
-3. Would you consider a longer contract?
-4. I'm not sure we could agree to that.
-5. Perhaps we could meet in the middle?
+| N.º | Frase | Versión a | Versión b |
+|---|---|---|---|
+| 1 | We were hoping for something a little lower. | directa | tentativa |
+| 2 | That might be a bit difficult for us. | directa | tentativa |
+| 3 | Would you consider a longer contract? | tentativa | directa |
+| 4 | I'm not sure we could agree to that. | directa | tentativa |
+| 5 | Perhaps we could meet in the middle? | tentativa | directa |
 
 **10.3b** (escucha y repite): las cinco frases, solo la versión tentativa, con 3 s de pausa.
 
-### 12.3 · Sounding confident (clave: "the second")
+### 12.3 · Sounding confident (clave de la app: 1 a · 2 b · 3 b · 4 a · 5 b)
 
-Cada frase dos veces: primero insegura, con subida al final como si fuera pregunta; después segura, con caída clara.
+Cada frase dos veces. La versión insegura sube al final como si fuera pregunta; la segura cae con claridad.
+Daniel: "One. A." [frase] "B." [frase] … hasta la 5.
 
-1. I'm very interested in this position.
-2. I've been leading a team of twelve people.
-3. My GREATEST strength is solving problems. (acento en "greatest" en las dos versiones)
-4. I'm ready to take on a new challenge.
-5. I'd be happy to relocate.
+| N.º | Frase | Versión a | Versión b |
+|---|---|---|---|
+| 1 | I'm very interested in this position. | segura | insegura |
+| 2 | I've been leading a team of twelve people. | insegura | segura |
+| 3 | My GREATEST strength is solving problems. (acento en "greatest" en las dos) | insegura | segura |
+| 4 | I'm ready to take on a new challenge. | segura | insegura |
+| 5 | I'd be happy to relocate. | insegura | segura |
 
 **12.3b** (escucha y repite): las cinco frases, solo la versión segura, con 3 s de pausa.
 

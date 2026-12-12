@@ -20,7 +20,7 @@ TRACKS = [
   "LEO: Then let's make that your goal for next quarter."},
  {'id': '12.3', 'title': 'Sounding confident', 'src': '', 'script':
   "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\n"
-  "Each sentence is said twice: first unsure, with rising intonation, then confident, with a clear fall at the end."},
+  "You hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end."},
  {'id': '12.4', 'title': 'Connected · Ep. 12: One year later', 'src': '', 'script':
   "MARINA: So, Leo. One year as Head of Asia. How does it feel?\n"
   "LEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\n"
@@ -86,8 +86,10 @@ EX = {
    ("You've been ___ fifty stores on your own.", ['managing']), ('One thing you could ___ is asking for help earlier.', ['improve']),
    ("Asking for help isn't a ___.", ['weakness']), ("Let's make that your ___ for next quarter.", ['goal'])], note='feedback · excellent · managing · improve · weakness · goal', audio='12.2'),
  'u12L13': quiz('13 · Sounding confident', [
-   ('Which version sounds confident?', ['the first', 'the second'], 1), ('Confident speakers end sentences with …', ['a rise', 'a clear fall'], 1),
-   ('Which word is stressed? "My GREATEST strength is solving problems."', ['my', 'greatest', 'is'], 1)], note='Listen. Which version sounds confident?', audio='12.3'),
+   ("1. I'm very interested in this position.", ['a', 'b'], 0), ("2. I've been leading a team of twelve people.", ['a', 'b'], 1),
+   ('3. My greatest strength is solving problems.', ['a', 'b'], 1), ("4. I'm ready to take on a new challenge.", ['a', 'b'], 0),
+   ("5. I'd be happy to relocate.", ['a', 'b'], 1), ('Which word is stressed in sentence 3?', ['my', 'greatest', 'is'], 1)],
+   note='Listen. You hear each sentence twice (a and b). Which version sounds confident?', audio='12.3'),
  'u12a16': quiz('21 · A cover letter', [
    ('Blue: “I am writing to apply for the position of …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 0),
    ('Teal: “For the past three years, I have been working as …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 1),
@@ -112,7 +114,7 @@ OVERVIEW = {
    ('Grammar', 'Present Perfect Continuous · third conditional (mixed conditionals as extension)'),
    ('Functional language', 'Giving and receiving feedback; job interviews'), ('Pronunciation', 'Sounding confident'),
    ('Reading', 'What makes a good leader?'),
-   ('Listening', '12.1 My best boss · 12.2 Giving feedback · 12.3 Sounding confident · 12.4 Connected, Episode 12'),
+   ('Listening', '12.1 My best boss · 12.2 Giving feedback · 12.3 Sounding confident · 12.4 Connected, Episode 12 · R4 Review 4'),
    ('Writing', 'A cover letter (150–180 words)'), ('Real-world task', 'The job interview'),
    ('CEFR (B1+)', 'Can give and respond to simple feedback politely; can talk about their experience and strengths in an interview; can write a short cover letter following a model.')],
  'plan': [('Lesson 1', 'Opener (pp. 130–131) · Vocabulary (p. 132) · Grammar (p. 133)'), ('Lesson 2', 'Reading (p. 134) · Functional language and pronunciation (p. 135) · Connected, Episode 12: activities 16–17 (p. 136)'),
@@ -149,7 +151,7 @@ PAGES = {
  '135': {'title': 'Functional language · One thing you could improve is …', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Go through feedback and interview phrases. Introduce STAR: <b>S</b>ituation, <b>T</b>ask, <b>A</b>ction, <b>R</b>esult.</p>"),
    it(12, 'Giving feedback', 'Individual → pairs · 6 min · Audio 12.2', 6, A('1 feedback  2 excellent  3 managing  4 improve  5 weakness  6 goal') + X('FOCUS', 'Ask: <i>How does Leo make the criticism easy to accept?</i> (He starts with a specific positive, then one point, then a goal.)')),
-   it(13, 'Sounding confident', 'Individual · 4 min · Audio 12.3', 4, A('1 the second  2 a clear fall  3 greatest')),
+   it(13, 'Sounding confident', 'Individual · 4 min · Audio 12.3', 4, A('1 a  2 b  3 b  4 a  5 b · In the app: the stressed word in 3 is <i>greatest</i>')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 12.3', 3, "<p>Students say the sentences in an unsure voice and then a confident voice. The partner gives feedback.</p>"),
    it(15, 'STAR answers', 'Pairs · 8 min', 8, "<p>Students prepare a STAR answer to one interview question and tell it in one minute.</p>")]},
  '136': {'title': 'Connected · Episode 12: One year later', 'items': [

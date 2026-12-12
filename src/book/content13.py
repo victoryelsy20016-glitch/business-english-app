@@ -44,6 +44,10 @@ def fix_ex(E):
         E['u3a20']['note'] = 'Number the places in the order they visit them (1–4).'
         E['u3a20']['items'] = [{'q': 'the marketing area → ___', 'answer': ['1']}, {'q': 'the lab → ___', 'answer': ['2']},
                                {'q': 'the canteen → ___', 'answer': ['3']}, {'q': 'the warehouse → ___', 'answer': ['4']}]
+    if 'u2L21' in E:                                                                                  # P3: "Job" is already printed in the book
+        E['u2L21']['items'] = [it for it in E['u2L21']['items'] if it['q'] != 'Job:']
+    if 'u1can' in E:                                                                                  # P3: can-do at B1+
+        for it in E['u1can']['items']: it['q'] = it['q'].replace('adapt my language to formal and semi-formal situations.', 'choose polite language for formal and informal situations.')
     if 'r1a4' in E:                                                                                   # A15
         E['r1a4']['items'][0]['answer'] = ['monday 2 june', '2 june', 'monday the second of june', '2nd june', 'june 2', 'monday 2nd june', 'monday june 2']
     return E
@@ -66,7 +70,13 @@ TB_FIX = [
     ('blue c (overview) · teal d (history) · amber a (products and services) · purple f (people and structure) · red b (current projects) · grey e (values and contact)',
      'blue c (overview) · teal d (history) · amber a (products and services) · purple f (people and structure: five divisions) · red b (current projects) · grey e (values and contact)'),
     ('Sofía', 'Sara'),
+    ('purple f · pink d · grey b', 'purple f · red d · grey b'),
+    ('3.2 Word stress · 3.3 Connected, Episode 3</td>', '3.2 Word stress · 3.3 Connected, Episode 3 · R1 Review 1</td>'),
+    ('Suggested lesson plan · about 4.5 hours</div>', 'Suggested lesson plan · 3 × 90 min</div>'),
+    ('Suggested lesson plan · 3 lessons of 90 min</div>', 'Suggested lesson plan · 3 × 90 min</div>'),
 ]
+
+PLAN_NOTE = 'Times in the notes are working time only (about 2.5 hours per unit). The plan leaves room for lead-ins, the audio, feedback and checking.'
 
 def fix_teach(T):
     for u, (conn, wri) in SWAP.items():
@@ -81,6 +91,10 @@ def fix_teach(T):
             for it in pg[str(wri)]['items']:
                 if str(it.get('n')) in ren_w: it['n'] = ren_w[str(it['n'])]
             T[u]['pages'] = {k: pg[k] for k in sorted(pg, key=int)}
+    for u in ('1', '2', '3'):                                 # P3: what the 90-minute lessons include
+        ov = T[u]['overview']
+        if 'plannote' not in ov:
+            T[u]['overview'] = ov.replace('</tbody></table>\n<div class="box st">', '</tbody></table>\n<p class="plannote" style="font-size:.82em;color:#5d6b7e;margin:.5em 0">' + PLAN_NOTE + '</p>\n<div class="box st">', 1)
     import json
     s = json.dumps(T, ensure_ascii=False)
     for a, b in TB_FIX:

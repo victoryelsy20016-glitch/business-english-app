@@ -20,6 +20,10 @@ U = {u: (importlib.import_module(f'unit{u}'), importlib.import_module(f'content{
 # 1 · Student's Book pages (+ back of the book)
 pages = [(f'p{n:03d}', kit.doc(fn())) for u in SEL for n, fn, _ in U[u][0].PAGES] + [(f'p{n:03d}', kit.doc(fn())) for n, fn, _ in extras2.PAGES]
 spots = render(pages, TMP)
+HOT_Y = {'u6a4b': 70.6}     # buttons moved by hand: the 4b button on p. 64 covered the end of the instruction
+for lst in spots.values():
+    for h in lst:
+        if h.get('ex') in HOT_Y: h['y'] = HOT_Y[h['ex']]
 for name, _ in pages: shutil.copy(os.path.join(TMP, name + '.jpg'), os.path.join(PAGES_DIR, name + '.jpg'))
 print('pages', len(pages))
 
