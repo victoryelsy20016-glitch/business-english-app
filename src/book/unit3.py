@@ -127,7 +127,7 @@ def p33():
             ex(13, 'Act out the tour with a partner. Student A is the guide, Student B is the visitor and asks two questions.', 'p', 4)]
     jobs = ['manager', 'director', 'accountant', 'engineer', 'analyst', 'assistant', 'supervisor', 'receptionist']
     right = [lex(ex(14, 'Word stress in job titles. Listen and mark the stressed syllable.', 'i', 4, audio='3.2', body='<div style="margin-top:2mm">' + ''.join(f'<span class="chip" style="font-size:11.8px;padding:1.2mm 2.6mm">{j}</span>' for j in jobs) + '</div>'), 'u3L14'),
-             lex(ex(15, 'Write the job titles in the correct column. Then listen again and repeat.', 'i', 4, audio='3.2',
+             lex(ex(15, 'Write the job titles in the correct column. Then listen again and repeat.', 'i', 4, audio='3.2b',
                     body=table([stress(p) for p in ['Ooo', 'oOo', 'ooO', 'Oooo', 'oOoo']], [[''] * 5, [''] * 5], 't mt').replace('<td></td>', '<td style="height:6.4mm"></td>')), 'u3L15'),
              box('tip', 'Tip', '<p>Words ending in <b>-ee</b> and <b>-eer</b> are stressed on the end: <i>employEE, engiNEER</i>. Words ending in <b>-ion</b> are stressed just before it, and the stress stays there when we add <b>-ist</b>: <i>reCEPtion → reCEPtionist</i>.</p>')]
     body = f'''<style>table.t.vt td{{padding:1mm 2mm;font-size:11.3px}}table.t.vt th{{padding:1.4mm 2mm}}</style>
@@ -140,7 +140,7 @@ def p34():
     left = [ex(16, 'Look at the photo. What do you think Hana and Tom want to see at Verdeo? What questions will they ask?', 'p', 3),
             ex(17, 'Listen to the episode. Number the places in the order they visit them.', 'i', 4, audio='3.3', hs='u3a20',
                body=opts([f'{B("s")} the lab', f'{B("s")} the marketing area', f'{B("s")} the canteen', f'{B("s")} the warehouse'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='3.3', hs='u3a21', body=ol(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='3.3b', hs='u3a21', body=ol(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
                 'New flavours are tested by customers in the lab.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.'], 'li tight'))]
     right = [ex(19, 'Complete what Leo says. Then check in the audioscript on page 158.', 'i', 4, hs='u3a22', body=ol([f'Let me {B()} you around.', f'This is {B()} the magic happens.',
                 f"They're {B()} on the campaign for Korea at the moment.", f'All our new flavours {B()} here first.', f"I'd like you to {B()} Diego. He's in {B()} of logistics."], 'li tight')),

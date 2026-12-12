@@ -103,11 +103,11 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Sara | Mag | — |
 | Ahmed | Ahmed | — |
 | Ana | Lauren | `DODLEQrClDo8wCz460ld` |
-| Rafael | Mauricio (**la misma que Leo**) | `IFeCtZxfT5JDihOgQeYQ` |
+| Rafael | Roger (regenerado en 3.1; el resto de sus audios, cuando se ordene) | `CwhRBWXzGAHq8TQ4Fs17` |
 | Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
 | Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
 
-**Choque pendiente:** Rafael y Leo comparten voz y hablan juntos en 4.1, 4.4, 10.1, 10.2, 10.4 y 11.4. Rafael necesita otra voz antes de grabar la unidad 4; su monólogo de 3.1 habría que regenerarlo con ella.
+**Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Falta usar Roger en 4.1, 4.4, 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
 **Sin voz asignada todavía:** Marina, Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2), Kenji y Amara (6.1) y RECEPTIONIST (5.2). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
