@@ -295,9 +295,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .wcard.soon{opacity:.7}
 .wfoot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
 .wmeta{flex:1;font-size:12px;color:var(--muted)}
-.wgo{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--brand);display:grid;place-items:center}
-.wgo svg{width:18px;height:18px}
-.done .wgo{background:var(--teal);color:#fff}
+.wgo{flex:none;height:30px;padding:0 14px;border-radius:999px;background:#eef1f5;color:#1f5fa8;font:700 13px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.01em;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1px rgba(19,34,58,.06)}
+.done .wgo{background:#e3f4ef;color:#127a6e}
 .launch{flex:1;background:var(--accent);color:var(--brand);border:none;border-radius:6px;font-weight:800;font-size:12.5px;letter-spacing:.06em;min-height:40px;cursor:pointer;text-transform:uppercase}
 .launch:disabled{background:var(--line);color:var(--muted);cursor:default}
 .reset{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--accent-ink);cursor:pointer;display:grid;place-items:center;font-size:11px;font-weight:800}
@@ -753,12 +752,12 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .wcard .wbody{padding:9px 10px 10px 12px}
 .wcard .wfoot{margin:0;padding:0}
 .wmeta{display:flex;flex-direction:column;gap:2px;min-width:0}
-.wm{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm{font-size:11.5px;color:var(--muted);white-space:normal;line-height:1.3}
 .wst{align-self:flex-start;font-size:11.5px;font-weight:800;letter-spacing:.03em;color:var(--brand2);display:inline-flex;align-items:center;gap:4px}
 :root[data-theme=dark] .wst{color:#cfe0f5}
 .wst.new{background:rgba(30,168,152,.14);color:#127a6e;border-radius:999px;padding:2px 9px}
 .wst.on{color:#127a6e}.wst.ok{color:#2e8b57}.wst.ok svg{width:14px;height:14px}
-.wcard .wgo{width:32px;height:32px}
+.wcard .wgo{width:auto;height:30px}
 /* ===== Block 1: Practice tiles, vocabulary cards, My progress, certificate ===== */
 .ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ptile{position:relative;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:12px;text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(19,34,58,.08),0 6px 16px rgba(19,34,58,.10);min-height:72px;transition:transform .12s ease}
@@ -1858,7 +1857,7 @@ function wcard(k, wide){
       <div class="wcap"><small>${kick}</small><b class="wt">${esc(u.title)}</b></div>
       ${isUnit && ready ? `<span class="wbar"><i style="width:${Math.max(0, Math.min(100, pr))}%"></i></span>` : ''}</div>
     <div class="wbody"><div class="wfoot"><span class="wmeta">${stat}<span class="wm">${meta}</span></span>
-      ${ready ? `<span class="wgo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>` : ''}</div></div></${tag}>`;
+      ${ready ? `<span class="wgo" aria-hidden="true">Open</span>` : ''}</div></div></${tag}>`;
 }
 /* every card the same height as the tallest one, whatever section it is in */
 function equalCards(){
