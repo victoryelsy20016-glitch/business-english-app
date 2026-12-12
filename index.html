@@ -2158,12 +2158,9 @@ function playerHTML(t){
       </div>
       <div class="iscr">${esc(t.script || 'Script coming soon.')}</div></div>`;
 }
-function openListen(id, exId){
-  if (exId && BOOK.units[V.k] && BOOK.units[V.k].exercises[exId]) { openEx(exId); return; }
+function openListen(id, exId){   // every track opens with its activities (and the chips to switch between them)
   const t = flat.find(x => x.id === id); if (!t) return;
-  V.ex = null;
-  $('exBody').innerHTML = `<div class="ponly">${playerHTML(t)}</div>`;
-  $('exSheet').classList.add('on'); syncInline();
+  openTrack(flat.indexOf(t), exId || undefined);
 }
 let iDrag = false;
 function syncInline(){
