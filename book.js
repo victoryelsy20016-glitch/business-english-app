@@ -1142,7 +1142,7 @@ const BOOK = {
      "vec": "f1ef4783"
     },
     {
-     "img": "pages/p023.jpg?v=0232fadf",
+     "img": "pages/p023.jpg?v=bce07712",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1164,12 +1164,11 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 59.4,
-       "audio": "2.3",
-       "lex": "u2L13"
+       "audio": "2.3b"
       }
      ],
-     "hd": "58c1064f",
-     "vec": "1569b1e7"
+     "hd": "a1170c00",
+     "vec": "efc33ac2"
     },
     {
      "img": "pages/p024.jpg?v=aa1548ee",
@@ -1250,6 +1249,12 @@ const BOOK = {
      "id": "2.3",
      "title": "Polite intonation",
      "src": "audio/2.3.mp3",
+     "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
+    },
+    {
+     "id": "2.3b",
+     "title": "Polite intonation",
+     "src": "audio/2.3b.mp3",
      "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
     },
     {
