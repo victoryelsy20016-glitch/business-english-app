@@ -38,11 +38,16 @@ def p64():
             ('jet lag', 'tiredness after a long flight'), ('itinerary', 'a detailed plan of a trip'), ('venue', 'the place where an event happens'),
             ('trade fair · stand', 'a big product event · a company\'s space there'), ('catering', 'the food and drink at an event'), ('guest list', 'the names of the people invited')]
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u6a3', body=match(['boarding pass', 'connecting flight', 'jet lag', 'itinerary', 'venue', 'catering', 'guest list', 'stand'],
-                ['tiredness after a long flight', 'the place where an event happens', 'the names of people invited', 'you show it to get on a plane', "a company's space at a fair", 'a second flight', 'a detailed plan of a trip', 'food and drink at an event'])),
-             ex(4, "Complete Leo's message to Hana with words from the table.", 'i', 5, hs='u6a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Leo Martins</b> → Hana Kim</div><div class="db">Hi Hana, bad news! My flight is {B()} (1) – seven hours late. So I\'ll miss my {B()} (2) flight in Tokyo. The airline will put me on the next one – I\'ve got a new boarding {B()} (3). I\'ll {B()} (4) in at the hotel around midnight. Can you send me the guest {B()} (5) for Monday\'s dinner? PS I think I\'ll have terrible jet {B()} (6) tomorrow! 😴</div></div>'),
+                ['tiredness after flying', 'where an event happens', 'the names of the guests', 'you show it to board', 'a space at a trade fair', 'a second flight', 'a detailed plan of a trip', 'food and drink'])),
+             ex(4, "Complete Leo's message to Hana with words from the table.", 'i', 5, sub='a', hs='u6a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Leo Martins</b> → Hana Kim</div><div class="db">Hi Hana, bad news! My flight is {B()} (1) – seven hours late. So I\'ll miss my {B()} (2) flight in Tokyo. The airline will put me on the next one – I\'ve got a new boarding {B()} (3). I\'ll {B()} (4) in at the hotel around midnight. Can you send me the guest {B()} (5) for Monday\'s dinner? PS I think I\'ll have terrible jet {B()} (6) tomorrow! 😴</div></div>'),
+             ex(4, "Leo's suitcase is not in Busan. Complete the conversation. Then practise it in pairs.", 'ip', 5, sub='b', hs='u6a4b', body='<div class="wbox" style="margin-bottom:1.6mm">deliver · fill · hasn\'t · tag · take</div>' + dialogue([
+                ('LEO', f"Excuse me. My suitcase {B('s')} (1) arrived."), ('AGENT', f"I'm sorry. Can I see your baggage {B('s')} (2), please?"),
+                ('LEO', "Here you are. It's a big black suitcase."), ('AGENT', f"It's still in Tokyo. Could you {B('s')} (3) in this form?"),
+                ('LEO', f"Sure. How long will it {B('s')} (4)?"), ('AGENT', f"If it's on the morning flight, we'll {B('s')} (5) it to your hotel tomorrow.")], size='11.8px')),
              ex(5, 'Tell a partner about your last trip. Use at least five words from the table.', 'p', 5)]
     return UN.vocab(64, 'travel, hotels and events', 'On the road', rows,
-        ('Gifts and hospitality', 'In Korea and Japan, people often give and receive gifts with both hands and may not open them at once. In Brazil or Mexico, people usually open a gift immediately and say thank you. In some countries, business gifts are not allowed at all. What is a good business gift from your country? What would you never give?'), right)
+        ('Gifts and hospitality', 'In Korea and Japan, people often give and receive gifts with both hands and may not open them at once. In Brazil or Mexico, people usually open a gift immediately and say thank you. In some countries, business gifts are not allowed at all. What is a good business gift from your country? What would you never give?'), right,
+        extra=box('ul', 'Useful language · Lost luggage', "<p style='font-size:11.4px;line-height:1.5'>My suitcase hasn't arrived. · Can I see your baggage tag? · Could you fill in this form? · How long will it take? · We'll deliver it to your hotel.</p>", style='padding-bottom:2mm'))
 
 def p65():
     left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u6a6', body=table(['First conditional', 'Phrasal verbs for travel'], [
@@ -131,6 +136,7 @@ def p70():
 def p71():
     return UN.nutshell(71, [
         ('Travel and events', 'book a flight · check in / out · boarding pass · connecting flight · delayed · jet lag · itinerary · venue · catering · guest list'),
+        ('Lost luggage', 'My suitcase hasn\'t arrived. · Could you fill in this form? · We\'ll deliver it to your hotel.'),
         ('Small talk', 'Is this your first time in …? · How was your trip? · Where are you staying?'),
         ('Recommendations', 'Can you recommend …? · You should try … · If you like …, you\'ll love …'),
         ('Responding and ending', 'That sounds great. · Thanks for the tip! · It was great talking to you.'),

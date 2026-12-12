@@ -24,10 +24,10 @@ class Unit:
         body = f'''<div class="dark"></div><div class="cbar"></div>{collage}<div class="lower">{''.join(acts)}</div>'''
         return self.P(num, '', body, dark=True)
 
-    def vocab(self, num, label, h1, rows, culture, right, head=('Expression', 'Meaning'), lw='48%'):
+    def vocab(self, num, label, h1, rows, culture, right, head=('Expression', 'Meaning'), lw='48%', extra=''):
         tr = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in rows)
         left = f'''<table class="t"><colgroup><col style="width:46%"><col></colgroup><tr><th>{head[0]}</th><th>{head[1]}</th></tr>{tr}</table>
-<div style="height:4mm"></div>{box('cul', 'Business culture · ' + culture[0], '<p>' + culture[1] + '</p>')}'''
+<div style="height:4mm"></div>{box('cul', 'Business culture · ' + culture[0], '<p>' + culture[1] + '</p>')}{('<div style="height:4mm"></div>' + extra) if extra else ''}'''
         body = f'''<div class="kick">Vocabulary</div><h1>{h1}</h1>
 <div class="cols"><div class="col" style="flex:0 0 {lw}">{left}</div><div class="col">{''.join(right)}</div></div>'''
         return self.P(num, label, body)
