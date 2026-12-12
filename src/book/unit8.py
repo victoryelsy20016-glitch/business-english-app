@@ -107,11 +107,11 @@ def p92():
 def p93():
     left = [ex(16, 'Look at the photo. Who do you think the older man is? How does Ji-woo feel?', 'p', 3),
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='8.4', hs='u8a20', body=ticks(['Mr Park tries the yuzu bar.', 'He thinks it is too sweet.', 'Leo makes a mistake in English.', 'Mr Park puts the bars in 200 stores.', 'The test lasts three months.', 'Mr Park wants a box of the black rice bars.'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='8.4', hs='u8a21', body=ol(['Mr Park has thirty minutes.', 'Ji-woo starts the presentation.', 'Mr Park has tried Verdeo bars before.', 'Yuna is not at the meeting.', 'Mr Park likes people who admit mistakes.']))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='8.4', hs='u8a21', body=ol(['Mr Park has thirty minutes.', 'Ji-woo starts the presentation.', 'Hanbit already sells the bars in twenty stores.', 'Yuna is not at the meeting.', 'Mr Park likes people who admit mistakes.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 163.', 'i', 4, hs='u8a22', body=ol([f"It's {B()} than I expected.", f'What this {B()} for your customers is a healthy snack.', f'Our bar is {B()} cheaper than the imported brands.',
                 f"… but it's just as {B()}.", f"It's the {B()} one made for this market.", f'Leave me a {B()}.'])),
              ex(20, "Discuss. Why does Mr Park say yes? What was wrong with Leo's English – and why did it help?", 'g', 5)]
-    return UN.connected(92, 8, 'The taste test', "The Korean bars arrived on time for the launch. Now Leo and Ji-woo are at Hanbit Foods' head office. Yuna has invited someone important.",
+    return UN.connected(92, 8, 'The taste test', "The Korean bars arrived on time, and Leo has moved to Seoul for six months to lead the launch. Yuna's five test stores are selling well, and she wants a bigger order. Now Leo and Ji-woo are at Hanbit Foods' head office. Yuna has invited someone important.",
         ('u8-connected', 'Ji-woo presenting snack bars to a serious older Korean man and Yuna', 'Photorealistic photo, meeting room at a Korean food company head office, a confident young Korean woman (Ji-woo) presenting snack bars on a plate, a serious Korean man in his sixties in a dark suit (Mr Park) tasting one with a thoughtful face, a Korean woman in her thirties (Yuna) and a Brazilian man in his early thirties (Leo) watching, natural light, 16:9'),
         left, right, '<p>Episode 9: <i>Going viral</i> – an influencer posts a video about Verdeo, and suddenly everybody wants the bars.</p>')
 

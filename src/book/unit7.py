@@ -115,7 +115,7 @@ def p83():
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 162.', 'i', 4, hs='u7a22', body=ol([f'While they were {B()}, the computer system crashed.', f'Nobody {B()}.', f'The mistake {B()} in our system.',
                 f'First, thank you for being so {B()}.', f"We've found {B('s')} what went wrong.", f"It's our job to {B('s')} it."])),
              ex(20, 'Discuss. Which LAST steps does Leo use with Yuna? Would you buy from Verdeo again?', 'g', 5)]
-    return UN.connected(82, 7, 'The wrong delivery', "Hanbit has received Verdeo's first shipment – but Yuna isn't happy. Leo calls an urgent video meeting.",
+    return UN.connected(82, 7, 'The wrong delivery', "After the trade fair, Yuna placed a small first order to try the Korean flavours in five Hanbit stores. The shipment has arrived – but Yuna isn't happy. Leo calls an urgent video meeting.",
         ('u7-connected', 'Leo on a video call with Diego and Emma, serious faces', 'Photorealistic photo, a Brazilian man in his early thirties with short dark hair (Leo) at a desk in a small Seoul office at night, on a video call on his laptop with two people on screen: a Brazilian man in a warehouse with containers behind him (Diego) and a Dutch woman in her thirties with blond hair in an office (Emma), serious but calm faces, a box of snack bars with Portuguese labels on the desk, 16:9'),
         left, right, '<p>Episode 8: <i>The taste test</i> – Leo and Ji-woo present the new flavours to Hanbit\'s toughest manager.</p>')
 

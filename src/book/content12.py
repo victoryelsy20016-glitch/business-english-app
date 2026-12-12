@@ -22,7 +22,7 @@ TRACKS = [
   "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\n"
   "Each sentence is said twice: first unsure, with rising intonation, then confident, with a clear fall at the end."},
  {'id': '12.4', 'title': 'Connected · Ep. 12: One year later', 'src': '', 'script':
-  "MARINA: So, Leo. One year in Seoul. How does it feel?\n"
+  "MARINA: So, Leo. One year as Head of Asia. How does it feel?\n"
   "LEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\n"
   "MARINA: The numbers agree with you. And the team?\n"
   "LEO: Twenty-two people now. Hana has been building the team since January. She's been interviewing all week for the Japan launch.\n"
@@ -94,7 +94,7 @@ EX = {
    ('Amber: “I am particularly good at … and I would bring …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 2),
    ('Purple: “I would welcome the opportunity to discuss …”', ['reason for writing', 'experience', 'strengths and fit', 'closing'], 3)]),
  'u12a20': quiz('17 · One year later', [
-   ('Leo has been in Seoul for a year.', YN, 0), ('Marina is unhappy with the numbers.', YN, 1), ('Hana has been interviewing for the Japan launch.', YN, 0),
+   ('Leo has been Head of Asia for a year.', YN, 0), ('Marina is unhappy with the numbers.', YN, 1), ('Hana has been interviewing for the Japan launch.', YN, 0),
    ('Ji-woo talked about the wrong delivery in her interview.', YN, 0), ('Ji-woo says no to the job.', YN, 1), ('Leo is wearing the shirt from Busan.', YN, 0)], audio='12.4'),
  'u12a21': quiz('18 · True or false?', [('Leo thinks it is the best job he has ever had.', TF, 0), ('Hana has been building the team since June.', TF, 1),
    ("Ji-woo's interview answer followed the STAR method.", TF, 0), ('Marina tells Ji-woo to delegate more.', TF, 0), ('Verdeo is launching in Japan because of Min-jun.', TF, 1)], audio='12.4'),
@@ -153,7 +153,7 @@ PAGES = {
    it(14, 'Repeat', 'Pairs · 3 min · Audio 12.3', 3, "<p>Students say the sentences in an unsure voice and then a confident voice. The partner gives feedback.</p>"),
    it(15, 'STAR answers', 'Pairs · 8 min', 8, "<p>Students prepare a STAR answer to one interview question and tell it in one minute.</p>")]},
  '136': {'title': 'Connected · Episode 12: One year later', 'items': [
-   it('', '', '', 0, "<p><b>The story so far.</b> After his presentation, Leo became Head of Asia and moved to Seoul. Hana joined Verdeo as Head of People. Now it is one year later …</p>"),
+   it('', '', '', 0, "<p><b>The story so far.</b> After his presentation, Leo became Head of Asia and stayed in Seoul. Hana joined Verdeo as Head of People. Now it is one year later …</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what has changed for each character.</p>"),
    it(17, 'One year later', 'Individual · 4 min · Audio 12.4', 4, A('Yes: 1, 3, 4, 6 · No: 2 (she is very happy), 5 (she accepts)')),
    it(18, 'True or false?', 'Individual · 5 min · Audio 12.4', 5, A('1 T  2 F – since January  3 T  4 T  5 F – because of Ji-woo')),
