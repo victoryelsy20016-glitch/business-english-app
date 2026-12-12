@@ -44,9 +44,9 @@ def p149():
 def p150():
     l = g('12 · Present Perfect Continuous (p. 133)', [["I<b>'ve been working</b> here for a year.", 'started in the past, continues now'], ['How long <b>have</b> you <b>been learning</b> English?', 'question'],
           ["I<b>'ve written</b> three reports today.", 'simple form for results and numbers']], 'have / has + been + -ing · for, since, all day, lately')
-    r = g('12 · Mixed conditionals (p. 133)', [["If I <b>hadn't moved</b>, I <b>wouldn't speak</b> Korean now.", 'past condition → present result'],
-          ['If I <b>were</b> braver, I <b>would have applied</b>.', 'present condition → past result']], 'Draw a timeline: which part is past, which part is present?')
-    r += box('tip', 'All the conditionals', '<p><b>Zero</b> If you heat water, it boils.<br><b>First</b> If it rains, we\'ll stay in.<br><b>Second</b> If I won, I\'d travel.<br><b>Third</b> If I\'d known, I\'d have called.<br><b>Mixed</b> If I hadn\'t moved, I wouldn\'t be here now.</p>')
+    r = g('12 · Third conditional (p. 133)', [["If I <b>hadn't moved</b>, I <b>wouldn't have learned</b> Korean.", 'imaginary past: I moved, and I learned it'],
+          ["If I<b>'d known</b>, I<b>'d have called</b>.", "short forms: 'd = had / would"]], 'If + Past Perfect, would have + past participle · no <i>would</i> after <i>if</i>')
+    r += box('tip', 'All the conditionals', '<p><b>Zero</b> If you heat water, it boils.<br><b>First</b> If it rains, we\'ll stay in.<br><b>Second</b> If I won, I\'d travel.<br><b>Third</b> If I\'d known, I\'d have called.<br><b>Mixed</b> (going further) If I hadn\'t moved, I wouldn\'t be here now.</p>')
     return gpage(150, l, r)
 
 def tpage_map(u, first):

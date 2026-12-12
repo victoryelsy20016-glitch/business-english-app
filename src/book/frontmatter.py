@@ -156,7 +156,7 @@ UNITS = [
  (11, 'Presentations', 120, 'structuring a presentation · signposting · describing trends and graphs · handling questions · presenting online',
   ['trends and graphs', 'verbs and adverbs for trends · tenses for results', 'pausing and emphasis', 'the rule of three', 'Presentation styles', 'Ep. 11 · The launch pitch']),
  (12, 'Leadership &amp; Career Development', 130, 'describing leadership styles · giving feedback · setting goals · job interviews · planning your career',
-  ['leadership and careers', 'Present Perfect Continuous · mixed conditionals', 'sounding confident', 'the STAR method for interviews', 'Feedback styles', 'Ep. 12 · One year later']),
+  ['leadership and careers', 'Present Perfect Continuous · third conditional', 'sounding confident', 'the STAR method for interviews', 'Feedback styles', 'Ep. 12 · One year later']),
  ('R', 4, '10–12', 140, 'your career in English'),
 ]
 LABELS = ['Vocabulary', 'Grammar', 'Pronunciation', 'Strategy', 'Business culture', 'Connected']
