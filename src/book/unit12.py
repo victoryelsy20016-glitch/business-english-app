@@ -40,18 +40,18 @@ def p132():
         ('Feedback styles', 'Some cultures give direct negative feedback ("This is wrong."); others soften it a lot ("Maybe we could look at this again?"). In some places, people praise a lot; in others, "not bad" is a big compliment! In international teams, ask people how they like to receive feedback.'), right)
 
 def p133():
-    left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u12a6', body=table(['Present Perfect Continuous', 'Mixed conditionals'], [
-        ["I<b>'ve been working</b> here for a year.", "If Leo <b>hadn't gone</b> to Busan, he <b>wouldn't know</b> Yuna now."],
-        ["Hana <b>has been interviewing</b> all week.", "If he<b>'d slept</b> on the plane, he <b>wouldn't be</b> so tired now."],
-        ["How long <b>have</b> you <b>been learning</b> English?", "If I <b>were</b> braver, I <b>would have applied</b> for the job."]], 't mt') +
-        ol(['In <i>I\'ve been working here for a year</i>, do I still work here?', 'How do we make the Present Perfect Continuous?', "In <i>If Leo hadn't gone to Busan, …</i>, is the condition in the past or the present?", '… and is the result in the past or the present?'])),
+    left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u12a6', body=table(['Present Perfect Continuous', 'Third conditional'], [
+        ["I<b>'ve been working</b> here for a year.", "If Leo <b>hadn't gone</b> to Busan, he <b>wouldn't have met</b> Yuna."],
+        ["Hana <b>has been interviewing</b> all week.", "If he<b>'d slept</b> on the plane, he <b>wouldn't have been</b> so tired."],
+        ["How long <b>have</b> you <b>been learning</b> English?", "If I<b>'d seen</b> the advert, I <b>would have applied</b> for the job."]], 't mt') +
+        ol(['In <i>I\'ve been working here for a year</i>, do I still work here?', 'How do we make the Present Perfect Continuous?', "In <i>If Leo hadn't gone to Busan, …</i>, did Leo go to Busan?", 'Which tense do we use after <i>if</i> in these sentences?'])),
         ex(7, 'Choose the correct form.', 'i', 5, hs='u12a7', body=ol(["I've <b>been studying / studying</b> English for six years.", 'How long <b>have you been / are you</b> working here?', "She's been <b>interviewing / interviewed</b> all morning.",
-            "I've <b>written / been writing</b> three reports today.", "If I hadn't moved to Seoul, I <b>wouldn't / won't</b> speak Korean now.", 'If she <b>had taken / took</b> the job last year, she would be in Tokyo now.',
-            'If I were braver, I <b>would have applied / would apply</b> for that promotion last year.']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
-        ex(8, 'Tell your partner what you have been doing lately – and imagine a different past.', 'p', 5, body="<div class=\"model\">I've been learning to cook. If I hadn't moved out, I wouldn't cook at all now!</div>")]
-    right = [box('gr', 'Check the rules', "<p><b>Present Perfect Continuous</b> have / has + been + -ing<br>An activity that started in the past and continues now, or has just stopped: <i>I<b>'ve been waiting</b> for an hour.</i><br>With <i>for, since, How long …?, all day, lately</i>.<br>Use the simple form for results and numbers: <i>I<b>'ve written</b> three emails.</i></p><hr><p><b>Mixed conditionals</b><br>past → present: <b>If</b> + Past Perfect, <b>would</b> + infinitive<br><i>If I <b>hadn't moved</b>, I <b>wouldn't speak</b> Korean now.</i><br>present → past: <b>If</b> + Past Simple, <b>would have</b> + past participle<br><i>If I <b>were</b> braver, I <b>would have applied</b>.</i></p>"),
-             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">I\'m working here since May.</span><span class="ok">I\'ve been working here since May.</span><span class="x">I\'ve been writing 3 reports.</span><span class="ok">I\'ve written 3 reports.</span><span class="x">If I didn\'t move, I wouldn\'t speak it now.</span><span class="ok">If I hadn\'t moved, I wouldn\'t speak it now.</span></div>')]
-    return UN.two(133, 'Present Perfect Continuous · mixed conditionals', 'Language focus · Grammar', "I've been working here for a year", left, right)
+            "I've <b>written / been writing</b> three reports today.", "If I hadn't moved to Seoul, I <b>wouldn't have learned / wouldn't learn</b> Korean.", 'If she <b>had taken / took</b> the job last year, she would have moved to Tokyo.',
+            "If I'd known about the job, I <b>would have applied / would apply</b> for it."]) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
+        ex(8, 'Tell your partner what you have been doing lately – and imagine a different past.', 'p', 5, body="<div class=\"model\">I've been learning to cook. If I hadn't moved out, I wouldn't have learned!</div>")]
+    right = [box('gr', 'Check the rules', "<p><b>Present Perfect Continuous</b> have / has + been + -ing<br>An activity that started in the past and continues now, or has just stopped: <i>I<b>'ve been waiting</b> for an hour.</i><br>With <i>for, since, How long …?, all day, lately</i>.<br>Use the simple form for results and numbers: <i>I<b>'ve written</b> three emails.</i></p><hr><p><b>Third conditional</b> – an imaginary past, the opposite of what really happened:<br><b>If</b> + Past Perfect, <b>would have</b> + past participle<br><i>If I <b>hadn't moved</b>, I <b>wouldn't have learned</b> Korean.</i> (I moved, and I learned it.)<br>Short forms: <i>If I<b>'d</b> known</i> (= had), <i>I<b>'d</b> have called</i> (= would).</p><p class='sm'><b>Going further · mixed conditionals</b> A past condition can have a result <b>now</b>: <i>If I hadn't moved, I wouldn't speak Korean now.</i></p>"),
+             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">I\'m working here since May.</span><span class="ok">I\'ve been working here since May.</span><span class="x">I\'ve been writing 3 reports.</span><span class="ok">I\'ve written 3 reports.</span><span class="x">If I would have known, I would have called.</span><span class="ok">If I had known, I would have called.</span></div>')]
+    return UN.two(133, 'Present Perfect Continuous · third conditional', 'Language focus · Grammar', "I've been working here for a year", left, right)
 
 def p134():
     text = UN.reading_text('Text 12.1 · From a leadership magazine', 'What makes a good leader?', [
@@ -104,7 +104,7 @@ def p137():
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='12.4', hs='u12a20', body=ticks(['Leo has been Head of Asia for a year.', 'Marina is unhappy with the numbers.', 'Hana has been interviewing for the Japan launch.', 'Ji-woo talked about the wrong delivery in her interview.', 'Ji-woo says no to the job.', 'Leo is wearing the shirt from Busan.'])),
             ex(18, 'Listen again. True or false?', 'i', 5, audio='12.4', hs='u12a21', body=ol(["Leo thinks it's the best job he has ever had.", 'Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', 'Verdeo is launching in Japan because of Min-jun.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 167.', 'i', 4, hs='u12a22', body=ol([f"We've been working non-{B()} since the GoMart deal.", f"She's been {B()} all week for the Japan launch.", f"She's been doing half of that job for {B()} already.",
-                f"I won't let you {B()}.", f"If you'd asked for help last year, you {B()} be so tired now.", f"If you hadn't hired Ji-woo, we wouldn't be {B()} in Japan now."])),
+                f"I won't let you {B()}.", f"If you'd asked for help last year, you {B()} have been so tired.", f"If you hadn't hired Ji-woo, we wouldn't have {B()} our Japan manager."])),
              ex(20, 'Discuss. Which character has changed most since Unit 1? Where will they be in five years?', 'g', 5)]
     return UN.connected(136, 12, 'One year later', "A year has passed. Leo has been Head of Asia in Seoul since last June, and Hana has joined Verdeo as Head of People. Marina is visiting the Seoul office.",
         ('u12-connected', 'The Seoul team celebrating: Leo, Hana, Ji-woo and Marina', 'Photorealistic photo, cheerful celebration in a bright Seoul office: a Brazilian man in his thirties in a white shirt (Leo), a Korean woman in her thirties (Hana), a young Korean woman holding flowers and smiling (Ji-woo), and a Brazilian woman in her fifties with short grey hair (Marina) raising coffee cups in a toast, a diverse team in the background, 16:9'),
@@ -125,12 +125,12 @@ def p139():
         ('Receiving feedback', "Thanks, that's useful. · Could you give me an example?"),
         ('Interviews', "I've been working as … for … · My greatest strength is … · STAR: Situation, Task, Action, Result"),
         ('Cover letters', 'I am writing to apply for … · I would welcome the opportunity to …')],
-        'Present Perfect Continuous · mixed conditionals', [['PPC', "I<b>'ve been working</b> here for a year."], ['simple for results', "I<b>'ve written</b> three reports."],
-        ['past → present', "If I <b>hadn't moved</b>, I <b>wouldn't speak</b> Korean now."], ['present → past', 'If I <b>were</b> braver, I <b>would have applied</b>.']],
+        'Present Perfect Continuous · third conditional', [['PPC', "I<b>'ve been working</b> here for a year."], ['simple for results', "I<b>'ve written</b> three reports."],
+        ['third conditional', "If I <b>hadn't moved</b>, I <b>wouldn't have learned</b> Korean."], ['short forms', "If I<b>'d known</b>, I<b>'d have called</b>."]],
         'for · since · How long …? · all day · lately',
-        'Interactive exercises for this unit: career words, the Present Perfect Continuous, mixed conditionals and the final episode.',
+        'Interactive exercises for this unit: career words, the Present Perfect Continuous, the third conditional and the final episode.',
         ['describe leadership styles.', 'give and receive constructive feedback.', 'talk about my experience with the Present Perfect Continuous.',
-         'imagine different pasts and presents with mixed conditionals.', 'answer interview questions with the STAR method.', 'write a cover letter.'])
+         'imagine a different past with the third conditional.', 'answer interview questions with the STAR method.', 'write a cover letter.'])
 
 PAGES = [(130, p130, 'Opener'), (131, p131, 'Opener'), (132, p132, 'Vocabulary'), (133, p133, 'Grammar'), (134, p134, 'Reading'),
          (135, p135, 'Functional language & pronunciation'), (136, p137, 'Connected · Ep. 12'), (137, p136, 'Writing'), (138, p138, 'Real-world task'), (139, p139, 'In a nutshell')]

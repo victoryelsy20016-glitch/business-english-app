@@ -29,7 +29,7 @@ def p148():
     r = g('9 · The past passive (p. 99)', [['The video <b>was posted</b> on Friday.', 'singular'], ['The bars <b>were made</b> in Brazil.', 'plural'], ['… <b>by</b> Minji', 'only if the person is important']],
           'was / were + past participle · the action is more important than who did it.')
     r += g('9 · Reported speech (p. 99)', [['"It\'s great." → She <b>said</b> it <b>was</b> great.', 'tense moves back'], ['He <b>told me</b> (that) …', 'tell + person'],
-           ['She <b>asked if</b> we <b>sold</b> online.', 'reported question: normal word order'], ['She <b>told me to send</b> it.', 'instruction: tell + to']], 'is → was · will → would · saw / have seen → had seen · can → could')
+           ['They <b>said</b> they <b>would</b> order more.', 'will → would'], ['She <b>told us</b> she <b>couldn\'t</b> open it.', 'can → could']], 'is → was · will → would · saw / have seen → had seen · can → could')
     return gpage(148, l, r)
 
 def p149():
@@ -44,9 +44,9 @@ def p149():
 def p150():
     l = g('12 · Present Perfect Continuous (p. 133)', [["I<b>'ve been working</b> here for a year.", 'started in the past, continues now'], ['How long <b>have</b> you <b>been learning</b> English?', 'question'],
           ["I<b>'ve written</b> three reports today.", 'simple form for results and numbers']], 'have / has + been + -ing · for, since, all day, lately')
-    r = g('12 · Mixed conditionals (p. 133)', [["If I <b>hadn't moved</b>, I <b>wouldn't speak</b> Korean now.", 'past condition → present result'],
-          ['If I <b>were</b> braver, I <b>would have applied</b>.', 'present condition → past result']], 'Draw a timeline: which part is past, which part is present?')
-    r += box('tip', 'All the conditionals', '<p><b>Zero</b> If you heat water, it boils.<br><b>First</b> If it rains, we\'ll stay in.<br><b>Second</b> If I won, I\'d travel.<br><b>Third</b> If I\'d known, I\'d have called.<br><b>Mixed</b> If I hadn\'t moved, I wouldn\'t be here now.</p>')
+    r = g('12 · Third conditional (p. 133)', [["If I <b>hadn't moved</b>, I <b>wouldn't have learned</b> Korean.", 'imaginary past: I moved, and I learned it'],
+          ["If I<b>'d known</b>, I<b>'d have called</b>.", "short forms: 'd = had / would"]], 'If + Past Perfect, would have + past participle · no <i>would</i> after <i>if</i>')
+    r += box('tip', 'All the conditionals', '<p><b>Zero</b> If you heat water, it boils.<br><b>First</b> If it rains, we\'ll stay in.<br><b>Second</b> If I won, I\'d travel.<br><b>Third</b> If I\'d known, I\'d have called.<br><b>Mixed</b> (going further) If I hadn\'t moved, I wouldn\'t be here now.</p>')
     return gpage(150, l, r)
 
 def tpage_map(u, first):

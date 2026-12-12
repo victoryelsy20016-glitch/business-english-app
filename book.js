@@ -5286,7 +5286,7 @@ const BOOK = {
      "vec": "6a6cbd3d"
     },
     {
-     "img": "pages/p064.jpg?v=87fd75fb",
+     "img": "pages/p064.jpg?v=528ae4b8",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5296,12 +5296,17 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 42.9,
+       "y": 36.8,
        "ex": "u6a4"
+      },
+      {
+       "x": 96.4,
+       "y": 64.8,
+       "ex": "u6a4b"
       }
      ],
-     "hd": "163a0820",
-     "vec": "7446c802"
+     "hd": "b4680c96",
+     "vec": "b5484caf"
     },
     {
      "img": "pages/p065.jpg?v=5d4390ea",
@@ -5426,17 +5431,17 @@ const BOOK = {
      "vec": "9b940680"
     },
     {
-     "img": "pages/p071.jpg?v=e96d1444",
+     "img": "pages/p071.jpg?v=d510fa88",
      "label": "p. 71 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 60,
+       "y": 66.3,
        "ex": "u6can"
       }
      ],
-     "hd": "c7e36717",
-     "vec": "970a7edd"
+     "hd": "ece4fe3c",
+     "vec": "36e567c7"
     },
     {
      "img": "pages/p072.jpg?v=8a69af69",
@@ -5666,7 +5671,7 @@ const BOOK = {
      "note": "a tiredness after a long flight · b the place where an event happens · c the names of people invited · d the document you show to get on a plane · e the space where a company shows its products at a fair · f a second flight to complete a journey · g a detailed plan of a trip · h the food and drink at an event"
     },
     "u6a4": {
-     "title": "4 · Leo's message",
+     "title": "4a · Leo's message",
      "type": "gap",
      "items": [
       {
@@ -5706,6 +5711,46 @@ const BOOK = {
        ]
       }
      ]
+    },
+    "u6a4b": {
+     "title": "4b · At the lost luggage desk",
+     "type": "gap",
+     "items": [
+      {
+       "q": "LEO: Excuse me. My suitcase ___ arrived.",
+       "answer": [
+        "hasn't",
+        "hasn’t",
+        "hasnt",
+        "has not"
+       ]
+      },
+      {
+       "q": "AGENT: I'm sorry. Can I see your baggage ___, please?",
+       "answer": [
+        "tag"
+       ]
+      },
+      {
+       "q": "AGENT: It's still in Tokyo. Could you ___ in this form?",
+       "answer": [
+        "fill"
+       ]
+      },
+      {
+       "q": "LEO: Sure. How long will it ___?",
+       "answer": [
+        "take"
+       ]
+      },
+      {
+       "q": "AGENT: If it's on the morning flight, we'll ___ it to your hotel tomorrow.",
+       "answer": [
+        "deliver"
+       ]
+      }
+     ],
+     "note": "deliver · fill · hasn't · tag · take"
     },
     "u6a6": {
      "title": "6 · The first conditional",
@@ -8272,7 +8317,7 @@ const BOOK = {
      "vec": "a99f8401"
     },
     {
-     "img": "pages/p099.jpg?v=3a44d958",
+     "img": "pages/p099.jpg?v=db8c184e",
      "label": "p. 99 · Grammar",
      "hotspots": [
       {
@@ -8286,8 +8331,8 @@ const BOOK = {
        "ex": "u9a7"
       }
      ],
-     "hd": "0f72bd66",
-     "vec": "577c8911"
+     "hd": "282f70de",
+     "vec": "aef6078c"
     },
     {
      "img": "pages/p100.jpg?v=0f5ee8a9",
@@ -8313,36 +8358,36 @@ const BOOK = {
      "vec": "80f595ed"
     },
     {
-     "img": "pages/p101.jpg?v=2c7fa9a4",
+     "img": "pages/p101.jpg?v=f710beee",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 42.2,
+       "y": 43.7,
        "audio": "9.2"
       },
       {
        "x": 3.6,
-       "y": 46.8,
+       "y": 48.3,
        "ex": "u9a12"
       },
       {
        "x": 96.4,
-       "y": 42.2,
+       "y": 43.7,
        "audio": "9.3",
        "lex": "u9L13"
       },
       {
        "x": 96.4,
-       "y": 60.5,
+       "y": 62,
        "audio": "9.3"
       }
      ],
-     "hd": "0e97699b",
-     "vec": "dd65c6b6"
+     "hd": "694edcf1",
+     "vec": "29ed2797"
     },
     {
-     "img": "pages/p102.jpg?v=4ec03540",
+     "img": "pages/p102.jpg?v=aebec0df",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8371,11 +8416,11 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "a6523d0e",
-     "vec": "0c3db06f"
+     "hd": "4a8a5dd3",
+     "vec": "b20fdbb9"
     },
     {
-     "img": "pages/p103.jpg?v=e1b72239",
+     "img": "pages/p103.jpg?v=e221a8a4",
      "label": "p. 103 · Writing",
      "hotspots": [
       {
@@ -8384,8 +8429,8 @@ const BOOK = {
        "ex": "u9a16"
       }
      ],
-     "hd": "70ffd715",
-     "vec": "19426749"
+     "hd": "b74302cb",
+     "vec": "c1c179a1"
     },
     {
      "img": "pages/p104.jpg?v=5430e3f0",
@@ -8394,7 +8439,7 @@ const BOOK = {
      "vec": "55664db8"
     },
     {
-     "img": "pages/p105.jpg?v=b4631fe3",
+     "img": "pages/p105.jpg?v=f60d1861",
      "label": "p. 105 · In a nutshell",
      "hotspots": [
       {
@@ -8403,8 +8448,8 @@ const BOOK = {
        "ex": "u9can"
       }
      ],
-     "hd": "ed4bcce2",
-     "vec": "f7095538"
+     "hd": "a75f1b6f",
+     "vec": "acdb25f1"
     },
     {
      "img": "pages/p106.jpg?v=63feb422",
@@ -8464,7 +8509,7 @@ const BOOK = {
      "id": "9.2",
      "title": "Reporting results",
      "src": "",
-     "script": "MARINA: So, Leo, how did the influencer test go?\nLEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times, and the engagement rate was 9.4%.\nMARINA: And sales?\nLEO: Sales in the twenty test stores went up by 65% in the first month. Ji-woo spoke to fifty customers, and almost two thirds said they had seen the bars on Minji's channel.\nMARINA: Any negative comments?\nLEO: A few people said the box was hard to open, and some told us it was a bit expensive. One customer asked if we sold the bars in convenience stores.\nMARINA: Convenience stores. Interesting. And the return on investment?\nLEO: Nearly five to one. We spent 12,500 dollars and sold about 60,000 dollars' worth of bars."
+     "script": "MARINA: So, Leo, how did the influencer test go?\nLEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times, and the engagement rate was 9.4%.\nMARINA: And sales?\nLEO: Sales in the twenty test stores went up by 65% in the first month. Ji-woo spoke to fifty customers, and almost two thirds said they had seen the bars on Minji's channel.\nMARINA: Any negative comments?\nLEO: A few people said the box was hard to open, and some told us it was a bit expensive. One customer said she couldn't find the bars in convenience stores.\nMARINA: Convenience stores. Interesting. And the return on investment?\nLEO: Nearly five to one. We spent 12,500 dollars and sold about 60,000 dollars' worth of bars."
     },
     {
      "id": "9.3",
@@ -8476,7 +8521,7 @@ const BOOK = {
      "id": "9.4",
      "title": "Connected · Ep. 9: Going viral",
      "src": "",
-     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's last video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people asked where they could buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director for new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She asked me to tell her our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
+     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's last video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director for new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
     },
     {
      "id": "R3",
@@ -8748,18 +8793,18 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "They asked if we ___ online.",
+       "q": "They told us they ___ order more.",
        "options": [
-        "sold",
-        "do we sell"
+        "would",
+        "will"
        ],
        "answer": 0
       },
       {
-       "q": "She told us ___ her the figures.",
+       "q": "One customer ___ the box was hard to open.",
        "options": [
-        "to send",
-        "send"
+        "said",
+        "told"
        ],
        "answer": 0
       },
@@ -8920,14 +8965,16 @@ const BOOK = {
        ]
       },
       {
-       "q": "One customer asked ___ we sold the bars in convenience stores.",
+       "q": "One customer said she ___ find the bars in convenience stores.",
        "answer": [
-        "if",
-        "whether"
+        "couldn't",
+        "couldn’t",
+        "couldnt",
+        "could not"
        ]
       }
      ],
-     "note": "were · watched · up · said · told · if",
+     "note": "were · watched · up · said · told · couldn't",
      "audio": "9.2"
     },
     "u9L13": {
@@ -9144,9 +9191,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "Hundreds of people asked where they ___ buy the bars.",
+       "q": "Hundreds of people said they ___ to buy the bars.",
        "answer": [
-        "could"
+        "wanted"
        ]
       },
       {
@@ -9168,9 +9215,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "She asked me to ___ her our story.",
+       "q": "She said she wanted to ___ our story.",
        "answer": [
-        "tell"
+        "hear"
        ]
       }
      ]
@@ -11192,7 +11239,7 @@ const BOOK = {
      "vec": "0834a0ab"
     },
     {
-     "img": "pages/p133.jpg?v=1f4b6ea6",
+     "img": "pages/p133.jpg?v=f2cae25e",
      "label": "p. 133 · Grammar",
      "hotspots": [
       {
@@ -11202,12 +11249,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 47.3,
+       "y": 49,
        "ex": "u12a7"
       }
      ],
-     "hd": "f9511ed1",
-     "vec": "7a4a85b2"
+     "hd": "ff967a28",
+     "vec": "b3f01eb9"
     },
     {
      "img": "pages/p134.jpg?v=a6514efc",
@@ -11262,7 +11309,7 @@ const BOOK = {
      "vec": "abbee9eb"
     },
     {
-     "img": "pages/p136.jpg?v=af036316",
+     "img": "pages/p136.jpg?v=3bca44ee",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
@@ -11291,8 +11338,8 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "73df126e",
-     "vec": "913d3958"
+     "hd": "11ee948b",
+     "vec": "226499cf"
     },
     {
      "img": "pages/p137.jpg?v=47049f4d",
@@ -11314,17 +11361,17 @@ const BOOK = {
      "vec": "d881e4df"
     },
     {
-     "img": "pages/p139.jpg?v=ec3c824c",
+     "img": "pages/p139.jpg?v=bfa0f1f8",
      "label": "p. 139 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 62.3,
+       "y": 60.9,
        "ex": "u12can"
       }
      ],
-     "hd": "fad0bbb5",
-     "vec": "6b38f0ce"
+     "hd": "235a0ece",
+     "vec": "19f79d52"
     },
     {
      "img": "pages/p140.jpg?v=20d61f05",
@@ -11396,7 +11443,7 @@ const BOOK = {
      "id": "12.4",
      "title": "Connected · Ep. 12: One year later",
      "src": "",
-     "script": "MARINA: So, Leo. One year as Head of Asia. How does it feel?\nLEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\nMARINA: The numbers agree with you. And the team?\nLEO: Twenty-two people now. Hana has been building the team since January. She's been interviewing all week for the Japan launch.\nHANA: And I've found our new Marketing Manager for Japan.\nMARINA: Really? Who?\nHANA: Someone you know. Ji-woo. Her interview yesterday was the best I've ever seen. I asked her to describe a difficult situation, and she talked about the wrong delivery: the situation, her task, what she did and the result. A perfect STAR answer.\nLEO: She's been doing half of that job for months already.\nMARINA: Then let's make it official. Ji-woo? Have you got a minute?\nJI-WOO: Yes? … Is something wrong?\nMARINA: The opposite. We'd like to offer you the Japan job.\nJI-WOO: Really? I … thank you! I won't let you down.\nMARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't be so tired now.\nJI-WOO: Leo told me the same thing. I've been practising.\nMARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't be launching in Japan now.\nLEO: And if my suitcase hadn't gone to Tokyo, I wouldn't own this shirt.\nHANA: You're still wearing that shirt?\nLEO: It's my lucky shirt. And today, I think we all got lucky."
+     "script": "MARINA: So, Leo. One year as Head of Asia. How does it feel?\nLEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\nMARINA: The numbers agree with you. And the team?\nLEO: Twenty-two people now. Hana has been building the team since January. She's been interviewing all week for the Japan launch.\nHANA: And I've found our new Marketing Manager for Japan.\nMARINA: Really? Who?\nHANA: Someone you know. Ji-woo. Her interview yesterday was the best I've ever seen. I asked her to describe a difficult situation, and she talked about the wrong delivery: the situation, her task, what she did and the result. A perfect STAR answer.\nLEO: She's been doing half of that job for months already.\nMARINA: Then let's make it official. Ji-woo? Have you got a minute?\nJI-WOO: Yes? … Is something wrong?\nMARINA: The opposite. We'd like to offer you the Japan job.\nJI-WOO: Really? I … thank you! I won't let you down.\nMARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't have been so tired.\nJI-WOO: Leo told me the same thing. I've been practising.\nMARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't have found our Japan manager.\nLEO: And if my suitcase hadn't gone to Tokyo, I wouldn't have bought this shirt.\nHANA: You're still wearing that shirt?\nLEO: It's my lucky shirt. And today, I think we all got lucky."
     },
     {
      "id": "R4",
@@ -11590,7 +11637,7 @@ const BOOK = {
      ]
     },
     "u12a6": {
-     "title": "6 · Present Perfect Continuous and mixed conditionals",
+     "title": "6 · Present Perfect Continuous and third conditional",
      "type": "quiz",
      "items": [
       {
@@ -11611,18 +11658,19 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "\"If Leo hadn't gone to Busan, he wouldn't know Yuna now.\" The condition is …",
+       "q": "\"If Leo hadn't gone to Busan, he wouldn't have met Yuna.\" Did Leo go to Busan?",
        "options": [
-        "in the past",
-        "in the present"
+        "Yes",
+        "No"
        ],
        "answer": 0
       },
       {
-       "q": "… and the result is …",
+       "q": "Which tense do we use after if in these sentences?",
        "options": [
-        "in the past",
-        "in the present"
+        "the Past Simple",
+        "the Past Perfect",
+        "would have + past participle"
        ],
        "answer": 1
       }
@@ -11666,15 +11714,15 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "If I hadn't moved to Seoul, I ___ speak Korean now.",
+       "q": "If I hadn't moved to Seoul, I ___ Korean.",
        "options": [
-        "wouldn't",
-        "won't"
+        "wouldn't have learned",
+        "wouldn't learn"
        ],
        "answer": 0
       },
       {
-       "q": "If she ___ the job last year, she would be in Tokyo now.",
+       "q": "If she ___ the job last year, she would have moved to Tokyo.",
        "options": [
         "had taken",
         "took"
@@ -11682,7 +11730,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "If I were braver, I ___ for that promotion last year.",
+       "q": "If I'd known about the job, I ___ for it.",
        "options": [
         "would have applied",
         "would apply"
@@ -12057,16 +12105,16 @@ const BOOK = {
        ]
       },
       {
-       "q": "If you'd asked for help last year, you ___ be so tired now.",
+       "q": "If you'd asked for help last year, you ___ have been so tired.",
        "answer": [
         "wouldn't",
         "would not"
        ]
       },
       {
-       "q": "If you hadn't hired Ji-woo, we wouldn't be ___ in Japan now.",
+       "q": "If you hadn't hired Ji-woo, we wouldn't have ___ our Japan manager.",
        "answer": [
-        "launching"
+        "found"
        ]
       }
      ]
@@ -12086,7 +12134,7 @@ const BOOK = {
        "q": "I can talk about my experience with the Present Perfect Continuous."
       },
       {
-       "q": "I can imagine different pasts and presents with mixed conditionals."
+       "q": "I can imagine a different past with the third conditional."
       },
       {
        "q": "I can answer interview questions with the STAR method."
@@ -12271,10 +12319,10 @@ const BOOK = {
      "vec": "379f8972"
     },
     {
-     "img": "pages/p007.jpg?v=6650ccd2",
+     "img": "pages/p007.jpg?v=fb781e64",
      "label": "Contents · Units 9–12",
-     "hd": "a0d036d4",
-     "vec": "9edca272"
+     "hd": "ee75cb30",
+     "vec": "89eef03b"
     }
    ],
    "tracks": [],
@@ -12310,10 +12358,10 @@ const BOOK = {
      "vec": "b89e0657"
     },
     {
-     "img": "pages/p148.jpg?v=46966f6d",
+     "img": "pages/p148.jpg?v=007de997",
      "label": "p. 148 · Grammar overview",
-     "hd": "dc8b8eac",
-     "vec": "674f6eb0"
+     "hd": "141cf537",
+     "vec": "fe469ea7"
     },
     {
      "img": "pages/p149.jpg?v=f7b53bf6",
@@ -12322,10 +12370,10 @@ const BOOK = {
      "vec": "66c983c3"
     },
     {
-     "img": "pages/p150.jpg?v=fd9d5634",
+     "img": "pages/p150.jpg?v=7ab51bf3",
      "label": "p. 150 · Grammar overview",
-     "hd": "01709f0c",
-     "vec": "4a6e9066"
+     "hd": "90ecdee6",
+     "vec": "55758723"
     },
     {
      "img": "pages/p151.jpg?v=3efc05a1",
@@ -12406,10 +12454,10 @@ const BOOK = {
      "vec": "d694b9ff"
     },
     {
-     "img": "pages/p164.jpg?v=65b04491",
+     "img": "pages/p164.jpg?v=dd2a7e35",
      "label": "p. 164 · Audioscripts",
-     "hd": "b0eeab87",
-     "vec": "9d67aee4"
+     "hd": "93f63a91",
+     "vec": "f97ec012"
     },
     {
      "img": "pages/p165.jpg?v=7b4b901f",
@@ -12424,10 +12472,10 @@ const BOOK = {
      "vec": "0932de01"
     },
     {
-     "img": "pages/p167.jpg?v=319b7b8a",
+     "img": "pages/p167.jpg?v=90357149",
      "label": "p. 167 · Audioscripts",
-     "hd": "db58c26a",
-     "vec": "04d7341d"
+     "hd": "c783e7cb",
+     "vec": "7ce3aab3"
     }
    ],
    "tracks": [],

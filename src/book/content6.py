@@ -57,9 +57,13 @@ EX = {
  'u6a3': gap('3 · Travel and events', [('1. boarding pass → ___', ['d']), ('2. connecting flight → ___', ['f']), ('3. jet lag → ___', ['a']), ('4. itinerary → ___', ['g']),
    ('5. venue → ___', ['b']), ('6. catering → ___', ['h']), ('7. guest list → ___', ['c']), ('8. stand → ___', ['e'])],
    note='a tiredness after a long flight · b the place where an event happens · c the names of people invited · d the document you show to get on a plane · e the space where a company shows its products at a fair · f a second flight to complete a journey · g a detailed plan of a trip · h the food and drink at an event'),
- 'u6a4': gap("4 · Leo's message", [('Hi Hana, bad news! My flight is ___ – seven hours late.', ['delayed']), ("So I'll miss my ___ flight in Tokyo.", ['connecting']),
+ 'u6a4': gap("4a · Leo's message", [('Hi Hana, bad news! My flight is ___ – seven hours late.', ['delayed']), ("So I'll miss my ___ flight in Tokyo.", ['connecting']),
    ("The airline will put me on the next one. I've got a new boarding ___.", ['pass']), ("I'll ___ in at the hotel around midnight.", ['check']),
    ("Can you send me the guest ___ for Monday's dinner?", ['list']), ('PS I think I\'ll have terrible jet ___ tomorrow!', ['lag'])]),
+ 'u6a4b': gap('4b · At the lost luggage desk', [('LEO: Excuse me. My suitcase ___ arrived.', ["hasn't", 'hasn’t', 'hasnt', 'has not']), ("AGENT: I'm sorry. Can I see your baggage ___, please?", ['tag']),
+   ("AGENT: It's still in Tokyo. Could you ___ in this form?", ['fill']), ('LEO: Sure. How long will it ___?', ['take']),
+   ("AGENT: If it's on the morning flight, we'll ___ it to your hotel tomorrow.", ['deliver'])],
+   note="deliver · fill · hasn't · tag · take"),
  'u6a6': quiz('6 · The first conditional', [
    ('Which tense do we use after if?', ['will + infinitive', 'the Present Simple', 'the Past Simple'], 1),
    ('Which form do we use in the other part of the sentence?', ['will / won\'t + infinitive', 'the Present Continuous', 'would + infinitive'], 0),
@@ -115,7 +119,7 @@ OVERVIEW = {
  'glance': [('Topic', 'Business trips, trade fairs and company events'),
    ('Vocabulary', 'Travel, hotels and events: boarding pass, connecting flight, jet lag, itinerary, venue, catering …'),
    ('Grammar', 'First conditional (if, unless, when) · phrasal verbs for travel: check in, set off, pick up, drop off …'),
-   ('Functional language', 'Small talk abroad; asking for and giving recommendations'), ('Pronunciation', 'Linking sounds'),
+   ('Functional language', 'Reporting lost luggage; small talk abroad; asking for and giving recommendations'), ('Pronunciation', 'Linking sounds'),
    ('Reading', 'Planning a launch event? Five tips from the professionals'),
    ('Listening', '6.1 Business travellers · 6.2 Small talk at the trade fair · 6.3 Linking sounds · 6.4 Connected, Episode 6'),
    ('Writing', 'An invitation to a company event (100–130 words)'), ('Real-world task', 'Plan a launch event for 120 guests and present it'),
@@ -140,7 +144,8 @@ PAGES = {
  '64': {'title': 'Vocabulary · Travel, hotels and events', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Read the words aloud. Students mark the ones they have used in real life. Check the stress: <i>itinerary</i> /aɪˈtɪnərəri/, <i>catering</i> /ˈkeɪtərɪŋ/, <i>venue</i> /ˈvenjuː/.</p>"),
    it(3, 'Match', 'Individual · 4 min', 4, A('1 d  2 f  3 a  4 g  5 b  6 h  7 c  8 e')),
-   it(4, "Leo's message", 'Individual · 5 min', 5, A('1 delayed  2 connecting  3 pass  4 check  5 list  6 lag') + X('WATCH OUT', '<i>delayed</i> = later than planned; <i>cancelled</i> = it will not happen.')),
+   it('4a', "Leo's message", 'Individual · 5 min', 5, A('1 delayed  2 connecting  3 pass  4 check  5 list  6 lag') + X('WATCH OUT', '<i>delayed</i> = later than planned; <i>cancelled</i> = it will not happen.')),
+   it('4b', 'At the lost luggage desk', 'Individual → pairs · 5 min', 5, A("1 hasn't  2 tag  3 fill  4 take  5 deliver") + "<p>Students complete the conversation, check in pairs and then read it aloud, changing roles. Point out the phrases in the <b>Useful language</b> box and the first conditional in the last line – it comes back on p. 65.</p>" + X('EXTENSION', 'Pairs repeat the conversation with a different problem: a damaged suitcase, or a bag left on the plane. Leo reports his lost suitcase again in Episode 6 (p. 68).')),
    it(5, 'Your last trip', 'Pairs · 5 min', 5, "<p>Students use at least five words from the table. The partner asks two follow-up questions.</p>"),
    bx('bc', 'Business culture · Gifts and hospitality', "<p>In Korea, Japan and China, gifts are often given and received with both hands, and they may not be opened in front of the giver. In many Latin American countries, people open them at once and show their thanks. Ask: <i>What is a good business gift from your country? What would you never give?</i></p>")]},
  '65': {'title': 'Grammar · If you check in online, …', 'items': [

@@ -34,10 +34,10 @@ TRACKS = [
   "JI-WOO: Yes? … Is something wrong?\n"
   "MARINA: The opposite. We'd like to offer you the Japan job.\n"
   "JI-WOO: Really? I … thank you! I won't let you down.\n"
-  "MARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't be so tired now.\n"
+  "MARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't have been so tired.\n"
   "JI-WOO: Leo told me the same thing. I've been practising.\n"
-  "MARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't be launching in Japan now.\n"
-  "LEO: And if my suitcase hadn't gone to Tokyo, I wouldn't own this shirt.\n"
+  "MARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't have found our Japan manager.\n"
+  "LEO: And if my suitcase hadn't gone to Tokyo, I wouldn't have bought this shirt.\n"
   "HANA: You're still wearing that shirt?\n"
   "LEO: It's my lucky shirt. And today, I think we all got lucky."},
 ]
@@ -58,20 +58,20 @@ EX = {
  'u12a4': gap("4 · Ji-woo's goals", [('Get a ___ to manager in the next year.', ['promotion']), ('Learn to ___ – I can\'t do everything!', ['delegate']),
    ('Ask Leo to be my ___.', ['mentor']), ('Ask for ___ feedback every month.', ['constructive']),
    ('Be ready to ___ to Tokyo if needed.', ['relocate']), ('Better work-life ___: no emails after 9 p.m.!', ['balance'])]),
- 'u12a6': quiz('6 · Present Perfect Continuous and mixed conditionals', [
+ 'u12a6': quiz('6 · Present Perfect Continuous and third conditional', [
    ('"I\'ve been working here for a year." Do I still work here?', ['Yes', 'No'], 0),
    ('How do we make the Present Perfect Continuous?', ['have / has + been + -ing', 'had + been + -ing', 'have + -ing'], 0),
-   ('"If Leo hadn\'t gone to Busan, he wouldn\'t know Yuna now." The condition is …', ['in the past', 'in the present'], 0),
-   ('… and the result is …', ['in the past', 'in the present'], 1)],
+   ('"If Leo hadn\'t gone to Busan, he wouldn\'t have met Yuna." Did Leo go to Busan?', ['Yes', 'No'], 0),
+   ('Which tense do we use after if in these sentences?', ['the Past Simple', 'the Past Perfect', 'would have + past participle'], 1)],
    note='Look at the sentences on page 133.'),
  'u12a7': quiz('7 · Choose the correct form', [
    ("I've ___ English for six years.", ['been studying', 'studying'], 0),
    ('How long ___ working here?', ['have you been', 'are you'], 0),
    ("She's been ___ all morning – she's tired.", ['interviewing', 'interviewed'], 0),
    ("I've ___ three reports today.", ['written', 'been writing'], 0),
-   ("If I hadn't moved to Seoul, I ___ speak Korean now.", ["wouldn't", "won't"], 0),
-   ('If she ___ the job last year, she would be in Tokyo now.', ['had taken', 'took'], 0),
-   ('If I were braver, I ___ for that promotion last year.', ['would have applied', 'would apply'], 0)]),
+   ("If I hadn't moved to Seoul, I ___ Korean.", ["wouldn't have learned", "wouldn't learn"], 0),
+   ('If she ___ the job last year, she would have moved to Tokyo.', ['had taken', 'took'], 0),
+   ("If I'd known about the job, I ___ for it.", ['would have applied', 'would apply'], 0)]),
  'u12a9': gap('9 · What makes a good leader?', [('Old ideas → paragraph ___', ['a']), ('Feeling safe → paragraph ___', ['b']), ('Three things good leaders do → paragraph ___', ['c']), ('Culture → paragraph ___', ['d'])],
    note='Write the letter of the paragraph (A–D).'),
  'u12a10': quiz('10 · What makes a good leader?', [
@@ -100,16 +100,16 @@ EX = {
    ("Ji-woo's interview answer followed the STAR method.", TF, 0), ('Marina tells Ji-woo to delegate more.', TF, 0), ('Verdeo is launching in Japan because of Min-jun.', TF, 1)], audio='12.4'),
  'u12a22': gap('19 · What they say', [("We've been working non-___ since the GoMart deal.", ['stop']), ("She's been ___ all week for the Japan launch.", ['interviewing']),
    ("She's been doing half of that job for ___ already.", ['months']), ("I won't let you ___.", ['down']),
-   ("If you'd asked for help last year, you ___ be so tired now.", ["wouldn't", 'would not']), ("If you hadn't hired Ji-woo, we wouldn't be ___ in Japan now.", ['launching'])]),
+   ("If you'd asked for help last year, you ___ have been so tired.", ["wouldn't", 'would not']), ("If you hadn't hired Ji-woo, we wouldn't have ___ our Japan manager.", ['found'])]),
  'u12can': cando('In a nutshell · Unit 12', ['describe leadership styles.', 'give and receive constructive feedback.', 'talk about my experience with the Present Perfect Continuous.',
-   'imagine different pasts and presents with mixed conditionals.', 'answer interview questions with the STAR method.', 'write a cover letter.']),
+   'imagine a different past with the third conditional.', 'answer interview questions with the STAR method.', 'write a cover letter.']),
 }
 
 OVERVIEW = {
- 'lead': 'Students learn to describe leadership styles, give and receive feedback, set goals, talk about their experience with the Present Perfect Continuous, use mixed conditionals and answer interview questions with the STAR method.',
+ 'lead': 'Students learn to describe leadership styles, give and receive feedback, set goals, talk about their experience with the Present Perfect Continuous, use the third conditional and answer interview questions with the STAR method.',
  'glance': [('Topic', 'Leadership, feedback and careers'),
    ('Vocabulary', 'Leadership and careers: delegate, empower, motivate, constructive feedback, promotion, relocate, mentor …'),
-   ('Grammar', 'Present Perfect Continuous · mixed conditionals'),
+   ('Grammar', 'Present Perfect Continuous · third conditional (mixed conditionals as extension)'),
    ('Functional language', 'Giving and receiving feedback; job interviews'), ('Pronunciation', 'Sounding confident'),
    ('Reading', 'What makes a good leader?'),
    ('Listening', '12.1 My best boss · 12.2 Giving feedback · 12.3 Sounding confident · 12.4 Connected, Episode 12'),
@@ -137,10 +137,10 @@ PAGES = {
    it(5, 'Your goals', 'Individual → pairs · 5 min', 5, "<p>Students write three career goals with words from the table and share them.</p>"),
    bx('bc', 'Business culture · Feedback styles', "<p>Some cultures give direct negative feedback (<i>This is wrong.</i>); others soften it a lot (<i>Maybe we could look at this again?</i>). Some give positive feedback freely; others rarely. Discuss: <i>How do people give feedback in your country or company?</i></p>")]},
  '133': {'title': "Grammar · I've been working here for a year", 'items': [
-   it(6, 'The rules', 'Individual → pairs · 6 min', 6, A('1 Yes  2 have / has + been + -ing  3 in the past  4 in the present') + X('CONCEPT CHECK', "<i>If Leo hadn't gone to Busan, he wouldn't know Yuna now.</i> Did he go to Busan? (Yes.) Does he know Yuna now? (Yes.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 been studying  2 have you been  3 interviewing  4 written  5 wouldn't  6 had taken  7 would have applied") + X('WATCH OUT', "Item 4: we use the simple form for a number of finished things: <i>I've written three reports</i>, not <i>I've been writing three reports</i>.")),
-   it(8, 'Your story', 'Pairs · 5 min', 5, "<p>Students talk about how long they have been doing things and imagine different pasts: <i>If I hadn't studied …, I wouldn't be … now.</i></p>"),
-   bx('ul', 'Mixed conditionals', "<p>Two types: past → present (<i>If I hadn't moved, I wouldn't speak Korean now</i>) and present → past (<i>If I were braver, I would have applied</i>). Draw a timeline to show the two times.</p>")]},
+   it(6, 'The rules', 'Individual → pairs · 6 min', 6, A('1 Yes  2 have / has + been + -ing  3 Yes  4 the Past Perfect') + X('CONCEPT CHECK', "<i>If Leo hadn't gone to Busan, he wouldn't have met Yuna.</i> Did he go to Busan? (Yes.) Did he meet Yuna? (Yes.) Are we talking about the past, the present or the future? (The past – and we can't change it.)")),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 been studying  2 have you been  3 interviewing  4 written  5 wouldn't have learned  6 had taken  7 would have applied") + X('WATCH OUT', "Item 4: we use the simple form for a number of finished things: <i>I've written three reports</i>, not <i>I've been writing three reports</i>.")),
+   it(8, 'Your story', 'Pairs · 5 min', 5, "<p>Students talk about how long they have been doing things and imagine a different past: <i>If I hadn't studied …, I wouldn't have …</i></p>"),
+   bx('ul', 'Third conditional', "<p>Both parts are in the past and both are imaginary. Draw a timeline: the real past above the line (<i>I moved. I learned Korean.</i>), the imaginary past below it (<i>If I hadn't moved, I wouldn't have learned Korean</i>). Drill the short forms: <i>If I'd known, I'd have called.</i></p><p><b>Extension · mixed conditionals.</b> With stronger groups, use the <b>Going further</b> note: a past condition with a present result (<i>If I hadn't moved, I wouldn't speak Korean now</i>). Mixed conditionals are not tested in the Unit 12 test or in Review 4.</p>")]},
  '134': {'title': 'Reading · What makes a good leader?', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Use the ideas from the warmer. Students predict what research says about good leaders.</p>"),
    it(9, 'Headings', 'Individual · 4 min', 4, A('Old ideas A · Feeling safe B · Three things good leaders do C · Culture D')),
@@ -157,7 +157,7 @@ PAGES = {
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what has changed for each character.</p>"),
    it(17, 'One year later', 'Individual · 4 min · Audio 12.4', 4, A('Yes: 1, 3, 4, 6 · No: 2 (she is very happy), 5 (she accepts)')),
    it(18, 'True or false?', 'Individual · 5 min · Audio 12.4', 5, A('1 T  2 F – since January  3 T  4 T  5 F – because of Ji-woo')),
-   it(19, 'What they say', 'Individual · 4 min', 4, A("1 stop  2 interviewing  3 months  4 down  5 wouldn't  6 launching")),
+   it(19, 'What they say', 'Individual · 4 min', 4, A("1 stop  2 interviewing  3 months  4 down  5 wouldn't  6 found")),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Students say which character has changed most and why. Finish the story: <i>Where will they be in five years?</i></p>")]},
  '137': {'title': 'Writing · A cover letter', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Do employers read cover letters? What makes them stop reading?</i></p>"),
@@ -171,7 +171,7 @@ PAGES = {
    it(26, 'Feedback', 'Pairs · 5 min', 5, "<p>Interviewers give feedback: one strength and one thing to improve – the way Leo did.</p>")]},
  '139': {'title': 'In a nutshell · Review and self-assessment', 'items': [
    it('', '', '', 0, "<p><b>Language review.</b> Students give their partner feedback on the whole course: one strength, one thing to keep working on.</p><p><b>Self-assessment.</b> Students complete the table honestly. Celebrate the end of the book!</p>"),
-   bx('st', 'Revision and testing', "<p>Use <b>Photocopiable 23</b> (interview cards) to repeat the task and <b>Photocopiable 24</b> (Mixed conditional match-up) for grammar practice. The Unit 12 test follows the photocopiables. Review 4 follows on pp. 140–143.</p>")]},
+   bx('st', 'Revision and testing', "<p>Use <b>Photocopiable 23</b> (interview cards) to repeat the task and <b>Photocopiable 24</b> (Third conditional match-up) for grammar practice. The Unit 12 test follows the photocopiables. Review 4 follows on pp. 140–143.</p>")]},
 }
 
 PHOTOCOPIABLES = {
@@ -180,11 +180,11 @@ PHOTOCOPIABLES = {
     ('Job · Customer Success Manager', 'Software company. Look after 40 clients. Travel 30%.', 'In my last job, … · The result was …'),
     ('Job · Team Leader, Sales', 'Food company. Lead 8 people. Targets every quarter.', 'My leadership style is … · I give feedback …'),
     ('Interviewer questions', "Tell me about yourself. · Why this job? · A difficult situation (STAR)? · Strengths and weaknesses? · Five years from now?", 'Could you give me an example?')]),
- 'b': ('Photocopiable 24 · Grammar (after SB p. 133)', 'Mixed conditional match-up', 'Cut up the cards. Students match the two halves.',
-   [("If I hadn't moved to Seoul,", "I wouldn't speak Korean now."), ("If she had taken the job last year,", 'she would be in Tokyo now.'), ('If I were more organised,', "I wouldn't have missed the deadline."),
-    ("If we hadn't signed the GoMart deal,", "we wouldn't have 22 people now."), ("If he didn't love his job,", 'he would have left years ago.'), ("If I hadn't studied English,", "I wouldn't be in this class now."),
-    ("If you'd asked for help,", "you wouldn't be so tired now."), ("If I spoke Japanese,", "I would have applied for the job."), ("If they hadn't met in Busan,", "Ji-woo wouldn't work for Verdeo now."),
-    ('If I were braver,', 'I would have asked for a promotion.')]),
+ 'b': ('Photocopiable 24 · Grammar (after SB p. 133)', 'Third conditional match-up', 'Cut up the cards. Students match the two halves.',
+   [("If I hadn't moved to Seoul,", "I wouldn't have learned Korean."), ("If she had taken the job last year,", 'she would have moved to Tokyo.'), ("If I'd been more organised,", "I wouldn't have missed the deadline."),
+    ("If we hadn't signed the GoMart deal,", "we wouldn't have hired 22 people."), ("If he hadn't loved his job,", 'he would have left years ago.'), ("If I hadn't studied English,", "I wouldn't have joined this class."),
+    ("If you'd asked for help,", "you wouldn't have been so tired."), ("If I'd spoken Japanese,", "I would have applied for the job."), ("If they hadn't met in Busan,", "Ji-woo wouldn't have joined Verdeo."),
+    ("If I'd been braver,", 'I would have asked for a promotion.')]),
 }
 
 TEST = {
@@ -195,9 +195,9 @@ TEST = {
    'delegate · motivates · constructive · promotion · relocate · mentor · balance · on'),
  'B': ('Grammar', 'Choose the correct form.', 10,
    ["I've (been working / working) here since May.", 'How long (have you been / are you) learning English?', "She's tired – she's (been running / run).", "I've (sent / been sending) four emails today.",
-    "If I hadn't moved, I (wouldn't / won't) know her now.", 'If he (had studied / studied) harder, he would have a better job now.', 'If I were braver, I (would have / will have) applied.',
-    "We've (been waiting / waited) for an hour.", "If she hadn't missed the flight, she (would be / is) here now.", "They've (been building / built) the team since January."],
-   "been working · have you been · been running · sent · wouldn't · had studied · would have · been waiting · would be · been building"),
+    "If I hadn't moved, I (wouldn't have / won't have) met her.", 'If he (had studied / studied) harder, he would have passed the exam.', "If I'd seen the advert, I (would have / will have) applied.",
+    "We've (been waiting / waited) for an hour.", "If she hadn't missed the flight, she (would have / will have) arrived on time.", "They've (been building / built) the team since January."],
+   "been working · have you been · been running · sent · wouldn't have · had studied · would have · been waiting · would have · been building"),
  'C': ('Functional language', 'Complete the feedback and interview phrases.', 6,
    ["I'd like to give you some ___ on the project.", 'One thing you could ___ is your timing.', 'Could you give me an ___?', 'My greatest ___ is solving problems.', 'Where do you see yourself in five ___?', "I'm very ___ in this position."],
    'feedback · improve · example · strength · years · interested'),
