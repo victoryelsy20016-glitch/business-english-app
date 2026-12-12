@@ -241,14 +241,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .exin #exClose{position:absolute;right:8px;top:8px;color:var(--ink)}
 .exin h3{margin:6px 92px 6px 0;font-size:19px}
 .exnote{color:var(--muted);font-size:14.5px;margin:0 0 14px}
-/* floating exercise window (dragged by its top bar): no dark backdrop, the page behind stays usable */
-.exsheet.float{background:transparent;pointer-events:none}
 .exsheet.float .exin{pointer-events:auto;position:fixed;margin:0;max-width:none;border-radius:18px;max-height:86vh;box-shadow:0 18px 50px rgba(10,18,30,.38),0 0 0 1px rgba(10,18,30,.06);animation:none !important}
-.exin>.grab{cursor:grab;touch-action:none;width:56px;height:6px;background:var(--muted);opacity:.45}
-.exin>.grab::after{left:-60px;right:-60px;top:-16px;bottom:-14px}
-.exin>.grab:hover{opacity:.7}
-.exin.dragging{user-select:none;-webkit-user-select:none}
-.exin.dragging>.grab{cursor:grabbing;opacity:.8}
 .exin .abtn{margin-bottom:14px}
 .coverimg{flex:none;display:block;width:118px;border-radius:8px;overflow:hidden;box-shadow:6px 8px 0 rgba(0,0,0,.25)}
 .coverimg img{display:block;width:100%;height:auto}
@@ -608,23 +601,6 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .exchips{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
 .exchips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer}
 .exchips button.on{background:#13223a;color:#fff;border-color:#13223a}
-/* inline listening player (inside the sheet) */
-.ipl{display:flex;align-items:center;gap:12px;background:#eef3f9;border:1px solid #cfdbea;border-radius:14px;padding:10px 14px 10px 10px;margin:6px 0 12px}
-:root[data-theme=dark] .ipl{background:#1f2a38;border-color:#2f3d50}
-.ipl.playing{border-color:#e8a038}
-.ipp{width:50px;height:50px;border-radius:50%;border:none;background:#1d3557;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
-.ipl.playing .ipp{background:#e8a038;color:#13223a}
-.ipp svg{width:24px;height:24px}
-.iin{flex:1;min-width:0}.iin b{display:block;font-size:16px}.iin>span{display:block;font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ipl{flex-wrap:wrap}
-.iin{flex:1 1 0}
-.iseek{flex:1 0 100%;display:flex;align-items:center;gap:10px;margin-top:2px}
-.iseek input{flex:1;min-width:0;height:36px;margin:0;touch-action:none;accent-color:#e8a038}
-.iseek span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:34px}
-.iseek span:last-child{text-align:right}
-.iskip{flex:1 0 100%;display:flex;justify-content:center;gap:8px}
-.iskip button{flex:1;max-width:84px;min-height:44px;border-radius:12px;border:1px solid #cfdbea;background:#fff;color:#13223a;font-weight:800;font-size:15px;cursor:pointer}
-:root[data-theme=dark] .iskip button{background:#2a3748;border-color:#3a4a60;color:#fff}
 /* night mode */
 :root[data-theme=dark] .top{background:#0b1018;border-bottom:1px solid #1f2a38}
 :root[data-theme=dark] .logo{background:#fff}
@@ -1089,27 +1065,40 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .hintw{position:relative}
 .hl{animation:rvring 1.4s ease-out infinite;border-radius:999px}
 @media (prefers-reduced-motion:reduce){#bellBtn.ring svg,.hintb,.hl,.bellpanel{animation:none}}
-/* ===== classic transport player (flat hi-fi deck look: brushed-grey panel, plain transport glyphs, LCD time) ===== */
-.ipl{background:linear-gradient(#e9eaec,#d6d8db);border:1px solid #a9adb3;border-radius:8px;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.18);padding:12px;gap:10px}
-:root[data-theme=dark] .ipl{background:linear-gradient(#34383d,#272a2e);border-color:#4a4f56;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
-.ipl.playing{border-color:#a9adb3}:root[data-theme=dark] .ipl.playing{border-color:#4a4f56}
-.ipl .iin b{font-size:14px;letter-spacing:.2px}.ipl .iin>span{font-size:13px}
-.ipl .iseek{order:2;gap:8px}
-.ipl .iseek span{font:600 13px/1 "SF Mono",ui-monospace,Menlo,Consolas,monospace;color:#1c2b1c;background:#c4d1b4;border:1px solid #8c9a7c;border-radius:3px;padding:5px 6px;min-width:46px;text-align:center;box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
-:root[data-theme=dark] .ipl .iseek span{color:#b9f0a0;background:#16200f;border-color:#2a3a20}
-.ipl .iseek input{accent-color:#555a61}
-.ipl .iskip{order:3}
-.ipl .ipp,.ipl .iskip button,.ctrls .c,.big{border:1px solid #8d9199;border-bottom-color:#6f737a;background:linear-gradient(#fbfbfc,#d3d5d9);color:#2b2f35;box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(0,0,0,.25);border-radius:6px}
-.ipl .ipp:active,.ipl .iskip button:active,.ctrls .c:active,.big:active{background:linear-gradient(#c6c9ce,#dcdee1);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
-:root[data-theme=dark] .ipl .ipp,:root[data-theme=dark] .ipl .iskip button,:root[data-theme=dark] .ctrls .c,:root[data-theme=dark] .big{background:linear-gradient(#4a4f56,#363a40);border-color:#262a2e;color:#e8eaed;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.ipl .ipp,.big{width:64px;height:44px;border-radius:6px}
-.ipl.playing .ipp{background:linear-gradient(#c6c9ce,#dcdee1);color:#2b2f35;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
-:root[data-theme=dark] .ipl.playing .ipp{background:linear-gradient(#2a2d32,#3a3e44)}
-.ipl .ipp svg,.big svg{width:22px;height:22px}
-.ipl{position:relative}.ipl .iin{order:0}.ipl .ipp{order:1;position:absolute;right:12px;top:10px}
-.ipl .iin{padding-right:76px}
-.ipl .iskip{gap:6px}.ipl .iskip button{max-width:none;min-height:40px;font:700 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif;display:flex;align-items:center;justify-content:center;gap:3px}
-.ipl .iskip button svg{width:15px;height:15px}
+/* ===== transport buttons of the full-screen "Now playing" sheet (flat hi-fi look) ===== */
+.ctrls .c,.big{border:1px solid #8d9199;border-bottom-color:#6f737a;background:linear-gradient(#fbfbfc,#d3d5d9);color:#2b2f35;box-shadow:inset 0 1px 0 #fff,0 1px 1px rgba(0,0,0,.25);border-radius:6px}
+.ctrls .c:active,.big:active{background:linear-gradient(#c6c9ce,#dcdee1);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+:root[data-theme=dark] .ctrls .c,:root[data-theme=dark] .big{background:linear-gradient(#4a4f56,#363a40);border-color:#262a2e;color:#e8eaed;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.big{width:64px;height:44px;border-radius:6px}
+.big svg{width:22px;height:22px}
+/* ===== listening player (inside the exercise sheet): compact, waveform + round play button ===== */
+.ipl{--pc:#1d4ed8;--pb:#c9d3df;--pt:#13223a;--pm:#5d6b7e;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 10px rgba(10,18,30,.08);padding:10px 12px 8px;margin:4px 0 12px;display:block}
+:root[data-theme=dark] .ipl{--pc:#6ea0ff;--pb:#3a4a60;--pt:#fff;--pm:#9fb0c6;background:#1b2635;border-color:#2f3d50;box-shadow:none}
+.ipl .ihd{display:flex;align-items:flex-start;gap:8px}
+.ipl .iin{flex:1;min-width:0}
+.ipl .iin b{display:block;font-size:17px;line-height:1.2;color:var(--pt);letter-spacing:.1px}
+.ipl .iin>span{display:block;font-size:13px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.ipl .iwave{position:relative;height:34px;margin:8px 0 2px;--p:0%}
+.ipl .iwv{position:absolute;inset:0;background:linear-gradient(90deg,var(--pc) var(--p),var(--pb) var(--p));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.ipl .iwave .irng{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer;touch-action:none}
+.ipl .iwd{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 3px var(--card);left:var(--p);pointer-events:none}
+.ipl .itm{display:flex;justify-content:space-between;font-size:12px;color:var(--pm);font-variant-numeric:tabular-nums}
+.ipl .ictl{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.ipl .ictl button{border:none;background:none;color:var(--pt);cursor:pointer;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;padding:0;position:relative}
+.ipl .ictl button:active{background:rgba(29,78,216,.12)}
+.ipl .ictl button svg{width:26px;height:26px}
+.ipl .ictl .ipp{width:46px;height:46px;background:var(--pc);color:#fff;box-shadow:0 3px 8px rgba(29,78,216,.35)}
+:root[data-theme=dark] .ipl .ictl .ipp{color:#0b1018}
+.ipl .ictl .ipp svg{width:22px;height:22px}
+.ipl .ictl .ipp:active{filter:brightness(.92)}
+.ipl .ictl .isk{font-size:9px;font-weight:800;position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;pointer-events:none}
+.ipl .ictl .ilp.on{color:var(--pc);background:rgba(29,78,216,.14)}
+.ipl .ictl .ispd,.ipl .ictl .icc{width:auto;height:30px;border-radius:999px;background:rgba(93,107,126,.13);font-weight:700;font-size:13px;padding:0 11px;color:var(--pt)}
+.ipl .ictl .icc{padding:0 8px;font-size:12px;border:1.6px solid var(--pt);border-radius:6px;height:24px;background:none}
+.ipl .ictl .icc.on{background:var(--pc);border-color:var(--pc);color:#fff}
+.ipl .iscr{display:none;margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:rgba(93,107,126,.1);font-size:13.5px;line-height:1.5;white-space:pre-wrap;color:var(--pt);max-height:30vh;overflow:auto}
+.ipl .iscr.on{display:block}
+.ipl.playing{border-color:var(--pc)}
 .ctrls{gap:8px}.ctrls .c{width:56px;height:44px;border-radius:6px;font:700 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif}
 .ctrls .c svg{width:20px;height:20px}
 .art{border-radius:8px;background:linear-gradient(#3b4047,#25282d)}
@@ -2143,13 +2132,29 @@ function goEx(d, k){
   if ($('v-unit').classList.contains('on') && V.k === k && n.pi >= 0 && !visible().includes(n.pi)) showPage(n.pi);   // the book follows
 }
 /* listening sheet: opens over the page (never leaves the book) */
+function waveMask(id){   // a fixed pseudo-waveform per track, drawn as a mask so the played part can be coloured
+  let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const n = 64, rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296; let r = '';
+  for (let i = 0; i < n; i++){ const e = Math.sin(Math.PI * (i + .5) / n) * .35 + .55, v = Math.max(.14, Math.min(1, e * (.4 + rnd() * .75))), hh = v * 34;
+    r += `<rect x="${(i * 100 / n + .25).toFixed(2)}" y="${((34 - hh) / 2).toFixed(1)}" width="${(100 / n * .52).toFixed(2)}" height="${hh.toFixed(1)}" rx=".5"/>`; }
+  return "url('data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34" preserveAspectRatio="none">${r}</svg>`).replace(/'/g, '%27') + "')";
+}
 function playerHTML(t){
-  const i = flat.indexOf(t);
-  const RW = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 6v12L2 12zM22 6v12l-9-6z"/></svg>', FF = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 6v12l9-6zM2 6v12l9-6z"/></svg>';
-  return `<div class="ipl" data-ipl="${i}"><button class="ipp" data-iplay="${i}" aria-label="Play or pause">${ICON_PLAY}</button>
-      <div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}</span></div>
-      <div class="iseek"><span class="icur">0:00</span><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"><span class="idur">0:00</span></div>
-      <div class="iskip"><button data-iskip="-10" aria-label="Back 10 seconds">${RW}10</button><button data-iskip="-5" aria-label="Back 5 seconds">${RW}5</button><button data-iskip="5" aria-label="Forward 5 seconds">5${FF}</button><button data-iskip="10" aria-label="Forward 10 seconds">10${FF}</button></div></div>`;
+  const i = flat.indexOf(t), wm = waveMask(t.id);
+  const B = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M${d < 0 ? '4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5' : '20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5'}"/></svg><span class="isk">10</span>`;
+  return `<div class="ipl" data-ipl="${i}">
+      <div class="ihd"><div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}<i class="isub"></i></span></div></div>
+      <div class="iwave"><div class="iwv" style="-webkit-mask-image:${wm};mask-image:${wm}"></div><i class="iwd"></i><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"></div>
+      <div class="itm"><span class="icur">0:00</span><span class="idur">0:00</span></div>
+      <div class="ictl">
+        <button class="ilp" data-iloop="1" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
+        <button data-iskip="-10" aria-label="Back 10 seconds">${B(-1)}</button>
+        <button class="ipp" data-iplay="${i}" aria-label="Play or pause">${ICON_PLAY}</button>
+        <button data-iskip="10" aria-label="Forward 10 seconds">${B(1)}</button>
+        <button class="ispd" data-ispeed="1" aria-label="Speed">${rate}×</button>
+        <button class="icc" data-icc="1" aria-label="Show the script">CC</button>
+      </div>
+      <div class="iscr">${esc(t.script || 'Script coming soon.')}</div></div>`;
 }
 function openListen(id, exId){
   if (exId && BOOK.units[V.k] && BOOK.units[V.k].exercises[exId]) { openEx(exId); return; }
@@ -2165,8 +2170,10 @@ function syncInline(){
     el.querySelector('.ipp').innerHTML = on ? ICON_PAUSE : ICON_PLAY; el.classList.toggle('playing', on);
     const mine = i === current && audio.duration, r = el.querySelector('.irng');
     if (!iDrag) r.value = mine ? audio.currentTime / audio.duration * 1000 : 0;
-    el.querySelector('.icur').textContent = mine ? fmt(audio.currentTime) : '0:00';
-    el.querySelector('.idur').textContent = mine ? fmt(audio.duration) : '0:00';
+    el.querySelector('.iwave').style.setProperty('--p', (r.value / 10) + '%');
+    el.querySelector('.icur').textContent = mine ? fmt(audio.currentTime) : '0:00'; el.querySelector('.isub').textContent = mine ? ' \u2022 ' + fmt(audio.duration) : '';
+    el.querySelector('.idur').textContent = mine ? '-' + fmt(Math.max(0, audio.duration - audio.currentTime)) + ' / ' + fmt(audio.duration) : '0:00';
+    el.querySelector('.ispd').textContent = rate + '×'; el.querySelector('.ilp').classList.toggle('on', audio.loop);
   });
 }
 function bindViewer(){
@@ -2302,10 +2309,16 @@ document.addEventListener('input', e => {
   iDrag = true;
   const go = () => { if (audio.duration) audio.currentTime = r.value / 1000 * audio.duration; };
   audio.duration ? go() : audio.addEventListener('loadedmetadata', go, { once: true });
-  el.querySelector('.icur').textContent = fmt(r.value / 1000 * (audio.duration || 0));
+  el.querySelector('.icur').textContent = fmt(r.value / 1000 * (audio.duration || 0)); el.querySelector('.iwave').style.setProperty('--p', (r.value / 10) + '%');
 });
 document.addEventListener('change', e => { if (e.target.closest('.irng')){ iDrag = false; syncInline(); } });
 document.addEventListener('click', e => {
+  const spd = e.target.closest('[data-ispeed]');
+  if (spd){ const R = [0.75, 1, 1.25, 1.5]; rate = R[(R.indexOf(rate) + 1) % R.length]; audio.playbackRate = rate;
+    document.querySelectorAll('#speeds [data-r]').forEach(x => x.classList.toggle('on', +x.dataset.r === rate)); syncInline(); return; }
+  if (e.target.closest('[data-iloop]')){ audio.loop = !audio.loop; $('loop').classList.toggle('on', audio.loop); syncInline(); return; }
+  const cc = e.target.closest('[data-icc]');
+  if (cc){ const on = cc.classList.toggle('on'); cc.closest('.ipl').querySelector('.iscr').classList.toggle('on', on); return; }
   const sk = e.target.closest('[data-iskip]');
   if (sk){ const i = +sk.closest('.ipl').dataset.ipl, t = flat[i];
     if (!t || !t.src){ toast('Audio coming soon'); return; }
@@ -2412,15 +2425,19 @@ function bell(f, t0, d, vol = .07){
 }
 /* marimba note: warm wooden tone (fundamental + 4th and 10th partials that die quickly) */
 function marimba(f, t, pan = 0, vol = .1){ tone(f, t, .5, 'sine', vol, pan); tone(f * 4, t, .08, 'sine', vol * .25, pan); tone(f * 10, t, .025, 'sine', vol * .07, pan); }
+function sfxCtx(){   // one audio context for every sound; wakes it up if the phone put it to sleep (call, lock screen, other app)
+  if (!actx || actx.state === 'closed'){ actx = new (window.AudioContext || window.webkitAudioContext)(); bus = null; }
+  return actx.state === 'running' ? Promise.resolve() : Promise.resolve(actx.resume()).catch(() => {});
+}
 function sfx(kind){
   if (!SFX) return;
-  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume();
+  try { sfxCtx().then(() => { try {
     if (kind === 'ok'){ marimba(392, 0, -.2); marimba(523, .1, .2); }                              // marimba: G4 → C5
     else if (kind === 'bad'){ tone(196, 0, .22, 'triangle', .16); tone(165, .12, .28, 'triangle', .14); }
-    else if (kind === 'mixed'){ marimba(392, 0, -.2, .08); marimba(523, .1, .2, .08); }
+    else if (kind === 'mixed'){ marimba(330, 0, -.2, .09); marimba(392, .12, .2, .09); tone(247, .3, .2, 'triangle', .05); }   // some right, some wrong: softer and lower than "ok"
     else if (kind === 'win'){ [392, 523, 659, 784].forEach((f, i) => marimba(f, i * .1, -.3 + i * .2)); }
     else if (kind === 'fire'){ [523, 659, 784, 1047].forEach((f, i) => bell(f, i * .11, .9, .06)); marimba(1319, .5, 0, .08); }
-  } catch {}
+  } catch {} }); } catch {}
 }
 function liveScore(box, good, n){
   if (!n) return;
@@ -3439,47 +3456,8 @@ function swipeClose(panel, close){
   box.addEventListener('touchend', end); box.addEventListener('touchcancel', end);
 }
 swipeClose($('setSheet').querySelector('.setin'), () => $('setSheet').classList.remove('on'));
-/* exercise / player window: drag it by the bar at the top (finger or mouse) and leave it wherever you like,
-   so the page underneath stays visible. Double-tap the bar to put it back in the centre. */
-(function(){
-  const sh = $('exSheet'), box = sh.querySelector('.exin'); if (!box) return;
-  if (!box.querySelector(':scope > .grab')) box.insertAdjacentHTML('afterbegin', '<div class="grab"></div>');
-  const grab = box.querySelector(':scope > .grab'); grab.title = 'Drag to move · double-tap to centre';
-  const KEY = 'exPos';
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
-  const save = v => { try { v ? localStorage.setItem(KEY, JSON.stringify(v)) : localStorage.removeItem(KEY); } catch (e) {} };
-  const clamp = (l, t) => { const w = box.offsetWidth, vw = innerWidth, vh = innerHeight, keep = 90;
-    return [Math.min(Math.max(l, keep - w), vw - keep), Math.min(Math.max(t, 0), vh - 56)]; };
-  const place = (l, t) => { [l, t] = clamp(l, t); box.style.left = l + 'px'; box.style.top = t + 'px'; return [l, t]; };
-  const float = (l, t, w) => { box.style.width = Math.min(w, innerWidth) + 'px'; sh.classList.add('float'); return place(l, t); };
-  const unfloat = () => { sh.classList.remove('float'); box.style.left = box.style.top = box.style.width = ''; };
-  const restore = () => { const p = load(); if (!p) { unfloat(); return; }
-    const w = Math.min(p.w || 640, innerWidth); float(p.l * innerWidth, p.t * innerHeight, w); };
-  let d = null, lastTap = 0;
-  grab.addEventListener('pointerdown', e => {
-    if (e.button > 0) return; e.preventDefault(); e.stopPropagation();
-    const r = box.getBoundingClientRect();
-    d = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top, w: r.width, go: false };
-    try { grab.setPointerCapture(e.pointerId); } catch (_) {}
-  });
-  grab.addEventListener('pointermove', e => {
-    if (!d || e.pointerId !== d.id) return;
-    if (!d.go){ if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 5) return;
-      d.go = true; box.classList.add('dragging');
-      if (!sh.classList.contains('float')) float(e.clientX - d.ox, e.clientY - d.oy, d.w); }
-    place(e.clientX - d.ox, e.clientY - d.oy); e.preventDefault();
-  });
-  const end = e => {
-    if (!d || (e && e.pointerId !== d.id)) return; const moved = d.go; d = null; box.classList.remove('dragging');
-    if (moved){ const r = box.getBoundingClientRect(); save({ l: r.left / innerWidth, t: r.top / innerHeight, w: r.width }); return; }
-    const now = Date.now(); if (now - lastTap < 350){ save(null); unfloat(); lastTap = 0; } else lastTap = now;
-  };
-  grab.addEventListener('pointerup', end); grab.addEventListener('pointercancel', end);
-  grab.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
-  let wasOn = false;
-  new MutationObserver(() => { const on = sh.classList.contains('on'); if (on && !wasOn) restore(); wasOn = on; }).observe(sh, { attributes: true, attributeFilter: ['class'] });
-  addEventListener('resize', () => { if (sh.classList.contains('float')){ box.style.width = Math.min(box.offsetWidth, innerWidth) + 'px'; place(box.offsetLeft, box.offsetTop); } });
-})();
+swipeClose($('exSheet').querySelector('.exin'), () => $('exSheet').classList.remove('on'));
+try { localStorage.removeItem('exPos'); } catch (e) {}   // old saved window position
 swipeClose($('repIn'), () => $('rep').classList.remove('on'));
 (() => { const sh = $('sheet'), hd = sh && sh.querySelector('header'); if (!hd) return;   // now playing: drag the header down
   let st = null;
