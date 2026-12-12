@@ -1118,6 +1118,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  radial-gradient(80% 40% at 95% 100%,rgba(30,44,68,.55),transparent 75%),
  linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
 :root:not([data-theme=dark]){--bg:#eef1f5;--muted:#333f54}
+.puh small{color:var(--muted)}
+.pblock{border:1px solid rgba(255,255,255,.55)}:root[data-theme=dark] .pblock{border-color:rgba(255,255,255,.10)}
+.wdb button.ghost{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
 /* Vocabulary cards: one sober palette (ink + one blue accent) */
 .pstats.p4{grid-template-columns:repeat(4,1fr);gap:8px}
 .pstats .rv{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.pstats .rv:active{transform:scale(.97)}
@@ -1682,7 +1685,7 @@ function renderProgress(){
       <div class="week" aria-label="This week">${week}</div></div>
     <div class="pstats"><div><b>${done}<small> / ${total}</small></b><span>exercises done</span></div>
       <div><b>${avg == null ? '–' : avg + '<small>%</small>'}</b><span>${W ? `right answers<em class="psub">${W.g} of ${W.n}</em>` : 'right answers'}</span></div>
-      <a href="#words"><b>${ws.studied}<small> / ${ws.total}</small></b><span>words studied · ${ws.learned} learned</span></a></div>
+      <a href="#words"><b>${ws.studied}<small> / ${ws.total}</small></b><span>words studied<em class="psub">${ws.learned} learned</em></span></a></div>
     <div class="pblock${bd ? ' done' : ''}"><div class="pbh"><span class="pbi">${IC_AWARD}</span><span><small>Block 1 · Units 1–3</small><b>${bd ? 'Completed!' : bp + '% complete'}</b></span></div>
       <span class="pbar"><i style="width:${bp}%"></i></span>
       ${bd ? certHTML() : `<p>Finish every exercise in Units 1, 2 and 3 to get your certificate.</p>
