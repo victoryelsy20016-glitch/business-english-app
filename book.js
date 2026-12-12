@@ -705,63 +705,110 @@ const BOOK = {
     },
     "u1L22": {
      "title": "18 · Leo, Hana and Tom",
-     "note": "Listen again and choose the correct answer.",
-     "type": "quiz",
+     "note": "Listen again and complete the table.",
+     "type": "gap",
      "audio": "1.4b",
      "items": [
       {
-       "q": "Leo's job:",
-       "options": [
+       "q": "Leo · Job → ___",
+       "answer": [
         "marketing manager",
-        "talent consultant",
-        "finance analyst"
-       ],
-       "answer": 0
+        "a marketing manager",
+        "marketing"
+       ]
       },
       {
-       "q": "Leo's company makes …",
-       "options": [
-        "software",
+       "q": "Leo · Industry → ___",
+       "answer": [
+        "food-tech",
+        "food tech",
+        "food-tech start-up",
+        "a food-tech start-up",
+        "food tech start-up",
         "plant-based snacks",
-        "ships"
-       ],
-       "answer": 1
+        "snacks",
+        "food",
+        "food industry"
+       ]
       },
       {
-       "q": "Hana helps tech companies in Seoul to …",
-       "options": [
-        "sell abroad",
-        "recruit people from abroad",
-        "open new offices"
-       ],
-       "answer": 1
+       "q": "Leo · One extra detail → ___",
+       "answer": [
+        "launching in Asia",
+        "launching in Asia later this year",
+        "launch in Asia",
+        "planning to launch in Asia",
+        "plans to launch in Asia",
+        "São Paulo",
+        "sao paulo",
+        "lives in São Paulo",
+        "makes plant-based snacks"
+       ]
       },
       {
-       "q": "Tom works in finance for …",
-       "options": [
-        "a bank in London",
-        "a shipping company in Rotterdam",
-        "a start-up in Seoul"
-       ],
-       "answer": 1
+       "q": "Hana · Job → ___",
+       "answer": [
+        "talent consultant",
+        "a talent consultant",
+        "hr",
+        "hr consultant"
+       ]
       },
       {
-       "q": "Before his current job, Tom worked …",
-       "options": [
-        "for a bank in London",
-        "in Asia",
-        "in marketing"
-       ],
-       "answer": 0
+       "q": "Hana · Industry → ___",
+       "answer": [
+        "hr",
+        "human resources",
+        "recruitment",
+        "recruiting",
+        "tech recruitment",
+        "hr / recruitment"
+       ]
       },
       {
-       "q": "For Hana, the hardest part of her job is …",
-       "options": [
-        "the salaries",
+       "q": "Hana · One extra detail → ___",
+       "answer": [
+        "Seoul",
+        "works in Seoul",
+        "helps tech companies",
+        "helps tech companies in Seoul",
+        "recruits people from abroad",
+        "helps companies recruit people from abroad",
         "communication",
-        "travelling"
-       ],
-       "answer": 1
+        "hardest part is communication"
+       ]
+      },
+      {
+       "q": "Tom · Job → ___",
+       "answer": [
+        "finance",
+        "works in finance",
+        "in finance"
+       ]
+      },
+      {
+       "q": "Tom · Industry → ___",
+       "answer": [
+        "shipping",
+        "shipping company",
+        "a shipping company",
+        "a shipping company in Rotterdam"
+       ]
+      },
+      {
+       "q": "Tom · One extra detail → ___",
+       "answer": [
+        "Rotterdam",
+        "four years",
+        "4 years",
+        "about four years",
+        "worked for a bank in London",
+        "a bank in London",
+        "bank in London",
+        "worked for a bank",
+        "fintech",
+        "fintech sessions"
+       ]
       }
      ]
     },
@@ -1650,54 +1697,44 @@ const BOOK = {
     },
     "u2L2a": {
      "title": "2a · Tom's voicemail",
-     "note": "Listen and choose the correct answer.",
-     "type": "quiz",
+     "note": "Listen to Tom's voicemail. Complete the notes.",
+     "type": "gap",
      "audio": "2.1",
      "items": [
       {
-       "q": "Tom is calling about …",
-       "options": [
-        "a problem with an invoice",
+       "q": "About → ___",
+       "answer": [
         "Leo's launch in Asia",
-        "a meeting in Rotterdam"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "His sales team wants to send Leo …",
-       "options": [
-        "a contract",
+        "launch in Asia",
+        "the launch in Asia",
+        "Asia launch",
+        "launch in asia",
+        "Leo's Asia launch",
         "a quote for shipping to Busan",
-        "a list of customers"
-       ],
-       "answer": 1
+        "quote for shipping to Busan",
+        "shipping to Busan",
+        "a quote"
+       ]
       },
       {
-       "q": "Tom needs to know …",
-       "options": [
-        "the price of the snacks",
+       "q": "Tom needs to know → ___",
+       "answer": [
         "how many containers and when",
-        "the address in Busan"
-       ],
-       "answer": 1
+        "how many containers and when you need them",
+        "how many containers and roughly when",
+        "how many containers",
+        "number of containers and when",
+        "containers and when",
+        "how many containers and the date"
+       ]
       },
       {
-       "q": "Leo should answer by …",
-       "options": [
-        "Tuesday",
+       "q": "Deadline → ___",
+       "answer": [
         "Thursday",
-        "Friday"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Tom's number ends in …",
-       "options": [
-        "0147",
-        "0174",
-        "1047"
-       ],
-       "answer": 0
+        "by Thursday",
+        "on Thursday"
+       ]
       }
      ]
     },
@@ -1752,36 +1789,39 @@ const BOOK = {
     },
     "u2L21": {
      "title": "18 · Hana's notes",
-     "note": "Listen again and choose the correct answer.",
-     "type": "quiz",
+     "note": "Listen again and complete Hana's notes.",
+     "type": "gap",
      "audio": "2.4b",
      "items": [
       {
-       "q": "Leo sends job description on …",
-       "options": [
-        "Monday",
+       "q": "Leo sends job description on → ___",
+       "answer": [
         "Wednesday",
-        "Friday"
-       ],
-       "answer": 1
+        "on Wednesday"
+       ]
       },
       {
-       "q": "Office or home?",
-       "options": [
-        "only from home",
+       "q": "Office or home? → ___",
+       "answer": [
         "probably three days in the office",
-        "every day in the office"
-       ],
-       "answer": 1
+        "three days in the office",
+        "3 days in the office",
+        "three days office",
+        "three days at the office",
+        "office three days",
+        "probably three days"
+       ]
       },
       {
-       "q": "Next call:",
-       "options": [
-        "tomorrow",
+       "q": "Next call → ___",
+       "answer": [
+        "next Friday",
         "next Friday, same time",
-        "in two weeks"
-       ],
-       "answer": 1
+        "next Friday same time",
+        "Friday",
+        "Friday, same time",
+        "next friday at the same time"
+       ]
       }
      ]
     },
@@ -2751,63 +2791,81 @@ const BOOK = {
     },
     "u3L2a": {
      "title": "2a · Who does what?",
-     "note": "Listen to the four Verdeo employees and choose the correct answer.",
-     "type": "quiz",
+     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table.",
+     "type": "gap",
      "audio": "3.1",
      "items": [
       {
-       "q": "At the moment, Ana's team is …",
-       "options": [
+       "q": "Ana · Current project → ___",
+       "answer": [
         "testing a new line for protein bars",
-        "moving to a new factory",
-        "hiring new staff"
-       ],
-       "answer": 0
+        "a new line for protein bars",
+        "new line for protein bars",
+        "protein bars",
+        "testing a new protein bar line",
+        "testing a new line"
+       ]
       },
       {
-       "q": "Rafael usually …",
-       "options": [
-        "organises deliveries",
+       "q": "Rafael · Usual responsibilities → ___",
+       "answer": [
         "prepares invoices and checks the figures",
-        "interviews candidates"
-       ],
-       "answer": 1
+        "prepares invoices, pays suppliers and checks the figures",
+        "prepares invoices, pays suppliers and checks the monthly figures",
+        "prepares invoices",
+        "invoices",
+        "invoices, suppliers and figures",
+        "prepares invoices and pays suppliers"
+       ]
       },
       {
-       "q": "This month Rafael is …",
-       "options": [
-        "on holiday",
+       "q": "Rafael · Current project → ___",
+       "answer": [
         "helping with the budget for the Asia launch",
-        "working in Korea"
-       ],
-       "answer": 1
+        "budget for the Asia launch",
+        "the budget for the Asia launch",
+        "the Asia launch budget",
+        "helping with the budget",
+        "budget for Asia launch",
+        "helping with the Asia launch budget"
+       ]
       },
       {
-       "q": "Helena usually …",
-       "options": [
+       "q": "Helena · Usual responsibilities → ___",
+       "answer": [
         "interviews candidates and organises induction days",
-        "checks the production lines",
-        "pays suppliers"
-       ],
-       "answer": 0
+        "interviews candidates and organizes induction days",
+        "recruitment and training",
+        "interviewing candidates",
+        "interviews candidates",
+        "organises induction days",
+        "recruitment",
+        "interviews candidates and organises induction days for new staff"
+       ]
       },
       {
-       "q": "Right now Helena is …",
-       "options": [
-        "hiring twenty people for the second factory",
-        "training managers",
-        "writing job descriptions"
-       ],
-       "answer": 0
+       "q": "Diego · Usual responsibilities → ___",
+       "answer": [
+        "organises deliveries to supermarkets",
+        "organises deliveries",
+        "deliveries",
+        "deliveries to supermarkets",
+        "organises deliveries to supermarkets all over Brazil",
+        "deals with transport and shipping companies",
+        "organising deliveries"
+       ]
       },
       {
-       "q": "Currently, Diego is …",
-       "options": [
-        "delivering to supermarkets",
+       "q": "Diego · Current project → ___",
+       "answer": [
         "planning the first exports to Korea",
-        "visiting Rotterdam"
-       ],
-       "answer": 1
+        "planning first exports to Korea",
+        "first exports to Korea",
+        "exports to Korea",
+        "planning exports to Korea",
+        "the first exports to Korea",
+        "planning our first exports to Korea"
+       ]
       }
      ]
     },
