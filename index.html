@@ -136,7 +136,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .opt.ok{background:#e3f4e8;border-color:#2e8b57;color:#1d5e3a}
 .opt.bad{background:#fbe5e1;border-color:#c0392b;color:#8a2a1f}
 .gapq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px;font-weight:600}
-.gapq input{width:88px;font-size:16px;padding:6px 8px;border:none;border-bottom:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px 6px 0 0}
+.gapq input{width:88px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-bottom:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px}
 .gapq input.ok{border-color:#2e8b57}.gapq input.bad{border-color:#c0392b}
 .gapq .sol{font-size:13px;color:var(--muted)}
 .check{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}
@@ -1121,7 +1121,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  radial-gradient(60% 24% at 45% 56%,rgba(22,34,58,.90),transparent 75%),
  radial-gradient(80% 22% at 60% 100%,rgba(176,166,184,.85),transparent 75%),
  linear-gradient(180deg,#b2b1b8 0%,#a9a8b1 14%,#575270 34%,#232b42 54%,#423944 74%,#857f92 90%,#a8a0b0 100%)}
-:root:not([data-theme=dark]){--bg:#6d6a80;--muted:#333f54}
+:root:not([data-theme=dark]){--bg:#eef1f5;--muted:#333f54}
 :root:not([data-theme=dark]) .gsec,:root:not([data-theme=dark]) #tracks>.unit-title,:root:not([data-theme=dark]) #v-audio>h1,:root:not([data-theme=dark]) #v-saved>h1,:root:not([data-theme=dark]) #v-audio>.lead,:root:not([data-theme=dark]) #v-saved>.lead,:root:not([data-theme=dark]) #saved>.empty,:root:not([data-theme=dark]) #wordsBody>.back,:root:not([data-theme=dark]) #wordsBody>h1,:root:not([data-theme=dark]) #wordsBody>.lead,:root:not([data-theme=dark]) #wordsBody>.wexp,:root:not([data-theme=dark]) #progBody>.back,:root:not([data-theme=dark]) #progBody>h1,:root:not([data-theme=dark]) #progBody>.lead{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
 :root[data-theme=dark] body::before{background:
  radial-gradient(65% 40% at 10% 6%,color-mix(in srgb,var(--brand2) 70%,transparent),transparent 72%),
