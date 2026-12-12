@@ -6,7 +6,7 @@ YN = ['Yes', 'No']
 TRACKS = [
  {'id': '10.1', 'title': 'Preparing the negotiation', 'src': '', 'script':
   "RAFAEL: OK, Leo. GoMart. What's our bottom line?\n"
-  "LEO: Our cost is about 1,100 won per bar, including shipping. So I'd say 1,300 is the minimum.\n"
+  "LEO: Our cost is about 1,250 won per bar, including shipping. So I'd say 1,300 is the minimum.\n"
   "RAFAEL: Agreed. What do they want?\n"
   "LEO: Ms Han wants a low price, of course. And she'll probably ask for exclusivity in convenience stores.\n"
   "RAFAEL: And our alternative? If there's no deal?\n"
@@ -46,13 +46,13 @@ TRACKS = [
   "MS HAN: Then I think we have a deal, Mr Martins.\n"
   "LEO: Thank you, Ms Han. I'll send you a summary today.\n"
   "RAFAEL: \"Shared the risk\"? Leo, I was ready to walk away.\n"
-  "LEO: I know. That's why I asked her a question first. If I hadn't asked, we'd be on the plane home now."},
+  "LEO: I know. That's why I asked her a question first. Without that question, we'd be on the plane home now."},
 ]
 
 EX = {
- 'u10a1b': gap('1b · The negotiation plan', [('1. Our first offer: ___ won per bar.', ['1,500', '1500', '1.500']), ('2. Our cost: about ___ won per bar.', ['1,100', '1100', '1.100'])], note='Use the plan on page 110.'),
+ 'u10a1b': gap('1b · The negotiation plan', [('1. Our first offer: ___ won per bar.', ['1,500', '1500', '1.500']), ('2. Our cost: about ___ won per bar.', ['1,250', '1250', '1.250', '1,100', '1100', '1.100'])], note='Use the plan on page 110.'),
  'u10L2a': quiz('2a · Preparing the negotiation', [
-   ("What is Verdeo's cost per bar?", ['about 1,100 won', 'about 1,300 won', 'about 1,500 won'], 0),
+   ("What is Verdeo's cost per bar?", ['about 1,250 won', 'about 1,300 won', 'about 1,500 won'], 0),
    ('What will Ms Han probably ask for?', ['free samples', 'exclusivity in convenience stores', 'a lower volume'], 1),
    ("What will Verdeo do if there's no deal?", ['stop selling in Korea', 'stay with Hanbit', 'find another chain'], 1),
    ('Why does Rafael say they are stronger?', ["They don't need the deal.", 'Their price is low.', 'Ms Han likes them.'], 0),
@@ -107,7 +107,7 @@ EX = {
    ('The final price is 1,300 won.', TF, 1), ('Rafael was ready to walk away.', TF, 0), ('Leo asked a question before making a new offer.', TF, 0)], audio='10.4'),
  'u10a22': gap('19 · What they say', [("If the bars were by the till, sales ___ be much higher.", ['would']), ('1,350 is our ___ offer.', ['final']),
    ("Can I ask what's really ___ for you here?", ['important']), ('So what ___ we shared the risk?', ['if']),
-   ("If the bars don't sell, we'll take ___ the unsold stock.", ['back']), ("If I hadn't asked, we'd ___ on the plane home now.", ['be'])]),
+   ("If the bars don't sell, we'll take ___ the unsold stock.", ['back']), ("Without that question, we'd ___ on the plane home now.", ['be'])]),
  'u10can': cando('In a nutshell · Unit 10', ['prepare a negotiation: my bottom line, interests and alternative.', 'make proposals and counter-offers.', 'use first and second conditionals to bargain.',
    'make concessions and get something back.', 'deal with deadlock politely, with tentative language.', 'close a deal and summarise it in writing.']),
 }
@@ -132,7 +132,7 @@ OVERVIEW = {
 PAGES = {
  '110': {'title': "Opener · Let's make a deal", 'items': [
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a negotiation, two teams, a contract, a handshake. Ask: <i>Who looks more confident? Why?</i></p>"),
-   it('1b', 'Read the plan', 'Individual · 3 min', 3, A('1 1,500 won  2 about 1,100 won  3–4 open answers – students check in 2a') + X('FOCUS', 'Pre-teach <i>bottom line</i> and <i>exclusivity</i>. Ask: <i>Why is our first offer higher than our bottom line?</i>')),
+   it('1b', 'Read the plan', 'Individual · 3 min', 3, A('1 1,500 won  2 about 1,250 won  3–4 open answers – students check in 2a') + X('FOCUS', 'Pre-teach <i>bottom line</i> and <i>exclusivity</i>. Ask: <i>Why is our first offer higher than our bottom line?</i>')),
    it('1c', 'Your experience', 'Pairs · 4 min', 4, "<p>Students talk about a negotiation they had. Collect tips on the board.</p>")]},
  '111': {'title': 'Opener · Before the meeting', 'items': [
    it('2a', 'Listen and complete', 'Individual · 6 min · Audio 10.1', 6, A('bottom line 1,300 won · they want a low price and exclusivity · alternative: stay with Hanbit · offers: faster delivery, marketing budget, longer payment terms')),
@@ -164,7 +164,7 @@ PAGES = {
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict the result: deal, no deal, or a surprise?</p>"),
    it(17, 'Final offer', 'Individual · 4 min · Audio 10.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (1,000 stores), 6 (they reach a deal)')),
    it(18, 'True or false?', 'Individual · 5 min · Audio 10.4', 5, A('1 F – very expensive  2 T  3 F – 1,350  4 T  5 T')),
-   it(19, 'What they say', 'Individual · 4 min', 4, A('1 would  2 final  3 important  4 if  5 back  6 be') + X('GRAMMAR PREVIEW', "<i>If I hadn't asked, we'd be on the plane home now</i> is a mixed conditional – students will meet it in Unit 12.")),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('1 would  2 final  3 important  4 if  5 back  6 be') + X('LANGUAGE NOTE', "<i>Without that question, we'd be on the plane home now</i>: <i>would</i> for an imaginary situation, with no <i>if</i>-clause.")),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Leo asked about the real interest (risk) and found a creative solution; both sides gave something.</p>")]},
  '117': {'title': 'Writing · A deal summary', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Why should you summarise a deal in writing on the same day?</i> (No misunderstandings – especially across cultures.)</p>"),
