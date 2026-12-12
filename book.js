@@ -2099,7 +2099,7 @@ const BOOK = {
      "vec": "fdf9503e"
     },
     {
-     "img": "pages/p033.jpg?v=30f61df9",
+     "img": "pages/p033.jpg?v=96d7e1dd",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -2116,15 +2116,15 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 49.3,
-       "audio": "3.2",
+       "audio": "3.2b",
        "lex": "u3L15"
       }
      ],
-     "hd": "60537596",
-     "vec": "ba8e0b96"
+     "hd": "7823d229",
+     "vec": "8a802026"
     },
     {
-     "img": "pages/p034.jpg?v=0b3fd07a",
+     "img": "pages/p034.jpg?v=655843c3",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2140,7 +2140,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 61.7,
-       "audio": "3.3"
+       "audio": "3.3b"
       },
       {
        "x": 3.6,
@@ -2153,8 +2153,8 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "d71a5f6f",
-     "vec": "959ab8a4"
+     "hd": "9699375e",
+     "vec": "b2cc95b1"
     },
     {
      "img": "pages/p035.jpg?v=6b33f15b",
@@ -2245,13 +2245,25 @@ const BOOK = {
     {
      "id": "3.2",
      "title": "Word stress in job titles",
-     "src": "",
+     "src": "audio/3.2.mp3",
+     "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · reCEPtionist"
+    },
+    {
+     "id": "3.2b",
+     "title": "Word stress in job titles",
+     "src": "audio/3.2b.mp3",
      "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · reCEPtionist"
     },
     {
      "id": "3.3",
      "title": "Connected · Ep. 3: Welcome to Verdeo",
-     "src": "",
+     "src": "audio/3.3.mp3",
+     "script": "LEO: Hana, Tom – welcome to Verdeo! How was the flight?\nHANA: Long! But I'm very happy to be here.\nTOM: Me too. This building is amazing, Leo.\nLEO: Thanks. We moved here two years ago, when the company started growing really fast. Come on, let me show you around. This way, please.\nLEO: So, on your left you can see the marketing area. This is where the magic happens! The team is working on the campaign for Korea at the moment – they're designing the new packaging.\nHANA: How many people work in marketing?\nLEO: Twenty-two. Most of them are under thirty. … OK, through here is the lab. All our new flavours are tested here first – by our own team, before customers see them.\nTOM: Do you get to taste them?\nLEO: [laughs] Every Friday. It's the best part of my job. … And this is the canteen. Lunch is free for everyone – the CEO thinks it's important that people from different departments eat together.\nHANA: That's interesting. Candidates in Seoul always ask about the company culture. Can I take some photos for them?\nLEO: Of course – but not in the lab or in production, I'm afraid. Food safety rules.\nHANA: No problem.\nLEO: Finally, the warehouse. Tom, I'd like you to meet Diego. He's in charge of logistics.\nDIEGO: Hi Tom! Great to meet you in person at last.\nTOM: You too, Diego. I've got lots of questions about the shipment.\nDIEGO: And I've got lots of answers. Coffee first?\nLEO: Good idea. Hana, shall we go and meet Helena from HR? She's waiting for us upstairs.\nHANA: Perfect. Lead the way!"
+    },
+    {
+     "id": "3.3b",
+     "title": "Connected · Ep. 3: Welcome to Verdeo",
+     "src": "audio/3.3b.mp3",
      "script": "LEO: Hana, Tom – welcome to Verdeo! How was the flight?\nHANA: Long! But I'm very happy to be here.\nTOM: Me too. This building is amazing, Leo.\nLEO: Thanks. We moved here two years ago, when the company started growing really fast. Come on, let me show you around. This way, please.\nLEO: So, on your left you can see the marketing area. This is where the magic happens! The team is working on the campaign for Korea at the moment – they're designing the new packaging.\nHANA: How many people work in marketing?\nLEO: Twenty-two. Most of them are under thirty. … OK, through here is the lab. All our new flavours are tested here first – by our own team, before customers see them.\nTOM: Do you get to taste them?\nLEO: [laughs] Every Friday. It's the best part of my job. … And this is the canteen. Lunch is free for everyone – the CEO thinks it's important that people from different departments eat together.\nHANA: That's interesting. Candidates in Seoul always ask about the company culture. Can I take some photos for them?\nLEO: Of course – but not in the lab or in production, I'm afraid. Food safety rules.\nHANA: No problem.\nLEO: Finally, the warehouse. Tom, I'd like you to meet Diego. He's in charge of logistics.\nDIEGO: Hi Tom! Great to meet you in person at last.\nTOM: You too, Diego. I've got lots of questions about the shipment.\nDIEGO: And I've got lots of answers. Coffee first?\nLEO: Good idea. Hana, shall we go and meet Helena from HR? She's waiting for us upstairs.\nHANA: Perfect. Lead the way!"
     },
     {
@@ -2567,7 +2579,7 @@ const BOOK = {
     "u3a21": {
      "title": "18 · True or false?",
      "type": "quiz",
-     "audio": "3.3",
+     "audio": "3.3b",
      "items": [
       {
        "q": "Verdeo moved into this building two years ago.",
@@ -2953,7 +2965,7 @@ const BOOK = {
      "title": "15 · Stress patterns",
      "note": "Choose the correct pattern for each job title.",
      "type": "quiz",
-     "audio": "3.2",
+     "audio": "3.2b",
      "items": [
       {
        "q": "manager",
