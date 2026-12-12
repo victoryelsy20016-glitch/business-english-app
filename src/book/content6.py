@@ -121,7 +121,7 @@ OVERVIEW = {
    ('Grammar', 'First conditional (if, unless, when) · phrasal verbs for travel: check in, set off, pick up, drop off …'),
    ('Functional language', 'Reporting lost luggage; small talk abroad; asking for and giving recommendations'), ('Pronunciation', 'Linking sounds'),
    ('Reading', 'Planning a launch event? Five tips from the professionals'),
-   ('Listening', '6.1 Business travellers · 6.2 Small talk at the trade fair · 6.3 Linking sounds · 6.4 Connected, Episode 6'),
+   ('Listening', '6.1 Business travellers · 6.2 Small talk at the trade fair · 6.3 Linking sounds · 6.4 Connected, Episode 6 · R2 Review 2'),
    ('Writing', 'An invitation to a company event (100–130 words)'), ('Real-world task', 'Plan a launch event for 120 guests and present it'),
    ('CEFR (B1+)', 'Can deal with most common situations when travelling for work; can make small talk with new contacts; can present a simple plan and say what will happen if things change.')],
  'plan': [('Lesson 1', 'Opener (pp. 62–63) · Vocabulary (p. 64) · Grammar (p. 65)'), ('Lesson 2', 'Reading (p. 66) · Functional language and pronunciation (p. 67) · Connected, Episode 6: activities 16–17 (p. 68)'),

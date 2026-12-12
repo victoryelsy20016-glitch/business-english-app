@@ -114,7 +114,7 @@ OVERVIEW = {
    ('Grammar', 'The past passive (was / were + past participle) · reported speech (say / tell + statements)'),
    ('Functional language', 'Describing results; giving a short sales pitch'), ('Pronunciation', 'Numbers and percentages'),
    ('Reading', 'The small campaign that went big'),
-   ('Listening', '9.1 What customers said · 9.2 Reporting results · 9.3 Numbers and percentages · 9.4 Connected, Episode 9'),
+   ('Listening', '9.1 What customers said · 9.2 Reporting results · 9.3 Numbers and percentages · 9.4 Connected, Episode 9 · R3 Review 3'),
    ('Writing', 'A short campaign report (about 150 words)'), ('Real-world task', 'The 60-second pitch'),
    ('CEFR (B1+)', 'Can report simple results and pass on what other people said; can give a short, prepared presentation of a product.')],
  'plan': [('Lesson 1', 'Opener (pp. 96–97) · Vocabulary (p. 98) · Grammar (p. 99)'), ('Lesson 2', 'Reading (p. 100) · Functional language and pronunciation (p. 101) · Connected, Episode 9: activities 16–17 (p. 102)'),

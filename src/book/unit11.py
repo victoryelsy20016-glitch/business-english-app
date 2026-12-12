@@ -138,7 +138,7 @@ def p129():
         'rise <b>by</b> 20% · a rise <b>of</b> 20% · rise <b>to</b> 80k',
         'Interactive exercises for this unit: trends, tenses for results, the presentation blog and Episode 11.',
         ['structure a presentation with a clear beginning, middle and end.', 'use signposting language to guide my audience.', 'describe trends and graphs with verbs, nouns, adjectives and adverbs.',
-         'choose the right tense for results.', 'handle questions, including difficult ones.', 'present effectively online.'])
+         'choose the right tense for results.', 'answer questions politely after a presentation.', 'present effectively online.'])
 
 PAGES = [(120, p120, 'Opener'), (121, p121, 'Opener'), (122, p122, 'Vocabulary'), (123, p123, 'Grammar'), (124, p124, 'Reading'),
          (125, p125, 'Functional language & pronunciation'), (126, p127, 'Connected · Ep. 11'), (127, p126, 'Writing'), (128, p128, 'Real-world task'), (129, p129, 'In a nutshell')]

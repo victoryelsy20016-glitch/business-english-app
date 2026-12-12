@@ -181,7 +181,7 @@ const BOOK = {
      "vec": "56e50215"
     },
     {
-     "img": "pages/p017.jpg?v=a5129d02",
+     "img": "pages/p017.jpg?v=9af296fe",
      "label": "p. 17 · In a nutshell",
      "hotspots": [
       {
@@ -190,8 +190,8 @@ const BOOK = {
        "ex": "u1can"
       }
      ],
-     "hd": "65fa1cc1",
-     "vec": "d1d4722c"
+     "hd": "7d68f5f8",
+     "vec": "a9e30d6f"
     }
    ],
    "tracks": [
@@ -1032,7 +1032,7 @@ const BOOK = {
        "q": "I can ask follow-up questions that show interest."
       },
       {
-       "q": "I can adapt my language to formal and semi-formal situations."
+       "q": "I can choose polite language for formal and informal situations."
       },
       {
        "q": "I can write a short professional profile."
@@ -1705,15 +1705,6 @@ const BOOK = {
      "type": "quiz",
      "audio": "2.4",
      "items": [
-      {
-       "q": "Job:",
-       "options": [
-        "sales assistant",
-        "marketing assistant",
-        "HR consultant"
-       ],
-       "answer": 1
-      },
       {
        "q": "Leo sends the job description on …",
        "options": [
@@ -6515,7 +6506,7 @@ const BOOK = {
      "vec": "21fd63e8"
     },
     {
-     "img": "pages/p081.jpg?v=421b29a6",
+     "img": "pages/p081.jpg?v=4626ef47",
      "label": "p. 81 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -6540,8 +6531,8 @@ const BOOK = {
        "audio": "7.3"
       }
      ],
-     "hd": "015d030f",
-     "vec": "a742e230"
+     "hd": "692e2dba",
+     "vec": "433d1cb4"
     },
     {
      "img": "pages/p082.jpg?v=e1b87efc",
@@ -6626,7 +6617,7 @@ const BOOK = {
      "id": "7.3",
      "title": "Sounding sympathetic",
      "src": "",
-     "script": "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\nEach sentence twice: first flat and bored, then warm and sympathetic, with a fall at the end."
+     "script": "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end."
     },
     {
      "id": "7.4",
@@ -7091,23 +7082,47 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Which version sounds sympathetic? \"I'm really sorry about that.\"",
+       "q": "1. I'm really sorry about that.",
        "options": [
-        "the first",
-        "the second"
+        "a",
+        "b"
        ],
        "answer": 1
       },
       {
-       "q": "Sympathetic speakers usually …",
+       "q": "2. I do apologise.",
        "options": [
-        "speak fast and flat",
-        "speak a little slower, with a fall at the end"
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3. I completely understand.",
+       "options": [
+        "a",
+        "b"
        ],
        "answer": 1
       },
       {
-       "q": "Which word is stressed? \"That must be VERY frustrating.\"",
+       "q": "4. That must be very frustrating.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5. Let me sort it out for you.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which word is stressed in sentence 4?",
        "options": [
         "must",
         "very",
@@ -7116,7 +7131,7 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "note": "Listen. Which version sounds warm and sympathetic?",
+     "note": "Listen. You hear each sentence twice (a and b). Which version sounds warm and sympathetic?",
      "audio": "7.3"
     },
     "u7a16": {
@@ -9468,7 +9483,7 @@ const BOOK = {
      "vec": "ea329c43"
     },
     {
-     "img": "pages/p115.jpg?v=105e48e7",
+     "img": "pages/p115.jpg?v=f8906c77",
      "label": "p. 115 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -9493,8 +9508,8 @@ const BOOK = {
        "audio": "10.3"
       }
      ],
-     "hd": "9d9ec0c2",
-     "vec": "1afaef25"
+     "hd": "afc47bd3",
+     "vec": "ddb0644d"
     },
     {
      "img": "pages/p116.jpg?v=eebe0269",
@@ -9579,7 +9594,7 @@ const BOOK = {
      "id": "10.3",
      "title": "Tentative intonation",
      "src": "",
-     "script": "1 We were hoping for something a little lower. 2 That might be a bit difficult for us. 3 Would you consider a longer contract? 4 I'm not sure we could agree to that. 5 Perhaps we could meet in the middle?\nEach sentence is said twice: first flat and direct, then soft and tentative, with a rising-falling voice."
+     "script": "1 We were hoping for something a little lower. 2 That might be a bit difficult for us. 3 Would you consider a longer contract? 4 I'm not sure we could agree to that. 5 Perhaps we could meet in the middle?\nYou hear each sentence twice (a and b). One version is flat and direct; the other is soft and tentative, with a rising-falling voice."
     },
     {
      "id": "10.4",
@@ -9606,10 +9621,21 @@ const BOOK = {
        "answer": [
         "1,250",
         "1250",
-        "1.250",
-        "1,100",
-        "1100",
-        "1.100"
+        "1.250"
+       ]
+      },
+      {
+       "q": "The plan is for a contract with ___.",
+       "answer": [
+        "GoMart",
+        "Go Mart"
+       ]
+      },
+      {
+       "q": "How many points of the plan are still open (?)? ___",
+       "answer": [
+        "4",
+        "four"
        ]
       }
      ],
@@ -10024,31 +10050,47 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Which version sounds polite and tentative?",
+       "q": "1. We were hoping for something a little lower.",
        "options": [
-        "the first",
-        "the second"
+        "a",
+        "b"
        ],
        "answer": 1
       },
       {
-       "q": "Tentative language uses words like …",
+       "q": "2. That might be a bit difficult for us.",
        "options": [
-        "must, never",
-        "a little, might, perhaps"
+        "a",
+        "b"
        ],
        "answer": 1
       },
       {
-       "q": "\"We were hoping for …\" is …",
+       "q": "3. Would you consider a longer contract?",
        "options": [
-        "more polite than \"We want …\"",
-        "less polite than \"We want …\""
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "4. I'm not sure we could agree to that.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "5. Perhaps we could meet in the middle?",
+       "options": [
+        "a",
+        "b"
        ],
        "answer": 0
       }
      ],
-     "note": "Listen. Which version sounds polite?",
+     "note": "Listen. You hear each sentence twice (a and b). Which version sounds polite and tentative?",
      "audio": "10.3"
     },
     "u10a16": {
@@ -10459,7 +10501,7 @@ const BOOK = {
      "vec": "821b5839"
     },
     {
-     "img": "pages/p129.jpg?v=d76d4045",
+     "img": "pages/p129.jpg?v=33160fe2",
      "label": "p. 129 · In a nutshell",
      "hotspots": [
       {
@@ -10468,8 +10510,8 @@ const BOOK = {
        "ex": "u11can"
       }
      ],
-     "hd": "2a9cbec6",
-     "vec": "3f6f48c7"
+     "hd": "5109bcdd",
+     "vec": "2a922b40"
     }
    ],
    "tracks": [
@@ -11176,7 +11218,7 @@ const BOOK = {
        "q": "I can choose the right tense for results."
       },
       {
-       "q": "I can handle questions, including difficult ones."
+       "q": "I can answer questions politely after a presentation."
       },
       {
        "q": "I can present effectively online."
@@ -11280,7 +11322,7 @@ const BOOK = {
      "vec": "a919e369"
     },
     {
-     "img": "pages/p135.jpg?v=82caa0a2",
+     "img": "pages/p135.jpg?v=41baae56",
      "label": "p. 135 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -11301,12 +11343,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 64.5,
+       "y": 66,
        "audio": "12.3"
       }
      ],
-     "hd": "88b377c8",
-     "vec": "abbee9eb"
+     "hd": "5527edf8",
+     "vec": "a527f43a"
     },
     {
      "img": "pages/p136.jpg?v=3bca44ee",
@@ -11437,7 +11479,7 @@ const BOOK = {
      "id": "12.3",
      "title": "Sounding confident",
      "src": "",
-     "script": "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\nEach sentence is said twice: first unsure, with rising intonation, then confident, with a clear fall at the end."
+     "script": "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\nYou hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end."
     },
     {
      "id": "12.4",
@@ -11900,23 +11942,47 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Which version sounds confident?",
+       "q": "1. I'm very interested in this position.",
        "options": [
-        "the first",
-        "the second"
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2. I've been leading a team of twelve people.",
+       "options": [
+        "a",
+        "b"
        ],
        "answer": 1
       },
       {
-       "q": "Confident speakers end sentences with …",
+       "q": "3. My greatest strength is solving problems.",
        "options": [
-        "a rise",
-        "a clear fall"
+        "a",
+        "b"
        ],
        "answer": 1
       },
       {
-       "q": "Which word is stressed? \"My GREATEST strength is solving problems.\"",
+       "q": "4. I'm ready to take on a new challenge.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "5. I'd be happy to relocate.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which word is stressed in sentence 3?",
        "options": [
         "my",
         "greatest",
@@ -11925,7 +11991,7 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "note": "Listen. Which version sounds confident?",
+     "note": "Listen. You hear each sentence twice (a and b). Which version sounds confident?",
      "audio": "12.3"
     },
     "u12a16": {
@@ -12442,10 +12508,10 @@ const BOOK = {
      "vec": "9df8badd"
     },
     {
-     "img": "pages/p162.jpg?v=c534570e",
+     "img": "pages/p162.jpg?v=d53fdb0e",
      "label": "p. 162 · Audioscripts",
-     "hd": "5c633f68",
-     "vec": "e5ca4944"
+     "hd": "e798fe25",
+     "vec": "ae4a9119"
     },
     {
      "img": "pages/p163.jpg?v=de1fcfd4",
@@ -12460,10 +12526,10 @@ const BOOK = {
      "vec": "f97ec012"
     },
     {
-     "img": "pages/p165.jpg?v=7b4b901f",
+     "img": "pages/p165.jpg?v=dad14bad",
      "label": "p. 165 · Audioscripts",
-     "hd": "a93cf206",
-     "vec": "442b991e"
+     "hd": "4c270539",
+     "vec": "9437083a"
     },
     {
      "img": "pages/p166.jpg?v=607745fd",
@@ -12472,10 +12538,10 @@ const BOOK = {
      "vec": "0932de01"
     },
     {
-     "img": "pages/p167.jpg?v=90357149",
+     "img": "pages/p167.jpg?v=2aa97dd2",
      "label": "p. 167 · Audioscripts",
-     "hd": "c783e7cb",
-     "vec": "7ce3aab3"
+     "hd": "db710f8b",
+     "vec": "da0bea85"
     }
    ],
    "tracks": [],

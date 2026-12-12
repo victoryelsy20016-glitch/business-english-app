@@ -211,7 +211,7 @@ def p17():
         '<i>for</i> + period (for six years) · <i>since</i> + point in time (since 2019)',
         'Interactive exercises for this unit: vocabulary, grammar, listening and functional language.',
         ['introduce myself and my job clearly in a professional setting.', 'describe my professional experience using the correct tenses.', 'start, maintain and politely end a conversation with someone new.',
-         'ask follow-up questions that show interest.', 'adapt my language to formal and semi-formal situations.', 'write a short professional profile.'])
+         'ask follow-up questions that show interest.', 'choose polite language for formal and informal situations.', 'write a short professional profile.'])
     return h
 
 PAGES = [(8, p8, 'Opener'), (9, p9, 'Opener'), (10, p10, 'Vocabulary'), (11, p11, 'Grammar'), (12, p12, 'Reading'), (13, p13, 'Conversations & pronunciation'),

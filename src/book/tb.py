@@ -49,8 +49,8 @@ def overview_html(u, title, ov):
     wt, wb = ov['warmer']
     return (f'<div class="kicker">Unit {u} · Overview</div><h2 class="title">{html.escape(title)}</h2>\n<p class="lead">{ov["lead"]}</p>\n'
             f'<table class="t ovt"><colgroup></colgroup><thead><tr><th>Unit at a glance</th><th></th></tr></thead><tbody>{glance}</tbody></table>\n'
-            f'<div class="cols">\n<div class="col">\n<div class="kicker" style="color:#2a6fd6">Suggested lesson plan · about 4.5 hours</div>\n'
-            f'<table class="t plan"><colgroup><col style="width:17%"/><col style="width:63%"/><col style="width:20%"/></colgroup><thead><tr><th></th><th>Content</th><th>Time</th></tr></thead><tbody>{plan}</tbody></table>\n'
+            f'<div class="cols">\n<div class="col">\n<div class="kicker" style="color:#2a6fd6">Suggested lesson plan · 3 × 90 min</div>\n'
+            f'<table class="t plan"><colgroup><col style="width:17%"/><col style="width:63%"/><col style="width:20%"/></colgroup><thead><tr><th></th><th>Content</th><th>Time</th></tr></thead><tbody>{plan}</tbody></table>\n<p class="plannote" style="font-size:.82em;color:#5d6b7e;margin:.5em 0">Times in the notes are working time only (about 2.5 hours per unit). The plan leaves room for lead-ins, the audio, feedback and checking.</p>\n'
             f'<div class="box st"><div class="bh">Shorter course?</div><p>{ov["short"]}</p></div>\n</div>\n<div class="col">\n'
             f'<div class="box tip"><div class="bh">Before you start</div><ul style="margin:0;padding-left:4mm">{before}</ul></div>\n'
             f'<div class="box ul"><div class="bh">{wt}</div>{wb}</div>\n</div>\n</div>')
@@ -62,7 +62,7 @@ def overview_page(u, title, ov, tnum):
     wt, wb = ov['warmer']
     body = (f'<div class="ov"><div class="kick">Unit {u} · Overview</div><h1>{html.escape(title)}</h1><div class="lead">{ov["lead"]}</div>'
             f'<table class="t"><tr><th colspan="2">Unit at a glance</th></tr>{glance}</table><div style="height:4mm"></div>'
-            f'<div class="cols"><div class="col"><div class="kick" style="color:#2a6fd6;margin-bottom:1.6mm">Suggested lesson plan · about 4.5 hours</div>{plan}<div style="height:3mm"></div>'
+            f'<div class="cols"><div class="col"><div class="kick" style="color:#2a6fd6;margin-bottom:1.6mm">Suggested lesson plan · 3 × 90 min</div>{plan}<p style="font-size:8.2px;color:#5d6b7e;margin:1.2mm 0 0">Times in the notes are working time only (about 2.5 hours per unit). The plan leaves room for lead-ins, the audio, feedback and checking.</p><div style="height:2.4mm"></div>'
             f'{box("str", "Shorter course?", "<p>" + ov["short"] + "</p>")}</div>'
             f'<div class="col">{box("tip", "Before you start", before)}{box("ul", wt, wb)}</div></div></div>')
     return tpage(tnum, u, 'odd', body)
