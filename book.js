@@ -1326,39 +1326,87 @@ const BOOK = {
       {
        "q": "1. Where is the meeting room? → ___",
        "answer": [
-        "could you tell me where the meeting room is"
+        "could you tell me where the meeting room is",
+        "can you tell me where the meeting room is",
+        "do you know where the meeting room is",
+        "would you mind telling me where the meeting room is",
+        "i was wondering where the meeting room is",
+        "i'd like to know where the meeting room is",
+        "i would like to know where the meeting room is"
        ]
       },
       {
        "q": "2. Has Tom sent the quote? → ___",
        "answer": [
         "do you know if tom has sent the quote",
-        "do you know whether tom has sent the quote"
+        "could you tell me if tom has sent the quote",
+        "could you tell me whether tom has sent the quote",
+        "can you tell me if tom has sent the quote",
+        "can you tell me whether tom has sent the quote",
+        "do you know whether tom has sent the quote",
+        "would you mind telling me if tom has sent the quote",
+        "would you mind telling me whether tom has sent the quote",
+        "i was wondering if tom has sent the quote",
+        "i was wondering whether tom has sent the quote",
+        "i'd like to know if tom has sent the quote",
+        "i'd like to know whether tom has sent the quote",
+        "i would like to know if tom has sent the quote",
+        "i would like to know whether tom has sent the quote"
        ]
       },
       {
        "q": "3. When does the delivery arrive? → ___",
        "answer": [
-        "do you know when the delivery arrives"
+        "do you know when the delivery arrives",
+        "could you tell me when the delivery arrives",
+        "can you tell me when the delivery arrives",
+        "would you mind telling me when the delivery arrives",
+        "i was wondering when the delivery arrives",
+        "i'd like to know when the delivery arrives",
+        "i would like to know when the delivery arrives"
        ]
       },
       {
        "q": "4. Call me back. → ___",
        "answer": [
         "could you call me back",
-        "could you call me back please"
+        "would you mind calling me back",
+        "can you call me back",
+        "would you call me back",
+        "i was wondering if you could call me back",
+        "could you call me back please",
+        "would you mind calling me back please",
+        "can you call me back please",
+        "would you call me back please",
+        "i was wondering if you could call me back please"
        ]
       },
       {
        "q": "5. Check the figures. → ___",
        "answer": [
-        "would you mind checking the figures"
+        "would you mind checking the figures",
+        "could you check the figures",
+        "can you check the figures",
+        "would you check the figures",
+        "i was wondering if you could check the figures",
+        "would you mind checking the figures please",
+        "could you check the figures please",
+        "can you check the figures please",
+        "would you check the figures please",
+        "i was wondering if you could check the figures please"
        ]
       },
       {
        "q": "6. Can you help me? → ___",
        "answer": [
-        "i was wondering if you could help me"
+        "i was wondering if you could help me",
+        "could you help me",
+        "would you mind helping me",
+        "do you think you could help me",
+        "i was wondering if you could help me please",
+        "could you help me please",
+        "would you mind helping me please",
+        "do you think you could help me please"
        ]
       }
      ]
@@ -2593,7 +2641,8 @@ const BOOK = {
       {
        "q": "2. Could you tell me where is the lab? → ___",
        "answer": [
-        "could you tell me where the lab is"
+        "could you tell me where the lab is",
+        "can you tell me where the lab is"
        ]
       },
       {
@@ -2608,26 +2657,33 @@ const BOOK = {
       {
        "q": "4. Would you mind to call me back? → ___",
        "answer": [
-        "would you mind calling me back"
+        "would you mind calling me back",
+        "would you mind calling me back please"
        ]
       },
       {
        "q": "5. The bars are pack by machines. → ___",
        "answer": [
-        "the bars are packed by machines"
+        "the bars are packed by machines",
+        "the bars are packed by machine",
+        "the bars are packed by a machine"
        ]
       },
       {
        "q": "6. We are needing a new assistant. → ___",
        "answer": [
-        "we need a new assistant"
+        "we need a new assistant",
+        "we are looking for a new assistant",
+        "we're looking for a new assistant"
        ]
       },
       {
        "q": "7. Do you know does Tom speak Portuguese? → ___",
        "answer": [
         "do you know if tom speaks portuguese",
-        "do you know whether tom speaks portuguese"
+        "do you know whether tom speaks portuguese",
+        "could you tell me if tom speaks portuguese",
+        "could you tell me whether tom speaks portuguese"
        ]
       },
       {
@@ -2639,7 +2695,8 @@ const BOOK = {
       {
        "q": "9. What do you do at the moment? → What ___ at the moment?",
        "answer": [
-        "are you doing"
+        "are you doing",
+        "are you working on"
        ]
       },
       {
@@ -3613,7 +3670,7 @@ const BOOK = {
        "q": "___ I take the minutes today?",
        "options": [
         "Shall",
-        "Should"
+        "Will"
        ],
        "answer": 0
       },
@@ -3621,7 +3678,7 @@ const BOOK = {
        "q": "I think we ___ try a 15-minute stand-up instead.",
        "options": [
         "could",
-        "might"
+        "can to"
        ],
        "answer": 0
       }
