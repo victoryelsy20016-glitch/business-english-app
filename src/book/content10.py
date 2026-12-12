@@ -25,7 +25,7 @@ TRACKS = [
   "RAFAEL: Exclusivity is a big step. We'd need to discuss it with our CEO."},
  {'id': '10.3', 'title': 'Tentative intonation', 'src': '', 'script':
   "1 We were hoping for something a little lower. 2 That might be a bit difficult for us. 3 Would you consider a longer contract? 4 I'm not sure we could agree to that. 5 Perhaps we could meet in the middle?\n"
-  "Each sentence is said with a soft, rising-falling voice: polite, not aggressive."},
+  "Each sentence is said twice: first flat and direct, then soft and tentative, with a rising-falling voice."},
  {'id': '10.4', 'title': 'Connected · Ep. 10: Final offer', 'src': '', 'script':
   "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\n"
   "LEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\n"

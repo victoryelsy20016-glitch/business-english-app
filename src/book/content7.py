@@ -35,7 +35,7 @@ TRACKS = [
   "EMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\n"
   "LEO: Who pays for the air freight?\n"
   "EMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\n"
-  "LEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n"
+  "LEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n[Later: Leo phones Yuna]\n"
   "LEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\n"
   "YUNA: I see. And the Korean flavours?\n"
   "LEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. Ji-woo will be there to check every box with you. And of course we'll collect the wrong boxes at no cost to you.\n"
