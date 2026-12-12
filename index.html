@@ -2095,6 +2095,13 @@ function setTool(t){
   toast({pen:'Pen: write on the page', hl:'Highlighter: mark the text', eraser:'Eraser: rub out marks', note:'Tap the page to add a note'}[V.tool] || 'Tools off');
 }
 function markPlaying(){ document.querySelectorAll('.hs.aud').forEach(b => b.classList.toggle('playing', +b.dataset.hp === current && !audio.paused)); syncInline(); }
+/* options are shown in a random order, so the right answer has no fixed position; fixed sets (True / False, Yes / No, a / b, numbers) keep theirs */
+const OPT_FIXED = /^(true|false|yes|no|[a-h]|[a-h] and [a-h]|the first|the second|\d+)$/i;
+function optOrder(opts){
+  const ix = opts.map((_, j) => j); if (opts.every(o => OPT_FIXED.test(String(o).trim()))) return ix;
+  for (let i = ix.length - 1; i > 0; i--){ const r = Math.floor(Math.random() * (i + 1)); [ix[i], ix[r]] = [ix[r], ix[i]]; }
+  return ix;
+}
 function openEx(id, k = V.k, fresh = false){
   const ex = BOOK.units[k] && BOOK.units[k].exercises[id]; if (!ex) return; V.ex = id; V.exK = k;
   const t = ex.audio ? flat.find(x => x.id === ex.audio) : null;
@@ -2103,7 +2110,7 @@ function openEx(id, k = V.k, fresh = false){
     ? ex.items.map((it, i) => `<div class="cdq"><p>${esc(it.q)}</p><div class="cdo">${CD.map((c, j) => `<button class="${cdv[i] === j ? 'on' : ''}" data-cd="${i}" data-cv="${j}">${c}</button>`).join('')}</div></div>`).join('')
       + `<div class="cdsum"></div>`
     : ex.type === 'quiz'
-    ? ex.items.map(it => `<div class="q" data-a="${it.answer}"><p>${esc(it.q)}</p><div class="opts2">${it.options.map((o,j) => `<button class="opt" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`).join('')
+    ? ex.items.map(it => `<div class="q" data-a="${it.answer}"><p>${esc(it.q)}</p><div class="opts2">${optOrder(it.options).map(j => `<button class="opt" data-o="${j}">${esc(it.options[j])}</button>`).join('')}</div></div>`).join('')
     : ex.items.map(it => { const [a,c] = it.q.split('___');
         return `<div class="gapq" data-a="${esc(it.answer.join('|'))}"><span>${esc(a)}</span><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span>${esc(c || '')}</span><span class="sol"></span></div>`; }).join('')
       + `<span class="score"></span>`;
@@ -2740,13 +2747,13 @@ document.addEventListener('click', e => {
     if (sb.classList.contains('shown')){   // hide again: the exercise goes back to blank, at the same scroll position
       const inn = $('exSheet').querySelector('.exin'), y = inn.scrollTop; openEx(V.ex, V.exK, true); requestAnimationFrame(() => { inn.scrollTop = y; }); return;
     }
-    document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.dataset.done = 1; q.dataset.ok = 1; q.querySelectorAll('.opt').forEach((b, j) => { b.classList.toggle('ok', j === a); b.classList.remove('bad'); }); });   // shown answers count as answered and right, so Check gives the full score
+    document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.dataset.done = 1; q.dataset.ok = 1; q.querySelectorAll('.opt').forEach(b => { b.classList.toggle('ok', +b.dataset.o === a); b.classList.remove('bad'); }); });   // shown answers count as answered and right, so Check gives the full score
     document.querySelectorAll('#exBody .gapq').forEach(g => { const a = g.dataset.a.split('|')[0]; g.querySelector('input').value = a; g.querySelector('.sol').textContent = '✓'; });
     sb.classList.add('shown'); sb.innerHTML = '<span>Hide answers</span>'; return;
   }
   const o = e.target.closest('.opt');
   if (o){ const q = o.closest('.q'); if (q.dataset.done) return; q.dataset.done = 1; q.dataset.pick = o.dataset.o;
-    const a = +q.dataset.a; q.querySelectorAll('.opt').forEach((b,i) => { if (i === a) b.classList.add('ok'); });
+    const a = +q.dataset.a; q.querySelectorAll('.opt').forEach(b => { if (+b.dataset.o === a) b.classList.add('ok'); });
     const right = +o.dataset.o === a; if (!right) o.classList.add('bad'); q.dataset.ok = right ? 1 : 0;
     sfx(right ? 'ok' : 'bad');
     const box = o.closest('#exBody');
@@ -2758,7 +2765,7 @@ document.addEventListener('click', e => {
   const c = e.target.closest('.check');
   if (c && c.closest('#exBody') && c.closest('#exBody').querySelector('.q')){   // multiple choice: unanswered questions count as wrong and show the right option
     const box = c.closest('#exBody'), qs = [...box.querySelectorAll('.q')], tried = qs.some(q => q.dataset.done);
-    qs.forEach(q => { if (!q.dataset.done){ q.dataset.done = 1; q.dataset.ok = 0; q.querySelectorAll('.opt').forEach((b, i) => { if (i === +q.dataset.a) b.classList.add('ok'); }); } });
+    qs.forEach(q => { if (!q.dataset.done){ q.dataset.done = 1; q.dataset.ok = 0; q.querySelectorAll('.opt').forEach(b => { if (+b.dataset.o === +q.dataset.a) b.classList.add('ok'); }); } });
     const good = qs.filter(x => x.dataset.ok === '1').length;
     sfx(good === qs.length ? 'ok' : good ? 'mixed' : 'bad'); liveScore(box, good, qs.length);
     if (V.ex && tried) markEx(V.exK ?? V.k, V.ex); setTimeout(() => showResult(box, good, qs.length), 300); saveAns(true); return; }
@@ -3191,7 +3198,7 @@ function restoreAns(){
   let any = false;
   qs.forEach((q, i) => { const p = a.q && a.q[i]; if (p == null) return; any = true;
     const ans = +q.dataset.a; q.dataset.done = 1; q.dataset.pick = p; q.dataset.ok = p === ans ? 1 : 0;
-    q.querySelectorAll('.opt').forEach((b, j) => { if (j === ans) b.classList.add('ok'); if (j === p && p !== ans) b.classList.add('bad'); }); });
+    q.querySelectorAll('.opt').forEach(b => { const j = +b.dataset.o; if (j === ans) b.classList.add('ok'); if (j === p && p !== ans) b.classList.add('bad'); }); });
   gs.forEach((g, i) => { const v = a.g && a.g[i]; if (!v) return; any = true; const inp = g.querySelector('input'); inp.value = v;
     if (a.c){ const ans = g.dataset.a.split('|'), ok = ans.some(x => norm(x) === norm(v)); inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok); g.querySelector('.sol').textContent = ok ? '✓' : '→ ' + ans[0]; } });
   if (!any) return;
