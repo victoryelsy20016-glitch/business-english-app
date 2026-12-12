@@ -90,8 +90,8 @@ EX = {
    ('How about ___ the meeting to Thursday?', ['to move', 'moving'], 1),
    ("The launch ___ be in September, but we aren't sure yet.", ['might', 'must'], 0),
    ("We ___ decide today – there's no hurry.", ["mustn't", "don't have to"], 1),
-   ('___ I take the minutes today?', ['Shall', 'Should'], 0),
-   ('I think we ___ try a 15-minute stand-up instead.', ['could', 'might'], 0)]),
+   ('___ I take the minutes today?', ['Shall', 'Will'], 0),
+   ('I think we ___ try a 15-minute stand-up instead.', ['could', 'can to'], 0)]),
  'u4a9': gap('9 · Fewer, shorter, better', [('The problem → paragraph ___', ['a']), ('No agenda, no meeting → paragraph ___', ['b']), ('Keep it short → paragraph ___', ['c']),
    ('Everyone speaks → paragraph ___', ['d']), ('Always end with tasks → paragraph ___', ['e'])], note='Write the letter of the paragraph (A–E).'),
  'u4a10': quiz('10 · How Verdeo fixed its meetings', [
@@ -171,7 +171,7 @@ PAGES = {
    bx('bc', 'Business culture · Who speaks first?', "<p>Discuss the questions as a class. In hierarchical cultures, juniors often wait for the senior person; in flatter cultures, everyone may speak at once. Neither is wrong – the important thing is to notice and adapt. Link to paragraph D of the reading on p. 46.</p>")]},
  '45': {'title': 'Grammar · What should we do?', 'items': [
    it(6, 'Opinions and suggestions', 'Individual → pairs · 6 min', 6, "<p>Students read the sentences and answer in pairs. Then they read <b>Check the rules</b>.</p>" + A('1 must  2 might, could (and may)  3 How about (also What about)  4 the infinitive without <i>to</i>') + X('CONCEPT CHECK', "<i>We mustn't decide today.</i> Can we decide today? (No!) <i>We don't have to decide today.</i> Can we? (Yes, but it isn't necessary.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 should  2 Why don't we  3 moving  4 might  5 don't have to  6 Shall  7 could") + X('WATCH OUT', "Item 6: <i>Shall I …?</i> is an offer. <i>Should I …?</i> asks for advice.")),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 should  2 Why don't we  3 moving  4 might  5 don't have to  6 Shall  7 could") + X('WATCH OUT', "Item 6: <i>Shall I …?</i> is an offer; <i>Will I …?</i> is not used for offers. Item 7: <i>can</i> has no <i>to</i> after it.")),
    it(8, 'Better meetings', 'Pairs · 5 min', 5, "<p>Use the ideas from activity 1c. Students make three suggestions, each with a different form. The partner reacts: <i>Good idea! / I'm not sure about that.</i></p>"),
    bx('ul', 'Softening', "<p>Drill the softeners in the box with a friendly intonation. At B2, students often sound too direct with <i>must</i> and <i>should</i> – remind them that <i>Maybe we could …</i> is often more effective in a meeting.</p>")]},
  '46': {'title': 'Reading · Fewer, shorter, better', 'items': [
