@@ -4,7 +4,7 @@ UN = Unit(10, 'Negotiating', 110)
 
 def p110():
     card = card_doc('Negotiation plan · GoMart', 'Verdeo × GoMart contract', [
-        '<b>Our first offer</b> 1,500 won per bar', '<b>Our cost</b> about 1,100 won per bar', '<b>Our bottom line</b> ?', '<b>Our alternative</b> ?',
+        '<b>Our first offer</b> 1,500 won per bar', '<b>Our cost</b> about 1,250 won per bar', '<b>Our bottom line</b> ?', '<b>Our alternative</b> ?',
         '<b>They will want</b> ?', '<b>We can offer</b> ?'])
     return UN.opener1(110, ['preparing a negotiation', 'making proposals', 'bargaining and conceding', 'dealing with conflict', 'closing a deal'],
         'Negotiating', "Let's make<br>a deal",
@@ -17,7 +17,7 @@ def p110():
 
 def p111():
     collage = f'''<div class="frame" style="left:15mm;top:22mm;width:100mm;height:80mm">{photo('u10-prep', 'Leo and Rafael preparing at a table with notes', 'Photorealistic photo, two Brazilian colleagues (a man in his early thirties and a man in his forties with glasses) preparing a negotiation in a small meeting room at night, a whiteboard with numbers, laptops and coffee cups, focused faces, 4:3')}<div class="cap"><b>Leo &amp; Rafael</b> · the night before</div></div>
-<div class="wcard" style="left:122mm;top:26mm;width:72mm"><div class="wk">Whiteboard</div><div style="font-size:12px;line-height:1.7">cost ≈ 1,100 ₩<br>bottom line = <b>?</b><br>alternative = <b>?</b><br>they want: <b>?</b><br>we can offer: <b>?</b></div></div>
+<div class="wcard" style="left:122mm;top:26mm;width:72mm"><div class="wk">Whiteboard</div><div style="font-size:12px;line-height:1.7">cost ≈ 1,250 ₩<br>bottom line = <b>?</b><br>alternative = <b>?</b><br>they want: <b>?</b><br>we can offer: <b>?</b></div></div>
 <div class="sticky" style="left:126mm;top:86mm;width:66mm;transform:rotate(2.5deg)">Rule no. 1:<br>never give without<br>getting something back!<br>– R.</div>'''
     return UN.opener2(111, collage, [
         lex(ex(2, 'Listen to Leo and Rafael preparing the negotiation. Complete the whiteboard.', 'i', 6, sub='a', audio='10.1', body=table(['', 'Notes'], [['Bottom line', ''], ['GoMart will want', ''], ['Our alternative', ''], ['We can offer', '']], 't mt keycol', ['35%', '65%'])), 'u10L2a'),
@@ -103,7 +103,7 @@ def p117():
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='10.4', hs='u10a20', body=ticks(['Verdeo offers exclusivity for twelve months.', 'Ms Han agrees to 4,000 stores by the till.', 'Rafael says 1,350 is the final offer.', 'Ms Han is worried about the risk.', 'Verdeo will take back unsold stock.', "They don't reach a deal."])),
             ex(18, 'Listen again. True or false?', 'i', 5, audio='10.4', hs='u10a21', body=ol(['The space by the till is cheap.', 'They agree on 1,000 stores.', 'The final price is 1,300 won.', 'Rafael was ready to walk away.', 'Leo asked a question before making a new offer.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 165.', 'i', 4, hs='u10a22', body=ol([f'If the bars were by the till, sales {B()} be much higher.', f'1,350 is our {B()} offer.', f"Can I ask what's really {B()} for you here?",
-                f'So what {B("s")} we shared the risk?', f"If the bars don't sell, we'll take {B()} the unsold stock.", f"If I hadn't asked, we'd {B('s')} on the plane home now."])),
+                f'So what {B("s")} we shared the risk?', f"If the bars don't sell, we'll take {B()} the unsold stock.", f"Without that question, we'd {B('s')} on the plane home now."])),
              ex(20, 'Discuss. How did Leo break the deadlock? Was it a win-win deal?', 'g', 5)]
     return UN.connected(116, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Leo and Rafael have flown in from São Paulo. There's one big question left: exclusivity.",
         ('u10-connected', 'Tense negotiation: Ms Han, Leo and Rafael at a table', 'Photorealistic photo, tense moment in a negotiation in a Seoul office, a calm Korean businesswoman in her fifties (Ms Han) with folded hands, a Brazilian man in his early thirties (Leo) leaning forward asking a question, a Brazilian man in his forties with glasses (Rafael) looking worried, contract papers on the table, 16:9'),

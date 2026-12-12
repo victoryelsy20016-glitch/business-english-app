@@ -5439,7 +5439,7 @@ const BOOK = {
      "id": "6.2",
      "title": "Small talk at the trade fair",
      "src": "",
-     "script": "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\nLEO: Nice to meet you, Yuna. Leo Martins.\nYUNA: Is this your first time in Busan?\nLEO: It is, yes. I got in on Sunday night. It's a beautiful city.\nYUNA: Ha! It happens to everyone. Where are you staying?\nLEO: Near Haeundae Beach. Can you recommend anywhere to eat?\nYUNA: If you like fish, you should try Jagalchi market. And if you like spicy food, you'll love dwaeji gukbap – it's a pork soup. It's a Busan speciality.\nLEO: That sounds great. I'll definitely try it. And how's the fair going for Hanbit?\nYUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\nLEO: Of course. Here's my card – and a sample."
+     "script": "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\nLEO: Nice to meet you, Yuna. Leo Martins.\nYUNA: Is this your first time in Busan?\nLEO: It is, yes. I got in on Sunday night.\nYUNA: Where are you staying?\nLEO: Near Haeundae Beach. Can you recommend anywhere to eat?\nYUNA: If you like fish, you should try Jagalchi market. And if you like spicy food, you'll love dwaeji gukbap – it's a pork soup. It's a Busan speciality.\nLEO: That sounds great. I'll definitely try it. And how's the fair going for Hanbit?\nYUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\nLEO: Of course. Here's my card – and a sample."
     },
     {
      "id": "6.3",
@@ -9463,7 +9463,7 @@ const BOOK = {
      "id": "10.1",
      "title": "Preparing the negotiation",
      "src": "",
-     "script": "RAFAEL: OK, Leo. GoMart. What's our bottom line?\nLEO: Our cost is about 1,100 won per bar, including shipping. So I'd say 1,300 is the minimum.\nRAFAEL: Agreed. What do they want?\nLEO: Ms Han wants a low price, of course. And she'll probably ask for exclusivity in convenience stores.\nRAFAEL: And our alternative? If there's no deal?\nLEO: We stay with Hanbit. It's not bad – sales are growing every month.\nRAFAEL: Good. So we don't need this deal. That makes us stronger. What can we offer if they push on price?\nLEO: Faster delivery, a marketing budget for the launch, maybe longer payment terms.\nRAFAEL: Fine. But remember: never give without getting something back."
+     "script": "RAFAEL: OK, Leo. GoMart. What's our bottom line?\nLEO: Our cost is about 1,250 won per bar, including shipping. So I'd say 1,300 is the minimum.\nRAFAEL: Agreed. What do they want?\nLEO: Ms Han wants a low price, of course. And she'll probably ask for exclusivity in convenience stores.\nRAFAEL: And our alternative? If there's no deal?\nLEO: We stay with Hanbit. It's not bad – sales are growing every month.\nRAFAEL: Good. So we don't need this deal. That makes us stronger. What can we offer if they push on price?\nLEO: Faster delivery, a marketing budget for the launch, maybe longer payment terms.\nRAFAEL: Fine. But remember: never give without getting something back."
     },
     {
      "id": "10.2",
@@ -9481,7 +9481,7 @@ const BOOK = {
      "id": "10.4",
      "title": "Connected · Ep. 10: Final offer",
      "src": "",
-     "script": "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\nLEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\nMS HAN: By the till? That space is very expensive.\nRAFAEL: We know. But if the bars were by the till, sales would be much higher. That's good for you too.\nMS HAN: Hm. In five hundred stores, yes. Not four thousand.\nLEO: Two thousand.\nMS HAN: One thousand. And the price is 1,300.\nRAFAEL: I'm sorry, Ms Han. 1,300 is too low with exclusivity. 1,350 is our final offer.\nMS HAN: Then I don't think we have a deal.\nLEO: That's a pity. Can I ask what's really important for you here? Is it the price, or the risk?\nMS HAN: … The risk. If a new brand doesn't sell, my stores lose money.\nLEO: OK. So what if we shared the risk? If the bars don't sell in the first three months, we'll take back the unsold stock. At no cost to you.\nMS HAN: You would take back the stock?\nLEO: We would. We believe in this product.\nMS HAN: … 1,350, one thousand stores by the till, exclusivity for twelve months, and you take back unsold stock for three months.\nRAFAEL: Agreed.\nMS HAN: Then I think we have a deal, Mr Martins.\nLEO: Thank you, Ms Han. I'll send you a summary today.\nRAFAEL: \"Shared the risk\"? Leo, I was ready to walk away.\nLEO: I know. That's why I asked her a question first. If I hadn't asked, we'd be on the plane home now."
+     "script": "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\nLEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\nMS HAN: By the till? That space is very expensive.\nRAFAEL: We know. But if the bars were by the till, sales would be much higher. That's good for you too.\nMS HAN: Hm. In five hundred stores, yes. Not four thousand.\nLEO: Two thousand.\nMS HAN: One thousand. And the price is 1,300.\nRAFAEL: I'm sorry, Ms Han. 1,300 is too low with exclusivity. 1,350 is our final offer.\nMS HAN: Then I don't think we have a deal.\nLEO: That's a pity. Can I ask what's really important for you here? Is it the price, or the risk?\nMS HAN: … The risk. If a new brand doesn't sell, my stores lose money.\nLEO: OK. So what if we shared the risk? If the bars don't sell in the first three months, we'll take back the unsold stock. At no cost to you.\nMS HAN: You would take back the stock?\nLEO: We would. We believe in this product.\nMS HAN: … 1,350, one thousand stores by the till, exclusivity for twelve months, and you take back unsold stock for three months.\nRAFAEL: Agreed.\nMS HAN: Then I think we have a deal, Mr Martins.\nLEO: Thank you, Ms Han. I'll send you a summary today.\nRAFAEL: \"Shared the risk\"? Leo, I was ready to walk away.\nLEO: I know. That's why I asked her a question first. Without that question, we'd be on the plane home now."
     }
    ],
    "exercises": {
@@ -9500,6 +9500,9 @@ const BOOK = {
       {
        "q": "2. Our cost: about ___ won per bar.",
        "answer": [
+        "1,250",
+        "1250",
+        "1.250",
         "1,100",
         "1100",
         "1.100"
@@ -9515,7 +9518,7 @@ const BOOK = {
       {
        "q": "What is Verdeo's cost per bar?",
        "options": [
-        "about 1,100 won",
+        "about 1,250 won",
         "about 1,300 won",
         "about 1,500 won"
        ],
@@ -10142,7 +10145,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "If I hadn't asked, we'd ___ on the plane home now.",
+       "q": "Without that question, we'd ___ on the plane home now.",
        "answer": [
         "be"
        ]
@@ -11318,7 +11321,7 @@ const BOOK = {
      "id": "12.1",
      "title": "My best boss",
      "src": "",
-     "script": "SPEAKER 1: My best boss was a woman called Ruth. She never told me exactly what to do. She asked me what I thought, and then she let me decide. She made me feel trusted.\nSPEAKER 2: Mine was a hotel manager in Lisbon. He gave feedback every Friday – always one good thing and one thing to improve. I hated it at first, but I learned so much.\nSPEAKER 3: For me, it was my first manager. She encouraged me to apply for a job abroad. I was scared, but she kept saying, \"You're ready.\" If she hadn't pushed me, I wouldn't be working in Singapore today."
+     "script": "SPEAKER 1: My best boss was a woman called Ruth. She never told me exactly what to do. She asked me what I thought, and then she let me decide. She made me feel trusted.\nSPEAKER 2: Mine was a hotel manager in Lisbon. He gave feedback every Friday – always one good thing and one thing to improve. I hated it at first, but I learned so much.\nSPEAKER 3: For me, it was my first manager. She encouraged me to apply for a job abroad. I was scared, but she kept saying, \"You're ready.\" She was right – and thanks to her, I'm working in Singapore today."
     },
     {
      "id": "12.2",

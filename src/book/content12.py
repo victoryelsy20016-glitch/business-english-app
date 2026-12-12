@@ -7,7 +7,7 @@ TRACKS = [
  {'id': '12.1', 'title': 'My best boss', 'src': '', 'script':
   "SPEAKER 1: My best boss was a woman called Ruth. She never told me exactly what to do. She asked me what I thought, and then she let me decide. She made me feel trusted.\n"
   "SPEAKER 2: Mine was a hotel manager in Lisbon. He gave feedback every Friday – always one good thing and one thing to improve. I hated it at first, but I learned so much.\n"
-  "SPEAKER 3: For me, it was my first manager. She encouraged me to apply for a job abroad. I was scared, but she kept saying, \"You're ready.\" If she hadn't pushed me, I wouldn't be working in Singapore today."},
+  "SPEAKER 3: For me, it was my first manager. She encouraged me to apply for a job abroad. I was scared, but she kept saying, \"You're ready.\" She was right – and thanks to her, I'm working in Singapore today."},
  {'id': '12.2', 'title': 'Giving feedback', 'src': '', 'script':
   "LEO: Ji-woo, have you got ten minutes? I'd like to give you some feedback on the GoMart launch.\n"
   "JI-WOO: Sure. Should I be worried?\n"
