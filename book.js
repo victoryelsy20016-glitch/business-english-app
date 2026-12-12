@@ -1171,7 +1171,7 @@ const BOOK = {
      "vec": "efc33ac2"
     },
     {
-     "img": "pages/p024.jpg?v=aa1548ee",
+     "img": "pages/p024.jpg?v=ef234309",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1196,8 +1196,8 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "507c9a69",
-     "vec": "cbad7abd"
+     "hd": "3e14f968",
+     "vec": "e4a98379"
     },
     {
      "img": "pages/p025.jpg?v=29a9a5d7",
@@ -1729,7 +1729,7 @@ const BOOK = {
      "audio": "2.4b",
      "items": [
       {
-       "q": "Leo sends the job description on …",
+       "q": "Leo sends job description on …",
        "options": [
         "Monday",
         "Wednesday",
