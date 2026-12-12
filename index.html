@@ -1113,6 +1113,24 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .ipl .ieq{display:none;align-items:flex-end;gap:2px;height:15px}
 .ipl.playing .ieq{display:inline-flex}
 .ipl .ieq i{width:3px;height:100%;border-radius:2px;background:linear-gradient(to top,#f5b82e 50%,#fff 50%);transform-origin:50% 100%;transform:scaleY(.12);transition:transform 60ms linear}
+/* iPhone-style wallpaper: soft colour glow behind everything, cards become frosted glass */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(60% 38% at 12% 8%,rgba(232,160,56,.38),transparent 70%),
+ radial-gradient(55% 40% at 95% 30%,rgba(30,168,152,.30),transparent 72%),
+ radial-gradient(70% 45% at 20% 92%,color-mix(in srgb,var(--brand2) 42%,transparent),transparent 72%),
+ radial-gradient(50% 35% at 90% 98%,rgba(232,160,56,.26),transparent 70%)}
+:root[data-theme=dark] body::before{background:
+ radial-gradient(60% 38% at 12% 8%,rgba(232,160,56,.22),transparent 70%),
+ radial-gradient(55% 40% at 95% 30%,rgba(30,168,152,.20),transparent 72%),
+ radial-gradient(70% 45% at 20% 92%,color-mix(in srgb,var(--brand2) 70%,transparent),transparent 72%)}
+.stage{background:color-mix(in srgb,#d9dee5 45%,transparent)}
+:root[data-theme=dark] .stage{background:color-mix(in srgb,#0b0f14 50%,transparent)}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
+  .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a,.wcard .go{-webkit-backdrop-filter:blur(20px) saturate(1.7);backdrop-filter:blur(20px) saturate(1.7)}
+  .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a{background:color-mix(in srgb,var(--card) 58%,transparent);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 16px rgba(19,34,58,.10)}
+  :root[data-theme=dark] .wcard,:root[data-theme=dark] .ptile,:root[data-theme=dark] .prow,:root[data-theme=dark] .track,:root[data-theme=dark] .unit,:root[data-theme=dark] .lesson,:root[data-theme=dark] .script,:root[data-theme=dark] .tcard,:root[data-theme=dark] .tres a{border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 16px rgba(0,0,0,.3)}
+  .pill,.chips a,.opt{background:color-mix(in srgb,var(--card) 62%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
 /* phones: slimmer header and tool bars, so the page gets more room */
 @media (max-width:699px){
   .top{padding:calc(env(safe-area-inset-top) + 7px) 12px 7px;gap:8px}
