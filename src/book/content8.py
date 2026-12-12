@@ -110,7 +110,7 @@ OVERVIEW = {
    ('Reading', "Don't sell the drill – sell the hole"),
    ('Listening', '8.1 Three products · 8.2 Features and benefits · 8.3 Stress in compound nouns · 8.4 Connected, Episode 8'),
    ('Writing', 'A product description (100–120 words)'), ('Real-world task', 'The two-minute demo'),
-   ('CEFR (B2)', 'Can describe and compare products in detail; can present the advantages of a product clearly and answer questions about it.')],
+   ('CEFR (B1+)', 'Can describe and compare familiar products; can present the main advantages of a product and answer straightforward questions about it.')],
  'plan': [('Lesson 1', 'Opener (pp. 86–87) · Vocabulary (p. 88) · Grammar (p. 89)'), ('Lesson 2', 'Reading (p. 90) · Functional language and pronunciation (p. 91) · Connected, Episode 8: activities 16–17 (p. 92)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 93) · Real-world task (p. 94) · In a nutshell (p. 95)')],
  'short': 'Set the reading (p. 90) and the product description (activity 23) as homework. In the task, groups present one minute each.',

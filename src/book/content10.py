@@ -121,7 +121,7 @@ OVERVIEW = {
    ('Reading', 'Four rules of win-win negotiation'),
    ('Listening', '10.1 Preparing the negotiation · 10.2 Making proposals · 10.3 Tentative intonation · 10.4 Connected, Episode 10'),
    ('Writing', 'A deal summary email (120–150 words)'), ('Real-world task', 'Negotiate a supply deal'),
-   ('CEFR (B2)', 'Can negotiate a solution, making proposals and concessions; can use hypothetical language to soften positions; can summarise an agreement in writing.')],
+   ('CEFR (B1+)', 'Can take part in a simple negotiation on a familiar matter, making and responding to proposals; can use conditional sentences to keep offers polite; can summarise the main points of an agreement in writing.')],
  'plan': [('Lesson 1', 'Opener (pp. 110–111) · Vocabulary (p. 112) · Grammar (p. 113)'), ('Lesson 2', 'Reading (p. 114) · Functional language and pronunciation (p. 115) · Connected, Episode 10: activities 16–17 (p. 116)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 117) · Real-world task (p. 118) · In a nutshell (p. 119)')],
  'short': 'Set the reading (p. 114) and the deal summary (activity 23) as homework. Shorten the real-world task to one round.',

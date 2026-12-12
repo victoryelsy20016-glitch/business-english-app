@@ -104,7 +104,7 @@ OVERVIEW = {
    ('Reading', 'Death by PowerPoint'),
    ('Listening', '11.1 Describing graphs · 11.2 Signposting · 11.3 Pausing and emphasis · 11.4 Connected, Episode 11'),
    ('Writing', 'Three slides and speaker notes'), ('Real-world task', 'Present the results'),
-   ('CEFR (B2)', 'Can give a clear, well-structured presentation with signposting; can describe trends in data accurately; can handle questions with some spontaneity.')],
+   ('CEFR (B1+)', 'Can give a short, prepared presentation with clear signposting; can describe the main trends in a chart; can answer straightforward questions from the audience.')],
  'plan': [('Lesson 1', 'Opener (pp. 120–121) · Vocabulary (p. 122) · Grammar (p. 123)'), ('Lesson 2', 'Reading (p. 124) · Functional language and pronunciation (p. 125) · Connected, Episode 11: activities 16–17 (p. 126)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 127) · Real-world task (p. 128) · In a nutshell (p. 129)')],
  'short': 'Set the reading (p. 124) and the slides (activity 23) as homework. In the task, each group presents one graph only.',

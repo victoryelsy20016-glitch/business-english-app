@@ -116,7 +116,7 @@ OVERVIEW = {
    ('Reading', 'The small campaign that went big'),
    ('Listening', '9.1 What customers said · 9.2 Reporting results · 9.3 Numbers and percentages · 9.4 Connected, Episode 9'),
    ('Writing', 'A short campaign report (about 150 words)'), ('Real-world task', 'The 60-second pitch'),
-   ('CEFR (B2)', 'Can report results and what other people said accurately; can give a clear, persuasive short presentation of a product.')],
+   ('CEFR (B1+)', 'Can report simple results and pass on what other people said; can give a short, prepared presentation of a product.')],
  'plan': [('Lesson 1', 'Opener (pp. 96–97) · Vocabulary (p. 98) · Grammar (p. 99)'), ('Lesson 2', 'Reading (p. 100) · Functional language and pronunciation (p. 101) · Connected, Episode 9: activities 16–17 (p. 102)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 103) · Real-world task (p. 104) · In a nutshell (p. 105)')],
  'short': 'Set the reading (p. 100) and the campaign report (activity 23) as homework. In the task, give students one product to pitch.',

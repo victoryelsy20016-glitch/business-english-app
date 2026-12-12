@@ -99,7 +99,7 @@ OVERVIEW = {
    ('Pronunciation', 'Numbers, dates and spelling; the alphabet in sound groups'), ('Reading', 'Three time zones, one team – the Nordhaven newsletter'),
    ('Listening', '5.1 Four short calls · 5.2 A message for Leo · 5.3 Numbers and spelling · 5.4 Connected, Episode 5'),
    ('Writing', 'An email to move an appointment (70–100 words)'), ('Real-world task', 'One call, three time zones – find a slot and confirm it'),
-   ('CEFR (B2)', 'Can use the phone and video calls effectively for routine and less routine business; can check and confirm details; can rearrange appointments politely.')],
+   ('CEFR (B1+)', 'Can handle routine phone and video calls; can check, repeat and confirm details; can arrange and rearrange appointments politely.')],
  'plan': [('Lesson 1', 'Opener (pp. 52–53) · Vocabulary (p. 54) · Grammar (p. 55)'), ('Lesson 2', 'Reading (p. 56) · Functional language and pronunciation (p. 57) · Connected, Episode 5: activities 16–17 (p. 58)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 59) · Real-world task (p. 60) · In a nutshell (p. 61)')],
  'short': 'Set the reading (p. 56) and the email (activity 23) as homework. In the real-world task, skip the problem card (activity 26).',

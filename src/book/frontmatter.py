@@ -24,7 +24,7 @@ def p1():
 <div style="position:absolute;left:0;right:0;top:0;height:60mm;background:linear-gradient(180deg,rgba(19,33,59,.55),rgba(19,33,59,0))"></div>
 <div style="position:absolute;left:16mm;top:11mm;font:800 39px/1.05 Montserrat;color:#fff;letter-spacing:-.005em">BUSINESS ENGLISH<br><span style="color:#e8a038">IN PRACTICE</span></div>
 <div style="position:absolute;right:16mm;top:24mm;text-align:right"><div style="font:700 12px Montserrat;letter-spacing:.24em;color:#fff">STUDENT'S BOOK</div>
-<div style="display:inline-block;margin-top:1.4mm;background:#1ea898;color:#fff;border-radius:4mm;padding:1mm 4mm;font:700 11.4px Montserrat;letter-spacing:.06em">B2 · UPPER-INTERMEDIATE</div></div>
+<div style="display:inline-block;margin-top:1.4mm;background:#1ea898;color:#fff;border-radius:4mm;padding:1mm 4mm;font:700 11.4px Montserrat;letter-spacing:.06em">B1+ · INTERMEDIATE</div></div>
 <div style="position:absolute;left:0;right:0;top:226mm;height:2mm;background:linear-gradient(90deg,#e8a038 0 33.3%,#1ea898 33.3% 66.6%,#2a6fd6 66.6%)"></div>
 <div style="position:absolute;left:16mm;top:232mm;font:700 24px/1.12 Montserrat;color:#fff">Professional Introductions<br>&amp; Networking</div>
 <div style="position:absolute;left:16mm;top:250.6mm;font-size:11.6px;color:#c9d3df">Building professional relationships through effective communication.</div>
@@ -60,8 +60,8 @@ def p2():
     legal = ('<div style="position:absolute;left:0;right:0;top:243mm;font-size:9.8px;line-height:1.5;color:#5d6b7e">'
              '<p style="margin-bottom:1.6mm">1st edition 2026 · © 2026 Victor Boada. All rights reserved. No part of this book may be reproduced without the written permission of the author.</p>'
              '<p style="margin-bottom:1.6mm">The structure of this course was inspired by the organisation of modern communicative coursebooks. All texts, characters, illustrations, icons and page designs are original.</p>'
-             '<p>The can-do statements in this book are informed by the B2 descriptors of the CEFR (Council of Europe, 2020) and are not official descriptors.</p></div>')
-    body = f'''<div class="kick">Student's Book · B2 Upper-Intermediate</div><h1>Business English in Practice</h1>
+             '<p>The can-do statements in this book are informed by the B1+ descriptors of the CEFR (Council of Europe, 2020) and are not official descriptors.</p></div>')
+    body = f'''<div class="kick">Student's Book · B1+ Intermediate</div><h1>Business English in Practice</h1>
 <div class="intro" style="max-width:150mm">A communicative, action-oriented course for adult professionals and university students who need English for work. Each unit follows real business situations – from a first handshake to a final negotiation.</div>
 <div class="cols" style="margin-top:14mm"><div class="col" style="flex:0 0 46%">{comp}{cred}</div><div class="col">{digital}{audio}</div></div>{legal}'''
     return fpage(2, body)

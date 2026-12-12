@@ -145,7 +145,7 @@ OVERVIEW = {
    ('Pronunciation', 'Stress for contrast'), ('Reading', 'Fewer, shorter, better: how Verdeo fixed its meetings'),
    ('Listening', "4.1 Meetings at Verdeo · 4.2 Leo's team meeting · 4.3 Stress for contrast · 4.4 Connected, Episode 4"),
    ('Writing', 'A follow-up email with decisions and action points (80–120 words)'), ('Real-world task', 'The 15-minute meeting – role-play a meeting and agree on action points'),
-   ('CEFR (B2)', 'Can take an active part in a meeting, giving and justifying opinions; can interrupt and disagree politely; can summarise decisions and action points.')],
+   ('CEFR (B1+)', 'Can take part in a meeting on a familiar topic, giving opinions with short reasons; can interrupt, agree and disagree politely; can note decisions and action points.')],
  'plan': [('Lesson 1', 'Opener (pp. 42–43) · Vocabulary (p. 44) · Grammar (p. 45)'), ('Lesson 2', 'Reading (p. 46) · Functional language and pronunciation (p. 47) · Connected, Episode 4: activities 16–17 (p. 48)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 49) · Real-world task (p. 50) · In a nutshell (p. 51)')],
  'short': 'Set the reading (p. 46) and the follow-up email (activity 23) as homework. Do the real-world task with one situation for the whole class.',
@@ -173,7 +173,7 @@ PAGES = {
    it(6, 'Opinions and suggestions', 'Individual → pairs · 6 min', 6, "<p>Students read the sentences and answer in pairs. Then they read <b>Check the rules</b>.</p>" + A('1 must  2 might, could (and may)  3 How about (also What about)  4 the infinitive without <i>to</i>') + X('CONCEPT CHECK', "<i>We mustn't decide today.</i> Can we decide today? (No!) <i>We don't have to decide today.</i> Can we? (Yes, but it isn't necessary.)")),
    it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 should  2 Why don't we  3 moving  4 might  5 don't have to  6 Shall  7 could") + X('WATCH OUT', "Item 6: <i>Shall I …?</i> is an offer; <i>Will I …?</i> is not used for offers. Item 7: <i>can</i> has no <i>to</i> after it.")),
    it(8, 'Better meetings', 'Pairs · 5 min', 5, "<p>Use the ideas from activity 1c. Students make three suggestions, each with a different form. The partner reacts: <i>Good idea! / I'm not sure about that.</i></p>"),
-   bx('ul', 'Softening', "<p>Drill the softeners in the box with a friendly intonation. At B2, students often sound too direct with <i>must</i> and <i>should</i> – remind them that <i>Maybe we could …</i> is often more effective in a meeting.</p>")]},
+   bx('ul', 'Softening', "<p>Drill the softeners in the box with a friendly intonation. At B1+, students often sound too direct with <i>must</i> and <i>should</i> – remind them that <i>Maybe we could …</i> is often more effective in a meeting.</p>")]},
  '46': {'title': 'Reading · Fewer, shorter, better', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>How many hours a week do you spend in meetings? How many are productive?</i> Students read the title and predict three rules.</p>"),
    it(9, 'Headings', 'Individual · 4 min', 4, A('The problem A · No agenda, no meeting B · Keep it short C · Everyone speaks D · Always end with tasks E')),

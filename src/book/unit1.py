@@ -88,7 +88,7 @@ def p11():
                  '<p><b>Past Simple</b> – finished career events at a specific time.<br><i>worked, joined, studied</i> · in 2019, two years ago, before that</p><hr>'
                  "<p>I<b>'ve worked</b> here for five years. <span class=sm>(I still work here.)</span><br>I <b>worked</b> there for five years. <span class=sm>(I don't work there now.)</span></p>"),
              box('ul', 'Describing skills and achievements', "<p><i>I specialise in + noun / -ing<br>I'm experienced in + -ing<br>I'm particularly good at + noun / -ing<br>I've successfully + past participle<br>One of my key achievements was …</i></p>"),
-             box('tip', 'Common errors at B2', '<div class="errs"><span class="x">I am working here since 2020.</span><span class="ok">I\'ve worked here since 2020.</span>'
+             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">I am working here since 2020.</span><span class="ok">I\'ve worked here since 2020.</span>'
                  '<span class="x">I have finished my degree in 2021.</span><span class="ok">I finished my degree in 2021.</span><span class="x">I work here since two years.</span><span class="ok">I\'ve worked here for two years.</span>'
                  '<span class="x">five years of experiences</span><span class="ok">five years\' experience</span><span class="x">responsible of training</span><span class="ok">responsible for training</span></div>')]
     return UN.two(11, 'describing your experience', 'Language focus · Grammar', 'Presenting your professional profile', left, right)

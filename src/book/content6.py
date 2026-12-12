@@ -119,7 +119,7 @@ OVERVIEW = {
    ('Reading', 'Planning a launch event? Five tips from the professionals'),
    ('Listening', '6.1 Business travellers · 6.2 Small talk at the trade fair · 6.3 Linking sounds · 6.4 Connected, Episode 6'),
    ('Writing', 'An invitation to a company event (100–130 words)'), ('Real-world task', 'Plan a launch event for 120 guests and present it'),
-   ('CEFR (B2)', 'Can deal with most situations when travelling for work; can make small talk with new contacts; can present a plan with possible consequences.')],
+   ('CEFR (B1+)', 'Can deal with most common situations when travelling for work; can make small talk with new contacts; can present a simple plan and say what will happen if things change.')],
  'plan': [('Lesson 1', 'Opener (pp. 62–63) · Vocabulary (p. 64) · Grammar (p. 65)'), ('Lesson 2', 'Reading (p. 66) · Functional language and pronunciation (p. 67) · Connected, Episode 6: activities 16–17 (p. 68)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 69) · Real-world task (p. 70) · In a nutshell (p. 71)')],
  'short': 'Set the reading (p. 66) and the invitation (activity 23) as homework. Do the real-world task with one budget for the whole class.',
