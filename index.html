@@ -1072,7 +1072,7 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .big{width:64px;height:44px;border-radius:6px}
 .big svg{width:22px;height:22px}
 /* ===== listening player (inside the exercise sheet): compact navy card, waveform + round play button ===== */
-.ipl{--pc:#e8a038;--pb:rgba(255,255,255,.3);--pt:#fff;--pm:#b8c5d8;background:linear-gradient(135deg,var(--brand),var(--brand2));border:1px solid var(--brand);border-radius:14px;box-shadow:0 3px 12px rgba(10,18,30,.22);padding:8px 12px 6px;margin:4px auto 12px;display:block;max-width:330px}
+.ipl{--pc:#3ccb6e;--pb:rgba(255,255,255,.3);--pt:#fff;--pm:#b8c5d8;background:linear-gradient(135deg,var(--brand),var(--brand2));border:1px solid var(--brand);border-radius:14px;box-shadow:0 3px 12px rgba(10,18,30,.22);padding:8px 12px 6px;margin:4px auto 12px;display:block;max-width:330px}
 :root[data-theme=dark] .ipl{border-color:#2f4666}
 .ipl .ihd{display:flex;align-items:flex-start;gap:8px}
 .ipl .iin{flex:1;min-width:0}
@@ -1088,38 +1088,21 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .ipl .ictl button{border:none;background:none;color:var(--pt);cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;padding:0;position:relative}
 .ipl .ictl button:active{background:rgba(255,255,255,.14)}
 .ipl .ictl button svg{width:23px;height:23px}
-.ipl .ictl .ipp{width:42px;height:42px;background:var(--pc);color:#13223a;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ipl .ictl .ipp{width:42px;height:42px;background:#fff;color:#13223a;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .ipl .ictl .ipp svg{width:20px;height:20px}
-.ipl .ictl .ipp:active{background:var(--pc);filter:brightness(.92)}
+.ipl .ictl .ipp:active{background:#fff;filter:brightness(.9)}
 .ipl .ictl .isk{font-size:8px;font-weight:800;position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;pointer-events:none}
-.ipl .ictl .ilp.on{color:var(--pc);background:rgba(232,160,56,.18)}
+.ipl .ictl .ilp.on{color:var(--pc);background:rgba(60,203,110,.18)}
 .ipl .ictl .ispd{width:auto;min-width:50px;height:28px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:12.5px;padding:0 9px;color:var(--pt)}
 .ipl .ictl .icc{width:auto;padding:0 7px;font-size:11.5px;font-weight:700;border:1.6px solid var(--pt);border-radius:6px;height:23px;background:none;color:var(--pt)}
 .ipl .ictl .icc.on{background:var(--pc);border-color:var(--pc);color:#13223a}
 .ipl .iscr{display:none;margin:6px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1);font-size:13.5px;line-height:1.5;white-space:pre-wrap;color:var(--pt);max-height:30vh;overflow:auto}
 .ipl .iscr.on{display:block}
-.ipl.playing{border-color:var(--pc)}
-/* while the track plays: equaliser + "Now playing" by the title, a soft pulse round the play button, the card glows */
+/* while the track plays: a live equaliser by the title, driven by the real sound (green lower half, white upper half) */
 .ipl .iin b{display:flex;align-items:center;gap:7px}
-.ipl .ieq{display:none;align-items:flex-end;gap:2px;height:13px}
-.ipl .ieq i{width:3px;height:100%;border-radius:2px;background:var(--pc);transform-origin:50% 100%;transform:scaleY(.3)}
-.ipl .inow{display:none;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--pc);margin-left:auto}
-.ipl.playing .ieq{display:inline-flex}.ipl.playing .inow{display:inline}
-.ipl.playing{box-shadow:0 0 0 1px var(--pc),0 6px 22px rgba(232,160,56,.32)}
-.ipl.playing .iwd{box-shadow:0 0 0 2px var(--pc),0 0 0 6px rgba(232,160,56,.3)}
-.ipl.playing .ipp::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--pc);opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:no-preference){
-  .ipl.playing .ieq i{animation:ieq .9s ease-in-out infinite}
-  .ipl.playing .ieq i:nth-child(2){animation-delay:-.45s;animation-duration:.7s}
-  .ipl.playing .ieq i:nth-child(3){animation-delay:-.2s;animation-duration:1.05s}
-  .ipl.playing .ieq i:nth-child(4){animation-delay:-.65s;animation-duration:.8s}
-  .ipl.playing .ipp::after{animation:ipulse 1.6s ease-out infinite}
-  .ipl.playing .iwv{animation:iwbreath 1.8s ease-in-out infinite}
-}
-@keyframes ieq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
-@keyframes ipulse{0%{transform:scale(.9);opacity:.75}100%{transform:scale(1.35);opacity:0}}
-@keyframes iwbreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
-@media (prefers-reduced-motion:reduce){.ipl.playing .ieq i{transform:scaleY(.7)}}
+.ipl .ieq{display:none;align-items:flex-end;gap:2px;height:15px}
+.ipl.playing .ieq{display:inline-flex}
+.ipl .ieq i{width:3px;height:100%;border-radius:2px;background:linear-gradient(to top,var(--pc) 50%,#fff 50%);transform-origin:50% 100%;transform:scaleY(.12);transition:transform 60ms linear}
 /* a track on its own (no exercise): only the player, no repeated title */
 .exin .ponly{padding-top:26px}.exin .ponly .ipl{margin-bottom:0}
 .ctrls{gap:8px}.ctrls .c{width:56px;height:44px;border-radius:6px;font:700 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif}
@@ -2166,7 +2149,7 @@ function playerHTML(t){
   const i = flat.indexOf(t), wm = waveMask(t.id);
   const B = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M${d < 0 ? '4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5' : '20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5'}"/></svg><span class="isk">10</span>`;
   return `<div class="ipl" data-ipl="${i}">
-      <div class="ihd"><div class="iin"><b>Track ${esc(t.id)}<span class="ieq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><em class="inow">Now playing</em></b><span>${esc(t.title)}<i class="isub"></i></span></div></div>
+      <div class="ihd"><div class="iin"><b>Track ${esc(t.id)}<span class="ieq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></b><span>${esc(t.title)}<i class="isub"></i></span></div></div>
       <div class="iwave"><div class="iwv" style="-webkit-mask-image:${wm};mask-image:${wm}"></div><i class="iwd"></i><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"></div>
       <div class="itm"><span class="icur">0:00</span><span class="idur">0:00</span></div>
       <div class="ictl">
@@ -2459,6 +2442,25 @@ function sfx(kind){
     else if (kind === 'fire'){ [523, 659, 784, 1047].forEach((f, i) => bell(f, i * .11, .9, .06)); marimba(1319, .5, 0, .08); }
   } catch {} }); } catch {}
 }
+/* live equaliser: the <audio> goes through an analyser, and each bar follows one band of the voice range */
+let AN = null, AFREQ = null, eqRAF = 0;
+function eqSetup(){
+  if (AN) { if (actx && actx.state !== 'running') actx.resume().catch(() => {}); return; }
+  try { sfxCtx(); const src = actx.createMediaElementSource(audio); AN = actx.createAnalyser(); AN.fftSize = 512; AN.smoothingTimeConstant = .7;
+    src.connect(AN); AN.connect(actx.destination); AFREQ = new Uint8Array(AN.frequencyBinCount); } catch (e) { AN = null; }
+}
+const EQB = [2, 3, 5, 8, 12, 18, 28];   // band edges in bins (≈190 Hz … 2.6 kHz at 48 kHz): where speech lives
+function eqTick(){
+  eqRAF = 0; if (audio.paused) return;
+  const bars = document.querySelectorAll('#exBody .ipl.playing .ieq i');
+  if (AN && bars.length){ AN.getByteFrequencyData(AFREQ);
+    bars.forEach((el, j) => { let m = 0; for (let x = EQB[j]; x < EQB[j + 1]; x++) m = Math.max(m, AFREQ[x]);
+      el.style.transform = 'scaleY(' + (.12 + .88 * Math.pow(m / 255, 1.6)).toFixed(3) + ')'; }); }
+  eqRAF = requestAnimationFrame(eqTick);
+}
+document.addEventListener('pointerdown', e => { if (e.target.closest('[data-iplay],[data-play],#miniPP,#bigPP,[data-iskip],.irng,.track')) eqSetup(); }, true);   // set up inside the tap, so phones allow the sound
+audio.addEventListener('play', () => { eqSetup(); if (!eqRAF) eqRAF = requestAnimationFrame(eqTick); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && AN && actx.state !== 'running') actx.resume().catch(() => {}); });
 function liveScore(box, good, n){
   if (!n) return;
   let el = box.querySelector('.livesc');
