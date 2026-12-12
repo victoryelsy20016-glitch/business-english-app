@@ -1119,6 +1119,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
 :root:not([data-theme=dark]){--bg:#eef1f5;--muted:#333f54}
 /* Vocabulary cards: one sober palette (ink + one blue accent) */
+.pstats.p4{grid-template-columns:repeat(4,1fr);gap:8px}
+.pstats .rv{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.pstats .rv:active{transform:scale(.97)}
+.pstats .rv.hot{border-color:#c0392b}.pstats .rv.hot b,.pstats .rv.hot span{color:#c0392b;font-weight:700}
+.phero>.pbar{grid-column:1/-1;margin-top:10px;background:rgba(255,255,255,.18)}.phero>.pbar i{background:#fff}
+#wordsBody .puh small{color:var(--muted)}#wordsBody .pum .rvw{font-style:normal;font-weight:700;color:#c0392b}
+#wordsBody .wexp,#wordsBody .wcome{font-size:13px;line-height:1.4;margin:10px 2px 0}
+#wordsBody .bigbtn{margin:0 0 2px}
 :root:not([data-theme=dark]) .wsum b,:root:not([data-theme=dark]) .wsum .lg b,:root:not([data-theme=dark]) .wsum .ld b{color:var(--brand)!important}
 :root:not([data-theme=dark]) .wsum .rv.hot{border-color:#1f5fa8!important;background:#eef4fb!important;animation:none}
 :root:not([data-theme=dark]) .wsum .rv.hot b,:root:not([data-theme=dark]) .wsum .rv.hot span{color:#1f5fa8!important}
@@ -1573,17 +1580,19 @@ function practiceHTML(){
 function renderWords(){
   const st = deckStats(ALLW), n = buildQueue(0).length, sk = streaks(), gc = cardsToday(), gdone = gc >= DAILY_GOAL;
   $('wordsBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Vocabulary cards</h1>${tGuideBtn()}
-    <p class="lead">Key words from every unit. Listen, flip the card and say how well you knew it. Each word comes back just before you are likely to forget it.</p>
-    <div class="wgoal${gdone ? ' on' : ''}"><span class="gfl">${IC_FLAME}</span><span class="gtx"><b>${sk.cur ? sk.cur + '-day streak' : 'Start your streak today'}</b><small>${gdone ? 'Daily goal done ✓' : `${gc} / ${DAILY_GOAL} words today · reach ${DAILY_GOAL} to light your flame`}</small><span class="pbar"><i style="width:${Math.min(100, gc / DAILY_GOAL * 100)}%"></i></span></span></div>
-    <div class="wsum"><div><b>${st.fresh}</b><span>new</span></div><div class="rv${st.due ? ' hot' : ''}" data-review="1" role="button" tabindex="0" aria-label="Review ${st.due} words"><b>${st.due}</b><span>to review</span>${st.due ? '<i class="rvdot"></i>' : ''}</div><div class="lg"><b>${st.studied - st.learned}</b><span>learning</span></div><div class="ld"><b>${st.learned}</b><span>learned</span></div></div>
-    ${upcomingHTML()}
-    <p class="wexp">A word is <b>learned</b> after 2 correct reviews on different days – about 3 days if you tap <i>Good</i>, 2 if you tap <i>Easy</i>.</p>
+    <div class="phero"><div class="pfl${gdone ? ' lit' : ''}">${IC_FLAME}<b>${sk.cur}</b></div>
+      <div class="pst"><b>${sk.cur ? sk.cur + '-day streak' : 'Start your streak today'}</b>
+        <small>${gdone ? 'Daily goal done ✓' : `${gc} / ${DAILY_GOAL} words today · reach ${DAILY_GOAL} to light your flame`}</small></div>
+      <span class="pbar"><i style="width:${Math.min(100, gc / DAILY_GOAL * 100)}%"></i></span></div>
+    <div class="pstats p4"><div><b>${st.fresh}</b><span>new</span></div><div class="rv${st.due ? ' hot' : ''}" data-review="1" role="button" tabindex="0" aria-label="Review ${st.due} words"><b>${st.due}</b><span>to review</span></div><div><b>${st.studied - st.learned}</b><span>learning</span></div><div><b>${st.learned}</b><span>learned</span></div></div>
     ${n ? `<button class="bigbtn" data-study="0">Study now · ${n} card${n > 1 ? 's' : ''}</button>`
         : `<div class="wdone">${CHECK}<span><b>All done for today</b><small>${esc(upcoming(1).length ? nextReviewText() : 'Come back tomorrow for your next review.')}</small></span></div>`}
+    ${upcomingHTML()}
+    <p class="wexp">Listen, flip the card and say how well you knew it. A word is <b>learned</b> after 2 correct reviews on different days.</p>
     <div class="gsec">By unit</div>
     ${DECKS.map(d => { const u = BOOK.units[d.unit - 1], s = deckStats(d.cards), q = buildQueue(d.unit).length, pc = Math.round(s.learned / s.total * 100), ps = Math.round(s.studied / s.total * 100);
-      return `<div class="wdeck"><div class="wdh"><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
-        <span>${s.studied} / ${s.total} studied · ${s.learned} learned${s.due ? ` · <em>${s.due} to review</em>` : ''}</span><span class="pbar two"><i class="st" style="width:${ps}%"></i><i class="ln" style="width:${pc}%"></i></span></div>
+      return `<div class="punit"><div class="puh">${u && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">` : ''}<span><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
+        <span class="pum">${s.studied} / ${s.total} studied · ${s.learned} learned${s.due ? ` · <em class="rvw">${s.due} to review</em>` : ''}</span><span class="pbar two"><i class="st" style="width:${ps}%"></i><i class="ln" style="width:${pc}%"></i></span></span></div>
         <div class="wdb"><button data-study="${d.unit}" ${q ? '' : 'disabled'}>${q ? 'Practise' : 'Done for today ✓'}</button><button class="ghost" data-wlist="${d.unit}" aria-expanded="false">Word list</button></div>
         <div class="wlist" id="wl${d.unit}" hidden>${d.cards.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
           <span><b>${esc(c.w)}</b><small>${esc(c.d)}</small></span><i class="lv l${levelOf(c)}">${LEVELS[levelOf(c)]}</i></div>`).join('')}</div></div>`; }).join('')}
