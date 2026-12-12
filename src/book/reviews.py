@@ -284,7 +284,7 @@ R4 = {
  'cul_q2': 'Discuss. How will you use English in the next year? Make a plan with three concrete steps.',
  'cul_box': ('Building your network', 'In many international companies, jobs are found through contacts. A short message after a conference, a thank-you after a project and a regular update to old colleagues keep your network alive.'),
  'progress': 'Look back at Unit 1. What can you do in English now that you couldn\'t do then? Write three things.',
- 'tb_game': 'This is the last game of the book – make it a celebration. Revise the first, second and third conditionals, trends, signposting, feedback and the STAR method before you start. Accept any correct third conditional for <i>If I hadn't studied English, …</i> (<i>… I wouldn't have got this job</i>).',
+ 'tb_game': 'This is the last game of the book – make it a celebration. Revise the first, second and third conditionals, trends, signposting, feedback and the STAR method before you start. Accept any correct third conditional for <i>If I hadn\'t studied English, …</i> (<i>… I wouldn\'t have got this job</i>).',
  'tb_read': '1 Japan  2 four people  3 No, it is a plus.  4 in Seoul',
  'tb_listen': "Head of People · 22 · 30 · more than 1,000% · Japan",
  'tb_med1': "Hi! The GoMart contract in simple words: only GoMart can sell our bars in convenience stores in Korea for 12 months. If bars are still unsold 90 days after delivery, we buy them back at the same price. GoMart pays us within 30 days of the invoice. Easy!",

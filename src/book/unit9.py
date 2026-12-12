@@ -44,14 +44,14 @@ def p99():
     left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u9a6', body=table(['The past passive', 'Reported speech'], [
         ['Three videos <b>were posted</b> in four weeks.', '"It\'s tasty." → She <b>said</b> it <b>was</b> tasty.'],
         ['The campaign <b>was launched</b> in May.', '"We\'ll order more." → They <b>said</b> they <b>would</b> order more.'],
-        ['The bars <b>were made</b> in Brazil.', '"Do you sell online?" → He <b>asked if</b> we <b>sold</b> online.'],
-        ['The videos <b>were watched</b> 1.8 million times.', '"Send me the figures." → She <b>told me to send</b> her the figures.']], 't mt') +
+        ['The bars <b>were made</b> in Brazil.', '"I saw the video." → He <b>told me</b> he <b>had seen</b> the video.'],
+        ['The videos <b>were watched</b> 1.8 million times.', '"I can\'t open the box." → She <b>told us</b> she <b>couldn\'t</b> open the box.']], 't mt') +
         ol(['In <i>Three videos were posted</i>, do we know who posted them? Is it important?', 'How do we make the past passive?', '"It\'s tasty." → She said it ___ tasty. Which verb form?', 'Which is correct: <i>He told that …</i> or <i>He said that …</i>?'])),
         ex(7, 'Choose the correct form.', 'i', 5, hs='u9a7', body=ol(['The campaign <b>was launched / launched</b> in March.', 'The bars <b>were made / made</b> in Brazil.', 'She <b>told / said</b> me that she loved the yuzu bar.',
-            'He said he <b>had seen / has seen</b> the video the day before.', 'They asked if we <b>sold / do we sell</b> online.', 'She told us <b>to send / send</b> her the figures.', 'The results <b>were presented / are presented</b> to the board last week.']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
+            'He said he <b>had seen / has seen</b> the video the day before.', 'They told us they <b>would / will</b> order more.', 'One customer <b>said / told</b> the box was hard to open.', 'The results <b>were presented / are presented</b> to the board last week.']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
         ex(8, 'Look again at the comments on page 97. Report what the customers said.', 'p', 5, body='<div class="model">One customer said she had seen the bars on Minji\'s channel.</div>')]
-    right = [box('gr', 'Check the rules', "<p><b>Past passive</b> was / were + past participle<br>We use it when the action is more important than the person who did it.<br><i>The video <b>was posted</b> on Friday.</i> · <i>… <b>by</b> Minji</i> (only if important)</p><hr><p><b>Reported speech</b> – the tense usually moves back:<br>is → was · will → would · have seen / saw → had seen · can → could<br><b>say</b> (that) … · <b>tell</b> + person (that) …<br><b>ask</b> + <i>if</i> / wh- + normal word order: <i>He asked where it <b>was made</b>.</i><br><b>tell / ask</b> + person + <i>to</i> + infinitive: <i>She told me <b>to call</b> her.</i></p>"),
-             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">He told that it was good.</span><span class="ok">He said that it was good.</span><span class="x">She asked if did we sell it.</span><span class="ok">She asked if we sold it.</span><span class="x">The campaign launched in May.</span><span class="ok">The campaign was launched in May.</span><span class="x">She said me …</span><span class="ok">She told me …</span></div>')]
+    right = [box('gr', 'Check the rules', "<p><b>Past passive</b> was / were + past participle<br>We use it when the action is more important than the person who did it.<br><i>The video <b>was posted</b> on Friday.</i> · <i>… <b>by</b> Minji</i> (only if important)</p><hr><p><b>Reported speech</b> – the tense usually moves back:<br>is → was · will → would · have seen / saw → had seen · can → could<br><b>say</b> (that) …: <i>She <b>said</b> (that) it was good.</i><br><b>tell</b> + person (that) …: <i>She <b>told me</b> (that) it was good.</i><br>Pronouns change too: <i>&quot;<b>I</b> love it.&quot;</i> → <i>She said <b>she</b> loved it.</i></p>"),
+             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">He told that it was good.</span><span class="ok">He said that it was good.</span><span class="x">She said she will order more.</span><span class="ok">She said she would order more.</span><span class="x">The campaign launched in May.</span><span class="ok">The campaign was launched in May.</span><span class="x">She said me …</span><span class="ok">She told me …</span></div>')]
     return UN.two(99, 'the passive (past) · reported speech', 'Language focus · Grammar', 'It was posted … She said …', left, right)
 
 def p100():
@@ -71,14 +71,14 @@ def p101():
     ul = table(['', 'Useful expressions'], [
         ['Describing a campaign', 'The aim was to … · We targeted … · Three videos were posted …'],
         ['Results', 'The figures show that … · Sales went up / rose by 65%. · It exceeded our expectations.'],
-        ['What people said', 'Customers told us that … · Many said they had … · One customer asked if …'],
+        ['What people said', 'Customers told us that … · Many said they had … · One customer said she couldn\'t …'],
         ['Starting a pitch', 'Imagine if … · Let me tell you a story. · Last year, …'],
         ['Proof', 'In our test, … · 40% of buyers came back. · One customer told us …'],
         ['Closing', 'So what we\'re proposing is … · Can we start with …? · What would you need to say yes?']], 't keycol', ['27%', '73%'])
-    left = [ex(12, 'Leo reports the results to Marina. Complete the conversation. Then listen and check.', 'ip', 6, audio='9.2', hs='u9a12', body='<div class="wbox">were · watched · up · said · told · if</div>' + dialogue([
+    left = [ex(12, 'Leo reports the results to Marina. Complete the conversation. Then listen and check.', 'ip', 6, audio='9.2', hs='u9a12', body='<div class="wbox">were · watched · up · said · told · couldn\'t</div>' + dialogue([
         ('LEO', f'Three videos {B("s")} (1) posted in four weeks. They were {B()} (2) 1.8 million times.'), ('MARINA', 'And sales?'),
         ('LEO', f'Sales went {B("s")} (3) by 65%. Almost two thirds of customers {B()} (4) they had seen the bars on Minji\'s channel.'),
-        ('LEO', f'Some {B()} (5) us it was a bit expensive, and one customer asked {B("s")} (6) we sold the bars in convenience stores.')])),
+        ('LEO', f'Some {B()} (5) us it was a bit expensive, and one customer said she {B()} (6) find the bars in convenience stores.')])),
         box('str', 'Strategy · Storytelling in sales', '<p>Facts tell, stories sell. Start with a person and a problem (<i>Every morning, Mina has no time for breakfast …</i>), show how your product helps, then add one or two figures as proof. End with a clear next step.</p>')]
     right = [lex(ex(13, 'Numbers and percentages. Listen. How do we say these numbers?', 'i', 4, audio='9.3', body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:1mm 6mm;margin-top:2mm;font-size:13px"><div>1 1.8 million</div><div>5 2/3</div><div>2 9.4%</div><div>6 0.5%</div><div>3 65%</div><div>7 5:1</div><div>4 12,500</div><div>8 2027</div></div><p style="font-size:11.2px;color:#5d6b7e">No -s: <i>two million, five thousand, ten percent</i>. Decimals: <i>point</i>.</p>'), 'u9L13'),
              ex(14, 'Listen again and repeat. Then write six numbers for your partner to say.', 'p', 3, audio='9.3'),
@@ -96,7 +96,7 @@ def p102():
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Cold brew coffee · Lisbon<br>– aim: students know it<br>– May: 3,000 samples, 2 unis + video<br>– video 240k views, sales +38%<br>– "love the taste" / "can too big"<br>– café: "deliver twice a week?"</div>'
     left = [m, ex(21, 'Match each colour in the report to its content.', 'i', 3, hs='u9a16', body=opts(['a aim', 'd customer feedback', 'b what we did', 'e recommendations', 'c results'])),
             ex(22, 'Find examples of the passive and of reported speech in the report. Why are they useful in reports?', 'p', 4)]
-    right = [box('ul', 'Useful phrases', "<p><b>Aim</b> The aim of the campaign was to …<br><b>What we did</b> … were given out / posted / sent …<br><b>Results</b> Sales rose / fell by … · … was / were seen by …<br><b>Feedback</b> Customers told us that … · Many said (that) … · One customer asked if …<br><b>Recommendations</b> We recommend + -ing … · We suggest …</p>"),
+    right = [box('ul', 'Useful phrases', "<p><b>Aim</b> The aim of the campaign was to …<br><b>What we did</b> … were given out / posted / sent …<br><b>Results</b> Sales rose / fell by … · … was / were seen by …<br><b>Feedback</b> Customers told us that … · Many said (that) … · Some told us they couldn't …<br><b>Recommendations</b> We recommend + -ing … · We suggest …</p>"),
              box('str', 'Strategy · Headings and numbers', '<p>Busy managers scan reports. Use short headings, put the most important number in the first line of each part, and keep opinions for the recommendations.</p>'),
              ex(23, 'Read the notes. Write a campaign report (about 150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(103, 'describing results', 'Writing', 'A campaign report', left, right, intro='A short report tells busy readers what you did, what happened and what to do next – in less than a minute.')
@@ -105,8 +105,8 @@ def p103():
     left = [ex(16, 'Look at the photo. Why are Ji-woo and Leo so excited?', 'p', 3),
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='9.4', hs='u9a20', body=ticks(["Minji's video was posted on Friday.", 'It was watched three million times in a week.', 'The bars sold out in eleven stores.', 'Ms Han saw the video herself on TV.', 'GoMart has 4,000 stores.', 'Leo will meet Ms Han on Wednesday.'])),
             ex(18, 'Listen again. True or false?', 'i', 5, audio='9.4', hs='u9a21', body=ol(['In the video, Minji is eating a bar on the subway.', 'Minji is laughing in the video.', 'Ms Han is the director for new products.', 'Ms Han asked for a long presentation.', 'Customers say the bars taste like home.']))]
-    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 164.', 'i', 4, hs='u9a22', body=ol([f'It {B("s")} posted on Friday night.', f'Hundreds of people asked where they {B()} buy the bars.', f'She said the bars {B("s")} sold out in eleven stores.',
-                f'My team {B()} me it was your product.', f'The flavours were {B()} here in Seoul.', f'She asked me to {B()} her our story.'])),
+    right = [ex(19, 'Complete what they say. Then check in the audioscript on page 164.', 'i', 4, hs='u9a22', body=ol([f'It {B("s")} posted on Friday night.', f'Hundreds of people said they {B()} to buy the bars.', f'She said the bars {B("s")} sold out in eleven stores.',
+                f'My team {B()} me it was your product.', f'The flavours were {B()} here in Seoul.', f'She said she wanted to {B()} our story.'])),
              ex(20, 'Discuss. Why does Ms Han want a story, not a product presentation? Write the first sentence of Leo\'s pitch.', 'g', 5)]
     return UN.connected(102, 9, 'Going viral', "The bars are in twenty Hanbit stores, and the influencer test with Minji is almost finished. It's Monday morning at the small Verdeo office in Seoul. Ji-woo has news.",
         ('u9-connected', 'Ji-woo excitedly showing Leo a viral video on her phone', 'Photorealistic photo, small bright startup office in Seoul, a young Korean woman (Ji-woo) excitedly showing her phone to a Brazilian man in his early thirties (Leo) who looks amazed, a laptop on the desk with a social media page full of comments, boxes of snack bars in yellow packs, morning light, 16:9'),
@@ -124,12 +124,12 @@ def p105():
     return UN.nutshell(105, [
         ('Marketing and sales', 'campaign · target market · brand awareness · influencer · reach · engagement · conversion rate · word of mouth · lead · ROI'),
         ('Describing results', 'The figures show that … · Sales went up / rose by … · It exceeded our expectations.'),
-        ('Reporting', 'Customers told us that … · Many said they had … · One customer asked if …'),
+        ('Reporting', 'Customers told us that … · Many said they had … · One customer said she couldn\'t …'),
         ('Pitching', 'Imagine if … · Let me tell you a story. · What would you need to say yes?'),
         ('Numbers', '1.8 million · 9.4% · 12,500 · two thirds · five to one')],
         'The past passive · reported speech', [['past passive', 'The video <b>was posted</b> on Friday.'], ['say', 'She <b>said</b> (that) it <b>was</b> tasty.'],
-        ['tell', 'He <b>told me</b> (that) he <b>had seen</b> it.'], ['ask', 'She <b>asked if</b> we <b>sold</b> online.']],
-        'tense moves back · tell + person · reported questions: normal word order',
+        ['tell', 'He <b>told me</b> (that) he <b>had seen</b> it.'], ['tense moves back', 'is → was · will → would · can → could']],
+        'say (that) … · tell + person (that) … · no person after <i>say</i>',
         'Interactive exercises for this unit: marketing words, the passive, reported speech and Episode 9.',
         ['describe a marketing campaign and its aims.', 'talk about results with numbers and percentages.', 'use the past passive to describe what was done.',
          'report what customers and colleagues said.', 'tell a story to make a sales pitch.', 'write a short campaign report.'])

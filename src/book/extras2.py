@@ -29,7 +29,7 @@ def p148():
     r = g('9 · The past passive (p. 99)', [['The video <b>was posted</b> on Friday.', 'singular'], ['The bars <b>were made</b> in Brazil.', 'plural'], ['… <b>by</b> Minji', 'only if the person is important']],
           'was / were + past participle · the action is more important than who did it.')
     r += g('9 · Reported speech (p. 99)', [['"It\'s great." → She <b>said</b> it <b>was</b> great.', 'tense moves back'], ['He <b>told me</b> (that) …', 'tell + person'],
-           ['She <b>asked if</b> we <b>sold</b> online.', 'reported question: normal word order'], ['She <b>told me to send</b> it.', 'instruction: tell + to']], 'is → was · will → would · saw / have seen → had seen · can → could')
+           ['They <b>said</b> they <b>would</b> order more.', 'will → would'], ['She <b>told us</b> she <b>couldn\'t</b> open it.', 'can → could']], 'is → was · will → would · saw / have seen → had seen · can → could')
     return gpage(148, l, r)
 
 def p149():
