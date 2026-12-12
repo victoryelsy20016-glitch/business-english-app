@@ -15,7 +15,7 @@ window.__errs=[];function __rep(m){try{window.__errs.push(m);var b=document.getE
 window.addEventListener('error',function(e){__rep((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0));});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;__rep('Promise: '+(r&&(r.stack||r.message)||r));});
 setTimeout(function(){var it=document.getElementById('intro');if(it&&/(^| )pre( |$)/.test(it.className)){it.className='';__rep('Start-up stopped at the logo screen');}},9000);</script>
-<script>try{var k=JSON.parse(localStorage.getItem("skin"));if(k&&k.b){var r=document.documentElement.style;r.setProperty("--brand",k.b);r.setProperty("--brand2",k.b2)}}catch(e){}</script>
+<script>try{var k=JSON.parse(localStorage.getItem("skin"));if(k&&k.b&&k.on!==false){var r=document.documentElement.style;r.setProperty("--brand",k.b);r.setProperty("--brand2",k.b2)}}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: calm, professional textbook companion
@@ -1111,9 +1111,10 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .ipl.playing .ieq{display:inline-flex}
 .ipl .ieq i{width:3px;height:100%;border-radius:2px;background:linear-gradient(to top,var(--pc) 50%,#fff 50%);transform-origin:50% 100%;transform:scaleY(.12);transition:transform 60ms linear}
 /* appearance: colour themes */
-.skins{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 0 12px}
+.skins{display:none;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 0 12px}
 .skins button{border:2px solid transparent;background:none;border-radius:14px;padding:6px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--ink);font:inherit;font-size:12px;font-weight:600}
 .skins button i{width:44px;height:44px;border-radius:50%;display:block;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 2px 6px rgba(0,0,0,.25)}
+.skins.open{display:grid}
 .skins button.on{border-color:var(--accent);background:var(--soft)}
 /* a track on its own (no exercise): only the player, no repeated title */
 .exin .ponly{padding-top:26px}.exin .ponly .ipl{margin-bottom:0}
@@ -1254,8 +1255,7 @@ input[type=range]{accent-color:#555a61}
 <div class="setsheet" id="setSheet" role="dialog" aria-label="Settings"><div class="setin">
   <div class="sethd"><h3>Settings</h3><button class="iconbtn" data-setclose="1" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="setsec">Appearance</div>
-  <p class="setnote">Choose the colour of the app: top bar, player, buttons and covers.</p>
-  <div class="skins" id="skinBox"></div>
+  <div id="skinBox"></div>
   <div class="setsec">Sounds</div>
   <div id="sndBox"></div>
   <div class="setsec">Teacher mode</div>
@@ -2772,12 +2772,21 @@ $('sfxBtn').classList.toggle('off', !SFX);
 /* appearance: professional colour themes (deep, sober tones; the gold accent stays) */
 const SKINS = [['Navy', '#13223a', '#1f3a5c'], ['Royal', '#12306b', '#1d4a9c'], ['Petrol', '#0c3a45', '#145868'], ['Forest', '#113a2c', '#1b5a44'],
   ['Burgundy', '#4a1626', '#6e2338'], ['Plum', '#2c1f4e', '#433079'], ['Graphite', '#22262b', '#3a4047'], ['Espresso', '#35241a', '#523a2b']];
-function skinMeta(){ const d = document.documentElement.dataset.theme === 'dark', k = store.get('skin', null); document.querySelector('meta[name=theme-color]').content = d ? '#0b1018' : (k && k.b) || '#13223a'; }
-function renderSkins(){ const cur = (store.get('skin', null) || {}).b || SKINS[0][1];
-  $('skinBox').innerHTML = SKINS.map(([n, b, b2], i) => `<button data-skin="${i}" class="${b === cur ? 'on' : ''}" aria-label="${n} colour"><i style="background:linear-gradient(135deg,${b},${b2})"></i>${n}</button>`).join(''); }
-document.addEventListener('click', e => { const sb = e.target.closest('[data-skin]'); if (!sb) return;
-  const [, b, b2] = SKINS[+sb.dataset.skin], r = document.documentElement.style; r.setProperty('--brand', b); r.setProperty('--brand2', b2);
-  store.set('skin', { b, b2 }); renderSkins(); skinMeta(); });
+let skinOpen = false;
+function skinGet(){ const k = store.get('skin', null); return k && k.b ? { on: k.on !== false, b: k.b, b2: k.b2 } : { on: false, b: '#13223a', b2: '#1f3a5c' }; }
+function skinApply(){ const k = skinGet(), r = document.documentElement.style;
+  if (k.on){ r.setProperty('--brand', k.b); r.setProperty('--brand2', k.b2); } else { r.removeProperty('--brand'); r.removeProperty('--brand2'); }   // off: the original navy
+  skinMeta(); }
+function skinMeta(){ const d = document.documentElement.dataset.theme === 'dark', k = skinGet(); document.querySelector('meta[name=theme-color]').content = d ? '#0b1018' : k.on ? k.b : '#13223a'; }
+function renderSkins(){ const k = skinGet(), name = (SKINS.find(x => x[1] === k.b) || SKINS[0])[0], open = skinOpen && k.on;
+  $('skinBox').innerHTML = `<div class="setrow"><span>App colour<small>${k.on ? 'Your colour is on' : 'Off: the original colour of the app'}</small></span><button class="tgl${k.on ? ' on' : ''}" id="skinTog" aria-pressed="${k.on}">${k.on ? 'On' : 'Off'}</button></div>
+    <button class="clkpick${open ? ' open' : ''}" id="skinPick" aria-expanded="${open}"${k.on ? '' : ' disabled'}><span>Colour</span><b>${name}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="skins${open ? ' open' : ''}">${SKINS.map(([n, b, b2], i) => `<button data-skin="${i}" class="${b === k.b ? 'on' : ''}" aria-label="${n} colour"><i style="background:linear-gradient(135deg,${b},${b2})"></i>${n}</button>`).join('')}</div>`; }
+document.addEventListener('click', e => {
+  if (e.target.closest('#skinTog')){ const k = skinGet(); k.on = !k.on; if (k.on) skinOpen = true; store.set('skin', k); skinApply(); renderSkins(); return; }
+  if (e.target.closest('#skinPick')){ skinOpen = !skinOpen; renderSkins(); return; }
+  const sb = e.target.closest('[data-skin]'); if (!sb) return;
+  const [, b, b2] = SKINS[+sb.dataset.skin]; store.set('skin', { on: true, b, b2 }); skinApply(); renderSkins(); });
 renderSkins();
 $('themeBtn').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; store.set('theme', t); applyTheme(t); toast(t === 'dark' ? 'Night mode on' : 'Night mode off'); };
 
