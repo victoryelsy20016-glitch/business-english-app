@@ -30,15 +30,15 @@ TRACKS = [
   "LEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\n"
   "HANA: Only you, Leo. … And that's a nice shirt.\n"
   "LEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\n"
-  "HANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n"
+  "HANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\n"
   "LEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\n"
   "JI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, sent new invitations and called everyone. We started only thirty minutes late.\n"
   "LEO: Impressive. And if you join Verdeo, what will you do in your first month?\n"
-  "JI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n"
+  "JI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\n"
   "HANA: Well?\n"
   "LEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\n"
   "HANA: He isn't. He arrived an hour late and didn't apologise.\n"
-  "LEO: Then I think we've found our marketing assistant.\n"
+  "LEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\n"
   "JI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\n"
   "LEO: Busan, I love you."},
 ]

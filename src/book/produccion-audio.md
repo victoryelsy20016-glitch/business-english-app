@@ -1,0 +1,114 @@
+# Guía de producción de audio
+
+Solo para grabar. La app no lee este archivo. El texto de cada pista está en `book.js` (campo `script`).
+Formato general: locución de Daniel ("Listening X point Y. [Título]. You are going to hear…"), 1,6 s de silencio, ambiente y conversación.
+
+## 1. Pistas de pronunciación
+
+Voz modelo para las cuatro pistas: **Alice** (británica, clara) `Xb7hH8MSUJpSbSDYk0k2`. Daniel dice solo el número ("One.", "Two."…).
+Entre las dos versiones de una frase: 1 s. Entre frases: 2 s. Sin ambiente.
+La segunda versión es siempre la correcta, salvo en 2.3, que sigue la clave a / b de la app.
+
+### 2.3 · Polite intonation (clave de la app: 1 b · 2 a · 3 a · 4 b)
+
+Ya está grabada (respaldo). Comprobar solo que sigue este orden; no regenerar si coincide.
+
+| N.º | Frase | Versión a | Versión b |
+|---|---|---|---|
+| 1 | Could you send me the file? | plana, aburrida | amable, con más melodía |
+| 2 | Would you mind waiting a moment? | amable | plana |
+| 3 | Sorry, could you repeat that? | amable | plana |
+| 4 | Thanks so much! | plana | amable |
+
+Daniel: "One. A." [frase] "B." [frase] … hasta la 4.
+**2.3b** (escucha y repite): las cuatro frases, solo la versión amable, con 3 s de pausa tras cada una.
+
+### 7.3 · Sounding sympathetic (clave: "the second")
+
+Cada frase dos veces: primero plana, rápida y sin interés; después cálida, un poco más lenta y con caída al final.
+
+1. I'm really sorry about that.
+2. I do apologise.
+3. I completely understand.
+4. That must be VERY frustrating. (acento en "very" en las dos versiones)
+5. Let me sort it out for you.
+
+**7.3b** (escucha y repite): las cinco frases, solo la versión cálida, con 3 s de pausa.
+
+### 10.3 · Tentative intonation (clave: "the second")
+
+Cada frase dos veces: primero plana y directa, con caída seca; después suave y tentativa, con subida y bajada.
+
+1. We were hoping for something a little lower.
+2. That might be a bit difficult for us.
+3. Would you consider a longer contract?
+4. I'm not sure we could agree to that.
+5. Perhaps we could meet in the middle?
+
+**10.3b** (escucha y repite): las cinco frases, solo la versión tentativa, con 3 s de pausa.
+
+### 12.3 · Sounding confident (clave: "the second")
+
+Cada frase dos veces: primero insegura, con subida al final como si fuera pregunta; después segura, con caída clara.
+
+1. I'm very interested in this position.
+2. I've been leading a team of twelve people.
+3. My GREATEST strength is solving problems. (acento en "greatest" en las dos versiones)
+4. I'm ready to take on a new challenge.
+5. I'd be happy to relocate.
+
+**12.3b** (escucha y repite): las cinco frases, solo la versión segura, con 3 s de pausa.
+
+## 2. Cambios de escena
+
+Las líneas entre corchetes del guion no se leen: marcan un cambio de ambiente. Entre escenas, 1,2 s de fundido.
+
+| Pista | Marca | Qué se oye |
+|---|---|---|
+| 6.4 | inicio | Stand de la feria: público, megafonía lejana |
+| 6.4 | [At the café: the interview] | Fundido a cafetería: tazas, máquina de café, voces bajas |
+| 6.4 | [After the interview] | Misma cafetería; una silla se aparta, pasos de Ji-woo alejándose |
+| 6.4 | [Ji-woo comes back with a phone] | Pasos que vuelven, vibración de móvil |
+| 7.4 | inicio | Videollamada: tono de conexión, sonido ligeramente comprimido en Diego, Emma y Ji-woo |
+| 7.4 | [Later: Leo phones Yuna] | Fin de la videollamada; marcación y dos tonos; Yuna con filtro de teléfono |
+| 8.4 | inicio | Sala de reuniones en silencio, aire acondicionado suave |
+| 8.4 | [Mr Park comes in] | Puerta que se abre, pasos firmes, silla |
+| 9.4 | inicio | Oficina pequeña: teclado, calle de Seúl de fondo |
+| 9.4 | [Leo answers his phone] | Tono de móvil; Ms Han con filtro de teléfono |
+| 9.4 | [Leo ends the call] | Pitido de fin de llamada; vuelve la oficina |
+| 11.4 | inicio | Videollamada de noche: oficina vacía; Marina y Rafael comprimidos |
+| 11.4 | [After the call, in the Seoul office] | Tono de salida de la llamada; puerta, pasos rápidos de Ji-woo |
+
+## 3. Voces de los hablantes sin nombre
+
+Los rótulos del guion (SPEAKER 1, CUSTOMER…) no cambian, porque los ejercicios los citan.
+Las voces coreanas de la lista (Hanna, Minzy) se dejan para los personajes fijos.
+Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fijo en la misma pista.
+
+| Pista | Rótulo | Voz | Id |
+|---|---|---|---|
+| 5.1 | VOICEMAIL | la voz de Leo (es su propio buzón) | — |
+| 5.1 | CLIENT | Eric | `cjVigY5qzO86Huf0OWal` |
+| 7.1 | CUSTOMER (llamada 1) | Bill | `pqHfZKP75CvOlQylNhV4` |
+| 7.1 | AGENT (llamada 1) | Steffy | `bm3QvaZ3fUSCRBC3UV1f` |
+| 7.1 | CUSTOMER (llamada 2) | Jessica | `cgSgspJ2msm6clMCkdW9` |
+| 7.1 | AGENT (llamada 2) | Hayes M | `sIivXWc5MTlPIP3kJXhg` |
+| 7.1 | CUSTOMER (llamada 3) | Adam | `pNInz6obpgDQGcFmaJgB` |
+| 7.1 | AGENT (llamada 3) | Audrey | `yL6pMwmWJMYjaFtnzY21` |
+| 8.1 | SPEAKER 1 | Olivia J | `NbkKnEAZ7Bqw4EAkVEaz` |
+| 8.1 | SPEAKER 2 | Chris | `iP95p4xoKVk53GoZ742B` |
+| 8.1 | SPEAKER 3 | Lizzie | `fx3jvic2344K3puajwj4` |
+| 9.1 | CUSTOMER 1 | Sarah (acento chino) | `glxVmD2FdOcfKDdbpmeV` |
+| 9.1 | CUSTOMER 2 | Satsuki | `PMywtDIkmVxlM8xUM9s8` |
+| 9.1 | CUSTOMER 3 | Sam Lau | `dPsmJSSFU0RUVsYhPEOU` |
+| 9.1 | CUSTOMER 4 | Will | `bIHbv24MWmeRgasZH58o` |
+| 9.1 | CUSTOMER 5 | Laura | `FGY2WhTYpPnrIDTdsKH5` |
+| 11.1 | SPEAKER 1 | Alice | `Xb7hH8MSUJpSbSDYk0k2` |
+| 11.1 | SPEAKER 2 | George | `JBFqnCBsd6RMkjVDRZzb` |
+| 11.1 | SPEAKER 3 | Matilda | `XrExE9yKIg1WjnnlVkGX` |
+| 11.1 | SPEAKER 4 | Roger | `CwhRBWXzGAHq8TQ4Fs17` |
+| 12.1 | SPEAKER 1 (mujer) | Lily | `pFZP5JQG7iQjIQuC4Bku` |
+| 12.1 | SPEAKER 2 (hombre) | Victor Cerport | `tZ8fBzj3JtTVk5wUCauh` |
+| 12.1 | SPEAKER 3 (mujer) | Aanya | `HIV79KYHQPaNXzt1u6FR` |
+| R3 | AGENT | la voz de Sara (se presenta por su nombre) | — |
+| R3 | CUSTOMER | Bella | `hpp4J3VqNfWAUOO0d1Us` |

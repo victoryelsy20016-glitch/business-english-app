@@ -21,7 +21,7 @@ TRACKS = [
   "1 The shelf life is nine months. 2 What's the price point? 3 It's a healthy snack bar. 4 We met at a trade fair. 5 Call customer service. 6 Our sales team is in Seoul."},
  {'id': '8.4', 'title': 'Connected · Ep. 8: The taste test', 'src': '', 'script':
   "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\n"
-  "LEO: Then let's keep it simple. Ji-woo, would you like to start?\n"
+  "LEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\n"
   "MR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\n"
   "JI-WOO: Of course. This is our yuzu bar. Please try it.\n"
   "MR PARK: Hm. It's … good. Fresher than I expected.\n"
