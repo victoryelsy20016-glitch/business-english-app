@@ -1072,17 +1072,20 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .big{width:64px;height:44px;border-radius:6px}
 .big svg{width:22px;height:22px}
 /* ===== listening player (inside the exercise sheet): compact navy card, waveform + round play button ===== */
-.ipl{--pc:#3ccb6e;--pb:rgba(255,255,255,.3);--pt:#fff;--pm:#b8c5d8;background:linear-gradient(135deg,var(--brand),var(--brand2));border:1px solid var(--brand);border-radius:14px;box-shadow:0 3px 12px rgba(10,18,30,.22);padding:8px 12px 6px;margin:4px auto 12px;display:block;max-width:330px}
+.ipl{--pc:#2cc5a4;--pb:rgba(255,255,255,.5);--pt:#fff;--pm:#b8c5d8;background:linear-gradient(135deg,var(--brand),var(--brand2));border:1px solid var(--brand);border-radius:14px;box-shadow:0 3px 12px rgba(10,18,30,.22);padding:8px 12px 6px;margin:4px auto 12px;display:block;max-width:480px}
 :root[data-theme=dark] .ipl{border-color:#2f4666}
 .ipl .ihd{display:flex;align-items:flex-start;gap:8px}
 .ipl .iin{flex:1;min-width:0}
 .ipl .iin b{display:block;font-size:15px;line-height:1.2;color:var(--pt);letter-spacing:.1px}
 .ipl .iin>span{display:block;font-size:12.5px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ipl .iin i{font-style:normal}
-.ipl .iwave{position:relative;height:26px;margin:6px 0 1px;--p:0%}
+.ipl .iwave{position:relative;height:44px;margin:6px 0 1px;--p:0%}
 .ipl .iwv{position:absolute;inset:0;background:linear-gradient(90deg,var(--pc) var(--p),var(--pb) var(--p));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .ipl .iwave .irng{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer;touch-action:none}
-.ipl .iwd{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pc);left:var(--p);pointer-events:none}
+.ipl .iwd{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pc),0 0 8px 3px rgba(44,197,164,.85),0 0 20px 8px rgba(44,197,164,.4);left:var(--p);pointer-events:none}
+.ipl .iwd::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(120,255,225,.75);box-shadow:0 0 10px rgba(44,197,164,.9),inset 0 0 6px rgba(44,197,164,.6)}
+@media (prefers-reduced-motion:no-preference){.ipl.playing .iwd::before{animation:ihalo 1.4s ease-in-out infinite}}
+@keyframes ihalo{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 .ipl .itm{display:flex;justify-content:space-between;font-size:11.5px;color:var(--pm);font-variant-numeric:tabular-nums}
 .ipl .ictl{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px}
 .ipl .ictl button{border:none;background:none;color:var(--pt);cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;padding:0;position:relative}
@@ -1092,7 +1095,7 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .ipl .ictl .ipp svg{width:20px;height:20px}
 .ipl .ictl .ipp:active{background:#fff;filter:brightness(.9)}
 .ipl .ictl .isk{font-size:8px;font-weight:800;position:absolute;inset:0;display:grid;place-items:center;padding-top:2px;pointer-events:none}
-.ipl .ictl .ilp.on{color:var(--pc);background:rgba(60,203,110,.18)}
+.ipl .ictl .ilp.on{color:var(--pc);background:rgba(44,197,164,.2)}
 .ipl .ictl .ispd{width:auto;min-width:50px;height:28px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:700;font-size:12.5px;padding:0 9px;color:var(--pt)}
 .ipl .ictl .icc{width:auto;padding:0 7px;font-size:11.5px;font-weight:700;border:1.6px solid var(--pt);border-radius:6px;height:23px;background:none;color:var(--pt)}
 .ipl .ictl .icc.on{background:var(--pc);border-color:var(--pc);color:#13223a}
@@ -2140,9 +2143,11 @@ function goEx(d, k){
 /* listening sheet: opens over the page (never leaves the book) */
 function waveMask(id){   // a fixed pseudo-waveform per track, drawn as a mask so the played part can be coloured
   let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const n = 64, rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296; let r = '';
-  for (let i = 0; i < n; i++){ const e = Math.sin(Math.PI * (i + .5) / n) * .35 + .55, v = Math.max(.14, Math.min(1, e * (.4 + rnd() * .75))), hh = v * 34;
-    r += `<rect x="${(i * 100 / n + .25).toFixed(2)}" y="${((34 - hh) / 2).toFixed(1)}" width="${(100 / n * .52).toFixed(2)}" height="${hh.toFixed(1)}" rx=".5"/>`; }
+  const n = 92, rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296; let r = '';
+  const ph = rnd() * 6, f1 = 5 + rnd() * 4, f2 = 11 + rnd() * 6;   // bursts like phrases of speech: tall groups, short gaps
+  for (let i = 0; i < n; i++){ const x = i / n, env = .5 + .3 * Math.sin(x * f1 * Math.PI + ph) + .2 * Math.sin(x * f2 * Math.PI + ph * 2);
+    const v = Math.max(.16, Math.min(1, env * (.6 + rnd() * .95))), hh = v * 34, w = 100 / n * .66, cx = i * 100 / n + 100 / n / 2;
+    r += `<polygon points="${(cx - w / 2).toFixed(2)},17 ${cx.toFixed(2)},${(17 - hh / 2).toFixed(1)} ${(cx + w / 2).toFixed(2)},17 ${cx.toFixed(2)},${(17 + hh / 2).toFixed(1)}"/>`; }
   return "url('data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34" preserveAspectRatio="none">${r}</svg>`).replace(/'/g, '%27') + "')";
 }
 function playerHTML(t){
