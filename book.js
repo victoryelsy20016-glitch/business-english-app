@@ -204,7 +204,7 @@ const BOOK = {
     {
      "id": "1.2",
      "title": "At the coffee break",
-     "src": "",
+     "src": "audio/1.2.mp3",
      "script": "SARA: Excuse me, I don't think we've met. Is this seat free?\nAHMED: Yes, of course. Please, sit down.\nSARA: Thanks. I'm Sara, by the way.\nAHMED: Nice to meet you, Sara. I'm Ahmed. So, what do you do?\nSARA: I'm an accountant for a hotel chain in Madrid.\nAHMED: That sounds great! I've always wanted to work in tourism.\nSARA: Really? What about you?\nAHMED: I'm in IT. I look after the network for a university. … Oh, the next session is starting. It's been a pleasure meeting you.\nSARA: You too. Let's keep in touch."
     },
     {

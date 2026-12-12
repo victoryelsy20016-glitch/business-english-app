@@ -1099,6 +1099,27 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .ipl .iscr{display:none;margin:6px 0 4px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.1);font-size:13.5px;line-height:1.5;white-space:pre-wrap;color:var(--pt);max-height:30vh;overflow:auto}
 .ipl .iscr.on{display:block}
 .ipl.playing{border-color:var(--pc)}
+/* while the track plays: equaliser + "Now playing" by the title, a soft pulse round the play button, the card glows */
+.ipl .iin b{display:flex;align-items:center;gap:7px}
+.ipl .ieq{display:none;align-items:flex-end;gap:2px;height:13px}
+.ipl .ieq i{width:3px;height:100%;border-radius:2px;background:var(--pc);transform-origin:50% 100%;transform:scaleY(.3)}
+.ipl .inow{display:none;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--pc);margin-left:auto}
+.ipl.playing .ieq{display:inline-flex}.ipl.playing .inow{display:inline}
+.ipl.playing{box-shadow:0 0 0 1px var(--pc),0 6px 22px rgba(232,160,56,.32)}
+.ipl.playing .iwd{box-shadow:0 0 0 2px var(--pc),0 0 0 6px rgba(232,160,56,.3)}
+.ipl.playing .ipp::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--pc);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+  .ipl.playing .ieq i{animation:ieq .9s ease-in-out infinite}
+  .ipl.playing .ieq i:nth-child(2){animation-delay:-.45s;animation-duration:.7s}
+  .ipl.playing .ieq i:nth-child(3){animation-delay:-.2s;animation-duration:1.05s}
+  .ipl.playing .ieq i:nth-child(4){animation-delay:-.65s;animation-duration:.8s}
+  .ipl.playing .ipp::after{animation:ipulse 1.6s ease-out infinite}
+  .ipl.playing .iwv{animation:iwbreath 1.8s ease-in-out infinite}
+}
+@keyframes ieq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes ipulse{0%{transform:scale(.9);opacity:.75}100%{transform:scale(1.35);opacity:0}}
+@keyframes iwbreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.25)}}
+@media (prefers-reduced-motion:reduce){.ipl.playing .ieq i{transform:scaleY(.7)}}
 /* a track on its own (no exercise): only the player, no repeated title */
 .exin .ponly{padding-top:26px}.exin .ponly .ipl{margin-bottom:0}
 .ctrls{gap:8px}.ctrls .c{width:56px;height:44px;border-radius:6px;font:700 13px/1 -apple-system,"Helvetica Neue",Arial,sans-serif}
@@ -2145,7 +2166,7 @@ function playerHTML(t){
   const i = flat.indexOf(t), wm = waveMask(t.id);
   const B = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M${d < 0 ? '4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5' : '20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5'}"/></svg><span class="isk">10</span>`;
   return `<div class="ipl" data-ipl="${i}">
-      <div class="ihd"><div class="iin"><b>Track ${esc(t.id)}</b><span>${esc(t.title)}<i class="isub"></i></span></div></div>
+      <div class="ihd"><div class="iin"><b>Track ${esc(t.id)}<span class="ieq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><em class="inow">Now playing</em></b><span>${esc(t.title)}<i class="isub"></i></span></div></div>
       <div class="iwave"><div class="iwv" style="-webkit-mask-image:${wm};mask-image:${wm}"></div><i class="iwd"></i><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"></div>
       <div class="itm"><span class="icur">0:00</span><span class="idur">0:00</span></div>
       <div class="ictl">
