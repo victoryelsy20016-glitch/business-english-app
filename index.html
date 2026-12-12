@@ -1141,8 +1141,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root[data-theme=dark] .stage{background:color-mix(in srgb,#0b0f14 50%,transparent)}
 @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
   .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a,.wcard .go{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-  .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a{background:color-mix(in srgb,var(--card) 94%,transparent);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 16px rgba(19,34,58,.10)}
+  .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a{background:color-mix(in srgb,var(--card) 84%,transparent);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 16px rgba(19,34,58,.10)}
   :root[data-theme=dark] .wcard,:root[data-theme=dark] .ptile,:root[data-theme=dark] .prow,:root[data-theme=dark] .track,:root[data-theme=dark] .unit,:root[data-theme=dark] .lesson,:root[data-theme=dark] .script,:root[data-theme=dark] .tcard,:root[data-theme=dark] .tres a{border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 16px rgba(0,0,0,.3)}
+  .wdeck,.punit,.pblock,.wgoal,.wsum div,.pstats>*{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
   .pill,.chips a,.opt{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 }
 /* phones: slimmer header and tool bars, so the page gets more room */
