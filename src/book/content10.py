@@ -160,7 +160,7 @@ PAGES = {
    it(14, 'Repeat', 'Pairs · 3 min · Audio 10.3', 3, "<p>Pairs soften direct sentences from the teacher: <i>That's too expensive.</i> → <i>That might be a bit expensive for us.</i></p>"),
    it(15, 'Mini-negotiation', 'Pairs · 8 min', 8, "<p>Students negotiate a used bike or a holiday flat with the cards. They must make two proposals and one concession.</p>")]},
  '116': {'title': 'Connected · Episode 10: Final offer', 'items': [
-   it('', '', '', 0, "<p><b>The story so far.</b> After Minji's video went viral, GoMart's Ms Han invited Leo to pitch. Now Leo and Rafael are negotiating the contract for 4,000 convenience stores.</p>"),
+   it('', '', '', 0, "<p><b>The story so far.</b> After Minji's video went viral, GoMart's Ms Han invited Leo to pitch. Rafael has flown in from São Paulo, and now he and Leo are negotiating the contract for 4,000 convenience stores.</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict the result: deal, no deal, or a surprise?</p>"),
    it(17, 'Final offer', 'Individual · 4 min · Audio 10.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (1,000 stores), 6 (they reach a deal)')),
    it(18, 'True or false?', 'Individual · 5 min · Audio 10.4', 5, A('1 F – very expensive  2 T  3 F – 1,350  4 T  5 T')),

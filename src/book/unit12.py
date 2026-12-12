@@ -101,7 +101,7 @@ def p136():
 
 def p137():
     left = [ex(16, 'Look at the photo. What has changed since Episode 6 in Busan?', 'p', 3),
-            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='12.4', hs='u12a20', body=ticks(['Leo has been in Seoul for a year.', 'Marina is unhappy with the numbers.', 'Hana has been interviewing for the Japan launch.', 'Ji-woo talked about the wrong delivery in her interview.', 'Ji-woo says no to the job.', 'Leo is wearing the shirt from Busan.'])),
+            ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='12.4', hs='u12a20', body=ticks(['Leo has been Head of Asia for a year.', 'Marina is unhappy with the numbers.', 'Hana has been interviewing for the Japan launch.', 'Ji-woo talked about the wrong delivery in her interview.', 'Ji-woo says no to the job.', 'Leo is wearing the shirt from Busan.'])),
             ex(18, 'Listen again. True or false?', 'i', 5, audio='12.4', hs='u12a21', body=ol(["Leo thinks it's the best job he has ever had.", 'Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', 'Verdeo is launching in Japan because of Min-jun.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 167.', 'i', 4, hs='u12a22', body=ol([f"We've been working non-{B()} since the GoMart deal.", f"She's been {B()} all week for the Japan launch.", f"She's been doing half of that job for {B()} already.",
                 f"I won't let you {B()}.", f"If you'd asked for help last year, you {B()} be so tired now.", f"If you hadn't hired Ji-woo, we wouldn't be {B()} in Japan now."])),

@@ -105,7 +105,7 @@ def p117():
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 165.', 'i', 4, hs='u10a22', body=ol([f'If the bars were by the till, sales {B()} be much higher.', f'1,350 is our {B()} offer.', f"Can I ask what's really {B()} for you here?",
                 f'So what {B("s")} we shared the risk?', f"If the bars don't sell, we'll take {B()} the unsold stock.", f"Without that question, we'd {B('s')} on the plane home now."])),
              ex(20, 'Discuss. How did Leo break the deadlock? Was it a win-win deal?', 'g', 5)]
-    return UN.connected(116, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Leo and Rafael have flown in from São Paulo. There's one big question left: exclusivity.",
+    return UN.connected(116, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Rafael has flown in from São Paulo to join Leo in Seoul. There's one big question left: exclusivity.",
         ('u10-connected', 'Tense negotiation: Ms Han, Leo and Rafael at a table', 'Photorealistic photo, tense moment in a negotiation in a Seoul office, a calm Korean businesswoman in her fifties (Ms Han) with folded hands, a Brazilian man in his early thirties (Leo) leaning forward asking a question, a Brazilian man in his forties with glasses (Rafael) looking worried, contract papers on the table, 16:9'),
         left, right, '<p>Episode 11: <i>The launch pitch</i> – Leo presents the Korea results to the board – and asks for something big.</p>')
 

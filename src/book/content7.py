@@ -26,22 +26,22 @@ TRACKS = [
   "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\n"
   "Each sentence twice: first flat and bored, then warm and sympathetic, with a fall at the end."},
  {'id': '7.4', 'title': 'Connected · Ep. 7: The wrong delivery', 'src': '', 'script':
-  "LEO: Diego, Emma, thanks for joining so quickly. So, what happened?\n"
+  "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\n"
   "DIEGO: OK. On the third of October our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\n"
   "EMMA: And when the system came back, the labels for the two containers were swapped. Nobody noticed. We were moving forty containers that day.\n"
   "LEO: So Seoul got the Lisbon order …\n"
-  "DIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago – she checked the papers and was very confused.\n"
-  "LEO: I can imagine. OK. Hanbit's stores need the Korean bars by next Friday. What can we do?\n"
+  "DIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago – she checked the papers and was very confused.\nJI-WOO: I went to Hanbit's warehouse this morning and checked every box with Yuna. They're all the Brazilian bars, so the stores can't use any of them.\n"
+  "LEO: Thanks, Ji-woo. OK. It's only a small first order, but Hanbit's stores need the Korean bars by next Friday. What can we do?\n"
   "EMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\n"
   "LEO: Who pays for the air freight?\n"
   "EMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\n"
   "LEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n"
   "LEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\n"
   "YUNA: I see. And the Korean flavours?\n"
-  "LEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. And of course we'll collect the wrong boxes at no cost to you.\n"
+  "LEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. Ji-woo will be there to check every box with you. And of course we'll collect the wrong boxes at no cost to you.\n"
   "YUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\n"
   "LEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\n"
-  "YUNA: Ha! I'll ask my team. Maybe Mr Park will like them."},
+  "YUNA: Ha! I'll ask my team. Maybe my boss will like them."},
 ]
 
 EX = {
@@ -160,7 +160,7 @@ PAGES = {
    it(14, 'Repeat', 'Pairs · 3 min · Audio 7.3', 3, "<p>Pairs repeat the sentences, then react to short complaints from the teacher: <i>My hotel room was dirty.</i> – <i>Oh, I'm really sorry about that.</i></p>"),
    it(15, 'Role-play', 'Pairs · 8 min', 8, "<p>Students use the cards. The agent must use all four LAST steps; the customer gives one point for each.</p>" + X('MIXED ABILITY', 'Weaker students keep the table open; stronger customers can be more difficult!'))]},
  '82': {'title': 'Connected · Episode 7: The wrong delivery', 'items': [
-   it('', '', '', 0, "<p><b>The story so far.</b> Leo hired Ji-woo in Busan. Hanbit Foods, a Korean distributor, ordered Verdeo's new Korean flavours. Now the first delivery has arrived in Seoul …</p>"),
+   it('', '', '', 0, "<p><b>The story so far.</b> Leo hired Ji-woo in Busan. After the trade fair, Yuna at Hanbit Foods placed a small first order of Verdeo's new Korean flavours, to try them in five stores. Now the first delivery has arrived in Seoul …</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit possible problems: late, damaged, wrong products, wrong price. Students vote.</p>"),
    it(17, 'What went wrong?', 'Individual · 4 min · Audio 7.4', 4, A('Yes: 1, 2, 4, 5 · No: 3 (no accident), 6 (Nordhaven pays)')),
    it(18, 'True or false?', 'Individual · 5 min · Audio 7.4', 5, A('1 T  2 F – forty containers  3 T  4 F – she thanks him for being honest  5 T')),

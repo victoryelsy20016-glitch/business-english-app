@@ -20,9 +20,9 @@ TRACKS = [
   "1 SHELF life · 2 PRICE point · 3 SNACK bar · 4 TRADE fair · 5 CUSTOMER service · 6 SALES team\n"
   "1 The shelf life is nine months. 2 What's the price point? 3 It's a healthy snack bar. 4 We met at a trade fair. 5 Call customer service. 6 Our sales team is in Seoul."},
  {'id': '8.4', 'title': 'Connected · Ep. 8: The taste test', 'src': '', 'script':
-  "YUNA: Thank you for coming, Leo, Ji-woo. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\n"
+  "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\n"
   "LEO: Then let's keep it simple. Ji-woo, would you like to start?\n"
-  "MR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs another snack bar.\n"
+  "MR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\n"
   "JI-WOO: Of course. This is our yuzu bar. Please try it.\n"
   "MR PARK: Hm. It's … good. Fresher than I expected.\n"
   "JI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\n"
@@ -32,7 +32,7 @@ TRACKS = [
   "LEO: Ha – no. It's the only one. Full stop.\n"
   "MR PARK: I like a man who admits his mistakes. And the packaging?\n"
   "JI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\n"
-  "MR PARK: Hm. Yuna, put them in twenty stores. Three months. Then we'll see.\n"
+  "MR PARK: Hm. Five stores is too small, Yuna. Put them in twenty. Three months. Then we'll see.\n"
   "YUNA: Yes, Mr Park.\n"
   "LEO: Thank you. You won't regret it.\n"
   "MR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."},
@@ -93,7 +93,7 @@ EX = {
    ('Mr Park tries the yuzu bar.', YN, 0), ('He thinks it is too sweet.', YN, 1), ('Leo makes a mistake in English.', YN, 0),
    ('Mr Park puts the bars in 200 stores.', YN, 1), ('The test lasts three months.', YN, 0), ('Mr Park wants a box of the black rice bars.', YN, 0)], audio='8.4'),
  'u8a21': quiz('18 · True or false?', [('Mr Park has thirty minutes.', TF, 1), ('Ji-woo starts the presentation.', TF, 0),
-   ('Mr Park has tried Verdeo bars before.', TF, 1), ('Yuna is not at the meeting.', TF, 1), ('Mr Park likes people who admit mistakes.', TF, 0)], audio='8.4'),
+   ('Hanbit already sells the bars in twenty stores.', TF, 1), ('Yuna is not at the meeting.', TF, 1), ('Mr Park likes people who admit mistakes.', TF, 0)], audio='8.4'),
  'u8a22': gap('19 · What they say', [("It's ___ than I expected.", ['fresher']), ('What this ___ for your customers is a healthy snack.', ['means']),
    ('Our bar is ___ cheaper than the imported brands.', ['slightly']), ("… but it's just as ___.", ['good']),
    ("It's the ___ one made for this market.", ['only']), ('Leave me a ___.', ['box'])]),
@@ -150,10 +150,10 @@ PAGES = {
    it(14, 'Repeat', 'Pairs · 3 min · Audio 8.3', 3, "<p>Pairs make sentences with six compound nouns from the unit and check the stress.</p>"),
    it(15, 'Mini-demo', 'Pairs · 8 min', 8, "<p>Students choose an object from their bag and give a one-minute demo with two features and two benefits.</p>" + X('MIXED ABILITY', 'Weaker students write their benefit sentences first; stronger students take a "tough customer" question.'))]},
  '92': {'title': 'Connected · Episode 8: The taste test', 'items': [
-   it('', '', '', 0, "<p><b>The story so far.</b> After the wrong delivery, the Korean bars arrived on time. Now Leo and Ji-woo meet Hanbit's category manager, Mr Park, who decides which products go into the stores.</p>"),
+   it('', '', '', 0, "<p><b>The story so far.</b> After the wrong delivery, the Korean bars arrived on time, and Leo moved to Seoul for six months to lead the launch. The bars are selling well in Yuna's five test stores. For a bigger order she needs Hanbit's category manager, Mr Park, who decides which products go into the stores.</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: Mr Park looks serious, maybe difficult. Students predict his first question.</p>"),
    it(17, 'The taste test', 'Individual · 4 min · Audio 8.4', 4, A('Yes: 1, 3, 5, 6 · No: 2 (he says it\'s fresher than expected), 4 (twenty stores)')),
-   it(18, 'True or false?', 'Individual · 5 min · Audio 8.4', 5, A('1 F – fifteen minutes  2 T  3 F – it is fresher than he expected  4 F – she invites him  5 T')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 8.4', 5, A('1 F – fifteen minutes  2 T  3 F – only in five test stores  4 F – she invites him  5 T')),
    it(19, 'What they say', 'Individual · 4 min', 4, A('1 fresher  2 means  3 slightly  4 good  5 only  6 box') + X('LANGUAGE NOTE', 'Ask: <i>What was wrong with "by far the only one"?</i> (<i>by far</i> goes with a superlative: <i>by far the best</i>. <i>The only one</i> is not a superlative.)')),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Ji-woo lets him taste first, gives clear benefits; Leo admits his mistake with humour.</p>")]},
  '93': {'title': 'Writing · A product description', 'items': [
