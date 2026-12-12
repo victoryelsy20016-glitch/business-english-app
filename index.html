@@ -1080,12 +1080,14 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 .ipl .iin>span{display:block;font-size:12.5px;color:var(--pm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ipl .iin i{font-style:normal}
 .ipl .iwave{position:relative;height:44px;margin:6px 0 1px;--p:0%}
-.ipl .iwv{position:absolute;inset:0;background:linear-gradient(90deg,var(--pc) var(--p),var(--pb) var(--p));-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.ipl .iwv,.ipl .iwg{position:absolute;inset:0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.ipl .iwv{background:#fff;opacity:.85;clip-path:inset(0 0 0 var(--p))}
+.ipl .iwg{background:var(--pc);clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ipl .iwave .irng{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);margin:0;opacity:0;cursor:pointer;touch-action:none}
-.ipl .iwd{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pc),0 0 8px 3px rgba(44,197,164,.85),0 0 20px 8px rgba(44,197,164,.4);left:var(--p);pointer-events:none}
-.ipl .iwd::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px solid rgba(120,255,225,.75);box-shadow:0 0 10px rgba(44,197,164,.9),inset 0 0 6px rgba(44,197,164,.6)}
-@media (prefers-reduced-motion:no-preference){.ipl.playing .iwd::before{animation:ihalo 1.4s ease-in-out infinite}}
-@keyframes ihalo{0%,100%{transform:scale(.85);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+.ipl .iwd{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4);left:var(--p);pointer-events:none}
+/* a small golden ring round the dot: it lights up only while a voice is sounding (--v = loudness now, 0…1) */
+.ipl .iwd::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #ffc24d;box-shadow:0 0 7px 1px rgba(255,190,70,.9),inset 0 0 4px rgba(255,190,70,.7);opacity:var(--v,0);transition:opacity 90ms linear}
+.ipl:not(.playing) .iwd::before{opacity:0}
 .ipl .itm{display:flex;justify-content:space-between;font-size:11.5px;color:var(--pm);font-variant-numeric:tabular-nums}
 .ipl .ictl{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px}
 .ipl .ictl button{border:none;background:none;color:var(--pt);cursor:pointer;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;padding:0;position:relative}
@@ -2141,21 +2143,32 @@ function goEx(d, k){
   if ($('v-unit').classList.contains('on') && V.k === k && n.pi >= 0 && !visible().includes(n.pi)) showPage(n.pi);   // the book follows
 }
 /* listening sheet: opens over the page (never leaves the book) */
-function waveMask(id){   // a fixed pseudo-waveform per track, drawn as a mask so the played part can be coloured
-  let h = 7; for (const ch of String(id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const n = 92, rnd = () => (h = (h * 1664525 + 1013904223) >>> 0) / 4294967296; let r = '';
-  const ph = rnd() * 6, f1 = 5 + rnd() * 4, f2 = 11 + rnd() * 6;   // bursts like phrases of speech: tall groups, short gaps
-  for (let i = 0; i < n; i++){ const x = i / n, env = .5 + .3 * Math.sin(x * f1 * Math.PI + ph) + .2 * Math.sin(x * f2 * Math.PI + ph * 2);
-    const v = Math.max(.16, Math.min(1, env * (.6 + rnd() * .95))), hh = v * 34, w = 100 / n * .66, cx = i * 100 / n + 100 / n / 2;
-    r += `<polygon points="${(cx - w / 2).toFixed(2)},17 ${cx.toFixed(2)},${(17 - hh / 2).toFixed(1)} ${(cx + w / 2).toFixed(2)},17 ${cx.toFixed(2)},${(17 + hh / 2).toFixed(1)}"/>`; }
+const WN = 92;   // bars in the waveform
+function maskFrom(vals){   // sharp bars drawn as a mask, so each layer can have its own colour
+  const n = vals.length, w = 100 / n * .66; let r = '';
+  vals.forEach((v, i) => { const hh = Math.max(.07, Math.min(1, v)) * 34, cx = i * 100 / n + 100 / n / 2;
+    r += `<polygon points="${(cx - w / 2).toFixed(2)},17 ${cx.toFixed(2)},${(17 - hh / 2).toFixed(1)} ${(cx + w / 2).toFixed(2)},17 ${cx.toFixed(2)},${(17 + hh / 2).toFixed(1)}"/>`; });
   return "url('data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 34" preserveAspectRatio="none">${r}</svg>`).replace(/'/g, '%27') + "')";
 }
+const BASE_MASK = maskFrom(Array(WN).fill(.09));   // what is still to come: a quiet white line
+/* the real waveform of each recording (loudness of the voice along the track), worked out once from the audio file */
+const PEAKS = {};
+function loadPeaks(src){
+  if (!src || PEAKS[src]) return; PEAKS[src] = 'wait';
+  fetch(src).then(r => r.arrayBuffer()).then(buf => { const C = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    return new Promise((ok, no) => { const p = new C(1, 1, 44100).decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); }); })
+    .then(ab => { const d = ab.getChannelData(0), seg = Math.floor(d.length / WN), v = []; let mx = 0;
+      for (let i = 0; i < WN; i++){ let q = 0; const st = Math.max(1, Math.floor(seg / 2000)); let c = 0;
+        for (let j = i * seg; j < (i + 1) * seg; j += st){ q += d[j] * d[j]; c++; } const x = Math.sqrt(q / c); v.push(x); if (x > mx) mx = x; }
+      PEAKS[src] = maskFrom(v.map(x => Math.pow(x / (mx || 1), .75))); syncInline(); })
+    .catch(() => { PEAKS[src] = maskFrom(Array.from({ length: WN }, (_, i) => .35 + .5 * Math.abs(Math.sin(i * 1.7) * Math.sin(i * .23)))); syncInline(); });   // file could not be read: a neutral shape
+}
 function playerHTML(t){
-  const i = flat.indexOf(t), wm = waveMask(t.id);
+  const i = flat.indexOf(t);
   const B = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M${d < 0 ? '4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5' : '20 12a8 8 0 1 1-2.6-5.9M20 4v4.5h-4.5'}"/></svg><span class="isk">10</span>`;
   return `<div class="ipl" data-ipl="${i}">
       <div class="ihd"><div class="iin"><b>Track ${esc(t.id)}<span class="ieq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></b><span>${esc(t.title)}<i class="isub"></i></span></div></div>
-      <div class="iwave"><div class="iwv" style="-webkit-mask-image:${wm};mask-image:${wm}"></div><i class="iwd"></i><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"></div>
+      <div class="iwave"><div class="iwv" style="-webkit-mask-image:${BASE_MASK};mask-image:${BASE_MASK}"></div><div class="iwg" style="-webkit-mask-image:${BASE_MASK};mask-image:${BASE_MASK}"></div><i class="iwd"></i><input type="range" class="irng" min="0" max="1000" value="0" aria-label="Position"></div>
       <div class="itm"><span class="icur">0:00</span><span class="idur">0:00</span></div>
       <div class="ictl">
         <button class="ilp" data-iloop="1" aria-label="Repeat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3M4 11V9a4 4 0 0 1 4-4h12M7 22l-3-3 3-3M20 13v2a4 4 0 0 1-4 4H4"/></svg></button>
@@ -2179,6 +2192,8 @@ function syncInline(){
     const mine = i === current && audio.duration, r = el.querySelector('.irng');
     if (!iDrag) r.value = mine ? audio.currentTime / audio.duration * 1000 : 0;
     el.querySelector('.iwave').style.setProperty('--p', (r.value / 10) + '%');
+    const src = flat[i] && flat[i].src, pk = src && PEAKS[src]; if (src && !pk) loadPeaks(src);
+    if (pk && pk.startsWith('url') && !el.dataset.pk){ el.dataset.pk = 1; const g = el.querySelector('.iwg'); g.style.webkitMaskImage = pk; g.style.maskImage = pk; }
     el.querySelector('.icur').textContent = mine ? fmt(audio.currentTime) : '0:00'; el.querySelector('.isub').textContent = mine ? ' \u2022 ' + fmt(audio.duration) : '';
     el.querySelector('.idur').textContent = mine ? '-' + fmt(Math.max(0, audio.duration - audio.currentTime)) + ' / ' + fmt(audio.duration) : '0:00';
     el.querySelector('.ispd').textContent = rate + '×'; el.querySelector('.ilp').classList.toggle('on', audio.loop);
@@ -2460,7 +2475,9 @@ function eqTick(){
   const bars = document.querySelectorAll('#exBody .ipl.playing .ieq i');
   if (AN && bars.length){ AN.getByteFrequencyData(AFREQ);
     bars.forEach((el, j) => { let m = 0; for (let x = EQB[j]; x < EQB[j + 1]; x++) m = Math.max(m, AFREQ[x]);
-      el.style.transform = 'scaleY(' + (.12 + .88 * Math.pow(m / 255, 1.6)).toFixed(3) + ')'; }); }
+      el.style.transform = 'scaleY(' + (.12 + .88 * Math.pow(m / 255, 1.6)).toFixed(3) + ')'; });
+    let lv = 0; for (let x = 2; x < 28; x++) lv = Math.max(lv, AFREQ[x]); lv = lv / 255;   // voice now: silent pauses switch the ring off
+    document.querySelectorAll('#exBody .ipl.playing').forEach(el => el.style.setProperty('--v', lv < .45 ? 0 : Math.min(1, (lv - .45) * 3).toFixed(2))); }
   eqRAF = requestAnimationFrame(eqTick);
 }
 document.addEventListener('pointerdown', e => { if (e.target.closest('[data-iplay],[data-play],#miniPP,#bigPP,[data-iskip],.irng,.track')) eqSetup(); }, true);   // set up inside the tap, so phones allow the sound
