@@ -2124,7 +2124,7 @@ const BOOK = {
      "vec": "fa1bd2a7"
     },
     {
-     "img": "pages/p034.jpg?v=655843c3",
+     "img": "pages/p034.jpg?v=8513fcc7",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2153,8 +2153,8 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "9699375e",
-     "vec": "b2cc95b1"
+     "hd": "ae502a95",
+     "vec": "d3f4e19f"
     },
     {
      "img": "pages/p035.jpg?v=6b33f15b",
@@ -2578,48 +2578,44 @@ const BOOK = {
     },
     "u3a21": {
      "title": "18 · True or false?",
-     "type": "quiz",
+     "note": "Listen again. Then write T (true) or F (false). Then complete activity 19.",
+     "type": "gap",
      "audio": "3.3b",
      "items": [
       {
-       "q": "Verdeo moved into this building two years ago.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
+       "q": "___ Verdeo moved into this building two years ago.",
+       "answer": [
+        "T",
+        "True"
+       ]
       },
       {
-       "q": "The marketing team is designing the packaging for Korea.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
+       "q": "___ The marketing team is designing the packaging for Korea.",
+       "answer": [
+        "T",
+        "True"
+       ]
       },
       {
-       "q": "New flavours are tested by customers in the lab.",
-       "options": [
-        "True",
+       "q": "___ New flavours are tested by customers in the lab.",
+       "answer": [
+        "F",
         "False"
-       ],
-       "answer": 1
+       ]
       },
       {
-       "q": "Hana wants to know about the company culture.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
+       "q": "___ Hana wants to know about the company culture.",
+       "answer": [
+        "T",
+        "True"
+       ]
       },
       {
-       "q": "Helena is waiting for them in the canteen.",
-       "options": [
-        "True",
+       "q": "___ Helena is waiting for them in the canteen.",
+       "answer": [
+        "F",
         "False"
-       ],
-       "answer": 1
+       ]
       }
      ]
     },
