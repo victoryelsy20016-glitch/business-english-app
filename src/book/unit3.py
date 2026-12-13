@@ -72,7 +72,7 @@ def p30():
                  f'Marketing {B()} Sales on new campaigns.', f'The head office {B()} São Paulo.', f'The HR Manager {B("l")} recruitment and training.'], 'li tight')),
              box('str', 'Strategy · Using an organigram', "<p>Before a meeting or a visit, look at the company's organigram (organisation chart). It shows who reports to whom and who makes decisions. Then you know who to ask, who to copy in – and how formal to be.</p>"),
              ex(5, 'Draw a simple organigram of your company, school or university. Explain it to a partner.', 'ip', 6, body='<div class="model">I work in the … department. I report to … We work closely with …</div>')]
-    body = f'''<style>table.t.vt td{{padding:1.15mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
+    body = f'''<style>table.t.pt th{{padding:1.4mm .8mm;text-align:center;white-space:nowrap}}table.t.vt td{{padding:1.15mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
 <div class="kick">Vocabulary</div><h1>Departments and roles</h1>
 <div class="cols"><div class="col" style="flex:0 0 48%">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
     return UN.P(30, 'departments and roles', body)
@@ -126,11 +126,11 @@ def p33():
     left = [ex(12, 'Complete the tour with words from the box.', 'i', 5, hs='u3a12', body='<div class="wbox">around · in charge of · left · meet · questions · way · where</div>' + tour),
             ex(13, 'Act out the tour with a partner. Student A is the guide, Student B is the visitor and asks two questions.', 'p', 4)]
     jobs = ['manager', 'director', 'accountant', 'engineer', 'analyst', 'assistant', 'supervisor', 'receptionist']
-    right = [lex(ex(14, 'Word stress in job titles. Listen and mark the stressed syllable.', 'i', 4, audio='3.2', body='<div style="margin-top:2mm">' + ''.join(f'<span class="chip" style="font-size:11.8px;padding:1.2mm 2.6mm">{j}</span>' for j in jobs) + '</div>'), 'u3L14'),
+    right = [lex(ex(14, 'Word stress in job titles. Listen and mark the stressed syllable.', 'i', 4, audio='3.2', body='<div style="margin-top:2mm">' + ''.join(f'<span class="chip" style="font-size:11.8px;padding:1.2mm 2.6mm">{("<b style=\"color:#16202e\"><u style=\"text-decoration-thickness:.35mm;text-underline-offset:.6mm\">man</u></b>ager" if j == "manager" else j)}</span>' for j in jobs) + '</div>'), 'u3L14'),
              lex(ex(15, 'Write the job titles in the correct column. Then listen again and repeat.', 'i', 4, audio='3.2b',
-                    body=table([stress(p) for p in ['Ooo', 'oOo', 'ooO', 'Oooo', 'oOoo']], [[''] * 5, [''] * 5], 't mt').replace('<td></td>', '<td style="height:6.4mm"></td>')), 'u3L15'),
+                    body=table([stress(p) for p in ['Ooo', 'oOo', 'ooO', 'Oooo', 'oOoo']], [['<b>manager</b>', '', '', '', ''], [''] * 5, [''] * 5], 't mt pt', ['20%'] * 5).replace('<td></td>', '<td style="height:6.4mm"></td>').replace('<td><b>manager</b></td>', '<td style="height:6.4mm"><b>manager</b></td>')), 'u3L15'),
              box('tip', 'Tip', '<p>Words ending in <b>-ee</b> and <b>-eer</b> are stressed on the end: <i>employEE, engiNEER</i>. Words ending in <b>-ion</b> are stressed just before it, and the stress stays there when we add <b>-ist</b>: <i>reCEPtion → reCEPtionist</i>.</p>')]
-    body = f'''<style>table.t.vt td{{padding:1mm 2mm;font-size:11.3px}}table.t.vt th{{padding:1.4mm 2mm}}</style>
+    body = f'''<style>table.t.vt td{{padding:1mm 2mm;font-size:11.3px}}table.t.vt th{{padding:1.4mm 2mm}}table.t.pt th{{padding:1.4mm .8mm;text-align:center;white-space:nowrap}}</style>
 <div class="kick">Functional language · Pronunciation</div><h1>Showing visitors around</h1>
 {box('ul', 'Useful language · A company tour', ul, style='padding-bottom:2mm')}
 <div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''

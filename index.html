@@ -139,6 +139,13 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .gapq input{width:88px;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-bottom:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px}
 .gapq input.ok{border-color:#2e8b57}.gapq input.bad{border-color:#c0392b}
 .gapq .sol{font-size:13px;color:var(--muted)}
+.ptabw{overflow-x:auto;margin:0 0 12px}.ptab{width:100%;min-width:500px;border-collapse:collapse;table-layout:fixed}
+.ptab th{background:var(--brand);padding:11px 4px;text-align:center;border:1px solid var(--brand)}
+.ptab th i{display:inline-block;border-radius:50%;background:#fff;margin:0 2px;vertical-align:middle}.ptab th i.big{width:11px;height:11px}.ptab th i.sm{width:7px;height:7px}
+.ptab td{border:1px solid var(--line);padding:4px;height:46px;vertical-align:middle}.ptab td.eg{font-weight:700;padding:4px 8px;background:rgba(127,127,127,.08);font-size:16px}.exeg{margin:0 0 12px;font-size:15px}.exeg b{margin-right:6px;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.exeg u{text-decoration-thickness:2px;text-underline-offset:3px}
+.ptab td.tx{background:rgba(127,127,127,.06)}
+.ptab .gapq{margin:0;flex-wrap:nowrap;gap:4px}.ptab .gapq input{width:100%;min-width:0;padding:6px 6px}.ptab .gapq .sol{font-size:14px;flex:none}
+
 .check{background:var(--brand);color:#fff;border:none;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px}
 .score{margin-left:10px;font-size:14px;color:var(--muted)}
 /* digital book viewer */
@@ -2183,6 +2190,15 @@ function optOrder(opts){
   for (let i = ix.length - 1; i > 0; i--){ const r = Math.floor(Math.random() * (i + 1)); [ix[i], ix[r]] = [ix[r], ix[i]]; }
   return ix;
 }
+function ptabHTML(T){
+  const dots = p => [...p].map(c => `<i class="${c === 'O' ? 'big' : 'sm'}"></i>`).join('');
+  let h = `<div class="ptabw"><table class="ptab"><thead><tr>${T.head.map(p => `<th aria-label="${p}">${dots(p)}</th>`).join('')}</tr></thead><tbody>`;
+  for (let r = 0; r < T.rows; r++){
+    h += '<tr>' + T.cols.map((col, ci) => r < col.length
+      ? (T.ex && T.ex[0] === ci && T.ex[1] === r ? `<td class="eg">${esc(col[r])}</td>` : `<td><div class="gapq tc" data-a="${esc(col.join('|'))}" data-f="${esc(col[r])}"><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span class="sol"></span></div></td>`)
+      : '<td class="tx"></td>').join('') + '</tr>'; }
+  return h + '</tbody></table></div>';
+}
 function openEx(id, k = V.k, fresh = false){
   const ex = BOOK.units[k] && BOOK.units[k].exercises[id]; if (!ex) return; V.ex = id; V.exK = k;
   const t = ex.audio ? flat.find(x => x.id === ex.audio) : null;
@@ -2192,11 +2208,12 @@ function openEx(id, k = V.k, fresh = false){
       + `<div class="cdsum"></div>`
     : ex.type === 'quiz'
     ? ex.items.map(it => `<div class="q" data-a="${it.answer}"><p>${esc(it.q)}</p><div class="opts2">${optOrder(it.options).map(j => `<button class="opt" data-o="${j}">${esc(it.options[j])}</button>`).join('')}</div></div>`).join('')
+    : ex.table ? ptabHTML(ex.table) + `<span class="score"></span>`
     : ex.items.map(it => { const [a,c] = it.q.split('___');
         return `<div class="gapq" data-a="${esc(it.answer.join('|'))}"><span>${esc(a)}</span><input autocapitalize="off" autocomplete="off" aria-label="Answer"><span>${esc(c || '')}</span><span class="sol"></span></div>`; }).join('')
       + `<span class="score"></span>`;
   $('exSheet').querySelector('.exin').classList.remove('tview');
-  $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}
+  $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}${ex.eg ? `<p class="exeg"><b>Example</b> ${ex.eg}</p>` : ''}
     ${t ? playerHTML(t) : ''}
     <div class="ex">${body}</div>${ex.type !== 'cando' ? `<div class="exacts"><button class="check">Check answers</button><button class="savex">${IC_SAVE}<span>Save</span></button>${isTeacher() ? '<button class="showans"><span>Show answers</span></button>' : ''}</div>` : `<div class="exacts"><button class="cdsave">${IC_SAVE}<span>Save and see my report</span></button></div>`}${navHTML(id, k)}`;
   $('exSheet').classList.add('on'); syncInline(); if (ex.type === 'cando') cdSummary(); else if (!fresh) restoreAns();
@@ -2911,7 +2928,7 @@ document.addEventListener('click', e => {
       const inn = $('exSheet').querySelector('.exin'), y = inn.scrollTop; openEx(V.ex, V.exK, true); requestAnimationFrame(() => { inn.scrollTop = y; }); return;
     }
     document.querySelectorAll('#exBody .q').forEach(q => { const a = +q.dataset.a; q.dataset.done = 1; q.dataset.ok = 1; q.querySelectorAll('.opt').forEach(b => { b.classList.toggle('ok', +b.dataset.o === a); b.classList.remove('bad'); }); });   // shown answers count as answered and right, so Check gives the full score
-    document.querySelectorAll('#exBody .gapq').forEach(g => { const a = g.dataset.a.split('|')[0]; g.querySelector('input').value = a; g.querySelector('.sol').textContent = '✓'; });
+    document.querySelectorAll('#exBody .gapq').forEach(g => { const a = g.dataset.f || g.dataset.a.split('|')[0]; g.querySelector('input').value = a; g.querySelector('.sol').textContent = '✓'; });
     sb.classList.add('shown'); sb.innerHTML = '<span>Hide answers</span>'; return;
   }
   const o = e.target.closest('.opt');
@@ -2938,7 +2955,7 @@ document.addEventListener('click', e => {
       const ans = g.dataset.a.split('|'); const v = norm(inp.value);
       const good = ans.some(x => norm(x) === v); if (good) ok++;
       inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good);
-      g.querySelector('.sol').textContent = good ? '✓' : '→ ' + ans[0]; });
+      g.querySelector('.sol').textContent = good ? '✓' : g.classList.contains('tc') ? '✗' : '→ ' + ans[0]; });
     ex.querySelector('.score') && (ex.querySelector('.score').textContent = '');
     const box = c.closest('#exBody'); sfx(ok === n ? 'ok' : ok ? 'mixed' : 'bad');
     if (box){ liveScore(box, ok, n); setTimeout(() => showResult(box, ok, n), 450); }
@@ -3363,7 +3380,7 @@ function restoreAns(){
     const ans = +q.dataset.a; q.dataset.done = 1; q.dataset.pick = p; q.dataset.ok = p === ans ? 1 : 0;
     q.querySelectorAll('.opt').forEach(b => { const j = +b.dataset.o; if (j === ans) b.classList.add('ok'); if (j === p && p !== ans) b.classList.add('bad'); }); });
   gs.forEach((g, i) => { const v = a.g && a.g[i]; if (!v) return; any = true; const inp = g.querySelector('input'); inp.value = v;
-    if (a.c){ const ans = g.dataset.a.split('|'), ok = ans.some(x => norm(x) === norm(v)); inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok); g.querySelector('.sol').textContent = ok ? '✓' : '→ ' + ans[0]; } });
+    if (a.c){ const ans = g.dataset.a.split('|'), ok = ans.some(x => norm(x) === norm(v)); inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok); g.querySelector('.sol').textContent = ok ? '✓' : g.classList.contains('tc') ? '✗' : '→ ' + ans[0]; } });
   if (!any) return;
   if (qs.length) liveScore(box, qs.filter(q => q.dataset.ok === '1').length, qs.length);
   else if (a.c) liveScore(box, gs.filter(g => g.querySelector('input').classList.contains('ok')).length, gs.length);
