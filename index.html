@@ -3957,7 +3957,10 @@ if (viewOf(location.hash) === 'search') sizeSearch();
 /* ===== audio: a handle on top (drag down) and one at the bottom (drag up) close the list ===== */
 (() => {
   const v = $('v-audio'); if (!v) return;
-  const close = want => { const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home';
+  let back = null;   // the unit page we came from, so closing Audio lands there and not on the units list
+  addEventListener('hashchange', e => { let o = ''; try { o = new URL(e.oldURL).hash; } catch {}
+    if (location.hash === '#audio') back = /^#unit-\d+$/.test(o) ? o : null; });
+  const close = want => { const t = back && /^#unit-\d+$/.test(back) ? back : (NAV.length > 1 ? NAV[NAV.length - 2] : '#home');
     v.style.transition = 'transform .34s cubic-bezier(.32,.72,0,1), opacity .3s';
     v.style.transform = want > 0 ? `translateY(${innerHeight}px)` : `translateY(-${v.offsetHeight + 40}px)`; v.style.opacity = '0';
     setTimeout(() => { NAVPOP = true; location.hash = t; v.style.transition = ''; v.style.transform = ''; v.style.opacity = ''; }, 300); };
