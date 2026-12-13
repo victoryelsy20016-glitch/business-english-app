@@ -2847,14 +2847,15 @@ new MutationObserver(() => {
     if (!on){ if (sh.classList.contains('float')){ sh.classList.remove('float'); inn.classList.remove('pl'); inn.style.cssText = ''; document.body.style.overflow = sh.classList.contains('on') ? 'hidden' : ''; } return; }
     const only = !!inn.querySelector('.ponly');
     const first = !sh.classList.contains('float');
-    sh.classList.add('float'); inn.classList.toggle('pl', only); document.body.style.overflow = '';
+    if (first) sh.classList.add('float'); if (inn.classList.contains('pl') !== only) inn.classList.toggle('pl', only); document.body.style.overflow = '';
     inn.style.width = Math.min(only ? 440 : 640, window.innerWidth - 16) + 'px';
     if (first || !pos){ if (!pos){ inn.style.left = '0px'; inn.style.top = '0px'; pos = { x: window.innerWidth - inn.offsetWidth - 24, y: 96 }; } }
     inn.style.left = pos.x + 'px'; inn.style.top = pos.y + 'px'; clamp();
   }
-  new MutationObserver(sync).observe(sh, { attributes: true, attributeFilter: ['class'] });
-  new MutationObserver(() => { if (sh.classList.contains('float')) requestAnimationFrame(sync); }).observe($('exBody'), { childList: true });
-  window.addEventListener('resize', () => { if (sh.classList.contains('float') && pos) clamp(); sync(); });
+  let busy = false; const run = () => { if (busy) return; busy = true; try { sync(); } finally { busy = false; } };
+  new MutationObserver(run).observe(sh, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (sh.classList.contains('float')) requestAnimationFrame(run); }).observe($('exBody'), { childList: true });
+  window.addEventListener('resize', () => { if (sh.classList.contains('float') && pos) clamp(); run(); });
   inn.addEventListener('pointerdown', e => {
     if (!sh.classList.contains('float') || e.button > 0) return;
     if (e.target.closest('button,input,textarea,select,a,label,canvas,.irng,[contenteditable],[data-ex],[data-iplay]')) return;
