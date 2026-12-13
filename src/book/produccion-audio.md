@@ -144,3 +144,8 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 | 12.1 | SPEAKER 3 (mujer) | Aanya | `HIV79KYHQPaNXzt1u6FR` |
 | R3 | AGENT | la voz de Sara (se presenta por su nombre) | — |
 | R3 | CUSTOMER | Bella | `hpp4J3VqNfWAUOO0d1Us` |
+
+
+## 3.3 / 3.3b (diseño sonoro)
+- Leo en 3.3 = Blake Harlow (`HwxBMON8IQX1YdoXlwdh`), voz limpia. En el resto de pistas Leo sigue con Mauricio: decidir si se unifica.
+- Capas: fábrica de fondo continua, pasos (solo al caminar), oficina de marketing, puerta + laboratorio (se corta al cerrar), comedor, almacén que sube gradualmente.
