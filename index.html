@@ -250,6 +250,11 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .exin #exClose{position:absolute;right:8px;top:8px;color:var(--ink)}
 .exin h3{margin:6px 92px 6px 0;font-size:19px}
 .exnote{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.exsheet.float{background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;pointer-events:none;align-items:flex-start;justify-content:flex-start}
+.exsheet.float .exin{cursor:grab;-webkit-user-select:none;user-select:none}
+.exsheet.float .exin.drag{cursor:grabbing}
+.exsheet.float .exin.pl{touch-action:none}
+.exsheet.float .exin input,.exsheet.float .exin textarea{-webkit-user-select:text;user-select:text}
 .exsheet.float .exin{pointer-events:auto;position:fixed;margin:0;max-width:none;border-radius:18px;max-height:86vh;box-shadow:0 18px 50px rgba(10,18,30,.38),0 0 0 1px rgba(10,18,30,.06);animation:none !important}
 .exin .abtn{margin-bottom:14px}
 .coverimg{flex:none;display:block;width:118px;border-radius:8px;overflow:hidden;box-shadow:6px 8px 0 rgba(0,0,0,.25)}
@@ -674,7 +679,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 
 /* large screens (laptops, desktops): use the room – wider content, bigger icons and cards */
 @media (min-width:1200px) and (orientation:landscape){
-  main{max-width:min(1640px,100%);padding-left:max(28px,3.2vw);padding-right:max(28px,3.2vw)}
+  main{max-width:100%;padding-left:115px;padding-right:115px}
   .wgrid{gap:22px}
   .gsec{font-size:15px;margin:22px 0 10px}
   .wbody{padding:14px 16px 16px}
@@ -683,6 +688,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   .top .iconbtn{width:48px;min-width:48px}.top .iconbtn svg{width:28px;height:28px}
   .tabs a{width:104px;font-size:13px}.tabs a svg{width:28px;height:28px}
   #v-audio,#v-search,#v-saved{max-width:640px;margin-left:auto;margin-right:auto}
+  #v-words,#v-progress{max-width:720px;margin-left:auto;margin-right:auto}
   .vbar .vb svg{width:26px;height:26px}
   .side .tb{width:52px !important;height:50px !important}.side .tb svg{width:26px;height:26px}
 }
@@ -2831,6 +2837,35 @@ new MutationObserver(() => {
   document.body.style.overflow = open ? 'hidden' : '';
   if (!open && $('v-unit').classList.contains('on') && $('pagewrap')){ V.resetGestures && V.resetGestures(); window.scrollTo(0, 0); fit(); }
 }).observe($('exSheet'), { attributes: true, attributeFilter: ['class'] });
+/* desktop only: the listening window floats over the book – drag it from anywhere that is not a control, and the book stays usable behind it */
+(function(){
+  const sh = $('exSheet'), inn = sh.querySelector('.exin'); let pos = null, d = null;
+  const desk = () => window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
+  const clamp = () => { const w = inn.offsetWidth, h = inn.offsetHeight; pos.x = Math.max(8, Math.min(window.innerWidth - w - 8, pos.x)); pos.y = Math.max(8, Math.min(window.innerHeight - h - 8, pos.y)); inn.style.left = pos.x + 'px'; inn.style.top = pos.y + 'px'; };
+  function sync(){
+    const on = sh.classList.contains('on') && desk() && $('v-unit').classList.contains('on');
+    if (!on){ if (sh.classList.contains('float')){ sh.classList.remove('float'); inn.classList.remove('pl'); inn.style.cssText = ''; document.body.style.overflow = sh.classList.contains('on') ? 'hidden' : ''; } return; }
+    const only = !!inn.querySelector('.ponly');
+    const first = !sh.classList.contains('float');
+    sh.classList.add('float'); inn.classList.toggle('pl', only); document.body.style.overflow = '';
+    inn.style.width = Math.min(only ? 440 : 640, window.innerWidth - 16) + 'px';
+    if (first || !pos){ if (!pos){ inn.style.left = '0px'; inn.style.top = '0px'; pos = { x: window.innerWidth - inn.offsetWidth - 24, y: 96 }; } }
+    inn.style.left = pos.x + 'px'; inn.style.top = pos.y + 'px'; clamp();
+  }
+  new MutationObserver(sync).observe(sh, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(() => { if (sh.classList.contains('float')) requestAnimationFrame(sync); }).observe($('exBody'), { childList: true });
+  window.addEventListener('resize', () => { if (sh.classList.contains('float') && pos) clamp(); sync(); });
+  inn.addEventListener('pointerdown', e => {
+    if (!sh.classList.contains('float') || e.button > 0) return;
+    if (e.target.closest('button,input,textarea,select,a,label,canvas,.irng,[contenteditable],[data-ex],[data-iplay]')) return;
+    d = { id: e.pointerId, dx: e.clientX - pos.x, dy: e.clientY - pos.y }; inn.classList.add('drag');
+    try { inn.setPointerCapture(e.pointerId); } catch(_){}
+  });
+  inn.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; pos.x = e.clientX - d.dx; pos.y = e.clientY - d.dy; clamp(); });
+  const end = e => { if (d && e.pointerId === d.id){ d = null; inn.classList.remove('drag'); } };
+  inn.addEventListener('pointerup', end); inn.addEventListener('pointercancel', end);
+  inn.addEventListener('dblclick', e => { if (sh.classList.contains('float') && !e.target.closest('button,input,textarea,select,a,label')){ pos = { x: (window.innerWidth - inn.offsetWidth) / 2, y: 96 }; clamp(); } });
+})();
 /* the course always starts from the beginning: EB logo → welcome screen.
    Also when coming back after leaving the app (home button, back button, another app) */
 function showWelcome(withLogo){
@@ -3390,7 +3425,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
     navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}
 }
-if (/[?&]test\b/.test(location.search)) window.__t = { openEx, $, reportPDF: r => reportPDF(r), REP: () => REP, writeReport: (k, id, v) => writeReport(k, id, v) };   // automatic checks only
+if (/[?&]test\b/.test(location.search)) window.__t = { goPage, openEx, $, reportPDF: r => reportPDF(r), REP: () => REP, writeReport: (k, id, v) => writeReport(k, id, v) };   // automatic checks only
 /* ===== saved answers: every exercise keeps what the learner wrote or chose ===== */
 function saveAns(checked){
   if (!V.ex || document.querySelector('#exBody .showans.shown')) return;
