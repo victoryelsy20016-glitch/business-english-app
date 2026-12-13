@@ -147,5 +147,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 
 
 ## 3.3 / 3.3b (diseño sonoro)
-- Leo en 3.3 = Blake Harlow (`HwxBMON8IQX1YdoXlwdh`), voz limpia. En el resto de pistas Leo sigue con Mauricio: decidir si se unifica.
+- Leo en 3.3/3.3b vuelve a la voz original (Mauricio); Blake descartada. Hana de 3.3 con dereverb suave.
 - Capas: fábrica de fondo continua, pasos (solo al caminar), oficina de marketing, puerta + laboratorio (se corta al cerrar), comedor, almacén que sube gradualmente.
