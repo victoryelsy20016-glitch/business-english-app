@@ -149,3 +149,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 ## 3.3 / 3.3b (diseño sonoro)
 - Leo en 3.3/3.3b vuelve a la voz original (Mauricio); Blake descartada. Hana de 3.3 con dereverb suave.
 - Capas: fábrica de fondo continua, pasos (solo al caminar), oficina de marketing, puerta + laboratorio (se corta al cerrar), comedor, almacén que sube gradualmente.
+
+- 3.3/3.3b: voces tal cual salen de ElevenLabs (sin EQ ni dereverb), solo recorte de silencios e igualado de volumen. Hana, Leo (Mauricio) regenerados; Tom y Diego grabaciones anteriores.
