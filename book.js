@@ -2269,7 +2269,7 @@ const BOOK = {
     {
      "id": "R1",
      "title": "Review 1 · A voicemail from HR",
-     "src": "",
+     "src": "audio/R1.mp3",
      "script": "HELENA: Hello, this is Helena Duarte from HR at Verdeo Snacks. I'm calling about your induction day. It's on Monday the second of June, and it starts at half past eight. Please go to reception on the ground floor and ask for me. Don't forget to bring your ID card and your bank details for the payroll. Your first meeting is with your new manager, Leo Martins, at ten o'clock. If you have any questions, just call me back on extension two-one-four. See you on Monday!"
     }
    ],
