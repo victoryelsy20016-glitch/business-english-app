@@ -1014,6 +1014,11 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 #v-search.on{position:relative;background:var(--card);border-radius:22px 22px 30px 30px;padding-left:18px;padding-right:18px;padding-top:6px;box-shadow:0 14px 30px -12px rgba(15,30,50,.28);min-height:var(--sh,70vh);padding-bottom:64px;margin-bottom:14px;will-change:transform}
 #v-search .vgrab{display:flex;position:absolute;left:0;right:0;bottom:0;height:64px;align-items:center;justify-content:center;touch-action:none;cursor:grab}
 #v-search .vgrab i{display:block;width:46px;height:5px;border-radius:3px;background:var(--muted);opacity:.45}
+/* ===== audio: a handle on top (drag down) and one at the bottom (drag up) to close ===== */
+.agrab{display:none}
+#v-audio.on .agrab{display:flex;align-items:center;justify-content:center;height:34px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#v-audio.on .agrab.down{height:64px;margin-top:10px}
+#v-audio .agrab i{display:block;width:46px;height:5px;border-radius:3px;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(10,14,28,.45)}
 /* ===== iOS-style back: the page follows the finger, the previous page slides in underneath ===== */
 .view.vunder{display:block !important;pointer-events:none}
 .view.vtop{position:relative;z-index:3;background:var(--bg);box-shadow:-12px 0 30px rgba(0,0,0,.18);will-change:transform}
@@ -1277,9 +1282,11 @@ input[type=range]{accent-color:#555a61}
   <section class="view" id="v-progress"><div id="progBody"></div></section>
 
   <section class="view" id="v-audio">
+    <div class="agrab up" id="audioGrabTop" role="button" aria-label="Close audio"><i></i></div>
     <h1>Audio</h1>
     <p class="lead">Tap a track to play it.</p>
     <div id="tracks"></div>
+    <div class="agrab down" id="audioGrabBottom" role="button" aria-label="Close audio"><i></i></div>
   </section>
 
   <section class="view" id="v-search">
@@ -3947,6 +3954,24 @@ if (viewOf(location.hash) === 'search') sizeSearch();
   v.addEventListener('pointerup', end); v.addEventListener('pointercancel', end);
 })();
 
+/* ===== audio: a handle on top (drag down) and one at the bottom (drag up) close the list ===== */
+(() => {
+  const v = $('v-audio'); if (!v) return;
+  const close = want => { const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home';
+    v.style.transition = 'transform .34s cubic-bezier(.32,.72,0,1), opacity .3s';
+    v.style.transform = want > 0 ? `translateY(${innerHeight}px)` : `translateY(-${v.offsetHeight + 40}px)`; v.style.opacity = '0';
+    setTimeout(() => { NAVPOP = true; location.hash = t; v.style.transition = ''; v.style.transform = ''; v.style.opacity = ''; }, 300); };
+  [['audioGrabTop', 1], ['audioGrabBottom', -1]].forEach(([id, want]) => {
+    const g = $(id); if (!g) return; let st = null;
+    g.addEventListener('pointerdown', e => { st = { y: e.clientY, dy: 0, v: 0, ly: e.clientY, lt: e.timeStamp }; g.setPointerCapture(e.pointerId); v.style.transition = 'none'; });
+    g.addEventListener('pointermove', e => { if (!st) return; const dt = e.timeStamp - st.lt; if (dt > 0) st.v = (e.clientY - st.ly) / dt; st.ly = e.clientY; st.lt = e.timeStamp;
+      const d = e.clientY - st.y; st.dy = d * want > 0 ? d : d * .25; v.style.transform = `translateY(${st.dy}px)`; });
+    const end = () => { if (!st) return; const { dy, v: vel } = st; st = null;
+      if (dy * want > 60 || vel * want > .5 || Math.abs(dy) < 4) close(want);
+      else { v.style.transition = 'transform .4s cubic-bezier(.32,.72,0,1)'; v.style.transform = ''; setTimeout(() => v.style.transition = '', 420); } };
+    g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  });
+})();
 })();
 </script>
 </body>
