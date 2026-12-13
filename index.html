@@ -151,6 +151,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 /* digital book viewer */
 #v-unit.on{margin:-16px -16px 0}
 .vbar{position:sticky;top:calc(env(safe-area-inset-top) + 64px);z-index:4;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:6px 8px}
+.vbar .vb.vmode{display:none}
 .vbar .vb{background:none;border:none;color:var(--ink);width:44px;height:44px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
 .vbar .vb svg{width:24px;height:24px}
 .vbar .vb:disabled{opacity:.3}
@@ -662,10 +663,27 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   #v-unit .stage{margin-top:0}
   .stage{padding:16px 8px}
   .vbar{padding:6px max(8px,calc(50% - 420px))}
+  .vbar .vb.vmode{display:grid}
+  .stage.wide{touch-action:pan-y;overflow:visible}
+  body:has(.stage.wide){height:auto;min-height:100%}
   /* exercises & settings open as a centred window instead of a bottom sheet */
   .exsheet,.setsheet{align-items:center}
   .exin,.setin{border-radius:18px;max-height:88vh;padding-bottom:24px}
   .toast{bottom:40px}
+}
+
+/* large screens (laptops, desktops): use the room – wider content, bigger icons and cards */
+@media (min-width:1200px) and (orientation:landscape){
+  main{max-width:min(1640px,100%);padding-left:max(28px,3.2vw);padding-right:max(28px,3.2vw)}
+  .wgrid{gap:22px}
+  .gsec{font-size:15px;margin:22px 0 10px}
+  .wbody{padding:14px 16px 16px}
+  .top .logo{width:42px;height:42px}
+  .brand{font-size:19px}
+  .top .iconbtn{width:48px;min-width:48px}.top .iconbtn svg{width:28px;height:28px}
+  .tabs a{width:104px;font-size:13px}.tabs a svg{width:28px;height:28px}
+  .vbar .vb svg{width:26px;height:26px}
+  .side .tb{width:52px !important;height:50px !important}.side .tb svg{width:26px;height:26px}
 }
 
 /* ===== Units menu: drops down from the tool bar, with a soft sound ===== */
@@ -724,6 +742,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 #splash .spin{position:absolute;inset:0;max-width:none;display:flex;flex-direction:column;align-items:stretch;padding:0;gap:0;text-align:left;overflow:hidden}
 #splash .spphoto{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;background:var(--brand2)}
 #splash .spcov{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;margin:0;border-radius:0;box-shadow:none;transform:none}
+@media (orientation:landscape) and (min-width:900px){#splash .spcov{object-position:50% 42%}}
 #splash .sphead{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);padding:0 14px 0 8px;pointer-events:none}
 #splash .sptitle{width:min(72vw,400px);height:auto;display:block;margin-top:14px}
 #splash .splogow{width:57px;margin:8px 0 0 auto;animation:lgglow 5s ease-in-out infinite}
@@ -1950,7 +1969,12 @@ function sharpen(){
     pre.src = want;
   });
 }
-const wantSpread = () => window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
+const canSpread = () => window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
+const onePage = () => store.get('viewMode', 'two') === 'one';
+const wantSpread = () => canSpread() && !onePage();
+const wideOne = () => canSpread() && onePage() && !document.body.classList.contains('fs');   /* one big page, fitted to the width: the reader scrolls down */
+const VM1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>', VM2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="9.5" height="16" rx="1.2"/><rect x="12" y="4" width="9.5" height="16" rx="1.2"/></svg>';
+function viewSync(){ const b = $('viewBtn'); if (!b) return; const one = onePage(); b.innerHTML = one ? VM2 : VM1; b.setAttribute('aria-label', one ? 'Show two pages' : 'Show one large page'); b.title = one ? 'Two pages' : 'One large page'; }
 function spreadOf(i){
   const P = BOOK.units[V.k].pages, n = pnum(P[i]);
   if (n % 2 === 0) return [i, P[i+1] && pnum(P[i+1]) === n + 1 ? i + 1 : null];
@@ -1970,6 +1994,7 @@ function openBook(k){
         <button class="vb" id="pgPrev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <span class="lbl" id="pgLbl"></span>
         <button class="vb" id="pgNext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="vb vmode" id="viewBtn" aria-label="Show one large page"></button>
         <button class="vb" id="zoomBtn" aria-label="Zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg></button>
         <a class="vb" href="#book" aria-label="Close book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
       </div>
@@ -2137,9 +2162,11 @@ function fit(){
   const tb = document.querySelector('.tabs'), tabs = tb.getBoundingClientRect().top > window.innerHeight / 2 ? tb.offsetHeight : 0;
   st.style.height = Math.max(280, window.innerHeight - (st.getBoundingClientRect().top + window.scrollY) - tabs) + 'px';
   const n = V.spread ? 2 : 1;
-  const FS = document.body.classList.contains('fs');
+  const FS = document.body.classList.contains('fs'), WIDE = wideOne();
+  st.classList.toggle('wide', WIDE);
   const cs = getComputedStyle(st), px = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0), py = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-  const base = Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
+  const base = WIDE ? Math.min(2, (Math.min(st.clientWidth - px - 150, 1180)) / PW) : Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
+  if (WIDE) st.style.height = Math.ceil(PH * base + py + 24) + 'px';
   V.base = base; V.scale = base * V.zoom;
   wrap.querySelectorAll('.page').forEach((pg, j) => {
     pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
@@ -2300,6 +2327,7 @@ function syncInline(){
 function bindViewer(){
   $('pgPrev').onclick = () => turn(-1);
   $('pgNext').onclick = () => turn(1);
+  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set('viewMode', one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? 'One large page · scroll down to read' : 'Two pages'); };
   $('zoomBtn').onclick = () => { const z = V.zoom < 1.5 ? 2 : V.zoom < 2.7 ? 3 : 1; setZoom(z); if (z === 2) toast('Pinch, drag and double-tap to read'); };
   $('tocBtn').onclick = () => {
     const vis = visible();
