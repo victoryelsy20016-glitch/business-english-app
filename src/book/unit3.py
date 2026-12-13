@@ -140,8 +140,8 @@ def p34():
     left = [ex(16, 'Look at the photo. What do you think Hana and Tom want to see at Verdeo? What questions will they ask?', 'p', 3),
             ex(17, 'Listen to the episode. Number the places in the order they visit them.', 'i', 4, audio='3.3', hs='u3a20',
                body=opts([f'{B("s")} the lab', f'{B("s")} the marketing area', f'{B("s")} the canteen', f'{B("s")} the warehouse'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='3.3b', hs='u3a21', body=ol(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
-                'New flavours are tested by customers in the lab.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.'], 'li tight'))]
+            ex(18, 'Listen again. Then write <b>T</b> (true) or <b>F</b> (false). Then complete activity 19.', 'i', 5, audio='3.3b', hs='u3a21', body=ol([B('s') + ' ' + t for t in ['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
+                'New flavours are tested by customers in the lab.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.']], 'li tight'))]
     right = [ex(19, 'Complete what Leo says. Then check in the audioscript on page 158.', 'i', 4, hs='u3a22', body=ol([f'Let me {B()} you around.', f'This is {B()} the magic happens.',
                 f"They're {B()} on the campaign for Korea at the moment.", f'All our new flavours {B()} here first.', f"I'd like you to {B()} Diego. He's in {B()} of logistics."], 'li tight')),
              ex(20, 'Discuss. If a visitor came to your workplace or school, where would you take them first? What would you not show them?', 'g', 5),
