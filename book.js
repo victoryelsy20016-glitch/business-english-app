@@ -2099,7 +2099,7 @@ const BOOK = {
      "vec": "fdf9503e"
     },
     {
-     "img": "pages/p033.jpg?v=96d7e1dd",
+     "img": "pages/p033.jpg?v=8fb0d75c",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -2120,8 +2120,8 @@ const BOOK = {
        "lex": "u3L15"
       }
      ],
-     "hd": "7823d229",
-     "vec": "8a802026"
+     "hd": "67b713a7",
+     "vec": "fa1bd2a7"
     },
     {
      "img": "pages/p034.jpg?v=655843c3",
@@ -2884,18 +2884,10 @@ const BOOK = {
     "u3L14": {
      "title": "14 · Word stress in job titles",
      "note": "Listen. Which syllable is stressed?",
+     "eg": "<b><u>man</u></b>ager → MAnager",
      "type": "quiz",
      "audio": "3.2",
      "items": [
-      {
-       "q": "manager",
-       "options": [
-        "MAnager",
-        "maNAger",
-        "manaGER"
-       ],
-       "answer": 0
-      },
       {
        "q": "director",
        "options": [
@@ -2963,72 +2955,44 @@ const BOOK = {
     },
     "u3L15": {
      "title": "15 · Stress patterns",
-     "note": "Choose the correct pattern for each job title.",
-     "type": "quiz",
+     "note": "Write the job titles in the correct column. Then listen again and repeat.",
+     "type": "gap",
      "audio": "3.2b",
-     "items": [
-      {
-       "q": "manager",
-       "options": [
-        "Ooo",
-        "oOo",
-        "ooO"
+     "table": {
+      "head": [
+       "Ooo",
+       "oOo",
+       "ooO",
+       "Oooo",
+       "oOoo"
+      ],
+      "rows": 3,
+      "ex": [
+       0,
+       0
+      ],
+      "cols": [
+       [
+        "manager",
+        "analyst"
        ],
-       "answer": 0
-      },
-      {
-       "q": "director",
-       "options": [
-        "Ooo",
-        "oOo",
-        "ooO"
+       [
+        "director",
+        "accountant",
+        "assistant"
        ],
-       "answer": 1
-      },
-      {
-       "q": "engineer",
-       "options": [
-        "Ooo",
-        "oOo",
-        "ooO"
+       [
+        "engineer"
        ],
-       "answer": 2
-      },
-      {
-       "q": "analyst",
-       "options": [
-        "Ooo",
-        "oOo",
-        "ooO"
+       [
+        "supervisor"
        ],
-       "answer": 0
-      },
-      {
-       "q": "assistant",
-       "options": [
-        "Ooo",
-        "oOo",
-        "ooO"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "supervisor",
-       "options": [
-        "Oooo",
-        "oOoo"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "receptionist",
-       "options": [
-        "Oooo",
-        "oOoo"
-       ],
-       "answer": 1
-      }
-     ]
+       [
+        "receptionist"
+       ]
+      ]
+     },
+     "items": []
     },
     "u3a6": {
      "title": "6 · Usually or at the moment?",
