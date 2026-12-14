@@ -842,7 +842,16 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .spk.big{width:60px;height:60px;margin:18px auto 0}.spk.big svg{width:28px;height:28px}
 .wtip{font-size:13px;color:var(--muted);text-align:center;margin:14px 8px}
 /* study overlay */
-.study{position:fixed;inset:0;z-index:46;background:var(--bg);display:none;flex-direction:column}
+.study{position:fixed;inset:0;z-index:46;display:none;flex-direction:column;background:
+ radial-gradient(90% 45% at 15% 0%,rgba(92,112,142,.55),transparent 75%),
+ radial-gradient(80% 40% at 95% 100%,rgba(30,44,68,.55),transparent 75%),
+ linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
+:root[data-theme=dark] .study{background:
+ radial-gradient(65% 40% at 10% 6%,color-mix(in srgb,var(--brand2) 70%,transparent),transparent 72%),
+ radial-gradient(55% 40% at 96% 32%,rgba(30,168,152,.18),transparent 72%),
+ radial-gradient(70% 45% at 15% 94%,color-mix(in srgb,var(--brand2) 60%,transparent),transparent 72%),var(--bg)}
+.study .sthd .iconbtn,.study .sthd span{color:#fff}.study .stbar{background:rgba(255,255,255,.18)}
+.study .strate p{color:#fff;opacity:.85}
 .study.on{display:flex}
 .stin{flex:1;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 16px);overflow:auto;overscroll-behavior:contain}
 .sthd{display:flex;align-items:center;gap:10px;min-height:48px}
@@ -853,15 +862,21 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .fcw{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 0;perspective:1400px;-webkit-perspective:1400px;min-height:300px}
 .fc{position:relative;width:100%;min-height:320px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
 .fc.flip{transform:rotateY(180deg)}
-.fcf,.fcb{position:absolute;inset:0;background:var(--card);border-radius:22px;box-shadow:0 2px 4px rgba(19,34,58,.08),0 14px 34px rgba(19,34,58,.16);padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.fcf,.fcb{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,transparent),color-mix(in srgb,var(--card) 84%,transparent));-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.55);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(19,34,58,.06),0 1px 2px rgba(10,14,28,.10),0 8px 18px rgba(10,14,28,.16),0 22px 44px rgba(10,14,28,.18);padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
 .fcf{transform:rotateY(0deg)}.fcb{transform:rotateY(180deg)}
-.fcf small,.fcb small{position:absolute;top:16px;left:0;right:0;font-size:12px;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.05em}
-.fcf small em{font-style:normal;color:var(--teal)}
+:root[data-theme=dark] .fcf,:root[data-theme=dark] .fcb{border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 2px rgba(0,0,0,.4),0 10px 22px rgba(0,0,0,.35),0 24px 48px rgba(0,0,0,.3)}
+.accs{display:flex;gap:10px;justify-content:center;margin-top:22px}.fcb .accs{margin:0 0 16px}
+.acc{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(10,14,28,.08);transition:transform .12s,background .15s}
+.acc:active{transform:scale(.96)}.acc svg{width:18px;height:18px;flex:none}
+.acc small{font-weight:600;color:var(--muted);font-size:12px}
+.acc.speaking{background:var(--accent);border-color:var(--accent);color:var(--brand)}.acc.speaking small{color:var(--brand)}
+.fcf>small,.fcb>small{position:absolute;top:16px;left:0;right:0;font-size:12px;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.05em}
+.fcf>small em{font-style:normal;color:var(--teal)}
 .fcf b{font-size:clamp(24px,7vw,34px);line-height:1.2;color:var(--ink)}
 .fcf i{position:absolute;bottom:16px;left:0;right:0;font-size:13px;color:var(--muted);font-style:normal}
 .fcb b{font-size:22px;line-height:1.2;margin-top:12px}
 .fcb p{margin:10px 0 16px;font-size:17px;color:var(--ink);line-height:1.45}
-.fcex{display:flex;align-items:center;gap:10px;text-align:left;background:var(--soft);border-radius:14px;padding:10px 12px;width:100%}
+.fcex{display:flex;align-items:center;gap:10px;text-align:left;background:color-mix(in srgb,var(--soft) 80%,transparent);border-radius:14px;padding:10px 12px;width:100%}
 .fcex span{flex:1;font-style:italic;font-size:15px;line-height:1.4}
 .strate{min-height:112px}
 .strate p{margin:0 0 8px;text-align:center;font-size:14px;color:var(--muted);font-weight:600}
@@ -1045,7 +1060,7 @@ body.closing .view.vghost{box-shadow:0 18px 50px rgba(0,0,0,.3);border-radius:26
 :root[data-theme=dark] .wdb button:disabled{background:#183326;color:#8fdcae}
 .lv.l0{background:#dff5e6;color:#14803f;font-weight:800}
 :root[data-theme=dark] .lv.l0{background:#163a2b;color:#7fe0a8}
-.fcf small em{color:#16a34a;font-weight:800}
+.fcf>small em{color:#16a34a;font-weight:800}
 .ptt small.ok{color:#1f7a47;font-weight:700}.ptt small.alert{color:#d9534f;font-weight:800}
 .pbadge.hot{animation:rvpulse 1.6s ease-out infinite}
 @keyframes rvpulse{0%{box-shadow:0 0 0 2px var(--bg),0 0 0 0 rgba(217,83,79,.6)}70%{box-shadow:0 0 0 2px var(--bg),0 0 0 12px rgba(217,83,79,0)}100%{box-shadow:0 0 0 2px var(--bg),0 0 0 0 rgba(217,83,79,0)}}
@@ -1602,6 +1617,38 @@ function say(text, btn){
     speechSynthesis.speak(u);
   } catch { toast('Pronunciation is not available on this device'); }
 }
+/* Vocabulary card voices (ElevenLabs): UK = Alice, US = Mentor, example = Alice.
+   Cards without recorded audio use the phone's own British / American voice. */
+const WAUDIO = {
+  'attend a networking event': { uk: 'audio/words/u1-01-uk.mp3', us: 'audio/words/u1-01-us.mp3', ex: 'audio/words/u1-01-ex.mp3' },
+  'exchange contact details': { uk: 'audio/words/u1-02-uk.mp3', us: 'audio/words/u1-02-us.mp3', ex: 'audio/words/u1-02-ex.mp3' }
+};
+const PAU = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+const CA = new Audio(); let CA_BTN = null, CA_KEY = null, CA_TTS = false;
+function caIcon(b, on){ if (!b) return; b.classList.toggle('speaking', on); const sv = b.querySelector('svg'); if (sv) sv.outerHTML = on ? PAU : SPK; }
+function caStop(){ try { CA.pause(); } catch {} try { if (CA_TTS) speechSynthesis.cancel(); } catch {} caIcon(CA_BTN, false); CA_BTN = null; CA_KEY = null; CA_TTS = false; }
+CA.onended = () => { caIcon(CA_BTN, false); CA_KEY = null; };
+function sayTTS(text, lang, btn){
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){ caIcon(btn, false); CA_KEY = null; toast('Pronunciation is not available on this device'); return; }
+  const vs = speechSynthesis.getVoices() || [], re = lang === 'us' ? /^en[-_]US/i : /^en[-_]GB/i;
+  const u = new SpeechSynthesisUtterance(String(text).replace(/\(.*?\)/g, '').replace(/…/g, ' ').trim());
+  const v = vs.find(x => re.test(x.lang)); if (v) u.voice = v; u.lang = lang === 'us' ? 'en-US' : 'en-GB'; u.rate = .9;
+  u.onend = u.onerror = () => { if (CA_BTN === btn){ caIcon(btn, false); CA_KEY = null; } };
+  speechSynthesis.cancel(); speechSynthesis.speak(u); CA_TTS = true;
+}
+/* one tap plays, the next pauses where it stopped, the next goes on from there */
+function playCard(btn){
+  if (!btn) return;
+  const w = btn.dataset.w, k = btn.dataset.acc, key = w + '|' + k, rec = WAUDIO[w], src = rec && rec[k];
+  if (CA_BTN === btn && CA_KEY === key){
+    if (CA_TTS){ if (speechSynthesis.paused){ speechSynthesis.resume(); caIcon(btn, true); } else { speechSynthesis.pause(); caIcon(btn, false); } return; }
+    if (CA.paused){ CA.play().catch(() => {}); caIcon(btn, true); } else { CA.pause(); caIcon(btn, false); } return;
+  }
+  caStop(); try { speechSynthesis.cancel(); } catch {} if (!audio.paused) audio.pause();
+  CA_BTN = btn; CA_KEY = key; caIcon(btn, true);
+  if (src){ CA.src = src; CA.currentTime = 0; CA.play().catch(() => { caIcon(btn, false); CA_KEY = null; }); }
+  else sayTTS(k === 'ex' ? btn.dataset.t : w, k === 'us' ? 'us' : 'uk', btn);
+}
 const IC_CARDS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/><path d="M11 9h5M11 13h3"/></svg>';
 const IC_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-3.2-2-5.6-3.6-7.3-.4 2-1.4 3.3-2.6 3.8.4-3.4-1.2-6.6-3.8-8.5.3 3-1.3 5.2-2.9 7C4.9 11.3 5 13 5 15c0 4.2 3 7 7 7z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-1.8 1.4-2.8 2.2-4.2.9 1 1.6 1.4 2.4 1.4.9 1.1 1.4 1.9 1.4 2.8 0 1.8-1.3 3.1-3 3.1z"/></svg>';
 const IC_SAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></svg>';
@@ -1650,10 +1697,12 @@ function startStudy(unit, dueOnly){
   STUDY = { q, i: 0, flip: false, ok: 0, again: 0, unit: dueOnly ? 0 : unit }; $('study').classList.add('on'); document.body.style.overflow = 'hidden'; renderStudy();
 }
 function closeStudy(){
-  $('study').classList.remove('on'); document.body.style.overflow = ''; try { speechSynthesis.cancel(); } catch {}
+  $('study').classList.remove('on'); document.body.style.overflow = ''; caStop(); try { speechSynthesis.cancel(); } catch {}
   STUDY = null; updateAppBadge(); if ($('v-words').classList.contains('on')) renderWords(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
 }
+const accs = c => `<div class="accs"><button class="acc" data-acc="uk" data-w="${esc(c.w)}" aria-label="British pronunciation">${SPK}UK <small>British</small></button><button class="acc" data-acc="us" data-w="${esc(c.w)}" aria-label="American pronunciation">${SPK}US <small>American</small></button></div>`;
 function renderStudy(){
+  caStop();
   const S = STUDY, c = S.q[S.i];
   const head = `<div class="sthd"><button class="iconbtn" data-stclose="1" aria-label="Close">${IC_X}</button>
     <div class="stbar"><i style="width:${Math.min(100, S.i / S.q.length * 100)}%"></i></div><span>${Math.min(S.i + 1, S.q.length)} / ${S.q.length}</span></div>`;
@@ -1666,20 +1715,20 @@ function renderStudy(){
   }
   const nb = [1, 2].map(r => IV[nextBox(c, r)]);
   $('stIn').innerHTML = head + `<div class="fcw"><div class="fc${S.flip ? ' flip' : ''}" data-flip="1" role="button" aria-label="Flip the card">
-      <div class="fcf"><small>Unit ${c.unit}${isNew(c) ? ' · <em>New</em>' : ''}</small><b>${esc(c.w)}</b>
-        <button class="spk big" data-say="${esc(c.w)}" aria-label="Listen">${SPK}</button><i>Tap the card to see the meaning</i></div>
-      <div class="fcb"><small>Unit ${c.unit}</small><b>${esc(c.w)}</b><p>${esc(c.d)}</p>
-        <div class="fcex"><button class="spk" data-say="${esc(c.ex)}" aria-label="Listen to the example">${SPK}</button><span>${esc(c.ex)}</span></div></div></div></div>
-    <div class="strate">${S.flip ? `<p>How well did you know it?</p><div class="r3">
+      <div class="fcf"><small>Unit ${c.unit}${isNew(c) ? ' · <em>New</em>' : ''}</small><b>${esc(c.w)}</b>${accs(c)}<i>Tap the card to flip it</i></div>
+      <div class="fcb"><small>Unit ${c.unit}</small><b>${esc(c.w)}</b><p>${esc(c.d)}</p>${accs(c)}
+        <div class="fcex"><button class="spk" data-acc="ex" data-w="${esc(c.w)}" data-t="${esc(c.ex)}" aria-label="Listen to the example">${SPK}</button><span>${esc(c.ex)}</span></div></div></div></div>
+    <div class="strate">${S.seen ? `<p>How well did you know it?</p><div class="r3">
       <button class="r0" data-rate="0"><b>Again</b><small>today</small></button>
       <button class="r1" data-rate="1"><b>Good</b><small>${ivLabel(nb[0])}</small></button>
       <button class="r2" data-rate="2"><b>Easy</b><small>${ivLabel(nb[1])}</small></button></div>`
       : `<button class="bigbtn" data-flip="1">Show meaning</button>`}</div>`;
-  if (!S.flip) say(c.w, $('stIn').querySelector('.fcf .spk'));
+  if (!S.flip) playCard($('stIn').querySelector('.fcf .acc'));
 }
 function flipCard(){
-  if (!STUDY || STUDY.flip || !STUDY.q[STUDY.i]) return; STUDY.flip = true;
-  const fc = $('stIn').querySelector('.fc'); fc && fc.classList.add('flip');
+  if (!STUDY || !STUDY.q[STUDY.i]) return; caStop(); STUDY.flip = !STUDY.flip;
+  const fc = $('stIn').querySelector('.fc'); fc && fc.classList.toggle('flip', STUDY.flip);
+  if (STUDY.seen) return; STUDY.seen = true;
   const S = STUDY, c = S.q[S.i], nb = [1, 2].map(r => IV[nextBox(c, r)]);
   $('stIn').querySelector('.strate').innerHTML = `<p>How well did you know it?</p><div class="r3">
       <button class="r0" data-rate="0"><b>Again</b><small>today</small></button>
@@ -1687,18 +1736,18 @@ function flipCard(){
       <button class="r2" data-rate="2"><b>Easy</b><small>${ivLabel(nb[1])}</small></button></div>`;
 }
 function rateCard(r){
-  const S = STUDY, c = S && S.q[S.i]; if (!c || !S.flip) return;
+  const S = STUDY, c = S && S.q[S.i]; if (!c || !S.seen) return;
   const b = nextBox(c, r); SRS[c.id] = { b, due: dayNum() + IV[b] }; store.set('srs', SRS); logDay();
   const fire = r > 0 ? addCardToday() : false; updateAppBadge();
   if (r === 0){ S.again++; S.q.splice(Math.min(S.q.length, S.i + 4), 0, c); } else S.ok++;
-  sfx(r === 0 ? 'bad' : 'ok'); S.i++; S.flip = false; renderStudy();
+  sfx(r === 0 ? 'bad' : 'ok'); S.i++; S.flip = false; S.seen = false; renderStudy();
   if (fire) setTimeout(showFlame, 380);
 }
 document.addEventListener('keydown', e => {
   if (!STUDY || !$('study').classList.contains('on')) return;
   if (e.key === 'Escape') closeStudy();
-  else if ((e.key === ' ' || e.key === 'Enter') && !STUDY.flip){ e.preventDefault(); flipCard(); }
-  else if (STUDY.flip && ['1', '2', '3'].includes(e.key)) rateCard(+e.key - 1);
+  else if ((e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))){ e.preventDefault(); flipCard(); }
+  else if (STUDY.seen && ['1', '2', '3'].includes(e.key)) rateCard(+e.key - 1);
 });
 
 /* ===== My progress ===== */
@@ -1862,6 +1911,7 @@ async function saveCert(){
 }
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rv[data-review]')){ e.preventDefault(); startStudy(0, true); } });
 document.addEventListener('click', e => {
+  const ac = e.target.closest('[data-acc]'); if (ac){ e.preventDefault(); playCard(ac); return; }
   const sy = e.target.closest('[data-say]'); if (sy){ e.preventDefault(); say(sy.dataset.say, sy); return; }
   if (e.target.closest('[data-review]')){ startStudy(0, true); return; }
   const st = e.target.closest('[data-study]'); if (st){ startStudy(+st.dataset.study); return; }
