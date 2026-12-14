@@ -878,6 +878,10 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .fcb p{margin:10px 0 16px;font-size:17px;color:var(--ink);line-height:1.45}
 .fcex{display:flex;align-items:center;gap:10px;text-align:left;background:color-mix(in srgb,var(--soft) 80%,transparent);border-radius:14px;padding:10px 12px;width:100%}
 .fcex span{flex:1;font-style:italic;font-size:15px;line-height:1.4}
+.stnav{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px}
+.stnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .12s,opacity .15s}
+.stnav button:active{transform:scale(.93)}.stnav button:disabled{opacity:.3;cursor:default}
+.stnav svg{width:24px;height:24px}
 .strate{min-height:112px}
 .strate p{margin:0 0 8px;text-align:center;font-size:14px;color:var(--muted);font-weight:600}
 .r3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -1700,6 +1704,9 @@ function closeStudy(){
   $('study').classList.remove('on'); document.body.style.overflow = ''; caStop(); try { speechSynthesis.cancel(); } catch {}
   STUDY = null; updateAppBadge(); if ($('v-words').classList.contains('on')) renderWords(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
 }
+const IC_PREV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg>';
+const IC_NEXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6l6 6-6 6"/></svg>';
+function goCard(d){ const S = STUDY; if (!S) return; const n = S.i + d; if (n < 0 || n >= S.q.length) return; S.i = n; S.flip = false; S.seen = false; renderStudy(); }
 const accs = c => `<div class="accs"><button class="acc" data-acc="uk" data-w="${esc(c.w)}" aria-label="British pronunciation">${SPK}UK <small>British</small></button><button class="acc" data-acc="us" data-w="${esc(c.w)}" aria-label="American pronunciation">${SPK}US <small>American</small></button></div>`;
 function renderStudy(){
   caStop();
@@ -1718,6 +1725,7 @@ function renderStudy(){
       <div class="fcf"><small>Unit ${c.unit}${isNew(c) ? ' · <em>New</em>' : ''}</small><b>${esc(c.w)}</b>${accs(c)}<i>Tap the card to flip it</i></div>
       <div class="fcb"><small>Unit ${c.unit}</small><b>${esc(c.w)}</b><p>${esc(c.d)}</p>${accs(c)}
         <div class="fcex"><button class="spk" data-acc="ex" data-w="${esc(c.w)}" data-t="${esc(c.ex)}" aria-label="Listen to the example">${SPK}</button><span>${esc(c.ex)}</span></div></div></div></div>
+    <div class="stnav"><button data-stnav="-1" aria-label="Previous card"${S.i ? '' : ' disabled'}>${IC_PREV}</button><button data-stnav="1" aria-label="Next card"${S.i < S.q.length - 1 ? '' : ' disabled'}>${IC_NEXT}</button></div>
     <div class="strate">${S.seen ? `<p>How well did you know it?</p><div class="r3">
       <button class="r0" data-rate="0"><b>Again</b><small>today</small></button>
       <button class="r1" data-rate="1"><b>Good</b><small>${ivLabel(nb[0])}</small></button>
@@ -1746,6 +1754,8 @@ function rateCard(r){
 document.addEventListener('keydown', e => {
   if (!STUDY || !$('study').classList.contains('on')) return;
   if (e.key === 'Escape') closeStudy();
+  else if (e.key === 'ArrowLeft') goCard(-1);
+  else if (e.key === 'ArrowRight') goCard(1);
   else if ((e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))){ e.preventDefault(); flipCard(); }
   else if (STUDY.seen && ['1', '2', '3'].includes(e.key)) rateCard(+e.key - 1);
 });
@@ -1916,6 +1926,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-review]')){ startStudy(0, true); return; }
   const st = e.target.closest('[data-study]'); if (st){ startStudy(+st.dataset.study); return; }
   if (e.target.closest('[data-stclose]')){ closeStudy(); return; }
+  const nv = e.target.closest('[data-stnav]'); if (nv){ goCard(+nv.dataset.stnav); return; }
   const rt = e.target.closest('[data-rate]'); if (rt){ rateCard(+rt.dataset.rate); return; }
   if (e.target.closest('[data-flip]')){ flipCard(); return; }
   const wl = e.target.closest('[data-wlist]');
