@@ -1,10 +1,56 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v221';
+const VERSION = 'bep-v222';
 const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'teacher.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
 
 const PAGES = 'bep-pages';   // las páginas del libro: se guardan aparte y no se borran al actualizar
+const AUDIO = 'bep-audio';   // los audios: cada mp3 se baja una sola vez por móvil (la URL lleva ?v=hash, así un audio nuevo se baja solo)
+
+// Audio: si ya está en el móvil, sale de ahí (sin gastar datos de Vercel). Si no, se descarga completo y se guarda.
+// Responde también a peticiones por rangos (Range), que usa el reproductor de iPhone para avanzar o retroceder.
+async function audioResponse(req){
+  const c = await caches.open(AUDIO);
+  let res = await c.match(req.url);
+  if (!res) {
+    try {
+      const r = await fetch(req.url);              // sin cabecera Range: queremos el archivo completo
+      if (!r.ok) return r;
+      await c.put(req.url, r.clone());
+      res = await c.match(req.url);
+    } catch (err) { return Response.error(); }
+  }
+  return withRange(res, req.headers.get('range'));
+}
+async function withRange(res, range){
+  if (!range) return res;
+  const blob = await res.blob();
+  const size = blob.size;
+  const m = /bytes=(\d*)-(\d*)/.exec(range);
+  if (!m) return new Response(blob, { headers: { 'Content-Type': 'audio/mpeg', 'Accept-Ranges': 'bytes' } });
+  let start, end;
+  if (m[1] === '' && m[2] !== '') { start = Math.max(0, size - parseInt(m[2], 10)); end = size - 1; }  // últimos N bytes
+  else { start = m[1] === '' ? 0 : parseInt(m[1], 10); end = m[2] === '' ? size - 1 : Math.min(parseInt(m[2], 10), size - 1); }
+  if (start > end || start >= size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(blob.slice(start, end + 1), { status: 206, headers: {
+    'Content-Type': res.headers.get('Content-Type') || 'audio/mpeg',
+    'Content-Range': 'bytes ' + start + '-' + end + '/' + size,
+    'Content-Length': String(end - start + 1),
+    'Accept-Ranges': 'bytes' } });
+}
+// Borra los audios que ya no aparecen en book.js (cuando cambias un audio, su ?v cambia y la copia vieja sale).
+async function pruneAudio(){
+  try {
+    const txt = await (await fetch('book.js', {cache: 'no-store'})).text();
+    const keep = new Set(txt.match(/audio\/[\w.-]+\.mp3(?:\?v=\w+)?/g) || []);
+    const c = await caches.open(AUDIO);
+    for (const req of await c.keys()) {
+      const u = new URL(req.url);
+      const rel = u.pathname.slice(u.pathname.indexOf('audio/')) + u.search;
+      if (!keep.has(rel)) await c.delete(req.url);
+    }
+  } catch (e) {}   // sin internet no borra nada
+}
 
 // Descarga todas las páginas e imágenes que aparecen en book.js para usar la app sin internet.
 async function saveAllPages(){
@@ -20,14 +66,14 @@ self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== PAGES).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()).then(() => { saveAllPages(); }));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== PAGES && k !== AUDIO).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()).then(() => { saveAllPages(); pruneAudio(); }));
 });
 self.addEventListener('message', e => { if (e.data === 'save-pages') e.waitUntil(saveAllPages()); });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/audio/')) return; // los audios se cargan de internet
+  if (url.pathname.includes('/audio/')) { e.respondWith(audioResponse(e.request)); return; } // audios: copia en el móvil
   if (url.pathname.startsWith('/api/')) return;   // recordatorios: siempre del servidor, nunca de la copia
   if (url.pathname.includes('/pages/')) {
     // página del libro: si el móvil ya tiene esta versión (?v=…) la muestra al instante;

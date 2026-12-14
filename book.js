@@ -198,37 +198,37 @@ const BOOK = {
     {
      "id": "1.1",
      "title": "Welcome session",
-     "src": "audio/1.1.mp3",
+     "src": "audio/1.1.mp3?v=ea564185",
      "script": "RANIA: Hi, I'm Rania Aziz. I'm an accountant at an engineering company in Cairo. This is my first conference abroad, so I'm a bit nervous!\nLUCAS: Hello everyone. I'm Lucas Ferreira. I work in customer service for an airline – we're based in Lisbon.\nMEI: Good morning. My name's Mei Lin. I'm a product designer for a games studio in Taipei.\nDAVID: Hi there, I'm David Novak. I'm responsible for training at a hotel group in Prague. Nice to meet you all."
     },
     {
      "id": "1.2",
      "title": "At the coffee break",
-     "src": "audio/1.2.mp3",
+     "src": "audio/1.2.mp3?v=1f3731d2",
      "script": "SARA: Excuse me, I don't think we've met. Is this seat free?\nAHMED: Yes, of course. Please, sit down.\nSARA: Thanks. I'm Sara, by the way.\nAHMED: Nice to meet you, Sara. I'm Ahmed. So, what do you do?\nSARA: I'm an accountant for a hotel chain in Madrid.\nAHMED: That sounds great! I've always wanted to work in tourism.\nSARA: Really? What about you?\nAHMED: I'm in IT. I look after the network for a university. … Oh, the next session is starting. It's been a pleasure meeting you.\nSARA: You too. Let's keep in touch."
     },
     {
      "id": "1.3",
      "title": "Sentence stress",
-     "src": "audio/1.3.mp3",
+     "src": "audio/1.3.mp3?v=93c2d574",
      "script": "Nice to MEET you. · What do you DO? · Have you got a CARD? · It's been a PLEAsure."
     },
     {
      "id": "1.3b",
      "title": "Up or down?",
-     "src": "audio/1.3b.mp3",
+     "src": "audio/1.3b.mp3?v=dbf371c9",
      "script": "What brings you here? ↘ · Have you been to this event before? ↗ · How long have you worked there? ↘ · Oh, really? ↗"
     },
     {
      "id": "1.4",
      "title": "Connected · Ep. 1: Do you mind if I join you?",
-     "src": "audio/1.4.mp3",
+     "src": "audio/1.4.mp3?v=8ef72048",
      "script": "LEO: Hi, do you mind if I join you? I don't know anyone here yet.\nHANA: Of course not, please do. I'm Hana, by the way. Hana Kim.\nLEO: Nice to meet you, Hana. I'm Leo Martins.\nHANA: And this is Tom. We met about five minutes ago, so we're old friends now.\nTOM: [laughs] Hi, Leo. Good to meet you.\nLEO: You too. So, what brings you both to the summit?\nTOM: Well, I work in finance for a shipping company in Rotterdam. We're looking for ways to make our international payments faster, so I'm here for the fintech sessions.\nLEO: Oh, really? That's interesting. How long have you been with them?\nTOM: About four years now. Before that, I worked for a bank in London, but I wanted something more international.\nHANA: That's quite a change! I'm in HR. I'm a talent consultant – I help tech companies in Seoul to recruit people from abroad.\nLEO: That must be challenging. What's the hardest part?\nHANA: Honestly? Communication. Candidates often have excellent technical skills, but they sometimes find it hard to explain what they do in a simple way. What about you, Leo?\nLEO: I'm a marketing manager for a food-tech start-up in São Paulo. We make plant-based snacks, and we're planning to launch in Asia later this year.\nTOM: Plant-based snacks? So you're the reason the coffee break was so healthy this morning!\nLEO: [laughs] I wish! But yes, that's the idea. Actually, Hana, I'd love to hear more about recruiting in Korea. We'll need a local team soon.\nHANA: Sure. Have you got a card? Or we could connect online.\nLEO: Here's my card. My email's on the back.\nHANA: Great. I'll send you a message next week, then.\nTOM: Sorry to interrupt, but I think the next session is starting.\nLEO: Oh, so it is. Well, it's been really nice talking to you both.\nTOM: Likewise. Enjoy the rest of the summit.\nHANA: See you at the dinner, maybe!"
     },
     {
      "id": "1.4b",
      "title": "Connected · Ep. 1: Do you mind if I join you?",
-     "src": "audio/1.4b.mp3",
+     "src": "audio/1.4b.mp3?v=ff9baea4",
      "script": "LEO: Hi, do you mind if I join you? I don't know anyone here yet.\nHANA: Of course not, please do. I'm Hana, by the way. Hana Kim.\nLEO: Nice to meet you, Hana. I'm Leo Martins.\nHANA: And this is Tom. We met about five minutes ago, so we're old friends now.\nTOM: [laughs] Hi, Leo. Good to meet you.\nLEO: You too. So, what brings you both to the summit?\nTOM: Well, I work in finance for a shipping company in Rotterdam. We're looking for ways to make our international payments faster, so I'm here for the fintech sessions.\nLEO: Oh, really? That's interesting. How long have you been with them?\nTOM: About four years now. Before that, I worked for a bank in London, but I wanted something more international.\nHANA: That's quite a change! I'm in HR. I'm a talent consultant – I help tech companies in Seoul to recruit people from abroad.\nLEO: That must be challenging. What's the hardest part?\nHANA: Honestly? Communication. Candidates often have excellent technical skills, but they sometimes find it hard to explain what they do in a simple way. What about you, Leo?\nLEO: I'm a marketing manager for a food-tech start-up in São Paulo. We make plant-based snacks, and we're planning to launch in Asia later this year.\nTOM: Plant-based snacks? So you're the reason the coffee break was so healthy this morning!\nLEO: [laughs] I wish! But yes, that's the idea. Actually, Hana, I'd love to hear more about recruiting in Korea. We'll need a local team soon.\nHANA: Sure. Have you got a card? Or we could connect online.\nLEO: Here's my card. My email's on the back.\nHANA: Great. I'll send you a message next week, then.\nTOM: Sorry to interrupt, but I think the next session is starting.\nLEO: Oh, so it is. Well, it's been really nice talking to you both.\nTOM: Likewise. Enjoy the rest of the summit.\nHANA: See you at the dinner, maybe!"
     }
    ],
@@ -1311,37 +1311,37 @@ const BOOK = {
     {
      "id": "2.1",
      "title": "Tom's voicemail",
-     "src": "audio/2.1.mp3",
+     "src": "audio/2.1.mp3?v=66d78050",
      "script": "TOM: Hi Leo, it's Tom Clarke from Nordhaven Shipping in Rotterdam – we met at the summit last month. I'm calling about your launch in Asia. Our sales team would like to send you a quote for shipping to Busan, but they need a couple of details first. Could you let me know how many containers you're planning for the first order, and roughly when you need them? If you could get back to me by Thursday, that'd be great. You can reach me on plus three one, one zero, five five five, zero one four seven. Or just send me an email. Thanks, Leo. Speak soon!"
     },
     {
      "id": "2.2",
      "title": "A call from Nordhaven",
-     "src": "audio/2.2.mp3",
+     "src": "audio/2.2.mp3?v=eb060280",
      "script": "LEO: Verdeo Snacks, Leo Martins speaking.\nEMMA: Hello, Mr Martins. This is Emma Visser from Nordhaven Shipping. Tom Clarke gave me your number.\nLEO: Oh, hello. Please, call me Leo.\nEMMA: Thank you, Leo. I was wondering if you could help me. We're preparing a quote for your shipment to Busan.\nLEO: Of course. What do you need to know?\nEMMA: Could you tell me how many containers you need?\nLEO: Two for the first order.\nEMMA: Great. And do you know when the goods will be ready?\nLEO: I'm afraid I'm not sure yet. Can I get back to you on that?\nEMMA: No problem. Would you mind sending me an email when you know?\nLEO: Not at all. I'll do it by Friday.\nEMMA: Perfect. Thanks, Leo."
     },
     {
      "id": "2.3",
      "title": "Polite intonation",
-     "src": "audio/2.3.mp3",
+     "src": "audio/2.3.mp3?v=0fc091da",
      "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
     },
     {
      "id": "2.3b",
      "title": "Polite intonation",
-     "src": "audio/2.3b.mp3",
+     "src": "audio/2.3b.mp3?v=01678b53",
      "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
     },
     {
      "id": "2.4",
      "title": "Connected · Ep. 2: You're on mute!",
-     "src": "audio/2.4.mp3",
+     "src": "audio/2.4.mp3?v=e6a2fb49",
      "script": "HANA: Hi Leo! Can you hear me? … Leo? I think you're on mute.\nLEO: [laughs] Sorry! Is that better?\nHANA: Much better. Good morning – or good evening for me!\nLEO: Thanks for staying late, Hana. I know it's eight o'clock in Seoul.\nHANA: No problem. So, I've read your email. You'd like a marketing assistant, right?\nLEO: Exactly. Could you tell me how long the process usually takes?\nHANA: Usually about six weeks. Two weeks to find candidates, then the interviews.\nLEO: Six weeks … That's fine. Our launch is in September.\nHANA: OK. I was wondering if you could send me a short job description. Nothing long, just the main responsibilities.\nLEO: Sure. Would Wednesday be OK?\nHANA: Wednesday is perfect. And do you know if the person will work from the office or from home?\nLEO: Good question. Probably three days in the office. Can I get back to you on that?\nHANA: Of course. Oh – someone wants to join the call. It's Tom!\nTOM: Hi both! Sorry to interrupt. Hana, I saw your message about the logistics event. Would you mind sending me the link?\nHANA: Not at all. I'll put it in the chat now.\nTOM: Thanks. And Leo, did you get my voicemail?\nLEO: I did, Tom. Sorry, I haven't had time to reply. I'll email you the delivery dates tomorrow, I promise.\nTOM: No worries. Right, I'll let you two continue. Bye!\nHANA: Bye, Tom. So, Leo, let's touch base again next Friday?\nLEO: Perfect. Same time?\nHANA: Same time. And Leo – this time, check your microphone!\nLEO: [laughs] I will. Thanks, Hana. Bye!"
     },
     {
      "id": "2.4b",
      "title": "Connected · Ep. 2: You're on mute!",
-     "src": "audio/2.4b.mp3",
+     "src": "audio/2.4b.mp3?v=bc48022b",
      "script": "HANA: Hi Leo! Can you hear me? … Leo? I think you're on mute.\nLEO: [laughs] Sorry! Is that better?\nHANA: Much better. Good morning – or good evening for me!\nLEO: Thanks for staying late, Hana. I know it's eight o'clock in Seoul.\nHANA: No problem. So, I've read your email. You'd like a marketing assistant, right?\nLEO: Exactly. Could you tell me how long the process usually takes?\nHANA: Usually about six weeks. Two weeks to find candidates, then the interviews.\nLEO: Six weeks … That's fine. Our launch is in September.\nHANA: OK. I was wondering if you could send me a short job description. Nothing long, just the main responsibilities.\nLEO: Sure. Would Wednesday be OK?\nHANA: Wednesday is perfect. And do you know if the person will work from the office or from home?\nLEO: Good question. Probably three days in the office. Can I get back to you on that?\nHANA: Of course. Oh – someone wants to join the call. It's Tom!\nTOM: Hi both! Sorry to interrupt. Hana, I saw your message about the logistics event. Would you mind sending me the link?\nHANA: Not at all. I'll put it in the chat now.\nTOM: Thanks. And Leo, did you get my voicemail?\nLEO: I did, Tom. Sorry, I haven't had time to reply. I'll email you the delivery dates tomorrow, I promise.\nTOM: No worries. Right, I'll let you two continue. Bye!\nHANA: Bye, Tom. So, Leo, let's touch base again next Friday?\nLEO: Perfect. Same time?\nHANA: Same time. And Leo – this time, check your microphone!\nLEO: [laughs] I will. Thanks, Hana. Bye!"
     }
    ],
@@ -2239,37 +2239,37 @@ const BOOK = {
     {
      "id": "3.1",
      "title": "Who does what?",
-     "src": "audio/3.1.mp3",
+     "src": "audio/3.1.mp3?v=0d7c143b",
      "script": "ANA: Hi, I'm Ana Ribeiro, and I'm a production supervisor here at Verdeo. I check that every production line runs safely and on time, and I manage a team of twelve people. At the moment we're testing a new line for protein bars, so I'm spending a lot of time on the factory floor.\nRAFAEL: I'm Rafael Costa. I work in the finance department as a finance assistant. I prepare invoices, I pay our suppliers and I check the monthly figures. This month I'm helping with the budget for the Asia launch, so I'm working closely with the marketing team.\nHELENA: My name's Helena Duarte and I'm the HR manager. I'm responsible for recruitment and training. I usually interview candidates and I organise induction days for new staff. Right now we're hiring twenty new people for our second factory, so it's a very busy time!\nDIEGO: Hi, I'm Diego Alves, and I'm the logistics manager. I organise deliveries to supermarkets all over Brazil, and I deal with the transport and shipping companies. Currently, I'm planning our first exports to Korea with Nordhaven Shipping."
     },
     {
      "id": "3.2",
      "title": "Word stress in job titles",
-     "src": "audio/3.2.mp3",
+     "src": "audio/3.2.mp3?v=79cdb0e7",
      "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · reCEPtionist"
     },
     {
      "id": "3.2b",
      "title": "Word stress in job titles",
-     "src": "audio/3.2b.mp3",
+     "src": "audio/3.2b.mp3?v=fbc1c411",
      "script": "MANager · diRECtor · acCOUNtant · engiNEER · ANalyst · asSIStant · SUpervisor · reCEPtionist"
     },
     {
      "id": "3.3",
      "title": "Connected · Ep. 3: Welcome to Verdeo",
-     "src": "audio/3.3.mp3",
+     "src": "audio/3.3.mp3?v=160711f2",
      "script": "LEO: Hana, Tom – welcome to Verdeo! How was the flight?\nHANA: Long! But I'm very happy to be here.\nTOM: Me too. This building is amazing, Leo.\nLEO: Thanks. We moved here two years ago, when the company started growing really fast. Come on, let me show you around. This way, please.\nLEO: So, on your left you can see the marketing area. This is where the magic happens! The team is working on the campaign for Korea at the moment – they're designing the new packaging.\nHANA: How many people work in marketing?\nLEO: Twenty-two. Most of them are under thirty. … OK, through here is the lab. All our new flavours are tested here first – by our own team, before customers see them.\nTOM: Do you get to taste them?\nLEO: [laughs] Every Friday. It's the best part of my job. … And this is the canteen. Lunch is free for everyone – the CEO thinks it's important that people from different departments eat together.\nHANA: That's interesting. Candidates in Seoul always ask about the company culture. Can I take some photos for them?\nLEO: Of course – but not in the lab or in production, I'm afraid. Food safety rules.\nHANA: No problem.\nLEO: Finally, the warehouse. Tom, I'd like you to meet Diego. He's in charge of logistics.\nDIEGO: Hi Tom! Great to meet you in person at last.\nTOM: You too, Diego. I've got lots of questions about the shipment.\nDIEGO: And I've got lots of answers. Coffee first?\nLEO: Good idea. Hana, shall we go and meet Helena from HR? She's waiting for us upstairs.\nHANA: Perfect. Lead the way!"
     },
     {
      "id": "3.3b",
      "title": "Connected · Ep. 3: Welcome to Verdeo",
-     "src": "audio/3.3b.mp3",
+     "src": "audio/3.3b.mp3?v=d1d48dd4",
      "script": "LEO: Hana, Tom – welcome to Verdeo! How was the flight?\nHANA: Long! But I'm very happy to be here.\nTOM: Me too. This building is amazing, Leo.\nLEO: Thanks. We moved here two years ago, when the company started growing really fast. Come on, let me show you around. This way, please.\nLEO: So, on your left you can see the marketing area. This is where the magic happens! The team is working on the campaign for Korea at the moment – they're designing the new packaging.\nHANA: How many people work in marketing?\nLEO: Twenty-two. Most of them are under thirty. … OK, through here is the lab. All our new flavours are tested here first – by our own team, before customers see them.\nTOM: Do you get to taste them?\nLEO: [laughs] Every Friday. It's the best part of my job. … And this is the canteen. Lunch is free for everyone – the CEO thinks it's important that people from different departments eat together.\nHANA: That's interesting. Candidates in Seoul always ask about the company culture. Can I take some photos for them?\nLEO: Of course – but not in the lab or in production, I'm afraid. Food safety rules.\nHANA: No problem.\nLEO: Finally, the warehouse. Tom, I'd like you to meet Diego. He's in charge of logistics.\nDIEGO: Hi Tom! Great to meet you in person at last.\nTOM: You too, Diego. I've got lots of questions about the shipment.\nDIEGO: And I've got lots of answers. Coffee first?\nLEO: Good idea. Hana, shall we go and meet Helena from HR? She's waiting for us upstairs.\nHANA: Perfect. Lead the way!"
     },
     {
      "id": "R1",
      "title": "Review 1 · A voicemail from HR",
-     "src": "audio/R1.mp3",
+     "src": "audio/R1.mp3?v=f806cdb1",
      "script": "HELENA: Hello, this is Helena Duarte from HR at Verdeo Snacks. I'm calling about your induction day. It's on Monday the second of June, and it starts at half past eight. Please go to reception on the ground floor and ask for me. Don't forget to bring your ID card and your bank details for the payroll. Your first meeting is with your new manager, Leo Martins, at ten o'clock. If you have any questions, just call me back on extension two-one-four. See you on Monday!"
     }
    ],
