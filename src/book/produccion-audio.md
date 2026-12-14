@@ -97,7 +97,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Presentador | Daniel | `onwK4e9ZLuTAKqWW03F9` |
 | Pronunciación | Alice | `Xb7hH8MSUJpSbSDYk0k2` |
 | Leo | Mauricio | `IFeCtZxfT5JDihOgQeYQ` |
-| Hana | Minzy (antes Hanna, `Zjb2Dbq5IbWDKpVOllIo`) | `y3J9lm4KG5NLFtSFEB5A` |
+| Hana | Hanna (vuelve a la voz original el 14 dic. 2026; Minzy `y3J9lm4KG5NLFtSFEB5A` descartada) | `Zjb2Dbq5IbWDKpVOllIo` |
 | Tom | Johnny | `6YQkOhRW8EDwEvWNYbpG` |
 | Emma | — | `Urzzrj6GPqPfS6icfZ9j` |
 | Sara | Mag | — |
@@ -151,3 +151,4 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - Capas: fábrica de fondo continua, pasos (solo al caminar), oficina de marketing, puerta + laboratorio (se corta al cerrar), comedor, almacén que sube gradualmente.
 
 - 3.3/3.3b: voces tal cual salen de ElevenLabs (sin EQ ni dereverb), solo recorte de silencios e igualado de volumen. Hana, Leo (Mauricio) regenerados; Tom y Diego grabaciones anteriores.
+- 14 dic. 2026: 3.3 rehecha entera. Locución nueva de Daniel; Leo (Mauricio), Hana (Hanna), Tom (Johnny) y Diego (Christian) regenerados sin procesar; ambientes nuevos (fábrica, pasos, oficina, puerta + laboratorio, comedor, almacén) más bajos; 0,6 s entre réplicas. 3.3b sigue con la mezcla antigua (Minzy).
