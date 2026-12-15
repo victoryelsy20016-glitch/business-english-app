@@ -150,7 +150,7 @@ def p49():
 {ex(17, 'Listen to the episode. What do they decide? Tick (✓) three things.', 'i', 4, audio='4.4', hs='u4a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ to launch in all of Korea in September<br>☐ to launch in Seoul first, in November<br>☐ to test one influencer for a month<br>☐ to stop the TV campaign in Brazil<br>☐ to interview candidates in October<br>☐ to hire two marketing assistants</div>')}
 {ex(18, 'Listen again. True or false?', 'i', 5, audio='4.4', hs='u4a21', body=ol(['Marina says yes to the Busan trip at once.', 'The meeting finishes on time.', 'Rafael wants to start with one influencer.', 'Marina speaks first on every point.', 'Leo wants to go to a trade fair in Busan.']))}'''
     right = f'''{ex(19, 'Complete what they say. Then check in the audioscript on page 159.', 'i', 4, hs='u4a22', body=ol([f'Let\'s {B()} started. We\'ve got a lot to cover.', f'Leo, what do you {B()}?', f'Sorry to {B()}, but that\'s a lot of money.', f'I see what you {B()}, but …', f'So, to {B()} up: …', f'Is there any other {B()}?']))}
-{ex(20, 'Discuss. Was Marina a good chair? Why? Would you like to have her as a boss?', 'g', 5)}
+{ex(20, 'Discuss. Was Marina a good chair? Why / why not? Would you like to have her as a boss?', 'g', 5)}
 {box('tip', 'Next in Connected', '<p>Episode 5: <i>Can we move the call?</i> – Leo has to change his plans before his trip, but the video call with Hana doesn\'t go well.</p>')}'''
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 4</span>
 <h1 style="margin-top:3mm">Any other business?</h1>

@@ -61,7 +61,7 @@ EX = {
    ('Which is correct?', ['the most good', 'the best'], 1)], note='Look at the sentences on page 89.'),
  'u8a7': quiz('7 · Choose the correct form', [
    ('This model is ___ than the old one.', ['lighter', 'more light'], 0),
-   ('It\'s ___ the cheapest option on the market.', ['by far', 'much'], 0),
+   ('It\'s ___ the cheapest option on the market.', ['by far', 'a lot'], 0),
    ('The new bar is ___ as sweet as the old one.', ['nearly', 'much'], 0),
    ('This plan is ___ more expensive – only €1 more.', ['slightly', 'far'], 0),
    ('It\'s the ___ product we\'ve ever made.', ['most popular', 'popularest'], 0),

@@ -41,7 +41,7 @@ def p78():
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u7a3', body=match(['a refund', 'a replacement', 'faulty', 'damaged', 'look into', 'sort out', 'compensation', 'a goodwill gesture'],
                 ['not working correctly', 'try to find out the facts', 'money you give back', 'money or a service because of a problem', 'a new product instead of a broken one', 'something to keep a good relationship', 'broken or harmed', 'solve'])),
              ex(4, "Complete Leo's notes with words from the table.", 'i', 5, hs='u7a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.4px;margin-top:2.4mm;width:96%">The Korean flavours are {B()} (1) – Hanbit got Brazilian bars.<br>I\'ll {B()} (2) into it with Diego today.<br>Some boxes are also {B()} (3).<br>Offer a full {B()} (4) or a replacement?<br>Maybe a goodwill {B()} (5): free samples.<br>We\'ll {B()} (6) it out by Wednesday!</div>'),
-             ex(5, 'Tell a partner about a problem you had with a product or service. What did the company do? What should it do?', 'p', 5)]
+             ex(5, 'Tell a partner about a problem you had with a product or service. What did the company do? What should it have done?', 'p', 5)]
     return UN.vocab(78, 'problems and solutions', 'What seems to be the problem?', rows,
         ('Complaining across cultures', 'In some countries, customers complain directly and expect a fast answer. In others, people prefer not to complain at all – they just don\'t come back. A silent customer is not always a happy customer! How do people complain in your country: face to face, by phone, online?'), right)
 

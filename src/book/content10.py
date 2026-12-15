@@ -77,7 +77,7 @@ EX = {
    ('If I ___ you, I\'d accept the offer.', ['were', 'am'], 0),
    ("We won't agree ___ the price is right.", ['unless', 'if'], 0),
    ("If we had more time, we ___ test the product first.", ['would', 'will'], 0),
-   ('We can deliver weekly as ___ as you pay in 30 days.', ['long', 'soon'], 0)]),
+   ('We can deliver weekly as ___ as you pay within 30 days.', ['long', 'soon'], 0)]),
  'u10a9': gap('9 · Four rules of win-win negotiation', [('Interests, not positions → rule ___', ['2']), ('Never give without getting → rule ___', ['3']), ('Know your alternative → rule ___', ['1']),
    ('People and problems → rule ___', ['4'])], note='Write the number of the rule (1–4).'),
  'u10a10': quiz('10 · Four rules of win-win negotiation', [

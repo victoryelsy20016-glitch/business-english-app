@@ -179,7 +179,7 @@ def p15():
 
 def p16():
     cards = [('Aisha Bello', 'Sustainability Consultant · Lagos', 'You help companies reduce their carbon emissions.', 'find a partner in logistics or transport.'),
-             ('Omar Haddad', 'Logistics Manager · Dubai', 'You manage 300 lorries. Customers want greener transport.', 'find a sustainability expert.'),
+             ('Omar Haddad', 'Logistics Manager · Dubai', 'You manage 300 trucks. Customers want greener transport.', 'find a sustainability expert.'),
              ('Mateo García', 'Revenue Manager · hotel chain, Madrid', 'Your website is slow and confusing.', 'find a web designer.'),
              ('Yuki Tanaka', 'Freelance UX Designer · Leipzig', 'You design easy-to-use apps, mostly for start-ups.', 'find clients in hospitality or HR.'),
              ('Clara Novak', 'HR Business Partner · Prague', 'Your company is growing fast and needs a training app.', 'find an app designer.'),
