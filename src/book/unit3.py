@@ -25,7 +25,7 @@ def p28():
 def p29():
     def ph(tag, l, t, w, h, slot, name, dept):
         return (f'<div class="tag" style="left:{l - 2}mm;top:{t - 2.2}mm;z-index:3">{tag}</div>'
-                f'<div class="frame" style="left:{l}mm;top:{t}mm;width:{w}mm;height:{h}mm">{photo(slot, name, "")}<div class="cap"><b>{name}</b> · {dept}</div></div>')
+                f'<div class="frame" style="left:{l}mm;top:{t}mm;width:{w}mm;height:{h}mm">{photo(slot, name, "")}<div class="cap"><b>{name}</b></div></div>')
     body = f'''<div class="dark"></div><div class="cbar"></div>
 {ph('A', 15.4, 26.2, 85.6, 67, 'u3-ana', 'Ana Ribeiro', 'Production')}
 {ph('B', 108, 40.3, 85.4, 67, 'u3-rafael', 'Rafael Costa', 'Finance')}
