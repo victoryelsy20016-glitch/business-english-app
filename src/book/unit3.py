@@ -16,7 +16,7 @@ def p28():
  <div><b>Founded</b> 2018</div><div><b>Head office</b> São Paulo, Brazil</div><div><b>Employees</b> 240</div>
  <div><b>Products</b> plant-based snack bars and crackers</div><div><b>Sold in</b> 3,000 shops in Brazil</div><div><b>Next step</b> launch in South Korea</div></div>
 <div class="lower">
-{ex(1, 'Look at the photo. Would you like to work here? Why?', 'p', 3, sub='a')}
+{ex(1, 'Look at the photo. Would you like to work here? Why / why not?', 'p', 3, sub='a')}
 {ex(1, 'Read the fact box. Then answer the questions.', 'i', 3, sub='b', hs='u3a1b', body=ol(['How old is the company?', 'How many people work there?', 'What does it make?', 'What is the company planning?'], 'li tight'))}
 {ex(1, 'Tell your partner about a company you know: where it is based, what it does and how many people work there.', 'p', 4, sub='c')}
 </div>'''
@@ -34,11 +34,11 @@ def p29():
 <div class="lower">
 {lex(ex(2, 'Four Verdeo employees talk about their jobs. Listen and complete the table.', 'i', 6, sub='a', audio='3.1', body=table(['', 'Usual responsibilities', 'Current project'], [
     ['A Ana', 'checks the production lines', ''], ['B Rafael', '', ''], ['C Helena', '', 'hiring 20 new people'], ['D Diego', '', '']], 't mt', ['16%', '42%', '42%'])), 'u3L2a')}
-{ex(2, 'Which job would you like? Which would you not like? Why?', 'p', 3, sub='b')}
+{ex(2, 'Which job would you like to do? Which wouldn\'t you like to do? Why?', 'p', 3, sub='b')}
 </div>'''
     return UN.P(29, '', body, dark=True)
 
-ORG = '''<div style="font:700 10.4px Montserrat;letter-spacing:.24em;color:#2a6fd6;margin:1mm 0 2mm">VERDEO SNACKS · ORGANIGRAM</div>
+ORG = '''<div style="font:700 10.4px Montserrat;letter-spacing:.24em;color:#2a6fd6;margin:1mm 0 2mm">VERDEO SNACKS · ORGANISATION CHART</div>
 <div style="position:relative;height:56mm;font-size:10.4px;line-height:1.3">
 <div style="position:absolute;left:31mm;top:0;width:24mm;background:#13223a;color:#fff;border-radius:1.4mm;padding:1.2mm;text-align:center"><b style="font-family:Montserrat">Marina Lopes</b><br>CEO</div>
 <div style="position:absolute;left:43mm;top:9.4mm;width:0;height:2.6mm;border-left:1px solid #9aa6b4"></div>
@@ -67,11 +67,11 @@ def p30():
                                                                                                          "you haven't been paid for an invoice?", "a delivery hasn't arrived?"], 'li tight')),
             box('cul', 'Business culture · Hierarchy and titles', '<p>In some companies, everyone uses first names and the CEO sits in the open-plan office. In others, titles like <i>Director</i> or <i>Dr</i> are important, and you wait to be invited to use a first name. Is your workplace (or university) flat or hierarchical? How do you show respect to a senior manager?</p>')]
     right = [org(),
-             ex(4, 'Complete the sentences with the verbs in the box. Use the organigram.', 'i', 5, hs='u3a4', body='<div class="wbox">report to · be in charge of · work closely with · be based in · look after · be responsible for</div>' + ol([
+             ex(4, 'Complete the sentences with the verbs in the box. Use the organisation chart.', 'i', 5, hs='u3a4', body='<div class="wbox">report to · be in charge of · work closely with · be based in · look after · be responsible for</div>' + ol([
                  f'Leo {B()} the Commercial Director.', f'The Operations Director {B("l")} production, logistics and quality.', f"The IT team {B()} the company's computers and software.",
                  f'Marketing {B()} Sales on new campaigns.', f'The head office {B()} São Paulo.', f'The HR Manager {B("l")} recruitment and training.'], 'li tight')),
-             box('str', 'Strategy · Using an organigram', "<p>Before a meeting or a visit, look at the company's organigram (organisation chart). It shows who reports to whom and who makes decisions. Then you know who to ask, who to copy in – and how formal to be.</p>"),
-             ex(5, 'Draw a simple organigram of your company, school or university. Explain it to a partner.', 'ip', 6, body='<div class="model">I work in the … department. I report to … We work closely with …</div>')]
+             box('str', 'Strategy · Using an organisation chart', "<p>Before a meeting or a visit, look at the company's organisation chart (or org chart). It shows who reports to whom and who makes decisions. Then you know who to ask, who to copy in – and how formal to be.</p>"),
+             ex(5, 'Draw a simple organisation chart of your company, school or university. Explain it to a partner.', 'ip', 6, body='<div class="model">I work in the … department. I report to … We work closely with …</div>')]
     body = f'''<style>table.t.pt th{{padding:1.4mm .8mm;text-align:center;white-space:nowrap}}table.t.vt td{{padding:1.15mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
 <div class="kick">Vocabulary</div><h1>Departments and roles</h1>
 <div class="cols"><div class="col" style="flex:0 0 48%">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
@@ -173,7 +173,7 @@ def p35():
 
 def p36():
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Plan', '8 min'), ('Prepare', '7 min'), ('Give the tour', '10 min'), ('Feedback', '5 min')]))
-    left = [ex(24, 'Plan. In small groups, decide on your company: name, products, size, location. Draw an organigram with four departments.', 'g', 8),
+    left = [ex(24, 'Plan. In small groups, decide on your company: name, products, size, location. Draw an organisation chart with four departments.', 'g', 8),
             ex(25, 'Prepare. Choose four stops for your tour. For each stop, note what the team does, one current project and – for one stop – a process.', 'g', 7,
                body=table(['Stop', 'What they do', 'Current project'], [[str(i), '', ''] for i in range(1, 5)], 't mt', ['16%', '42%', '42%']).replace('<td></td>', '<td style="height:6.4mm"></td>'))]
     right = [ex(26, 'Give the tour. Walk around the classroom with another group. They are the visitors and must ask at least three questions.', 'g', 10),

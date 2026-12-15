@@ -135,7 +135,7 @@ UNITS = [
  (2, 'Workplace Communication', 18, 'choosing the right channel · making polite requests · asking for information · writing a clear email · leaving and answering voicemails',
   ['emails, chats and calls', 'indirect questions · polite requests', 'polite intonation', 'choosing the right register', 'Direct or indirect?', "Ep. 2 · You're on mute!"]),
  (3, 'Company &amp; Roles', 28, 'describing a company · explaining departments and roles · talking about current projects · giving a company tour · describing processes',
-  ['company structure · departments · job titles', 'Present Simple vs Present Continuous · the passive (present)', 'word stress in job titles', 'using an organigram', 'Hierarchy and titles', 'Ep. 3 · Welcome to Verdeo']),
+  ['company structure · departments · job titles', 'Present Simple vs Present Continuous · the passive (present)', 'word stress in job titles', 'using an organisation chart', 'Hierarchy and titles', 'Ep. 3 · Welcome to Verdeo']),
  ('R', 1, '1–3', 38, 'the global office'),
  (4, 'Meetings', 42, 'preparing an agenda · giving and asking for opinions · agreeing and disagreeing politely · interrupting · summarising action points',
   ['meetings and decisions', 'modals for opinions and suggestions', 'stress for contrast', 'listening for action points', 'Who speaks first?', 'Ep. 4 · Any other business?']),

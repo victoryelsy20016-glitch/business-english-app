@@ -175,10 +175,10 @@ const BOOK = {
      "vec": "c3c3185b"
     },
     {
-     "img": "pages/p016.jpg?v=824d69f5",
+     "img": "pages/p016.jpg?v=d157a7f5",
      "label": "p. 16 · Real-world task",
-     "hd": "f5bd0c6b",
-     "vec": "56e50215"
+     "hd": "f2f8063a",
+     "vec": "b4faac2e"
     },
     {
      "img": "pages/p017.jpg?v=9af296fe",
@@ -2018,7 +2018,7 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg?v=91954f2e",
+     "img": "pages/p028.jpg?v=f0340f9e",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
@@ -2027,11 +2027,11 @@ const BOOK = {
        "ex": "u3a1b"
       }
      ],
-     "hd": "03b9a970",
-     "vec": "02ef1d3b"
+     "hd": "31132c60",
+     "vec": "d50ffdda"
     },
     {
-     "img": "pages/p029.jpg?v=2b3ab6d4",
+     "img": "pages/p029.jpg?v=093ab3db",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -2041,11 +2041,11 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "f4315fe6",
-     "vec": "12d391e7"
+     "hd": "a007818c",
+     "vec": "ed9bec83"
     },
     {
-     "img": "pages/p030.jpg?v=5661deb6",
+     "img": "pages/p030.jpg?v=b312c03a",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -2059,8 +2059,8 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "dff53d77",
-     "vec": "b3ba4db2"
+     "hd": "800e0b4f",
+     "vec": "172d560e"
     },
     {
      "img": "pages/p031.jpg?v=ee5a2df1",
@@ -2170,10 +2170,10 @@ const BOOK = {
      "vec": "792ca86c"
     },
     {
-     "img": "pages/p036.jpg?v=deca46d6",
+     "img": "pages/p036.jpg?v=f0ccee2c",
      "label": "p. 36 · Real-world task",
-     "hd": "b24fc0fe",
-     "vec": "972c8885"
+     "hd": "fb274c1b",
+     "vec": "63de44f5"
     },
     {
      "img": "pages/p037.jpg?v=033e61ba",
@@ -3348,7 +3348,7 @@ const BOOK = {
      "vec": "0e19294d"
     },
     {
-     "img": "pages/p048.jpg?v=6f85dfe5",
+     "img": "pages/p048.jpg?v=3543d38a",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3377,8 +3377,8 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "f8c53d41",
-     "vec": "0fd682c9"
+     "hd": "d65fbdb3",
+     "vec": "8abc9d04"
     },
     {
      "img": "pages/p049.jpg?v=c51b6a58",
@@ -4206,7 +4206,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg?v=ef5278cc",
+     "img": "pages/p052.jpg?v=0e52944c",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4215,8 +4215,8 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "2d8a57c0",
-     "vec": "37a3b207"
+     "hd": "c8d43d3f",
+     "vec": "9a37c929"
     },
     {
      "img": "pages/p053.jpg?v=d7b91fe9",
@@ -4251,7 +4251,7 @@ const BOOK = {
      "vec": "1179baee"
     },
     {
-     "img": "pages/p055.jpg?v=00d738dd",
+     "img": "pages/p055.jpg?v=5cd26693",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4261,12 +4261,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 47.4,
+       "y": 45.7,
        "ex": "u5a7"
       }
      ],
-     "hd": "af3badef",
-     "vec": "313b03d8"
+     "hd": "6f011382",
+     "vec": "03db6eb7"
     },
     {
      "img": "pages/p056.jpg?v=f637942c",
@@ -4363,17 +4363,17 @@ const BOOK = {
      "vec": "1ad8b267"
     },
     {
-     "img": "pages/p059.jpg?v=8e6d7337",
+     "img": "pages/p059.jpg?v=b6b3b602",
      "label": "p. 59 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 47.1,
+       "y": 48.8,
        "ex": "u5a16"
       }
      ],
-     "hd": "f9201598",
-     "vec": "eebb1af3"
+     "hd": "ef296b93",
+     "vec": "84291df8"
     },
     {
      "img": "pages/p060.jpg?v=921c761d",
@@ -4629,7 +4629,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Which sentence is a plan that Leo decided before?",
+       "q": "Which sentence is a plan that Leo made earlier?",
        "options": [
         "b",
         "c",
@@ -5399,7 +5399,7 @@ const BOOK = {
      "vec": "e8c9ed75"
     },
     {
-     "img": "pages/p066.jpg?v=97e8049e",
+     "img": "pages/p066.jpg?v=1ce76ac0",
      "label": "p. 66 · Reading",
      "hotspots": [
       {
@@ -5418,8 +5418,8 @@ const BOOK = {
        "ex": "u6a11"
       }
      ],
-     "hd": "9f4a5ee2",
-     "vec": "73002922"
+     "hd": "478772b5",
+     "vec": "981d275f"
     },
     {
      "img": "pages/p067.jpg?v=685314af",
@@ -6528,7 +6528,7 @@ const BOOK = {
      "vec": "6f2d2638"
     },
     {
-     "img": "pages/p078.jpg?v=9dbf5077",
+     "img": "pages/p078.jpg?v=da7bba4a",
      "label": "p. 78 · Vocabulary",
      "hotspots": [
       {
@@ -6542,8 +6542,8 @@ const BOOK = {
        "ex": "u7a4"
       }
      ],
-     "hd": "d5603e0f",
-     "vec": "a0d98196"
+     "hd": "07578a7d",
+     "vec": "97484f7a"
     },
     {
      "img": "pages/p079.jpg?v=cf70dd13",
@@ -7501,7 +7501,7 @@ const BOOK = {
      "vec": "d4670177"
     },
     {
-     "img": "pages/p089.jpg?v=67bde9fa",
+     "img": "pages/p089.jpg?v=bc6c4b07",
      "label": "p. 89 · Grammar",
      "hotspots": [
       {
@@ -7515,8 +7515,8 @@ const BOOK = {
        "ex": "u8a7"
       }
      ],
-     "hd": "e81a79d2",
-     "vec": "36ead172"
+     "hd": "e6a3253d",
+     "vec": "8a5a68d3"
     },
     {
      "img": "pages/p090.jpg?v=8805f8db",
@@ -7900,7 +7900,7 @@ const BOOK = {
        "q": "It's ___ the cheapest option on the market.",
        "options": [
         "by far",
-        "much"
+        "a lot"
        ],
        "answer": 0
       },
@@ -8395,7 +8395,7 @@ const BOOK = {
      "vec": "077bee6f"
     },
     {
-     "img": "pages/p098.jpg?v=74e6a31b",
+     "img": "pages/p098.jpg?v=c4bd49db",
      "label": "p. 98 · Vocabulary",
      "hotspots": [
       {
@@ -8409,11 +8409,11 @@ const BOOK = {
        "ex": "u9a4"
       }
      ],
-     "hd": "d368a82d",
-     "vec": "a99f8401"
+     "hd": "a027dac9",
+     "vec": "37e17c35"
     },
     {
-     "img": "pages/p099.jpg?v=db8c184e",
+     "img": "pages/p099.jpg?v=f8f4dde5",
      "label": "p. 99 · Grammar",
      "hotspots": [
       {
@@ -8427,8 +8427,8 @@ const BOOK = {
        "ex": "u9a7"
       }
      ],
-     "hd": "282f70de",
-     "vec": "aef6078c"
+     "hd": "f5df0514",
+     "vec": "e182ee04"
     },
     {
      "img": "pages/p100.jpg?v=0f5ee8a9",
@@ -8857,7 +8857,7 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "The campaign ___ in March.",
+       "q": "The campaign ___ by our Seoul team in March.",
        "options": [
         "was launched",
         "launched"
@@ -9523,7 +9523,7 @@ const BOOK = {
      "vec": "0279cfcc"
     },
     {
-     "img": "pages/p113.jpg?v=d554ccff",
+     "img": "pages/p113.jpg?v=c327dd00",
      "label": "p. 113 · Grammar",
      "hotspots": [
       {
@@ -9537,8 +9537,8 @@ const BOOK = {
        "ex": "u10a7"
       }
      ],
-     "hd": "24977ae8",
-     "vec": "aed98a33"
+     "hd": "87dc5c95",
+     "vec": "75eba73c"
     },
     {
      "img": "pages/p114.jpg?v=0126bd92",
@@ -9964,7 +9964,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "We can deliver weekly as ___ as you pay in 30 days.",
+       "q": "We can deliver weekly as ___ as you pay within 30 days.",
        "options": [
         "long",
         "soon"
@@ -10460,7 +10460,7 @@ const BOOK = {
      "vec": "de4a825a"
     },
     {
-     "img": "pages/p123.jpg?v=1748c517",
+     "img": "pages/p123.jpg?v=b047bb4a",
      "label": "p. 123 · Grammar",
      "hotspots": [
       {
@@ -10474,8 +10474,8 @@ const BOOK = {
        "ex": "u11a7"
       }
      ],
-     "hd": "8c7da1c7",
-     "vec": "7c4d9bbb"
+     "hd": "9d900a53",
+     "vec": "587305bf"
     },
     {
      "img": "pages/p124.jpg?v=d8d12067",
@@ -11503,7 +11503,7 @@ const BOOK = {
      "vec": "bfc93a03"
     },
     {
-     "img": "pages/p141.jpg?v=9723d88e",
+     "img": "pages/p141.jpg?v=e7b4d81d",
      "label": "p. 141 · Review 4 · Skills",
      "hotspots": [
       {
@@ -11527,8 +11527,8 @@ const BOOK = {
        "ex": "r4a5"
       }
      ],
-     "hd": "fe79fd25",
-     "vec": "ed2092b1"
+     "hd": "027571eb",
+     "vec": "53848f44"
     },
     {
      "img": "pages/p142.jpg?v=d278dcaf",
@@ -12322,7 +12322,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "How will the interviews take place?",
+       "q": "Where will the interviews take place?",
        "options": [
         "in Seoul",
         "online",
@@ -12454,10 +12454,10 @@ const BOOK = {
      "vec": "74b45d87"
     },
     {
-     "img": "pages/p005.jpg?v=7dbb6a25",
+     "img": "pages/p005.jpg?v=e9b91b05",
      "label": "Contents · Units 1–4",
-     "hd": "0bc71e5b",
-     "vec": "9e4a1bf7"
+     "hd": "be0865a2",
+     "vec": "0384de26"
     },
     {
      "img": "pages/p006.jpg?v=258ce104",

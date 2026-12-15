@@ -49,7 +49,7 @@ EX = {
    ("After that, I'm afraid I can't ___ him in.", ['fit']), ("Sorry, you're breaking ___.", ['up'])]),
  'u5a6': quiz('6 · Future forms', [
    ('Which sentences are about arrangements with a fixed time?', ['a and b', 'c and d', 'e and f'], 0),
-   ('Which sentence is a plan that Leo decided before?', ['b', 'c', 'e'], 1),
+   ('Which sentence is a plan that Leo made earlier?', ['b', 'c', 'e'], 1),
    ('Which sentence is a decision at the moment of speaking?', ['a', 'd', 'e'], 2),
    ('Which prediction is based on what Leo can see now?', ['d (going to)', 'f (will)'], 0)], note="Look at the sentences from Leo's calls on page 55."),
  'u5a7': quiz('7 · Future forms', [

@@ -64,7 +64,7 @@ EX = {
    ('Which is correct?', ['He told that the box was hard to open.', 'He said that the box was hard to open.'], 1)],
    note='Look at the sentences on page 99.'),
  'u9a7': quiz('7 · Choose the correct form', [
-   ('The campaign ___ in March.', ['was launched', 'launched'], 0),
+   ('The campaign ___ by our Seoul team in March.', ['was launched', 'launched'], 0),
    ('The bars ___ in Brazil.', ['were made', 'made'], 0),
    ('She ___ me that she loved the yuzu bar.', ['told', 'said'], 0),
    ('He said he ___ the video the day before.', ['had seen', 'has seen'], 0),
@@ -137,7 +137,7 @@ PAGES = {
    it(3, 'Match', 'Individual · 4 min', 4, A('1 d  2 a  3 g  4 b  5 h  6 c  7 f  8 e')),
    it(4, "Ji-woo's post", 'Individual · 5 min', 5, A('1 campaign  2 target  3 samples  4 awareness  5 word  6 engagement')),
    it(5, 'A campaign you liked', 'Pairs · 5 min', 5, "<p>Students describe a campaign using five words from the table.</p>"),
-   bx('bc', 'Business culture · Advertising across cultures', "<p>Humour, family, success, tradition – what works in one country can fail in another. Some famous brands changed their names or slogans because of translation problems. Ask: <i>Which advert would NOT work in your country? Why?</i></p>")]},
+   bx('bc', 'Business culture · Advertising across cultures', "<p>Humour, family, success, tradition – what works in one country can fail in another. Some famous brands changed their names or slogans because of translation problems. Ask: <i>What kind of advert would NOT work in your country? Why?</i></p>")]},
  '99': {'title': 'Grammar · It was posted … She said …', 'items': [
    it(6, 'The passive and reported speech', 'Individual → pairs · 6 min', 6, A('1 No, or it isn\'t important.  2 was / were + past participle  3 was  4 He said that …') + X('CONCEPT CHECK', '<i>The bars were made in Brazil.</i> Who made them? (We don\'t say – the bars are more important.) <i>She told me …</i> – what comes after <i>told</i>? (a person)')),
    it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('1 was launched  2 were made  3 told  4 had seen  5 would  6 said  7 were presented') + X('WATCH OUT', 'No person after <i>say</i>: <i>She said (that) …</i>, not <i>She said me …</i>. Always a person after <i>tell</i>: <i>She told me (that) …</i>')),

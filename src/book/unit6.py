@@ -68,7 +68,7 @@ def p65():
 def p66():
     text = UN.reading_text('Text 6.1 · From the Events Today blog', 'Planning a launch event? Five tips from the professionals', [
         "Before you book anything, decide on one goal. Do you want new customers, journalists or partners? If you don't know why you're having the event, your guests won't know either – and they won't remember it.",
-        "Good venues get booked up months in advance, especially in big cities. If you book early, you'll get a better price and more choice. Always visit the venue in person: check the sound, the light, the access for wheelchairs and the Wi-Fi.",
+        "Good venues get booked up months in advance, especially in big cities. If you book early, you'll get a better price and more choice. Always visit the venue in person: check the sound, the lighting, wheelchair access and the Wi-Fi.",
         "Think about your guests before the day. Ask about dietary needs when they reply. If guests are coming from abroad, send them an itinerary and some tips for getting around the city. Small things – a name badge, a warm welcome – make a big difference.",
         "Keep the programme short. Speeches should be under ten minutes, and nobody wants to stand for an hour. If people are bored or tired, they'll leave early – and they'll leave with your free samples, not with your message.",
         "The event doesn't end when the guests go home. Follow up within 48 hours: thank everyone, send the best photos and give one clear next step. If you wait two weeks, people will have forgotten you."])
