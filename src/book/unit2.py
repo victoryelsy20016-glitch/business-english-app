@@ -136,7 +136,7 @@ def p19():
 <div class="lower">
 {lex(ex(2, "Listen to Tom's voicemail. Complete the notes.", 'i', 5, sub='a', audio='2.1', body=table(['Message for Leo', ''], [
     ['Caller', 'Tom Clarke, Nordhaven Shipping'], ['About', ''], ['Tom needs to know', ''], ['Deadline', ''], ['Phone number', '+31 10 555 0147']], 't mt wr', ['36%', '64%'])), 'u2L2a')}
-{ex(2, 'How do you communicate at work or at university? Put the channels in order (1 = most used). Compare with a partner.', 'ip', 4, sub='b',
+{ex(2, 'How do you communicate at work or at university? Put the channels in order (1&nbsp;=&nbsp;most used, 5&nbsp;=&nbsp;least used). Compare with a partner.', 'ip', 4, sub='b',
     body='<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class=rk></span>{c}' for c in ['email', 'chat', 'phone', 'video call', 'face to face']) + '</div>')}
 </div>'''
     return UN.P(19, '', body, dark=True)
