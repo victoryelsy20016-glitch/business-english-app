@@ -2015,7 +2015,7 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg?v=f0340f9e",
+     "img": "pages/p028.jpg?v=7ad23e5f",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
@@ -2024,11 +2024,11 @@ const BOOK = {
        "ex": "u3a1b"
       }
      ],
-     "hd": "31132c60",
-     "vec": "d50ffdda"
+     "hd": "94ace74f",
+     "vec": "9683f952"
     },
     {
-     "img": "pages/p029.jpg?v=95c4d455",
+     "img": "pages/p029.jpg?v=6675867f",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -2038,11 +2038,11 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "f45aab58",
-     "vec": "64b38358"
+     "hd": "24578fce",
+     "vec": "fecf4ce2"
     },
     {
-     "img": "pages/p030.jpg?v=d70aaef8",
+     "img": "pages/p030.jpg?v=bbb2874b",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -2056,11 +2056,11 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "939b7d5e",
-     "vec": "b4f96a6f"
+     "hd": "46cf27c7",
+     "vec": "f88808a1"
     },
     {
-     "img": "pages/p031.jpg?v=ee5a2df1",
+     "img": "pages/p031.jpg?v=2b0de7e5",
      "label": "p. 31 · Grammar",
      "hotspots": [
       {
@@ -2070,15 +2070,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 47.6,
+       "y": 49.2,
        "ex": "u3a7"
       }
      ],
-     "hd": "c2430343",
-     "vec": "daf05d86"
+     "hd": "26fe4086",
+     "vec": "ce5151f1"
     },
     {
-     "img": "pages/p032.jpg?v=55d32ea8",
+     "img": "pages/p032.jpg?v=02bf998c",
      "label": "p. 32 · Reading",
      "hotspots": [
       {
@@ -2092,11 +2092,11 @@ const BOOK = {
        "ex": "u3a10"
       }
      ],
-     "hd": "b8778749",
-     "vec": "fdf9503e"
+     "hd": "a971ae0d",
+     "vec": "60e82f73"
     },
     {
-     "img": "pages/p033.jpg?v=8fb0d75c",
+     "img": "pages/p033.jpg?v=6fa413a3",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -2112,16 +2112,16 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 49.3,
+       "y": 49.5,
        "audio": "3.2b",
        "lex": "u3L15"
       }
      ],
-     "hd": "67b713a7",
-     "vec": "fa1bd2a7"
+     "hd": "4e591267",
+     "vec": "8cc26c07"
     },
     {
-     "img": "pages/p034.jpg?v=8513fcc7",
+     "img": "pages/p034.jpg?v=5460dc7e",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2136,12 +2136,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 61.7,
+       "y": 62,
        "audio": "3.3b"
       },
       {
        "x": 3.6,
-       "y": 66.3,
+       "y": 66.6,
        "ex": "u3a21"
       },
       {
@@ -2150,11 +2150,11 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "ae502a95",
-     "vec": "d3f4e19f"
+     "hd": "e4c660f1",
+     "vec": "4926325a"
     },
     {
-     "img": "pages/p035.jpg?v=6b33f15b",
+     "img": "pages/p035.jpg?v=9ad20d9b",
      "label": "p. 35 · Writing",
      "hotspots": [
       {
@@ -2163,27 +2163,27 @@ const BOOK = {
        "ex": "u3a16"
       }
      ],
-     "hd": "8541955a",
-     "vec": "792ca86c"
+     "hd": "647e144d",
+     "vec": "4eedbabb"
     },
     {
-     "img": "pages/p036.jpg?v=f0ccee2c",
+     "img": "pages/p036.jpg?v=12884b76",
      "label": "p. 36 · Real-world task",
-     "hd": "fb274c1b",
-     "vec": "63de44f5"
+     "hd": "53fb49c9",
+     "vec": "5f7cbbb1"
     },
     {
-     "img": "pages/p037.jpg?v=033e61ba",
+     "img": "pages/p037.jpg?v=7b0f1d34",
      "label": "p. 37 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 59.5,
+       "y": 62.7,
        "ex": "u3can"
       }
      ],
-     "hd": "cb601a6e",
-     "vec": "6b6e7fe0"
+     "hd": "3b0f288b",
+     "vec": "8de286a6"
     },
     {
      "img": "pages/p038.jpg?v=a9d74fa9",
@@ -2277,31 +2277,26 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. The company was founded in ___.",
-       "answer": [
-        "2018"
-       ]
-      },
-      {
-       "q": "2. Number of employees: ___",
+       "q": "1. Number of employees: ___",
        "answer": [
         "240"
        ]
       },
       {
-       "q": "3. It makes plant-based snack bars and ___.",
+       "q": "2. It makes plant-based snack bars and ___.",
        "answer": [
         "crackers"
        ]
       },
       {
-       "q": "4. Next step: a launch in ___.",
+       "q": "3. Next step: a launch in ___.",
        "answer": [
         "south korea",
         "korea"
        ]
       }
-     ]
+     ],
+     "eg": "How old is the company? → <b>It was founded in 2018, so it's eight years old.</b>"
     },
     "u3a3": {
      "title": "3 · Which department?",
@@ -2309,38 +2304,32 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. A customer says a product tastes strange. → ___",
-       "answer": [
-        "customer service",
-        "quality"
-       ]
-      },
-      {
-       "q": "2. Your laptop doesn't work. → ___",
+       "q": "1. Your laptop doesn't work. → ___",
        "answer": [
         "it"
        ]
       },
       {
-       "q": "3. You want to apply for a job. → ___",
+       "q": "2. You want to apply for a job. → ___",
        "answer": [
         "hr",
         "human resources"
        ]
       },
       {
-       "q": "4. An invoice hasn't been paid. → ___",
+       "q": "3. An invoice hasn't been paid. → ___",
        "answer": [
         "finance"
        ]
       },
       {
-       "q": "5. A delivery hasn't arrived. → ___",
+       "q": "4. A delivery hasn't arrived. → ___",
        "answer": [
         "logistics"
        ]
       }
-     ]
+     ],
+     "eg": "A customer says a product tastes strange. → <b>Quality</b>"
     },
     "u3a4": {
      "title": "4 · Who does what?",
@@ -2348,44 +2337,39 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Leo ___ the Commercial Director.",
-       "answer": [
-        "reports to"
-       ]
-      },
-      {
-       "q": "2. The Operations Director ___ production, logistics and quality.",
+       "q": "1. The Operations Director ___ production, logistics and quality.",
        "answer": [
         "is in charge of",
         "is responsible for"
        ]
       },
       {
-       "q": "3. The IT team ___ the company's computers and software.",
+       "q": "2. The IT team ___ the company's computers and software.",
        "answer": [
         "looks after"
        ]
       },
       {
-       "q": "4. Marketing ___ Sales on new campaigns.",
+       "q": "3. Marketing ___ Sales on new campaigns.",
        "answer": [
         "works closely with"
        ]
       },
       {
-       "q": "5. The head office ___ São Paulo.",
+       "q": "4. The head office ___ São Paulo.",
        "answer": [
         "is based in"
        ]
       },
       {
-       "q": "6. The HR Manager ___ recruitment and training.",
+       "q": "5. The HR Manager ___ recruitment and training.",
        "answer": [
         "is responsible for",
         "is in charge of"
        ]
       }
-     ]
+     ],
+     "eg": "Leo <b>reports to</b> the Commercial Director."
     },
     "u3a7": {
      "title": "7 · Present Simple or Continuous?",
@@ -2455,12 +2439,6 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Ingredients are bought → step ___",
-       "answer": [
-        "1"
-       ]
-      },
-      {
        "q": "Ingredients are checked → step ___",
        "answer": [
         "2"
@@ -2490,19 +2468,14 @@ const BOOK = {
         "6"
        ]
       }
-     ]
+     ],
+     "eg": "Ingredients are bought → step <b>1</b>"
     },
     "u3a12": {
      "title": "12 · A company tour",
-     "note": "around · in charge of · left · meet · questions · way · where",
+     "note": "questions · where · around · in charge of · left · meet · way",
      "type": "gap",
      "items": [
-      {
-       "q": "Let me show you ___.",
-       "answer": [
-        "around"
-       ]
-      },
       {
        "q": "This ___, please.",
        "answer": [
@@ -2539,7 +2512,8 @@ const BOOK = {
         "questions"
        ]
       }
-     ]
+     ],
+     "eg": "Let me show you (1) <b>around</b>."
     },
     "u3a20": {
      "title": "17 · The tour",
@@ -2575,7 +2549,7 @@ const BOOK = {
     },
     "u3a21": {
      "title": "18 · True or false?",
-     "note": "Listen again. Then write T (true) or F (false). Then complete activity 19.",
+     "note": "Listen again. True or false?",
      "type": "gap",
      "audio": "3.3b",
      "items": [
@@ -2621,12 +2595,6 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Let me ___ you around.",
-       "answer": [
-        "show"
-       ]
-      },
-      {
        "q": "This is ___ the magic happens.",
        "answer": [
         "where"
@@ -2656,7 +2624,8 @@ const BOOK = {
         "charge"
        ]
       }
-     ]
+     ],
+     "eg": "Let me <b>show</b> you around."
     },
     "r1a4": {
      "title": "Review 1 · 4 · Induction day",
@@ -2796,21 +2765,10 @@ const BOOK = {
     },
     "u3L2a": {
      "title": "2a · Who does what?",
-     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table.",
+     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table. Row A is an example.",
      "type": "gap",
      "audio": "3.1",
      "items": [
-      {
-       "q": "Ana (usual: checks the production lines) · Current project → ___",
-       "answer": [
-        "testing a new line for protein bars",
-        "a new line for protein bars",
-        "new line for protein bars",
-        "protein bars",
-        "testing a new protein bar line",
-        "testing a new line"
-       ]
-      },
       {
        "q": "Rafael · Usual responsibilities → ___",
        "answer": [
@@ -2836,7 +2794,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Helena (current: hiring 20 new people) · Usual responsibilities → ___",
+       "q": "Helena · Usual responsibilities → ___",
        "answer": [
         "interviews candidates and organises induction days",
         "interviews candidates and organizes induction days",
@@ -2846,6 +2804,17 @@ const BOOK = {
         "organises induction days",
         "recruitment",
         "interviews candidates and organises induction days for new staff"
+       ]
+      },
+      {
+       "q": "Helena · Current project → ___",
+       "answer": [
+        "hiring 20 new people",
+        "hiring twenty new people",
+        "hiring 20 people",
+        "hiring twenty people",
+        "hiring twenty new people for the second factory",
+        "hiring 20 new people for the second factory"
        ]
       },
       {
@@ -2872,7 +2841,8 @@ const BOOK = {
         "planning our first exports to Korea"
        ]
       }
-     ]
+     ],
+     "eg": "Ana · <b>checks the production lines</b> · <b>testing a new line for protein bars</b>"
     },
     "u3L14": {
      "title": "14 · Word stress in job titles",
