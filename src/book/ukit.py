@@ -84,9 +84,10 @@ def ticks(items):
 def dialogue(lines, size='12.4px'):
     return f'<div style="font-size:{size};line-height:1.58">' + '<br>'.join(f'<b>{a}</b> {b}' for a, b in lines) + '</div>'
 
-def match(left, right):
-    return ('<div style="display:flex;gap:6mm;margin-top:2mm;font-size:13px;line-height:1.75"><div>' + '<br>'.join(f'{i + 1} {x}' for i, x in enumerate(left)) +
-            '</div><div>' + '<br>'.join(f'{chr(97 + i)} {x}' for i, x in enumerate(right)) + '</div></div>')
+def match(left, right, paren=False):
+    q = ')' if paren else ''
+    return ('<div style="display:flex;gap:6mm;margin-top:2mm;font-size:13px;line-height:1.75"><div>' + '<br>'.join(f'{i + 1}{q} {x}' for i, x in enumerate(left)) +
+            '</div><div>' + '<br>'.join(f'{chr(97 + i)}{q} {x}' for i, x in enumerate(right)) + '</div></div>')
 
 def mail(head, paras):
     return f'<div class="doc"><div class="dh">{head}</div><div class="db">' + ''.join(f'<p class="m">{p}</p>' for p in paras) + '</div></div>'
