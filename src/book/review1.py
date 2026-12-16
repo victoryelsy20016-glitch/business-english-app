@@ -1,5 +1,6 @@
 """Review 1 · Units 1–3 (pp. 38–41), rebuilt in HTML so the pages stay sharp at any zoom.
 Same look as Reviews 2–4 (reviews.py): game · skills · mediation · culture."""
+import re
 from kit import *
 from ukit import mail
 from reviews import rpage, game_page
@@ -16,6 +17,21 @@ R1 = {'r': 1, 'units': '1–3', 'p': 38, 'game_title': 'Up the career ladder', '
 def p38():
     return game_page(R1)
 
+_ex = ex
+def ex(*a, **k):
+    h = _ex(*a, **k)
+    m = re.search(r'<div class="hp">(.*?)</div>', h)
+    if m:   # audio chip inline, so every number sits on the same left edge (book criterion)
+        h = h.replace(m.group(0), '', 1).replace('<div class="q">', '<div class="q"><span class="ach">' + m.group(1) + '</span>', 1)
+    return h
+
+R1_CSS = """<style>
+.ex.au{margin-left:0}
+.ex .q .ach{display:inline-flex;align-items:center;gap:.8mm;vertical-align:.2mm;margin-right:1.8mm;padding:.1mm 1.6mm .1mm 1mm;border-radius:1.2mm;background:#fdf1dc;color:#c0812a;font:800 9.4px/1.5 Montserrat}
+.ex .q .ach svg{width:3.6mm;height:3.6mm;display:inline-block;margin:0}
+table.t.wr th+th{border-left-color:rgba(255,255,255,.55)}
+</style>"""
+
 def p39():
     email = mail('<b>From:</b> Diego Alves &nbsp; <b>To:</b> Tom Clarke<br><b>Subject:</b> First shipment to Busan – a few questions', [
         'Dear Tom,', 'It was great to meet you in São Paulo last week. As promised, here are the details of our first order: two containers of snack bars, around 38,000 boxes in total. The goods are being packed now and should be ready on 1 October.',
@@ -29,9 +45,9 @@ def p39():
               'We are needing a new assistant.', 'Do you know does Tom speak Portuguese?', 'Diego is responsible of logistics.', 'What do you do at the moment? – I write a report.',
               'Nice to meet you. – Nice to meet you, too. What is your work?']
     right = (ex(4, 'Listening. Helena from HR leaves a voicemail for a new employee. Complete the notes.', 'i', 5, audio='R1', hs='r1a4',
-                body=table(['Induction day', ''], [[a, ''] for a in ['Date', 'Start time', 'Go to', 'Bring', 'First meeting with']], 't mt keycol', ['40%', '60%']))
+                body=table(['Induction day', 'Notes'], [[a, ''] for a in ['Date', 'Start time', 'Go to', 'Bring', 'First meeting with']], 't wr mt keycol', ['40%', '60%']))
              + ex(5, 'Language check. Correct the mistake in each sentence.', 'i', 8, hs='r1a5', body=ol(checks, 'li tight') + '<p style="font-size:11.2px;color:#5d6b7e">Score: ___ / 10</p>'))
-    body = f'''<div class="kick">Review 1 · Skills practice</div><h1>Listening, reading, writing</h1>
+    body = f'''{R1_CSS}<div class="kick">Review 1 · Skills practice</div><h1>Listening, reading, writing</h1>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}</div><div class="col">{right}</div></div>'''
     return rpage(39, 1, '1–3', 'skills practice', body)
 
