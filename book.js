@@ -1167,7 +1167,7 @@ const BOOK = {
      "vec": "e6182d3b"
     },
     {
-     "img": "pages/p020.jpg?v=9d2a4cb5",
+     "img": "pages/p020.jpg?v=ee48537b",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1176,11 +1176,11 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "f180235f",
-     "vec": "884ec86e"
+     "hd": "b64dee0d",
+     "vec": "38f2f5cf"
     },
     {
-     "img": "pages/p021.jpg?v=16622403",
+     "img": "pages/p021.jpg?v=c378b9ed",
      "label": "p. 21 · Grammar",
      "hotspots": [
       {
@@ -1194,8 +1194,8 @@ const BOOK = {
        "ex": "u2a7"
       }
      ],
-     "hd": "577f8118",
-     "vec": "6b1998ce"
+     "hd": "167fbc45",
+     "vec": "924d2a6f"
     },
     {
      "img": "pages/p022.jpg?v=32080715",
@@ -1221,7 +1221,7 @@ const BOOK = {
      "vec": "a29af377"
     },
     {
-     "img": "pages/p023.jpg?v=0f954764",
+     "img": "pages/p023.jpg?v=7412094e",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1246,8 +1246,8 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "5ae8a841",
-     "vec": "216d3ee2"
+     "hd": "e3d9fd43",
+     "vec": "36a79090"
     },
     {
      "img": "pages/p024.jpg?v=587e0d0e",
@@ -1298,7 +1298,7 @@ const BOOK = {
      "vec": "a626b04b"
     },
     {
-     "img": "pages/p027.jpg?v=bc5a7f27",
+     "img": "pages/p027.jpg?v=27d930f5",
      "label": "p. 27 · In a nutshell",
      "hotspots": [
       {
@@ -1307,8 +1307,8 @@ const BOOK = {
        "ex": "u2can"
       }
      ],
-     "hd": "de51aa48",
-     "vec": "6a1d7ae6"
+     "hd": "62e416b7",
+     "vec": "8d4146d1"
     }
    ],
    "tracks": [
@@ -2015,7 +2015,7 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg?v=7ad23e5f",
+     "img": "pages/p028.jpg?v=53125425",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
@@ -2024,8 +2024,8 @@ const BOOK = {
        "ex": "u3a1b"
       }
      ],
-     "hd": "94ace74f",
-     "vec": "9683f952"
+     "hd": "e035ee43",
+     "vec": "b6d032a5"
     },
     {
      "img": "pages/p029.jpg?v=e28ea518",
@@ -2042,7 +2042,7 @@ const BOOK = {
      "vec": "bfb7b3a1"
     },
     {
-     "img": "pages/p030.jpg?v=59414856",
+     "img": "pages/p030.jpg?v=08d15fb5",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -2056,11 +2056,11 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "cf956a91",
-     "vec": "b6a4c771"
+     "hd": "d1764c72",
+     "vec": "8292093c"
     },
     {
-     "img": "pages/p031.jpg?v=64b5809d",
+     "img": "pages/p031.jpg?v=a04c48e3",
      "label": "p. 31 · Grammar",
      "hotspots": [
       {
@@ -2074,8 +2074,8 @@ const BOOK = {
        "ex": "u3a7"
       }
      ],
-     "hd": "355f4021",
-     "vec": "16459a53"
+     "hd": "8c536495",
+     "vec": "6027bcbd"
     },
     {
      "img": "pages/p032.jpg?v=83092208",
@@ -2096,7 +2096,7 @@ const BOOK = {
      "vec": "f9710e03"
     },
     {
-     "img": "pages/p033.jpg?v=60c56e37",
+     "img": "pages/p033.jpg?v=4b1e62df",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -2117,11 +2117,11 @@ const BOOK = {
        "lex": "u3L15"
       }
      ],
-     "hd": "ab0521ba",
-     "vec": "47da88e8"
+     "hd": "c70d5e62",
+     "vec": "b39cf60f"
     },
     {
-     "img": "pages/p034.jpg?v=5460dc7e",
+     "img": "pages/p034.jpg?v=c0418a59",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2150,8 +2150,8 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "e4c660f1",
-     "vec": "4926325a"
+     "hd": "9178e91a",
+     "vec": "c905b010"
     },
     {
      "img": "pages/p035.jpg?v=9ad20d9b",
@@ -2173,7 +2173,7 @@ const BOOK = {
      "vec": "d9fe8aaf"
     },
     {
-     "img": "pages/p037.jpg?v=027b2403",
+     "img": "pages/p037.jpg?v=7b68669e",
      "label": "p. 37 · In a nutshell",
      "hotspots": [
       {
@@ -2182,8 +2182,8 @@ const BOOK = {
        "ex": "u3can"
       }
      ],
-     "hd": "8aedd9c6",
-     "vec": "8697e17f"
+     "hd": "5d78a417",
+     "vec": "00ca943b"
     },
     {
      "img": "pages/p038.jpg?v=a9d74fa9",
@@ -3216,7 +3216,7 @@ const BOOK = {
      "vec": "dad000af"
     },
     {
-     "img": "pages/p044.jpg?v=c7dc76b2",
+     "img": "pages/p044.jpg?v=681fe554",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3230,11 +3230,11 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "0f6729c7",
-     "vec": "c39e3f92"
+     "hd": "8c7a2454",
+     "vec": "e65d1a32"
     },
     {
-     "img": "pages/p045.jpg?v=f5252935",
+     "img": "pages/p045.jpg?v=591fd0bc",
      "label": "p. 45 · Grammar",
      "hotspots": [
       {
@@ -3248,8 +3248,8 @@ const BOOK = {
        "ex": "u4a7"
       }
      ],
-     "hd": "bfaf9335",
-     "vec": "3a4eac70"
+     "hd": "e035d6d5",
+     "vec": "15ec6b0f"
     },
     {
      "img": "pages/p046.jpg?v=be5b4257",
@@ -3275,7 +3275,7 @@ const BOOK = {
      "vec": "f69afd6e"
     },
     {
-     "img": "pages/p047.jpg?v=7c2085f3",
+     "img": "pages/p047.jpg?v=3597ccf2",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3304,8 +3304,8 @@ const BOOK = {
        "audio": "4.3"
       }
      ],
-     "hd": "a2b4364d",
-     "vec": "4abef7e7"
+     "hd": "852ca70c",
+     "vec": "dabefe3c"
     },
     {
      "img": "pages/p048.jpg?v=ac1796c0",
@@ -3356,11 +3356,11 @@ const BOOK = {
     {
      "img": "pages/p050.jpg?v=c6da34ac",
      "label": "p. 50 · Real-world task",
-     "hd": "5c925fd5",
-     "vec": "5ed123a1"
+     "hd": "6c306b40",
+     "vec": "3674f81d"
     },
     {
-     "img": "pages/p051.jpg?v=edc5d703",
+     "img": "pages/p051.jpg?v=b397fa52",
      "label": "p. 51 · In a nutshell",
      "hotspots": [
       {
@@ -3369,8 +3369,8 @@ const BOOK = {
        "ex": "u4can"
       }
      ],
-     "hd": "c2b231eb",
-     "vec": "a0f69822"
+     "hd": "0b419bb0",
+     "vec": "5173ba3a"
     }
    ],
    "tracks": [
