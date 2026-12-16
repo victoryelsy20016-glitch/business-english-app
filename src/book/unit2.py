@@ -198,8 +198,9 @@ def p22():
     right = [photo('u2-reading', 'A woman at her desk with a laptop and a phone', '', 'round', 'height:31mm;margin-bottom:3.6mm'),
              ex(10, 'True or false?', 'i', 5, hs='u2a10', body=lrows(['Most communication problems are caused by grammar mistakes.', 'Email is good for people in other time zones.',
                  'Chat messages are easy to find later.', 'After a call, it is a good idea to send a summary.', 'The writer thinks difficult feedback should be given by email.'], TF)),
-             ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc([gl(t, 22) for t in [
-                 'a series of emails on one topic (paragraph&nbsp;2)', 'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']])),
+             ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc(['a series of emails on one topic (paragraph&nbsp;2) <b>thread</b>'] + [gl(t, 22) for t in [
+                 'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']],
+                 labels=['<span style="font:700 9.4px Montserrat;color:#7b8796">Ex.</span>', 'a)', 'b)', 'c)'])),
              box('cul', 'Business culture · Direct or indirect?', "<p>In some cultures, people say exactly what they mean: <i>'Send me the report by Friday.'</i> In others, requests are softer and the context matters more: <i>'I was wondering if the report might be ready by Friday?'</i> Both are polite – in their own culture. Which style is more common in your country? How could this cause problems in an international team?</p>")]
     return UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right)
 

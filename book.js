@@ -1198,7 +1198,7 @@ const BOOK = {
      "vec": "6c092656"
     },
     {
-     "img": "pages/p022.jpg?v=fe2f2c89",
+     "img": "pages/p022.jpg?v=3c288e8a",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
@@ -1217,8 +1217,8 @@ const BOOK = {
        "ex": "u2a11"
       }
      ],
-     "hd": "dadf6274",
-     "vec": "3aaab434"
+     "hd": "f7197b48",
+     "vec": "9955f620"
     },
     {
      "img": "pages/p023.jpg?v=3984db0c",
@@ -1874,16 +1874,9 @@ const BOOK = {
     },
     "u2a11": {
      "title": "11 · Find the words",
-     "note": "Write the word from the text.",
+     "note": "Example: a series of emails on one topic (paragraph 2) = thread. Write the word from the text.",
      "type": "gap",
      "items": [
-      {
-       "q": "a series of emails on one topic (paragraph 2) → ___",
-       "answer": [
-        "thread",
-        "a thread"
-       ]
-      },
       {
        "q": "at once, without waiting (paragraph 3) → ___",
        "answer": [
