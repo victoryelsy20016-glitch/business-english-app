@@ -166,10 +166,10 @@ def p20():
 def p21():
     left = [ex(6, 'Compare the direct and the polite versions. Then answer the questions with a partner.', 'ip', 6, hs='u2a6', body=table(['Direct', 'More polite'], [
                 ['What time is the meeting?', '<b>Could you tell me</b> what time the meeting <b>is</b>?'], ['Is the report ready?', '<b>Do you know if</b> the report <b>is</b> ready?'],
-                ['Where does Emma work?', '<b>Do you know</b> where Emma <b>works</b>?'], ['Send me the file.', '<b>Could you</b> send me the file?'],
-                ['Wait a moment.', '<b>Would you mind</b> wait<b>ing</b> a moment?'], ['Help me with the slides.', '<b>I was wondering if you could</b> help me with the slides.']], 't mt vt', ['40%', '60%'])
+                ['Where does Emma work?', '<b>Do you know</b> where Emma <b>works</b>?'], ['Send me the file.', '<b>Could you</b> please send&nbsp;me&nbsp;the&nbsp;file?'],
+                ['Wait a moment.', '<b>Would you mind</b> wait<b>ing</b> a moment, please?'], ['Help me with the slides.', '<b>I was wondering if you could</b> help me with the slides.']], 't mt vt', ['40%', '60%'])
                 + ol(['What happens to the word order in the polite questions?', 'Where is <i>does</i> in the direct question? What happens to it in the polite version?', 'When do we use <i>if</i>?', 'Which form comes after <i>Would you mind …</i>?'], 'li tight')),
-            ex(7, 'Make the questions and requests more polite. Use the words in brackets.', 'i', 6, hs='u2a7', body=nlines([
+            ex(7, 'Make the questions and requests more polite. Use the words in brackets. Add <i>please</i> where it fits.', 'i', 6, hs='u2a7', body=nlines([
                 'Where is the meeting room? (Could you tell me …)', 'Has Tom sent the quote? (Do you know if …)', 'When does the delivery arrive? (Do you know …)',
                 'Call me back. (Could you …)', 'Check the figures. (Would you mind …)', 'Can you help me? (I was wondering if …)']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', '<p><b>Indirect questions</b><br>After <i>Could you tell me … / Do you know …</i>, use statement word order (subject + verb). No <i>do / does / did</i>.<br><i>Could you tell me where the office <b>is</b>?<br>Do you know when the train <b>leaves</b>?</i></p>'

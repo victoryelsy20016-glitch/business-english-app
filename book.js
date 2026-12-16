@@ -1180,7 +1180,7 @@ const BOOK = {
      "vec": "2de133e3"
     },
     {
-     "img": "pages/p021.jpg?v=a74e131a",
+     "img": "pages/p021.jpg?v=3f9c4bef",
      "label": "p. 21 · Grammar",
      "hotspots": [
       {
@@ -1190,12 +1190,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 55.6,
+       "y": 57,
        "ex": "u2a7"
       }
      ],
-     "hd": "b9ad5abf",
-     "vec": "6e8edfa8"
+     "hd": "9b818d5a",
+     "vec": "6c092656"
     },
     {
      "img": "pages/p022.jpg?v=06b4f858",
