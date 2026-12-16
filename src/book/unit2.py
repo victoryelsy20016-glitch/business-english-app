@@ -44,6 +44,7 @@ li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .steps div{display:flex;flex-direction:column;font-size:13.4px}.steps small{margin-top:auto;padding-top:.8mm}
 .card b{display:block;margin-bottom:.8mm}.card i{display:block;font-style:normal}
 .opbig{right:15.5mm}
+.l18 .ex.hassub>.abc,.l18 .ex.hassub>div:not(.q){margin-left:5.4mm}.l18 .abc .ol{text-align:left}
 .optags{width:145mm}.optags span{white-space:nowrap}
 </style>"""
 
@@ -106,7 +107,7 @@ def p18():
  <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:14</span><br>Has anyone got the new price list?</div>
  <div style="background:#eef3fb;border-radius:1.4mm;padding:1.2mm 2.4mm;margin:1.4mm 0 1.4mm 4mm"><b>Leo</b> <span style="color:#7b8796;font-size:10px">09:16</span><br>I'll share it after lunch.</div>
  <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:17</span><br>Thanks! Could you also add the Korean version?</div></div>
-<div class="lower">
+<div class="lower l18">
 {ex(1, 'Look at messages A–D. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
 {ex(1, 'What does each message ask for? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['information about recruitment', 'a call back', 'a document', 'a reminder about a meeting'], 2, ['1.', '3.', '2.', '4.'])
     + '<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class="rl">{c}</span><span class="rk s"></span>' for c in 'ABCD') + '</div>')}
