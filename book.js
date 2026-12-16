@@ -1198,7 +1198,7 @@ const BOOK = {
      "vec": "6c092656"
     },
     {
-     "img": "pages/p022.jpg?v=06b4f858",
+     "img": "pages/p022.jpg?v=fe2f2c89",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
@@ -1213,12 +1213,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 55.3,
+       "y": 51.2,
        "ex": "u2a11"
       }
      ],
-     "hd": "d27e96c3",
-     "vec": "be0c59f9"
+     "hd": "dadf6274",
+     "vec": "3aaab434"
     },
     {
      "img": "pages/p023.jpg?v=3984db0c",
@@ -1878,27 +1878,27 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "a series of emails on one topic (para. 2) → ___",
+       "q": "a series of emails on one topic (paragraph 2) → ___",
        "answer": [
         "thread",
         "a thread"
        ]
       },
       {
-       "q": "at once, without waiting (para. 3) → ___",
+       "q": "at once, without waiting (paragraph 3) → ___",
        "answer": [
         "immediately"
        ]
       },
       {
-       "q": "when people understand something wrongly (para. 4) → ___",
+       "q": "when people understand something wrongly (paragraph 4) → ___",
        "answer": [
         "misunderstanding",
         "a misunderstanding"
        ]
       },
       {
-       "q": "a written document you can check later (para. 6) → ___",
+       "q": "a written document you can check later (paragraph 6) → ___",
        "answer": [
         "record",
         "a record",
