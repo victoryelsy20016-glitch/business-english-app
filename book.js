@@ -1140,7 +1140,7 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg?v=a2fe9c48",
+     "img": "pages/p018.jpg?v=f1a6b348",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
@@ -1149,11 +1149,11 @@ const BOOK = {
        "ex": "u2a1b"
       }
      ],
-     "hd": "005d6c4b",
-     "vec": "e605d8b9"
+     "hd": "8d7644ce",
+     "vec": "0099061b"
     },
     {
-     "img": "pages/p019.jpg?v=3acd62b5",
+     "img": "pages/p019.jpg?v=bf802eed",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
@@ -1163,11 +1163,11 @@ const BOOK = {
        "lex": "u2L2a"
       }
      ],
-     "hd": "b06bc5da",
-     "vec": "73a4d40f"
+     "hd": "3382b426",
+     "vec": "ed03e97f"
     },
     {
-     "img": "pages/p020.jpg?v=31618679",
+     "img": "pages/p020.jpg?v=597c4f97",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1176,11 +1176,11 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "50e24292",
-     "vec": "504feb93"
+     "hd": "1b5bfa2c",
+     "vec": "5b0d30ce"
     },
     {
-     "img": "pages/p021.jpg?v=29119a9a",
+     "img": "pages/p021.jpg?v=a74e131a",
      "label": "p. 21 · Grammar",
      "hotspots": [
       {
@@ -1194,11 +1194,11 @@ const BOOK = {
        "ex": "u2a7"
       }
      ],
-     "hd": "b8cf5d64",
-     "vec": "a74c58b0"
+     "hd": "b9ad5abf",
+     "vec": "6e8edfa8"
     },
     {
-     "img": "pages/p022.jpg?v=4d34eb88",
+     "img": "pages/p022.jpg?v=24b2fa00",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
@@ -1208,20 +1208,20 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 27.8,
+       "y": 25.1,
        "ex": "u2a10"
       },
       {
        "x": 96.4,
-       "y": 48.4,
+       "y": 55.3,
        "ex": "u2a11"
       }
      ],
-     "hd": "395ee45d",
-     "vec": "f1ef4783"
+     "hd": "33aca36b",
+     "vec": "9d58a9e6"
     },
     {
-     "img": "pages/p023.jpg?v=bce07712",
+     "img": "pages/p023.jpg?v=3984db0c",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1242,15 +1242,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 59.4,
+       "y": 59.9,
        "audio": "2.3b"
       }
      ],
-     "hd": "a1170c00",
-     "vec": "efc33ac2"
+     "hd": "7449032a",
+     "vec": "02d5a6a1"
     },
     {
-     "img": "pages/p024.jpg?v=ef234309",
+     "img": "pages/p024.jpg?v=33c90b11",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1265,7 +1265,7 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 57.3,
+       "y": 69.9,
        "audio": "2.4b",
        "lex": "u2L21"
       },
@@ -1275,11 +1275,11 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "3e14f968",
-     "vec": "e4a98379"
+     "hd": "c362e2a7",
+     "vec": "da9d1dbc"
     },
     {
-     "img": "pages/p025.jpg?v=29a9a5d7",
+     "img": "pages/p025.jpg?v=28f9e90d",
      "label": "p. 25 · Writing",
      "hotspots": [
       {
@@ -1288,27 +1288,27 @@ const BOOK = {
        "ex": "u2a16"
       }
      ],
-     "hd": "81436f36",
-     "vec": "f256e6ac"
+     "hd": "848cd0a1",
+     "vec": "1347f1b6"
     },
     {
-     "img": "pages/p026.jpg?v=8411de6b",
+     "img": "pages/p026.jpg?v=5cd216cd",
      "label": "p. 26 · Real-world task",
-     "hd": "51fa5b25",
-     "vec": "a99394bd"
+     "hd": "022049e3",
+     "vec": "b4253134"
     },
     {
-     "img": "pages/p027.jpg?v=5defed38",
+     "img": "pages/p027.jpg?v=d8fa4e93",
      "label": "p. 27 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 61.7,
+       "y": 63.4,
        "ex": "u2can"
       }
      ],
-     "hd": "077f7d28",
-     "vec": "7877a3eb"
+     "hd": "008a2493",
+     "vec": "e095b31a"
     }
    ],
    "tracks": [
