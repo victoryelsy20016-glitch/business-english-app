@@ -2042,7 +2042,7 @@ const BOOK = {
      "vec": "64b38358"
     },
     {
-     "img": "pages/p030.jpg?v=b312c03a",
+     "img": "pages/p030.jpg?v=d70aaef8",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -2056,8 +2056,8 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "800e0b4f",
-     "vec": "172d560e"
+     "hd": "939b7d5e",
+     "vec": "b4f96a6f"
     },
     {
      "img": "pages/p031.jpg?v=ee5a2df1",
@@ -2344,7 +2344,7 @@ const BOOK = {
     },
     "u3a4": {
      "title": "4 · Who does what?",
-     "note": "report to · be in charge of · work closely with · be based in · look after · be responsible for",
+     "note": "look after · be based in · report to · be responsible for · work closely with · be in charge of",
      "type": "gap",
      "items": [
       {
