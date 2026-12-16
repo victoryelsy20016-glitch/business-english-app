@@ -10,16 +10,13 @@ LOCAL_CSS = """<style>
 .ex .q .ach{display:inline-flex;align-items:center;gap:.8mm;vertical-align:.2mm;margin-right:1.8mm;padding:.1mm 1.6mm .1mm 1mm;border-radius:1.2mm;background:#fdf1dc;color:#c0812a;font:800 9.4px/1.5 Montserrat}
 .ex .q .ach svg{width:3.6mm;height:3.6mm;display:inline-block;margin:0}
 .meta{margin-left:0}.sp{word-spacing:1.2mm}
-table.t.wr th,table.t.wr td{border-left:1px solid #cfd6e0;border-right:1px solid #cfd6e0}
-table.t.wr th{border-color:rgba(255,255,255,.4)}
-table.t.wr td:not(:first-child){background:#fff!important}
 .rk{display:inline-block;width:9mm;height:6mm;border:1px solid #6b7686;border-radius:1mm;vertical-align:middle;margin-right:1.6mm;background:#fff}.rk.s{width:7mm}
 .rl{font-weight:700;margin-right:1.2mm}
 .abc{display:grid;gap:.8mm 5mm;margin-top:2mm;font-size:12.9px;line-height:1.4}
 li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .abc>div{display:flex;gap:1.4mm}.abc .ol{flex:0 0 5mm;text-align:right}
 .arow{display:flex;align-items:flex-start;gap:.8mm;margin-bottom:2.4mm}
-.arow .no{flex:0 0 5.6mm;text-align:right}.arow .tx{flex:1;padding-right:3mm}
+.arow.u{min-height:11.6mm;align-items:center;margin-bottom:0}.arow .no{flex:0 0 5.6mm;text-align:right}.arow .tx{flex:1;padding-right:3mm}
 .lbox{flex:0 0 7mm;height:6mm;border:1.2px solid #6b7686;border-radius:1mm;background:#fff}
 .tf,.ab{flex:0 0 auto;display:flex;gap:1.4mm;align-items:center;font:700 10px Montserrat;color:#5d6b7e;padding-top:.5mm}
 .tf i,.ab i{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;background:#fff}
@@ -39,8 +36,8 @@ li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .wgrp .gl{flex:0 0 22mm;background:#f4f6f9;border-right:1px solid #cfd6e0;padding:1.4mm 2mm;font:700 11px/1.35 Montserrat}
 .wgrp .gw{flex:1;padding:0 2mm}
 .pg{display:flex;gap:2mm;margin-bottom:1.6mm}.pg b{flex:0 0 17mm}
-.ckey{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4mm 3mm;margin-top:2.4mm;font-size:11.4px}
-.ckey div{display:flex;align-items:center;gap:1.6mm}.ckey .sw{display:inline-block;width:4mm;height:4mm;border-radius:.8mm;border:1px solid rgba(0,0,0,.08)}
+.ckey{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm 2mm;margin-top:2.6mm;font-size:11.4px}
+.ckey div{display:grid;grid-template-columns:4mm 13mm 7mm;column-gap:1.8mm;align-items:center;justify-content:start}.ckey .rk{margin:0}.ckey .sw{display:inline-block;width:4mm;height:4mm;border-radius:.8mm;border:1px solid rgba(0,0,0,.08)}
 .steps div{display:flex;flex-direction:column;font-size:13.4px}.steps small{margin-top:auto;padding-top:.8mm}
 .card b{display:block;margin-bottom:.8mm}.card i{display:block;font-style:normal}
 .opbig{right:15.5mm}
@@ -71,7 +68,10 @@ def abc(items, cols=1, labels=None):
 TF = '<span class="tf"><i></i>T <i></i>F</span>'
 AB = '<span class="ab"><i></i>a <i></i>b</span>'
 LB = '<span class="lbox"></span>'
-def lrows(items, box=LB):
+def lrows(items, box=LB, cls=''):
+    if cls:   # equal-height rows: number and text travel together, so the boxes sit at exact intervals
+        return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(
+            f'<div class="arow {cls}"><span class="tx" style="display:flex;gap:.8mm"><span style="flex:0 0 5.6mm;text-align:left">{i + 1}.</span><span>{t}</span></span>{box}</div>' for i, t in enumerate(items)) + '</div>'
     return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="arow"><span class="no">{i + 1}.</span><span class="tx">{t}</span>{box}</div>' for i, t in enumerate(items)) + '</div>'
 def nlines(items):
     return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="nl"><span class="no">{i + 1}.</span><div>{t}<div class="wl"></div></div></div>' for i, t in enumerate(items)) + '</div>'
@@ -153,7 +153,7 @@ def p20():
                 f"The meeting is on Monday. {gb(chr(73) + chr(39) + 'll', 38)} on Sunday evening so nobody forgets."])),
             ex(4, 'Which expressions are about … <b>a)</b> emails? <b>b)</b> meetings and calls? <b>c)</b> both? Make three lists.', 'p', 4, body=wgrp('a) emails') + wgrp('b) meetings and calls') + wgrp('c) both'))]
     right = [ex(5, 'Ask and answer with a partner.', 'p', 5, body=ol(['How many emails and chat messages do you get on a normal day?', 'Do you often reply to all? When is it a good idea?',
-                                                                  'Who do you copy in on your emails? Why?', 'Do you prefer to call or write when there is a problem?'])),
+                                                                  'Who do you copy in on your emails? And why?', 'Do you prefer to call or write when there is a problem?'])),
              box('str', 'Strategy · Neutral or informal?', '<p>Some expressions are fine with colleagues but too informal for clients. <i>Chase someone up</i> (informal) → <i>follow up with someone</i> (neutral). Mark informal expressions in your notebook with (inf).</p>'),
              box('cul', 'Business culture · Response times', '<p>In some companies, people expect an answer to an email within a few hours; in others, two days is normal. What is a polite response time in your workplace – for emails, for chat messages and for voicemails?</p>')]
     body = f'''<style>table.t.vt td{{padding:.95mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
@@ -214,8 +214,8 @@ def p23():
                ('L', 'Of course. What do you need to know?'), ('E', f'(2) {bl(28)} how many containers you need?'), ('L', 'Two for the first order.'),
                ('E', f'Great. And (3) {bl(22)} when the goods will be ready?'), ('L', f"(4) {bl(20)} I'm not sure yet. Can I get back to you on that?"),
                ('E', f'(5) {bl(22)}. Would you mind sending me an email when you know?'), ('L', f"(6) {bl(22)}. I'll do it by Friday.")], '12.4px')
-    left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Complete the call with expressions from the box. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
-               body=dl + "<div class=\"wbox k\">I'm afraid · Not at all · I was wondering if you could · No problem · Could you tell me · do you know</div>")]
+    left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Complete the call with polite expressions. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
+               body=dl)]
     right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body=lrows(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'], AB)
                  + '<p style="font-size:11.2px;color:#5d6b7e">A friendly voice goes up and down more. A flat voice can sound bored or even rude – even when the words are polite.</p>'), 'u2L13'),
              ex(14, 'Listen again and repeat the friendly versions.', 'p', 3, audio='2.3b'),
@@ -243,7 +243,7 @@ def p24():
             lex(ex(18, "Listen again and complete Hana's notes.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr', ['48%', '52%'])), 'u2L21')]
     right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check in the audioscript on page 157.', 'i', 3, hs='u2a22', body=lrows([
                 'Could you tell me how long the process usually takes?', 'I was wondering if you could send me a short job description.', 'Can I get back to you on that?',
-                'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."])),
+                'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."], LB, 'u')),
              ex(20, "Discuss. What are the 'rules' for video calls in your company or country? Camera on or off? Who speaks first? Is it OK to eat?", 'g', 5),
              box('tip', 'Next in Connected', "<p>Episode 3: <i>Welcome to Verdeo</i> – Hana visits Verdeo's office in São Paulo.</p>")]
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 2</span>
@@ -284,7 +284,7 @@ def p26():
     inbox = ''.join(f'<div style="display:flex;gap:2.6mm;border:1.2px solid #dde3ea;border-radius:2mm;padding:2mm 2.6mm;margin-bottom:2.4mm;font-size:11.6px;line-height:1.45">{icon(k)}'
                     f'<div><div style="font:700 11.6px Montserrat">{h}</div>{t}</div></div>' for k, h, t in msgs)
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prioritise', '5 min'), ('Choose the channel', '3 min'), ('Respond', '15 min'), ('Compare', '5 min')]))
-    right = [ex(24, 'Prioritise the messages. Complete the table.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[str(i), '', '', ''] for i in range(1, 6)], 't mt wr', ['11%', '19%', '22%', '48%'])),
+    right = [ex(24, 'Prioritise the messages. Complete the table. Row&nbsp;1 is an example.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [['1', '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(2, 6)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>1</td>', '<tr class="exr"><td>1</td>', 1)),
              ex(25, 'Write replies to messages 1 and 5. Use polite requests and indirect questions.', 'i', 10),
              ex(26, 'Role-play the call to the supplier (message 3). Student A: you need the boxes before the 20th. Student B: you work for Kraft Packaging.', 'p', 5),
              ex(27, 'Compare your decisions with another pair. Did you choose the same channels? Why / why not?', 'g', 5)]
