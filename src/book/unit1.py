@@ -51,18 +51,18 @@ def p10():
     rows = [('professional background', 'My background is in finance, but I now work in HR.'), ('career path', 'My career path is unusual – I started as a teacher.'),
             ('area of expertise', 'My main area of expertise is supply chain management.'), ('industry', "I've worked in the hospitality industry for six years."),
             ('current position', 'In my current position, I manage a team of five.'), ('responsibilities', 'My responsibilities include training new staff.'),
-            ('career goals', 'My long-term goal is to move into project management.'), ('establish connections', 'Conferences are a great place to establish connections.'),
-            ('build rapport', "Asking about someone's work helps you build rapport."), ('follow up', "I'll follow up with an email next week."),
+            ('career goal', 'My long-term career goal is to move into project management.'), ('establish connections', 'Conferences are a great place to establish connections.'),
+            ('build rapport', "Asking about someone's work helps you build rapport."), ('follow up (with / on)', "I'll follow up with you by email. / Let's follow up on our call."),
             ('exchange contact details', 'Before we left, we exchanged contact details.'), ('networking event', 'I met my manager at a networking event.')]
     left = [ex(3, 'Match the verbs 1–8 with a–h to make collocations.', 'i', 4, hs='u1a3',
                body=match(['exchange', 'build', 'follow up', 'establish', 'gain', 'take on', 'achieve', 'attend'],
-                          ['a networking event', 'useful connections', 'rapport with clients', 'your career goals', 'on a conversation', 'new responsibilities', 'contact details', 'relevant work experience'])
-                    + '<div style="font-size:12.8px;margin-top:2mm;line-height:1.9">' + ' '.join(f'{i} {B("s")}' for i in range(1, 9)) + '</div>'),
-            box('str', 'Strategy · Learn words in groups', "<p>Don't learn single words – learn the words that go with them. Write collocations in your notebook: <i>build rapport, follow up on a conversation, a background in law</i>.</p>")]
-    right = [ex(4, 'Complete the sentences with expressions from the table.', 'i', 4, hs='u1a4', body=ol([f"I'd like to change my {B()} and become a nurse.", f'Data analysis is my main {B()}.',
-                f"Thanks for the meeting – I'll {B()} with an email on Monday.", f'Asking good questions is the best way to {B()} with clients.', f'Her {B()} include planning events and managing the budget.'])),
+                          ['a networking event', 'useful connections', 'rapport with clients', 'your career goals', 'on a conversation', 'new responsibilities', 'contact details', 'relevant work experience'], paren=True)
+                    + '<div style="font-size:12.8px;margin-top:2mm;line-height:1.9">' + ' '.join(f'{i}) {B("s")}' for i in range(1, 5)) + '<br>' + ' '.join(f'{i}) {B("s")}' for i in range(5, 9)) + '</div>'),
+            box('str', 'Strategy · Learn word groups', "<p>Don't learn single words – learn the words that go with them. Write collocations in your notebook: <i>build rapport, follow up on a conversation, have a background in law</i>.</p>")]
+    right = [ex(4, 'Complete the sentences with expressions from the table.', 'i', 4, hs='u1a4', body=ol([f"I started as a teacher, but I'd like to change my {B()} and become a nurse.", f'Data analysis is my main {B()}.',
+                f"Thanks for the meeting. I'll {B()} on our discussion with a short email on Monday.", f'Small talk about hobbies helps you {B()} with a new client.', f'Her {B()} include planning events and managing the budget.'])),
              ex(5, 'Complete two sentences so they are true for you. Tell your partner. Your partner asks one follow-up question each time.', 'p', 5,
-                body='<div class="model" style="font-size:13px">My professional background is in …<br>In my current position / studies, I\'m responsible for …<br>In five years, my career goal is to …</div><p style="font-size:11.2px;color:#5d6b7e">Still studying? Talk about your course or the job you would like.</p>')]
+                body='<div class="model" style="font-size:13px">My professional background is in&nbsp;…<br>In my current position, I\'m responsible for&nbsp;…<br>In five years, my career goal is to&nbsp;…</div><p style="font-size:11.2px;color:#5d6b7e">Still studying? Talk about your course or the job you would like.</p>')]
     tr = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in rows)
     body = f'''<div class="kick">Vocabulary</div><h1>The language of networking</h1>
 <div class="intro">Twelve key expressions for talking about your work and building professional relationships.</div>

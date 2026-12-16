@@ -44,7 +44,7 @@ const BOOK = {
      "vec": "29e4dbe5"
     },
     {
-     "img": "pages/p010.jpg?v=162b9cb6",
+     "img": "pages/p010.jpg?v=453ddfd3",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,8 +58,8 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "9b273ea7",
-     "vec": "d066416a"
+     "hd": "3908e3c1",
+     "vec": "8bcf553f"
     },
     {
      "img": "pages/p011.jpg?v=d6e2dee9",
@@ -278,7 +278,7 @@ const BOOK = {
     },
     "u1a3": {
      "title": "3 · Make collocations",
-     "note": "a a networking event · b useful connections · c rapport with clients · d your career goals · e on a conversation · f new responsibilities · g contact details · h relevant work experience",
+     "note": "a) a networking event · b) useful connections · c) rapport with clients · d) your career goals · e) on a conversation · f) new responsibilities · g) contact details · h) relevant work experience",
      "type": "gap",
      "items": [
       {
@@ -337,7 +337,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. I'd like to change my ___ and become a nurse.",
+       "q": "1. I started as a teacher, but I'd like to change my ___ and become a nurse.",
        "answer": [
         "career path"
        ]
@@ -349,13 +349,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "3. Thanks for the meeting – I'll ___ with an email on Monday.",
+       "q": "3. Thanks for the meeting. I'll ___ on our discussion with a short email on Monday.",
        "answer": [
         "follow up"
        ]
       },
       {
-       "q": "4. Asking good questions is the best way to ___ with clients.",
+       "q": "4. Small talk about hobbies helps you ___ with a new client.",
        "answer": [
         "build rapport"
        ]
