@@ -1140,7 +1140,7 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg?v=40fffee7",
+     "img": "pages/p018.jpg?v=05c8e06e",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
@@ -1149,8 +1149,8 @@ const BOOK = {
        "ex": "u2a1b"
       }
      ],
-     "hd": "32db177e",
-     "vec": "d408af49"
+     "hd": "a46fbebb",
+     "vec": "fe13c3e3"
     },
     {
      "img": "pages/p019.jpg?v=75eadd79",
