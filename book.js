@@ -3216,7 +3216,7 @@ const BOOK = {
      "vec": "dad000af"
     },
     {
-     "img": "pages/p044.jpg?v=681fe554",
+     "img": "pages/p044.jpg?v=5bc4c526",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3230,11 +3230,11 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "8c7a2454",
-     "vec": "e65d1a32"
+     "hd": "b0fbedfc",
+     "vec": "e40271e0"
     },
     {
-     "img": "pages/p045.jpg?v=591fd0bc",
+     "img": "pages/p045.jpg?v=c0e208f0",
      "label": "p. 45 · Grammar",
      "hotspots": [
       {
@@ -3248,11 +3248,11 @@ const BOOK = {
        "ex": "u4a7"
       }
      ],
-     "hd": "e035d6d5",
-     "vec": "15ec6b0f"
+     "hd": "3aa3f078",
+     "vec": "98c673e5"
     },
     {
-     "img": "pages/p046.jpg?v=be5b4257",
+     "img": "pages/p046.jpg?v=65a1e021",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3271,11 +3271,11 @@ const BOOK = {
        "ex": "u4a11"
       }
      ],
-     "hd": "1f042fa3",
-     "vec": "f69afd6e"
+     "hd": "f5c87cf5",
+     "vec": "17d19b13"
     },
     {
-     "img": "pages/p047.jpg?v=3597ccf2",
+     "img": "pages/p047.jpg?v=30fdf476",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3304,11 +3304,11 @@ const BOOK = {
        "audio": "4.3"
       }
      ],
-     "hd": "852ca70c",
-     "vec": "dabefe3c"
+     "hd": "aa152bac",
+     "vec": "13c16717"
     },
     {
-     "img": "pages/p048.jpg?v=ac1796c0",
+     "img": "pages/p048.jpg?v=6d4f62e3",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3337,11 +3337,11 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "4d51c039",
-     "vec": "cefaaf5c"
+     "hd": "60ec5be2",
+     "vec": "2ec985d0"
     },
     {
-     "img": "pages/p049.jpg?v=18cdb8c8",
+     "img": "pages/p049.jpg?v=adfd3208",
      "label": "p. 49 · Writing",
      "hotspots": [
       {
@@ -3350,14 +3350,14 @@ const BOOK = {
        "ex": "u4a16"
       }
      ],
-     "hd": "7b8cd893",
-     "vec": "b8da87cf"
+     "hd": "2653e905",
+     "vec": "771437b1"
     },
     {
      "img": "pages/p050.jpg?v=c6da34ac",
      "label": "p. 50 · Real-world task",
-     "hd": "6c306b40",
-     "vec": "3674f81d"
+     "hd": "86ef3b9b",
+     "vec": "24174514"
     },
     {
      "img": "pages/p051.jpg?v=b397fa52",
@@ -3759,7 +3759,7 @@ const BOOK = {
        "q": "What has changed since the experiment?",
        "options": [
         "There are no long meetings now.",
-        "Meeting time is down by 40% and decisions happen faster.",
+        "Meeting time is down by 40% and decisions are made faster.",
         "All meetings are online."
        ],
        "answer": 1
@@ -3874,7 +3874,7 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Teal: “We agreed to launch in Seoul first …”",
+       "q": "Green: “We agreed to launch in Seoul first …”",
        "options": [
         "decisions",
         "next meeting",
@@ -3885,7 +3885,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Amber: “Action points · Leo: send the influencer proposal …”",
+       "q": "Orange: “Action points · Leo: send the influencer proposal …”",
        "options": [
         "decisions",
         "next meeting",
@@ -3980,7 +3980,7 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Marina says yes to the Busan trip at once.",
+       "q": "Marina says yes to the Busan trip straight away.",
        "options": [
         "True",
         "False"
