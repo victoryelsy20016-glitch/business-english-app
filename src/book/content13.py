@@ -50,11 +50,37 @@ def fix_ex(E):
         for it in E['u1can']['items']: it['q'] = it['q'].replace('adapt my language to formal and semi-formal situations.', 'choose polite language for formal and informal situations.')
     if 'r1a4' in E:                                                                                   # A15
         E['r1a4']['items'][0]['answer'] = ['monday 2 june', '2 june', 'monday the second of june', '2nd june', 'june 2', 'monday 2nd june', 'monday june 2']
+    if 'u1a1b' in E:                                                                                  # bep-v233: new to the job
+        E['u1a1b']['items'][1]['q'] = '2. … is new to the job? ___'
+    if 'u1a3' in E:
+        E['u1a3']['items'][3]['q'] = '4 make ___'
+        E['u1a3']['items'][1]['answer'] = ['c', 'b']
+    if 'u1a4' in E:
+        it = E['u1a4']['items']
+        it[0]['q'] = "1. I've worked in retail for ten years, but I'd like to change my ___ and become a nurse."
+        it[1]['q'] = "2. I know a lot about data analysis – it's my main ___."
+        it[3]['answer'] = ['build rapport', 'establish rapport']
+    if 'u1a6' in E:
+        E['u1a6']['items'][1]['q'] = 'Which sentences connect the past and the present?'
+    if 'u1a7' in E:
+        it = E['u1a7']['items']
+        it[0]['q'] = '1. Daniel ___ (work) as a project manager for a solar energy company.'
+        it[1]['q'] = '2. He ___ (study) engineering in Munich from 2009 to 2014.'
+    if 'u1a11' in E:
+        E['u1a11']['items'][0]['q'] = 'becoming full of people → filling ___'
+    if 'u1a12' in E:
+        it = E['u1a12']['items']
+        if "that's fascinating" not in it[3]['answer']: it[3]['answer'] = it[3]['answer'] + ["that's fascinating"]
+        if 'connect online' not in it[5]['answer']: it[5]['answer'] = it[5]['answer'] + ['connect online']
+    if 'u1L22' in E:
+        for x in E['u1L22']['items']: x['q'] = x['q'].replace('One extra detail', 'Extra detail')
     return E
 
 # ---- Teacher's notes -----------------------------------------------------
 SWAP = {'1': (14, 15), '2': (24, 25), '3': (34, 35)}    # (Connected now, Writing now)
 TB_FIX = [
+    ('1 g \xa02 c \xa03 e', '1 g \xa02 c (also b) \xa03 e'),
+    ('(<i>worked, moved</i>)', '(<i>worked</i>)'),
     ('3 Sofia, Mark and Kofi all give tips', '3 Kofi'),
     ('<b>ANSWERS</b>1 a (Leo)  2 b', '<b>ANSWERS</b>1 b (at the summit)  2 b'),
     ('launching in Asia next year', 'launching in Asia later this year'),
@@ -96,6 +122,9 @@ def fix_teach(T):
         if 'plannote' not in ov:
             T[u]['overview'] = ov.replace('</tbody></table>\n<div class="box st">', '</tbody></table>\n<p class="plannote" style="font-size:.82em;color:#5d6b7e;margin:.5em 0">' + PLAN_NOTE + '</p>\n<div class="box st">', 1)
     import json
+    for pgx in T['1']['pages'].values():
+        for it in pgx['items']:
+            if str(it.get('n')) == '15' and it.get('meta'): it['meta'] = re.sub(r'Audio 1\.3(?!b)', 'Audio 1.3b', it['meta'])
     s = json.dumps(T, ensure_ascii=False)
     for a, b in TB_FIX:
         s = s.replace(json.dumps(a, ensure_ascii=False)[1:-1], json.dumps(b, ensure_ascii=False)[1:-1])
