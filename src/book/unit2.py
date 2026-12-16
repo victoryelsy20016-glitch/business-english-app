@@ -16,7 +16,7 @@ LOCAL_CSS = """<style>
 li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .abc>div{display:flex;gap:1.4mm}.abc .ol{flex:0 0 5mm;text-align:right}
 .arow{display:flex;align-items:flex-start;gap:.8mm;margin-bottom:2.4mm}
-.arow.u{min-height:11.6mm;align-items:center;margin-bottom:0}.arow .no{flex:0 0 5.6mm;text-align:right}.arow .tx{flex:1;padding-right:3mm}
+.arow.u3{min-height:14.6mm}.arow.u{min-height:11.6mm;align-items:center;margin-bottom:0}.arow .no{flex:0 0 5.6mm;text-align:right}.arow .tx{flex:1;padding-right:3mm}
 .lbox{flex:0 0 7mm;height:6mm;border:1.2px solid #6b7686;border-radius:1mm;background:#fff}
 .tf,.ab{flex:0 0 auto;display:flex;gap:1.4mm;align-items:center;font:700 10px Montserrat;color:#5d6b7e;padding-top:.5mm}
 .tf i,.ab i{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;background:#fff}
@@ -37,7 +37,7 @@ li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .wgrp .gw{flex:1;padding:0 2mm}
 .pg{display:flex;gap:2mm;margin-bottom:1.6mm}.pg b{flex:0 0 17mm}
 .ckey{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm 2mm;margin-top:2.6mm;font-size:11.4px}
-.ckey div{display:grid;grid-template-columns:4mm 13mm 7mm;column-gap:1.8mm;align-items:center;justify-content:start}.ckey .rk{margin:0}.ckey .sw{display:inline-block;width:4mm;height:4mm;border-radius:.8mm;border:1px solid rgba(0,0,0,.08)}
+.ckey div{display:grid;grid-template-columns:7mm 4mm auto;column-gap:1.8mm;align-items:center;justify-content:start}.ckey .rk{margin:0}.ckey .sw{display:inline-block;width:4mm;height:4mm;border-radius:.8mm;border:1px solid rgba(0,0,0,.08)}
 .steps div{display:flex;flex-direction:column;font-size:13.4px}.steps small{margin-top:auto;padding-top:.8mm}
 .card b{display:block;margin-bottom:.8mm}.card i{display:block;font-style:normal}
 .opbig{right:15.5mm}
@@ -197,7 +197,7 @@ def p22():
             ex(9, 'Read the text quickly. Which sentence is the best summary?', 'i', 2, hs='u2a9', body=abc(['Email is always better than chat.', 'Each channel is good for different kinds of messages.', 'People send too many messages at work.']))]
     right = [photo('u2-reading', 'A woman at her desk with a laptop and a phone', '', 'round', 'height:31mm;margin-bottom:3.6mm'),
              ex(10, 'True or false?', 'i', 5, hs='u2a10', body=lrows(['Most communication problems are caused by grammar mistakes.', 'Email is good for people in other time zones.',
-                 'Chat messages are easy to find later.', 'After a call, it is a good idea to send a summary.', 'The writer thinks difficult feedback should be given by email.'], TF)),
+                 'Chat messages are easy to find later.', 'After a call, it is a good idea to send a summary.', 'The writer thinks difficult feedback should be given by email.'], TF, 'u u3')),
              ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc(['a series of emails on one topic (paragraph&nbsp;2) <b>thread</b>'] + [gl(t, 22) for t in [
                  'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']],
                  labels=['<span style="font:700 9.4px Montserrat;color:#7b8796">Ex.</span>', 'a)', 'b)', 'c)'])),
@@ -262,7 +262,7 @@ def p25():
         '<span class="hl5">If you need any more information, please let me know.</span>', '<span class="hl6">Best regards,<br>Leo Martins<br>Marketing Manager · Verdeo Snacks · São Paulo</span>'])
     left = [m, '<div style="height:4mm"></div>',
             ex(21, "Match each colour in Leo's email to its purpose.", 'i', 4, hs='u2a16', body=abc(['the request and the deadline', 'context: why you are writing', 'details of the request', 'offer of help', 'a clear subject line', 'greeting and closing'], 2, ['a)', 'd)', 'b)', 'e)', 'c)', 'f)'])
-                + '<div class="ckey">' + ''.join(f'<div><span class="sw {c}"></span>{n} <span class="rk s"></span></div>' for c, n in [('hl1', 'blue'), ('hl2', 'teal'), ('hl3', 'amber'), ('hl4', 'purple'), ('hl5', 'red'), ('hl6', 'grey')]) + '</div>'),
+                + '<div class="ckey">' + ''.join(f'<div><span class="rk s"></span><span class="sw {c}"></span><span>{n}</span></div>' for c, n in [('hl1', 'blue'), ('hl2', 'teal'), ('hl3', 'amber'), ('hl4', 'purple'), ('hl5', 'red'), ('hl6', 'grey')]) + '</div>'),
             ex(22, 'Rewrite this chat message as a polite email to a client.', 'ip', 5, body='<div class="wbox" style="font-size:12.4px;color:#16202e;background:#fff;border:1.2px solid #dde3ea">hey, need the signed contract asap. send by fri?? thx</div><div class="lines"><div></div><div></div><div></div></div>')]
     right = [box('ul', 'Useful phrases', '<div class="pg"><b>Context</b><span>Thank you for … · Following our call, … · As we discussed, …</span></div>'
                  '<div class="pg"><b>Request</b><span>Could you …? · I would be grateful if you could … · Would it be possible to …?</span></div>'
