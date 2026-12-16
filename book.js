@@ -1180,7 +1180,7 @@ const BOOK = {
      "vec": "884ec86e"
     },
     {
-     "img": "pages/p021.jpg?v=3f9c4bef",
+     "img": "pages/p021.jpg?v=16622403",
      "label": "p. 21 · Grammar",
      "hotspots": [
       {
@@ -1194,8 +1194,8 @@ const BOOK = {
        "ex": "u2a7"
       }
      ],
-     "hd": "9b818d5a",
-     "vec": "6c092656"
+     "hd": "577f8118",
+     "vec": "6b1998ce"
     },
     {
      "img": "pages/p022.jpg?v=32080715",
@@ -1292,10 +1292,10 @@ const BOOK = {
      "vec": "9f083dca"
     },
     {
-     "img": "pages/p026.jpg?v=e0537a38",
+     "img": "pages/p026.jpg?v=9a056abb",
      "label": "p. 26 · Real-world task",
-     "hd": "9565ebc5",
-     "vec": "d98eb37e"
+     "hd": "c7bdc58d",
+     "vec": "a626b04b"
     },
     {
      "img": "pages/p027.jpg?v=bc5a7f27",
@@ -2028,7 +2028,7 @@ const BOOK = {
      "vec": "9683f952"
     },
     {
-     "img": "pages/p029.jpg?v=6675867f",
+     "img": "pages/p029.jpg?v=e28ea518",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -2038,11 +2038,11 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "24578fce",
-     "vec": "fecf4ce2"
+     "hd": "9d1e02b0",
+     "vec": "bfb7b3a1"
     },
     {
-     "img": "pages/p030.jpg?v=bbb2874b",
+     "img": "pages/p030.jpg?v=59414856",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -2056,11 +2056,11 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "46cf27c7",
-     "vec": "f88808a1"
+     "hd": "cf956a91",
+     "vec": "b6a4c771"
     },
     {
-     "img": "pages/p031.jpg?v=2b0de7e5",
+     "img": "pages/p031.jpg?v=64b5809d",
      "label": "p. 31 · Grammar",
      "hotspots": [
       {
@@ -2074,11 +2074,11 @@ const BOOK = {
        "ex": "u3a7"
       }
      ],
-     "hd": "26fe4086",
-     "vec": "ce5151f1"
+     "hd": "355f4021",
+     "vec": "16459a53"
     },
     {
-     "img": "pages/p032.jpg?v=02bf998c",
+     "img": "pages/p032.jpg?v=83092208",
      "label": "p. 32 · Reading",
      "hotspots": [
       {
@@ -2092,11 +2092,11 @@ const BOOK = {
        "ex": "u3a10"
       }
      ],
-     "hd": "a971ae0d",
-     "vec": "60e82f73"
+     "hd": "a6ceef64",
+     "vec": "f9710e03"
     },
     {
-     "img": "pages/p033.jpg?v=6fa413a3",
+     "img": "pages/p033.jpg?v=60c56e37",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -2117,8 +2117,8 @@ const BOOK = {
        "lex": "u3L15"
       }
      ],
-     "hd": "4e591267",
-     "vec": "8cc26c07"
+     "hd": "ab0521ba",
+     "vec": "47da88e8"
     },
     {
      "img": "pages/p034.jpg?v=5460dc7e",
@@ -2167,10 +2167,10 @@ const BOOK = {
      "vec": "4eedbabb"
     },
     {
-     "img": "pages/p036.jpg?v=12884b76",
+     "img": "pages/p036.jpg?v=e0940f4f",
      "label": "p. 36 · Real-world task",
-     "hd": "53fb49c9",
-     "vec": "5f7cbbb1"
+     "hd": "4cec7701",
+     "vec": "d9fe8aaf"
     },
     {
      "img": "pages/p037.jpg?v=027b2403",
@@ -2376,14 +2376,6 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Diego ___ deliveries to supermarkets every day.",
-       "options": [
-        "organises",
-        "is organising"
-       ],
-       "answer": 0
-      },
-      {
        "q": "This week he ___ Tom Clarke from Nordhaven Shipping.",
        "options": [
         "meets",
@@ -2431,7 +2423,8 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "Diego <b>organises</b> deliveries to supermarkets every day."
     },
     "u3a9": {
      "title": "9 · How a Verdeo bar is made",
@@ -3196,7 +3189,7 @@ const BOOK = {
    "icon": "table",
    "pages": [
     {
-     "img": "pages/p042.jpg?v=a647b54a",
+     "img": "pages/p042.jpg?v=315991ec",
      "label": "p. 42 · Opener",
      "hotspots": [
       {
@@ -3205,11 +3198,11 @@ const BOOK = {
        "ex": "u4a1b"
       }
      ],
-     "hd": "a1fd39e7",
-     "vec": "ec15a028"
+     "hd": "8891fc8e",
+     "vec": "8a8fb164"
     },
     {
-     "img": "pages/p043.jpg?v=089d6209",
+     "img": "pages/p043.jpg?v=b9323e3d",
      "label": "p. 43 · Opener",
      "hotspots": [
       {
@@ -3219,11 +3212,11 @@ const BOOK = {
        "lex": "u4L2a"
       }
      ],
-     "hd": "9459aa63",
-     "vec": "4b2f5317"
+     "hd": "11222c02",
+     "vec": "dad000af"
     },
     {
-     "img": "pages/p044.jpg?v=a07fe44c",
+     "img": "pages/p044.jpg?v=c7dc76b2",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3233,15 +3226,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 34.8,
+       "y": 38.5,
        "ex": "u4a4"
       }
      ],
-     "hd": "e87ea6ed",
-     "vec": "61f6f45e"
+     "hd": "0f6729c7",
+     "vec": "c39e3f92"
     },
     {
-     "img": "pages/p045.jpg?v=9b8f50cf",
+     "img": "pages/p045.jpg?v=f5252935",
      "label": "p. 45 · Grammar",
      "hotspots": [
       {
@@ -3251,15 +3244,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 52.1,
+       "y": 51.3,
        "ex": "u4a7"
       }
      ],
-     "hd": "d13b2f7d",
-     "vec": "5844f5b7"
+     "hd": "bfaf9335",
+     "vec": "3a4eac70"
     },
     {
-     "img": "pages/p046.jpg?v=811de220",
+     "img": "pages/p046.jpg?v=be5b4257",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3278,11 +3271,11 @@ const BOOK = {
        "ex": "u4a11"
       }
      ],
-     "hd": "07b4d11b",
-     "vec": "3da9806a"
+     "hd": "1f042fa3",
+     "vec": "f69afd6e"
     },
     {
-     "img": "pages/p047.jpg?v=7c7e22c9",
+     "img": "pages/p047.jpg?v=7c2085f3",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3307,15 +3300,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 66.9,
+       "y": 64.7,
        "audio": "4.3"
       }
      ],
-     "hd": "dd769130",
-     "vec": "0e19294d"
+     "hd": "a2b4364d",
+     "vec": "4abef7e7"
     },
     {
-     "img": "pages/p048.jpg?v=3843b0d4",
+     "img": "pages/p048.jpg?v=ac1796c0",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3330,12 +3323,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.1,
+       "y": 67.7,
        "audio": "4.4"
       },
       {
        "x": 3.6,
-       "y": 73.7,
+       "y": 72.3,
        "ex": "u4a21"
       },
       {
@@ -3344,27 +3337,27 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "120f62be",
-     "vec": "81ec6419"
+     "hd": "4d51c039",
+     "vec": "cefaaf5c"
     },
     {
-     "img": "pages/p049.jpg?v=c51b6a58",
+     "img": "pages/p049.jpg?v=18cdb8c8",
      "label": "p. 49 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 52.4,
+       "y": 53.4,
        "ex": "u4a16"
       }
      ],
-     "hd": "4fded91c",
-     "vec": "67ff2db0"
+     "hd": "7b8cd893",
+     "vec": "b8da87cf"
     },
     {
-     "img": "pages/p050.jpg?v=e578532e",
+     "img": "pages/p050.jpg?v=c6da34ac",
      "label": "p. 50 · Real-world task",
-     "hd": "a0d77dbc",
-     "vec": "8e0b3ef9"
+     "hd": "5c925fd5",
+     "vec": "5ed123a1"
     },
     {
      "img": "pages/p051.jpg?v=edc5d703",
@@ -3412,41 +3405,34 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. The meeting is on ___ 13 May.",
-       "answer": [
-        "tuesday"
-       ]
-      },
-      {
-       "q": "2. It lasts ___ hour(s).",
-       "answer": [
-        "one",
-        "1",
-        "an"
-       ]
-      },
-      {
-       "q": "3. ___ is chairing the meeting.",
+       "q": "1. Who is chairing the meeting? ___",
        "answer": [
         "marina",
         "marina lopes"
        ]
       },
       {
-       "q": "4. ___ is taking the minutes.",
+       "q": "2. Who is taking the minutes? ___",
        "answer": [
         "rafael",
         "rafael costa"
        ]
       },
       {
-       "q": "5. AOB means ___.",
+       "q": "3. Where is the meeting? Room 3 and ___.",
+       "answer": [
+        "online"
+       ]
+      },
+      {
+       "q": "4. AOB means ___.",
        "answer": [
         "any other business"
        ]
       }
      ],
-     "note": "Use the agenda on page 42."
+     "note": "Use the agenda on page 42.",
+     "eg": "When is the meeting, and how long is it? → <b>On Tuesday 13 May. It lasts an hour.</b>"
     },
     "u4L2a": {
      "title": "2a · Meetings at Verdeo",
@@ -3515,56 +3501,49 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. chair → ___",
-       "answer": [
-        "a meeting",
-        "g"
-       ]
-      },
-      {
-       "q": "2. take → ___",
+       "q": "1. take → ___",
        "answer": [
         "the minutes",
         "c"
        ]
       },
       {
-       "q": "3. reach → ___",
+       "q": "2. reach → ___",
        "answer": [
         "an agreement",
         "e"
        ]
       },
       {
-       "q": "4. raise → ___",
+       "q": "3. raise → ___",
        "answer": [
         "an issue",
         "b"
        ]
       },
       {
-       "q": "5. run → ___",
+       "q": "4. run → ___",
        "answer": [
         "over time",
         "h"
        ]
       },
       {
-       "q": "6. meet → ___",
+       "q": "5. meet → ___",
        "answer": [
         "a deadline",
         "a"
        ]
       },
       {
-       "q": "7. stick to → ___",
+       "q": "6. stick to → ___",
        "answer": [
         "the agenda",
         "d"
        ]
       },
       {
-       "q": "8. follow up on → ___",
+       "q": "7. follow up on → ___",
        "answer": [
         "the action points",
         "action points",
@@ -3572,18 +3551,13 @@ const BOOK = {
        ]
       }
      ],
-     "note": "a deadline · an issue · the minutes · the agenda · an agreement · the action points · a meeting · over time"
+     "note": "a deadline · an issue · the minutes · the agenda · an agreement · the action points · a meeting · over time",
+     "eg": "chair → <b>a meeting</b>"
     },
     "u4a4": {
      "title": "4 · Rafael's message",
      "type": "gap",
      "items": [
-      {
-       "q": "Our meeting yesterday ___ over time again.",
-       "answer": [
-        "ran"
-       ]
-      },
       {
        "q": "We didn't ___ a decision on the budget.",
        "answer": [
@@ -3616,21 +3590,13 @@ const BOOK = {
         "stick"
        ]
       }
-     ]
+     ],
+     "eg": "Our meeting yesterday <b>ran</b> over time again."
     },
     "u4a6": {
      "title": "6 · Opinions and suggestions",
      "type": "quiz",
      "items": [
-      {
-       "q": "Which modal shows a strong opinion or something necessary?",
-       "options": [
-        "must",
-        "might",
-        "could"
-       ],
-       "answer": 0
-      },
       {
        "q": "Which modals show that something is possible but not certain?",
        "options": [
@@ -3659,20 +3625,13 @@ const BOOK = {
        "answer": 2
       }
      ],
-     "note": "Look at the sentences from Verdeo meetings on page 45."
+     "note": "Look at the sentences from Verdeo meetings on page 45.",
+     "eg": "Which modal shows a strong opinion or something necessary? → <b>must</b>"
     },
     "u4a7": {
      "title": "7 · Modals for opinions and suggestions",
      "type": "quiz",
      "items": [
-      {
-       "q": "We ___ send the agenda the day before.",
-       "options": [
-        "should",
-        "should to"
-       ],
-       "answer": 0
-      },
       {
        "q": "___ start with the budget?",
        "options": [
@@ -3721,18 +3680,13 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "We <b>should</b> send the agenda the day before."
     },
     "u4a9": {
      "title": "9 · Fewer, shorter, better",
      "type": "gap",
      "items": [
-      {
-       "q": "The problem → paragraph ___",
-       "answer": [
-        "a"
-       ]
-      },
       {
        "q": "No agenda, no meeting → paragraph ___",
        "answer": [
@@ -3758,7 +3712,8 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–E)."
+     "note": "Write the letter of the paragraph (A–E).",
+     "eg": "The problem → paragraph <b>A</b>"
     },
     "u4a10": {
      "title": "10 · How Verdeo fixed its meetings",
@@ -3816,12 +3771,6 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "say no to an invitation → ___",
-       "answer": [
-        "decline"
-       ]
-      },
-      {
        "q": "a period of time in a plan or calendar → ___",
        "answer": [
         "slot",
@@ -3841,18 +3790,13 @@ const BOOK = {
         "worth it"
        ]
       }
-     ]
+     ],
+     "eg": "say no to an invitation → <b>decline</b>"
     },
     "u4a12": {
      "title": "12 · Leo's team meeting",
      "type": "gap",
      "items": [
-      {
-       "q": "So, the packaging for Korea. ___, Bia?",
-       "answer": [
-        "what do you think"
-       ]
-      },
       {
        "q": "Sorry. ___? In Korea, green is everywhere on snacks.",
        "answer": [
@@ -3886,21 +3830,13 @@ const BOOK = {
       }
      ],
      "note": "I see what you mean · Can I just come in here · What do you think · Could I just finish · That's a good point · to sum up",
-     "audio": "4.2"
+     "audio": "4.2",
+     "eg": "So, the packaging for Korea. <b>What do you think</b>, Bia?"
     },
     "u4L13": {
      "title": "13 · Stress for contrast",
      "type": "quiz",
      "items": [
-      {
-       "q": "Is the launch in September? – No, it's in November.",
-       "options": [
-        "it's",
-        "November",
-        "in"
-       ],
-       "answer": 1
-      },
       {
        "q": "So we need two influencers? – No, we need three.",
        "options": [
@@ -3930,23 +3866,13 @@ const BOOK = {
       }
      ],
      "note": "Listen. Which word is stressed in each answer?",
-     "audio": "4.3"
+     "audio": "4.3",
+     "eg": "Is the launch in September? – No, it's in <b>November</b>."
     },
     "u4a16": {
      "title": "21 · Rafael's follow-up email",
      "type": "quiz",
      "items": [
-      {
-       "q": "Blue: “Hi everyone, thanks for a really useful meeting …”",
-       "options": [
-        "decisions",
-        "next meeting",
-        "closing",
-        "greeting and purpose",
-        "who does what, when"
-       ],
-       "answer": 3
-      },
       {
        "q": "Teal: “We agreed to launch in Seoul first …”",
        "options": [
@@ -3991,7 +3917,8 @@ const BOOK = {
        ],
        "answer": 2
       }
-     ]
+     ],
+     "eg": "Blue: “Hi everyone, thanks for a really useful meeting …” → <b>greeting and purpose</b>"
     },
     "u4a20": {
      "title": "17 · What do they decide?",
@@ -4100,12 +4027,6 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Let's ___ started. We've got a lot to cover.",
-       "answer": [
-        "get"
-       ]
-      },
-      {
        "q": "Leo, what do you ___?",
        "answer": [
         "think"
@@ -4135,7 +4056,8 @@ const BOOK = {
         "business"
        ]
       }
-     ]
+     ],
+     "eg": "Let's <b>get</b> started. We've got a lot to cover."
     },
     "u4can": {
      "title": "In a nutshell · Unit 4",
