@@ -107,10 +107,10 @@ def p18():
  <div style="background:#eef3fb;border-radius:1.4mm;padding:1.2mm 2.4mm;margin:1.4mm 0 1.4mm 4mm"><b>Leo</b> <span style="color:#7b8796;font-size:10px">09:16</span><br>I'll share it after lunch.</div>
  <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:17</span><br>Thanks! Could you also add the Korean version?</div></div>
 <div class="lower">
-{ex(1, 'Look at messages A–D on pages 18 and 19. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
+{ex(1, 'Look at messages A–D. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
 {ex(1, 'What does each message ask for? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['information about recruitment', 'a call back', 'a document', 'a reminder about a meeting'], 2, ['1.', '3.', '2.', '4.'])
     + '<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class="rl">{c}</span><span class="rk s"></span>' for c in 'ABCD') + '</div>')}
-{ex(1, 'Which channel would you use to …', 'p', 3, sub='c', body=abc(['ask a quick question?', 'send a contract?', 'say sorry to a client?'], 3, ['1.', '2.', '3.']))}
+{ex(1, 'Which channel would you use to …', 'p', 3, sub='c', body=abc(['ask a quick question?', 'send a contract?', 'apologise to a client?'], 3, ['1.', '2.', '3.']))}
 </div>'''
     return UN.P(18, '', body, dark=True)
 
@@ -129,7 +129,7 @@ def p19():
 <div class="lower">
 {lex(ex(2, "Listen to Tom's voicemail (C). Complete the notes.", 'i', 5, sub='a', audio='2.1', body=table(['Message for Leo', ''], [
     ['Caller', 'Tom Clarke, Nordhaven Shipping'], ['About', ''], ['Tom needs to know', ''], ['Deadline', ''], ['Phone number', '+31 10 555 0147']], 't mt wr', ['36%', '64%'])), 'u2L2a')}
-{ex(2, 'How do you communicate at work or at university? Put the channels in order (1 = most often). Compare with a partner.', 'ip', 4, sub='b',
+{ex(2, 'How do you communicate at work or at university? Put the channels in order (1 = most used). Compare with a partner.', 'ip', 4, sub='b',
     body='<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class=rk></span>{c}' for c in ['email', 'chat', 'phone', 'video call', 'face to face']) + '</div>')}
 </div>'''
     return UN.P(19, '', body, dark=True)
@@ -151,7 +151,7 @@ def p20():
              box('cul', 'Business culture · Response times', '<p>In some companies, people expect an answer to an email within a few hours; in others, two days is normal. What is a polite response time in your workplace – for emails, for chat messages and for voicemails?</p>')]
     body = f'''<style>table.t.vt td{{padding:.95mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
 <div class="kick">Vocabulary</div><h1>Emails, chats and calls</h1>
-<div class="intro">Twelve expressions you will use every day to communicate with colleagues, clients and partners.</div>
+<div class="intro">Twelve everyday expressions for working with colleagues, clients and partners.</div>
 <table class="t vt" style="margin-bottom:4mm"><colgroup><col style="width:36%"><col></colgroup><tr><th>Expression</th><th>Example</th></tr>{tr}</table>
 <div class="cols bal"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
     return UN.P(20, 'choosing the right words', body)
@@ -179,7 +179,7 @@ def p21():
 def p22():
     text = UN.reading_text('Text 2.1 · From a business blog', 'Email, chat or call? Choosing the right channel', [
         'The average office worker sends and receives more than a hundred messages a day. Yet many communication problems at work have nothing to do with grammar or vocabulary. They happen because the message travels through the wrong channel.',
-        '<b>Email</b> is still the best choice for anything that needs a record: decisions, prices, deadlines and agreements. It is also polite to people in different time zones, who can answer when their working day starts. But email is slow for solving problems. If a thread has more than five replies and nobody agrees, it is time to talk.',
+        '<b>Email</b> is still the best choice for anything that needs a record: decisions, prices, deadlines and agreements. It also works well for people in other time zones, who can reply when their working day starts. But email is slow for solving problems. If a thread has more than five replies and nobody agrees, it is time to make a call.',
         "<b>Chat tools</b> are perfect for quick questions and short updates: 'Is the meeting still at three?' They create a friendly team atmosphere. However, important information gets lost in long chat histories, and people often feel they must reply immediately – even at 9 p.m.",
         '<b>Phone and video calls</b> are best for sensitive topics, complex questions and anything that might cause a misunderstanding. Tone of voice carries information that text cannot. A two-minute call can save twenty emails. Just remember to follow up with a short email that summarises what you agreed.',
         '<b>Face-to-face conversations</b> remain the most powerful channel for building trust, giving difficult feedback and celebrating success.',
@@ -233,7 +233,7 @@ def p24():
             ex(17, 'Listen to the episode. Choose the correct answer.', 'i', 4, audio='2.4', hs='u2a20', body=ol([
                 'Leo thanks Hana for …' + abc(['staying late', 'sending the link', 'reading his email']), 'The recruitment process usually takes about …' + abc(['two weeks', 'six weeks', 'three months']),
                 'Tom joins the call because he wants …' + abc(['a link', 'a job', 'the delivery dates'])], 'li tight')),
-            lex(ex(18, "Listen again and complete Hana's notes.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr', ['48%', '52%'])), 'u2L21')]
+            lex(ex(18, "Listen again and complete Hana's notes.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr', ['48%', '52%'])), 'u2L21')]
     right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check in the audioscript on page 157.', 'i', 3, hs='u2a22', body=lrows([
                 'Could you tell me how long the process usually takes?', 'I was wondering if you could send me a short job description.', 'Can I get back to you on that?',
                 'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."])),
@@ -269,7 +269,7 @@ def p25():
 def p26():
     msgs = [('mail', '1 · Email · Ms Rahman, client', "We still haven't received the invoice for March. Could you send it today, please?"),
             ('chat', '2 · Chat · Pedro, colleague', "Lunch on Friday for Ana's birthday – are you&nbsp;in?"),
-            ('phone', '3 · Voicemail · Kraft Packaging, supplier', 'The delivery of boxes is delayed by two weeks. Please call us back.'),
+            ('phone', '3 · Voicemail · Kraft Packaging, supplier', 'Your box delivery has been delayed by two weeks. Please call us back.'),
             ('mail', '4 · Email · your manager', "Could you prepare three slides on Q2 sales for Thursday's meeting?"),
             ('chat', '5 · Chat · Lina, new colleague', 'Hi! Do you know where I can find the holiday request form?')]
     def reply(n):

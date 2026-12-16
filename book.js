@@ -1140,20 +1140,20 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg?v=f1a6b348",
+     "img": "pages/p018.jpg?v=40fffee7",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 67.7,
+       "y": 66.1,
        "ex": "u2a1b"
       }
      ],
-     "hd": "8d7644ce",
-     "vec": "0099061b"
+     "hd": "32db177e",
+     "vec": "d408af49"
     },
     {
-     "img": "pages/p019.jpg?v=bf802eed",
+     "img": "pages/p019.jpg?v=75eadd79",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
@@ -1163,11 +1163,11 @@ const BOOK = {
        "lex": "u2L2a"
       }
      ],
-     "hd": "3382b426",
-     "vec": "ed03e97f"
+     "hd": "c71d7d57",
+     "vec": "8efb5979"
     },
     {
-     "img": "pages/p020.jpg?v=597c4f97",
+     "img": "pages/p020.jpg?v=c8e8cb6d",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1176,8 +1176,8 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "1b5bfa2c",
-     "vec": "5b0d30ce"
+     "hd": "25d99753",
+     "vec": "2de133e3"
     },
     {
      "img": "pages/p021.jpg?v=a74e131a",
@@ -1198,7 +1198,7 @@ const BOOK = {
      "vec": "6e8edfa8"
     },
     {
-     "img": "pages/p022.jpg?v=24b2fa00",
+     "img": "pages/p022.jpg?v=06b4f858",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
@@ -1217,8 +1217,8 @@ const BOOK = {
        "ex": "u2a11"
       }
      ],
-     "hd": "33aca36b",
-     "vec": "9d58a9e6"
+     "hd": "d27e96c3",
+     "vec": "be0c59f9"
     },
     {
      "img": "pages/p023.jpg?v=3984db0c",
@@ -1250,7 +1250,7 @@ const BOOK = {
      "vec": "02d5a6a1"
     },
     {
-     "img": "pages/p024.jpg?v=33c90b11",
+     "img": "pages/p024.jpg?v=9276c359",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1275,8 +1275,8 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "c362e2a7",
-     "vec": "da9d1dbc"
+     "hd": "51b6a19a",
+     "vec": "56761c66"
     },
     {
      "img": "pages/p025.jpg?v=28f9e90d",
@@ -1292,10 +1292,10 @@ const BOOK = {
      "vec": "1347f1b6"
     },
     {
-     "img": "pages/p026.jpg?v=5cd216cd",
+     "img": "pages/p026.jpg?v=6ec46b5d",
      "label": "p. 26 · Real-world task",
-     "hd": "022049e3",
-     "vec": "b4253134"
+     "hd": "3be7cb8f",
+     "vec": "e9fa704a"
     },
     {
      "img": "pages/p027.jpg?v=d8fa4e93",
@@ -1798,7 +1798,7 @@ const BOOK = {
      "audio": "2.4b",
      "items": [
       {
-       "q": "Leo sends job description on → ___",
+       "q": "Leo sends the job description on → ___",
        "answer": [
         "Wednesday",
         "on Wednesday"
