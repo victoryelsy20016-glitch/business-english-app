@@ -24,7 +24,7 @@ NEWNUM = {  # P1: Connected now comes before Writing (Connected 16–20, Writing
     'u2a20': 17, 'u2L21': 18, 'u2a22': 19, 'u2a16': 21,
     'u3a20': 17, 'u3a21': 18, 'u3a22': 19, 'u3a16': 21}
 SUMMARIES = ['Priya gives a talk at a conference and sells her app to a hospital.', 'A friendly chat in a coffee queue leads to a new business contract.',
-             'Three people discuss the problems of hospital technology in the keynote.']
+             'Three people discuss the problems of hospital technology at the keynote.']
 
 def fix_ex(E):
     for k, n in NEWNUM.items():

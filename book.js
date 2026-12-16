@@ -62,7 +62,7 @@ const BOOK = {
      "vec": "27b60cf5"
     },
     {
-     "img": "pages/p011.jpg?v=d42bff85",
+     "img": "pages/p011.jpg?v=e081c38e",
      "label": "p. 11 · Grammar",
      "hotspots": [
       {
@@ -76,11 +76,11 @@ const BOOK = {
        "ex": "u1a7"
       }
      ],
-     "hd": "ad81936f",
-     "vec": "22209b91"
+     "hd": "e0cfd12b",
+     "vec": "a2557a27"
     },
     {
-     "img": "pages/p012.jpg?v=0d8d12f7",
+     "img": "pages/p012.jpg?v=3c4f2056",
      "label": "p. 12 · Reading",
      "hotspots": [
       {
@@ -99,11 +99,11 @@ const BOOK = {
        "ex": "u1a11"
       }
      ],
-     "hd": "ee83e748",
-     "vec": "8ba89ab2"
+     "hd": "fb58018a",
+     "vec": "8091a854"
     },
     {
-     "img": "pages/p013.jpg?v=2a8935f2",
+     "img": "pages/p013.jpg?v=fe6614d3",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -129,8 +129,8 @@ const BOOK = {
        "lex": "u1L15"
       }
      ],
-     "hd": "5cf6f2f7",
-     "vec": "965f22ce"
+     "hd": "b39bad80",
+     "vec": "3fb527e2"
     },
     {
      "img": "pages/p014.jpg?v=b9af0e5f",
@@ -162,23 +162,23 @@ const BOOK = {
      "vec": "07084ab1"
     },
     {
-     "img": "pages/p015.jpg?v=6a98b5b2",
+     "img": "pages/p015.jpg?v=36cf2856",
      "label": "p. 15 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 51.2,
+       "y": 49.4,
        "ex": "u1a16"
       }
      ],
-     "hd": "23586d85",
-     "vec": "dc86015c"
+     "hd": "c9e27403",
+     "vec": "c7edd15e"
     },
     {
-     "img": "pages/p016.jpg?v=088b4b05",
+     "img": "pages/p016.jpg?v=eb065712",
      "label": "p. 16 · Real-world task",
-     "hd": "79f469c9",
-     "vec": "aa4eecb6"
+     "hd": "8e18174a",
+     "vec": "bf0ca4b5"
     },
     {
      "img": "pages/p017.jpg?v=3a55e747",
@@ -439,7 +439,7 @@ const BOOK = {
        "options": [
         "Priya gives a talk at a conference and sells her app to a hospital.",
         "A friendly chat in a coffee queue leads to a new business contract.",
-        "Three people discuss the problems of hospital technology in the keynote."
+        "Three people discuss the problems of hospital technology at the keynote."
        ],
        "answer": 1
       }
@@ -996,7 +996,7 @@ const BOOK = {
        "answer": 2
       },
       {
-       "q": "Purple: “Since then, I have created more than thirty digital courses …”",
+       "q": "Purple: “Since then, I've created more than thirty digital courses …”",
        "options": [
         "name, role and location",
         "current responsibilities",

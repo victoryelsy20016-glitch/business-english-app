@@ -120,7 +120,7 @@ def p11():
                 f'Daniel {B("l")} (work) as a project manager for a solar energy company.', f'He {B("l")} (study) engineering in Munich from 2009 to 2014.', f'He {B("l")} (manage) projects in four countries so far.',
                 f'He {B("l")} (join) his current company in 2019.', f'He {B("l")} (live) in Hamburg since 2017.', f'Every month, he {B("l")} (visit) construction sites.',
                 f'In 2015, he {B("l")} (spend) six months in Chile.', f'{B("s")} you ever {B("l")} (give) a presentation in English?']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
-            ex(8, 'Write one true sentence about yourself with each tense. Read them to a partner, who asks a follow-up question.', 'ip', 4)]
+            ex(8, 'Write one true sentence about yourself in each tense. Read them to a partner, who asks a follow-up question.', 'ip', 4)]
     right = [box('gr', 'Check the rules', '<p><b>Present Simple</b> – your current job, routines and responsibilities.<br><i>I work … · She manages …</i> · currently, usually, every week</p><hr>'
                  '<p><b>Present Perfect</b> – experience up to now; situations that started in the past and continue.<br><i>have / has + past participle</i> · for, since, so far, ever, never</p><hr>'
                  '<p><b>Past Simple</b> – finished career events at a specific time.<br><i>worked, joined, studied</i> · in 2019, two years ago, before that</p><hr>'
@@ -141,7 +141,7 @@ def p12():
         'When the bell rang for the keynote, the three of them exchanged business cards. Daniel promised to send Priya an article about digital tools in the energy sector, and Fatima suggested a video call the following week.',
         "Two months later, Priya's company signed its first contract outside India. When colleagues asked her how it had happened, Priya always gave the same answer: 'I didn't try to sell anything. I just asked questions and listened.'"], letters=False)
     right = [photo('u1-reading', 'Two professionals chatting with coffee at a conference', '', 'round', 'height:39mm;margin-bottom:3.6mm'),
-             ex(9, 'Read the text quickly. Choose the best summary.', 'i', 2, hs='u1a9', body=alpha(['Priya gives a talk at a conference and sells her app to a hospital.', 'A friendly chat in a coffee queue leads to a new business contract.', 'Three people discuss the problems of hospital technology in the keynote.'])),
+             ex(9, 'Read the text quickly. Choose the best summary.', 'i', 2, hs='u1a9', body=alpha(['Priya gives a talk at a conference and sells her app to a hospital.', 'A friendly chat in a coffee queue leads to a new business contract.', 'Three people discuss the problems of hospital technology at the keynote.'])),
              ex(10, 'Read again and answer the questions.', 'i', 5, hs='u1a10', body=ol(["Where is Daniel's company based?", "What does Priya's app help nurses do?", "What is Fatima's job?", 'What did Daniel promise to send Priya?', 'What happened two months after the forum?'], 'li tight')),
              ex(11, 'Find words or phrases in the text that mean …', 'i', 3, hs='u1a11', body=alpha(['becoming full of people', 'hearing something by accident', 'the main talk at a conference', 'a formal business agreement'])),
              box('cul', 'Business culture · First names or surnames?', "<p>Fatima says <i>'Please, call me Fatima'</i>. In many international settings, people start with <i>Mr / Ms + surname</i> and move to first names when the other person invites them. What happens in your country? Is it different with older colleagues or clients?</p>")]
@@ -166,7 +166,7 @@ def p13():
              lex(ex(15, 'Up or down? Mark ↗ or ↘ at the end of each question. Listen and check. Then ask your partner.', 'p', 4, audio='1.3b',
                     body=arrows(['What brings you here?', 'Have you been to this event before?', 'How long have you worked there?', 'Oh, really?']) +
                     '<p style="font-size:11.2px;color:#5d6b7e">Wh- questions usually go down ↘. Yes/no questions and showing interest usually go up ↗.</p>'), 'u1L15')]
-    strat = box('str', 'Strategy · Follow their lead', "<p>If the other person uses your first name or more relaxed language, you can do the same. Not sure? Start a little more formally – it's easier to relax later than to become more formal.</p>", style='margin:5mm 0 0')
+    strat = box('str', 'Strategy · Follow their lead', "<p>If the other person uses your first name or more relaxed language, you can do the same. If in doubt, start a little more formally – it's easier to relax later than to become formal again.</p>", style='margin:5mm 0 0')
     body = f'''<div class="kick">Functional language · Pronunciation</div><h1>Starting and ending conversations</h1>
 <style>table.t.vt td{{padding:.9mm 2mm;font-size:11.2px}}table.t.vt th{{padding:1.4mm 2mm}}</style>{box('ul', 'Useful language', ul, style='padding-bottom:2mm')}
 <div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>{strat}'''
@@ -199,19 +199,19 @@ def p15():
              "<span class=hl1>Hello, I'm Marta Ruiz, a learning and development coordinator based in Valencia, Spain.</span> "
              '<span class=hl2>I currently design online training programmes for a logistics company with staff in six European countries.</span> '
              '<span class=hl3>My background is in education: I worked as a secondary school teacher for five years before moving into corporate training in 2021.</span> '
-             '<span class=hl4>Since then, I have created more than thirty digital courses and helped new employees settle into their roles more quickly.</span> '
-             "<span class=hl5>I'm particularly interested in how technology can support remote teams, and in the future I would like to lead a digital learning department.</span> "
+             "<span class=hl4>Since then, I've created more than thirty digital courses and helped new employees settle into their roles more quickly.</span> "
+             "<span class=hl5>I'm particularly interested in how technology can support remote teams, and in the future I'd like to lead a digital learning department.</span> "
              "<span class=hl6>I'm always happy to connect with people working in HR, training or educational technology, so please feel free to get in touch.</span></p>"
-             '<div style="text-align:right;font-size:11px;color:#7b8796">116 words</div></div>')
+             '<div style="text-align:right;font-size:11px;color:#7b8796">114 words</div></div>')
     left = [model, '<div style="height:4mm"></div>',
             ex(21, 'The model has six parts (colour-coded). Match each colour to its purpose.', 'i', 4, hs='u1a16', body=opts(['a) past career history', 'd) interests and goals', 'b) invitation to connect', 'e) current responsibilities', 'c) name, role and location', 'f) achievements'])),
             ex(22, 'Find three linking expressions in the model. Which tense does Marta use in each part? Why?', 'p', 3)]
     right = [box('ul', 'Useful linking', '<p><b>Time</b> currently · before that · since then · in the future<br><b>Addition</b> as well as · in addition<br><b>Result</b> so · which means that</p>'),
              ex(23, 'Plan your profile. Make notes for each part.', 'i', 6, body=table(['Part', 'My notes'], [[p, ''] for p in ['Who I am', 'What I do now', 'My background', 'An achievement', 'Interests / goals', 'Invitation']], 't mt', ['42%', '58%'])),
-             ex(24, 'Write your profile (100–130 words). Then exchange with a partner and check: Does it end with an invitation? Are the tenses correct?', 'ip', 15, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
+             ex(24, 'Write your profile (100–130 words). Then swap profiles with a partner and check: Does it end with an invitation? Are the tenses correct?', 'ip', 15, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
 
     doav = box('tip', 'Do · Avoid', '<div class="errs" style="grid-template-columns:1fr 1fr"><span style="color:#1a7f4b">✓ first person, full sentences</span><span style="color:#c0392b">× slang, emojis, abbreviations</span>'
-                 "<span style=\"color:#1a7f4b\">✓ specific and modest</span><span style=\"color:#c0392b\">× vague claims ('I'm the best')</span><span style=\"color:#1a7f4b\">✓ end with an invitation</span><span style=\"color:#c0392b\">× every job you have had</span></div>")
+                 "<span style=\"color:#1a7f4b\">✓ specific and modest</span><span style=\"color:#c0392b\">× vague claims ('I'm the best')</span><span style=\"color:#1a7f4b\">✓ end with an invitation</span><span style=\"color:#c0392b\">× every job you've ever had</span></div>")
     left.append('<div style="height:4mm"></div>' + doav)
     return UN.two(15, 'writing a professional profile', 'Writing', 'Your professional profile', left, right,
                   intro='A short written introduction is useful for an online profile, an event app or an email to a new contact.')
@@ -231,7 +231,7 @@ def p16():
 {photo('u1-task', 'A busy networking reception', '', 'round', 'height:28mm')}
 <div class="scen" style="margin-top:3mm;padding:2.4mm 4mm"><b>Scenario</b> You are at the evening reception of an international business conference. Professionals from more than twenty countries are here. <b>Your mission:</b> in 15 minutes, make at least three professional connections and arrange one follow-up with someone who can help you.</div>
 <div class="steps" style="margin:3mm 0 3.6mm">{st}</div>
-{ex(25, 'Prepare your role. Your teacher gives you a card. Make notes – not full sentences – and think of three questions to ask. Option: play yourself and choose your own goal.', 'i', 5, body=cg)}
+{ex(25, 'Prepare your role. Your teacher gives you a card. Make notes – not full sentences – and think of three questions to ask. Or play yourself and choose your own goal.', 'i', 5, body=cg)}
 <div class="cols"><div class="col">{ex(26, 'Mingle and connect. When your teacher rings a bell, end your conversation politely and find a new person.', 'c', 15,
     body='<p style="font-size:11.4px;color:#5d6b7e"><b>Rules</b> · no reading from your card · max. 4 minutes per conversation · English only</p><div class="model">Mind if I join you? · How did you get into …? · That must be … · Shall we connect online?</div>')}</div>
 <div class="col">{ex(27, 'Networking log. Complete the table. Then tell the class about your most useful connection.', 'ic', 5, body='<style>table.t.lg{table-layout:fixed;width:100%}table.t.lg th{font-size:9.6px;letter-spacing:.07em;padding-left:2.2mm;padding-right:1mm}</style>' + table(['Name &amp; job', 'Useful because …', 'Follow-up'], [['', '', ''], ['', '', ''], ['', '', '']], 't mt lg', ['30%', '42%', '28%']).replace('<td></td>', '<td style="height:7.6mm"></td>'))}</div></div>
