@@ -61,6 +61,14 @@ table.t tr:nth-child(even) td{background:#f5f7fb}
 table.t td.k{font-weight:700}
 table.t.big td{font-size:12.6px}
 table.t.mt{margin-top:2.4mm}
+/* writing tables (wr): one style for every fill-in chart – teal header, tinted label column, white answer cells, full grid, equal rows */
+table.t.wr{border:1px solid #aebbc9}
+table.t.wr th,table.t.wr td{border:1px solid #aebbc9;vertical-align:middle}
+table.t.wr th{border-color:rgba(255,255,255,.55)}
+table.t.wr td{height:9.4mm;background:#fff}
+table.t.wr tr:nth-child(even) td{background:#fff}
+table.t.wr td:first-child,table.t.wr tr:nth-child(even) td:first-child{background:#e8eef6;font-weight:600}
+table.t.wr tr.exr td,table.t.wr tr.exr:nth-child(even) td{background:#e4f3ef!important;color:#16202e;font-weight:600}
 /* boxes */
 .box{border-radius:2.4mm;padding:3.6mm 3.6mm 3.4mm;margin:0 0 4mm;font-size:12.4px;line-height:1.55}
 .box .bh{font:800 11px Montserrat;letter-spacing:.2em;text-transform:uppercase;margin-bottom:2mm;display:flex;align-items:center;gap:2.2mm;line-height:1.35}

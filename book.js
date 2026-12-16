@@ -1153,7 +1153,7 @@ const BOOK = {
      "vec": "fc9fed2b"
     },
     {
-     "img": "pages/p019.jpg?v=de7cb667",
+     "img": "pages/p019.jpg?v=7c5aa309",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
@@ -1163,11 +1163,11 @@ const BOOK = {
        "lex": "u2L2a"
       }
      ],
-     "hd": "0a706a4a",
-     "vec": "4ba017b7"
+     "hd": "1c6a790b",
+     "vec": "e6182d3b"
     },
     {
-     "img": "pages/p020.jpg?v=c8e8cb6d",
+     "img": "pages/p020.jpg?v=9d2a4cb5",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1176,8 +1176,8 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "25d99753",
-     "vec": "2de133e3"
+     "hd": "f180235f",
+     "vec": "884ec86e"
     },
     {
      "img": "pages/p021.jpg?v=3f9c4bef",
@@ -1221,7 +1221,7 @@ const BOOK = {
      "vec": "9955f620"
     },
     {
-     "img": "pages/p023.jpg?v=3984db0c",
+     "img": "pages/p023.jpg?v=b41fe47d",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1246,11 +1246,11 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "7449032a",
-     "vec": "02d5a6a1"
+     "hd": "fe1e1e93",
+     "vec": "d6d43f5d"
     },
     {
-     "img": "pages/p024.jpg?v=9276c359",
+     "img": "pages/p024.jpg?v=587e0d0e",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1275,11 +1275,11 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "51b6a19a",
-     "vec": "56761c66"
+     "hd": "db19e47a",
+     "vec": "432d7bef"
     },
     {
-     "img": "pages/p025.jpg?v=28f9e90d",
+     "img": "pages/p025.jpg?v=d79d58bf",
      "label": "p. 25 · Writing",
      "hotspots": [
       {
@@ -1288,14 +1288,14 @@ const BOOK = {
        "ex": "u2a16"
       }
      ],
-     "hd": "848cd0a1",
-     "vec": "1347f1b6"
+     "hd": "abae5d0c",
+     "vec": "4b9d5ca5"
     },
     {
-     "img": "pages/p026.jpg?v=6ec46b5d",
+     "img": "pages/p026.jpg?v=e14fabc7",
      "label": "p. 26 · Real-world task",
-     "hd": "3be7cb8f",
-     "vec": "e9fa704a"
+     "hd": "63f10a56",
+     "vec": "f8c11fa2"
     },
     {
      "img": "pages/p027.jpg?v=d8fa4e93",
@@ -2028,7 +2028,7 @@ const BOOK = {
      "vec": "d50ffdda"
     },
     {
-     "img": "pages/p029.jpg?v=093ab3db",
+     "img": "pages/p029.jpg?v=95c4d455",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -2038,8 +2038,8 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "a007818c",
-     "vec": "ed9bec83"
+     "hd": "f45aab58",
+     "vec": "64b38358"
     },
     {
      "img": "pages/p030.jpg?v=b312c03a",

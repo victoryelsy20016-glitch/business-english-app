@@ -33,8 +33,8 @@ def p29():
 {ph('D', 108, 114.4, 85.4, 53, 'u3-diego', 'Diego Alves', 'Logistics')}
 <div class="lower">
 {lex(ex(2, 'Four Verdeo employees talk about their jobs. Listen and complete the table.', 'i', 6, sub='a', audio='3.1', body=table(['', 'Usual responsibilities', 'Current project'], [
-    ['A Ana', 'checks the production lines', ''], ['B Rafael', '', ''], ['C Helena', '', 'hiring 20 new people'], ['D Diego', '', '']], 't mt', ['16%', '42%', '42%'])), 'u3L2a')}
-{ex(2, 'Which job would you like to do? Which wouldn\'t you like to do? Why?', 'p', 3, sub='b')}
+    ['A Ana', 'checks the production lines', ''], ['B Rafael', '', ''], ['C Helena', '', 'hiring 20 new people'], ['D Diego', '', '']], 't mt wr', ['16%', '42%', '42%'])), 'u3L2a')}
+{ex(2, 'Which job would you like to do? Which wouldn\'t you like to do? And why?', 'p', 3, sub='b')}
 </div>'''
     return UN.P(29, '', body, dark=True)
 
