@@ -78,7 +78,7 @@ def p9():
 {person('D', 112, 52, 76, 75, 'u1-kofi', 'A young IT support worker with a colleague at a laptop', 'R',
         'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learned forty names so far. My strategy: I repeat the name when I say hello.")}
 <div class="lower">
-{lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table.', 'i', 5, sub='a', audio='1.1',
+{lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table below.', 'i', 5, sub='a', audio='1.1',
         body=table(['Name', 'Job', 'Company / industry', 'City'], [['Rania', '', '', ''], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt', ['18%', '32%', '32%', '18%'])), 'u1L2a')}
 {ex(2, 'And you? Walk around the room. Introduce yourself to three people. Remember their names!', 'c', 6, sub='b',
     body='<div class="model" style="display:inline-block;border:1.3px solid #2a6fd6;border-radius:3mm;padding:1.2mm 4mm">Hi, I\'m Natalia. I work in marketing for a bank in Quito. And you?</div>')}
@@ -97,7 +97,7 @@ def p10():
                           ['a networking event', 'useful connections', 'rapport with clients', 'your career goals', 'on a conversation', 'new responsibilities', 'contact details', 'relevant work experience'], paren=True)
                     + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm 4mm;font-size:12.8px;margin-top:2.4mm;line-height:1.5">' + ''.join(f'<div style="display:flex;align-items:flex-end;gap:1.2mm"><span>{i})</span><span class="blank" style="flex:1;width:auto"></span></div>' for i in range(1, 9)) + '</div>'),
             box('str', 'Strategy · Learn word groups', "<p>Don't learn single words – learn the words that go with them. Write collocations in your notebook: <i>build rapport, follow up on a conversation, have a background in law</i>.</p>")]
-    right = [ex(4, 'Complete the sentences with expressions from the table.', 'i', 4, hs='u1a4', body=ol([f"I've worked in retail for ten years, but I'd like to change my {B()} and become a nurse.", f"I know a lot about data analysis – it's my main {B()}.",
+    right = [ex(4, 'Complete the sentences with expressions from the table above.', 'i', 4, hs='u1a4', body=ol([f"I've worked in retail for ten years, but I'd like to change my {B()} and become a nurse.", f"I know a lot about data analysis – it's my main {B()}.",
                 f"Thanks for the meeting. I'll {B()} on our discussion with a short email on Monday.", f'Small talk about hobbies helps you {B()} with a new client.', f'Her {B()} include planning events and managing the budget.'])),
              ex(5, 'Choose two of these sentences and complete them so they are true for you. Tell your partner. Your partner asks one follow-up question each time.', 'p', 5,
                 body='<div class="model" style="font-size:13px">My professional background is in&nbsp;…<br>In my current position, I\'m responsible for&nbsp;…<br>In five years, my career goal is to&nbsp;…</div><p style="font-size:11.2px;color:#5d6b7e">Still studying? Talk about your studies or the job you\'d like to have.</p>')]
@@ -158,7 +158,7 @@ def p13():
     dl = dlg([('S', f"Excuse me, I don't {B()}. Is this seat free?"), ('A', 'Yes, of course. Please, sit down.'), ('S', f"Thanks. I'm Sara, {B()}."),
                    ('A', f"Nice to meet you, Sara. I'm Ahmed. So, {B()}?"), ('S', "I'm an accountant for a hotel chain in Madrid."), ('A', f"{B()}! I've always wanted to work in tourism."),
                    ('S', 'Really? What about you?'), ('A', f"I'm in IT. I look after the network for a university. … Oh, the next session is starting. It's been a {B()}."), ('S', f"You too. Let's {B()}.")], '12.4px')
-    left = [ex(12, 'Sara and Ahmed meet at a coffee break. Complete the dialogue with expressions from the Useful language box. Then listen and check.', 'ip', 6, audio='1.2', hs='u1a12', body=dl),
+    left = [ex(12, 'Sara and Ahmed meet at a coffee break. Complete the dialogue with expressions from the Useful language box above. Then listen and check.', 'ip', 6, audio='1.2', hs='u1a12', body=dl),
             ex(13, 'Practise the dialogue with a partner. Then change the jobs and cities and practise again.', 'p', 4)]
     right = [lex(ex(14, 'Sentence stress. Listen. Which word has the main stress in each sentence? Then listen and repeat.', 'ip', 5, audio='1.3',
                     body=ol(['Nice to meet you.', 'What do you do?', 'Have you got a card?', "It's been a pleasure."], 'li') +
@@ -181,7 +181,7 @@ def p14():
                 qopts('Where did Hana and Tom meet?', ['in London', 'at the summit', 'in Seoul']),
                 qopts('How well do Hana and Tom know each other?', ['old colleagues', 'they met a few minutes ago', 'they are friends']),
                 qopts('Why does the conversation end?', ['Hana has to make a call', 'a session is starting', 'Leo needs to leave'])], 'li')),
-            lex(ex(18, 'Listen again and complete the table.', 'i', 5, audio='1.4b', body=table(['Name', 'Job', 'Industry', 'Extra detail'], [['Leo', '', '', ''], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt keycol', ['16%', '28%', '26%', '30%'])), 'u1L22')]
+            lex(ex(18, 'Listen again and complete the table below.', 'i', 5, audio='1.4b', body=table(['Name', 'Job', 'Industry', 'Extra detail'], [['Leo', '', '', ''], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt keycol', ['16%', '28%', '26%', '30%'])), 'u1L22')]
     tk = ["Do you mind if I join you?", "May I introduce myself?", "What brings you to …?", "That must be challenging.", "I'd love to hear more about …", "Let's keep in touch.", "Sorry to interrupt, but …", "It's been really nice talking to you."]
     right = [ex(19, 'Which expressions do the speakers use? Tick (✓) them. Then check in the audioscript on page 156.', 'i', 3, hs='u1a23', body=cbs(tk)),
              ex(20, 'What do you think happens next? Will Leo and Hana work together? Tell your partner.', 'p', 3),
@@ -234,7 +234,7 @@ def p16():
 {ex(25, 'Prepare your role. Your teacher gives you a card. Make notes – not full sentences – and think of three questions to ask. Or play yourself and choose your own goal.', 'i', 5, body=cg)}
 <div class="cols"><div class="col">{ex(26, 'Mingle and connect. When your teacher rings a bell, end your conversation politely and find a new person.', 'c', 15,
     body='<p style="font-size:11.4px;color:#5d6b7e"><b>Rules</b> · no reading from your card · max. 4 minutes per conversation · English only</p><div class="model">Mind if I join you? · How did you get into …? · That must be … · Shall we connect online?</div>')}</div>
-<div class="col">{ex(27, 'Networking log. Complete the table. Then tell the class about your most useful connection.', 'ic', 5, body='<style>table.t.lg{table-layout:fixed;width:100%}table.t.lg th{font-size:9.6px;letter-spacing:.07em;padding-left:2.2mm;padding-right:1mm}</style>' + table(['Name &amp; job', 'Useful because …', 'Follow-up'], [['', '', ''], ['', '', ''], ['', '', '']], 't mt lg', ['30%', '42%', '28%']).replace('<td></td>', '<td style="height:7.6mm"></td>'))}</div></div>
+<div class="col">{ex(27, 'Networking log. Complete the table below. Then tell the class about your most useful connection.', 'ic', 5, body='<style>table.t.lg{table-layout:fixed;width:100%}table.t.lg th{font-size:9.6px;letter-spacing:.07em;padding-left:2.2mm;padding-right:1mm}</style>' + table(['Name &amp; job', 'Useful because …', 'Follow-up'], [['', '', ''], ['', '', ''], ['', '', '']], 't mt lg', ['30%', '42%', '28%']).replace('<td></td>', '<td style="height:7.6mm"></td>'))}</div></div>
 {box('tip', 'My performance', '<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6mm 6mm;font-size:12.4px">' + ''.join(f'<div class="chk"><span class="cb"></span><span>{p}</span></div>' for p in perf) + '</div>')}'''
     return UN.P(16, 'real-world task', body)
 

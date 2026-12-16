@@ -30,7 +30,7 @@ const BOOK = {
      "vec": "51e78084"
     },
     {
-     "img": "pages/p009.jpg?v=cb4addb3",
+     "img": "pages/p009.jpg?v=7bb60fb5",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,11 +40,11 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "09bbe160",
-     "vec": "964be373"
+     "hd": "9443d434",
+     "vec": "d5ab5d77"
     },
     {
-     "img": "pages/p010.jpg?v=c5a7298c",
+     "img": "pages/p010.jpg?v=251878d4",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,8 +58,8 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "c8c8f518",
-     "vec": "27b60cf5"
+     "hd": "23140fad",
+     "vec": "b52eee25"
     },
     {
      "img": "pages/p011.jpg?v=e081c38e",
@@ -103,7 +103,7 @@ const BOOK = {
      "vec": "8091a854"
     },
     {
-     "img": "pages/p013.jpg?v=fe6614d3",
+     "img": "pages/p013.jpg?v=990326ef",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -129,11 +129,11 @@ const BOOK = {
        "lex": "u1L15"
       }
      ],
-     "hd": "b39bad80",
-     "vec": "3fb527e2"
+     "hd": "8e151080",
+     "vec": "b8ada7a4"
     },
     {
-     "img": "pages/p014.jpg?v=b9af0e5f",
+     "img": "pages/p014.jpg?v=a485c1e8",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,8 +158,8 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "e41ca352",
-     "vec": "07084ab1"
+     "hd": "bec19de2",
+     "vec": "7b152536"
     },
     {
      "img": "pages/p015.jpg?v=36cf2856",
@@ -175,10 +175,10 @@ const BOOK = {
      "vec": "c7edd15e"
     },
     {
-     "img": "pages/p016.jpg?v=eb065712",
+     "img": "pages/p016.jpg?v=c23fbe20",
      "label": "p. 16 · Real-world task",
-     "hd": "8e18174a",
-     "vec": "bf0ca4b5"
+     "hd": "b18741d2",
+     "vec": "e75366b1"
     },
     {
      "img": "pages/p017.jpg?v=e49cad7d",
@@ -334,7 +334,7 @@ const BOOK = {
     },
     "u1a4": {
      "title": "4 · Complete the sentences",
-     "note": "Use expressions from the table.",
+     "note": "Use expressions from the table above.",
      "type": "gap",
      "items": [
       {
@@ -709,7 +709,7 @@ const BOOK = {
     },
     "u1L22": {
      "title": "18 · Leo, Hana and Tom",
-     "note": "Listen again and complete the table.",
+     "note": "Listen again and complete the table below.",
      "type": "gap",
      "audio": "1.4b",
      "items": [
@@ -1167,7 +1167,7 @@ const BOOK = {
      "vec": "e6182d3b"
     },
     {
-     "img": "pages/p020.jpg?v=ee48537b",
+     "img": "pages/p020.jpg?v=c7068d2f",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1176,8 +1176,8 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "b64dee0d",
-     "vec": "38f2f5cf"
+     "hd": "bc0bd2b5",
+     "vec": "9802832e"
     },
     {
      "img": "pages/p021.jpg?v=c378b9ed",
@@ -1292,10 +1292,10 @@ const BOOK = {
      "vec": "9f083dca"
     },
     {
-     "img": "pages/p026.jpg?v=9a056abb",
+     "img": "pages/p026.jpg?v=33f91758",
      "label": "p. 26 · Real-world task",
-     "hd": "c7bdc58d",
-     "vec": "a626b04b"
+     "hd": "830ef677",
+     "vec": "03f5f865"
     },
     {
      "img": "pages/p027.jpg?v=27d930f5",
@@ -1383,7 +1383,7 @@ const BOOK = {
     },
     "u2a3": {
      "title": "3 · Complete the messages",
-     "note": "Use the correct form of expressions from the table.",
+     "note": "Use the correct form of expressions from the table above.",
      "type": "gap",
      "items": [
       {
@@ -2015,7 +2015,7 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg?v=53125425",
+     "img": "pages/p028.jpg?v=70c08d45",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
@@ -2024,11 +2024,11 @@ const BOOK = {
        "ex": "u3a1b"
       }
      ],
-     "hd": "e035ee43",
-     "vec": "b6d032a5"
+     "hd": "60fc6273",
+     "vec": "27121355"
     },
     {
-     "img": "pages/p029.jpg?v=e28ea518",
+     "img": "pages/p029.jpg?v=9a9d20f0",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -2038,11 +2038,11 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "9d1e02b0",
-     "vec": "bfb7b3a1"
+     "hd": "580583f4",
+     "vec": "c9e2bdb9"
     },
     {
-     "img": "pages/p030.jpg?v=08d15fb5",
+     "img": "pages/p030.jpg?v=d0ebfe47",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -2056,8 +2056,8 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "d1764c72",
-     "vec": "8292093c"
+     "hd": "1dd3b8bf",
+     "vec": "243c4d05"
     },
     {
      "img": "pages/p031.jpg?v=a04c48e3",
@@ -2096,7 +2096,7 @@ const BOOK = {
      "vec": "f9710e03"
     },
     {
-     "img": "pages/p033.jpg?v=4b1e62df",
+     "img": "pages/p033.jpg?v=c8c455ad",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -2117,8 +2117,8 @@ const BOOK = {
        "lex": "u3L15"
       }
      ],
-     "hd": "c70d5e62",
-     "vec": "b39cf60f"
+     "hd": "89001242",
+     "vec": "967716ba"
     },
     {
      "img": "pages/p034.jpg?v=c0418a59",
@@ -2154,7 +2154,7 @@ const BOOK = {
      "vec": "c905b010"
     },
     {
-     "img": "pages/p035.jpg?v=9ad20d9b",
+     "img": "pages/p035.jpg?v=fd531834",
      "label": "p. 35 · Writing",
      "hotspots": [
       {
@@ -2163,8 +2163,8 @@ const BOOK = {
        "ex": "u3a16"
       }
      ],
-     "hd": "647e144d",
-     "vec": "4eedbabb"
+     "hd": "d4c1d8fc",
+     "vec": "e8370eff"
     },
     {
      "img": "pages/p036.jpg?v=e0940f4f",
@@ -2192,7 +2192,7 @@ const BOOK = {
      "vec": "6cfa70d1"
     },
     {
-     "img": "pages/p039.jpg?v=4bec4847",
+     "img": "pages/p039.jpg?v=7f1783a8",
      "label": "p. 39 · Review 1 · Skills",
      "hotspots": [
       {
@@ -2216,8 +2216,8 @@ const BOOK = {
        "ex": "r1a5"
       }
      ],
-     "hd": "39edb0de",
-     "vec": "1161eb4b"
+     "hd": "dcdfd711",
+     "vec": "23445b77"
     },
     {
      "img": "pages/p040.jpg?v=1b8a6c48",
@@ -2758,7 +2758,7 @@ const BOOK = {
     },
     "u3L2a": {
      "title": "2a · Who does what?",
-     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table. Row A is an example.",
+     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table below. Row A is an example.",
      "type": "gap",
      "audio": "3.1",
      "items": [
@@ -3202,7 +3202,7 @@ const BOOK = {
      "vec": "8a8fb164"
     },
     {
-     "img": "pages/p043.jpg?v=b9323e3d",
+     "img": "pages/p043.jpg?v=40d3a70a",
      "label": "p. 43 · Opener",
      "hotspots": [
       {
@@ -3212,11 +3212,11 @@ const BOOK = {
        "lex": "u4L2a"
       }
      ],
-     "hd": "11222c02",
-     "vec": "dad000af"
+     "hd": "a15a3f10",
+     "vec": "019f1341"
     },
     {
-     "img": "pages/p044.jpg?v=5bc4c526",
+     "img": "pages/p044.jpg?v=5a3ef87d",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3230,8 +3230,8 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "b0fbedfc",
-     "vec": "e40271e0"
+     "hd": "f1bb058a",
+     "vec": "457d07e9"
     },
     {
      "img": "pages/p045.jpg?v=c0e208f0",
@@ -3275,7 +3275,7 @@ const BOOK = {
      "vec": "17d19b13"
     },
     {
-     "img": "pages/p047.jpg?v=30fdf476",
+     "img": "pages/p047.jpg?v=c3b273da",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3301,14 +3301,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 64.7,
-       "audio": "4.3"
+       "audio": "4.3b"
       }
      ],
-     "hd": "aa152bac",
-     "vec": "13c16717"
+     "hd": "8fbdc58c",
+     "vec": "782e1fbd"
     },
     {
-     "img": "pages/p048.jpg?v=6d4f62e3",
+     "img": "pages/p048.jpg?v=a54be6d4",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3324,7 +3324,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 67.7,
-       "audio": "4.4"
+       "audio": "4.4b"
       },
       {
        "x": 3.6,
@@ -3337,8 +3337,8 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "60ec5be2",
-     "vec": "2ec985d0"
+     "hd": "b83618d2",
+     "vec": "e4f22258"
     },
     {
      "img": "pages/p049.jpg?v=adfd3208",
@@ -3354,10 +3354,10 @@ const BOOK = {
      "vec": "771437b1"
     },
     {
-     "img": "pages/p050.jpg?v=c6da34ac",
+     "img": "pages/p050.jpg?v=34321882",
      "label": "p. 50 · Real-world task",
-     "hd": "86ef3b9b",
-     "vec": "24174514"
+     "hd": "df408b4d",
+     "vec": "d7986ccf"
     },
     {
      "img": "pages/p051.jpg?v=b397fa52",
@@ -3393,7 +3393,19 @@ const BOOK = {
      "script": "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
     },
     {
+     "id": "4.3b",
+     "title": "Stress for contrast",
+     "src": "",
+     "script": "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
+    },
+    {
      "id": "4.4",
+     "title": "Connected · Ep. 4: Any other business?",
+     "src": "",
+     "script": "MARINA: Good morning, everyone. Let's get started – we've got a lot to cover. Rafael is taking the minutes, and Hana is joining us from Seoul. Can you hear us, Hana?\nHANA: Loud and clear. Good evening from Seoul!\nMARINA: Great. First point: the launch. Leo, what do you think?\nLEO: Well, I think we should launch in all of Korea in September. The market is ready, and –\nRAFAEL: Sorry to interrupt, but that's a lot of money. The budget isn't enough for the whole country.\nLEO: I see what you mean, but if we wait, our competitors might get there first.\nMARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in November? Then we can see how it goes.\nLEO: OK … Seoul in November. That could work.\nMARINA: Good. Second point: influencers. Rafael?\nRAFAEL: Leo wants three influencers. In my opinion, we should start with one. We don't know yet if it works in Korea.\nLEO: Could I just add something? One influencer for one month is fine – as a test.\nMARINA: Perfect. One influencer, one month, then we decide. Hana, the recruitment update?\nHANA: Yes. I've started the search for the marketing assistant. Good candidates take time in Seoul, so I'd like to do the interviews in October. Leo, could you join them?\nLEO: Absolutely.\nMARINA: Great. So, to sum up: we launch in Seoul in November, we test one influencer, and Hana does the interviews in October. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\nLEO: Er, yes, actually. There's a big food trade fair in Busan in October. I think I should go. We could meet distributors and –\nMARINA: Busan? … Write me a one-page proposal. If the numbers work, you can go.\nLEO: Thank you!\nMARINA: Right, that's it. Thanks, everyone – and we finished on time!"
+    },
+    {
+     "id": "4.4b",
      "title": "Connected · Ep. 4: Any other business?",
      "src": "",
      "script": "MARINA: Good morning, everyone. Let's get started – we've got a lot to cover. Rafael is taking the minutes, and Hana is joining us from Seoul. Can you hear us, Hana?\nHANA: Loud and clear. Good evening from Seoul!\nMARINA: Great. First point: the launch. Leo, what do you think?\nLEO: Well, I think we should launch in all of Korea in September. The market is ready, and –\nRAFAEL: Sorry to interrupt, but that's a lot of money. The budget isn't enough for the whole country.\nLEO: I see what you mean, but if we wait, our competitors might get there first.\nMARINA: Hmm. I don't think we should rush. How about launching in Seoul first, in November? Then we can see how it goes.\nLEO: OK … Seoul in November. That could work.\nMARINA: Good. Second point: influencers. Rafael?\nRAFAEL: Leo wants three influencers. In my opinion, we should start with one. We don't know yet if it works in Korea.\nLEO: Could I just add something? One influencer for one month is fine – as a test.\nMARINA: Perfect. One influencer, one month, then we decide. Hana, the recruitment update?\nHANA: Yes. I've started the search for the marketing assistant. Good candidates take time in Seoul, so I'd like to do the interviews in October. Leo, could you join them?\nLEO: Absolutely.\nMARINA: Great. So, to sum up: we launch in Seoul in November, we test one influencer, and Hana does the interviews in October. Action points: Leo, the influencer proposal by Friday. Rafael, a new budget by Wednesday. Hana, the interviews. Is there any other business?\nLEO: Er, yes, actually. There's a big food trade fair in Busan in October. I think I should go. We could meet distributors and –\nMARINA: Busan? … Write me a one-page proposal. If the numbers work, you can go.\nLEO: Thank you!\nMARINA: Right, that's it. Thanks, everyone – and we finished on time!"
@@ -4020,7 +4032,7 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "4.4"
+     "audio": "4.4b"
     },
     "u4a22": {
      "title": "19 · What they say",

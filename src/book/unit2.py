@@ -153,7 +153,7 @@ def p20():
             ('get back to someone', 'Can I get back to you on that tomorrow?'), ('keep someone in the loop', 'Please keep me in the loop about the launch.'), ('touch base', "Let's touch base again next Friday."),
             ('schedule a call', 'Could we schedule a call for Monday?'), ('flag an issue', "I'd like to flag an issue with the delivery date."), ('chase someone up (informal)', 'I need to chase up the designer – no logo yet!')]
     tr = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in rows)
-    left = [ex(3, 'Complete the messages with the correct form of expressions from the table.', 'i', 5, hs='u2a3', body=ol([
+    left = [ex(3, 'Complete the messages with the correct form of expressions from the table above.', 'i', 5, hs='u2a3', body=ol([
                 f"Hi Ana, {gb(chr(73) + chr(39) + 've', 22)} the new price list. Let me know if anything is missing.", f"Sorry for the delay – {gb(chr(73) + chr(39) + 'll', 24)} to you by Thursday.",
                 f"Could you {bl(20)} me in the loop? I'd like to know how the launch is going.", f"Emma hasn't sent the quote yet. {gb(chr(73) + chr(39) + 'll', 20)} her {bl(11)} this afternoon.",
                 f"The meeting is on Monday. {gb(chr(73) + chr(39) + 'll', 38)} on Sunday evening so nobody forgets."])),
@@ -290,7 +290,7 @@ def p26():
     inbox = ''.join(f'<div style="display:flex;gap:2.6mm;border:1.2px solid #dde3ea;border-radius:2mm;padding:2mm 2.6mm;margin-bottom:2.4mm;font-size:11.6px;line-height:1.45">{icon(k)}'
                     f'<div><div style="font:700 11.6px Montserrat">{h}</div>{t}</div></div>' for k, h, t in msgs)
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prioritise', '5 min'), ('Choose the channel', '3 min'), ('Respond', '15 min'), ('Compare', '5 min')]))
-    right = [ex(24, 'Prioritise the messages. Complete the table.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[EXL, '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(1, 5)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>' + EXL + '</td>', '<tr class="exr"><td>' + EXL + '</td>', 1)),
+    right = [ex(24, 'Prioritise the messages. Complete the table below.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[EXL, '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(1, 5)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>' + EXL + '</td>', '<tr class="exr"><td>' + EXL + '</td>', 1)),
              ex(25, 'Write replies to messages 1 and 5. Use polite requests and indirect questions.', 'i', 10),
              ex(26, 'Role-play. Student A: call Kraft Packaging about message 3. Nobody answers, so leave a voicemail: say who you are, what you need (the boxes before the 20th) and how to reach you. Student B: you work for Kraft Packaging. Listen, then call back.', 'p', 5),
              ex(27, 'Compare your decisions with another pair. Did you choose the same channels? Why / why not?', 'g', 5)]
