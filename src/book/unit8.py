@@ -1,4 +1,5 @@
 from ukit import *
+from tfkit import lrows
 
 UN = Unit(8, 'Products & Services', 86)
 
@@ -107,7 +108,7 @@ def p92():
 def p93():
     left = [ex(16, 'Look at the photo. Who do you think the older man is? How does Ji-woo feel?', 'p', 3),
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='8.4', hs='u8a20', body=ticks(['Mr Park tries the yuzu bar.', 'He thinks it is too sweet.', 'Leo makes a mistake in English.', 'Mr Park puts the bars in 200 stores.', 'The test lasts three months.', 'Mr Park wants a box of the black rice bars.'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='8.4', hs='u8a21', body=ol(['Mr Park has thirty minutes.', 'Ji-woo starts the presentation.', 'Hanbit already sells the bars in twenty stores.', 'Yuna is not at the meeting.', 'Mr Park likes people who admit mistakes.']))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='8.4', hs='u8a21', body=lrows(['Mr Park has thirty minutes.', 'Ji-woo starts the presentation.', 'Hanbit already sells the bars in twenty stores.', 'Yuna is not at the meeting.', 'Mr Park likes people who admit mistakes.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 163.', 'i', 4, hs='u8a22', body=ol([f"It's {B()} than I expected.", f'What this {B()} for your customers is a healthy snack.', f'Our bar is {B()} cheaper than the imported brands.',
                 f"… but it's just as {B()}.", f"It's the {B()} one made for this market.", f'Leave me a {B()}.'])),
              ex(20, "Discuss. Why does Mr Park say yes? What was wrong with Leo's English – and why did it help?", 'g', 5)]

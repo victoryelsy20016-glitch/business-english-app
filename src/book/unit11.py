@@ -1,4 +1,5 @@
 from ukit import *
+from tfkit import lrows
 
 UN = Unit(11, 'Presentations', 120)
 
@@ -110,7 +111,7 @@ def p126():
 def p127():
     left = [ex(16, 'Look at the photo. What do you think Leo will ask the board for? How do you think he feels?', 'p', 3),
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='11.4', hs='u11a20', body=ticks(['Leo says he will talk about three things.', 'Sales peaked in December.', 'Shipping costs have fallen slightly.', 'Leo expects sales to fall in the summer.', 'Leo proposes an Asia office in Seoul.', 'Marina wants to talk to Rafael after the call.'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='11.4', hs='u11a21', body=ol(['Costs have risen faster than sales.', "Rafael's question is about the summer.", 'The summer forecast is 90,000 bars a month.', 'Leo presents in the morning, Seoul time.', 'No Japanese distributors have contacted Verdeo.']))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='11.4', hs='u11a21', body=lrows(['Costs have risen faster than sales.', "Rafael's question is about the summer.", 'The summer forecast is 90,000 bars a month.', 'Leo presents in the morning, Seoul time.', 'No Japanese distributors have contacted Verdeo.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 166.', 'i', 4, hs='u11a22', body=ol([f'Can everyone see the first {B()}?', f"I'd like to tell you {B()} things today.", f'Then, after the influencer campaign, they rose {B()}.',
                 f"I'm {B()} to that.", f"That's a good {B()}.", f'Which {B()} me to my third point.'])),
              ex(20, 'Discuss. Why was the presentation successful? Why do you think Marina wants to talk to Leo alone?', 'g', 5)]

@@ -1,4 +1,5 @@
 from ukit import *
+from tfkit import lrows
 
 UN = Unit(7, 'Customer Service', 76)
 
@@ -111,7 +112,7 @@ def p82():
 def p83():
     left = [ex(16, 'Look at the photo. How does Leo feel? What do you think went wrong – and who is responsible?', 'p', 3),
             ex(17, 'Listen to the episode. What went wrong? Tick (✓) the true sentences.', 'i', 4, audio='7.4', hs='u7a20', body=ticks(['The team was loading two containers.', 'The system crashed.', 'A truck had an accident.', 'The labels were swapped.', 'The Korean bars went to Lisbon.', 'Verdeo pays for the air freight.'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='7.4', hs='u7a21', body=ol(['The containers were in Santos.', 'Nordhaven was moving four containers that day.', 'The Korean bars will arrive on Wednesday.', 'Yuna is angry with Leo at the end.', "Leo offers the Brazilian bars to Yuna's office."]))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='7.4', hs='u7a21', body=lrows(['The containers were in Santos.', 'Nordhaven was moving four containers that day.', 'The Korean bars will arrive on Wednesday.', 'Yuna is angry with Leo at the end.', "Leo offers the Brazilian bars to Yuna's office."]))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 162.', 'i', 4, hs='u7a22', body=ol([f'While they were {B()}, the computer system crashed.', f'Nobody {B()}.', f'The mistake {B()} in our system.',
                 f'First, thank you for being so {B()}.', f"We've found {B('s')} what went wrong.", f"It's our job to {B('s')} it."])),
              ex(20, 'Discuss. Which LAST steps does Leo use with Yuna? Would you buy from Verdeo again?', 'g', 5)]

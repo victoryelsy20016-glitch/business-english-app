@@ -30,7 +30,7 @@ const BOOK = {
      "vec": "51e78084"
     },
     {
-     "img": "pages/p009.jpg?v=7f08e98b",
+     "img": "pages/p009.jpg?v=cb4addb3",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,8 +40,8 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "2b1b84d3",
-     "vec": "438c4254"
+     "hd": "09bbe160",
+     "vec": "964be373"
     },
     {
      "img": "pages/p010.jpg?v=c5a7298c",
@@ -181,7 +181,7 @@ const BOOK = {
      "vec": "bf0ca4b5"
     },
     {
-     "img": "pages/p017.jpg?v=3a55e747",
+     "img": "pages/p017.jpg?v=e49cad7d",
      "label": "p. 17 · In a nutshell",
      "hotspots": [
       {
@@ -190,8 +190,8 @@ const BOOK = {
        "ex": "u1can"
       }
      ],
-     "hd": "d0137fd0",
-     "vec": "460ac4ed"
+     "hd": "3e2d2f2d",
+     "vec": "ad5e7036"
     }
    ],
    "tracks": [
@@ -1292,13 +1292,13 @@ const BOOK = {
      "vec": "9f083dca"
     },
     {
-     "img": "pages/p026.jpg?v=e14fabc7",
+     "img": "pages/p026.jpg?v=e0537a38",
      "label": "p. 26 · Real-world task",
-     "hd": "63f10a56",
-     "vec": "f8c11fa2"
+     "hd": "9565ebc5",
+     "vec": "d98eb37e"
     },
     {
-     "img": "pages/p027.jpg?v=d8fa4e93",
+     "img": "pages/p027.jpg?v=bc5a7f27",
      "label": "p. 27 · In a nutshell",
      "hotspots": [
       {
@@ -1307,8 +1307,8 @@ const BOOK = {
        "ex": "u2can"
       }
      ],
-     "hd": "008a2493",
-     "vec": "e095b31a"
+     "hd": "de51aa48",
+     "vec": "6a1d7ae6"
     }
    ],
    "tracks": [
@@ -2173,7 +2173,7 @@ const BOOK = {
      "vec": "5f7cbbb1"
     },
     {
-     "img": "pages/p037.jpg?v=7b0f1d34",
+     "img": "pages/p037.jpg?v=027b2403",
      "label": "p. 37 · In a nutshell",
      "hotspots": [
       {
@@ -2182,8 +2182,8 @@ const BOOK = {
        "ex": "u3can"
       }
      ],
-     "hd": "3b0f288b",
-     "vec": "8de286a6"
+     "hd": "8aedd9c6",
+     "vec": "8697e17f"
     },
     {
      "img": "pages/p038.jpg?v=a9d74fa9",
@@ -3315,7 +3315,7 @@ const BOOK = {
      "vec": "0e19294d"
     },
     {
-     "img": "pages/p048.jpg?v=3543d38a",
+     "img": "pages/p048.jpg?v=3843b0d4",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3344,8 +3344,8 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "d65fbdb3",
-     "vec": "8abc9d04"
+     "hd": "120f62be",
+     "vec": "81ec6419"
     },
     {
      "img": "pages/p049.jpg?v=c51b6a58",
@@ -3367,7 +3367,7 @@ const BOOK = {
      "vec": "8e0b3ef9"
     },
     {
-     "img": "pages/p051.jpg?v=0d23570d",
+     "img": "pages/p051.jpg?v=edc5d703",
      "label": "p. 51 · In a nutshell",
      "hotspots": [
       {
@@ -3376,8 +3376,8 @@ const BOOK = {
        "ex": "u4can"
       }
      ],
-     "hd": "38bbddec",
-     "vec": "59595b39"
+     "hd": "c2b231eb",
+     "vec": "a0f69822"
     }
    ],
    "tracks": [
@@ -4236,7 +4236,7 @@ const BOOK = {
      "vec": "03db6eb7"
     },
     {
-     "img": "pages/p056.jpg?v=f637942c",
+     "img": "pages/p056.jpg?v=5ac3b614",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4251,12 +4251,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 71.2,
+       "y": 75.2,
        "ex": "u5a11"
       }
      ],
-     "hd": "2b91a63e",
-     "vec": "41316e34"
+     "hd": "a15f9e8d",
+     "vec": "fccf1c3d"
     },
     {
      "img": "pages/p057.jpg?v=d378b56d",
@@ -4349,7 +4349,7 @@ const BOOK = {
      "vec": "68419663"
     },
     {
-     "img": "pages/p061.jpg?v=53fec4d5",
+     "img": "pages/p061.jpg?v=d3b88462",
      "label": "p. 61 · In a nutshell",
      "hotspots": [
       {
@@ -4358,8 +4358,8 @@ const BOOK = {
        "ex": "u5can"
       }
      ],
-     "hd": "8df563cf",
-     "vec": "af8eb954"
+     "hd": "e7e88961",
+     "vec": "3227040c"
     }
    ],
    "tracks": [
@@ -5418,7 +5418,7 @@ const BOOK = {
      "vec": "c5564ccb"
     },
     {
-     "img": "pages/p068.jpg?v=3742d965",
+     "img": "pages/p068.jpg?v=2870a94a",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5447,8 +5447,8 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "47b11c0f",
-     "vec": "34344c41"
+     "hd": "404a0915",
+     "vec": "3c7f1d61"
     },
     {
      "img": "pages/p069.jpg?v=c5cfb469",
@@ -5470,7 +5470,7 @@ const BOOK = {
      "vec": "9b940680"
     },
     {
-     "img": "pages/p071.jpg?v=d510fa88",
+     "img": "pages/p071.jpg?v=7f38e72c",
      "label": "p. 71 · In a nutshell",
      "hotspots": [
       {
@@ -5479,8 +5479,8 @@ const BOOK = {
        "ex": "u6can"
       }
      ],
-     "hd": "ece4fe3c",
-     "vec": "36e567c7"
+     "hd": "29d82609",
+     "vec": "9eb6aa4a"
     },
     {
      "img": "pages/p072.jpg?v=8a69af69",
@@ -6583,7 +6583,7 @@ const BOOK = {
      "vec": "433d1cb4"
     },
     {
-     "img": "pages/p082.jpg?v=e1b87efc",
+     "img": "pages/p082.jpg?v=9ad03c2b",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -6612,8 +6612,8 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "794c66f1",
-     "vec": "42be1aec"
+     "hd": "dec2182a",
+     "vec": "16789e9b"
     },
     {
      "img": "pages/p083.jpg?v=a0a052b6",
@@ -6635,7 +6635,7 @@ const BOOK = {
      "vec": "3fbf3448"
     },
     {
-     "img": "pages/p085.jpg?v=1db4afc1",
+     "img": "pages/p085.jpg?v=02f0a25d",
      "label": "p. 85 · In a nutshell",
      "hotspots": [
       {
@@ -6644,8 +6644,8 @@ const BOOK = {
        "ex": "u7can"
       }
      ],
-     "hd": "60c92229",
-     "vec": "15b081e8"
+     "hd": "a0660d21",
+     "vec": "7a12ce95"
     }
    ],
    "tracks": [
@@ -7538,7 +7538,7 @@ const BOOK = {
      "vec": "fe2d9d3d"
     },
     {
-     "img": "pages/p092.jpg?v=0434a24e",
+     "img": "pages/p092.jpg?v=ce65f614",
      "label": "p. 92 · Connected · Ep. 8",
      "hotspots": [
       {
@@ -7567,8 +7567,8 @@ const BOOK = {
        "ex": "u8a22"
       }
      ],
-     "hd": "fc77dfe9",
-     "vec": "1b5b0e8b"
+     "hd": "442d7152",
+     "vec": "7aeab134"
     },
     {
      "img": "pages/p093.jpg?v=28b35822",
@@ -7590,7 +7590,7 @@ const BOOK = {
      "vec": "aeb31b41"
     },
     {
-     "img": "pages/p095.jpg?v=c144724b",
+     "img": "pages/p095.jpg?v=5fb42ba0",
      "label": "p. 95 · In a nutshell",
      "hotspots": [
       {
@@ -7599,8 +7599,8 @@ const BOOK = {
        "ex": "u8can"
       }
      ],
-     "hd": "1427c9af",
-     "vec": "2901bbb1"
+     "hd": "4a98ca18",
+     "vec": "d6a5a35b"
     }
    ],
    "tracks": [
@@ -8450,7 +8450,7 @@ const BOOK = {
      "vec": "29ed2797"
     },
     {
-     "img": "pages/p102.jpg?v=aebec0df",
+     "img": "pages/p102.jpg?v=62fd8ec2",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8479,8 +8479,8 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "4a8a5dd3",
-     "vec": "b20fdbb9"
+     "hd": "439c6c41",
+     "vec": "17dff6fd"
     },
     {
      "img": "pages/p103.jpg?v=e221a8a4",
@@ -8502,7 +8502,7 @@ const BOOK = {
      "vec": "55664db8"
     },
     {
-     "img": "pages/p105.jpg?v=f60d1861",
+     "img": "pages/p105.jpg?v=4f7dbb5b",
      "label": "p. 105 · In a nutshell",
      "hotspots": [
       {
@@ -8511,8 +8511,8 @@ const BOOK = {
        "ex": "u9can"
       }
      ],
-     "hd": "a75f1b6f",
-     "vec": "acdb25f1"
+     "hd": "40a7fb5b",
+     "vec": "a957befb"
     },
     {
      "img": "pages/p106.jpg?v=63feb422",
@@ -9560,7 +9560,7 @@ const BOOK = {
      "vec": "ddb0644d"
     },
     {
-     "img": "pages/p116.jpg?v=eebe0269",
+     "img": "pages/p116.jpg?v=8b988d7f",
      "label": "p. 116 · Connected · Ep. 10",
      "hotspots": [
       {
@@ -9589,8 +9589,8 @@ const BOOK = {
        "ex": "u10a22"
       }
      ],
-     "hd": "10f2fe72",
-     "vec": "826c2a72"
+     "hd": "94b210c9",
+     "vec": "fb8b17b2"
     },
     {
      "img": "pages/p117.jpg?v=66cafa5d",
@@ -9612,7 +9612,7 @@ const BOOK = {
      "vec": "7f19c2e8"
     },
     {
-     "img": "pages/p119.jpg?v=3f202024",
+     "img": "pages/p119.jpg?v=45d180ff",
      "label": "p. 119 · In a nutshell",
      "hotspots": [
       {
@@ -9621,8 +9621,8 @@ const BOOK = {
        "ex": "u10can"
       }
      ],
-     "hd": "87f69506",
-     "vec": "4c180f72"
+     "hd": "661030f5",
+     "vec": "489bee59"
     }
    ],
    "tracks": [
@@ -10497,7 +10497,7 @@ const BOOK = {
      "vec": "0ea94202"
     },
     {
-     "img": "pages/p126.jpg?v=f7d759bb",
+     "img": "pages/p126.jpg?v=7373eb8b",
      "label": "p. 126 · Connected · Ep. 11",
      "hotspots": [
       {
@@ -10526,8 +10526,8 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "7f06e6b1",
-     "vec": "af0b8a0d"
+     "hd": "0e3441ec",
+     "vec": "623f85fd"
     },
     {
      "img": "pages/p127.jpg?v=3f1ec039",
@@ -10549,7 +10549,7 @@ const BOOK = {
      "vec": "821b5839"
     },
     {
-     "img": "pages/p129.jpg?v=33160fe2",
+     "img": "pages/p129.jpg?v=6f51c7a8",
      "label": "p. 129 · In a nutshell",
      "hotspots": [
       {
@@ -10558,8 +10558,8 @@ const BOOK = {
        "ex": "u11can"
       }
      ],
-     "hd": "5109bcdd",
-     "vec": "2a922b40"
+     "hd": "7440491c",
+     "vec": "963ab4f3"
     }
    ],
    "tracks": [
@@ -11399,7 +11399,7 @@ const BOOK = {
      "vec": "a527f43a"
     },
     {
-     "img": "pages/p136.jpg?v=3bca44ee",
+     "img": "pages/p136.jpg?v=9cfca7d7",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
@@ -11428,8 +11428,8 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "11ee948b",
-     "vec": "226499cf"
+     "hd": "7aeadbe6",
+     "vec": "8a525c6f"
     },
     {
      "img": "pages/p137.jpg?v=47049f4d",
@@ -11451,7 +11451,7 @@ const BOOK = {
      "vec": "d881e4df"
     },
     {
-     "img": "pages/p139.jpg?v=bfa0f1f8",
+     "img": "pages/p139.jpg?v=591c0276",
      "label": "p. 139 · In a nutshell",
      "hotspots": [
       {
@@ -11460,8 +11460,8 @@ const BOOK = {
        "ex": "u12can"
       }
      ],
-     "hd": "235a0ece",
-     "vec": "19f79d52"
+     "hd": "8f14ec1e",
+     "vec": "1c690ba3"
     },
     {
      "img": "pages/p140.jpg?v=20d61f05",
