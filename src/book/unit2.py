@@ -5,6 +5,7 @@ from ukit import *
 UN = Unit(2, 'Workplace Communication', 18)
 SH = 'box-shadow:0 2mm 6mm rgba(0,0,0,.28)'
 import re
+EXL = '<span class="exl">EX</span>'
 LOCAL_CSS = """<style>
 .ex.au{margin-left:0}
 .ex .q .ach{display:inline-flex;align-items:center;gap:.8mm;vertical-align:.2mm;margin-right:1.8mm;padding:.1mm 1.6mm .1mm 1mm;border-radius:1.2mm;background:#fdf1dc;color:#c0812a;font:800 9.4px/1.5 Montserrat}
@@ -30,7 +31,8 @@ li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .hg{display:flex;gap:1.6mm;margin-top:.8mm}.hg>span:first-child{flex:0 0 3mm}
 .errs .x::before{content:"✗ ";display:inline-block;text-decoration:none}
 .errs .ok::before{content:"✓ ";display:inline-block}
-.model small{font:700 9.4px Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal;margin-right:1.8mm}
+.exl{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal}
+.model small{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal;margin-right:1.8mm}
 .cols.bal .col{display:flex;flex-direction:column}.cols.bal .col>.box:last-child{margin-top:auto}
 .wgrp{display:flex;border:1px solid #cfd6e0;border-radius:1mm;margin-top:1.4mm;overflow:hidden}
 .wgrp .gl{flex:0 0 22mm;background:#f4f6f9;border-right:1px solid #cfd6e0;padding:1.4mm 2mm;font:700 11px/1.35 Montserrat}
@@ -180,7 +182,7 @@ def p21():
                  '<span class="x">Do you know when does it start?</span><span class="ok">… when it starts?</span><span class="x">Would you mind to send it?</span><span class="ok">… mind sending it?</span>'
                  '<span class="x">Do you know is she free?</span><span class="ok">… if she is free?</span></div>'),
              '<div style="height:2mm"></div>',
-             ex(8, "Write three polite questions about your partner's workplace or university. Ask and answer.", 'p', 4, body='<div class="model"><small>Example</small>Could you tell me how many people work in your team?</div><div class="lines"><div></div><div></div><div></div></div>')]
+             ex(8, "Write three polite questions about your partner's workplace or university. Ask and answer.", 'p', 4, body='<div class="model"><small>EX</small>Could you tell me how many people work in your team?</div><div class="lines"><div></div><div></div><div></div></div>')]
     return '<style>table.t.vt td{padding:1.2mm 2mm}</style>' + UN.two(21, 'asking for information', 'Language focus · Grammar', 'Asking politely', left, right)
 
 def p22():
@@ -284,7 +286,7 @@ def p26():
     inbox = ''.join(f'<div style="display:flex;gap:2.6mm;border:1.2px solid #dde3ea;border-radius:2mm;padding:2mm 2.6mm;margin-bottom:2.4mm;font-size:11.6px;line-height:1.45">{icon(k)}'
                     f'<div><div style="font:700 11.6px Montserrat">{h}</div>{t}</div></div>' for k, h, t in msgs)
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prioritise', '5 min'), ('Choose the channel', '3 min'), ('Respond', '15 min'), ('Compare', '5 min')]))
-    right = [ex(24, 'Prioritise the messages. Complete the table. Row&nbsp;1 is an example.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [['1', '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(2, 6)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>1</td>', '<tr class="exr"><td>1</td>', 1)),
+    right = [ex(24, 'Prioritise the messages. Complete the table.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[EXL, '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(1, 5)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>' + EXL + '</td>', '<tr class="exr"><td>' + EXL + '</td>', 1)),
              ex(25, 'Write replies to messages 1 and 5. Use polite requests and indirect questions.', 'i', 10),
              ex(26, 'Role-play. Student A: call Kraft Packaging about message 3. Nobody answers, so leave a voicemail: say who you are, what you need (the boxes before the 20th) and how to reach you. Student B: you work for Kraft Packaging. Listen, then call back.', 'p', 5),
              ex(27, 'Compare your decisions with another pair. Did you choose the same channels? Why / why not?', 'g', 5)]

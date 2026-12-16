@@ -21,7 +21,7 @@ LOCAL_CSS = """<style>
 .tf i{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;background:#fff;border-radius:.6mm}
 .errs .x::before{content:"✗ ";display:inline-block;text-decoration:none}
 .errs .ok::before{content:"✓ ";display:inline-block}
-.model small{font:700 9.4px Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal;margin-right:1.8mm}
+.model small{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal;margin-right:1.8mm}
 .ckey{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm 2mm;margin-top:2.6mm;font-size:11.4px}
 .ckey div{display:grid;grid-template-columns:7mm 4mm auto;column-gap:1.8mm;align-items:center;justify-content:start}.ckey .rk{margin:0}.ckey .sw{display:inline-block;width:4mm;height:4mm;border-radius:.8mm;border:1px solid rgba(0,0,0,.08)}
 .pg{display:flex;gap:2mm;margin-bottom:1.6mm}.pg b{flex:0 0 17mm}
@@ -29,7 +29,7 @@ LOCAL_CSS = """<style>
 .ord{display:grid;gap:2mm 5mm;margin-top:2.4mm;font-size:12.6px}.ord>div{display:flex;gap:2mm;align-items:center;min-height:9mm}
 table.t.wr.free td:first-child,table.t.wr.free tr:nth-child(even) td:first-child{background:#fff;font-weight:400}
 table.t.wr td.exc{background:#e4f3ef!important;font-weight:600}
-.exl{font:700 9.4px Montserrat;color:#7b8796}
+.exl{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal}
 </style>"""
 
 def fx(h):
@@ -56,8 +56,9 @@ TF = '<span class="tf"><i></i>T <i></i>F</span>'
 def lrows(items, box, cls='u u3'):
     return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(
         f'<div class="arow {cls}"><span class="tx" style="display:flex;gap:.8mm"><span style="flex:0 0 5.6mm;text-align:left">{i + 1}.</span><span>{t}</span></span>{box}</div>' for i, t in enumerate(items)) + '</div>'
-EX = '<span class="exl">Ex.</span>'
-def model(t): return f'<div class="model"><small>Example</small>{t}</div>'
+EX = '<span class="exl">EX</span>'
+EXL = EX
+def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
     return lambda: LOCAL_CSS + fx(fn())
 
@@ -89,8 +90,8 @@ def p29():
 {ph('C', 15.4, 100, 85.6, 67.4, 'u3-helena', 'Helena Duarte', 'Human Resources')}
 {ph('D', 108, 114.4, 85.4, 53, 'u3-diego', 'Diego Alves', 'Logistics')}
 <div class="lower">
-{lex(ex(2, 'Four Verdeo employees talk about their jobs. Listen and complete the table. Row&nbsp;A is an example.', 'i', 6, sub='a', audio='3.1', body=table(['', 'Usual responsibilities', 'Current project'], [
-    ['A Ana', 'checks the production lines', 'testing a new line for protein bars'], ['B Rafael', '', ''], ['C Helena', '', ''], ['D Diego', '', '']], 't mt wr', ['16%', '42%', '42%']).replace('<tr><td>A Ana', '<tr class="exr"><td>A Ana', 1)), 'u3L2a')}
+{lex(ex(2, 'Four Verdeo employees talk about their jobs. Listen and complete the table.', 'i', 6, sub='a', audio='3.1', body=table(['', 'Usual responsibilities', 'Current project'], [
+    [EXL + '&nbsp; A Ana', 'checks the production lines', 'testing a new line for protein bars'], ['B Rafael', '', ''], ['C Helena', '', ''], ['D Diego', '', '']], 't mt wr', ['16%', '42%', '42%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)), 'u3L2a')}
 {ex(2, 'Which job would you like to do? Which wouldn\'t you like to do? And why?', 'p', 3, sub='b')}
 </div>'''
     return UN.P(29, '', body, dark=True)
@@ -139,9 +140,9 @@ def p31():
                 ['I <b>manage</b> a team of twelve.', "We<b>'re testing</b> a new line for protein bars."], ['I <b>prepare</b> invoices.', "This month I<b>'m helping</b> with the budget."],
                 ['I usually <b>interview</b> candidates.', "Right now we<b>'re hiring</b> twenty people."], ['I <b>deal with</b> the shipping companies.', "Currently, I<b>'m planning</b> our first exports."]], 't mt vt', ['46%', '54%'])
                 + ol(['Which column describes routines and permanent situations?', 'Which column describes temporary situations and current projects?', 'Find the time expressions. Which tense do they go with?'], 'li tight')),
-            ex(7, 'Choose the correct form.', 'i', 5, hs='u3a7', body=ol(['Diego <b>organises / is organising</b> deliveries to supermarkets every day.', 'This week he <b>meets / is meeting</b> Tom Clarke from Nordhaven Shipping.',
+            ex(7, 'Choose the correct form.', 'i', 5, hs='u3a7', body=abc(['Diego <b><u>organises</u> / is organising</b> deliveries to supermarkets every day.', 'This week he <b>meets / is meeting</b> Tom Clarke from Nordhaven Shipping.',
                 'Verdeo <b>makes / is making</b> plant-based snacks.', 'At the moment, the company <b>grows / is growing</b> very fast.', "Leo <b>doesn't usually travel / isn't usually travelling</b> to Asia.",
-                'I <b>know / am knowing</b> the Finance Director quite well.', "Sorry, Helena can't talk now. She <b>interviews / is interviewing</b> a candidate."], 'li tight') + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
+                'I <b>know / am knowing</b> the Finance Director quite well.', "Sorry, Helena can't talk now. She <b>interviews / is interviewing</b> a candidate."], 1, [EX, '1.', '2.', '3.', '4.', '5.', '6.']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
             ex(8, 'Tell your partner about your job or studies: two things you usually do and two things you are doing at the moment.', 'p', 5,
                body=model("I usually work from home on Fridays, but this month I'm going to the office every day because …"))]
     right = [box('gr', 'Check the rules', '<p><b>Present Simple</b> for routines, facts and permanent situations.<br><i>She <b>works</b> in HR. We <b>make</b> snacks.</i><br><span class="sm">usually · always · every day · normally · often</span></p><hr>'
@@ -161,8 +162,8 @@ def p32():
         'Finally, the boxes <b>are stored</b> in our warehouse and <b>delivered</b> to more than 3,000 shops across Brazil. Later this year, some of them will travel even further – to Korea.'], letters=False)
     steps = ['bars are baked', 'ingredients are bought', 'boxes are delivered', 'bars are packed', 'ingredients are checked', 'mixture is pressed']
     left = [text.replace('<div class="text">', '<div class="text" style="margin-bottom:4mm">'),
-            ex(9, 'Read the text. Put the steps in the correct order (1–6). The first one is an example.', 'i', 4, hs='u3a9', body='<div class="ord" style="grid-template-columns:repeat(2,1fr)">'
-               + ''.join(f'<div class="otile"><span class="lbox{" x" if s == "ingredients are bought" else ""}">{"1" if s == "ingredients are bought" else ""}</span><span>{s}</span></div>' for s in steps) + '</div>')]
+            ex(9, 'Read the text. Put the steps in the correct order (1–6).', 'i', 4, hs='u3a9', body='<div class="ord" style="grid-template-columns:repeat(2,1fr)">'
+               + ''.join(f'<div class="otile">{EXL if s == "ingredients are bought" else ""}<span class="lbox{" x" if s == "ingredients are bought" else ""}">{"1" if s == "ingredients are bought" else ""}</span><span>{s}</span></div>' for s in steps) + '</div>')]
     right = [photo('u3-reading', 'Snack bars on a production line', '', 'round', 'height:37mm;margin-bottom:3.6mm'),
              ex(10, 'Answer the questions.', 'i', 4, hs='u3a10', body=ol(['Where do the ingredients come from?', 'What happens in the quality lab?', 'What does Verdeo never add?', 'Who tastes the bars?'], 'li tight')),
              box('gr', 'The passive (present)', '<p><b>am / is / are + past participle</b><br><i>The bars <b>are packed</b> by machines.<br>Nothing <b>is used</b> until it has passed the tests.</i></p><p class="sm">Use the passive when the action or process is more important than who does it. Use <i>by</i> to say who does it.</p>'),
@@ -178,9 +179,9 @@ def p33():
         ['Welcoming', 'Welcome to … · Let me show you around. · Is this your first visit?'], ['Showing the way', 'This way, please. · Follow me. · On your left / right you can see … · Mind the step!'],
         ['Explaining', 'This is where we … · This team is responsible for … · The bars are tested here.'], ['Introducing people', "I'd like you to meet … · This is Ana. She's in charge of … · Ana, this is Tom."],
         ['Asking questions', 'How many people work here? · What exactly does this team do? · Is it always this busy?'], ['Finishing', "That's the end of the tour. · Do you have any questions? · I hope you enjoyed it."]], 't keycol vt', ['24%', '76%'])
-    tour = (f'<div style="font-size:12.6px;line-height:1.75;margin-top:1mm">Welcome to Verdeo! Let me show you <span style="white-space:nowrap">(1)&nbsp;<b>around</b></span>. This {gn(2)}, please. On your {gn(3)} you can see our marketing team. '
+    tour = (f'<div style="font-size:12.6px;line-height:1.75;margin-top:1mm">Welcome to Verdeo! Let me show you <span style="white-space:nowrap">(1)&nbsp;{EXL}&nbsp;<b><u>around</u></b></span>. This {gn(2)}, please. On your {gn(3)} you can see our marketing team. '
             f'This is {gn(4)} we plan all our campaigns. And I\'d like you to {gn(5)} Rafael. He\'s {gn(6)} the Asia budget. … That\'s the end of the tour. Do you have any {gn(7)}?</div>')
-    left = [ex(12, 'Complete the tour with words from the box. Number&nbsp;1 is an example.', 'i', 5, hs='u3a12', body='<div class="wbox">questions · where · around · in charge of · left · meet · way</div>' + tour),
+    left = [ex(12, 'Complete the tour with words from the box.', 'i', 5, hs='u3a12', body='<div class="wbox">questions · where · around · in charge of · left · meet · way</div>' + tour),
             ex(13, 'Act out the tour with a partner. Student A is the guide, Student B is the visitor and asks two questions.', 'p', 4)]
     jobs = ['manager', 'director', 'accountant', 'engineer', 'analyst', 'assistant', 'supervisor', 'receptionist']
     right = [lex(ex(14, 'Word stress in job titles. Listen and mark the stressed syllable.', 'i', 4, audio='3.2', body='<div style="margin-top:2mm">' + ''.join(f'<span class="chip" style="font-size:11.8px;padding:1.2mm 2.6mm">{("<b style=\"color:#16202e\"><u style=\"text-decoration-thickness:.35mm;text-underline-offset:.6mm\">man</u></b>ager" if j == "manager" else j)}</span>' for j in jobs) + '</div>'), 'u3L14'),
@@ -236,8 +237,8 @@ def stars3(criteria):
 def p36():
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Plan', '8 min'), ('Prepare', '7 min'), ('Give the tour', '10 min'), ('Feedback', '5 min')]))
     left = [ex(24, 'Plan. In small groups, decide on your company: name, products, size, location. Draw an organisation chart with four departments.', 'g', 8),
-            ex(25, 'Prepare. Choose four stops for your tour. For each stop, note what the team does, one current project and – for one stop – a process. The first row is an example.', 'g', 7,
-               body=table(['Stop', 'What the team does', 'Current project'], [['Ex.', 'Marketing: plans our campaigns', 'the launch in Korea']] + [[str(i), '', ''] for i in range(1, 5)], 't mt wr', ['14%', '43%', '43%']).replace('<tr><td>Ex.', '<tr class="exr"><td>Ex.', 1))]
+            ex(25, 'Prepare. Choose four stops for your tour. For each stop, note what the team does, one current project and – for one stop – a process.', 'g', 7,
+               body=table(['Stop', 'What the team does', 'Current project'], [[EXL, 'Marketing: plans our campaigns', 'the launch in Korea']] + [[str(i), '', ''] for i in range(1, 5)], 't mt wr', ['14%', '43%', '43%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1))]
     right = [ex(26, 'Give the tour. Walk around the classroom with another group. They are the visitors and must ask at least three questions.', 'g', 10),
              ex(27, 'Feedback. Visitors give each guide stars for each point.', 'g', 5, body=stars3(['Clear route and structure (welcome → stops → questions)', 'Departments and roles explained clearly',
                                                                                                   'Present Simple and Continuous used correctly', 'At least one process described with the passive', 'Friendly, confident and easy to follow']))]
