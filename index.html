@@ -206,6 +206,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .ink.live{pointer-events:auto;cursor:crosshair}
 .note{position:absolute;width:190px;background:#fff7b0;border:1px solid #e6d66a;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.15);padding:6px;z-index:2}
 .note textarea{width:100%;min-height:70px;border:none;background:transparent;font:15px/1.4 system-ui,sans-serif;resize:vertical;color:#3a3200}
+.note .nbar{height:22px;margin:-6px -6px 4px;border-radius:6px 6px 0 0;background:#f1e585;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.note .nbar::before{content:"";width:30px;height:4px;border-radius:2px;background:#b3a233}
+.note.drag{box-shadow:0 10px 24px rgba(0,0,0,.28);z-index:3}.note.drag .nbar{cursor:grabbing}
 .note button{position:absolute;top:-12px;right:-12px;width:28px;height:28px;border-radius:50%;border:none;background:#3a3200;color:#fff;cursor:pointer;font-size:14px}
 /* side tools */
 .side{position:fixed;right:8px;top:calc(env(safe-area-inset-top) + 132px);z-index:5;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:none;flex-direction:column;padding:4px}
@@ -2272,10 +2275,28 @@ function redraw(){
   });
 }
 function renderNotes(){
-  document.querySelectorAll('#pagewrap .noteLayer').forEach(el => { const pi = +el.dataset.pi;
-    el.innerHTML = annPage(pi).notes.map((n,i) =>
-      `<div class="note" style="left:${n.x}px;top:${n.y}px"><button data-del="${i}" data-pi="${pi}" aria-label="Delete note">✕</button><textarea data-note="${i}" data-pi="${pi}" placeholder="Your note…">${esc(n.text)}</textarea></div>`).join(''); });
+  document.querySelectorAll('#pagewrap .noteLayer').forEach(el => { const pi = +el.dataset.pi, list = annPage(pi).notes;
+    if (el.children.length === list.length && list.length){          // same notes: only move them, never rebuild (a rebuild closes the keyboard)
+      [...el.children].forEach((d, i) => { d.style.left = list[i].x + 'px'; d.style.top = list[i].y + 'px'; }); return; }
+    el.innerHTML = list.map((n,i) =>
+      `<div class="note" style="left:${n.x}px;top:${n.y}px"><div class="nbar" aria-label="Move note"></div><button data-del="${i}" data-pi="${pi}" aria-label="Delete note">✕</button><textarea data-note="${i}" data-pi="${pi}" placeholder="Your note…">${esc(n.text)}</textarea></div>`).join(''); });
 }
+/* floating notes: drag the grey-yellow bar at the top of a note to put it next to what you are marking */
+document.addEventListener('pointerdown', e => {
+  const bar = e.target.closest('.nbar'); if (!bar) return;
+  const box = bar.parentElement, ta = box.querySelector('textarea'), pi = +ta.dataset.pi, n = annPage(pi).notes[+ta.dataset.note]; if (!n) return;
+  e.preventDefault(); e.stopPropagation();
+  const sx = e.clientX, sy = e.clientY, ox = n.x, oy = n.y, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  try { bar.setPointerCapture(e.pointerId); } catch {}
+  box.classList.add('drag');
+  const mv = ev => { if (ev.pointerId !== e.pointerId) return;
+    n.x = cl(ox + (ev.clientX - sx) / V.scale, 0, PW - box.offsetWidth); n.y = cl(oy + (ev.clientY - sy) / V.scale, 0, PH - 44);
+    box.style.left = n.x + 'px'; box.style.top = n.y + 'px'; };
+  const up = ev => { if (ev.pointerId !== e.pointerId) return;
+    bar.removeEventListener('pointermove', mv); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up);
+    box.classList.remove('drag'); saveAnn(); };
+  bar.addEventListener('pointermove', mv); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+}, true);
 function pt(e, cv){ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)/V.scale, (e.clientY - r.top)/V.scale]; }
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), t.length > 60 ? 4000 : 1750); }
 function setTool(t){
@@ -2506,7 +2527,7 @@ function bindViewer(){
     const cv = e.target.closest('canvas.ink'); if (!cv || !V.tool) return;
     const pi = +cv.dataset.pi, p = pt(e, cv); V.lastPi = pi;
     if (V.tool === 'note'){ e.preventDefault(); annPage(pi).notes.push({ x: Math.min(p[0], PW - 200), y: p[1], text: '' }); saveAnn(); renderNotes();
-      const ta = document.querySelectorAll(`.noteLayer[data-pi="${pi}"] textarea`); ta[ta.length-1].focus(); return; }
+      const ta = document.querySelectorAll(`.noteLayer[data-pi="${pi}"] textarea`); ta[ta.length-1].focus({ preventScroll: true }); return; }
     cv.setPointerCapture(e.pointerId);
     if (V.tool === 'eraser'){ V.drawing = { erase: true, cv, pi }; erase(p, pi); return; }
     const stroke = { t: V.tool, p: [p] }; annPage(pi).strokes.push(stroke);
@@ -2977,7 +2998,7 @@ function playIntro(){   // the logo picks up exactly where the phone's own launc
     else { it.style.transition = 'opacity .18s'; it.style.opacity = '0'; setTimeout(() => { it.classList.remove('hold'); it.style.opacity = ''; it.style.transition = ''; }, 180); }
   });
 })();
-let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if ($('v-unit').classList.contains('on') && $('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } }, 120); });
+let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.note')) return; if ($('v-unit').classList.contains('on') && $('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } }, 120); });
 $('zoomOut').onclick = () => setZoom(1);
 document.addEventListener('keydown', e => { if (!$('v-unit').classList.contains('on') || e.target.closest('input,textarea')) return;
   if (e.key === 'ArrowRight') turn(1); else if (e.key === 'ArrowLeft') turn(-1); });
