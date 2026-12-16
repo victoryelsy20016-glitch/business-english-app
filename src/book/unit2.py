@@ -205,7 +205,7 @@ def p22():
     return UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right)
 
 def p23():
-    ul = table(['', 'Neutral', 'More formal'], [
+    ul = table(['', 'Neutral', 'More polite'], [
         ['Making a request', 'Can you …? · Could you …?', 'Would you mind + -ing …? · I was wondering if you could …'], ['Saying yes', 'Sure. · No problem. · Of course.', "Not at all. · I'd be happy to."],
         ['Saying no politely', "Sorry, I can't today.", "I'm afraid I won't be able to … · Unfortunately, …"], ['Asking for time', 'Can I get back to you on that?', 'Would it be possible to send it on Monday?'],
         ['Following up', 'Just checking: did you get my email?', "I'm writing to follow up on …"]], 't keycol vt', ['24%', '34%', '42%'])

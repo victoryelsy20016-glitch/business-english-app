@@ -1221,7 +1221,7 @@ const BOOK = {
      "vec": "a29af377"
     },
     {
-     "img": "pages/p023.jpg?v=b41fe47d",
+     "img": "pages/p023.jpg?v=0f954764",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1246,8 +1246,8 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "fe1e1e93",
-     "vec": "d6d43f5d"
+     "hd": "5ae8a841",
+     "vec": "216d3ee2"
     },
     {
      "img": "pages/p024.jpg?v=587e0d0e",
