@@ -1,6 +1,7 @@
 // Tiny Redis client for Upstash (Vercel Marketplace → Upstash Redis). Uses the REST API, so no packages are needed.
 const URL_ = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+const kvReady = () => !!(URL_() && TOKEN());
 const ready = () => !!(URL_() && TOKEN() && process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY);
 
 async function redis(...cmd){
@@ -20,4 +21,4 @@ async function body(req){
   let s = ''; for await (const c of req) s += c; try { return JSON.parse(s || '{}'); } catch { return {}; }
 }
 
-module.exports = { ready, redis, getAll, put, del, idOf, body };
+module.exports = { kvReady, ready, redis, getAll, put, del, idOf, body };

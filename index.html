@@ -2013,7 +2013,36 @@ const PW = 640, PH = Math.round(640 * 1813 / 1281);
 const V = { k: 0, page: 0, tool: null, ann: {}, drawing: null, zoom: 1, scale: 1, spread: false, slots: null, anim: false, lastPi: 0 };
 const annKey = () => 'ann-unit-' + (V.k + 1);
 function annPage(i = V.lastPi){ return V.ann[i] || (V.ann[i] = { strokes: [], notes: [] }); }
-function saveAnn(){ store.set(annKey(), V.ann); }
+function saveAnn(){ store.set(annKey(), V.ann); syncNotesSoon(); }
+/* ===== notes sync: every note is sent to the server (api/notes) so it can be reviewed and cleared from outside the phone.
+   The server answers with the notes already handled; the app then removes them from the pages. ===== */
+const DEVID = (() => { let d = store.get('dev-id', ''); if (!d){ d = Math.random().toString(36).slice(2, 10); store.set('dev-id', d); } return d; })();
+let syncTm = 0, syncBusy = false;
+const annOf = k => V.annK === k ? V.ann : store.get('ann-unit-' + (k + 1), {});
+function syncNotesSoon(ms = 2500){ clearTimeout(syncTm); syncTm = setTimeout(syncNotes, ms); }
+async function syncNotes(){
+  if (syncBusy || typeof BOOK === 'undefined') return; syncBusy = true;
+  try {
+    const out = [], anns = [];
+    BOOK.units.forEach((u, k) => { const key = 'ann-unit-' + (k + 1), ann = annOf(k); let ch = false;
+      Object.keys(ann).forEach(pi => (ann[pi].notes || []).forEach(n => {
+        if (!n.id){ n.id = 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); ch = true; }
+        out.push({ id: n.id, u: k + 1, p: pnum(u.pages[pi] || {}), x: n.x, y: n.y, text: n.text }); }));
+      anns.push([key, ann, ch]); });
+    anns.forEach(([key, ann, ch]) => { if (ch) store.set(key, ann); });
+    const r = await fetch('api/notes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dev: DEVID, notes: out }), cache: 'no-store' });
+    if (!r.ok) return; const j = await r.json(), done = new Set(j.done || []);
+    if (!done.size || (document.activeElement && document.activeElement.tagName === 'TEXTAREA')) return;
+    let any = false;
+    BOOK.units.forEach((u, k) => { const key = 'ann-unit-' + (k + 1), ann = annOf(k); let ch = false;
+      Object.keys(ann).forEach(pi => { const l = ann[pi].notes || [], m = l.filter(n => !done.has(n.id)); if (m.length !== l.length){ ann[pi].notes = m; ch = true; } });
+      if (ch){ any = true; store.set(key, ann); } });
+    if (any) renderNotes();
+  } catch {} finally { syncBusy = false; }
+}
+addEventListener('online', () => syncNotesSoon(500));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncNotesSoon(800); });
+setTimeout(() => syncNotesSoon(100), 4000);
 const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
 const EXI = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>';
 /* book page number from the image name (p008.jpg → 8): even pages sit on the left of a spread */
@@ -2065,7 +2094,7 @@ const HD2 = s => { const u = BOOK.units.find(x => x.card === s), hd = (u && u.ca
 function openBook(k){
   const start = V.startAt; V.startAt = null;
   if (V.k !== k || !$('pagewrap')) {
-    V.k = k; V.ann = store.get(annKey(), {}); V.zoom = 1; V.tx = V.ty = 0; V.slots = null; $('zoomOut').classList.remove('on');
+    V.k = k; V.ann = store.get(annKey(), {}); V.annK = k; V.zoom = 1; V.tx = V.ty = 0; V.slots = null; $('zoomOut').classList.remove('on');
     $('unitBody').innerHTML = `
       <div class="vbar">
         <button class="vb" id="tocBtn" aria-label="Contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h10M4 12h16M4 18h16M17 4l4 3-4 3"/></svg></button>
