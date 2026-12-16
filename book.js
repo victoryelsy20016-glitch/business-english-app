@@ -17,7 +17,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p008.jpg?v=35e17a4a",
+     "img": "pages/p008.jpg?v=f7cfc5be",
      "label": "p. 8 · Opener",
      "hotspots": [
       {
@@ -26,11 +26,11 @@ const BOOK = {
        "ex": "u1a1b"
       }
      ],
-     "hd": "bd34153f",
-     "vec": "a2a5e53d"
+     "hd": "da82d056",
+     "vec": "51e78084"
     },
     {
-     "img": "pages/p009.jpg?v=9cea92ea",
+     "img": "pages/p009.jpg?v=7f08e98b",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,11 +40,11 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "0537759d",
-     "vec": "29e4dbe5"
+     "hd": "2b1b84d3",
+     "vec": "438c4254"
     },
     {
-     "img": "pages/p010.jpg?v=453ddfd3",
+     "img": "pages/p010.jpg?v=c5a7298c",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,11 +58,11 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "3908e3c1",
-     "vec": "8bcf553f"
+     "hd": "c8c8f518",
+     "vec": "27b60cf5"
     },
     {
-     "img": "pages/p011.jpg?v=d6e2dee9",
+     "img": "pages/p011.jpg?v=d42bff85",
      "label": "p. 11 · Grammar",
      "hotspots": [
       {
@@ -76,11 +76,11 @@ const BOOK = {
        "ex": "u1a7"
       }
      ],
-     "hd": "231bc868",
-     "vec": "6e578c0c"
+     "hd": "ad81936f",
+     "vec": "22209b91"
     },
     {
-     "img": "pages/p012.jpg?v=86d1ddce",
+     "img": "pages/p012.jpg?v=0d8d12f7",
      "label": "p. 12 · Reading",
      "hotspots": [
       {
@@ -99,41 +99,41 @@ const BOOK = {
        "ex": "u1a11"
       }
      ],
-     "hd": "df6b0a4e",
-     "vec": "0db36e73"
+     "hd": "ee83e748",
+     "vec": "8ba89ab2"
     },
     {
-     "img": "pages/p013.jpg?v=a7d22f9e",
+     "img": "pages/p013.jpg?v=2a8935f2",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 42.9,
+       "y": 41.4,
        "audio": "1.2"
       },
       {
        "x": 3.6,
-       "y": 47.5,
+       "y": 46,
        "ex": "u1a12"
       },
       {
        "x": 96.4,
-       "y": 42.9,
+       "y": 41.4,
        "audio": "1.3",
        "lex": "u1L14"
       },
       {
        "x": 96.4,
-       "y": 60.4,
+       "y": 59.6,
        "audio": "1.3b",
        "lex": "u1L15"
       }
      ],
-     "hd": "dcb3645a",
-     "vec": "d058c3b1"
+     "hd": "5cf6f2f7",
+     "vec": "965f22ce"
     },
     {
-     "img": "pages/p014.jpg?v=fe4f9cc0",
+     "img": "pages/p014.jpg?v=b9af0e5f",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -148,7 +148,7 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.1,
+       "y": 76,
        "audio": "1.4b",
        "lex": "u1L22"
       },
@@ -158,11 +158,11 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "8d0225e9",
-     "vec": "2f4256db"
+     "hd": "e41ca352",
+     "vec": "07084ab1"
     },
     {
-     "img": "pages/p015.jpg?v=d318e719",
+     "img": "pages/p015.jpg?v=6a98b5b2",
      "label": "p. 15 · Writing",
      "hotspots": [
       {
@@ -171,27 +171,27 @@ const BOOK = {
        "ex": "u1a16"
       }
      ],
-     "hd": "6654b9d9",
-     "vec": "c3c3185b"
+     "hd": "23586d85",
+     "vec": "dc86015c"
     },
     {
-     "img": "pages/p016.jpg?v=d157a7f5",
+     "img": "pages/p016.jpg?v=088b4b05",
      "label": "p. 16 · Real-world task",
-     "hd": "f2f8063a",
-     "vec": "b4faac2e"
+     "hd": "79f469c9",
+     "vec": "aa4eecb6"
     },
     {
-     "img": "pages/p017.jpg?v=9af296fe",
+     "img": "pages/p017.jpg?v=3a55e747",
      "label": "p. 17 · In a nutshell",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 60,
+       "y": 61.5,
        "ex": "u1can"
       }
      ],
-     "hd": "7d68f5f8",
-     "vec": "a9e30d6f"
+     "hd": "d0137fd0",
+     "vec": "460ac4ed"
     }
    ],
    "tracks": [
@@ -245,7 +245,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "2. … is new in the job? ___",
+       "q": "2. … is new to the job? ___",
        "answer": [
         "kofi"
        ]
@@ -290,7 +290,8 @@ const BOOK = {
       {
        "q": "2 build ___",
        "answer": [
-        "c"
+        "c",
+        "b"
        ]
       },
       {
@@ -300,7 +301,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "4 establish ___",
+       "q": "4 make ___",
        "answer": [
         "b"
        ]
@@ -337,13 +338,13 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. I started as a teacher, but I'd like to change my ___ and become a nurse.",
+       "q": "1. I've worked in retail for ten years, but I'd like to change my ___ and become a nurse.",
        "answer": [
         "career path"
        ]
       },
       {
-       "q": "2. Data analysis is my main ___.",
+       "q": "2. I know a lot about data analysis – it's my main ___.",
        "answer": [
         "area of expertise"
        ]
@@ -357,7 +358,8 @@ const BOOK = {
       {
        "q": "4. Small talk about hobbies helps you ___ with a new client.",
        "answer": [
-        "build rapport"
+        "build rapport",
+        "establish rapport"
        ]
       },
       {
@@ -374,14 +376,14 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Daniel ___ (work) as a project manager at the moment.",
+       "q": "1. Daniel ___ (work) as a project manager for a solar energy company.",
        "answer": [
         "works",
         "is working"
        ]
       },
       {
-       "q": "2. He ___ (study) engineering in Munich.",
+       "q": "2. He ___ (study) engineering in Munich from 2009 to 2014.",
        "answer": [
         "studied"
        ]
@@ -470,7 +472,8 @@ const BOOK = {
       {
        "q": "A: ___! I've always wanted to work in tourism.",
        "answer": [
-        "that sounds great"
+        "that sounds great",
+        "that's fascinating"
        ]
       },
       {
@@ -483,7 +486,8 @@ const BOOK = {
       {
        "q": "S: You too. Let's ___.",
        "answer": [
-        "keep in touch"
+        "keep in touch",
+        "connect online"
        ]
       }
      ],
@@ -732,7 +736,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Leo · One extra detail → ___",
+       "q": "Leo · Extra detail → ___",
        "answer": [
         "launching in Asia",
         "launching in Asia later this year",
@@ -766,7 +770,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Hana · One extra detail → ___",
+       "q": "Hana · Extra detail → ___",
        "answer": [
         "Seoul",
         "works in Seoul",
@@ -796,7 +800,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Tom · One extra detail → ___",
+       "q": "Tom · Extra detail → ___",
        "answer": [
         "Rotterdam",
         "four years",
@@ -827,7 +831,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Which describe experience from the past until now, with no finished time?",
+       "q": "Which sentences connect the past and the present?",
        "options": [
         "a and b",
         "c and d",
@@ -922,7 +926,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "arriving quickly in large numbers → filling ___",
+       "q": "becoming full of people → filling ___",
        "answer": [
         "up",
         "up fast"
