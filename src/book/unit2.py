@@ -196,11 +196,10 @@ def p22():
     left = [text.replace('<div class="text">', '<div class="text" style="font-size:12.2px;line-height:1.56;margin-bottom:4mm">'),
             ex(9, 'Read the text quickly. Which sentence is the best summary?', 'i', 2, hs='u2a9', body=abc(['Email is always better than chat.', 'Each channel is good for different kinds of messages.', 'People send too many messages at work.']))]
     right = [photo('u2-reading', 'A woman at her desk with a laptop and a phone', '', 'round', 'height:31mm;margin-bottom:3.6mm'),
-             ex(10, 'True or false? Correct the false sentences.', 'i', 5, hs='u2a10', body=lrows(['Most communication problems are caused by grammar mistakes.', 'Email is good for people in other time zones.',
-                 'Chat messages are easy to find later.', 'After a call, it is a good idea to send a summary.', 'The writer thinks difficult feedback should be given by email.'], TF)
-                 + '<p class="app" style="margin-top:0">Write the corrections in your notebook.</p>'),
+             ex(10, 'True or false?', 'i', 5, hs='u2a10', body=lrows(['Most communication problems are caused by grammar mistakes.', 'Email is good for people in other time zones.',
+                 'Chat messages are easy to find later.', 'After a call, it is a good idea to send a summary.', 'The writer thinks difficult feedback should be given by email.'], TF)),
              ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc([gl(t, 22) for t in [
-                 'a series of emails on one topic (para.&nbsp;2)', 'at once, without waiting (para.&nbsp;3)', 'when people understand something wrongly (para.&nbsp;4)', 'a written document you can check later (para.&nbsp;6)']])),
+                 'a series of emails on one topic (paragraph&nbsp;2)', 'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']])),
              box('cul', 'Business culture · Direct or indirect?', "<p>In some cultures, people say exactly what they mean: <i>'Send me the report by Friday.'</i> In others, requests are softer and the context matters more: <i>'I was wondering if the report might be ready by Friday?'</i> Both are polite – in their own culture. Which style is more common in your country? How could this cause problems in an international team?</p>")]
     return UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right)
 
