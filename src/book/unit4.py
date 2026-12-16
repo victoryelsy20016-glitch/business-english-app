@@ -1,4 +1,5 @@
 from kit import *
+from tfkit import lrows
 
 U, T = 4, 'Meetings'
 P = lambda num, label, body, dark=False: page(num, U, T, label, body, dark)
@@ -148,7 +149,7 @@ def p48():
 def p49():
     left = f'''{ex(16, 'Look at the photo. How do you think Leo feels before his first meeting with the CEO?', 'p', 3)}
 {ex(17, 'Listen to the episode. What do they decide? Tick (✓) three things.', 'i', 4, audio='4.4', hs='u4a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ to launch in all of Korea in September<br>☐ to launch in Seoul first, in November<br>☐ to test one influencer for a month<br>☐ to stop the TV campaign in Brazil<br>☐ to interview candidates in October<br>☐ to hire two marketing assistants</div>')}
-{ex(18, 'Listen again. True or false?', 'i', 5, audio='4.4', hs='u4a21', body=ol(['Marina says yes to the Busan trip at once.', 'The meeting finishes on time.', 'Rafael wants to start with one influencer.', 'Marina speaks first on every point.', 'Leo wants to go to a trade fair in Busan.']))}'''
+{ex(18, 'Listen again. True or false?', 'i', 5, audio='4.4', hs='u4a21', body=lrows(['Marina says yes to the Busan trip at once.', 'The meeting finishes on time.', 'Rafael wants to start with one influencer.', 'Marina speaks first on every point.', 'Leo wants to go to a trade fair in Busan.']))}'''
     right = f'''{ex(19, 'Complete what they say. Then check in the audioscript on page 159.', 'i', 4, hs='u4a22', body=ol([f'Let\'s {B()} started. We\'ve got a lot to cover.', f'Leo, what do you {B()}?', f'Sorry to {B()}, but that\'s a lot of money.', f'I see what you {B()}, but …', f'So, to {B()} up: …', f'Is there any other {B()}?']))}
 {ex(20, 'Discuss. Was Marina a good chair? Why / why not? Would you like to have her as a boss?', 'g', 5)}
 {box('tip', 'Next in Connected', '<p>Episode 5: <i>Can we move the call?</i> – Leo has to change his plans before his trip, but the video call with Hana doesn\'t go well.</p>')}'''
@@ -185,7 +186,7 @@ def p51():
 <div class="cols"><div class="col">{nut}</div><div class="col">{gr}{app}</div></div>
 <div class="kick" style="color:#2a6fd6;margin:1mm 0 2mm">How well can you do these things now?</div>
 <table class="t cando"><tr><th>I can …</th><th style="text-align:center">Not yet</th><th style="text-align:center">With help</th><th style="text-align:center;width:24mm">Confidently</th></tr>{rows}</table>
-<div class="refl"><div>The most useful thing I learnt:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
+<div class="refl"><div>The most useful thing I learned:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
     return P(51, 'in a nutshell', body).replace('<table class="t cando">', '<table class="t cando" data-ex="u4can" style="margin-top:0">', 1)
 
 PAGES = [(42, p42, 'Opener'), (43, p43, 'Opener'), (44, p44, 'Vocabulary'), (45, p45, 'Grammar'), (46, p46, 'Reading'),

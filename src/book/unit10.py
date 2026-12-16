@@ -1,4 +1,5 @@
 from ukit import *
+from tfkit import lrows
 
 UN = Unit(10, 'Negotiating', 110)
 
@@ -101,7 +102,7 @@ def p116():
 def p117():
     left = [ex(16, 'Look at the photo. Who looks happy and who looks worried? What do you think will happen?', 'p', 3),
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='10.4', hs='u10a20', body=ticks(['Verdeo offers exclusivity for twelve months.', 'Ms Han agrees to 4,000 stores by the till.', 'Rafael says 1,350 is the final offer.', 'Ms Han is worried about the risk.', 'Verdeo will take back unsold stock.', "They don't reach a deal."])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='10.4', hs='u10a21', body=ol(['The space by the till is cheap.', 'They agree on 1,000 stores.', 'The final price is 1,300 won.', 'Rafael was ready to walk away.', 'Leo asked a question before making a new offer.']))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='10.4', hs='u10a21', body=lrows(['The space by the till is cheap.', 'They agree on 1,000 stores.', 'The final price is 1,300 won.', 'Rafael was ready to walk away.', 'Leo asked a question before making a new offer.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 165.', 'i', 4, hs='u10a22', body=ol([f'If the bars were by the till, sales {B()} be much higher.', f'1,350 is our {B()} offer.', f"Can I ask what's really {B()} for you here?",
                 f'So what {B("s")} we shared the risk?', f"If the bars don't sell, we'll take {B()} the unsold stock.", f"Without that question, we'd {B('s')} on the plane home now."])),
              ex(20, 'Discuss. How did Leo break the deadlock? Was it a win-win deal?', 'g', 5)]

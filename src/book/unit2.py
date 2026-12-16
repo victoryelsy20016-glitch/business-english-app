@@ -286,7 +286,7 @@ def p26():
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prioritise', '5 min'), ('Choose the channel', '3 min'), ('Respond', '15 min'), ('Compare', '5 min')]))
     right = [ex(24, 'Prioritise the messages. Complete the table. Row&nbsp;1 is an example.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [['1', '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(2, 6)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>1</td>', '<tr class="exr"><td>1</td>', 1)),
              ex(25, 'Write replies to messages 1 and 5. Use polite requests and indirect questions.', 'i', 10),
-             ex(26, 'Role-play the call to the supplier (message 3). Student A: you need the boxes before the 20th. Student B: you work for Kraft Packaging.', 'p', 5),
+             ex(26, 'Role-play. Student A: call Kraft Packaging about message 3. Nobody answers, so leave a voicemail: say who you are, what you need (the boxes before the 20th) and how to reach you. Student B: you work for Kraft Packaging. Listen, then call back.', 'p', 5),
              ex(27, 'Compare your decisions with another pair. Did you choose the same channels? Why / why not?', 'g', 5)]
     chk = ['I answered the most urgent message first.', 'My emails have clear subject lines.', 'I chose the right channel for each message.', 'I said no politely when necessary.',
            'I used polite requests (Could you …? Would you mind …?).', 'I gave a deadline or a next step.']

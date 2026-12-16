@@ -1,4 +1,5 @@
 from ukit import *
+from tfkit import lrows
 
 UN = Unit(9, 'Marketing & Sales', 96)
 
@@ -104,7 +105,7 @@ def p102():
 def p103():
     left = [ex(16, 'Look at the photo. Why are Ji-woo and Leo so excited?', 'p', 3),
             ex(17, 'Listen to the episode. Tick (✓) the true sentences.', 'i', 4, audio='9.4', hs='u9a20', body=ticks(["Minji's video was posted on Friday.", 'It was watched three million times in a week.', 'The bars sold out in eleven stores.', 'Ms Han saw the video herself on TV.', 'GoMart has 4,000 stores.', 'Leo will meet Ms Han on Wednesday.'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='9.4', hs='u9a21', body=ol(['In the video, Minji is eating a bar on the subway.', 'Minji is laughing in the video.', 'Ms Han is the director for new products.', 'Ms Han asked for a long presentation.', 'Customers say the bars taste like home.']))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='9.4', hs='u9a21', body=lrows(['In the video, Minji is eating a bar on the subway.', 'Minji is laughing in the video.', 'Ms Han is the director for new products.', 'Ms Han asked for a long presentation.', 'Customers say the bars taste like home.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 164.', 'i', 4, hs='u9a22', body=ol([f'It {B("s")} posted on Friday night.', f'Hundreds of people said they {B()} to buy the bars.', f'She said the bars {B("s")} sold out in eleven stores.',
                 f'My team {B()} me it was your product.', f'The flavours were {B()} here in Seoul.', f'She said she wanted to {B()} our story.'])),
              ex(20, 'Discuss. Why does Ms Han want a story, not a product presentation? Write the first sentence of Leo\'s pitch.', 'g', 5)]

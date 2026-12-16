@@ -1,4 +1,5 @@
 from kit import *
+from tfkit import lrows
 
 U, T = 5, 'Phone & Video Calls'
 P = lambda num, label, body, dark=False: page(num, U, T, label, body, dark)
@@ -87,7 +88,7 @@ def p55():
 def p56():
     text = '''<div class="text"><div class="tk">Text 5.1 · From the Nordhaven Shipping newsletter</div>
 <h3>Three time zones, one team</h3>
-<p>Our customer team works from Rotterdam, Singapore and São Paulo. Here are five lessons we've learnt – some of them the hard way.</p>
+<p>Our customer team works from Rotterdam, Singapore and São Paulo. Here are five lessons we've learned – some of them the hard way.</p>
 <p><span class="pl">A</span><b>Share the pain.</b> If the same people always join calls at 7 a.m. or 10 p.m., they get tired – and quiet. We change the meeting time every month, so everyone has some early and some late calls.</p>
 <p><span class="pl">B</span><b>Always write the time zone.</b> '3 p.m.' means nothing in a global team. Write '15.00 CET / 22.00 SGT' and send a calendar invitation, so it appears in everyone's own time.</p>
 <p><span class="pl">C</span><b>Not everything needs a call.</b> Updates and simple questions work well in writing or in a short recorded video. Save live calls for discussions and decisions.</p>
@@ -97,7 +98,7 @@ def p56():
     left = f'''{text}'''
     right = f'''{photo('u5-reading', 'Woman on a late-evening video call, world clocks on the wall', 'Photorealistic photo, Dutch woman in her late thirties with blond hair tied back, working late in a home office in the evening, on a video call on her laptop with colleagues, three wall clocks labelled with cities behind her, warm desk lamp, cosy and professional, 3:2', 'round', 'height:50mm;margin-bottom:4mm')}
 {ex(9, 'Read the text. Which tip (A–E) helps in each situation?', 'i', 4, hs='u5a9', body=ol(['A colleague in Singapore is always tired in your 9 a.m. meetings.', 'You only want to tell the team that the report is ready.', 'A customer thinks the price is €15, not €50.', 'Half the team arrives one hour late for a call.', 'A new colleague feels shy on camera.'], 'li tight'))}
-{ex(10, 'True or false? Correct the false sentences.', 'i', 4, hs='u5a10', body=ol(['The team has offices in three countries.', 'Nordhaven always has meetings at the same time.', 'Calls are best for discussions and decisions.', 'Cameras must be on for the whole meeting.'], 'li tight'))}
+{ex(10, 'True or false?', 'i', 4, hs='u5a10', body=lrows(['The team has offices in three countries.', 'Nordhaven always has meetings at the same time.', 'Calls are best for discussions and decisions.', 'Cameras must be on for the whole meeting.']))}
 {ex(11, 'Find words in the text that mean …', 'i', 3, hs='u5a11', body=ol(['the difficult or unpleasant part (A)', 'filmed and saved to watch later (C)', 'turn off (D)', 'a phone connection (E)'], 'li tight'))}'''
     body = f'''<div class="kick">Reading</div><h1>Three time zones, one team</h1>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}
@@ -188,7 +189,7 @@ def p61():
 <div class="cols"><div class="col">{nut}</div><div class="col">{gr}{app}</div></div>
 <div class="kick" style="color:#2a6fd6;margin:1mm 0 2mm">How well can you do these things now?</div>
 <table class="t cando" data-ex="u5can"><tr><th>I can …</th><th style="text-align:center">Not yet</th><th style="text-align:center">With help</th><th style="text-align:center;width:24mm">Confidently</th></tr>{rows}</table>
-<div class="refl"><div>The most useful thing I learnt:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
+<div class="refl"><div>The most useful thing I learned:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
     return P(61, 'in a nutshell', body)
 
 PAGES = [(52, p52, 'Opener'), (53, p53, 'Opener'), (54, p54, 'Vocabulary'), (55, p55, 'Grammar'), (56, p56, 'Reading'),

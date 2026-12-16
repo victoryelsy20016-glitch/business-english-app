@@ -1,4 +1,5 @@
 from ukit import *
+from tfkit import lrows
 
 UN = Unit(6, 'Business Travel & Events', 62)
 
@@ -116,7 +117,7 @@ def p68():
 def p69():
     left = [ex(16, 'Look at the photo. How does Leo look? What do you think happened to him?', 'p', 3),
             ex(17, 'Listen to the episode. What happens to Leo? Tick (✓) the true sentences.', 'i', 4, audio='6.4', hs='u6a20', body=ticks(['His phone died on the plane.', 'His suitcase went to Tokyo.', 'He took the metro to the hotel.', 'A taxi driver who spoke Portuguese helped him.', 'He bought a suit at the fair.', 'His suitcase arrives at the end.'])),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='6.4', hs='u6a21', body=ol(['Hana called Leo ten times.', 'It was sunny when Leo arrived.', 'Ji-woo solved a problem at a launch event.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
+            ex(18, 'Listen again. True or false?', 'i', 5, audio='6.4', hs='u6a21', body=lrows(['Hana called Leo ten times.', 'It was sunny when Leo arrived.', 'Ji-woo solved a problem at a launch event.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
     right = [ex(19, 'Complete what they say. Then check in the audioscript on page 161.', 'i', 4, hs='u6a22', body=ol([f'A taxi driver picked me {B("s")}.', f"If the airline doesn't find my bag, I'll {B()} to buy a suit.", f"If they find it, they'll drop it {B('s')} at your hotel.",
                 f'What will you do if a big event {B()} wrong?', f'If you join Verdeo, what {B()} you do in your first month?', f'Your suitcase has {B()} from Tokyo!'])),
              ex(20, 'Discuss. Who would you hire, Ji-woo or Min-jun? Why? What question would you ask in a job interview?', 'g', 5)]

@@ -76,7 +76,7 @@ def p9():
 {person('C', 15.2, 28, 85.8, 80, 'u1-mark', 'Two businessmen shaking hands in an office', 'L',
         'Mark', 'Frankfurt', 'Today I\'m meeting a new client from Nairobi. The first five minutes are the most important: a smile, a handshake and a good question.')}
 {person('D', 112, 52, 76, 75, 'u1-kofi', 'A young IT support worker with a colleague at a laptop', 'R',
-        'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learnt forty names so far. My strategy: I repeat the name when I say hello.")}
+        'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learned forty names so far. My strategy: I repeat the name when I say hello.")}
 <div class="lower">
 {lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table.', 'i', 5, sub='a', audio='1.1',
         body=table(['Name', 'Job', 'Company / industry', 'City'], [['Rania', '', '', ''], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt', ['18%', '32%', '32%', '18%'])), 'u1L2a')}
