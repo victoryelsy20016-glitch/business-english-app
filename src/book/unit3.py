@@ -29,6 +29,10 @@ LOCAL_CSS = """<style>
 .ord{display:grid;gap:2mm 5mm;margin-top:2.4mm;font-size:12.6px}.ord>div{display:flex;gap:2mm;align-items:center;min-height:9mm}
 table.t.wr.free td:first-child,table.t.wr.free tr:nth-child(even) td:first-child{background:#fff;font-weight:400}
 table.t.wr td.exc{background:#e4f3ef!important;font-weight:600}
+.blank.f{text-align:center;font-weight:700;color:#16202e;height:auto;line-height:1.2;vertical-align:baseline}
+.wbox s{text-decoration:line-through;text-decoration-thickness:.35mm;color:#8a96a6}
+table.t:not(.wr) td+td,table.t:not(.wr) th+th{border-left:1px solid #d5dde6}
+table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.55)}
 .exl{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal}
 </style>"""
 
@@ -47,6 +51,7 @@ def ex(*a, **k):
 def gl(t, mm=20):
     a, b = t.rsplit(' ', 1)
     return f'{a} <span style="white-space:nowrap">{b}&nbsp;{bl(mm)}</span>'
+def fb(t, mm=24): return f'<span class="blank f" style="width:{mm}mm">{t}</span>'
 def bl(mm): return f'<span class="blank" style="width:{mm}mm"></span>'
 def gn(n, mm=24): return f'<span style="white-space:nowrap">({n})&nbsp;{bl(mm)}</span>'
 def abc(items, cols=1, labels=None):
@@ -121,12 +126,12 @@ def p30():
             ('Customer Service', 'answers questions and deals with complaints'), ('Quality', 'checks that products meet the standards')]
     tr = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in rows)
     left = [f'<table class="t vt" style="margin-bottom:4mm"><colgroup><col style="width:42%"><col></colgroup><tr><th>Department</th><th>What it does</th></tr>{tr}</table>',
-            ex(3, 'Look at the table. Which department would you contact if …', 'i', 4, hs='u3a3', body=abc(['a customer says a product tastes strange? <b>Quality</b>'] + [gl(t, 22) for t in ["your laptop doesn't work?", 'you want to apply for a job?',
+            ex(3, 'Look at the table. Which department would you contact if …', 'i', 4, hs='u3a3', body=abc(['a customer says a product tastes strange? ' + fb('Quality', 22)] + [gl(t, 22) for t in ["your laptop doesn't work?", 'you want to apply for a job?',
                 "you haven't been paid for an invoice?", "a delivery hasn't arrived?"]], 1, [EX, '1.', '2.', '3.', '4.'])),
             box('cul', 'Business culture · Hierarchy and titles', '<p>In some companies, everyone uses first names and the CEO sits in the open-plan office. In others, titles like <i>Director</i> or <i>Dr</i> are important, and you wait to be invited to use a first name. Is your workplace (or university) flat or hierarchical? How do you show respect to a senior manager?</p>')]
     right = [org(),
-             ex(4, 'Complete the sentences with the verbs in the box. Use the organisation chart.', 'i', 5, hs='u3a4', body='<div class="wbox">look&nbsp;after · be&nbsp;based&nbsp;in · report&nbsp;to · be&nbsp;responsible&nbsp;for · work&nbsp;closely&nbsp;with · be&nbsp;in&nbsp;charge&nbsp;of</div>' + abc([
-                 'Leo <b>reports to</b> the Commercial Director.', f'The Operations Director {B("l")} production, logistics and quality.', f"The IT team {B()} the company's computers and software.",
+             ex(4, 'Complete the sentences with the verbs in the box. Use the organisation chart.', 'i', 5, hs='u3a4', body='<div class="wbox">look&nbsp;after · be&nbsp;based&nbsp;in · <s>report&nbsp;to</s> · be&nbsp;responsible&nbsp;for · work&nbsp;closely&nbsp;with · be&nbsp;in&nbsp;charge&nbsp;of</div>' + abc([
+                 'Leo ' + fb('reports to', 24) + ' the Commercial Director.', f'The Operations Director {B("l")} production, logistics and quality.', f"The IT team {B()} the company's computers and software.",
                  f'Marketing {B()} Sales on new campaigns.', f'The head office {B()} São Paulo.', f'The HR Manager {B("l")} recruitment and training.'], 1, [EX, '1.', '2.', '3.', '4.', '5.'])),
              box('str', 'Strategy · Using an organisation chart', "<p>Before a meeting or a visit, look at the company's organisation chart (or org chart). It shows who reports to whom and who makes decisions. Then you know who to ask, who to copy in – and how formal to be.</p>"),
              ex(5, 'Draw a simple organisation chart of your company, school or university. Explain it to a partner.', 'ip', 6, body=model('I work in the … department. I report to … We work closely with …'))]
@@ -179,9 +184,9 @@ def p33():
         ['Welcoming', 'Welcome to … · Let me show you around. · Is this your first visit?'], ['Showing the way', 'This way, please. · Follow me. · On your left / right you can see … · Mind the step!'],
         ['Explaining', 'This is where we … · This team is responsible for … · The bars are tested here.'], ['Introducing people', "I'd like you to meet … · This is Ana. She's in charge of … · Ana, this is Tom."],
         ['Asking questions', 'How many people work here? · What exactly does this team do? · Is it always this busy?'], ['Finishing', "That's the end of the tour. · Do you have any questions? · I hope you enjoyed it."]], 't keycol vt', ['24%', '76%'])
-    tour = (f'<div style="font-size:12.6px;line-height:1.75;margin-top:1mm">Welcome to Verdeo! Let me show you <span style="white-space:nowrap">(1)&nbsp;{EXL}&nbsp;<b><u>around</u></b></span>. This {gn(2)}, please. On your {gn(3)} you can see our marketing team. '
+    tour = (f'<div style="font-size:12.6px;line-height:1.75;margin-top:1mm">Welcome to Verdeo! Let me show you <span style="white-space:nowrap">(1)&nbsp;{EXL}&nbsp;{fb('around', 24)}</span>. This {gn(2)}, please. On your {gn(3)} you can see our marketing team. '
             f'This is {gn(4)} we plan all our campaigns. And I\'d like you to {gn(5)} Rafael. He\'s {gn(6)} the Asia budget. … That\'s the end of the tour. Do you have any {gn(7)}?</div>')
-    left = [ex(12, 'Complete the tour with words from the box.', 'i', 5, hs='u3a12', body='<div class="wbox">questions · where · around · in charge of · left · meet · way</div>' + tour),
+    left = [ex(12, 'Complete the tour with words from the box.', 'i', 5, hs='u3a12', body='<div class="wbox">questions · where · <s>around</s> · in charge of · left · meet · way</div>' + tour),
             ex(13, 'Act out the tour with a partner. Student A is the guide, Student B is the visitor and asks two questions.', 'p', 4)]
     jobs = ['manager', 'director', 'accountant', 'engineer', 'analyst', 'assistant', 'supervisor', 'receptionist']
     right = [lex(ex(14, 'Word stress in job titles. Listen and mark the stressed syllable.', 'i', 4, audio='3.2', body='<div style="margin-top:2mm">' + ''.join(f'<span class="chip" style="font-size:11.8px;padding:1.2mm 2.6mm">{("<b style=\"color:#16202e\"><u style=\"text-decoration-thickness:.35mm;text-underline-offset:.6mm\">man</u></b>ager" if j == "manager" else j)}</span>' for j in jobs) + '</div>'), 'u3L14'),
