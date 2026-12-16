@@ -1140,7 +1140,7 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg?v=05c8e06e",
+     "img": "pages/p018.jpg?v=29d043c9",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
@@ -1149,11 +1149,11 @@ const BOOK = {
        "ex": "u2a1b"
       }
      ],
-     "hd": "a46fbebb",
-     "vec": "fe13c3e3"
+     "hd": "60b70b20",
+     "vec": "fc9fed2b"
     },
     {
-     "img": "pages/p019.jpg?v=75eadd79",
+     "img": "pages/p019.jpg?v=a0f58f6b",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
@@ -1163,8 +1163,8 @@ const BOOK = {
        "lex": "u2L2a"
       }
      ],
-     "hd": "c71d7d57",
-     "vec": "8efb5979"
+     "hd": "67b8980e",
+     "vec": "3d50270d"
     },
     {
      "img": "pages/p020.jpg?v=c8e8cb6d",

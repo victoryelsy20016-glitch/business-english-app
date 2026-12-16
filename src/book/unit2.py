@@ -96,17 +96,25 @@ def p18():
 <div class="opbig">2</div>
 <div class="opk">UNIT 2 · WORKPLACE COMMUNICATION</div>
 <div class="opt">Can you send<br>me that?</div>
-<div class="frame" style="left:15mm;top:62mm;width:84mm;height:104mm">{photo('u2-office', 'An open-plan office seen from above', '')}</div>
-<div class="tag" style="left:108.8mm;top:38.2mm;z-index:3">A</div>
-<div class="wcard" style="left:112mm;top:42mm;width:83mm;padding:0;overflow:hidden">
+<div class="frame" style="left:112mm;top:46mm;width:83mm;height:46mm">{photo('u2-office', 'An open-plan office seen from above', '', pos='center 45%')}</div>
+<div class="tag" style="left:12.8mm;top:58.2mm;z-index:3">A</div>
+<div class="wcard" style="left:15mm;top:62mm;width:83mm;padding:0;overflow:hidden">
  <div style="background:#eef1f5;padding:1.8mm 3.4mm;font-size:10.6px;color:#5d6b7e;line-height:1.5"><b style="color:#16202e">From:</b> Leo Martins &nbsp; <b style="color:#16202e">To:</b> Hana Kim<br><b style="color:#16202e">Subject:</b> Recruiting in Seoul – quick question</div>
  <div style="padding:2.6mm 3.4mm;font-size:11.8px;line-height:1.55">Hi Hana,<br>Great to meet you at the summit! Could you tell me how long it usually takes to hire a marketing assistant in Seoul?<br>Thanks,<br>Leo</div></div>
-<div class="tag" style="left:113.4mm;top:115.6mm;z-index:3">B</div>
-<div class="wcard" style="left:117mm;top:118mm;width:78mm;padding:2.6mm 3.2mm;font-size:11.6px">
+<div class="tag" style="left:12.8mm;top:117.2mm;z-index:3">B</div>
+<div class="wcard" style="left:15mm;top:121mm;width:83mm;padding:2.6mm 3.2mm;font-size:11.6px">
  <div style="font:700 11px Montserrat;color:#1ea898;margin-bottom:1.6mm"># launch-asia · Verdeo Snacks</div>
  <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:14</span><br>Has anyone got the new price list?</div>
  <div style="background:#eef3fb;border-radius:1.4mm;padding:1.2mm 2.4mm;margin:1.4mm 0 1.4mm 4mm"><b>Leo</b> <span style="color:#7b8796;font-size:10px">09:16</span><br>I'll share it after lunch.</div>
  <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:17</span><br>Thanks! Could you also add the Korean version?</div></div>
+<div class="tag" style="left:109.8mm;top:96.2mm;z-index:3">C</div>
+<div class="wcard" style="left:112mm;top:100mm;width:83mm;padding:0;overflow:hidden">
+ <div style="background:#eef1f5;padding:1.8mm 3.4mm;font-size:10.6px;color:#5d6b7e;line-height:1.5"><b style="color:#16202e">From:</b> Emma Visser &nbsp; <b style="color:#16202e">To:</b> Leo Martins<br><b style="color:#16202e">Subject:</b> Quote for Busan – please call</div>
+ <div style="padding:2.4mm 3.4mm;font-size:11.8px;line-height:1.55">Dear Mr Martins,<br>I tried to call you this morning. Could you please call me back when you have a moment?<br>Kind regards,<br>Emma Visser</div></div>
+<div class="tag" style="left:109.8mm;top:141.2mm;z-index:3">D</div>
+<div class="wcard" style="left:112mm;top:145mm;width:83mm;padding:2.6mm 3.2mm;font-size:11.6px">
+ <div style="font:700 11px Montserrat;color:#1ea898;margin-bottom:1.4mm">Text message · Pedro</div>
+ <div style="background:#eef3fb;border-radius:1.4mm;padding:1.4mm 2.6mm">hey! reminder – team meeting tmrw 10am, room&nbsp;3. bring the sales figures!</div></div>
 <div class="lower l18">
 {ex(1, 'Look at messages A–D. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
 {ex(1, 'What does each message ask for? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['information about recruitment', 'a call back', 'a document', 'a reminder about a meeting'], 2, ['1.', '3.', '2.', '4.'])
@@ -121,14 +129,12 @@ def p19():
     body = f'''<div class="dark"></div><div class="cbar"></div>
 <div class="frame" style="left:15.7mm;top:26mm;width:95.5mm;height:81.5mm">{photo('u2-team', 'Two colleagues laughing at a laptop', '')}</div>
 <div class="frame" style="left:120mm;top:40mm;width:70mm;height:71.5mm">{photo('u2-phone', 'A hand holding a phone with a voicemail notification', '')}</div>
-<div class="tag" style="left:13.6mm;top:113.6mm;z-index:3">C</div>
 <div class="wcard" style="left:15.4mm;top:115.7mm;width:85.6mm;height:21mm;padding:2.6mm 3.4mm;display:flex;gap:3mm;align-items:center">
  <div style="flex:0 0 11mm;height:11mm;border-radius:50%;background:#e8a038;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:5mm;height:5mm"><path d="M8 5v14l11-7z" fill="#13223a"/></svg></div>
  <div style="min-width:0"><div style="font:700 12.4px Montserrat">New voicemail · Tom Clarke</div><div style="font-size:10.4px;color:#7b8796">Nordhaven Shipping · 0:42 · Tuesday 10:42</div><div style="white-space:nowrap;overflow:hidden;margin-top:.8mm">{wave}</div></div></div>
-<div class="tag" style="left:126mm;top:116.4mm;z-index:3">D</div>
 <div class="sticky" style="left:127mm;top:119mm;width:62mm;font-size:14px;transform:rotate(2deg)">Video call with Hana<br><b>Fri</b> · 8 a.m. São Paulo<br>= 8 p.m. Seoul!<br>→ send job description first</div>
 <div class="lower">
-{lex(ex(2, "Listen to Tom's voicemail (C). Complete the notes.", 'i', 5, sub='a', audio='2.1', body=table(['Message for Leo', ''], [
+{lex(ex(2, "Listen to Tom's voicemail. Complete the notes.", 'i', 5, sub='a', audio='2.1', body=table(['Message for Leo', ''], [
     ['Caller', 'Tom Clarke, Nordhaven Shipping'], ['About', ''], ['Tom needs to know', ''], ['Deadline', ''], ['Phone number', '+31 10 555 0147']], 't mt wr', ['36%', '64%'])), 'u2L2a')}
 {ex(2, 'How do you communicate at work or at university? Put the channels in order (1 = most used). Compare with a partner.', 'ip', 4, sub='b',
     body='<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class=rk></span>{c}' for c in ['email', 'chat', 'phone', 'video call', 'face to face']) + '</div>')}
