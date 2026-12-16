@@ -2503,7 +2503,15 @@ function bindViewer(){
   st.addEventListener('pointerup', up, true); st.addEventListener('pointercancel', up, true);
   st.addEventListener('wheel', e => {
     if (e.ctrlKey){ e.preventDefault(); zoomAt(Math.max(1, Math.min(MAXZ, V.zoom * Math.exp(-e.deltaY / 200))), e.clientX, e.clientY); clearTimeout(st.wt); st.wt = setTimeout(settle, 150); return; }
-    if (V.zoom > 1.01){ e.preventDefault(); const b = bounds(V.zoom); V.tx = clampv(V.tx - e.deltaX, b.ax); V.ty = clampv(V.ty - e.deltaY, b.ay); applyT(); }
+    if (V.zoom > 1.01){ e.preventDefault(); const b = bounds(V.zoom); V.tx = clampv(V.tx - e.deltaX, b.ax); V.ty = clampv(V.ty - e.deltaY, b.ay); applyT(); return; }
+    /* trackpad: a two-finger sideways swipe turns the page (one page per gesture; the inertia that follows is ignored) */
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) * 1.2 && !e.target.closest('textarea,input')){
+      e.preventDefault();                                   // also stops the browser's own back / forward swipe
+      clearTimeout(st.sq); st.sq = setTimeout(() => { st.sx = 0; st.sl = false; }, 180);
+      if (st.sl) return;
+      st.sx = (st.sx || 0) + e.deltaX;
+      if (Math.abs(st.sx) > 50){ st.sl = true; turn(st.sx > 0 ? 1 : -1); }
+    }
   }, { passive: false });
   st.addEventListener('pointerdown', e => {
     if (V.tool || V.zoom > 1.01 || V.anim || pts.size > 1 || e.button > 0 || e.target.closest('button,a,input,textarea,.note')) return;
