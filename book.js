@@ -6258,20 +6258,20 @@ const BOOK = {
    "icon": "headset",
    "pages": [
     {
-     "img": "pages/p076.jpg?v=085c5a02",
+     "img": "pages/p076.jpg?v=47d93c41",
      "label": "p. 76 · Opener",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 66.1,
+       "y": 67.7,
        "ex": "u7a1b"
       }
      ],
-     "hd": "61537538",
-     "vec": "762e07db"
+     "hd": "721a0a13",
+     "vec": "05c3bd6b"
     },
     {
-     "img": "pages/p077.jpg?v=bacbf2eb",
+     "img": "pages/p077.jpg?v=15b53559",
      "label": "p. 77 · Opener",
      "hotspots": [
       {
@@ -6281,11 +6281,11 @@ const BOOK = {
        "lex": "u7L2a"
       }
      ],
-     "hd": "9ff2c4fb",
-     "vec": "6f2d2638"
+     "hd": "7e6fcf09",
+     "vec": "bb0897d0"
     },
     {
-     "img": "pages/p078.jpg?v=da7bba4a",
+     "img": "pages/p078.jpg?v=7d961eae",
      "label": "p. 78 · Vocabulary",
      "hotspots": [
       {
@@ -6295,15 +6295,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 40.9,
+       "y": 47.1,
        "ex": "u7a4"
       }
      ],
-     "hd": "07578a7d",
-     "vec": "97484f7a"
+     "hd": "73665609",
+     "vec": "ee269b22"
     },
     {
-     "img": "pages/p079.jpg?v=cf70dd13",
+     "img": "pages/p079.jpg?v=836d8ca4",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6317,16 +6317,16 @@ const BOOK = {
        "ex": "u7a7"
       }
      ],
-     "hd": "8807bc89",
-     "vec": "122b6060"
+     "hd": "c7bd6420",
+     "vec": "048f2a4d"
     },
     {
-     "img": "pages/p080.jpg?v=0b1690fc",
+     "img": "pages/p080.jpg?v=95cca859",
      "label": "p. 80 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 72.4,
+       "y": 73.5,
        "ex": "u7a9"
       },
       {
@@ -6336,15 +6336,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 52.5,
+       "y": 53,
        "ex": "u7a11"
       }
      ],
-     "hd": "da0b0f81",
-     "vec": "21fd63e8"
+     "hd": "2a89b58d",
+     "vec": "447da0fa"
     },
     {
-     "img": "pages/p081.jpg?v=4626ef47",
+     "img": "pages/p081.jpg?v=89e300c5",
      "label": "p. 81 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -6365,15 +6365,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 59.7,
+       "y": 64.4,
        "audio": "7.3"
       }
      ],
-     "hd": "692e2dba",
-     "vec": "433d1cb4"
+     "hd": "7146b8a0",
+     "vec": "9b485572"
     },
     {
-     "img": "pages/p082.jpg?v=9ad03c2b",
+     "img": "pages/p082.jpg?v=9e4fff90",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -6388,12 +6388,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.1,
+       "y": 69.9,
        "audio": "7.4"
       },
       {
        "x": 3.6,
-       "y": 73.7,
+       "y": 74.5,
        "ex": "u7a21"
       },
       {
@@ -6402,30 +6402,31 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "dec2182a",
-     "vec": "16789e9b"
+     "hd": "31b95399",
+     "vec": "d24c5d46"
     },
     {
-     "img": "pages/p083.jpg?v=a0a052b6",
+     "img": "pages/p083.jpg?v=7d37a86a",
      "label": "p. 83 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 54.9,
+       "y": 56.1,
        "ex": "u7a16"
       }
      ],
-     "hd": "f072eea4",
-     "vec": "8c157e62"
+     "hd": "84de8dab",
+     "vec": "880686d2"
     },
     {
-     "img": "pages/p084.jpg?v=6140cdef",
+     "img": "pages/p084.jpg?v=6b2aab29",
      "label": "p. 84 · Real-world task",
-     "hd": "fd7161d9",
-     "vec": "3fbf3448"
+     "hd": "5e7571bb",
+     "vec": "03f6132d",
+     "hotspots": []
     },
     {
-     "img": "pages/p085.jpg?v=02f0a25d",
+     "img": "pages/p085.jpg?v=f8d2a7b5",
      "label": "p. 85 · In a nutshell",
      "hotspots": [
       {
@@ -6434,8 +6435,8 @@ const BOOK = {
        "ex": "u7can"
       }
      ],
-     "hd": "a0660d21",
-     "vec": "7a12ce95"
+     "hd": "f349d3cd",
+     "vec": "8cb2b15b"
     }
    ],
    "tracks": [
@@ -6470,13 +6471,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. The email is from ___ Foods.",
-       "answer": [
-        "hanbit"
-       ]
-      },
-      {
-       "q": "2. The order number is ___.",
+       "q": "1. The order number is ___.",
        "answer": [
         "ko-2291",
         "ko 2291",
@@ -6484,13 +6479,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "3. The problem: the labels are in ___.",
+       "q": "2. The problem: the labels are in ___.",
        "answer": [
         "portuguese"
        ]
       },
       {
-       "q": "4. The stores need the products by ___.",
+       "q": "3. The stores need the products by ___.",
        "answer": [
         "friday",
         "next friday",
@@ -6499,21 +6494,13 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Use the email on page 76."
+     "note": "Use the email on page 76.",
+     "eg": "Which company is the email from? → <b>Hanbit Foods.</b>"
     },
     "u7L2a": {
      "title": "2a · Three complaints",
      "type": "quiz",
      "items": [
-      {
-       "q": "Call 1: What is the problem?",
-       "options": [
-        "The machine is broken.",
-        "The machine hasn't arrived.",
-        "The price is wrong."
-       ],
-       "answer": 1
-      },
       {
        "q": "Call 1: What does the agent offer?",
        "options": [
@@ -6552,73 +6539,63 @@ const BOOK = {
       }
      ],
      "note": "Listen to three customer service calls and choose the correct answer.",
-     "audio": "7.1"
+     "audio": "7.1",
+     "eg": "Call 1: What is the problem? → <b>The machine hasn't arrived.</b>"
     },
     "u7a3": {
      "title": "3 · Problems and solutions",
      "type": "gap",
      "items": [
       {
-       "q": "1. a refund → ___",
-       "answer": [
-        "c"
-       ]
-      },
-      {
-       "q": "2. a replacement → ___",
+       "q": "1. a replacement → ___",
        "answer": [
         "e"
        ]
       },
       {
-       "q": "3. faulty → ___",
+       "q": "2. faulty → ___",
        "answer": [
         "a"
        ]
       },
       {
-       "q": "4. damaged → ___",
+       "q": "3. damaged → ___",
        "answer": [
         "g"
        ]
       },
       {
-       "q": "5. look into → ___",
+       "q": "4. look into → ___",
        "answer": [
         "b"
        ]
       },
       {
-       "q": "6. sort out → ___",
+       "q": "5. sort out → ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "7. compensation → ___",
+       "q": "6. compensation → ___",
        "answer": [
         "d"
        ]
       },
       {
-       "q": "8. a goodwill gesture → ___",
+       "q": "7. a goodwill gesture → ___",
        "answer": [
         "f"
        ]
       }
      ],
-     "note": "a not working correctly · b try to find out the facts · c money you give back · d money or a service because of a problem · e a new product instead of a broken one · f something you give to keep a good relationship · g broken or harmed · h solve"
+     "note": "a not working correctly · b try to find out the facts · c money you give back · d money or a service because of a problem · e a new product instead of a broken one · f something you give to keep a good relationship · g broken or harmed · h solve a problem",
+     "eg": "a refund → <b>c</b>"
     },
     "u7a4": {
      "title": "4 · Leo's notes",
      "type": "gap",
      "items": [
-      {
-       "q": "The Korean flavours are ___ – Hanbit got Brazilian bars.",
-       "answer": [
-        "missing"
-       ]
-      },
       {
        "q": "I'll ___ into it with Diego today.",
        "answer": [
@@ -6649,7 +6626,8 @@ const BOOK = {
         "sort"
        ]
       }
-     ]
+     ],
+     "eg": "The Korean flavours are <b>missing</b> – Hanbit got Brazilian bars."
     },
     "u7a6": {
      "title": "6 · Polite language and past tenses",
@@ -6696,14 +6674,6 @@ const BOOK = {
      "title": "7 · Choose the correct form",
      "type": "quiz",
      "items": [
-      {
-       "q": "The system crashed while we ___ the order.",
-       "options": [
-        "were checking",
-        "checked"
-       ],
-       "answer": 0
-      },
       {
        "q": "When the parcel arrived, the box ___ damaged.",
        "options": [
@@ -6752,7 +6722,9 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "The system crashed while we <b>were checking</b> the order.",
+     "note": "Underline the correct option in each sentence."
     },
     "u7a9": {
      "title": "9 · Turning angry customers into fans",
@@ -6771,12 +6743,6 @@ const BOOK = {
        ]
       },
       {
-       "q": "Complaints are good news → paragraph ___",
-       "answer": [
-        "a"
-       ]
-      },
-      {
        "q": "The danger of silence → paragraph ___",
        "answer": [
         "e"
@@ -6789,21 +6755,13 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–E)."
+     "note": "Write the letter of the paragraph (A–E).",
+     "eg": "Complaints are good news → paragraph <b>A</b>"
     },
     "u7a10": {
      "title": "10 · Turning angry customers into fans",
      "type": "quiz",
      "items": [
-      {
-       "q": "What is the \"service recovery paradox\"?",
-       "options": [
-        "Customers who complain never come back.",
-        "Customers can be more loyal after a problem is solved well.",
-        "Good service is always expensive."
-       ],
-       "answer": 1
-      },
       {
        "q": "What should you do while the customer is explaining?",
        "options": [
@@ -6839,18 +6797,13 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "What is the \"service recovery paradox\"? → <b>Customers can be more loyal after a problem is solved well.</b>"
     },
     "u7a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
-      {
-       "q": "faithful, buying from the same company again → ___",
-       "answer": [
-        "loyal"
-       ]
-      },
       {
        "q": "reasons you give to avoid blame → ___",
        "answer": [
@@ -6869,18 +6822,13 @@ const BOOK = {
         "frustrated"
        ]
       }
-     ]
+     ],
+     "eg": "faithful, buying from the same company again → <b>loyal</b>"
     },
     "u7a12": {
      "title": "12 · A call from Hanbit Foods",
      "type": "gap",
      "items": [
-      {
-       "q": "I'm afraid there ___ to be a problem with your first delivery.",
-       "answer": [
-        "seems"
-       ]
-      },
       {
        "q": "We ___ unpacking the boxes this morning when we noticed the labels.",
        "answer": [
@@ -6912,23 +6860,16 @@ const BOOK = {
        ]
       }
      ],
-     "note": "seems · were · sorry · mind · understand · possibly",
-     "audio": "7.2"
+     "note": "possibly · mind · seems · sorry · were · understand",
+     "audio": "7.2",
+     "eg": "I'm afraid there <b>seems</b> to be a problem with your first delivery."
     },
     "u7L13": {
      "title": "13 · Sounding sympathetic",
      "type": "quiz",
      "items": [
       {
-       "q": "1. I'm really sorry about that.",
-       "options": [
-        "a",
-        "b"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "2. I do apologise.",
+       "q": "1. I do apologise.",
        "options": [
         "a",
         "b"
@@ -6936,7 +6877,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "3. I completely understand.",
+       "q": "2. I completely understand.",
        "options": [
         "a",
         "b"
@@ -6944,7 +6885,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "4. That must be very frustrating.",
+       "q": "3. That must be very frustrating.",
        "options": [
         "a",
         "b"
@@ -6952,7 +6893,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "5. Let me sort it out for you.",
+       "q": "4. Let me sort it out for you.",
        "options": [
         "a",
         "b"
@@ -6970,25 +6911,15 @@ const BOOK = {
       }
      ],
      "note": "Listen. You hear each sentence twice (a and b). Which version sounds warm and sympathetic?",
-     "audio": "7.3"
+     "audio": "7.3",
+     "eg": "I'm really sorry about that. → <b>b</b>"
     },
     "u7a16": {
      "title": "21 · Leo's reply",
      "type": "quiz",
      "items": [
       {
-       "q": "Blue: “Dear Ms Seo, Thank you for letting us know …”",
-       "options": [
-        "explanation",
-        "apology",
-        "thanks",
-        "solution",
-        "closing"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "Teal: “I am very sorry for the inconvenience …”",
+       "q": "Green: “I am very sorry for the inconvenience …”",
        "options": [
         "explanation",
         "apology",
@@ -6999,7 +6930,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Amber: “While our team was loading two containers …”",
+       "q": "Orange: “While our team was loading two containers …”",
        "options": [
         "explanation",
         "apology",
@@ -7031,20 +6962,13 @@ const BOOK = {
        ],
        "answer": 4
       }
-     ]
+     ],
+     "eg": "Blue: “Dear Ms Seo, Thank you for letting us know …” → <b>thanks</b>"
     },
     "u7a20": {
      "title": "17 · What went wrong?",
      "type": "quiz",
      "items": [
-      {
-       "q": "The team was loading two containers.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
       {
        "q": "The system crashed.",
        "options": [
@@ -7086,20 +7010,14 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "audio": "7.4"
+     "audio": "7.4",
+     "eg": "The team was loading two containers. → <b>Yes</b>",
+     "note": "Read activities 18 and 19 first. Listen for their answers too."
     },
     "u7a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
-      {
-       "q": "The containers were in Santos.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
       {
        "q": "Nordhaven was moving four containers that day.",
        "options": [
@@ -7133,18 +7051,14 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "7.4"
+     "audio": "7.4",
+     "eg": "The containers were in Santos. → <b>True</b>",
+     "note": "Then do activity 19."
     },
     "u7a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "While they were ___, the computer system crashed.",
-       "answer": [
-        "loading"
-       ]
-      },
       {
        "q": "Nobody ___.",
        "answer": [
@@ -7175,7 +7089,8 @@ const BOOK = {
         "fix"
        ]
       }
-     ]
+     ],
+     "eg": "While they were <b>loading</b>, the computer system crashed."
     },
     "u7can": {
      "title": "In a nutshell · Unit 7",
