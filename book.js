@@ -6303,7 +6303,7 @@ const BOOK = {
      "vec": "ee269b22"
     },
     {
-     "img": "pages/p079.jpg?v=836d8ca4",
+     "img": "pages/p079.jpg?v=9ab2a9fe",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6317,8 +6317,8 @@ const BOOK = {
        "ex": "u7a7"
       }
      ],
-     "hd": "c7bd6420",
-     "vec": "048f2a4d"
+     "hd": "721e1526",
+     "vec": "d6f8121d"
     },
     {
      "img": "pages/p080.jpg?v=95cca859",
@@ -6419,10 +6419,10 @@ const BOOK = {
      "vec": "880686d2"
     },
     {
-     "img": "pages/p084.jpg?v=6b2aab29",
+     "img": "pages/p084.jpg?v=24ed6275",
      "label": "p. 84 · Real-world task",
-     "hd": "5e7571bb",
-     "vec": "03f6132d",
+     "hd": "c9ff2e44",
+     "vec": "fa0a97fc",
      "hotspots": []
     },
     {
@@ -6675,10 +6675,10 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "When the parcel arrived, the box ___ damaged.",
+       "q": "While Emma ___ to Yuna, the line went dead.",
        "options": [
-        "was",
-        "was being"
+        "was talking",
+        "talked"
        ],
        "answer": 0
       },
