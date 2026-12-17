@@ -30,7 +30,7 @@ const BOOK = {
      "vec": "51e78084"
     },
     {
-     "img": "pages/p009.jpg?v=7bb60fb5",
+     "img": "pages/p009.jpg?v=c2d39d8c",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,11 +40,11 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "9443d434",
-     "vec": "d5ab5d77"
+     "hd": "9f36be7c",
+     "vec": "beb24612"
     },
     {
-     "img": "pages/p010.jpg?v=251878d4",
+     "img": "pages/p010.jpg?v=906e5d25",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,8 +58,8 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "23140fad",
-     "vec": "b52eee25"
+     "hd": "0159d9d3",
+     "vec": "06d897d0"
     },
     {
      "img": "pages/p011.jpg?v=e081c38e",
@@ -535,27 +535,6 @@ const BOOK = {
      "audio": "1.1",
      "items": [
       {
-       "q": "Rania · Job → ___",
-       "answer": [
-        "accountant",
-        "an accountant"
-       ]
-      },
-      {
-       "q": "Rania · Company / industry → ___",
-       "answer": [
-        "engineering company",
-        "an engineering company",
-        "engineering"
-       ]
-      },
-      {
-       "q": "Rania · City → ___",
-       "answer": [
-        "Cairo"
-       ]
-      },
-      {
        "q": "Lucas · Job → ___",
        "answer": [
         "customer service",
@@ -621,7 +600,8 @@ const BOOK = {
         "Prague"
        ]
       }
-     ]
+     ],
+     "eg": "Rania → <b>accountant · engineering company · Cairo</b>"
     },
     "u1L14": {
      "title": "14 · Sentence stress",
@@ -3216,7 +3196,7 @@ const BOOK = {
      "vec": "019f1341"
     },
     {
-     "img": "pages/p044.jpg?v=5a3ef87d",
+     "img": "pages/p044.jpg?v=1f2114fc",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3230,8 +3210,8 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "f1bb058a",
-     "vec": "457d07e9"
+     "hd": "b5135ca3",
+     "vec": "da7e78fe"
     },
     {
      "img": "pages/p045.jpg?v=c0e208f0",
@@ -3252,7 +3232,7 @@ const BOOK = {
      "vec": "98c673e5"
     },
     {
-     "img": "pages/p046.jpg?v=65a1e021",
+     "img": "pages/p046.jpg?v=5444ac72",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3271,11 +3251,11 @@ const BOOK = {
        "ex": "u4a11"
       }
      ],
-     "hd": "f5c87cf5",
-     "vec": "17d19b13"
+     "hd": "cbe1c00a",
+     "vec": "c62d0a2f"
     },
     {
-     "img": "pages/p047.jpg?v=c3b273da",
+     "img": "pages/p047.jpg?v=95749430",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3304,8 +3284,8 @@ const BOOK = {
        "audio": "4.3b"
       }
      ],
-     "hd": "8fbdc58c",
-     "vec": "782e1fbd"
+     "hd": "48a58093",
+     "vec": "1acc5617"
     },
     {
      "img": "pages/p048.jpg?v=a54be6d4",
@@ -3341,7 +3321,7 @@ const BOOK = {
      "vec": "e4f22258"
     },
     {
-     "img": "pages/p049.jpg?v=adfd3208",
+     "img": "pages/p049.jpg?v=d759e8e7",
      "label": "p. 49 · Writing",
      "hotspots": [
       {
@@ -3350,8 +3330,8 @@ const BOOK = {
        "ex": "u4a16"
       }
      ],
-     "hd": "2653e905",
-     "vec": "771437b1"
+     "hd": "751a5858",
+     "vec": "05d80c06"
     },
     {
      "img": "pages/p050.jpg?v=34321882",
