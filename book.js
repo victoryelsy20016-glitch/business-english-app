@@ -6344,7 +6344,7 @@ const BOOK = {
      "vec": "447da0fa"
     },
     {
-     "img": "pages/p081.jpg?v=89e300c5",
+     "img": "pages/p081.jpg?v=dcb6d35e",
      "label": "p. 81 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -6369,8 +6369,8 @@ const BOOK = {
        "audio": "7.3"
       }
      ],
-     "hd": "7146b8a0",
-     "vec": "9b485572"
+     "hd": "2d165def",
+     "vec": "37c83b89"
     },
     {
      "img": "pages/p082.jpg?v=9e4fff90",
