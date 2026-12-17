@@ -178,13 +178,13 @@ def p14():
 <div style="width:15mm;height:15mm;border-radius:50%;overflow:hidden;flex:0 0 15mm">{photo('av-' + s, n, '', style='width:100%;height:100%')}</div>
 <div><div style="font:700 13.4px Montserrat">{n}</div><div style="font-size:11.2px;color:#5d6b7e">{c}</div></div></div>''' for s, n, c in (('leo', 'Leo Martins', 'São Paulo'), ('hana', 'Hana Kim', 'Seoul'), ('tom', 'Tom Clarke', 'Rotterdam')))
     left = [ex(16, 'Look at the name badges. Predict: what jobs might the three people have? What will they ask each other?', 'p', 3),
-            ex(17, 'Listen to the episode. Choose the correct answer.', 'i', 3, audio='1.4', hs='u1a21', body=ol([
+            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and choose the correct answer. Listen for the answers to 18 and 19 too.', 'i', 3, audio='1.4', hs='u1a21', body=ol([
                 qopts('Where did Hana and Tom meet?', ['in London', 'at the summit', 'in Seoul']),
                 qopts('How well do Hana and Tom know each other?', ['old colleagues', 'they met a few minutes ago', 'they are friends']),
                 qopts('Why does the conversation end?', ['Hana has to make a call', 'a session is starting', 'Leo needs to leave'])], 'li')),
-            lex(ex(18, 'Listen again and complete the table below.', 'i', 5, audio='1.4b', body=table(['Name', 'Job', 'Industry', 'Extra detail'], [['Leo', '', '', ''], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt keycol', ['16%', '28%', '26%', '30%'])), 'u1L22')]
+            lex(ex(18, 'Listen again and complete the table below. Then do activity 19.', 'i', 5, audio='1.4b', body=table(['Name', 'Job', 'Industry', 'Extra detail'], [['Leo', '', '', ''], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt keycol', ['16%', '28%', '26%', '30%'])), 'u1L22')]
     tk = ["Do you mind if I join you?", "May I introduce myself?", "What brings you to …?", "That must be challenging.", "I'd love to hear more about …", "Let's keep in touch.", "Sorry to interrupt, but …", "It's been really nice talking to you."]
-    right = [ex(19, 'Which expressions do the speakers use? Tick (✓) them. Then check in the audioscript on page 156.', 'i', 3, hs='u1a23', body=cbs(tk)),
+    right = [ex(19, 'Which expressions do the speakers use? Tick (✓) them. Then check your answers in the audioscript on page 156.', 'i', 3, hs='u1a23', body=cbs(tk)),
              ex(20, 'What do you think happens next? Will Leo and Hana work together? Tell your partner.', 'p', 3),
              box('tip', 'Next in Connected', '<p>Episode 2: <i>You\'re on mute!</i> – Leo and Hana have their first video call.</p>')]
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 1</span>

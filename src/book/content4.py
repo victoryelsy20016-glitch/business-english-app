@@ -243,3 +243,6 @@ TEST = {
  'writing_crit': [('Content', 'Decisions, 2 action points, next meeting', 3), ('Language', 'agreed / decided; who, what, when', 3), ('Vocabulary', 'Meeting vocabulary from the unit', 2), ('Organisation', 'Clear parts; 80–120 words', 2)],
  'model': "Hi all, thanks for a quick meeting this morning. We agreed to buy a new coffee machine for the second floor, and we decided to choose a model with plant-based milk. Action points: Ana – compare three models and send the prices by Wednesday. Diego – ask the cleaning team about the best place by Friday. Our next meeting is on Monday 3 June at 10.00, when we will make the final decision. Let me know if I've missed anything. Best, Rafael (84 words)",
 }
+
+EX['u4a20']['note'] = 'Read activities 18 and 19 first. Listen for their answers too.'
+EX['u4a21']['note'] = 'Then do activity 19.'

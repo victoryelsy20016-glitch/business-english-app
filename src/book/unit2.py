@@ -243,11 +243,11 @@ def p24():
     screen = (f'<div style="background:#13223a;border-radius:2.6mm;padding:2.6mm;display:flex;gap:2.6mm;margin-bottom:4.4mm">'
               f'{tile("u2-call-leo", "Leo · São Paulo · 8:02 a.m.", mute)}{tile("u2-call-hana", "Hana · Seoul · 8:02 p.m.", join)}</div>')
     left = [ex(16, 'Look at the screen. How do you think Leo feels? What will they talk about?', 'p', 3),
-            ex(17, 'Listen to the episode. Choose the correct answer.', 'i', 4, audio='2.4', hs='u2a20', body=ol([
+            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and choose the correct answer. Listen for the answers to 18 and 19 too.', 'i', 4, audio='2.4', hs='u2a20', body=ol([
                 'Leo thanks Hana for …' + abc(['staying late', 'sending the link', 'reading his email']), 'The recruitment process usually takes about …' + abc(['two weeks', 'six weeks', 'three months']),
                 'Tom joins the call because he wants …' + abc(['a link', 'a job', 'the delivery dates'])], 'li tight')),
-            lex(ex(18, "Listen again and complete Hana's notes.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr', ['48%', '52%'])), 'u2L21')]
-    right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check in the audioscript on page 157.', 'i', 3, hs='u2a22', body=lrows([
+            lex(ex(18, "Listen again and complete Hana's notes. Then do activity 19.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr', ['48%', '52%'])), 'u2L21')]
+    right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check your answers in the audioscript on page 157.', 'i', 3, hs='u2a22', body=lrows([
                 'Could you tell me how long the process usually takes?', 'I was wondering if you could send me a short job description.', 'Can I get back to you on that?',
                 'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."], LB, 'u')),
              ex(20, "Discuss. What are the 'rules' for video calls in your company or country? Camera on or off? Who speaks first? Is it OK to eat?", 'g', 5),

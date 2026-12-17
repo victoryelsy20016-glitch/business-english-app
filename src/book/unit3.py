@@ -201,11 +201,11 @@ def p33():
 
 def p34():
     left = [ex(16, 'Look at the photo. What do you think Hana and Tom want to see at Verdeo? What questions will they ask?', 'p', 3),
-            ex(17, 'Listen to the episode. Number the places in the order they visit them.', 'i', 4, audio='3.3', hs='u3a20',
+            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and number the places in the order they visit them. Listen for the answers to 18 and 19 too.', 'i', 4, audio='3.3', hs='u3a20',
                body='<div class="ord" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div><span class="lbox"></span><span>{p}</span></div>' for p in ['the lab', 'the marketing area', 'the canteen', 'the warehouse']) + '</div>'),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='3.3b', hs='u3a21', body=lrows(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='3.3b', hs='u3a21', body=lrows(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
                 'New flavours are tested by customers in the lab.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.'], TF))]
-    right = [ex(19, 'Complete what Leo says. Then check in the audioscript on page 158.', 'i', 4, hs='u3a22', body=abc(['Let me <b>show</b> you around.', f'This is {B()} the magic happens.',
+    right = [ex(19, 'Complete what Leo says. Then check your answers in the audioscript on page 158.', 'i', 4, hs='u3a22', body=abc(['Let me <b>show</b> you around.', f'This is {B()} the magic happens.',
                 f"They're {B()} on the campaign for Korea at the moment.", f'All our new flavours {B()} here first.', f"I'd like you to {B()} Diego. He's in {B()} of logistics."], 1, [EX, '1.', '2.', '3.', '4.'])),
              ex(20, 'Discuss. If a visitor came to your workplace or school, where would you take them first? What would you not show them?', 'g', 5),
              box('tip', 'Next in Connected', '<p>Episode 4: <i>Any other business?</i> – Leo has his first meeting with the CEO about the Asia launch.</p>')]

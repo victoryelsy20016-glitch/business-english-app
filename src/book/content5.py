@@ -196,3 +196,6 @@ TEST = {
  'writing_crit': [('Content', 'Apology, reason, two options, confirmation', 3), ('Language', 'Future forms and polite phrases', 3), ('Time zones', 'Times clear for both people', 2), ('Organisation', 'Clear parts; 70–100 words', 2)],
  'model': "Hi Min-ji, I'm really sorry, but I'm afraid I can't make our call on Friday at 9.00. I've got a doctor's appointment that morning. Would Thursday at the same time work for you instead? That's 21.00 in Seoul, I think. Alternatively, I could do Monday at 8.00 my time (20.00 for you). Could you let me know which option is better? I'll send a new invitation as soon as you confirm. Thanks for being so flexible! Best, Leo (83 words)",
 }
+
+EX['u5a20']['note'] = 'Read activities 18 and 19 first. Listen for their answers too.'
+EX['u5a21']['note'] = 'Then do activity 19.'
