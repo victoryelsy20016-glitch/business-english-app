@@ -66,11 +66,13 @@ EX = {
    ('Some boxes are also ___.', ['damaged']), ('Offer a full ___ or a replacement?', ['refund']),
    ('Maybe a goodwill ___: free samples.', ['gesture']), ('We\'ll ___ it out by Wednesday!', ['sort'])]),
  'u7a6': quiz('6 · Polite language and past tenses', [
-   ('Which sentence is the most polite?', ['Send me the photos.', 'Would you mind sending me the photos?', 'You must send me the photos.'], 1),
-   ('After "Would you mind …?" we use …', ['the infinitive', 'the -ing form', 'to + infinitive'], 1),
-   ('"We were loading the container when the system crashed." Which action was longer?', ['were loading', 'crashed'], 0),
-   ('Which tense do we use for the action that interrupts?', ['Past Continuous', 'Past Simple'], 1)],
-   note='Look at the sentences on page 79.'),
+   ("We use \"I'm afraid\" to give ___ news.", ['bad', 'good'], 0),
+   ('After "Would you mind …?" we use ___.', ['to send', 'sending'], 1),
+   ('"Could you possibly …?" is a ___ request.', ['polite', 'direct'], 0),
+   ('The Past Continuous is the ___ action.', ['longer', 'shorter'], 0),
+   ('The Past Simple is the action that ___.', ['continues', 'interrupts'], 1),
+   ('We often use ___ before the Past Continuous.', ['when', 'while'], 1)],
+   note='Read the sentences in the table on page 79. Then choose the correct option in each rule.'),
  'u7a7': quiz('7 · Choose the correct form', [
    ('The system crashed while we ___ the order.', ['were checking', 'checked'], 0),
    ('While Emma ___ to Yuna, the line went dead.', ['was talking', 'talked'], 0),
@@ -144,9 +146,7 @@ _ex('u7a20', 'The team was loading two containers. → <b>Yes</b>', note=None)
 _ex('u7a21', 'The containers were in Santos. → <b>True</b>', note='Then do activity 19.')
 _ex('u7a22', 'While they were <b>loading</b>, the computer system crashed.')
 _ex('u7a16', 'Blue: “Dear Ms Seo, Thank you for letting us know …” → <b>thanks</b>')
-EX['u7a6']['eg'] = 'Which phrase is for bad news? → <b>I\'m afraid</b>'
-EX['u7a6']['items'][0]['q'] = 'Circle the more polite one.'
-EX['u7a6']['items'][0]['options'] = ['Send me the photos', 'Would you mind sending me the photos?']
+_ex('u7a6', "We use <i>I'm afraid</i> to give <b>bad</b> news.")
 EX['u7a4']['note'] = 'Use the words in the table on the left (page 78).'
 # answers must not follow a predictable order
 _it = EX['u7a7']['items']
@@ -188,7 +188,7 @@ PAGES = {
    it(5, 'Your story', 'Pairs · 5 min', 5, "<p>Students tell a complaint story using at least five words from the table. The partner says what the company should have done.</p>"),
    bx('bc', 'Business culture · Complaining across cultures', "<p>In some cultures customers complain directly and expect a fast solution; in others, people prefer not to complain at all – they simply don't come back. A silent customer is not always a happy customer. Ask: <i>How do people complain in your country?</i></p>")]},
  '79': {'title': 'Grammar · We were loading the container when …', 'items': [
-   it(6, 'Polite language and past tenses', 'Individual → pairs · 6 min', 6, A('EX I\'m afraid · 1 Would you mind sending me the photos?  2 the -ing form  3 were loading  4 Past Simple') + X('CONCEPT CHECK', "<i>We were loading the container when the system crashed.</i> Which started first? (loading) Did the loading stop? (Yes – the crash interrupted it.)")),
+   it(6, 'Polite language and past tenses', 'Individual → pairs · 6 min', 6, A('EX bad · 1 sending  2 polite  3 longer  4 interrupts  5 while') + X('CONCEPT CHECK', "<i>We were loading the container when the system crashed.</i> Which started first? (loading) Did the loading stop? (Yes – the crash interrupted it.)")),
    it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX were checking · 1 was talking  2 sending  3 if  4 seems  5 were unpacking  6 possibly') + X('WATCH OUT', 'State verbs (<i>be, know, seem</i>) are not usually used in the continuous form: <i>the box was damaged</i>.')),
    it(8, 'What went wrong?', 'Pairs · 5 min', 5, "<p>Students use the prompts to explain a problem politely, e.g. <i>I'm afraid we were updating the website when it crashed, so your order wasn't saved.</i></p>"),
    bx('ul', 'Polite language', "<p>Drill the softeners with a friendly fall: <i>I'm afraid … · There seems to be … · Would you mind …? · I was wondering if …</i> Remind students that in English, directness can sound rude, especially in writing.</p>")]},
