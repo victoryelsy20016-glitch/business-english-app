@@ -21,7 +21,6 @@ def p1():
                      for x, s in ((15.7, 'fm-thumb1'), (76.2, 'fm-thumb2'), (136.7, 'fm-thumb3')))
     body = f'''<div style="position:absolute;inset:0;background:#13213b"></div>
 <img src="{uimg(bg)}" style="position:absolute;left:0;top:0;width:210mm;height:226mm;object-fit:cover;object-position:center top">
-<div style="position:absolute;left:0;right:0;top:0;height:60mm;background:linear-gradient(180deg,rgba(19,33,59,.55),rgba(19,33,59,0))"></div>
 <div style="position:absolute;left:16mm;top:11mm;font:800 39px/1.05 Montserrat;color:#fff;letter-spacing:-.005em">BUSINESS ENGLISH<br><span style="color:#e8a038">IN PRACTICE</span></div>
 <div style="position:absolute;right:16mm;top:24mm;text-align:right"><div style="font:700 12px Montserrat;letter-spacing:.24em;color:#fff">STUDENT'S BOOK</div>
 <div style="display:inline-block;margin-top:1.4mm;background:#1ea898;color:#fff;border-radius:4mm;padding:1mm 4mm;font:700 11.4px Montserrat;letter-spacing:.06em">B1+ · INTERMEDIATE</div></div>
