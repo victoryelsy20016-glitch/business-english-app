@@ -986,7 +986,7 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 .vgrab{display:none}
 /* back swipe from the left edge (like iPhone) */
 #edgeBack{position:fixed;left:0;top:0;bottom:0;width:34px;z-index:32;touch-action:none;display:none}
-body.canback:not(.fs) #edgeBack{display:block}
+body.canback:not(.fs) #edgeBack{display:none !important}   /* the swipe-from-the-left-edge to leave a screen is turned off */
 .vproxy{position:fixed;z-index:30;overflow:hidden;background:var(--bg);pointer-events:none;will-change:transform,opacity;contain:layout paint;transform-origin:0 0;backface-visibility:hidden}
 .vproxy>.view{display:block !important;position:absolute !important;left:0;width:100%;margin:0 !important;animation:none !important}
 #pdim{position:fixed;inset:0;z-index:29;background:#0b1422;opacity:0;pointer-events:none;will-change:opacity;display:none}
@@ -2231,6 +2231,7 @@ function bounds(z){
 const clampv = (v, [a, b]) => Math.max(a, Math.min(b, v));
 function applyT(){
   const w = $('pagewrap'); if (!w) return;
+  if (!isFinite(V.zoom) || V.zoom <= 0 || !isFinite(V.tx) || !isFinite(V.ty)){ V.zoom = 1; V.tx = V.ty = 0; }
   w.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate3d(${V.tx}px,${V.ty}px,0) scale(${V.zoom})`; w.style.setProperty('--z', Math.max(1, V.zoom * .75));
   V.scale = V.base * V.zoom;
   clearTimeout(applyT.h); applyT.h = setTimeout(() => {      // the finger has stopped: redraw sharp, then pick the page size
@@ -2255,7 +2256,7 @@ function animT(z, tx, ty, dur, done){
 /* zoom to z keeping the screen point (cx, cy) still */
 function zoomAt(z, cx, cy, anim){
   const st = $('stage'), r = st.getBoundingClientRect(), w = $('pagewrap');
-  z = Math.max(1, Math.min(MAXZ, z));
+  z = isFinite(z) ? Math.max(1, Math.min(MAXZ, z)) : 1;
   cx = cx ?? r.left + st.clientWidth / 2; cy = cy ?? r.top + st.clientHeight / 2;
   const px = cx - r.left - w.offsetLeft, py = cy - r.top - w.offsetTop;   // point in stage-local layout coords
   const ux = (px - V.tx) / V.zoom, uy = (py - V.ty) / V.zoom;            // same point in unzoomed page coords
@@ -2273,6 +2274,9 @@ function fit(){
   st.classList.toggle('wide', WIDE);
   const cs = getComputedStyle(st), px = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0), py = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
   const base = WIDE ? Math.min(2, (Math.min(st.clientWidth - px - 150, 780)) / PW) : Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
+  if (!isFinite(base) || base < 0.12 || st.clientWidth < 120){            // the screen was momentarily collapsed (toolbar, rotation, gesture): never shrink the page to a speck, try again
+    clearTimeout(fit.rt); if ((fit.tries = (fit.tries || 0) + 1) < 12) fit.rt = setTimeout(fit, 160); return; }
+  fit.tries = 0;
   if (WIDE) st.style.height = Math.ceil(PH * base + py + 24) + 'px';
   V.base = base; V.scale = base * V.zoom;
   wrap.querySelectorAll('.page').forEach((pg, j) => {
@@ -2492,7 +2496,8 @@ function bindViewer(){
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 10) tap = null;
     if (pin && pts.size >= 2){
-      const t = two(), z = Math.max(0.85, Math.min(MAXZ + 0.5, pin.z * t.d / pin.d));
+      const t = two(); if (!(pin.d > 8)){ pin.d = Math.max(8, t.d); pin.z = V.zoom; pin.x = t.x; pin.y = t.y; return; }   // two fingers on the same spot: wait until they separate
+      const z = Math.max(0.85, Math.min(MAXZ + 0.5, pin.z * t.d / pin.d));
       zoomAt(z, pin.x, pin.y);                       // zoom around where the fingers started…
       V.tx += t.x - pin.x; V.ty += t.y - pin.y;      // …and follow the fingers as they move
       pin.x = t.x; pin.y = t.y; pin.z = V.zoom; pin.d = t.d; applyT();
