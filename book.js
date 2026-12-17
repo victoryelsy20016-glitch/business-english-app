@@ -7135,7 +7135,7 @@ const BOOK = {
    "icon": "box",
    "pages": [
     {
-     "img": "pages/p086.jpg?v=e416007b",
+     "img": "pages/p086.jpg?v=f8c58330",
      "label": "p. 86 · Opener",
      "hotspots": [
       {
@@ -7144,11 +7144,11 @@ const BOOK = {
        "ex": "u8a1b"
       }
      ],
-     "hd": "f8797ee6",
-     "vec": "dd610b94"
+     "hd": "5601de5e",
+     "vec": "f846eb8f"
     },
     {
-     "img": "pages/p087.jpg?v=8561dfc4",
+     "img": "pages/p087.jpg?v=fc8b9e30",
      "label": "p. 87 · Opener",
      "hotspots": [
       {
@@ -7158,11 +7158,11 @@ const BOOK = {
        "lex": "u8L2a"
       }
      ],
-     "hd": "2658dca6",
-     "vec": "f863ebe8"
+     "hd": "b412da10",
+     "vec": "0b63d09d"
     },
     {
-     "img": "pages/p088.jpg?v=507ae617",
+     "img": "pages/p088.jpg?v=7b36ee11",
      "label": "p. 88 · Vocabulary",
      "hotspots": [
       {
@@ -7172,15 +7172,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 40.9,
+       "y": 47.1,
        "ex": "u8a4"
       }
      ],
-     "hd": "af067965",
-     "vec": "d4670177"
+     "hd": "98f112ea",
+     "vec": "5bfd7d7c"
     },
     {
-     "img": "pages/p089.jpg?v=bc6c4b07",
+     "img": "pages/p089.jpg?v=37fed3e6",
      "label": "p. 89 · Grammar",
      "hotspots": [
       {
@@ -7190,20 +7190,20 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 51.6,
+       "y": 61,
        "ex": "u8a7"
       }
      ],
-     "hd": "e6a3253d",
-     "vec": "8a5a68d3"
+     "hd": "b65a7c76",
+     "vec": "ddfbdadb"
     },
     {
-     "img": "pages/p090.jpg?v=8805f8db",
+     "img": "pages/p090.jpg?v=8429bc9a",
      "label": "p. 90 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 64.4,
+       "y": 65.6,
        "ex": "u8a9"
       },
       {
@@ -7213,15 +7213,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 47.5,
+       "y": 56.2,
        "ex": "u8a11"
       }
      ],
-     "hd": "67a8d47e",
-     "vec": "6414b471"
+     "hd": "ea67424c",
+     "vec": "f444b78f"
     },
     {
-     "img": "pages/p091.jpg?v=50214aae",
+     "img": "pages/p091.jpg?v=6add51f7",
      "label": "p. 91 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -7242,15 +7242,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 60,
+       "y": 60.7,
        "audio": "8.3"
       }
      ],
-     "hd": "b1a58037",
-     "vec": "fe2d9d3d"
+     "hd": "a9f28507",
+     "vec": "04588e91"
     },
     {
-     "img": "pages/p092.jpg?v=ce65f614",
+     "img": "pages/p092.jpg?v=71f98e1f",
      "label": "p. 92 · Connected · Ep. 8",
      "hotspots": [
       {
@@ -7265,12 +7265,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.7,
+       "y": 68.6,
        "audio": "8.4"
       },
       {
        "x": 3.6,
-       "y": 74.3,
+       "y": 73.2,
        "ex": "u8a21"
       },
       {
@@ -7279,30 +7279,30 @@ const BOOK = {
        "ex": "u8a22"
       }
      ],
-     "hd": "442d7152",
-     "vec": "7aeab134"
+     "hd": "8e847956",
+     "vec": "61235177"
     },
     {
-     "img": "pages/p093.jpg?v=28b35822",
+     "img": "pages/p093.jpg?v=272e0748",
      "label": "p. 93 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 40.3,
+       "y": 41.5,
        "ex": "u8a16"
       }
      ],
-     "hd": "61ee9563",
-     "vec": "1e332a19"
+     "hd": "032d28d1",
+     "vec": "5b4171e6"
     },
     {
-     "img": "pages/p094.jpg?v=60651bfc",
+     "img": "pages/p094.jpg?v=5e53b968",
      "label": "p. 94 · Real-world task",
-     "hd": "f15a8706",
-     "vec": "aeb31b41"
+     "hd": "525b6f80",
+     "vec": "3c5db3ab"
     },
     {
-     "img": "pages/p095.jpg?v=5fb42ba0",
+     "img": "pages/p095.jpg?v=1986bee0",
      "label": "p. 95 · In a nutshell",
      "hotspots": [
       {
@@ -7311,8 +7311,8 @@ const BOOK = {
        "ex": "u8can"
       }
      ],
-     "hd": "4a98ca18",
-     "vec": "d6a5a35b"
+     "hd": "93872782",
+     "vec": "0a93e130"
     }
    ],
    "tracks": [
@@ -7332,7 +7332,7 @@ const BOOK = {
      "id": "8.3",
      "title": "Stress in compound nouns",
      "src": "",
-     "script": "1 SHELF life · 2 PRICE point · 3 SNACK bar · 4 TRADE fair · 5 CUSTOMER service · 6 SALES team\n1 The shelf life is nine months. 2 What's the price point? 3 It's a healthy snack bar. 4 We met at a trade fair. 5 Call customer service. 6 Our sales team is in Seoul."
+     "script": "EX SHELF life · 1 PRICE point · 2 SNACK bar · 3 TRADE fair · 4 CUSTOMER service · 5 SALES team\nEX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack bar. 3 We met at a trade fair. 4 Call customer service. 5 Our sales team is in Seoul."
     },
     {
      "id": "8.4",
@@ -7347,155 +7347,139 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. There are ___ flavours.",
-       "answer": [
-        "3",
-        "three"
-       ]
-      },
-      {
-       "q": "2. Each bar weighs ___ grams.",
+       "q": "1. How much does each bar weigh? ___",
        "answer": [
         "40",
-        "forty"
+        "40 g",
+        "40 grams",
+        "forty",
+        "forty grams"
        ]
       },
       {
-       "q": "3. The shelf life is ___ months.",
+       "q": "2. What is the shelf life? ___",
        "answer": [
+        "9 months",
+        "nine months",
         "9",
         "nine"
        ]
       },
       {
-       "q": "4. The packaging is made of recyclable ___.",
+       "q": "3. What is the packaging made of? ___",
        "answer": [
+        "recyclable paper",
         "paper"
        ]
       }
      ],
-     "note": "Use the product card on page 86."
+     "note": "Use the product card on page 86.",
+     "eg": "How many flavours are there? → <b>Three.</b>"
     },
     "u8L2a": {
      "title": "2a · Three products",
      "type": "quiz",
      "items": [
       {
-       "q": "The new chair is …",
+       "q": "Cloud plan: compared with the big names, it is …",
        "options": [
-        "cheaper than the old one",
-        "slightly more expensive but far more comfortable",
-        "exactly the same price"
+        "less secure",
+        "just as secure",
+        "much cheaper"
        ],
        "answer": 1
       },
       {
-       "q": "What is special about the cloud storage plan?",
+       "q": "Cloud plan: what is the benefit?",
        "options": [
-        "two terabytes for the price of one",
-        "it's free",
-        "it's the fastest"
+        "It is the fastest.",
+        "You get a free phone.",
+        "You never have to delete your photos."
        ],
-       "answer": 0
+       "answer": 2
       },
       {
-       "q": "The cloud plan is …",
+       "q": "Headphones: compared with the basic ones, they are …",
        "options": [
-        "less secure than the big names",
-        "just as secure as the big names"
+        "cheaper",
+        "the same price",
+        "not as cheap"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
-       "q": "The headphones are …",
+       "q": "Headphones: what is the benefit?",
        "options": [
-        "cheaper than the basic ones",
-        "not as cheap as the basic ones"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "What is the benefit of the headphones?",
-       "options": [
-        "You can work without distractions.",
         "They are waterproof.",
-        "They have a long battery life."
+        "You can work without distractions.",
+        "They last a long time."
        ],
-       "answer": 0
+       "answer": 1
       }
      ],
      "note": "Listen to three product descriptions and choose the correct answer.",
-     "audio": "8.1"
+     "audio": "8.1",
+     "eg": "Chair: compared with the old model, it is … → <b>slightly more expensive</b>"
     },
     "u8a3": {
      "title": "3 · Describing products",
      "type": "gap",
      "items": [
       {
-       "q": "1. feature → ___",
-       "answer": [
-        "c"
-       ]
-      },
-      {
-       "q": "2. benefit → ___",
+       "q": "1. benefit → ___",
        "answer": [
         "f"
        ]
       },
       {
-       "q": "3. shelf life → ___",
+       "q": "2. shelf life → ___",
        "answer": [
         "a"
        ]
       },
       {
-       "q": "4. price point → ___",
+       "q": "3. price point → ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "5. range → ___",
+       "q": "4. range → ___",
        "answer": [
         "b"
        ]
       },
       {
-       "q": "6. durable → ___",
+       "q": "5. durable → ___",
        "answer": [
         "g"
        ]
       },
       {
-       "q": "7. user-friendly → ___",
+       "q": "6. user-friendly → ___",
        "answer": [
         "d"
        ]
       },
       {
-       "q": "8. eco-friendly → ___",
+       "q": "7. eco-friendly → ___",
        "answer": [
         "e"
        ]
       }
      ],
-     "note": "a how long a product can stay in a shop · b a group of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps the customer · g strong, lasting a long time · h the price at which a product is sold"
+     "note": "a how long it stays good in a shop · b a group of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps you · g strong, lasting · h the price at which it is sold",
+     "eg": "feature → <b>c</b>"
     },
     "u8a4": {
      "title": "4 · A product review",
      "type": "gap",
      "items": [
       {
-       "q": "It's the most ___ bag I've ever had – it's ten years old!",
+       "q": "The zips are very ___ – even my mum uses them easily.",
        "answer": [
-        "durable"
-       ]
-      },
-      {
-       "q": "The zips are very ___ – my mum uses them easily.",
-       "answer": [
-        "user-friendly"
+        "user-friendly",
+        "user friendly"
        ]
       },
       {
@@ -7517,71 +7501,75 @@ const BOOK = {
        ]
       },
       {
-       "q": "It's ___-friendly too: made from recycled bottles.",
+       "q": "It's also ___: made from recycled bottles.",
        "answer": [
-        "eco"
+        "eco-friendly",
+        "eco friendly"
        ]
       }
-     ]
+     ],
+     "note": "Use the words in the table on the left (page 88).",
+     "eg": "It's the most <b>durable</b> bag I've ever had – it's ten years old!"
     },
     "u8a6": {
      "title": "6 · Comparing",
      "type": "quiz",
      "items": [
       {
-       "q": "How do we make the comparative of a short adjective like cheap?",
+       "q": "Long adjectives form the comparative with ___.",
        "options": [
-        "more cheap",
-        "cheaper"
+        "-er",
+        "more"
        ],
        "answer": 1
       },
       {
-       "q": "Which word shows a big difference?",
+       "q": "We form the superlative of a short adjective with ___.",
        "options": [
-        "slightly",
-        "much"
+        "the most",
+        "the + -est"
        ],
        "answer": 1
       },
       {
-       "q": "\"It's not as sweet as the original\" means …",
+       "q": "___ shows a big difference.",
        "options": [
-        "it's sweeter",
-        "it's less sweet"
+        "Much",
+        "Slightly"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"It isn't as sweet as the original\" means it is ___.",
+       "options": [
+        "sweeter",
+        "less sweet"
        ],
        "answer": 1
       },
       {
-       "q": "Which is correct?",
+       "q": "The superlative of good is ___.",
        "options": [
-        "the most good",
-        "the best"
+        "the best",
+        "the most good"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
-     "note": "Look at the sentences on page 89."
+     "note": "Read the sentences in the table on page 89. Then choose the correct option in each rule.",
+     "eg": "Short adjectives form the comparative with (<b>-er</b> / more)."
     },
     "u8a7": {
      "title": "7 · Choose the correct form",
      "type": "quiz",
      "items": [
       {
-       "q": "This model is ___ than the old one.",
-       "options": [
-        "lighter",
-        "more light"
-       ],
-       "answer": 0
-      },
-      {
        "q": "It's ___ the cheapest option on the market.",
        "options": [
-        "by far",
-        "a lot"
+        "a lot",
+        "by far"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "The new bar is ___ as sweet as the old one.",
@@ -7594,18 +7582,18 @@ const BOOK = {
       {
        "q": "This plan is ___ more expensive – only €1 more.",
        "options": [
-        "slightly",
-        "far"
+        "far",
+        "slightly"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "It's the ___ product we've ever made.",
        "options": [
-        "most popular",
-        "popularest"
+        "popularest",
+        "most popular"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Our delivery is ___ than theirs.",
@@ -7618,12 +7606,14 @@ const BOOK = {
       {
        "q": "It isn't ___ good as I expected.",
        "options": [
-        "as",
-        "so much"
+        "so much",
+        "as"
        ],
-       "answer": 0
+       "answer": 1
       }
-     ]
+     ],
+     "note": "Underline the correct option in each sentence.",
+     "eg": "This model is (<b>lighter</b> / more light) than the old one."
     },
     "u8a9": {
      "title": "9 · Don't sell the drill",
@@ -7636,9 +7626,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "Three steps → paragraph ___",
+       "q": "Keep it short → paragraph ___",
        "answer": [
-        "c"
+        "d"
        ]
       },
       {
@@ -7646,79 +7636,66 @@ const BOOK = {
        "answer": [
         "a"
        ]
-      },
-      {
-       "q": "Keep it short → paragraph ___",
-       "answer": [
-        "d"
-       ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–D)."
+     "note": "Write the letter of the paragraph (A–D).",
+     "eg": "Three steps → paragraph <b>C</b>"
     },
     "u8a10": {
      "title": "10 · Don't sell the drill – sell the hole",
      "type": "quiz",
      "items": [
       {
-       "q": "What do customers really buy?",
+       "q": "In paragraph B, why is the second seller better?",
        "options": [
-        "features",
-        "what the features do for them",
-        "the cheapest product"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Why is the second laptop seller better?",
-       "options": [
-        "He is cheaper.",
         "He talks about benefits.",
+        "He is cheaper.",
         "He knows more features."
-       ],
-       "answer": 1
-      },
-      {
-       "q": "What is the first step of a good demo?",
-       "options": [
-        "show all the features",
-        "find out what the customer needs",
-        "give the price"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "How many features should you show?",
-       "options": [
-        "two or three",
-        "all of them",
-        "ten"
        ],
        "answer": 0
       },
       {
-       "q": "After how long did viewers stop watching online demos?",
+       "q": "In paragraph C, what is the first step of a good demo?",
        "options": [
-        "30 seconds",
-        "two and a half minutes",
-        "ten minutes"
+        "show all the features",
+        "give the price",
+        "find out what the customer needs"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "In paragraph C, how many features should you show?",
+       "options": [
+        "all of them",
+        "two or three",
+        "ten"
        ],
        "answer": 1
+      },
+      {
+       "q": "In paragraph D, after how long did viewers stop watching online demos, on average?",
+       "options": [
+        "30 seconds",
+        "ten minutes",
+        "two and a half minutes"
+       ],
+       "answer": 2
       }
-     ]
+     ],
+     "eg": "In paragraph A, what do customers really buy? → <b>What the features do for them.</b>"
     },
     "u8a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
       {
-       "q": "a tool for making holes → a ___",
+       "q": "people who watch something → ___",
        "answer": [
-        "drill"
+        "viewers"
        ]
       },
       {
-       "q": "becomes slower → slows ___",
+       "q": "gets slower → slows ___",
        "answer": [
         "down"
        ]
@@ -7728,27 +7705,16 @@ const BOOK = {
        "answer": [
         "translate"
        ]
-      },
-      {
-       "q": "people who watch something → ___",
-       "answer": [
-        "viewers"
-       ]
       }
-     ]
+     ],
+     "eg": "a tool for making holes → <b>drill</b>"
     },
     "u8a12": {
      "title": "12 · Features and benefits",
      "type": "gap",
      "items": [
       {
-       "q": "They're ___ sweet, because Korean customers prefer that.",
-       "answer": [
-        "less"
-       ]
-      },
-      {
-       "q": "The bars are a bit ___ – forty grams instead of fifty.",
+       "q": "And they're a bit ___ – forty grams instead of fifty.",
        "answer": [
         "smaller"
        ]
@@ -7778,28 +7744,37 @@ const BOOK = {
        ]
       }
      ],
-     "note": "less · smaller · perfect · means · longer · waste",
-     "audio": "8.2"
+     "note": "means · less · waste · smaller · longer · perfect",
+     "audio": "8.2",
+     "eg": "They're <b>less</b> sweet, because Korean customers prefer that."
     },
     "u8L13": {
      "title": "13 · Stress in compound nouns",
      "type": "quiz",
      "items": [
       {
-       "q": "shelf life",
+       "q": "price point",
        "options": [
-        "SHELF life",
-        "shelf LIFE"
+        "price POINT",
+        "PRICE point"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "snack bar",
+       "options": [
+        "SNACK bar",
+        "snack BAR"
        ],
        "answer": 0
       },
       {
-       "q": "price point",
+       "q": "trade fair",
        "options": [
-        "PRICE point",
-        "price POINT"
+        "trade FAIR",
+        "TRADE fair"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "customer service",
@@ -7812,80 +7787,72 @@ const BOOK = {
       {
        "q": "sales team",
        "options": [
-        "SALES team",
-        "sales TEAM"
+        "sales TEAM",
+        "SALES team"
        ],
-       "answer": 0
+       "answer": 1
       }
      ],
-     "note": "Listen. Where is the stress?",
-     "audio": "8.3"
+     "note": "Listen and choose the stressed word in each compound noun.",
+     "audio": "8.3",
+     "eg": "shelf life → <b>SHELF life</b>"
     },
     "u8a16": {
      "title": "21 · A product description",
      "type": "quiz",
      "items": [
       {
-       "q": "Blue: “Meet the Verdeo Yuzu Bar …”",
-       "options": [
-        "name and what it is",
-        "features and benefits",
-        "comparison",
-        "call to action"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Teal: “With 10 g of protein and no added sugar, it keeps you going …”",
        "options": [
-        "name and what it is",
+        "a comparison",
+        "a call to action",
         "features and benefits",
-        "comparison",
-        "call to action"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Amber: “It's less sweet than most snack bars, but just as tasty …”",
-       "options": [
-        "name and what it is",
-        "features and benefits",
-        "comparison",
-        "call to action"
+        "a name and what it is"
        ],
        "answer": 2
       },
       {
+       "q": "Amber: “It's less sweet than most snack bars, but just as tasty …”",
+       "options": [
+        "a comparison",
+        "a call to action",
+        "features and benefits",
+        "a name and what it is"
+       ],
+       "answer": 0
+      },
+      {
        "q": "Purple: “Try all three flavours – now in Hanbit stores.”",
        "options": [
-        "name and what it is",
+        "a comparison",
+        "a call to action",
         "features and benefits",
-        "comparison",
-        "call to action"
+        "a name and what it is"
        ],
-       "answer": 3
+       "answer": 1
       }
-     ]
+     ],
+     "eg": "Blue: “Meet the Verdeo Yuzu Bar …” → <b>a name and what it is</b>"
     },
     "u8a20": {
      "title": "17 · The taste test",
      "type": "quiz",
      "items": [
       {
-       "q": "Mr Park tries the yuzu bar.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "He thinks it is too sweet.",
+       "q": "Mr Park puts the bars in 200 stores.",
        "options": [
         "Yes",
         "No"
        ],
        "answer": 1
+      },
+      {
+       "q": "Mr Park wants a box of the black rice bars.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
       },
       {
        "q": "Leo makes a mistake in English.",
@@ -7896,7 +7863,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Mr Park puts the bars in 200 stores.",
+       "q": "He thinks the bar is too sweet.",
        "options": [
         "Yes",
         "No"
@@ -7910,24 +7877,33 @@ const BOOK = {
         "No"
        ],
        "answer": 0
-      },
-      {
-       "q": "Mr Park wants a box of the black rice bars.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
       }
      ],
-     "audio": "8.4"
+     "audio": "8.4",
+     "eg": "Mr Park tries the yuzu bar. → <b>Yes</b>"
     },
     "u8a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
-       "q": "Mr Park has thirty minutes.",
+       "q": "Mr Park likes people who admit mistakes.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Yuna is not at the meeting.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Hanbit already sells the bars in twenty stores.",
        "options": [
         "True",
         "False"
@@ -7941,44 +7917,16 @@ const BOOK = {
         "False"
        ],
        "answer": 0
-      },
-      {
-       "q": "Hanbit already sells the bars in twenty stores.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Yuna is not at the meeting.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Mr Park likes people who admit mistakes.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
       }
      ],
-     "audio": "8.4"
+     "note": "Then do activity 19.",
+     "audio": "8.4",
+     "eg": "Mr Park has thirty minutes. → <b>False</b>"
     },
     "u8a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "It's ___ than I expected.",
-       "answer": [
-        "fresher"
-       ]
-      },
       {
        "q": "What this ___ for your customers is a healthy snack.",
        "answer": [
@@ -7988,28 +7936,38 @@ const BOOK = {
       {
        "q": "Our bar is ___ cheaper than the imported brands.",
        "answer": [
-        "slightly"
+        "slightly",
+        "a bit",
+        "a little",
+        "much",
+        "far",
+        "a lot"
        ]
       },
       {
        "q": "… but it's just as ___.",
        "answer": [
-        "good"
+        "good",
+        "tasty"
        ]
       },
       {
        "q": "It's the ___ one made for this market.",
        "answer": [
-        "only"
+        "only",
+        "first",
+        "best"
        ]
       },
       {
        "q": "Leave me a ___.",
        "answer": [
-        "box"
+        "box",
+        "sample"
        ]
       }
-     ]
+     ],
+     "eg": "It's <b>fresher</b> than I expected."
     },
     "u8can": {
      "title": "In a nutshell · Unit 8",
@@ -12202,10 +12160,10 @@ const BOOK = {
      "vec": "55758723"
     },
     {
-     "img": "pages/p151.jpg?v=3efc05a1",
+     "img": "pages/p151.jpg?v=deddd917",
      "label": "p. 151 · Wordlist",
-     "hd": "a708e1aa",
-     "vec": "b73dda33"
+     "hd": "34c7cf13",
+     "vec": "0ed244ce"
     },
     {
      "img": "pages/p152.jpg?v=0119dac8",
@@ -12262,22 +12220,22 @@ const BOOK = {
      "vec": "610ec625"
     },
     {
-     "img": "pages/p161.jpg?v=70cad93a",
+     "img": "pages/p161.jpg?v=db4fc1de",
      "label": "p. 161 · Audioscripts",
-     "hd": "126c08c7",
-     "vec": "9df8badd"
+     "hd": "fef0908a",
+     "vec": "9ab59c9b"
     },
     {
-     "img": "pages/p162.jpg?v=d53fdb0e",
+     "img": "pages/p162.jpg?v=46dc27fb",
      "label": "p. 162 · Audioscripts",
-     "hd": "e798fe25",
-     "vec": "ae4a9119"
+     "hd": "42771cd0",
+     "vec": "9c03158a"
     },
     {
-     "img": "pages/p163.jpg?v=de1fcfd4",
+     "img": "pages/p163.jpg?v=3ee49ab5",
      "label": "p. 163 · Audioscripts",
-     "hd": "25126288",
-     "vec": "d694b9ff"
+     "hd": "21825d20",
+     "vec": "879f5819"
     },
     {
      "img": "pages/p164.jpg?v=dd2a7e35",
