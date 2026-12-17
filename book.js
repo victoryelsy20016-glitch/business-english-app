@@ -5239,7 +5239,7 @@ const BOOK = {
      "vec": "57c07894"
     },
     {
-     "img": "pages/p065.jpg?v=03336e9a",
+     "img": "pages/p065.jpg?v=e7e2b534",
      "label": "p. 65 · Grammar",
      "hotspots": [
       {
@@ -5253,8 +5253,8 @@ const BOOK = {
        "ex": "u6a7"
       }
      ],
-     "hd": "2231ec6f",
-     "vec": "8109a9d6"
+     "hd": "7d06e2f1",
+     "vec": "f2fe90d3"
     },
     {
      "img": "pages/p066.jpg?v=a50308b3",
@@ -5739,7 +5739,8 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "eg": "If the flight <b>is</b> late, we'll miss the dinner."
+     "note": "Underline the correct option in each sentence.",
+     "eg": "If the flight <b><u>is</u></b> late, we'll miss the dinner."
     },
     "u6a9": {
      "title": "9 · Planning a launch event",

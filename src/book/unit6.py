@@ -156,7 +156,7 @@ def p65():
         ['<b>Unless</b> we book today, the hotel <b>will</b> be full.', 'Can you <b>pick me up</b>? (collect by car)'],
         ['<b>When</b> I arrive, I<b>\'ll</b> call you.', 'I\'ll <b>drop</b> the bag <b>off</b>. (leave sth somewhere)']], 't mt') +
         abc(['Which tense do we use after <i>if</i>? <b>The Present Simple.</b>', 'Which form do we use in the other part of the sentence?', 'What does <i>unless</i> mean?', 'In the last sentence, is the speaker sure that he will arrive?'], 1, nums(4))),
-        ex(7, 'Choose the correct form.', 'i', 5, hs='u6a7', body=abc(["If the flight <b>is</b> / will be late, we'll miss the dinner.", "I'll call you when I arrive / will arrive at the hotel.",
+        ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u6a7', body=abc(["If the flight <b><u>is</u></b> / will be late, we'll miss the dinner.", "I'll call you when I arrive / will arrive at the hotel.",
             'If / Unless you book today, the hotel will be full.', "If you have time, you will love / love the fish market.", 'The plane took out / off at 23.40.',
             'Can you pick me up / up me at the airport?', 'We need to set on / off early tomorrow.'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
         ex(8, 'Travel chain. In groups, make a chain of first conditional sentences.', 'g', 5, body=model("If my flight is delayed, I'll miss my connection. – If I miss my connection, I'll …"))]
