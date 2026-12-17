@@ -4002,6 +4002,15 @@ addEventListener('hashchange', e => {
 });
 function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; location.hash = t; }
 
+/* inside a unit, the phone's own back gesture (swipe from the edge) does not leave the page: close it with ✕.
+   A spare history entry sits on top while a unit is open; a back swipe only uses it up and it is put back at once */
+(() => {
+  const arm = () => { if (viewOf(location.hash) === 'unit' && !(history.state && history.state.bepStay)) try { history.pushState({ bepStay: 1 }, '', location.href); } catch {} };
+  addEventListener('popstate', () => { if (viewOf(location.hash) === 'unit') setTimeout(arm, 0); });
+  addEventListener('hashchange', () => setTimeout(arm, 0));
+  setTimeout(arm, 0);
+})();
+
 /* back like on iPhone: swipe from the left edge; the screen follows the finger and the previous one slides in underneath */
 (() => {
   const strip = $('edgeBack'), dim = $('pdim'); let ps = null;
