@@ -73,7 +73,7 @@ EX = {
    note='Look at the sentences on page 79.'),
  'u7a7': quiz('7 · Choose the correct form', [
    ('The system crashed while we ___ the order.', ['were checking', 'checked'], 0),
-   ('When the parcel arrived, the box ___ damaged.', ['was', 'was being'], 0),
+   ('While Emma ___ to Yuna, the line went dead.', ['was talking', 'talked'], 0),
    ('Would you mind ___ me the invoice again?', ['sending', 'to send'], 0),
    ('I was wondering ___ you could call me back.', ['if', 'that'], 0),
    ('I\'m afraid there ___ to be a problem with your order.', ['seems', 'is seeming'], 0),
@@ -179,7 +179,7 @@ PAGES = {
    bx('bc', 'Business culture · Complaining across cultures', "<p>In some cultures customers complain directly and expect a fast solution; in others, people prefer not to complain at all – they simply don't come back. A silent customer is not always a happy customer. Ask: <i>How do people complain in your country?</i></p>")]},
  '79': {'title': 'Grammar · We were loading the container when …', 'items': [
    it(6, 'Polite language and past tenses', 'Individual → pairs · 6 min', 6, A('1 Would you mind sending me the photos?  2 the -ing form  3 were loading  4 Past Simple') + X('CONCEPT CHECK', "<i>We were loading the container when the system crashed.</i> Which started first? (loading) Did the loading stop? (Yes – the crash interrupted it.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX were checking · 1 was  2 sending  3 if  4 seems  5 were unpacking  6 possibly') + X('WATCH OUT', 'State verbs (<i>be, know, seem</i>) are not usually used in the continuous form: <i>the box was damaged</i>.')),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX were checking · 1 was talking  2 sending  3 if  4 seems  5 were unpacking  6 possibly') + X('WATCH OUT', 'State verbs (<i>be, know, seem</i>) are not usually used in the continuous form: <i>the box was damaged</i>.')),
    it(8, 'What went wrong?', 'Pairs · 5 min', 5, "<p>Students use the prompts to explain a problem politely, e.g. <i>I'm afraid we were updating the website when it crashed, so your order wasn't saved.</i></p>"),
    bx('ul', 'Polite language', "<p>Drill the softeners with a friendly fall: <i>I'm afraid … · There seems to be … · Would you mind …? · I was wondering if …</i> Remind students that in English, directness can sound rude, especially in writing.</p>")]},
  '80': {'title': 'Reading · Turning angry customers into fans', 'items': [
