@@ -154,12 +154,13 @@ def p78():
         ('Complaining across cultures', 'In some countries, customers complain directly and expect a fast answer. In others, people prefer not to complain at all – they just don\'t come back. A silent customer is not always a happy customer! How do people complain in your country: face to face, by phone, online?'), right)
 
 def p79():
-    left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u7a6', body=table(['Polite language', 'Past Continuous and Past Simple'], [
+    left = [ex(6, 'Read the sentences in the table below. Then underline the correct option in each rule.', 'ip', 6, hs='u7a6', body=table(['Polite language', 'Past Continuous and Past Simple'], [
         ['<b>I\'m afraid</b> there <b>seems to be</b> a problem.', 'We <b>were loading</b> the container <b>when</b> the system <b>crashed</b>.'],
         ['<b>Would you mind</b> send<b>ing</b> me the photos?', '<b>While</b> they <b>were unpacking</b>, they <b>noticed</b> the labels.'],
         ['<b>I was wondering if</b> you could call me.', 'What <b>were</b> you <b>doing</b> when it <b>happened</b>?'],
         ['<b>Could</b> you <b>possibly</b> check the address?', 'The box <b>was</b> already damaged.']], 't mt') +
-        abc(["Which phrase is for bad news? <b>I'm afraid</b>", 'Circle the more polite: <i>Send me the photos</i> or <i>Would you mind sending me the photos?</i>', 'Which form follows <i>Would you mind …?</i>', 'In <i>We were loading the container when the system crashed</i>, which action was longer?', 'Which tense describes the action that interrupts?'], 1, nums(5))),
+        abc(["We use <i>I'm afraid</i> to give <b><u>bad</u></b> / good news.", '<i>Would you mind …?</i> takes to send / sending.', '<i>Could you possibly …?</i> is a polite / direct request.',
+            'The Past Continuous is the longer / shorter action.', 'The Past Simple action continues / interrupts.', 'Use when / while before the Past Continuous.'], 1, nums(6))),
         ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u7a7', body=abc(['The system crashed while we <b><u>were checking</u></b> / checked the order.', 'While Emma was talking / talked to Yuna, the line went dead.',
             'Would you mind to send / sending me the invoice again?', 'I was wondering if / that you could call me back.', "I'm afraid there is seeming / seems to be a problem.",
             'We unpacked / were unpacking the boxes when we noticed the labels.', 'Could you possibly / possible check the address?'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),

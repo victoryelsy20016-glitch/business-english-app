@@ -6303,7 +6303,7 @@ const BOOK = {
      "vec": "73837a83"
     },
     {
-     "img": "pages/p079.jpg?v=b6ced6ab",
+     "img": "pages/p079.jpg?v=8c690b16",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6313,12 +6313,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 54.2,
+       "y": 54.5,
        "ex": "u7a7"
       }
      ],
-     "hd": "a0b12da0",
-     "vec": "a084291d"
+     "hd": "f1beb7c4",
+     "vec": "184ad0f1"
     },
     {
      "img": "pages/p080.jpg?v=b34f9b95",
@@ -6635,41 +6635,48 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Circle the more polite one.",
+       "q": "After \"Would you mind …?\" we use ___.",
        "options": [
-        "Send me the photos",
-        "Would you mind sending me the photos?"
+        "to send",
+        "sending"
        ],
        "answer": 1
       },
       {
-       "q": "After \"Would you mind …?\" we use …",
+       "q": "\"Could you possibly …?\" is a ___ request.",
        "options": [
-        "the infinitive",
-        "the -ing form",
-        "to + infinitive"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "\"We were loading the container when the system crashed.\" Which action was longer?",
-       "options": [
-        "were loading",
-        "crashed"
+        "polite",
+        "direct"
        ],
        "answer": 0
       },
       {
-       "q": "Which tense do we use for the action that interrupts?",
+       "q": "The Past Continuous is the ___ action.",
        "options": [
-        "Past Continuous",
-        "Past Simple"
+        "longer",
+        "shorter"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "The Past Simple is the action that ___.",
+       "options": [
+        "continues",
+        "interrupts"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "We often use ___ before the Past Continuous.",
+       "options": [
+        "when",
+        "while"
        ],
        "answer": 1
       }
      ],
-     "note": "Look at the sentences on page 79.",
-     "eg": "Which phrase is for bad news? → <b>I'm afraid</b>"
+     "note": "Read the sentences in the table on page 79. Then choose the correct option in each rule.",
+     "eg": "We use <i>I'm afraid</i> to give <b>bad</b> news."
     },
     "u7a7": {
      "title": "7 · Choose the correct form",
