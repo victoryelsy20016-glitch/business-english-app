@@ -105,10 +105,10 @@ EX = {
    ('Grey: “We look forward to seeing you …”', OPT21, 2)]), 'Blue: “Dear Ms Seo, We are delighted to invite you …” → <b>greeting and purpose</b>'),
  'u6a20': E(quiz('17 · What happens to Leo?', [
    ('His suitcase went to Tokyo.', YN, 0), ('He took the metro to the hotel.', YN, 1),
-   ('A taxi driver who spoke Portuguese helped him.', YN, 0), ('He bought a suit at the fair.', YN, 1), ('His suitcase arrives at the end.', YN, 0)], audio='6.4'),
+   ('A taxi driver who spoke Portuguese helped him.', YN, 0), ('He bought a suit at the fair.', YN, 1), ('His suitcase arrives at the end.', YN, 0)], note='Read activities 18 and 19 first. Listen for their answers too.', audio='6.4'),
    'His phone died on the plane. → <b>Yes</b>'),
  'u6a21': E(quiz('18 · True or false?', [('It was sunny when Leo arrived.', TF, 1),
-   ('Ji-woo solved a problem at a launch event.', TF, 0), ('Min-jun arrived early for his interview.', TF, 1), ('Leo wants to hire Ji-woo.', TF, 0)], audio='6.4'),
+   ('Ji-woo solved a problem at a launch event.', TF, 0), ('Min-jun arrived early for his interview.', TF, 1), ('Leo wants to hire Ji-woo.', TF, 0)], note='Then complete activity 19.', audio='6.4'),
    'Hana called Leo ten times. → <b>True</b>'),
  'u6a22': E(gap('19 · What they say', [("If the airline doesn't find my bag, I'll ___ to buy a suit.", ['have']),
    ("If they find it, they'll drop it ___ at your hotel.", ['off']), ('What will you do if a big event ___ wrong?', ['goes']),

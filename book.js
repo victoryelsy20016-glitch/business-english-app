@@ -5305,7 +5305,7 @@ const BOOK = {
      "vec": "9f806e09"
     },
     {
-     "img": "pages/p068.jpg?v=d1357d57",
+     "img": "pages/p068.jpg?v=ed9ea138",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5320,12 +5320,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 68.4,
+       "y": 70,
        "audio": "6.4"
       },
       {
        "x": 3.6,
-       "y": 73,
+       "y": 74.6,
        "ex": "u6a21"
       },
       {
@@ -5334,8 +5334,8 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "1b18f8c5",
-     "vec": "9b32ef6d"
+     "hd": "21706865",
+     "vec": "f7fb8d2c"
     },
     {
      "img": "pages/p069.jpg?v=9c57e5fd",
@@ -6005,6 +6005,7 @@ const BOOK = {
        "answer": 0
       }
      ],
+     "note": "Read activities 18 and 19 first. Listen for their answers too.",
      "audio": "6.4",
      "eg": "His phone died on the plane. → <b>Yes</b>"
     },
@@ -6045,6 +6046,7 @@ const BOOK = {
        "answer": 0
       }
      ],
+     "note": "Then complete activity 19.",
      "audio": "6.4",
      "eg": "Hana called Leo ten times. → <b>True</b>"
     },
