@@ -5185,7 +5185,7 @@ const BOOK = {
    "icon": "plane",
    "pages": [
     {
-     "img": "pages/p062.jpg?v=3073fa4d",
+     "img": "pages/p062.jpg?v=19af6454",
      "label": "p. 62 · Opener",
      "hotspots": [
       {
@@ -5194,11 +5194,11 @@ const BOOK = {
        "ex": "u6a1b"
       }
      ],
-     "hd": "0dc1762e",
-     "vec": "12f77938"
+     "hd": "c4073f8f",
+     "vec": "f77b1cf5"
     },
     {
-     "img": "pages/p063.jpg?v=5a0d0b41",
+     "img": "pages/p063.jpg?v=348bb436",
      "label": "p. 63 · Opener",
      "hotspots": [
       {
@@ -5208,11 +5208,11 @@ const BOOK = {
        "lex": "u6L2a"
       }
      ],
-     "hd": "894b57e7",
-     "vec": "6ca3a000"
+     "hd": "8e5109fb",
+     "vec": "63569e88"
     },
     {
-     "img": "pages/p064.jpg?v=ab3db720",
+     "img": "pages/p064.jpg?v=5e8eecfb",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5222,20 +5222,20 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 35.9,
+       "y": 37.3,
        "ex": "u6a4"
       },
       {
        "x": 96.4,
-       "y": 60.5,
+       "y": 61.9,
        "ex": "u6a4b"
       }
      ],
-     "hd": "f6eab8a9",
-     "vec": "8e51cf1b"
+     "hd": "6fd51bc9",
+     "vec": "57c07894"
     },
     {
-     "img": "pages/p065.jpg?v=53345e12",
+     "img": "pages/p065.jpg?v=03336e9a",
      "label": "p. 65 · Grammar",
      "hotspots": [
       {
@@ -5249,8 +5249,8 @@ const BOOK = {
        "ex": "u6a7"
       }
      ],
-     "hd": "0808b843",
-     "vec": "6662cd03"
+     "hd": "2231ec6f",
+     "vec": "8109a9d6"
     },
     {
      "img": "pages/p066.jpg?v=a50308b3",
@@ -5276,7 +5276,7 @@ const BOOK = {
      "vec": "80091e39"
     },
     {
-     "img": "pages/p067.jpg?v=2362438f",
+     "img": "pages/p067.jpg?v=c80e6461",
      "label": "p. 67 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -5301,11 +5301,11 @@ const BOOK = {
        "audio": "6.3"
       }
      ],
-     "hd": "71c20b2b",
-     "vec": "48b83005"
+     "hd": "1c40c3ad",
+     "vec": "9f806e09"
     },
     {
-     "img": "pages/p068.jpg?v=c127c82c",
+     "img": "pages/p068.jpg?v=d1357d57",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5334,11 +5334,11 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "664662a3",
-     "vec": "bc96ea7c"
+     "hd": "1b18f8c5",
+     "vec": "9b32ef6d"
     },
     {
-     "img": "pages/p069.jpg?v=bd341202",
+     "img": "pages/p069.jpg?v=9c57e5fd",
      "label": "p. 69 · Writing",
      "hotspots": [
       {
@@ -5347,14 +5347,14 @@ const BOOK = {
        "ex": "u6a16"
       }
      ],
-     "hd": "c1d051b3",
-     "vec": "7e45f2b4"
+     "hd": "9c0b0e28",
+     "vec": "4a145b07"
     },
     {
-     "img": "pages/p070.jpg?v=3d2942c0",
+     "img": "pages/p070.jpg?v=150c2f42",
      "label": "p. 70 · Real-world task",
-     "hd": "4ada91aa",
-     "vec": "75b1b80e",
+     "hd": "df2cf349",
+     "vec": "ffc7cdf7",
      "hotspots": []
     },
     {
@@ -5422,7 +5422,7 @@ const BOOK = {
      "id": "6.1",
      "title": "Business travellers",
      "src": "",
-     "script": "SARA: I fly to Frankfurt every month for work. My tip? Always check in online the night before. If you check in online, you can choose a good seat and you don't have to queue at the airport.\nKENJI: When I visit clients in Mexico, I always take a small gift from my city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\nAMARA: I organise conferences, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\nDAVID: I hate jet lag. When I fly to Asia, I set off on a morning flight and stay awake until ten p.m. local time. If you go to bed early, you wake up at three in the morning – every night for a week!"
+     "script": "SARA: I fly to Frankfurt every month for work. My tip? Always check in online the night before. If you check in online, you can choose a good seat and you don't have to queue at the airport.\nKENJI: When I visit clients in Mexico, I always take a small gift from my home city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\nAMARA: I organise conferences all over West Africa, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\nDAVID: I hate jet lag. When I fly to Asia, I set off on a morning flight and stay awake until ten p.m. local time. If you go to bed early, you wake up at three in the morning – every night for a week!"
     },
     {
      "id": "6.2",
@@ -5440,7 +5440,7 @@ const BOOK = {
      "id": "6.4",
      "title": "Connected · Ep. 6: Lost in Busan",
      "src": "",
-     "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, sent new invitations and called everyone. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
+     "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, messaged every guest with the new address and called the VIPs. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
     },
     {
      "id": "R2",
@@ -5455,7 +5455,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. He stays at the hotel for ___ nights.",
+       "q": "1. He is staying at the hotel for ___ nights.",
        "answer": [
         "4",
         "four"
@@ -5576,7 +5576,7 @@ const BOOK = {
        ]
       }
      ],
-     "note": "a tiredness after flying · b where an event happens · c the names of the guests · d you show it to board · e a space at a trade fair · f a second flight · g a detailed plan of a trip · h food and drink",
+     "note": "a tiredness after flying · b where an event happens · c the names of the guests · d you show it to get on a plane · e a space at a trade fair · f a second flight · g a detailed plan of a trip · h food and drink",
      "eg": "boarding pass → <b>d</b>"
     },
     "u6a4": {
@@ -5590,13 +5590,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "I've got a new boarding ___.",
+       "q": "I've got a boarding ___ for the next one.",
        "answer": [
         "pass"
        ]
       },
       {
-       "q": "I'll ___ in at the hotel at midnight.",
+       "q": "So I'll ___ in at the hotel around midnight.",
        "answer": [
         "check"
        ]
@@ -5621,13 +5621,13 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "AGENT: Sorry. Can I see your baggage ___?",
+       "q": "AGENT: I'm sorry. Can I see your baggage ___, please?",
        "answer": [
         "tag"
        ]
       },
       {
-       "q": "AGENT: It's in Tokyo. Could you ___ in this form?",
+       "q": "AGENT: It's still in Tokyo. Could you ___ in this form?",
        "answer": [
         "fill"
        ]
