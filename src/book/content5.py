@@ -43,8 +43,8 @@ EX = {
    ("The call was at 3 p.m. Now it's at 1 p.m. We've ___.", ['brought it forward', 'put it back'], 0),
    ("The meeting was on Monday. Now it's on Thursday. They've ___.", ['put it back', 'called it off'], 0),
    ("There's no meeting this week. They've ___.", ['called it off', 'brought it forward'], 0),
-   ("Can we ___ the call by an hour? I'm stuck in traffic.", ['push back', 'bring forward'], 0),
-   ('Marina is very busy, but she can ___ at 4.', ['fit you in', 'put you through'], 0)]),
+   ("Can we ___ the call by an hour? I'm stuck in traffic.", ['bring forward', 'put back'], 1),
+   ('Marina has to leave at three. Can we ___ the meeting to two?', ['bring forward', 'put back'], 0)]),
  'u5a4': gap('4 · A phone call', [('Could you put me ___ to Tom Clarke, please?', ['through']), ('Hold ___, please.', ['on']), ('Can he call you ___?', ['back']),
    ("After that, I'm afraid I can't ___ him in.", ['fit']), ("Sorry, you're breaking ___.", ['up'])]),
  'u5a6': quiz('6 · Future forms', [
@@ -62,7 +62,7 @@ EX = {
    ("I'm sure Hana ___ the candidates.", ['will like', 'is liking'], 0)]),
  'u5a9': gap('9 · Which tip?', [('A colleague in Singapore is always tired in your 9 a.m. meetings. → ___', ['a']),
    ('You only want to tell the team that the report is ready. → ___', ['c']), ('A customer thinks the price is €15, not €50. → ___', ['e']),
-   ('Half the team arrives one hour late for a call. → ___', ['b']), ('A new colleague feels shy on camera. → ___', ['d'])], note='Write the letter of the tip (A–E).'),
+   ('Half the team arrives an hour late for a call. → ___', ['b']), ('A new colleague feels shy on camera. → ___', ['d'])], note='Write the letter of the tip (A–E).'),
  'u5a10': quiz('10 · True or false?', [('The team has offices in three countries.', TF, 0), ('Nordhaven always has meetings at the same time.', TF, 1),
    ('Calls are best for discussions and decisions.', TF, 0), ('Cameras must be on for the whole meeting.', TF, 1)]),
  'u5a11': gap('11 · Words from the text', [('the difficult or unpleasant part → the ___', ['pain']), ('filmed and saved to watch later → ___', ['recorded']),
@@ -118,7 +118,7 @@ PAGES = {
    it('2b', 'Your call problems', 'Pairs · 4 min', 4, "<p>Pairs list three problems and one solution for each. Share the best solutions with the class.</p>")]},
  '54': {'title': 'Vocabulary · Calls and scheduling', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Draw a timeline with today's call at 3 p.m. Move it to 1 p.m. (<i>bring forward</i>), to 5 p.m. (<i>put back</i>) and cross it out (<i>call off</i>).</p>"),
-   it(3, 'Bring forward, put back or call off?', 'Individual · 4 min', 4, A('1 brought it forward  2 put it back  3 called it off  4 push back  5 fit you in') + X('WATCH OUT', 'These phrasal verbs are separable: <i>put the meeting back / put it back</i> (not <i>put back it</i>).')),
+   it(3, 'Bring forward, put back or call off?', 'Individual · 4 min', 4, A('1 brought it forward  2 put it back  3 called it off  4 put back  5 bring forward') + X('WATCH OUT', 'These phrasal verbs are separable: <i>put the meeting back / put it back</i> (not <i>put back it</i>).')),
    it(4, 'Complete the call', 'Individual · 5 min', 5, A('1 through  2 on  3 back  4 fit  5 up')),
    it(5, 'Make it personal', 'Pairs · 5 min', 5, "<p>Monitor for the new phrasal verbs. Ask two pairs to share a funny or annoying story.</p>"),
    bx('bc', 'Business culture · Punctuality and time', "<p>Ask students how many minutes late is acceptable for: a job interview, a team meeting, a video call, a dinner at a friend's house. Compare answers in multinational classes – they often differ a lot.</p>")]},
@@ -149,7 +149,7 @@ PAGES = {
  '59': {'title': 'Writing · Can we move our call?', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What do you write when you need to change a meeting? Do you call or email?</i></p>"),
    it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue c · teal a · amber d · purple b')),
-   it(22, 'Times and future forms', 'Pairs · 4 min', 4, A("He gives both times: <i>8.00–10.00 São Paulo time (20.00–22.00 in Seoul)</i>. Future forms: <i>it's going to finish very late</i> (prediction from evidence); <i>I'll send a new invitation</i> (promise).")),
+   it(22, 'Times and future forms', 'Pairs · 4 min', 4, A("He gives both times: <i>8.00–10.00 São Paulo time (20.00–22.00 in Seoul)</i>. Future forms: <i>it's going to finish very late</i> (prediction from evidence); <i>I'll send a new invite</i> (promise).")),
    it(23, 'Write an email', 'Individual · 12 min', 12, "<p>Students choose situation A or B and write 70–100 words. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (apology + reason + two options + confirmation) · Language (future forms, polite phrases) · Time zones clear · Organisation. Mark out of 5 each.') + X('MODEL ANSWER (A)', "Dear Ms Taylor, I'm really sorry, but I'm afraid I can't make our call on Thursday at 10.00. I'm flying to Lisbon that day for a conference. Would Wednesday at the same time work for you instead? Alternatively, I could do Friday at 15.00 your time (16.00 for me). Could you let me know which is better? I'll send a new invitation as soon as you confirm. Thanks for your understanding. Best regards, …"))]},
  '60': {'title': 'Real-world task · One call, three time zones', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Groups of three. Each student looks only at one card. Write on the board: <b>São Paulo UTC−3 · Rotterdam UTC+2 · Seoul UTC+9</b>.</p>"),

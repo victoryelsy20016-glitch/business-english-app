@@ -4107,7 +4107,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg?v=21db889e",
+     "img": "pages/p052.jpg?v=3f938d4b",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4116,11 +4116,11 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "61b8930f",
-     "vec": "665e4476"
+     "hd": "a15ebb45",
+     "vec": "caf2a23e"
     },
     {
-     "img": "pages/p053.jpg?v=b6c3d13c",
+     "img": "pages/p053.jpg?v=0ad3480e",
      "label": "p. 53 · Opener",
      "hotspots": [
       {
@@ -4130,11 +4130,11 @@ const BOOK = {
        "lex": "u5L2a"
       }
      ],
-     "hd": "ae85f003",
-     "vec": "2ac1edf2"
+     "hd": "fb637f7d",
+     "vec": "0c6c36a7"
     },
     {
-     "img": "pages/p054.jpg?v=c7f1d723",
+     "img": "pages/p054.jpg?v=b2f6fa4b",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4144,12 +4144,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 37.3,
+       "y": 38.9,
        "ex": "u5a4"
       }
      ],
-     "hd": "d1ce83c4",
-     "vec": "28701773"
+     "hd": "2d1b9fd9",
+     "vec": "707bbeb9"
     },
     {
      "img": "pages/p055.jpg?v=ac4b5352",
@@ -4170,7 +4170,7 @@ const BOOK = {
      "vec": "1941d139"
     },
     {
-     "img": "pages/p056.jpg?v=2ef6a5b2",
+     "img": "pages/p056.jpg?v=813cbf9e",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4189,11 +4189,11 @@ const BOOK = {
        "ex": "u5a11"
       }
      ],
-     "hd": "4207337b",
-     "vec": "2d1029bc"
+     "hd": "87c6ad30",
+     "vec": "a70af1fe"
     },
     {
-     "img": "pages/p057.jpg?v=b3b4c1a9",
+     "img": "pages/p057.jpg?v=16e5756d",
      "label": "p. 57 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -4227,11 +4227,11 @@ const BOOK = {
        "ex": "u5a14"
       }
      ],
-     "hd": "ca2dd58f",
-     "vec": "82397905"
+     "hd": "a6b5a334",
+     "vec": "62795fef"
     },
     {
-     "img": "pages/p058.jpg?v=a3ad0ed8",
+     "img": "pages/p058.jpg?v=8223bf72",
      "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4260,27 +4260,28 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "54a4023d",
-     "vec": "6a1b6459"
+     "hd": "8f54f4f5",
+     "vec": "1e529142"
     },
     {
-     "img": "pages/p059.jpg?v=d461b31a",
+     "img": "pages/p059.jpg?v=8e4e4c93",
      "label": "p. 59 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 49.9,
+       "y": 48.1,
        "ex": "u5a16"
       }
      ],
-     "hd": "850640d7",
-     "vec": "654795ea"
+     "hd": "32b0c0d7",
+     "vec": "b0bb13b4"
     },
     {
-     "img": "pages/p060.jpg?v=e97589e9",
+     "img": "pages/p060.jpg?v=bc00c637",
      "label": "p. 60 · Real-world task",
-     "hd": "d4fb3858",
-     "vec": "691f6f31"
+     "hotspots": [],
+     "hd": "279ce448",
+     "vec": "51c1e6cd"
     },
     {
      "img": "pages/p061.jpg?v=d8dc1569",
@@ -4328,20 +4329,20 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "The face-to-face meeting is with ___.",
+       "q": "Which meeting is face to face? → The launch meeting with ___.",
        "answer": [
         "marina",
         "marina lopes"
        ]
       },
       {
-       "q": "Leo has moved the ___ call.",
+       "q": "Which call has Leo moved? → The ___ call.",
        "answer": [
         "supplier"
        ]
       },
       {
-       "q": "It is now on Friday at ___.",
+       "q": "When is it now? → On Friday at ___.",
        "answer": [
         "9",
         "9.00",
@@ -4351,7 +4352,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "On Friday night Leo is flying to ___.",
+       "q": "What is Leo doing on Friday night? → He's flying to ___.",
        "answer": [
         "busan",
         "korea"
@@ -4359,7 +4360,7 @@ const BOOK = {
       }
      ],
      "note": "Use Leo's calendar on page 52.",
-     "eg": "What time is Leo's call with Hana in Seoul? → <b>At 20.00 (8 p.m.).</b>"
+     "eg": "What time is Leo's video call with Hana, Seoul time? → <b>At 20.00 (8 p.m.).</b>"
     },
     "u5L2a": {
      "title": "2a · Four short calls",
@@ -4438,17 +4439,17 @@ const BOOK = {
        "q": "Can we ___ the call by an hour? I'm stuck in traffic.",
        "options": [
         "bring forward",
-        "push back"
+        "put back"
        ],
        "answer": 1
       },
       {
-       "q": "Marina is very busy, but she can ___ at 4.",
+       "q": "Marina has to leave at three. Can we ___ the meeting to two?",
        "options": [
-        "put you through",
-        "fit you in"
+        "bring forward",
+        "put back"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
      "eg": "The call was at 3 p.m. Now it's at 1 p.m. We've <b>brought it forward</b>.",
@@ -4591,7 +4592,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Half the team arrives one hour late for a call. → ___",
+       "q": "Half the team arrives an hour late for a call. → ___",
        "answer": [
         "b"
        ]
