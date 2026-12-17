@@ -11,7 +11,7 @@ TRACKS = [
  {'id': '8.1', 'title': 'Three products', 'src': '', 'script':
   "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\n"
   "SPEAKER 2: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again.\n"
-  "SPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancelling is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."},
+  "SPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancellation is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."},
  {'id': '8.2', 'title': 'Features and benefits', 'src': '', 'script':
   "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.\n"
   "YUNA: Interesting. How are they different from the bars you sell in Brazil?\n"
@@ -19,7 +19,7 @@ TRACKS = [
   "YUNA: Why smaller?\n"
   "JI-WOO: People here eat them between meals, so a smaller bar is the perfect snack. It also means we can keep the price under two thousand won.\n"
   "YUNA: That's important for us. And the shelf life?\n"
-  "JI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less."},
+  "JI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less food."},
  {'id': '8.3', 'title': 'Stress in compound nouns', 'src': '', 'script':
   "EX SHELF life · 1 PRICE point · 2 SNACK bar · 3 TRADE fair · 4 CUSTOMER service · 5 SALES team\n"
   "EX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack bar. 3 We met at a trade fair. 4 Call customer service. 5 Our sales team is in Seoul."},
@@ -36,7 +36,7 @@ TRACKS = [
   "LEO: Ha – no. It's the only one. Full stop.\n"
   "MR PARK: I like a man who admits his mistakes. And the packaging?\n"
   "JI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\n"
-  "MR PARK: Hm. Five stores is too small, Yuna. Put them in twenty. Three months. Then we'll see.\n"
+  "MR PARK: Hm. Five stores isn't enough, Yuna. Put them in twenty. Three months. Then we'll see.\n"
   "YUNA: Yes, Mr Park.\n"
   "LEO: Thank you. You won't regret it.\n"
   "MR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."},
@@ -53,10 +53,10 @@ EX = {
    note='Listen to three product descriptions and choose the correct answer.', audio='8.1'), 'Chair: compared with the old model, it is … → <b>slightly more expensive</b>'),
  'u8a3': E(gap('3 · Describing products', [('1. benefit → ___', ['f']), ('2. shelf life → ___', ['a']), ('3. price point → ___', ['h']),
    ('4. range → ___', ['b']), ('5. durable → ___', ['g']), ('6. user-friendly → ___', ['d']), ('7. eco-friendly → ___', ['e'])],
-   note="a how long it stays good in a shop · b a group of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps you · g strong, lasting · h the price at which it is sold"), 'feature → <b>c</b>'),
- 'u8a4': E(gap('4 · A product review', [('The zips are very ___ – even my mum uses them easily.', ['user-friendly', 'user friendly']),
+   note="a how long it can be kept before it goes bad · b a set of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps the customer · g strong and able to last · h the price at which it is sold"), 'feature → <b>c</b>'),
+ 'u8a4': E(gap('4 · A product review', [('The zips are very ___ – even my mum can use them.', ['user-friendly', 'user friendly']),
    ('Great value for ___ at only €35.', ['money']), ('My favourite ___ is the hidden pocket.', ['feature']),
-   ('The best ___ is that I never lose my keys now.', ['benefit']), ("It's also ___: made from recycled bottles.", ['eco-friendly', 'eco friendly'])], note='Use the words in the table on the left (page 88).'),
+   ('The biggest ___ is that I never lose my keys now.', ['benefit']), ("It's also ___: it's made from recycled bottles.", ['eco-friendly', 'eco friendly'])], note='Use the words in the table on the left (page 88).'),
    "It's the most <b>durable</b> bag I've ever had – it's ten years old!"),
  'u8a6': E(quiz('6 · Comparing', [
    ('Long adjectives form the comparative with ___.', ['-er', 'more'], 1),
@@ -79,13 +79,13 @@ EX = {
    ('In paragraph B, why is the second seller better?', ['He talks about benefits.', 'He is cheaper.', 'He knows more features.'], 0),
    ('In paragraph C, what is the first step of a good demo?', ['show all the features', 'give the price', 'find out what the customer needs'], 2),
    ('In paragraph C, how many features should you show?', ['all of them', 'two or three', 'ten'], 1),
-   ('In paragraph D, after how long did viewers stop watching online demos, on average?', ['30 seconds', 'ten minutes', 'two and a half minutes'], 2)]),
+   ('In paragraph D, how long did viewers watch an online demo, on average?', ['30 seconds', 'ten minutes', 'two and a half minutes'], 2)]),
    'In paragraph A, what do customers really buy? → <b>What the features do for them.</b>'),
  'u8a11': E(gap('11 · Words from the text', [('people who watch something → ___', ['viewers']), ('gets slower → slows ___', ['down']), ('change into other words → ___', ['translate'])]),
    'a tool for making holes → <b>drill</b>'),
- 'u8a12': E(gap('12 · Features and benefits', [('And they\'re a bit ___ – forty grams instead of fifty.', ['smaller']), ('A smaller bar is the ___ snack.', ['perfect']),
-   ('It also ___ we can keep the price under 2,000 won.', ['means']), ("That's much ___ than most fresh snacks.", ['longer']), ('So your stores ___ less.', ['waste'])],
-   note='means · less · waste · smaller · longer · perfect', audio='8.2'), "They're <b>less</b> sweet, because Korean customers prefer that."),
+ 'u8a12': E(gap('12 · Features and benefits', [('And the bars are a bit ___ – forty grams instead of fifty.', ['smaller']), ('A smaller bar is the ___ snack.', ['perfect']),
+   ('It also ___ we can keep the price under 2,000 won.', ['means']), ("That's much ___ than most fresh snacks.", ['longer']), ('So your stores ___ less food.', ['waste'])],
+   note='means · less · waste · smaller · longer · perfect', audio='8.2'), "They're <b>less</b> sweet, because Korean customers told us they prefer that."),
  'u8L13': E(quiz('13 · Stress in compound nouns', [
    ('price point', ['price POINT', 'PRICE point'], 1), ('snack bar', ['SNACK bar', 'snack BAR'], 0), ('trade fair', ['trade FAIR', 'TRADE fair'], 1),
    ('customer service', ['CUSTOMER service', 'customer SERVICE'], 0), ('sales team', ['sales TEAM', 'SALES team'], 1)],
@@ -119,7 +119,7 @@ OVERVIEW = {
    ('CEFR (B1+)', 'Can describe and compare familiar products; can present the main advantages of a product and answer straightforward questions about it.')],
  'plan': [('Lesson 1', 'Opener (pp. 86–87) · Vocabulary (p. 88) · Grammar (p. 89)'), ('Lesson 2', 'Reading (p. 90) · Functional language and pronunciation (p. 91) · Connected, Episode 8: activities 16–17 (p. 92)'),
    ('Lesson 3', 'Connected: activities 18–20 · Writing (p. 93) · Real-world task (p. 94) · In a nutshell (p. 95)')],
- 'short': 'Set the reading (p. 90) and the product description (activity 23) as homework. In the task, groups present one minute each.',
+ 'short': 'Set the reading (p. 90) and the product description (activity 23) as homework. In the task, groups can cut each demo to one minute if time is short.',
  'before': ['Bring two or three everyday products to class (a pen, a phone case, a water bottle) for comparisons.', 'Print Photocopiable 15 (product cards) for the real-world task.', 'Optional: bring a snack for a real "taste test"!'],
  'warmer': ('Warmer · Better or worse?', '<p>Hold up two objects (e.g. two pens). Students compare them in as many ways as they can in one minute: <i>This one is lighter. That one is more expensive.</i> The pair with the most correct sentences wins.</p>'),
 }
