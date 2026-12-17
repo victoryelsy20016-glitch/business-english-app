@@ -79,7 +79,7 @@ def p9():
         'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learned forty names so far. My strategy: I repeat the name when I say hello.")}
 <div class="lower">
 {lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table below.', 'i', 5, sub='a', audio='1.1',
-        body=table(['Name', 'Job', 'Company / industry', 'City'], [['Rania', '', '', ''], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt', ['18%', '32%', '32%', '18%'])), 'u1L2a')}
+        body=table(['Name', 'Job', 'Company / industry', 'City'], [['<span class="exl">EX</span>&nbsp; Rania', 'accountant', 'engineering company', 'Cairo'], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt wr', ['20%', '28%', '30%', '22%']).replace('<tr><td><span class="exl">', '<tr class="exr"><td><span class="exl">', 1)), 'u1L2a')}
 {ex(2, 'And you? Walk around the room. Introduce yourself to three people. Remember their names!', 'c', 6, sub='b',
     body='<div class="model" style="display:inline-block;border:1.3px solid #2a6fd6;border-radius:3mm;padding:1.2mm 4mm">Hi, I\'m Natalia. I work in marketing for a bank in Quito. And you?</div>')}
 </div>'''
@@ -92,7 +92,7 @@ def p10():
             ('career goal', 'My long-term career goal is to move into project management.'), ('make / build connections', 'Conferences are a great place to make connections.'),
             ('build rapport', "Asking about someone's work helps you build rapport."), ('follow up (with / on)', "I'll follow up with you by email. / Let's follow up on our call."),
             ('exchange contact details', 'Before we left, we exchanged contact details.'), ('networking event', 'I met my manager at a networking event.')]
-    left = [ex(3, 'Match the verbs 1–8 with a–h to make collocations.', 'i', 4, hs='u1a3',
+    left = [ex(3, 'Match the verbs 1–8 with the phrases a–h to make collocations.', 'i', 4, hs='u1a3',
                body=match(['exchange', 'build', 'follow up', 'make', 'gain', 'take on', 'achieve', 'attend'],
                           ['a networking event', 'useful connections', 'rapport with clients', 'your career goals', 'on a conversation', 'new responsibilities', 'contact details', 'relevant work experience'], paren=True)
                     + '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2.4mm 4mm;font-size:12.8px;margin-top:2.4mm;line-height:1.5">' + ''.join(f'<div style="display:flex;align-items:flex-end;gap:1.2mm"><span>{i})</span><span class="blank" style="flex:1;width:auto"></span></div>' for i in range(1, 9)) + '</div>'),
