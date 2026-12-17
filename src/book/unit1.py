@@ -15,6 +15,7 @@ ol.li.al li::before{content:counter(al,lower-alpha) ")";position:absolute;left:-
 .dlg{margin-top:2.2mm;display:grid;grid-template-columns:5mm 1fr;column-gap:1.2mm;row-gap:.8mm;line-height:1.5}
 .dlg b{text-align:left}
 .qo{padding-left:3.2mm;line-height:1.42}
+.model small{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal;margin-right:1.8mm}
 </style>'''
 
 def fx(h):
@@ -80,8 +81,8 @@ def p9():
 <div class="lower">
 {lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table below.', 'i', 5, sub='a', audio='1.1',
         body=table(['Name', 'Job', 'Company / industry', 'City'], [['Rania', '', '', ''], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt', ['18%', '32%', '32%', '18%'])), 'u1L2a')}
-{ex(2, 'And you? Walk around the room. Introduce yourself to three people. Remember their names!', 'c', 6, sub='b',
-    body='<div class="model" style="display:inline-block;border:1.3px solid #2a6fd6;border-radius:3mm;padding:1.2mm 4mm">Hi, I\'m Natalia. I work in marketing for a bank in Quito. And you?</div>')}
+{ex(2, 'And you? Walk around the room. Introduce yourself to three people. Remember their names!', 'c', 6, sub='b', style='margin-left:9mm',
+    body='<div class="model" style="display:inline-block;border:1.3px solid #2a6fd6;border-radius:3mm;padding:1.2mm 4mm"><small>EX</small>Hi, I\'m Natalia. I work in marketing for a bank in Quito. And you?</div>')}
 </div>'''
     return UN.P(9, '', body, dark=True)
 

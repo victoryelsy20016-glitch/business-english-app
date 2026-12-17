@@ -30,7 +30,7 @@ const BOOK = {
      "vec": "51e78084"
     },
     {
-     "img": "pages/p009.jpg?v=7bb60fb5",
+     "img": "pages/p009.jpg?v=9251dcaa",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,8 +40,8 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "9443d434",
-     "vec": "d5ab5d77"
+     "hd": "6fbce67f",
+     "vec": "1c4c02ce"
     },
     {
      "img": "pages/p010.jpg?v=251878d4",
