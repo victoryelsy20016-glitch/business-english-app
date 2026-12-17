@@ -5185,7 +5185,7 @@ const BOOK = {
    "icon": "plane",
    "pages": [
     {
-     "img": "pages/p062.jpg?v=a73fdfd2",
+     "img": "pages/p062.jpg?v=3073fa4d",
      "label": "p. 62 · Opener",
      "hotspots": [
       {
@@ -5194,11 +5194,11 @@ const BOOK = {
        "ex": "u6a1b"
       }
      ],
-     "hd": "96e90ce4",
-     "vec": "ac73021d"
+     "hd": "0dc1762e",
+     "vec": "12f77938"
     },
     {
-     "img": "pages/p063.jpg?v=55bcf0e0",
+     "img": "pages/p063.jpg?v=5a0d0b41",
      "label": "p. 63 · Opener",
      "hotspots": [
       {
@@ -5208,11 +5208,11 @@ const BOOK = {
        "lex": "u6L2a"
       }
      ],
-     "hd": "c28af86b",
-     "vec": "6a6cbd3d"
+     "hd": "894b57e7",
+     "vec": "6ca3a000"
     },
     {
-     "img": "pages/p064.jpg?v=528ae4b8",
+     "img": "pages/p064.jpg?v=ab3db720",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5222,20 +5222,20 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 36.8,
+       "y": 35.9,
        "ex": "u6a4"
       },
       {
        "x": 96.4,
-       "y": 70.6,
+       "y": 60.5,
        "ex": "u6a4b"
       }
      ],
-     "hd": "b4680c96",
-     "vec": "b5484caf"
+     "hd": "f6eab8a9",
+     "vec": "8e51cf1b"
     },
     {
-     "img": "pages/p065.jpg?v=5d4390ea",
+     "img": "pages/p065.jpg?v=53345e12",
      "label": "p. 65 · Grammar",
      "hotspots": [
       {
@@ -5245,15 +5245,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 51.6,
+       "y": 52.5,
        "ex": "u6a7"
       }
      ],
-     "hd": "8025f9d4",
-     "vec": "e8c9ed75"
+     "hd": "0808b843",
+     "vec": "6662cd03"
     },
     {
-     "img": "pages/p066.jpg?v=1ce76ac0",
+     "img": "pages/p066.jpg?v=a50308b3",
      "label": "p. 66 · Reading",
      "hotspots": [
       {
@@ -5268,15 +5268,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 49.1,
+       "y": 51.4,
        "ex": "u6a11"
       }
      ],
-     "hd": "478772b5",
-     "vec": "981d275f"
+     "hd": "bcca7515",
+     "vec": "80091e39"
     },
     {
-     "img": "pages/p067.jpg?v=685314af",
+     "img": "pages/p067.jpg?v=2362438f",
      "label": "p. 67 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -5297,15 +5297,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 57.3,
+       "y": 56.9,
        "audio": "6.3"
       }
      ],
-     "hd": "1da8fe9e",
-     "vec": "c5564ccb"
+     "hd": "71c20b2b",
+     "vec": "48b83005"
     },
     {
-     "img": "pages/p068.jpg?v=2870a94a",
+     "img": "pages/p068.jpg?v=c127c82c",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5320,12 +5320,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.5,
+       "y": 68.4,
        "audio": "6.4"
       },
       {
        "x": 3.6,
-       "y": 74.1,
+       "y": 73,
        "ex": "u6a21"
       },
       {
@@ -5334,30 +5334,31 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "404a0915",
-     "vec": "3c7f1d61"
+     "hd": "664662a3",
+     "vec": "bc96ea7c"
     },
     {
-     "img": "pages/p069.jpg?v=c5cfb469",
+     "img": "pages/p069.jpg?v=bd341202",
      "label": "p. 69 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 49.6,
+       "y": 50.8,
        "ex": "u6a16"
       }
      ],
-     "hd": "95a7f185",
-     "vec": "693a092b"
+     "hd": "c1d051b3",
+     "vec": "7e45f2b4"
     },
     {
-     "img": "pages/p070.jpg?v=0ea91fd6",
+     "img": "pages/p070.jpg?v=3d2942c0",
      "label": "p. 70 · Real-world task",
-     "hd": "fb74ebf3",
-     "vec": "9b940680"
+     "hd": "4ada91aa",
+     "vec": "75b1b80e",
+     "hotspots": []
     },
     {
-     "img": "pages/p071.jpg?v=7f38e72c",
+     "img": "pages/p071.jpg?v=856530fb",
      "label": "p. 71 · In a nutshell",
      "hotspots": [
       {
@@ -5366,8 +5367,8 @@ const BOOK = {
        "ex": "u6can"
       }
      ],
-     "hd": "29d82609",
-     "vec": "9eb6aa4a"
+     "hd": "fbbbf433",
+     "vec": "65b60aee"
     },
     {
      "img": "pages/p072.jpg?v=8a69af69",
@@ -5454,20 +5455,14 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Leo changes planes in ___.",
-       "answer": [
-        "tokyo"
-       ]
-      },
-      {
-       "q": "2. He stays at the hotel for ___ nights.",
+       "q": "1. He stays at the hotel for ___ nights.",
        "answer": [
         "4",
         "four"
        ]
       },
       {
-       "q": "3. Verdeo's stand at the fair is ___.",
+       "q": "2. Verdeo's stand at the fair is ___.",
        "answer": [
         "b14",
         "b 14",
@@ -5475,7 +5470,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "4. The interviews are on Monday at ___.",
+       "q": "3. The interviews are on Monday at ___.",
        "answer": [
         "10",
         "10.00",
@@ -5486,21 +5481,13 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Use Leo's itinerary on page 62."
+     "note": "Use Leo's itinerary on page 62.",
+     "eg": "Where does Leo change planes? → <b>In Tokyo.</b>"
     },
     "u6L2a": {
      "title": "2a · Business travellers",
      "type": "quiz",
      "items": [
-      {
-       "q": "What is Sara's tip?",
-       "options": [
-        "Arrive at the airport early.",
-        "Check in online the night before.",
-        "Always travel with hand luggage."
-       ],
-       "answer": 1
-      },
       {
        "q": "Why does Kenji take a gift?",
        "options": [
@@ -5539,73 +5526,63 @@ const BOOK = {
       }
      ],
      "note": "Listen to four business travellers and choose the correct answer.",
-     "audio": "6.1"
+     "audio": "6.1",
+     "eg": "What is Sara's tip? → <b>Check in online the night before.</b>"
     },
     "u6a3": {
      "title": "3 · Travel and events",
      "type": "gap",
      "items": [
       {
-       "q": "1. boarding pass → ___",
-       "answer": [
-        "d"
-       ]
-      },
-      {
-       "q": "2. connecting flight → ___",
+       "q": "1. connecting flight → ___",
        "answer": [
         "f"
        ]
       },
       {
-       "q": "3. jet lag → ___",
+       "q": "2. jet lag → ___",
        "answer": [
         "a"
        ]
       },
       {
-       "q": "4. itinerary → ___",
+       "q": "3. itinerary → ___",
        "answer": [
         "g"
        ]
       },
       {
-       "q": "5. venue → ___",
+       "q": "4. venue → ___",
        "answer": [
         "b"
        ]
       },
       {
-       "q": "6. catering → ___",
+       "q": "5. catering → ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "7. guest list → ___",
+       "q": "6. guest list → ___",
        "answer": [
         "c"
        ]
       },
       {
-       "q": "8. stand → ___",
+       "q": "7. stand → ___",
        "answer": [
         "e"
        ]
       }
      ],
-     "note": "a tiredness after a long flight · b the place where an event happens · c the names of people invited · d the document you show to get on a plane · e the space where a company shows its products at a fair · f a second flight to complete a journey · g a detailed plan of a trip · h the food and drink at an event"
+     "note": "a tiredness after flying · b where an event happens · c the names of the guests · d you show it to board · e a space at a trade fair · f a second flight · g a detailed plan of a trip · h food and drink",
+     "eg": "boarding pass → <b>d</b>"
     },
     "u6a4": {
      "title": "4a · Leo's message",
      "type": "gap",
      "items": [
-      {
-       "q": "Hi Hana, bad news! My flight is ___ – seven hours late.",
-       "answer": [
-        "delayed"
-       ]
-      },
       {
        "q": "So I'll miss my ___ flight in Tokyo.",
        "answer": [
@@ -5613,13 +5590,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "The airline will put me on the next one. I've got a new boarding ___.",
+       "q": "I've got a new boarding ___.",
        "answer": [
         "pass"
        ]
       },
       {
-       "q": "I'll ___ in at the hotel around midnight.",
+       "q": "I'll ___ in at the hotel at midnight.",
        "answer": [
         "check"
        ]
@@ -5631,34 +5608,26 @@ const BOOK = {
        ]
       },
       {
-       "q": "PS I think I'll have terrible jet ___ tomorrow!",
+       "q": "PS I'll have terrible jet ___ tomorrow!",
        "answer": [
         "lag"
        ]
       }
-     ]
+     ],
+     "eg": "Hi Hana, bad news! My flight is <b>delayed</b> – seven hours late."
     },
     "u6a4b": {
      "title": "4b · At the lost luggage desk",
      "type": "gap",
      "items": [
       {
-       "q": "LEO: Excuse me. My suitcase ___ arrived.",
-       "answer": [
-        "hasn't",
-        "hasn’t",
-        "hasnt",
-        "has not"
-       ]
-      },
-      {
-       "q": "AGENT: I'm sorry. Can I see your baggage ___, please?",
+       "q": "AGENT: Sorry. Can I see your baggage ___?",
        "answer": [
         "tag"
        ]
       },
       {
-       "q": "AGENT: It's still in Tokyo. Could you ___ in this form?",
+       "q": "AGENT: It's in Tokyo. Could you ___ in this form?",
        "answer": [
         "fill"
        ]
@@ -5670,27 +5639,19 @@ const BOOK = {
        ]
       },
       {
-       "q": "AGENT: If it's on the morning flight, we'll ___ it to your hotel tomorrow.",
+       "q": "AGENT: If it's on the morning flight, we'll ___ it to your hotel.",
        "answer": [
         "deliver"
        ]
       }
      ],
-     "note": "deliver · fill · hasn't · tag · take"
+     "note": "take · deliver · hasn't · fill · tag",
+     "eg": "LEO: Excuse me. My suitcase <b>hasn't</b> arrived."
     },
     "u6a6": {
      "title": "6 · The first conditional",
      "type": "quiz",
      "items": [
-      {
-       "q": "Which tense do we use after if?",
-       "options": [
-        "will + infinitive",
-        "the Present Simple",
-        "the Past Simple"
-       ],
-       "answer": 1
-      },
       {
        "q": "Which form do we use in the other part of the sentence?",
        "options": [
@@ -5718,25 +5679,18 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "note": "Look at the sentences on page 65."
+     "note": "Look at the sentences on page 65.",
+     "eg": "Which tense do we use after if? → <b>the Present Simple</b>"
     },
     "u6a7": {
      "title": "7 · First conditional and phrasal verbs",
      "type": "quiz",
      "items": [
       {
-       "q": "If the flight ___ late, we'll miss the dinner.",
-       "options": [
-        "is",
-        "will be"
-       ],
-       "answer": 0
-      },
-      {
        "q": "I'll call you when I ___ at the hotel.",
        "options": [
         "arrive",
-        "'ll arrive"
+        "will arrive"
        ],
        "answer": 0
       },
@@ -5751,18 +5705,18 @@ const BOOK = {
       {
        "q": "If you have time, you ___ the fish market.",
        "options": [
-        "love",
-        "'ll love"
+        "will love",
+        "love"
        ],
        "answer": 1
       },
       {
        "q": "The plane took ___ at 23.40.",
        "options": [
-        "off",
-        "out"
+        "out",
+        "off"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Can you pick ___ at the airport?",
@@ -5775,21 +5729,22 @@ const BOOK = {
       {
        "q": "We need to set ___ early tomorrow.",
        "options": [
-        "off",
-        "on"
+        "on",
+        "off"
        ],
-       "answer": 0
+       "answer": 1
       }
-     ]
+     ],
+     "eg": "If the flight <b>is</b> late, we'll miss the dinner."
     },
     "u6a9": {
      "title": "9 · Planning a launch event",
      "type": "gap",
      "items": [
       {
-       "q": "Know why → paragraph ___",
+       "q": "The day after → paragraph ___",
        "answer": [
-        "a"
+        "e"
        ]
       },
       {
@@ -5799,39 +5754,25 @@ const BOOK = {
        ]
       },
       {
-       "q": "Look after your guests → paragraph ___",
-       "answer": [
-        "c"
-       ]
-      },
-      {
        "q": "Keep it short → paragraph ___",
        "answer": [
         "d"
        ]
       },
       {
-       "q": "The day after → paragraph ___",
+       "q": "Look after your guests → paragraph ___",
        "answer": [
-        "e"
+        "c"
        ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–E)."
+     "note": "Write the letter of the paragraph (A–E).",
+     "eg": "Know why → paragraph <b>A</b>"
     },
     "u6a10": {
      "title": "10 · Five tips from the professionals",
      "type": "quiz",
      "items": [
-      {
-       "q": "Why do you need one clear goal for an event?",
-       "options": [
-        "It is cheaper.",
-        "If you don't know why, your guests won't know either.",
-        "The venue asks for it."
-       ],
-       "answer": 1
-      },
       {
        "q": "What happens if you book a venue early?",
        "options": [
@@ -5868,18 +5809,13 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "Why do you need one clear goal? → <b>If you don't know why, your guests won't know either.</b>"
     },
     "u6a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
-      {
-       "q": "completely reserved, with no free places → booked ___",
-       "answer": [
-        "up"
-       ]
-      },
       {
        "q": "food that some people can't or don't eat → dietary ___",
        "answer": [
@@ -5898,18 +5834,13 @@ const BOOK = {
         "up"
        ]
       }
-     ]
+     ],
+     "eg": "completely reserved → booked <b>up</b>"
     },
     "u6a12": {
      "title": "12 · Small talk at the trade fair",
      "type": "gap",
      "items": [
-      {
-       "q": "Is this your first ___ in Busan?",
-       "answer": [
-        "time"
-       ]
-      },
       {
        "q": "Where are you ___?",
        "answer": [
@@ -5941,28 +5872,21 @@ const BOOK = {
        ]
       }
      ],
-     "note": "first time · staying · recommend · try · love · definitely",
-     "audio": "6.2"
+     "note": "definitely · try · time · love · recommend · staying",
+     "audio": "6.2",
+     "eg": "Is this your first <b>time</b> in Busan?"
     },
     "u6L13": {
      "title": "13 · Linking sounds",
      "type": "quiz",
      "items": [
       {
-       "q": "check in – which sounds link?",
+       "q": "pick it up – which sounds link?",
        "options": [
-        "k + i",
-        "n + c"
+        "k + i and t + u",
+        "p + i"
        ],
        "answer": 0
-      },
-      {
-       "q": "pick it up – how many links?",
-       "options": [
-        "one",
-        "two"
-       ],
-       "answer": 1
       },
       {
        "q": "get on a plane – which sounds link?",
@@ -5982,42 +5906,32 @@ const BOOK = {
       }
      ],
      "note": "A consonant at the end of a word links to a vowel at the start of the next word.",
-     "audio": "6.3"
+     "audio": "6.3",
+     "eg": "check in → <b>k + i</b>"
     },
     "u6a16": {
      "title": "21 · Ji-woo's invitation",
      "type": "quiz",
      "items": [
       {
-       "q": "Blue: “Dear Ms Seo, We are delighted to invite you …”",
+       "q": "Green: “The party will take place on Friday 28 November …”",
        "options": [
         "programme",
         "reply",
-        "greeting and purpose",
+        "closing",
         "date, time and venue",
-        "closing"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "Teal: “The party will take place on Friday 28 November …”",
-       "options": [
-        "programme",
-        "reply",
-        "greeting and purpose",
-        "date, time and venue",
-        "closing"
+        "greeting and purpose"
        ],
        "answer": 3
       },
       {
-       "q": "Amber: “After a short welcome at 7.30, our CEO …”",
+       "q": "Orange: “After a short welcome at 7.30, our CEO …”",
        "options": [
         "programme",
         "reply",
-        "greeting and purpose",
+        "closing",
         "date, time and venue",
-        "closing"
+        "greeting and purpose"
        ],
        "answer": 0
       },
@@ -6026,9 +5940,9 @@ const BOOK = {
        "options": [
         "programme",
         "reply",
-        "greeting and purpose",
+        "closing",
         "date, time and venue",
-        "closing"
+        "greeting and purpose"
        ],
        "answer": 1
       },
@@ -6037,26 +5951,19 @@ const BOOK = {
        "options": [
         "programme",
         "reply",
-        "greeting and purpose",
+        "closing",
         "date, time and venue",
-        "closing"
+        "greeting and purpose"
        ],
-       "answer": 4
+       "answer": 2
       }
-     ]
+     ],
+     "eg": "Blue: “Dear Ms Seo, We are delighted to invite you …” → <b>greeting and purpose</b>"
     },
     "u6a20": {
      "title": "17 · What happens to Leo?",
      "type": "quiz",
      "items": [
-      {
-       "q": "His phone died on the plane.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
       {
        "q": "His suitcase went to Tokyo.",
        "options": [
@@ -6098,20 +6005,13 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "6.4"
+     "audio": "6.4",
+     "eg": "His phone died on the plane. → <b>Yes</b>"
     },
     "u6a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
-      {
-       "q": "Hana called Leo ten times.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
       {
        "q": "It was sunny when Leo arrived.",
        "options": [
@@ -6145,18 +6045,13 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "6.4"
+     "audio": "6.4",
+     "eg": "Hana called Leo ten times. → <b>True</b>"
     },
     "u6a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "A taxi driver picked me ___.",
-       "answer": [
-        "up"
-       ]
-      },
       {
        "q": "If the airline doesn't find my bag, I'll ___ to buy a suit.",
        "answer": [
@@ -6187,7 +6082,8 @@ const BOOK = {
         "arrived"
        ]
       }
-     ]
+     ],
+     "eg": "A taxi driver picked me <b>up</b>."
     },
     "u6can": {
      "title": "In a nutshell · Unit 6",
