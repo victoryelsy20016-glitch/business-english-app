@@ -1,8 +1,88 @@
-from kit import *
+from ukit import *
 from tfkit import lrows
 
 U, T = 5, 'Phone & Video Calls'
-P = lambda num, label, body, dark=False: page(num, U, T, label, body, dark)
+UN = Unit(5, 'Phone & Video Calls', 52)
+P = UN.P
+import re
+# same page rules as Unit 2: audio chip inline (every number on one left edge), equal answer rows, writing tables in the "wr" style
+LOCAL_CSS = """<style>
+.ex.au{margin-left:0}
+.ex .q .ach{display:inline-flex;align-items:center;gap:.8mm;vertical-align:.2mm;margin-right:1.8mm;padding:.1mm 1.6mm .1mm 1mm;border-radius:1.2mm;background:#fdf1dc;color:#c0812a;font:800 9.4px/1.5 Montserrat}
+.ex .q .ach svg{width:3.6mm;height:3.6mm;display:inline-block;margin:0}
+.meta{margin-left:0}.sp{word-spacing:1.2mm}
+.rk{display:inline-block;width:9mm;height:6mm;border:1px solid #6b7686;border-radius:1mm;vertical-align:middle;margin-right:1.6mm;background:#fff}.rk.s{width:7mm}
+.abc{display:grid;gap:.8mm 5mm;margin-top:2mm;font-size:12.9px;line-height:1.4}
+.abc>div{display:flex;gap:1.4mm}.abc .ol{flex:0 0 5mm;text-align:right}
+.arow{display:flex;align-items:flex-start;gap:.8mm;margin-bottom:2.4mm}
+.arow.u3{min-height:14.6mm}.arow.u{min-height:11.6mm;align-items:center;margin-bottom:0}.arow .no{flex:0 0 5.6mm;text-align:right}.arow .tx{flex:1;padding-right:3mm}
+.lbox{flex:0 0 7mm;height:6mm;border:1.2px solid #6b7686;border-radius:1mm;background:#fff;display:inline-flex;align-items:center;justify-content:center;font:700 12px Montserrat;color:#16202e}
+.lbox.x{background:#e4f3ef}
+.tf{flex:0 0 auto;display:flex;gap:1.4mm;align-items:center;font:700 10px Montserrat;color:#5d6b7e;padding-top:.5mm}
+.tf i{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;background:#fff;border-radius:.6mm}
+.errs .x::before{content:"✗ ";display:inline-block;text-decoration:none}
+.errs .ok::before{content:"✓ ";display:inline-block}
+.model small{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal;margin-right:1.8mm}
+.ckey{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8mm 2mm;margin-top:2.6mm;font-size:11.4px}
+.ckey div{display:grid;grid-template-columns:7mm 4mm auto;column-gap:1.8mm;align-items:center;justify-content:start}.ckey .rk{margin:0}.ckey .sw{display:inline-block;width:4mm;height:4mm;border-radius:.8mm;border:1px solid rgba(0,0,0,.08)}
+.pg{display:flex;gap:2mm;margin-bottom:1.6mm}.pg b{flex:0 0 17mm}
+.otile{min-height:12.4mm;display:flex;gap:2mm;align-items:center;border:1.2px solid #dde3ea;border-radius:1.6mm;padding:1.6mm 2.2mm;line-height:1.35}
+.ord{display:grid;gap:2mm 5mm;margin-top:2.4mm;font-size:12.6px}.ord>div{display:flex;gap:2mm;align-items:center;min-height:9mm}
+table.t.wr.free td:first-child,table.t.wr.free tr:nth-child(even) td:first-child{background:#fff;font-weight:400}
+table.t.wr td.exc{background:#e4f3ef!important;font-weight:600}
+.blank.f{text-align:center;font-weight:700;color:#16202e;height:auto;line-height:1.2;vertical-align:baseline}
+.wbox s{text-decoration:line-through;text-decoration-thickness:.35mm;color:#8a96a6}
+table.t:not(.wr) td+td,table.t:not(.wr) th+th{border-left:1px solid #d5dde6}
+table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.55)}
+.dlg{margin-top:2.2mm;display:grid;grid-template-columns:9mm 1fr;column-gap:1.6mm;row-gap:.9mm;line-height:1.55;font-size:12.6px}
+.dlg b{text-align:left}
+.ex.hassub>:not(.q):not(.n):not(.sub):not(style){margin-left:5.4mm;width:calc(100% - 5.4mm)}
+.circ{display:inline-block;border:1.4px solid #16202e;border-radius:50%;padding:0 1.4mm;line-height:1.25}
+.cbx{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;border-radius:.6mm;background:#fff;vertical-align:-.6mm;margin-right:2.2mm;text-align:center;font:800 9.4px/3.4mm Inter;color:#16202e}
+.tf i.on{background:#e4f3ef;position:relative}.tf i.on::after{content:"✓";position:absolute;left:.3mm;top:-1.2mm;font:800 10px Inter;color:#16202e}
+.exl{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal}
+</style>"""
+
+def fx(h):
+    """Typography: an ellipsis or a middle dot never starts a line."""
+    return h.replace(' …', '&nbsp;…').replace(' ·', '&nbsp;·')
+
+_ex = ex
+def ex(*a, **k):
+    h = _ex(*a, **k)
+    m = re.search(r'<div class="hp">(.*?)</div>', h)
+    if m:   # audio chip goes inline, so every number sits on the same left edge
+        h = h.replace(m.group(0), '', 1).replace('<div class="q">', '<div class="q"><span class="ach">' + m.group(1) + '</span>', 1)
+    return h.replace('<span class="meta">', '<span class="sp"> </span><span class="meta">')
+
+def gl(t, mm=20):
+    a, b = t.rsplit(' ', 1)
+    return f'{a}&nbsp;<span style="white-space:nowrap">{b}&nbsp;{bl(mm)}</span>'
+def fb(t, mm=24): return f'<span class="blank f" style="width:{mm}mm">{t}</span>'
+def bl(mm): return f'<span class="blank" style="width:{mm}mm"></span>'
+def gn(n, mm=24): return f'<span style="white-space:nowrap">({n})&nbsp;{bl(mm)}</span>'
+def abc(items, cols=1, labels=None):
+    lab = labels or [f'{chr(97 + i)})' for i in range(len(items))]
+    return f'<div class="abc" style="grid-template-columns:repeat({cols},1fr)">' + ''.join(f'<div><span class="ol">{l}</span><span>{t}</span></div>' for l, t in zip(lab, items)) + '</div>'
+EX = '<span class="exl">EX</span>'
+EXL = EX
+def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
+def pg(fn):
+    return lambda: LOCAL_CSS + fx(fn())
+
+
+
+from tfkit import CSS as TFCSS
+def lrows_ex(first, items):
+    """True / false rows with a worked example first (EX, T or F ticked); the rest numbered from 1."""
+    t, ok = first
+    tf_ex = '<span class="tf"><i class="on"></i>T <i></i>F</span>' if ok else '<span class="tf"><i></i>T <i class="on"></i>F</span>'
+    rows = f'<div class="trow"><span class="tx"><span class="exl" style="padding-top:.6mm">EX</span><span>{t}</span></span>{tf_ex}</div>'
+    rows += ''.join(f'<div class="trow"><span class="tx"><span>{i + 1}.</span><span>{x}</span></span><span class="tf"><i></i>T <i></i>F</span></div>' for i, x in enumerate(items))
+    return TFCSS + '<div class="trows" style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + rows + '</div>'
+def nums(n): return [EX] + [f'{i}.' for i in range(1, n)]
+def gp(n, mm=22): return f'<span style="white-space:nowrap">{bl(mm)}&nbsp;({n})</span>'
+def gx(t, mm=22): return f'<span style="white-space:nowrap">{EX}&nbsp;{fb(t, mm)}</span>'
 
 def p52():
     body = f'''<div class="dark"></div><div class="cbar"></div>
@@ -22,8 +102,8 @@ def p52():
  <tr><td style="font-weight:700;vertical-align:top">Fri</td><td>23.40 ✈ Flight to Busan</td></tr></table>
 </div>
 <div class="lower">
-{ex(1, 'Look at the photo. Do you prefer phone calls, video calls or face-to-face meetings? Why?', 'p', 3, sub='a')}
-{ex(1, 'Look at Leo\'s calendar. Then answer the questions.', 'i', 3, sub='b', hs='u5a1b', body=ol(['What time is Leo\'s call with Hana in Seoul?', 'Which meeting is face to face?', 'Which call has Leo moved? When is it now?', 'What is Leo doing on Friday night?']))}
+{ex(1, 'Look at the photo. Do you prefer phone calls, video calls or face-to-face meetings? And why?', 'p', 3, sub='a')}
+{ex(1, 'Look at Leo\'s calendar. Then answer the questions.', 'i', 3, sub='b', hs='u5a1b', body=abc(['What time is Leo\'s call with Hana in Seoul? <b>At 20.00 (8 p.m.).</b>', 'Which meeting is face to face?', 'Which call has Leo moved? When is it now?', 'What is Leo doing on Friday night?'], 1, nums(4)))}
 {ex(1, 'Tell your partner about three calls or meetings you have next week.', 'p', 4, sub='c')}
 </div>'''
     return P(52, '', body, dark=True)
@@ -44,14 +124,14 @@ def p53():
  <div style="margin-top:2.4mm;font:700 11.6px Montserrat">Voicemail · 0:38</div><div style="height:4mm;margin-top:1mm;background:repeating-linear-gradient(90deg,#1ea898 0 1mm,transparent 1mm 2mm);border-radius:1mm"></div>
  <div style="display:flex;gap:2mm;margin-top:2.6mm"><span style="flex:1;text-align:center;background:#1ea898;color:#fff;border-radius:1.4mm;padding:1mm 0;font-size:10.4px;font-weight:600">Call back</span><span style="flex:1;text-align:center;border:1px solid #cfd6df;border-radius:1.4mm;padding:1mm 0;font-size:10.4px">Message</span></div></div></div>'''
     body = f'''<div class="dark"></div><div class="cbar"></div>
-<div class="tag" style="left:13mm;top:22.5mm;z-index:2">A</div>{vc}
-<div class="tag" style="left:120mm;top:27.5mm;z-index:2">B</div>{phone}
-<div class="tag" style="left:13mm;top:97mm;z-index:2">C</div>
+<div class="tag" style="left:13mm;top:22.5mm;z-index:2">B</div>{vc}
+<div class="tag" style="left:120mm;top:27.5mm;z-index:2">C</div>{phone}
+<div class="tag" style="left:13mm;top:97mm;z-index:2">D</div>
 <div class="frame" style="left:15mm;top:99.5mm;width:92mm;height:62mm">{photo('u5-cafe', 'Woman on the phone in a noisy café, hand over one ear', 'Photorealistic photo, young businesswoman in a busy noisy café holding a smartphone to her ear and covering her other ear with her hand, frowning slightly as she tries to hear, people and coffee machine blurred in the background, warm light, 3:2')}<div class="cap"><b>Sara</b> · Sales, at a café</div></div>
-<div class="tag" style="left:118mm;top:106mm;z-index:2">D</div>
+<div class="tag" style="left:118mm;top:106mm;z-index:2">A</div>
 <div class="sticky" style="left:120mm;top:108mm;width:72mm;transform:rotate(-2deg)">Call Tom back re: Busan dates!<br>– before 4 p.m. <b>HIS</b> time<br>= 11 a.m. here ✓</div>
 <div class="lower">
-{ex(2, 'Listen to four short calls. Match each call with a picture (A–D). What is the problem? What do the people do?', 'i', 6, sub='a', audio='5.1', body=table(['Call', 'Picture', 'Problem', 'What do they do?'], [['1', '', 'the video freezes', ''], ['2', '', '', 'leave a message'], ['3', '', '', ''], ['4', 'D', '', '']], 't mt', ['12%', '14%', '37%', '37%'])).replace('class="ex au hassub"', 'class="ex au hassub" data-lex="u5L2a"', 1)}
+{lex(ex(2, 'Listen to four short calls and complete the table below. Match each call with a picture (A–D). What is the problem? What do the people do?', 'i', 6, sub='a', audio='5.1', body=table(['Call', 'Picture', 'Problem', 'What do they do?'], [[EXL + '&nbsp; 1', 'B', 'the video freezes', 'Leo switches off his camera'], ['2', '', '', ''], ['3', '', '', ''], ['4', '', '', '']], 't mt wr', ['14%', '14%', '34%', '38%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)), 'u5L2a')}
 {ex(2, 'What problems do you have with calls at work or university? How do you solve them?', 'p', 4, sub='b')}
 </div>'''
     return P(53, '', body, dark=True)
@@ -66,21 +146,21 @@ def p54():
     left = f'''<table class="t"><colgroup><col style="width:46%"><col></colgroup><tr><th>Expression</th><th>Meaning</th></tr>{rows}</table>
 <div style="height:4mm"></div>
 {box('cul', 'Business culture · Punctuality and time', '<p>In some countries, a meeting at ten starts at ten – or at 9.55. In others, it starts when everyone has arrived, and ten minutes late is normal. For video calls, joining a minute early is polite almost everywhere. What does <i>on time</i> mean in your country? How late is too late – for a meeting, a call or a dinner?</p>')}'''
-    right = f'''{ex(3, 'Bring forward, put back or call off? Choose the correct verb.', 'i', 4, hs='u5a3', body=ol(['The call was at 3 p.m. Now it\'s at 1 p.m. We\'ve <b>brought it forward / put it back</b>.', 'The meeting was on Monday. Now it\'s on Thursday. They\'ve <b>put it back / called it off</b>.', 'There\'s no meeting this week. They\'ve <b>called it off / brought it forward</b>.', 'Can we <b>push back / bring forward</b> the call by an hour? I\'m stuck in traffic.', 'Marina is very busy, but she can <b>fit you in / put you through</b> at 4.']))}
-{ex(4, 'Complete the phone call with words from the table.', 'i', 5, hs='u5a4', body=f'''<div style="font-size:12.6px;line-height:1.8;margin-top:2mm"><b>R</b> Nordhaven Shipping, good morning.<br><b>LEO</b> Hi, could you put me {B()} (1) to Tom Clarke, please?<br><b>R</b> Of course. Hold {B()} (2), please. … I'm sorry, he's in a meeting. Can he call you {B()} (3)?<br><b>LEO</b> Yes, please. I'm free until 12. After that, I'm afraid I can't {B()} (4) him in.<br><b>R</b> Sorry, you're breaking {B()} (5). Did you say 12?<br><b>LEO</b> Yes, 12 o'clock. Thanks!</div>''')}
+    right = f'''{ex(3, 'Bring forward, put back or call off? Choose the correct verb.', 'i', 4, hs='u5a3', body=abc(['The call was at 3 p.m. Now it\'s at 1 p.m. We\'ve <b><u>brought it forward</u> / put it back</b>.', 'The meeting was on Monday. Now it\'s on Thursday. They\'ve <b>called it off / put it back</b>.', 'There\'s no meeting this week. They\'ve <b>called it off / brought it forward</b>.', 'Can we <b>bring forward / push back</b> the call by an hour? I\'m stuck in traffic.', 'Marina is very busy, but she can <b>put you through / fit you in</b> at 4.'], 1, nums(5)))}
+{ex(4, 'Complete the phone call with words from the table above.', 'i', 5, hs='u5a4', body=f'''<div class="dlg"><b>R</b><span>Nordhaven Shipping, good morning.</span><b>LEO</b><span>Hi, could you put me&nbsp;{gx('through')} to Tom Clarke, please?</span><b>R</b><span>Of course. Hold&nbsp;{gp(1)}, please. … I'm sorry, he's in a meeting. Can he call you&nbsp;{gp(2)}?</span><b>LEO</b><span>Yes, please. I'm free until 12. After that, I'm afraid I can't&nbsp;{gp(3)} him in.</span><b>R</b><span>Sorry, you're breaking&nbsp;{gp(4)}. Did you say 12?</span><b>LEO</b><span>Yes, 12 o'clock. Thanks!</span></div>''')}
 {ex(5, 'Do you like to plan meetings and calls weeks ahead, or at the last minute? Has anyone ever called off a meeting with you at the last minute? Tell your partner.', 'p', 5)}'''
     body = f'''<div class="kick">Vocabulary</div><h1>Calls and scheduling</h1>
 <div class="cols"><div class="col" style="flex:0 0 48%">{left}</div><div class="col">{right}</div></div>'''
     return P(54, 'calls and scheduling', body)
 
 def p55():
-    left = f'''{ex(6, 'Read the sentences from Leo\'s calls. Then answer the questions.', 'ip', 6, hs='u5a6', body='<div class="doc" style="margin-top:2.4mm"><div class="db" style="line-height:1.7;font-size:12.4px">a I\'m <b>flying</b> to Busan on Friday at 23.40.<br>b We\'re <b>meeting</b> the candidates on Monday.<br>c I\'m <b>going to ask</b> Marina for more budget.<br>d The battery is at 2% – it\'s <b>going to die</b>!<br>e Hang on, I\'<b>ll call</b> you back in five minutes.<br>f I think the launch <b>will be</b> a big success.</div></div>' + ol(['Which sentences are about arrangements with a fixed time, often with other people?', 'Which sentence is a plan that Leo made earlier?', 'Which sentence is a decision at the moment of speaking?', 'Which two sentences are predictions? Which one is based on what Leo can see now?']))}
-{ex(7, 'Choose the correct form.', 'i', 5, hs='u5a7', body=ol(['A The line is terrible. B OK, <b>I\'ll call / I\'m calling</b> you on your mobile.', '<b>I\'m meeting / I\'ll meet</b> Tom at the port at ten tomorrow. It\'s all arranged.', 'Look at the queue! We <b>\'re going to / will</b> miss the train.', 'A I can\'t find the link. B Don\'t worry, <b>I\'ll send / I\'m sending</b> it again.', 'We\'ve decided: we <b>\'re going to / will</b> hire two assistants next year.', '<b>Are you doing / Will you do</b> anything on Friday evening?', 'I\'m sure Hana <b>will like / is liking</b> the candidates.']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')}
+    left = f'''{ex(6, 'Read the sentences from Leo\'s calls. Then answer the questions.', 'ip', 6, hs='u5a6', body='<div class="doc" style="margin-top:2.4mm"><div class="db" style="line-height:1.7;font-size:12.4px">a I\'m <b>flying</b> to Busan on Friday at 23.40.<br>b We\'re <b>meeting</b> the candidates on Monday.<br>c I\'m <b>going to ask</b> Marina for more budget.<br>d The battery is at 2% – it\'s <b>going to die</b>!<br>e Hang on, I\'<b>ll call</b> you back in five minutes.<br>f I think the launch <b>will be</b> a big success.</div></div>' + abc(['Which sentences are about arrangements with a fixed time, often with other people? <b>a and b</b>', 'Which sentence is a plan that Leo made earlier?', 'Which sentence is a decision at the moment of speaking?', 'Which two sentences are predictions? Which one is based on what Leo can see now?'], 1, nums(4)))}
+{ex(7, 'Choose the correct form.', 'i', 5, hs='u5a7', body=abc(['A) The line is terrible.<br>B) OK, <b><u>I\'ll call</u> / I\'m calling</b> you on your mobile.', '<b>I\'ll meet / I\'m meeting</b> Tom at the port at ten tomorrow. It\'s all arranged.', 'Look at the queue! We <b>\'re going to / will</b> miss the train.', 'A) I can\'t find the link.<br>B) Don\'t worry, <b>I\'m sending / I\'ll send</b> it again.', 'We\'ve decided: we <b>will / \'re going to</b> hire two assistants next year.', '<b>Are you doing / Will you do</b> anything on Friday evening?', 'I\'m sure Hana <b>is liking / will like</b> the candidates.'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')}
 '''
     right = f'''{box('gr', 'Check the rules', '<p><b>Present Continuous</b> – arrangements: plans with a time, a place or other people.<br><i>I\'<b>m meeting</b> Tom at ten.</i></p><p><b>going to</b> – plans and intentions: you have already decided.<br><i>I\'<b>m going to</b> ask for more budget.</i><br>– predictions from what you see now: <i>It\'s <b>going to</b> rain.</i></p><p><b>will</b> – decisions at the moment of speaking, offers and promises.<br><i>I\'<b>ll</b> send it now. I\'<b>ll</b> call you back.</i><br>– predictions and opinions: <i>I think it <b>will</b> work.</i></p><hr><p class="sm">Offers with <b>Shall I</b> …? <i>Shall I send you the link?</i><br>Often with will: <i>I think / I\'m sure / probably / maybe</i></p>')}
 {box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">I call you back later.</span><span class="ok">I\'ll call you back later.</span><span class="x">I will meet Tom tomorrow at 10. (arranged)</span><span class="ok">I\'m meeting Tom tomorrow at 10.</span><span class="x">Are you going come?</span><span class="ok">Are you going to come?</span><span class="x">Will you to join the call?</span><span class="ok">Will you join the call?</span></div>')}
 {box('tip', 'Tip', '<p>When you speak, the short forms sound more natural: <i>I\'ll, we\'re, she\'s going to</i>. In a formal email, you can write <i>I will</i>.</p>')}
-{ex(8, 'Find a time for a 30-minute call next week. Use your real diary.', 'p', 5, body='<div class="model">What are you doing on Tuesday afternoon? – I\'m meeting a client at two, but I\'ll be free after four.</div>')}'''
+{ex(8, 'Find a time for a 30-minute call next week. Use your real diary.', 'p', 5, body=model('What are you doing on Tuesday afternoon? – I\'m meeting a client at two, but I\'ll be free after four.'))}'''
     body = f'''<div class="kick">Language focus · Grammar</div><h1>What are you doing on Friday?</h1>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}</div><div class="col">{right}</div></div>'''
     return P(55, 'arranging and changing appointments', body)
@@ -97,9 +177,9 @@ def p56():
 <p style="margin:0;color:#5d6b7e;font-size:11.4px">Emma Visser, Sales Manager</p></div>'''
     left = f'''{text}'''
     right = f'''{photo('u5-reading', 'Woman on a late-evening video call, world clocks on the wall', 'Photorealistic photo, Dutch woman in her late thirties with blond hair tied back, working late in a home office in the evening, on a video call on her laptop with colleagues, three wall clocks labelled with cities behind her, warm desk lamp, cosy and professional, 3:2', 'round', 'height:50mm;margin-bottom:4mm')}
-{ex(9, 'Read the text. Which tip (A–E) helps in each situation?', 'i', 4, hs='u5a9', body=ol(['A colleague in Singapore is always tired in your 9 a.m. meetings.', 'You only want to tell the team that the report is ready.', 'A customer thinks the price is €15, not €50.', 'Half the team arrives one hour late for a call.', 'A new colleague feels shy on camera.'], 'li tight'))}
-{ex(10, 'True or false?', 'i', 4, hs='u5a10', body=lrows(['The team has offices in three countries.', 'Nordhaven always has meetings at the same time.', 'Calls are best for discussions and decisions.', 'Cameras must be on for the whole meeting.']))}
-{ex(11, 'Find words in the text that mean …', 'i', 3, hs='u5a11', body=ol(['the difficult or unpleasant part (A)', 'filmed and saved to watch later (C)', 'turn off (D)', 'a phone connection (E)'], 'li tight'))}'''
+{ex(9, 'Read the text. Which tip (A–E) helps in each situation?', 'i', 4, hs='u5a9', body='<div class="abc" style="grid-template-columns:1fr;gap:1.6mm;margin-top:2.4mm">' + ''.join(f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{"A" if i == 0 else ""}</span><span>{t}</span></div>' for i, t in enumerate(['A colleague in Singapore is always tired in your 9 a.m. meetings.', 'You only want to tell the team that the report is ready.', 'A customer thinks the price is €15, not €50.', 'Half the team arrives one hour late for a call.', 'A new colleague feels shy on camera.'])) + '</div>')}
+{ex(10, 'True or false?', 'i', 4, hs='u5a10', body=lrows_ex(('The team has offices in three countries.', True), ['Nordhaven always has meetings at the same time.', 'Calls are best for discussions and decisions.', 'Cameras must be on for the whole meeting.']))}
+{ex(11, 'Find words in the text that mean …', 'i', 3, hs='u5a11', body=abc(['the difficult or unpleasant part (A) <b>pain</b>', 'filmed and saved to watch later (C)', 'turn off (D)', 'a phone connection (E)'], 1, nums(4)))}'''
     body = f'''<div class="kick">Reading</div><h1>Three time zones, one team</h1>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}
 {box('tip', 'Over to you', '<p>Which tip is the most useful for you? Do you work or study with people in other time zones? What problems do you have?</p>', style='margin-top:4mm')}</div><div class="col">{right}</div></div>'''
@@ -115,11 +195,11 @@ def p57():
         ['Checking and clarifying', 'Sorry, did you say 15 or 50? · Could you spell that, please? · So that\'s …, right?'],
         ['Ending the call', 'Thanks for calling. · I\'ll get back to you by … · Speak soon.']], 't keycol', ['27%', '73%'])
     pad = f'''<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Message for Leo</b> · Verdeo reception</div><div class="db" style="line-height:2">
-Caller: Emma {B()} (1)<br>Company: Nordhaven Shipping<br>Phone: +31 10 555 {B()} (2)<br>The ship leaves on {B()} (3) October<br>Containers at the port by: {B()} (4)<br>Call back before: {B()} (5) São Paulo time</div></div>'''
-    left = f'''{ex(12, 'Emma Visser calls Verdeo, but Leo isn\'t there. Listen and complete the message.', 'i', 5, audio='5.2', hs='u5a12', body=pad)}
+Caller: Emma&nbsp;{gx('Visser', 20)}<br>Company: Nordhaven Shipping<br>Phone: +31 10 555&nbsp;{gp(1, 18)}<br><span style="white-space:nowrap">The ship leaves on&nbsp;{gp(2, 14)}&nbsp;October</span><br>Containers at the port by:&nbsp;{gp(3, 18)}<br><span style="white-space:nowrap">Call back before:&nbsp;{gp(4, 12)}&nbsp;São Paulo time</span></div></div>'''
+    left = f'''{ex(12, 'Emma calls Verdeo, but Leo isn\'t there. Listen and complete the message below.', 'i', 5, audio='5.2', hs='u5a12', body=pad)}
 {box('str', 'Strategy · Asking for clarification', '<p>Never pretend you understood! On the phone it\'s normal to check. Repeat the important information: <i>So that\'s the 14th, right?</i> Ask for spelling: <i>Is that V for Victor?</i> And ask people to slow down: <i>Could you say that again a bit more slowly?</i></p>')}'''
-    right = f'''{ex(13, 'Numbers, dates and spelling. Listen and circle what you hear.', 'i', 4, audio='5.3', hs='u5L13', body=ol(['13 / 30', '15 / 50', 'the 3rd / the 23rd', 'VISSER / BISSER', '0162 / 0612', 'G / J'], 'li tight'))}
-{ex(14, 'Write the letters in the correct group. Then listen and check.', 'i', 4, audio='5.3', hs='u5a14', body='<div class="wbox" style="letter-spacing:.14em">A B C E F G I J K M O Q R S T U W X Y</div>' + table(['/eɪ/', '/iː/', '/e/', '/aɪ/', '/əʊ/', '/uː/', '/ɑː/'], [['H', 'D, P, V', 'L, N, Z', '', '', '', ''], ['', '', '', '', '', '', '']], 't', None).replace('<th>', '<th style="text-transform:none;letter-spacing:0;text-align:center;padding:1.8mm .6mm;font:600 12px Inter;white-space:nowrap">').replace('<td>', '<td style="text-align:center;height:6mm;padding:1.4mm .6mm;font-size:11.4px">'))}
+    right = f'''{ex(13, 'Numbers, dates and spelling. Listen and circle what you hear.', 'i', 4, audio='5.3', hs='u5L13', body=abc(['13 / <span class="circ">30</span>', '50 / 15', 'the 3rd / the 23rd', 'BISSER / VISSER', '0162 / 0612', 'J / G'], 2, nums(6)))}
+{ex(14, 'Write the letters in the box below in the correct group. Then listen and check.', 'i', 4, audio='5.3', hs='u5a14', body='<div class="wbox" style="letter-spacing:.14em"><s>A</s> B C E F G I J K M O Q R S T U W X Y</div>' + table(['/eɪ/ H', '/iː/ D P V', '/e/ L N Z', '/aɪ/', '/əʊ/', '/uː/', '/ɑː/'], [['<span class="exl">EX</span>&nbsp;A', '', '', '', '', '', ''], ['', '', '', '', '', '', '']], 't', None).replace('<th>', '<th style="text-transform:none;letter-spacing:0;text-align:center;padding:1.8mm .6mm;font:600 12px Inter;white-space:nowrap">').replace('<td>', '<td style="text-align:center;height:6mm;padding:1.4mm .6mm;font-size:11.4px">'))}
 {ex(15, 'Role-play. Student A calls; Student B answers and takes a message. Then swap.', 'p', 6, body='<div class="cards"><div class="card"><b>A</b> You want to speak to Ms Okafor about an invoice. Give your name (spell it!), number and a time to call back.</div><div class="card"><b>B</b> Ms Okafor is in a meeting. Take a message and check all the details.</div></div>')}'''
     body = f'''<div class="kick">Functional language · Pronunciation</div><h1>Sorry, could you repeat that?</h1>
 {box('ul', 'Useful language · On the phone', ul, style='padding-bottom:2mm')}
@@ -134,22 +214,22 @@ def p58():
 <p><span class="hl3">Could you let me know which option is better for you? I'll send a new invitation as soon as you confirm.</span></p>
 <p style="margin:0"><span class="hl4">Sorry again, and thanks for being so flexible!<br>Best, Leo</span></p></div></div>'''
     left = f'''{mail}
-{ex(21, 'Match each colour in the email to its content.', 'i', 3, hs='u5a16', body='<div style="display:grid;grid-template-columns:1fr 1fr;gap:.6mm 5mm;margin-top:2mm;font-size:12.8px"><div>a suggesting new times</div><div>c apologising and giving a reason</div><div>b thanks and closing</div><div>d asking for confirmation</div></div>')}
+{ex(21, 'Match each colour in the email with what it contains.', 'i', 3, hs='u5a16', style='margin-top:3mm', body='<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else ""}</span><span class="lbox{" x" if i == 0 else ""}">{"c" if i == 0 else ""}</span><span class="sw" style="background:{c}"></span><span>{n}</span></div>' for i, (c, n) in enumerate([('#dceefc', 'blue'), ('#d9f3ec', 'green'), ('#fdeacc', 'orange'), ('#ece4fb', 'purple')])) + '</div>' + abc(['suggesting new times', 'thanks and closing', 'apologising and giving a reason', 'asking for confirmation'], 2).replace('class="abc"', 'class="abc" data-x="1"', 1).replace('repeat(2,1fr)', '1fr;margin-top:2.6mm', 1))}
 {ex(22, 'How does Leo make the time clear for Hana? Find two future forms in the email. Why does he use them?', 'p', 4)}'''
     right = f'''{box('ul', 'Useful phrases', '<p><b>Apologising</b> I\'m really sorry, but … · I\'m afraid I can\'t make …<br><b>Reason</b> Something urgent has come up. · I\'m going to be travelling.<br><b>New time</b> Would … work for you instead? · How about …? · I could do …<br><b>Confirming</b> Could you let me know …? · Please confirm …<br><b>Closing</b> Thanks for being so flexible. · Sorry for any inconvenience.</p>')}
 {box('str', 'Strategy · Always add the time zone', '<p>Write times in both zones: <i>8.00 São Paulo / 20.00 Seoul</i>. Offer two options so the other person can choose quickly – and send a new calendar invitation when they confirm.</p>')}
-{ex(23, 'Choose a situation. Write an email (70–100 words) to move the call. Use the four parts of the model.', 'i', 12, body='<div class="wbox" style="font-size:12px;line-height:1.6"><b>A</b> You have a call with a client in London on Thursday at 10.00 (their time), but you have to fly that day.<br><b>B</b> You have a team call with a colleague in Mexico City tomorrow, but you\'re ill.</div><div class="lines"><div></div><div></div><div></div><div></div><div></div></div>')}'''
+{ex(23, 'Choose a situation. Write an email <span style="white-space:nowrap">(70–100 words)</span> to move the call. Use the four parts of the model.', 'i', 12, body='<div class="wbox" style="font-size:12px;line-height:1.6"><b>A</b> You have a call with a client in London on Thursday at 10.00 (their time), but you have to fly that day.<br><b>B</b> You have a team call with a colleague in Mexico City tomorrow, but you\'re ill.</div><div class="lines"><div></div><div></div><div></div><div></div><div></div></div>')}'''
     body = f'''<div class="kick">Writing</div><h1>Can we move our call?</h1><div class="intro">Plans change. A clear, polite email helps you move a meeting without problems – and maintain a good relationship.</div>
 <div class="cols"><div class="col" style="flex:0 0 53.5%">{left}</div><div class="col">{right}</div></div>'''
     return P(59, 'changing appointments', body)
 
 def p59():
-    notes = f'''<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Hana's notes</b></div><div class="db" style="line-height:2">New day: {B()} (1) the 13th<br>Place: {B()} (2), at the trade fair<br>Time: {B()} (3) a.m.<br>Candidates: Ji-woo {B()} (4) and Min-jun Lee<br>Leo's hotel: Haeundae {B()} (5) Hotel</div></div>'''
+    notes = f'''<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Hana's notes</b></div><div class="db" style="line-height:2">New day:&nbsp;{gx('Monday', 20)} the 13th<br>Place:&nbsp;{gp(1, 18)}, at the trade fair<br>Time:&nbsp;{gp(2, 14)} a.m.<br><span style="white-space:nowrap">Candidates: Ji-woo&nbsp;{gp(3, 10)} and Min-jun Lee</span><br><span style="white-space:nowrap">Leo's hotel: Haeundae&nbsp;{gp(4, 14)} Hotel</span></div></div>'''
     left = f'''{ex(16, 'Look at the photo. What problem is Leo having? What do you think he needs to ask Hana?', 'p', 3)}
-{ex(17, 'Listen to the episode. Tick (✓) the problems they have.', 'i', 4, audio='5.4', hs='u5a20', body='<div style="font-size:12.8px;line-height:1.75;margin-top:1.6mm">☐ Leo\'s screen freezes.<br>☐ Hana can\'t hear Leo – he\'s breaking up.<br>☐ There\'s a lot of background noise.<br>☐ Leo\'s battery is going to die.<br>☐ Tom joins the call by mistake.</div>')}
+{ex(17, 'Listen to the episode. Tick (✓) the problems they have.', 'i', 4, audio='5.4', hs='u5a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if n == EX else ""}</span>{t}</span></div>' for n, t in zip(nums(5), ['Leo\'s screen freezes.', 'Hana can\'t hear Leo – he\'s breaking up.', 'There\'s a lot of background noise.', 'Leo\'s battery is going to die.', 'Tom joins the call by mistake.'])) + '</div>')}
 {ex(18, 'Listen again and complete Hana\'s notes.', 'i', 5, audio='5.4', hs='u5a21', body=notes)}'''
-    right = f'''{ex(19, 'Complete what they say. Then check in the audioscript on page 160.', 'i', 4, hs='u5a22', body=ol([f'Leo? You\'re {B()} up. Can you hear me?', f'I\'m afraid I can\'t {B()} Thursday.', f'Would Monday {B()} for you instead?', f'Sorry, did you {B()} nine or ten?', f'Could you {B()} that, please?', f'I\'ll {B()} you the details by email.']))}
-{ex(20, 'Discuss. Are job interviews better on video or in person? Why?', 'g', 5)}
+    right = f'''{ex(19, 'Complete what they say. Then check in the audioscript on page 160.', 'i', 4, hs='u5a22', body=abc(['Leo? You\'re <b>breaking</b> up. Can you hear me?', f'I\'m afraid I can\'t&nbsp;{bl(22)} Thursday.', f'Would Monday&nbsp;{bl(22)} for you instead?', f'Sorry, did you&nbsp;{bl(22)} nine or ten?', f'Could you&nbsp;{bl(22)} that, please?', f'I\'ll&nbsp;{bl(22)} you the details by email.'], 1, nums(6)))}
+{ex(20, 'Discuss. Are job interviews better on video or in person? Explain why.', 'g', 5)}
 {box('tip', 'Next in Connected', '<p>Episode 6: <i>Lost in Busan</i> – Leo arrives in Korea for the trade fair. What could possibly go wrong?</p>')}'''
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 5</span>
 <h1 style="margin-top:3mm">Can we move the call?</h1>
@@ -164,15 +244,15 @@ def p60():
 <div class="card" style="font-size:11.2px;padding:2.4mm 2.4mm"><b style="color:#2a6fd6">B · Tom</b><br><span class="meta" style="margin:0">Rotterdam · UTC+2</span><br>Mon 9.00–11.00<br>Tue 11.30–14.00<br>Thu 13.00–15.00</div>
 <div class="card" style="font-size:11.2px;padding:2.4mm 2.4mm"><b style="color:#7a5bd0">C · Hana</b><br><span class="meta" style="margin:0">Seoul · UTC+9</span><br>Mon 21.00–23.00<br>Tue 18.30–20.30<br>Thu 22.00–24.00</div></div>'''
     left = f'''{ex(24, 'Work in groups of three. Choose a role. Look only at your own free times (in your local time).', 'g', 3, body=cards)}
-{ex(25, 'Call your colleagues and find a slot for a 45-minute call next week. Ask, suggest and check the times.', 'g', 10, body='<div class="model">Are you free on Monday morning, my time? – I\'m afraid I\'m meeting a client then. How about …?</div>')}
-{ex(26, 'Problem! Your teacher gives one person a problem card. Call the others and move the call.', 'g', 5)}'''
-    right = f'''{ex(27, 'Write a short confirmation for the team chat with the time in all three cities. Then give feedback.', 'g', 7, body='<table class="t mt"><colgroup><col style="width:52%"><col><col><col></colgroup><tr><th>Criteria</th><th style="text-align:center">★</th><th style="text-align:center">★★</th><th style="text-align:center">★★★</th></tr><tr><td>Clear phone language: answering, asking, ending</td><td></td><td></td><td></td></tr><tr><td>Checked and clarified times and numbers</td><td></td><td></td><td></td></tr><tr><td>Future forms used correctly</td><td></td><td></td><td></td></tr><tr><td>Polite when moving the call</td><td></td><td></td><td></td></tr><tr><td>Correct time in all three cities</td><td></td><td></td><td></td></tr></table>')}
+{ex(25, 'Call your colleagues and find a slot for a 45-minute call next week. Ask, suggest and check the times.', 'g', 10, body=model('Are you free on Monday morning, my time? – I\'m afraid I\'m meeting a client then. How about&nbsp;…?'))}
+{ex(26, 'Problem! Student C: you now have a meeting on Tuesday until 19.30 (Seoul time). Call the others and move the call.', 'g', 5)}'''
+    right = f'''{ex(27, 'Write a short confirmation for the team chat with the time in all three cities. Then give feedback.', 'g', 7, body=table(['Criteria', '★', '★★', '★★★'], [['Clear phone language: answering, asking, ending', '', '', ''], ['Checked and clarified times and numbers', '', '', ''], ['Future forms used correctly', '', '', ''], ['Polite when moving the call', '', '', ''], ['Correct time in all three cities', '', '', '']], 't mt wr', ['55%', '15%', '15%', '15%']).replace('<th>★', '<th style="text-align:center;padding-left:0;padding-right:0;letter-spacing:0">★').replace('class="t mt wr"', 'class="t mt wr" style="table-layout:fixed"', 1))}
 {box('tip', 'Useful tip', '<p>Work in one time zone first (for example UTC), then change it to each city. Write it down and read it back: <i>So that\'s Tuesday, 7 a.m. for me and 12 noon for you, right?</i></p>')}'''
     body = f'''<div class="kick amber">Real-world task</div><h1>One call, three time zones</h1>
 {photo('u5-task', 'Three colleagues in three cities on one video call', 'Photorealistic wide banner photo, split composition of three people in three different cities each on a video call with a laptop: a Brazilian man in a bright morning office, a Dutch man at midday in an office by a canal, a Korean woman in the evening with city lights behind her, 5:1 panoramic', 'round', 'height:34mm')}
-<div class="scen"><b>Scenario</b> Your project team works in São Paulo, Rotterdam and Seoul. <b>Your mission:</b> find a time for a 45-minute video call next week, deal with a last-minute change and confirm the call in writing.</div>
+<div class="scen"><b>Scenario</b> Your project team works in São Paulo, Rotterdam and Seoul. <b>Your mission:</b> find a time for a 45&#8209;minute video call next week, deal with a last-minute change and confirm the call in writing.</div>
 <div class="steps"><div>1. Your diary<small>3 min</small></div><div>2. Call<small>10 min</small></div><div>3. Problem!<small>5 min</small></div><div>4. Confirm<small>7 min</small></div></div>
-<div class="cols"><div class="col" style="flex:0 0 57%">{left}</div><div class="col">{right}</div></div>'''
+<div class="cols"><div class="col" style="flex:0 0 54%">{left}</div><div class="col">{right}</div></div>'''
     return P(60, 'real-world task', body)
 
 def p61():
@@ -192,5 +272,5 @@ def p61():
 <div class="refl"><div>The most useful thing I learned:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
     return P(61, 'in a nutshell', body)
 
-PAGES = [(52, p52, 'Opener'), (53, p53, 'Opener'), (54, p54, 'Vocabulary'), (55, p55, 'Grammar'), (56, p56, 'Reading'),
-         (57, p57, 'Functional language & pronunciation'), (58, p59, 'Connected · Ep. 5'), (59, p58, 'Writing'), (60, p60, 'Real-world task'), (61, p61, 'In a nutshell')]
+PAGES = [(52, pg(p52), 'Opener'), (53, pg(p53), 'Opener'), (54, pg(p54), 'Vocabulary'), (55, pg(p55), 'Grammar'), (56, pg(p56), 'Reading'),
+         (57, pg(p57), 'Functional language & pronunciation'), (58, pg(p59), 'Connected · Ep. 5'), (59, pg(p58), 'Writing'), (60, pg(p60), 'Real-world task'), (61, pg(p61), 'In a nutshell')]

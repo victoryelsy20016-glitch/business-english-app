@@ -4107,7 +4107,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg?v=0e52944c",
+     "img": "pages/p052.jpg?v=21db889e",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4116,11 +4116,11 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "c8d43d3f",
-     "vec": "9a37c929"
+     "hd": "61b8930f",
+     "vec": "665e4476"
     },
     {
-     "img": "pages/p053.jpg?v=d7b91fe9",
+     "img": "pages/p053.jpg?v=b6c3d13c",
      "label": "p. 53 · Opener",
      "hotspots": [
       {
@@ -4130,11 +4130,11 @@ const BOOK = {
        "lex": "u5L2a"
       }
      ],
-     "hd": "debaef4d",
-     "vec": "dc13bb00"
+     "hd": "ae85f003",
+     "vec": "2ac1edf2"
     },
     {
-     "img": "pages/p054.jpg?v=70b3e775",
+     "img": "pages/p054.jpg?v=83e381a1",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4144,15 +4144,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 36.8,
+       "y": 35.7,
        "ex": "u5a4"
       }
      ],
-     "hd": "892079c8",
-     "vec": "1179baee"
+     "hd": "b1ecbe52",
+     "vec": "8a5ab031"
     },
     {
-     "img": "pages/p055.jpg?v=5cd26693",
+     "img": "pages/p055.jpg?v=62490f33",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4162,15 +4162,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 45.7,
+       "y": 44.9,
        "ex": "u5a7"
       }
      ],
-     "hd": "6f011382",
-     "vec": "03db6eb7"
+     "hd": "2b5c668d",
+     "vec": "247ea521"
     },
     {
-     "img": "pages/p056.jpg?v=5ac3b614",
+     "img": "pages/p056.jpg?v=2ef6a5b2",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4180,20 +4180,20 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 52.3,
+       "y": 56.7,
        "ex": "u5a10"
       },
       {
        "x": 96.4,
-       "y": 75.2,
+       "y": 79.6,
        "ex": "u5a11"
       }
      ],
-     "hd": "a15f9e8d",
-     "vec": "fccf1c3d"
+     "hd": "4207337b",
+     "vec": "2d1029bc"
     },
     {
-     "img": "pages/p057.jpg?v=d378b56d",
+     "img": "pages/p057.jpg?v=b3b4c1a9",
      "label": "p. 57 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -4218,20 +4218,20 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 59.4,
+       "y": 54.3,
        "audio": "5.3"
       },
       {
        "x": 96.4,
-       "y": 64,
+       "y": 58.9,
        "ex": "u5a14"
       }
      ],
-     "hd": "ae93d953",
-     "vec": "c4aae0ef"
+     "hd": "ca2dd58f",
+     "vec": "82397905"
     },
     {
-     "img": "pages/p058.jpg?v=357d67f4",
+     "img": "pages/p058.jpg?v=a3ad0ed8",
      "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4246,12 +4246,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 64.9,
+       "y": 64.3,
        "audio": "5.4"
       },
       {
        "x": 3.6,
-       "y": 69.5,
+       "y": 68.9,
        "ex": "u5a21"
       },
       {
@@ -4260,30 +4260,30 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "51d85740",
-     "vec": "1ad8b267"
+     "hd": "54a4023d",
+     "vec": "6a1b6459"
     },
     {
-     "img": "pages/p059.jpg?v=b6b3b602",
+     "img": "pages/p059.jpg?v=d461b31a",
      "label": "p. 59 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 48.8,
+       "y": 49.9,
        "ex": "u5a16"
       }
      ],
-     "hd": "ef296b93",
-     "vec": "84291df8"
+     "hd": "850640d7",
+     "vec": "654795ea"
     },
     {
-     "img": "pages/p060.jpg?v=921c761d",
+     "img": "pages/p060.jpg?v=e97589e9",
      "label": "p. 60 · Real-world task",
-     "hd": "758094bb",
-     "vec": "68419663"
+     "hd": "d4fb3858",
+     "vec": "691f6f31"
     },
     {
-     "img": "pages/p061.jpg?v=d3b88462",
+     "img": "pages/p061.jpg?v=d8dc1569",
      "label": "p. 61 · In a nutshell",
      "hotspots": [
       {
@@ -4292,8 +4292,8 @@ const BOOK = {
        "ex": "u5can"
       }
      ],
-     "hd": "e7e88961",
-     "vec": "3227040c"
+     "hd": "436e79f7",
+     "vec": "4816dc26"
     }
    ],
    "tracks": [
@@ -4328,19 +4328,6 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Leo's call with Hana is at ___ in Seoul.",
-       "answer": [
-        "8 pm",
-        "8 p.m.",
-        "20.00",
-        "2000",
-        "20:00",
-        "8pm",
-        "eight",
-        "8"
-       ]
-      },
-      {
        "q": "The face-to-face meeting is with ___.",
        "answer": [
         "marina",
@@ -4371,21 +4358,13 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Use Leo's calendar on page 52."
+     "note": "Use Leo's calendar on page 52.",
+     "eg": "What time is Leo's call with Hana in Seoul? → <b>At 20.00 (8 p.m.).</b>"
     },
     "u5L2a": {
      "title": "2a · Four short calls",
      "type": "quiz",
      "items": [
-      {
-       "q": "Call 1: What does Leo do when his screen freezes?",
-       "options": [
-        "He calls back later.",
-        "He switches off his camera.",
-        "He sends an email."
-       ],
-       "answer": 1
-      },
       {
        "q": "Call 2: Why does Emma leave a message?",
        "options": [
@@ -4432,27 +4411,20 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "audio": "5.1"
+     "audio": "5.1",
+     "eg": "Call 1: the video freezes → Leo <b>switches off his camera</b>."
     },
     "u5a3": {
      "title": "3 · Bring forward, put back or call off?",
      "type": "quiz",
      "items": [
       {
-       "q": "The call was at 3 p.m. Now it's at 1 p.m. We've ___.",
-       "options": [
-        "brought it forward",
-        "put it back"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The meeting was on Monday. Now it's on Thursday. They've ___.",
        "options": [
-        "put it back",
-        "called it off"
+        "called it off",
+        "put it back"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "There's no meeting this week. They've ___.",
@@ -4465,31 +4437,26 @@ const BOOK = {
       {
        "q": "Can we ___ the call by an hour? I'm stuck in traffic.",
        "options": [
-        "push back",
-        "bring forward"
+        "bring forward",
+        "push back"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Marina is very busy, but she can ___ at 4.",
        "options": [
-        "fit you in",
-        "put you through"
+        "put you through",
+        "fit you in"
        ],
-       "answer": 0
+       "answer": 1
       }
-     ]
+     ],
+     "eg": "The call was at 3 p.m. Now it's at 1 p.m. We've <b>brought it forward</b>."
     },
     "u5a4": {
      "title": "4 · A phone call",
      "type": "gap",
      "items": [
-      {
-       "q": "Could you put me ___ to Tom Clarke, please?",
-       "answer": [
-        "through"
-       ]
-      },
       {
        "q": "Hold ___, please.",
        "answer": [
@@ -4514,21 +4481,13 @@ const BOOK = {
         "up"
        ]
       }
-     ]
+     ],
+     "eg": "Could you put me <b>through</b> to Tom Clarke, please?"
     },
     "u5a6": {
      "title": "6 · Future forms",
      "type": "quiz",
      "items": [
-      {
-       "q": "Which sentences are about arrangements with a fixed time?",
-       "options": [
-        "a and b",
-        "c and d",
-        "e and f"
-       ],
-       "answer": 0
-      },
       {
        "q": "Which sentence is a plan that Leo made earlier?",
        "options": [
@@ -4556,27 +4515,20 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "note": "Look at the sentences from Leo's calls on page 55."
+     "note": "Look at the sentences from Leo's calls on page 55.",
+     "eg": "Which sentences are about arrangements with a fixed time? → <b>a and b</b>"
     },
     "u5a7": {
      "title": "7 · Future forms",
      "type": "quiz",
      "items": [
       {
-       "q": "The line is terrible. – OK, ___ you on your mobile.",
-       "options": [
-        "I'll call",
-        "I'm calling"
-       ],
-       "answer": 0
-      },
-      {
        "q": "___ Tom at the port at ten tomorrow. It's all arranged.",
        "options": [
-        "I'm meeting",
-        "I'll meet"
+        "I'll meet",
+        "I'm meeting"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Look at the queue! We ___ miss the train.",
@@ -4589,18 +4541,18 @@ const BOOK = {
       {
        "q": "I can't find the link. – Don't worry, ___ it again.",
        "options": [
-        "I'll send",
-        "I'm sending"
+        "I'm sending",
+        "I'll send"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "We've decided: we ___ hire two assistants next year.",
        "options": [
-        "'re going to",
-        "will"
+        "will",
+        "'re going to"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "___ anything on Friday evening?",
@@ -4613,23 +4565,18 @@ const BOOK = {
       {
        "q": "I'm sure Hana ___ the candidates.",
        "options": [
-        "will like",
-        "is liking"
+        "is liking",
+        "will like"
        ],
-       "answer": 0
+       "answer": 1
       }
-     ]
+     ],
+     "eg": "The line is terrible. – OK, <b>I'll call</b> you on your mobile."
     },
     "u5a9": {
      "title": "9 · Which tip?",
      "type": "gap",
      "items": [
-      {
-       "q": "A colleague in Singapore is always tired in your 9 a.m. meetings. → ___",
-       "answer": [
-        "a"
-       ]
-      },
       {
        "q": "You only want to tell the team that the report is ready. → ___",
        "answer": [
@@ -4655,20 +4602,13 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Write the letter of the tip (A–E)."
+     "note": "Write the letter of the tip (A–E).",
+     "eg": "A colleague in Singapore is always tired in your 9 a.m. meetings. → <b>A</b>"
     },
     "u5a10": {
      "title": "10 · True or false?",
      "type": "quiz",
      "items": [
-      {
-       "q": "The team has offices in three countries.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
       {
        "q": "Nordhaven always has meetings at the same time.",
        "options": [
@@ -4693,18 +4633,13 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "The team has offices in three countries. → <b>True</b>"
     },
     "u5a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
-      {
-       "q": "the difficult or unpleasant part → the ___",
-       "answer": [
-        "pain"
-       ]
-      },
       {
        "q": "filmed and saved to watch later → ___",
        "answer": [
@@ -4724,18 +4659,13 @@ const BOOK = {
         "line"
        ]
       }
-     ]
+     ],
+     "eg": "the difficult or unpleasant part → the <b>pain</b>"
     },
     "u5a12": {
      "title": "12 · Message for Leo",
      "type": "gap",
      "items": [
-      {
-       "q": "Caller: Emma ___",
-       "answer": [
-        "visser"
-       ]
-      },
       {
        "q": "Phone: +31 10 555 ___",
        "answer": [
@@ -4776,7 +4706,8 @@ const BOOK = {
        ]
       }
      ],
-     "audio": "5.2"
+     "audio": "5.2",
+     "eg": "Caller: Emma <b>Visser</b>"
     },
     "u5L13": {
      "title": "13 · What do you hear?",
@@ -4785,21 +4716,13 @@ const BOOK = {
       {
        "q": "1",
        "options": [
-        "13",
-        "30"
+        "50",
+        "15"
        ],
        "answer": 1
       },
       {
        "q": "2",
-       "options": [
-        "15",
-        "50"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "3",
        "options": [
         "the 3rd",
         "the 23rd"
@@ -4807,15 +4730,15 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "4",
+       "q": "3",
        "options": [
-        "VISSER",
-        "BISSER"
+        "BISSER",
+        "VISSER"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
-       "q": "5",
+       "q": "4",
        "options": [
         "0162",
         "0612"
@@ -4823,23 +4746,24 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "6",
+       "q": "5",
        "options": [
-        "G",
-        "J"
+        "J",
+        "G"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
      "note": "Listen and choose what you hear.",
-     "audio": "5.3"
+     "audio": "5.3",
+     "eg": "13 / 30 → <b>30</b>"
     },
     "u5a14": {
      "title": "14 · Letter sounds",
      "type": "quiz",
      "items": [
       {
-       "q": "Which group is “A” in?",
+       "q": "Which group is “B” in?",
        "options": [
         "/eɪ/ (A, H …)",
         "/iː/ (B, D …)",
@@ -4849,10 +4773,23 @@ const BOOK = {
         "/uː/ (Q, U …)",
         "/ɑː/ (R)"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
-       "q": "Which group is “B” in?",
+       "q": "Which group is “C” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Which group is “E” in?",
        "options": [
         "/eɪ/ (A, H …)",
         "/iː/ (B, D …)",
@@ -4876,6 +4813,19 @@ const BOOK = {
         "/ɑː/ (R)"
        ],
        "answer": 2
+      },
+      {
+       "q": "Which group is “G” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 1
       },
       {
        "q": "Which group is “I” in?",
@@ -4904,7 +4854,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Which group is “E” in?",
+       "q": "Which group is “K” in?",
        "options": [
         "/eɪ/ (A, H …)",
         "/iː/ (B, D …)",
@@ -4914,7 +4864,7 @@ const BOOK = {
         "/uː/ (Q, U …)",
         "/ɑː/ (R)"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "Which group is “M” in?",
@@ -4969,7 +4919,20 @@ const BOOK = {
        "answer": 6
       },
       {
-       "q": "Which group is “G” in?",
+       "q": "Which group is “S” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Which group is “T” in?",
        "options": [
         "/eɪ/ (A, H …)",
         "/iː/ (B, D …)",
@@ -4982,7 +4945,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Which group is “X” in?",
+       "q": "Which group is “U” in?",
        "options": [
         "/eɪ/ (A, H …)",
         "/iː/ (B, D …)",
@@ -4992,7 +4955,7 @@ const BOOK = {
         "/uː/ (Q, U …)",
         "/ɑː/ (R)"
        ],
-       "answer": 2
+       "answer": 5
       },
       {
        "q": "Which group is “W” in?",
@@ -5008,6 +4971,19 @@ const BOOK = {
        "answer": 5
       },
       {
+       "q": "Which group is “X” in?",
+       "options": [
+        "/eɪ/ (A, H …)",
+        "/iː/ (B, D …)",
+        "/e/ (F, L …)",
+        "/aɪ/ (I)",
+        "/əʊ/ (O)",
+        "/uː/ (Q, U …)",
+        "/ɑː/ (R)"
+       ],
+       "answer": 2
+      },
+      {
        "q": "Which group is “Y” in?",
        "options": [
         "/eɪ/ (A, H …)",
@@ -5021,24 +4997,15 @@ const BOOK = {
        "answer": 3
       }
      ],
-     "audio": "5.3"
+     "audio": "5.3",
+     "eg": "A → <b>/eɪ/</b> (like H)"
     },
     "u5a16": {
      "title": "21 · Leo's email",
      "type": "quiz",
      "items": [
       {
-       "q": "Blue: “I'm really sorry, but I'm afraid I can't do the interviews …”",
-       "options": [
-        "suggesting new times",
-        "thanks and closing",
-        "apologising and giving a reason",
-        "asking for confirmation"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "Teal: “Would Friday work for you instead? …”",
+       "q": "Green: “Would Friday work for you instead? …”",
        "options": [
         "suggesting new times",
         "thanks and closing",
@@ -5048,7 +5015,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Amber: “Could you let me know which option is better for you? …”",
+       "q": "Orange: “Could you let me know which option is better for you? …”",
        "options": [
         "suggesting new times",
         "thanks and closing",
@@ -5067,20 +5034,13 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "Blue: “I'm really sorry, but I'm afraid I can't do the interviews …” → <b>apologising and giving a reason</b>"
     },
     "u5a20": {
      "title": "17 · Which problems do they have?",
      "type": "quiz",
      "items": [
-      {
-       "q": "Leo's screen freezes.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
       {
        "q": "Hana can't hear Leo – he's breaking up.",
        "options": [
@@ -5114,18 +5074,13 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "audio": "5.4"
+     "audio": "5.4",
+     "eg": "Leo's screen freezes. → <b>Yes</b>"
     },
     "u5a21": {
      "title": "18 · Hana's notes",
      "type": "gap",
      "items": [
-      {
-       "q": "New day: ___ the 13th",
-       "answer": [
-        "monday"
-       ]
-      },
       {
        "q": "Place: ___, at the trade fair",
        "answer": [
@@ -5152,18 +5107,13 @@ const BOOK = {
        ]
       }
      ],
-     "audio": "5.4"
+     "audio": "5.4",
+     "eg": "New day: <b>Monday</b> the 13th"
     },
     "u5a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "Leo? You're ___ up. Can you hear me?",
-       "answer": [
-        "breaking"
-       ]
-      },
       {
        "q": "I'm afraid I can't ___ Thursday.",
        "answer": [
@@ -5194,7 +5144,8 @@ const BOOK = {
         "send"
        ]
       }
-     ]
+     ],
+     "eg": "Leo? You're <b>breaking</b> up. Can you hear me?"
     },
     "u5can": {
      "title": "In a nutshell · Unit 5",
