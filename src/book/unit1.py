@@ -80,7 +80,7 @@ def p9():
         'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learned forty names so far. My strategy: I repeat the name when I say hello.")}
 <div class="lower">
 {lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table below.', 'i', 5, sub='a', audio='1.1',
-        body=table(['Name', 'Job', 'Company / industry', 'City'], [['Rania', '', '', ''], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt', ['18%', '32%', '32%', '18%'])), 'u1L2a')}
+        body=table(['Name', 'Job', 'Company / industry', 'City'], [['Rania', '', '', ''], ['Lucas', '', '', ''], ['Mei', '', '', ''], ['David', '', '', '']], 't mt wr', ['18%', '32%', '32%', '18%'])), 'u1L2a')}
 {ex(2, 'And you? Walk around the room. Introduce yourself to three people. Remember their names!', 'c', 6, sub='b', style='margin-left:9mm',
     body='<div class="model" style="display:inline-block;border:1.3px solid #2a6fd6;border-radius:3mm;padding:1.2mm 4mm"><small>EX</small>Hi, I\'m Natalia. I work in marketing for a bank in Quito. And you?</div>')}
 </div>'''
@@ -208,7 +208,7 @@ def p15():
             ex(21, 'The model has six parts (colour-coded). Match each colour to its purpose.', 'i', 4, hs='u1a16', body=opts(['a) past career history', 'd) interests and goals', 'b) invitation to connect', 'e) current responsibilities', 'c) name, role and location', 'f) achievements'])),
             ex(22, 'Find three linking expressions in the model. Which tense does Marta use in each part? Why?', 'p', 3)]
     right = [box('ul', 'Useful linking', '<p><b>Time</b> currently · before that · since then · in the future<br><b>Addition</b> as well as · in addition<br><b>Result</b> so · which means that</p>'),
-             ex(23, 'Plan your profile. Make notes for each part.', 'i', 6, body=table(['Part', 'My notes'], [[p, ''] for p in ['Who I am', 'What I do now', 'My background', 'An achievement', 'Interests / goals', 'Invitation']], 't mt', ['42%', '58%'])),
+             ex(23, 'Plan your profile. Make notes for each part.', 'i', 6, body=table(['Part', 'My notes'], [[p, ''] for p in ['Who I am', 'What I do now', 'My background', 'An achievement', 'Interests / goals', 'Invitation']], 't mt wr', ['42%', '58%'])),
              ex(24, 'Write your profile (100–130 words). Then swap profiles with a partner and check: Does it end with an invitation? Are the tenses correct?', 'ip', 15, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
 
     doav = box('tip', 'Do · Avoid', '<div class="errs" style="grid-template-columns:1fr 1fr"><span style="color:#1a7f4b">✓ first person, full sentences</span><span style="color:#c0392b">× slang, emojis, abbreviations</span>'
