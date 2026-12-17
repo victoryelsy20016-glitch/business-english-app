@@ -138,7 +138,7 @@ def p77():
 <div class="tag" style="left:111mm;top:103mm;z-index:2">D</div>
 <div class="sticky" style="left:113mm;top:105mm;width:76mm;transform:rotate(2.2deg)">Good service = LAST<br><b>L</b>isten<br><b>A</b>pologise<br><b>S</b>olve<br><b>T</b>hank ✓</div>'''
     return UN.opener2(77, collage, [
-        lex(ex(2, 'Listen to three customer service calls. Complete the table.', 'i', 6, sub='a', audio='7.1', body=T2A), 'u7L2a'),
+        lex(ex(2, 'Listen to three customer service calls. Complete the table below.', 'i', 6, sub='a', audio='7.1', body=T2A), 'u7L2a'),
         ex(2, 'Give each agent a mark out of 10. Who was the best? And why?', 'p', 4, sub='b')])
 
 def p78():
@@ -148,7 +148,7 @@ def p78():
             ('escalate', 'pass a problem to a more senior person')]
     right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u7a3', body=mrows([('a refund', 'c'), ('a replacement', 'e'), ('faulty', 'a'), ('damaged', 'g'), ('look into', 'b'), ('sort out', 'h'), ('compensation', 'd'), ('a goodwill gesture', 'f')],
                 ['not working correctly', 'try to find out the facts', 'money you give back', 'money or a service because of a problem', 'a new product instead of a broken one', 'something you give to keep a good relationship', 'broken or harmed', 'solve a problem'])),
-             ex(4, "Complete Leo's notes with words from the vocabulary box.", 'i', 5, hs='u7a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.4px;margin-top:2.4mm;width:96%">The Korean flavours are&nbsp;{gx("missing", 17)} – Hanbit got Brazilian bars.<br>I\'ll&nbsp;{gp(1, 15)} into it with Diego today.<br>Some boxes are also&nbsp;{gp(2, 15)}.<br>Offer a full&nbsp;{gp(3, 14)} or a replacement?<br>Maybe a goodwill&nbsp;{gp(4, 15)}: free samples.<br>We\'ll&nbsp;{gp(5, 12)} it out by Wednesday!</div>'),
+             ex(4, "Complete Leo's notes with words from the table on the left.", 'i', 5, hs='u7a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.4px;margin-top:2.4mm;width:96%">The Korean flavours are&nbsp;{gx("missing", 17)} – Hanbit got Brazilian bars.<br>I\'ll&nbsp;{gp(1, 15)} into it with Diego today.<br>Some boxes are also&nbsp;{gp(2, 15)}.<br>Offer a full&nbsp;{gp(3, 14)} or a replacement?<br>Maybe a goodwill&nbsp;{gp(4, 15)}: free samples.<br>We\'ll&nbsp;{gp(5, 12)} it out by Wednesday!</div>'),
              ex(5, 'Tell a partner about a problem you had with a product or service. What did the company do? What should it have done?', 'p', 5)]
     return UN.vocab(78, 'problems and solutions', 'What seems to be the problem?', rows,
         ('Complaining across cultures', 'In some countries, customers complain directly and expect a fast answer. In others, people prefer not to complain at all – they just don\'t come back. A silent customer is not always a happy customer! How do people complain in your country: face to face, by phone, online?'), right)
@@ -159,18 +159,18 @@ def p79():
         ['<b>Would you mind</b> send<b>ing</b> me the photos?', '<b>While</b> they <b>were unpacking</b>, they <b>noticed</b> the labels.'],
         ['<b>I was wondering if</b> you could call me.', 'What <b>were</b> you <b>doing</b> when it <b>happened</b>?'],
         ['<b>Could</b> you <b>possibly</b> check the address?', 'The box <b>was</b> already damaged.']], 't mt') +
-        ol(['Which is more polite: <i>Send me the photos.</i> or <i>Would you mind sending me the photos?</i>', 'Which form follows <i>Would you mind …?</i>', 'In <i>We were loading the container when the system crashed</i>, which action was longer?', 'Which tense describes the action that interrupts?'])),
+        abc(["Which phrase is for bad news? <b>I'm afraid</b>", 'Circle the more polite: <i>Send me the photos</i> or <i>Would you mind sending me the photos?</i>', 'Which form follows <i>Would you mind …?</i>', 'In <i>We were loading the container when the system crashed</i>, which action was longer?', 'Which tense describes the action that interrupts?'], 1, nums(5))),
         ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u7a7', body=abc(['The system crashed while we <b><u>were checking</u></b> / checked the order.', 'While Emma was talking / talked to Yuna, the line went dead.',
-            'Would you mind sending / to send me the invoice again?', 'I was wondering if / that you could call me back.', "I'm afraid there seems / is seeming to be a problem.",
-            'We were unpacking / unpacked the boxes when we noticed the labels.', 'Could you possibly / possible check the address?'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
+            'Would you mind to send / sending me the invoice again?', 'I was wondering if / that you could call me back.', "I'm afraid there is seeming / seems to be a problem.",
+            'We unpacked / were unpacking the boxes when we noticed the labels.', 'Could you possibly / possible check the address?'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
         ex(8, 'Explain what went wrong – politely! Use the prompts.', 'p', 5, body='<div class="wbox"><s>update the website → crash</s> · move to a new warehouse → lose orders · print labels → printer stop</div>' + model("I'm afraid we were updating the website when it crashed, so your order wasn't saved."))]
     right = [box('gr', 'Check the rules', "<p><b>Polite language</b><br><i>I'm afraid …</i> (bad news) · <i>There seems to be …</i><br><i>Would you mind</i> + <b>-ing</b>? · <i>Could you possibly …?</i><br><i>I was wondering if you could …</i> · <i>I'd be grateful if you could …</i></p><hr><p><b>Past Continuous</b> (was / were + -ing) – a longer action in progress, the background.<br><b>Past Simple</b> – a short action, often one that interrupts.<br><i>We <b>were loading</b> the truck <b>when</b> it <b>started</b> to rain.</i><br><i><b>While</b> I <b>was talking</b> to her, the line <b>went</b> dead.</i></p><p class='sm'>State verbs (be, know, seem) are not usually continuous.</p>"),
              box('tip', 'Explaining, not making excuses', '<p>Explain what went wrong in one or two clear sentences, then move on to the solution. <i>While we were moving warehouses, some orders were delayed. We\'ll send yours today.</i></p>'),
              box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">Would you mind to send it?</span><span class="ok">Would you mind sending it?</span><span class="x">When I was arriving, it rained.</span><span class="ok">When I arrived, it was raining.</span><span class="x">We were knowing about it.</span><span class="ok">We knew about it.</span><span class="x">I was wondering that you …</span><span class="ok">I was wondering if you …</span></div>')]
     return UN.two(79, 'polite language · Past Continuous and Past Simple', 'Language focus · Grammar', 'While we were loading, …', left, right)
 
-_heads = ['Complaints are good news', 'Listen first', 'A real apology', 'The danger of silence', 'Solve and follow up']
-_ans = ['A', 'B', 'C', 'E', 'D']
+_heads = ['Complaints are good news', 'Solve and follow up', 'Listen first', 'The danger of silence', 'A real apology']
+_ans = ['A', 'D', 'B', 'E', 'C']
 B9 = '<div class="abc" style="grid-template-columns:1fr;gap:1.6mm;margin-top:2.4mm">' + ''.join(f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{_ans[i] if i == 0 else ""}</span><span>{h}</span></div>' for i, h in enumerate(_heads)) + '</div>'
 
 def p80():
@@ -182,7 +182,7 @@ def p80():
         "The one thing that never works? Silence. A complaint without an answer quickly becomes a one-star review – and thousands of people read it."])
     left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–E) for each heading.', 'i', 4, hs='u7a9', body=B9)]
     right = [photo('u7-reading', 'A happy customer receiving a replacement at the door', 'Photorealistic photo, smiling middle-aged woman opening her front door to a friendly courier who hands her a new parcel and a small card, warm morning light, candid, 3:2', 'round', 'height:52mm;margin-bottom:4mm'),
-             ex(10, 'Answer the questions.', 'i', 5, hs='u7a10', body=abc(['What is the service recovery paradox? <b>Customers can be more loyal after a problem is solved well.</b>', 'What should agents do while the customer is talking?', 'What is the difference between the two apologies in C?', 'Why do good agents offer a choice?', 'What happens to a complaint without an answer?'], 1, nums(5))),
+             ex(10, 'Answer the questions.', 'i', 5, hs='u7a10', body=abc(['What is the service recovery paradox? <b>Customers can be more loyal after a problem is solved well.</b>', 'What should agents do while the customer is talking?', 'In paragraph C, what is the difference between the two apologies?', 'Why do good agents offer a choice?', 'What happens to a complaint without an answer?'], 1, nums(5))),
              ex(11, 'Find words in the text that mean …', 'i', 4, hs='u7a11', body=abc(['faithful, buying again from the same company (A) <b>loyal</b>', 'reasons you give to avoid blame (C)', 'honestly, really meaning it (C)', 'angry and impatient (B)'], 1, nums(4))),
              box('tip', 'Over to you', '<p>Think of a company that solved a problem for you very well – or very badly. Which steps in the text did it follow?</p>')]
     return UN.two(80, 'handling complaints', 'Reading', 'Complaints are a gift', left, right)
@@ -225,8 +225,8 @@ def p82():
 
 def p83():
     left = [ex(16, 'Look at the photo. How does Leo feel? What do you think went wrong – and who is responsible?', 'p', 3),
-            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and tick (✓) the true sentences. Listen for the answers to 18 and 19 too.', 'i', 4, audio='7.4', hs='u7a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if n == EX else ""}</span>{t}</span></div>' for n, t in zip(nums(6), ['The team was loading two containers.', 'The system crashed.', 'A truck had an accident.', 'The labels were swapped.', 'The Korean bars went to Lisbon.', 'Verdeo pays for the air freight.'])) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='7.4', hs='u7a21', body=lrows_ex(('The containers were in Santos.', True), ['Nordhaven was moving four containers that day.', 'The Korean bars will arrive on Wednesday.', 'Yuna is angry with Leo at the end.', "Leo offers the Brazilian bars to Yuna's office."]))]
+            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='7.4', hs='u7a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if n == EX else ""}</span>{t}</span></div>' for n, t in zip(nums(6), ['The team was loading two containers.', 'The system crashed.', 'A truck had an accident.', 'The labels were swapped.', 'The Korean bars went to Lisbon.', 'Verdeo pays for the air freight.'])) + '</div>'),
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='7.4', hs='u7a21', body=lrows_ex(('The containers were in Santos.', True), ['Nordhaven was moving four containers that day.', 'The Korean bars will arrive on Wednesday.', 'Yuna thanks Leo for being honest.', 'Yuna is angry with Leo at the end.']))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 162.', 'i', 4, hs='u7a22', body=abc(['While they were <b>loading</b>, the computer system crashed.', f'Nobody&nbsp;{bl(22)}.', f'The mistake&nbsp;{bl(22)} in our system.',
                 f'First, thank you for being so&nbsp;{bl(22)}.', f"We've found&nbsp;{bl(14)} what went wrong.", f"It's our job to&nbsp;{bl(14)} it."], 1, nums(6))),
              ex(20, 'Discuss. Which LAST steps does Leo use with Yuna? Would you buy from Verdeo again? Explain why / why not.', 'g', 5)]
