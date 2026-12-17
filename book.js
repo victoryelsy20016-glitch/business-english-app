@@ -133,7 +133,7 @@ const BOOK = {
      "vec": "b8ada7a4"
     },
     {
-     "img": "pages/p014.jpg?v=a485c1e8",
+     "img": "pages/p014.jpg?v=3e69bf21",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,8 +158,8 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "bec19de2",
-     "vec": "7b152536"
+     "hd": "e92f4be7",
+     "vec": "72ca4d87"
     },
     {
      "img": "pages/p015.jpg?v=073c0c06",
@@ -495,7 +495,7 @@ const BOOK = {
     },
     "u1a21": {
      "title": "17 · Episode 1: the big picture",
-     "note": "Listen and choose the correct answer.",
+     "note": "Read activities 18 and 19 first. Listen and choose the correct answer. Listen for their answers too.",
      "type": "quiz",
      "items": [
       {
@@ -709,7 +709,7 @@ const BOOK = {
     },
     "u1L22": {
      "title": "18 · Leo, Hana and Tom",
-     "note": "Listen again and complete the table below.",
+     "note": "Listen again and complete the table below. Then do activity 19.",
      "type": "gap",
      "audio": "1.4b",
      "items": [
@@ -1250,7 +1250,7 @@ const BOOK = {
      "vec": "36a79090"
     },
     {
-     "img": "pages/p024.jpg?v=587e0d0e",
+     "img": "pages/p024.jpg?v=c806f7bd",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1275,8 +1275,8 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "db19e47a",
-     "vec": "432d7bef"
+     "hd": "6f55a23d",
+     "vec": "0b34e3fa"
     },
     {
      "img": "pages/p025.jpg?v=e60f8b6c",
@@ -1623,7 +1623,7 @@ const BOOK = {
     },
     "u2a20": {
      "title": "17 · Episode 2: You're on mute!",
-     "note": "Listen and choose the correct answer.",
+     "note": "Read activities 18 and 19 first. Listen and choose the correct answer. Listen for their answers too.",
      "type": "quiz",
      "items": [
       {
@@ -1793,7 +1793,7 @@ const BOOK = {
     },
     "u2L21": {
      "title": "18 · Hana's notes",
-     "note": "Listen again and complete Hana's notes.",
+     "note": "Listen again and complete Hana's notes. Then do activity 19.",
      "type": "gap",
      "audio": "2.4b",
      "items": [
@@ -2121,7 +2121,7 @@ const BOOK = {
      "vec": "967716ba"
     },
     {
-     "img": "pages/p034.jpg?v=c0418a59",
+     "img": "pages/p034.jpg?v=2eb52061",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2150,8 +2150,8 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "9178e91a",
-     "vec": "c905b010"
+     "hd": "5733cb40",
+     "vec": "461d4688"
     },
     {
      "img": "pages/p035.jpg?v=fd531834",
@@ -2510,7 +2510,7 @@ const BOOK = {
     },
     "u3a20": {
      "title": "17 · The tour",
-     "note": "Number the places in the order they visit them (1–4).",
+     "note": "Read activities 18 and 19 first. Number the places in the order they visit them (1–4). Listen for their answers too.",
      "type": "gap",
      "audio": "3.3",
      "items": [
@@ -2542,7 +2542,7 @@ const BOOK = {
     },
     "u3a21": {
      "title": "18 · True or false?",
-     "note": "Listen again. True or false?",
+     "note": "Listen again. True or false? Then do activity 19.",
      "type": "gap",
      "audio": "3.3b",
      "items": [
@@ -3308,7 +3308,7 @@ const BOOK = {
      "vec": "782e1fbd"
     },
     {
-     "img": "pages/p048.jpg?v=a54be6d4",
+     "img": "pages/p048.jpg?v=b8127011",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3337,8 +3337,8 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "b83618d2",
-     "vec": "e4f22258"
+     "hd": "f4290b83",
+     "vec": "0b5e72a2"
     },
     {
      "img": "pages/p049.jpg?v=adfd3208",
@@ -3985,7 +3985,8 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "audio": "4.4"
+     "audio": "4.4",
+     "note": "Read activities 18 and 19 first. Listen for their answers too."
     },
     "u4a21": {
      "title": "18 · True or false?",
@@ -4032,7 +4033,8 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "4.4b"
+     "audio": "4.4b",
+     "note": "Then do activity 19."
     },
     "u4a22": {
      "title": "19 · What they say",
@@ -4231,7 +4233,7 @@ const BOOK = {
      "vec": "0258f52e"
     },
     {
-     "img": "pages/p058.jpg?v=8223bf72",
+     "img": "pages/p058.jpg?v=ab72cd7d",
      "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4260,8 +4262,8 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "8f54f4f5",
-     "vec": "1e529142"
+     "hd": "f1f15248",
+     "vec": "140cbfd8"
     },
     {
      "img": "pages/p059.jpg?v=8e4e4c93",
@@ -5077,7 +5079,8 @@ const BOOK = {
       }
      ],
      "audio": "5.4",
-     "eg": "Leo's screen freezes. → <b>Yes</b>"
+     "eg": "Leo's screen freezes. → <b>Yes</b>",
+     "note": "Read activities 18 and 19 first. Listen for their answers too."
     },
     "u5a21": {
      "title": "18 · Hana's notes",
@@ -5110,7 +5113,8 @@ const BOOK = {
       }
      ],
      "audio": "5.4",
-     "eg": "New day: <b>Monday</b> the 13th"
+     "eg": "New day: <b>Monday</b> the 13th",
+     "note": "Then do activity 19."
     },
     "u5a22": {
      "title": "19 · What they say",
@@ -5305,7 +5309,7 @@ const BOOK = {
      "vec": "9f806e09"
     },
     {
-     "img": "pages/p068.jpg?v=ed9ea138",
+     "img": "pages/p068.jpg?v=b0c1f356",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5334,8 +5338,8 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "21706865",
-     "vec": "f7fb8d2c"
+     "hd": "2ccfd2df",
+     "vec": "cc3fdc1e"
     },
     {
      "img": "pages/p069.jpg?v=9c57e5fd",
@@ -6046,7 +6050,7 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "note": "Then complete activity 19.",
+     "note": "Then do activity 19.",
      "audio": "6.4",
      "eg": "Hana called Leo ten times. → <b>True</b>"
     },
