@@ -36,11 +36,13 @@ def game_page(R):
 def skills_page(R):
     left = (ex(2, R['read_q'], 'i', 6, hs=f'r{R["r"]}a2', body=R['read_doc'] + ol(R['read_items']))
             + ex(3, R['read_talk'], 'p', 4))
-    right = (ex(4, R['listen_q'], 'i', 6, audio=R['track']['id'], hs=f'r{R["r"]}a4', body=table(['', 'Notes'], [[a, ''] for a in R['listen_rows']], 't mt keycol', ['40%', '60%']))
+    right = (ex(4, R['listen_q'], 'i', 6, audio=R['track']['id'], hs=f'r{R["r"]}a4', body=table(['', 'Notes'], [[a, ''] for a in R['listen_rows']], 't wr mt keycol', ['40%', '60%']))
              + ex(5, 'Language check. Complete the sentences with one word.', 'i', 6, hs=f'r{R["r"]}a5', body=ol([s.replace('___', B()) for s, _ in R['check']])))
     body = (f'<div class="kick">Review {R["r"]} · Skills</div><h1>{R["skills_title"]}</h1>'
             f'<div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>')
     return rpage(R['p'] + 1, R['r'], R['units'], 'skills practice', body)
+
+DIV_CSS = '<style>table.t:not(.wr) td+td,table.t:not(.wr) th+th{border-left:1px solid #d5dde6}table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.55)}</style>'
 
 def mediation_page(R):
     left = (ex(6, R['med1_q'], 'i', 10, body=f'<div class="text" style="margin-top:2mm;font-size:11.8px;line-height:1.55"><div class="tk">{R["med1_src"][0]}</div>{R["med1_src"][1]}</div>'
@@ -49,7 +51,7 @@ def mediation_page(R):
     right = (ex(7, R['med2_q'], 'ip', 6, body=R['med2_visual'] + f'<div class="model">{R["med2_model"]}</div>')
              + box('ul', 'Useful language · Mediating', '<p><b>Summarising</b> Basically, … · The main point is … · In short, …<br><b>Simplifying</b> In other words, … · What it means is … · So for you, this means …<br><b>Comparing</b> Most / About half / Only a few … · … is twice as … as …<br><b>Checking</b> Does that make sense? · Is that clear?</p>')
              + ex(8, R['med3_q'], 'g', 8))
-    body = (f'<div class="kick">Review {R["r"]} · Mediation</div><h1>{R["med_title"]}</h1><div class="intro">Mediation means helping other people understand something: you take information from a text, a chart or a conversation and pass it on in a clear, simple way.</div>'
+    body = (DIV_CSS + f'<div class="kick">Review {R["r"]} · Mediation</div><h1>{R["med_title"]}</h1><div class="intro">Mediation means helping other people understand something: you take information from a text, a chart or a conversation and pass it on in a clear, simple way.</div>'
             f'<div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>')
     return rpage(R['p'] + 2, R['r'], R['units'], 'mediation', body)
 

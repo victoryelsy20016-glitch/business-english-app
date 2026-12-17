@@ -5381,7 +5381,7 @@ const BOOK = {
      "vec": "8c539ae3"
     },
     {
-     "img": "pages/p073.jpg?v=1f993521",
+     "img": "pages/p073.jpg?v=886a6b8f",
      "label": "p. 73 · Review 2 · Skills",
      "hotspots": [
       {
@@ -5405,14 +5405,14 @@ const BOOK = {
        "ex": "r2a5"
       }
      ],
-     "hd": "c162c242",
-     "vec": "5b10476c"
+     "hd": "775e6bc7",
+     "vec": "27abd1ef"
     },
     {
-     "img": "pages/p074.jpg?v=7e7f6bb2",
+     "img": "pages/p074.jpg?v=578fd339",
      "label": "p. 74 · Review 2 · Mediation",
-     "hd": "7432421f",
-     "vec": "b27b4af0"
+     "hd": "c3b1f90c",
+     "vec": "8b97f11d"
     },
     {
      "img": "pages/p075.jpg?v=0be4f3e8",
