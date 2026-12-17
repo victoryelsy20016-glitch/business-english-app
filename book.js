@@ -6303,7 +6303,7 @@ const BOOK = {
      "vec": "73837a83"
     },
     {
-     "img": "pages/p079.jpg?v=8c690b16",
+     "img": "pages/p079.jpg?v=2b1d0f06",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6317,8 +6317,8 @@ const BOOK = {
        "ex": "u7a7"
       }
      ],
-     "hd": "f1beb7c4",
-     "vec": "184ad0f1"
+     "hd": "d7b87202",
+     "vec": "26907055"
     },
     {
      "img": "pages/p080.jpg?v=b34f9b95",
@@ -6676,14 +6676,14 @@ const BOOK = {
       }
      ],
      "note": "Read the sentences in the table on page 79. Then choose the correct option in each rule.",
-     "eg": "We use <i>I'm afraid</i> to give <b>bad</b> news."
+     "eg": "We use <i>I'm afraid</i> to give (<b>bad</b> / good) news."
     },
     "u7a7": {
      "title": "7 · Choose the correct form",
      "type": "quiz",
      "items": [
       {
-       "q": "While Emma ___ to Yuna, the line went dead.",
+       "q": "While Emma ___, the line went dead.",
        "options": [
         "was talking",
         "talked"
@@ -6691,7 +6691,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Would you mind ___ me the invoice again?",
+       "q": "Would you mind ___ the invoice?",
        "options": [
         "to send",
         "sending"
@@ -6707,7 +6707,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "I'm afraid there ___ to be a problem with your order.",
+       "q": "There ___ to be a problem with your order.",
        "options": [
         "is seeming",
         "seems"
@@ -6715,7 +6715,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "We ___ the boxes when we noticed the labels.",
+       "q": "We ___ when we saw the labels.",
        "options": [
         "unpacked",
         "were unpacking"
@@ -6723,7 +6723,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Could you ___ check the address?",
+       "q": "Could you ___ check this?",
        "options": [
         "possibly",
         "possible"
@@ -6731,7 +6731,7 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "eg": "The system crashed while we <b>were checking</b> the order.",
+     "eg": "The system crashed while we (<b>were checking</b> / checked) the order.",
      "note": "Underline the correct option in each sentence."
     },
     "u7a9": {

@@ -75,12 +75,12 @@ EX = {
    note='Read the sentences in the table on page 79. Then choose the correct option in each rule.'),
  'u7a7': quiz('7 · Choose the correct form', [
    ('The system crashed while we ___ the order.', ['were checking', 'checked'], 0),
-   ('While Emma ___ to Yuna, the line went dead.', ['was talking', 'talked'], 0),
-   ('Would you mind ___ me the invoice again?', ['sending', 'to send'], 0),
+   ('While Emma ___, the line went dead.', ['was talking', 'talked'], 0),
+   ('Would you mind ___ the invoice?', ['sending', 'to send'], 0),
    ('I was wondering ___ you could call me back.', ['if', 'that'], 0),
-   ('I\'m afraid there ___ to be a problem with your order.', ['seems', 'is seeming'], 0),
-   ('We ___ the boxes when we noticed the labels.', ['were unpacking', 'unpacked'], 0),
-   ('Could you ___ check the address?', ['possibly', 'possible'], 0)]),
+   ('There ___ to be a problem with your order.', ['seems', 'is seeming'], 0),
+   ('We ___ when we saw the labels.', ['were unpacking', 'unpacked'], 0),
+   ('Could you ___ check this?', ['possibly', 'possible'], 0)]),
  'u7a9': gap('9 · Turning angry customers into fans', [('Complaints are good news → paragraph ___', ['a']), ('Solve and follow up → paragraph ___', ['d']), ('Listen first → paragraph ___', ['b']),
    ('The danger of silence → paragraph ___', ['e']), ('A real apology → paragraph ___', ['c'])], note='Write the letter of the paragraph (A–E).'),
  'u7a10': quiz('10 · Turning angry customers into fans', [
@@ -136,7 +136,7 @@ EX['u7L2a']['items'][0]['q'] = 'Call 1: What does the agent offer?'
 _ex('u7a3', 'a refund → <b>c</b>', renum=True)
 EX['u7a3']['note'] = EX['u7a3']['note'].replace('h solve', 'h solve a problem')
 _ex('u7a4', 'The Korean flavours are <b>missing</b> – Hanbit got Brazilian bars.')
-_ex('u7a7', 'The system crashed while we <b>were checking</b> the order.', note='Underline the correct option in each sentence.')
+_ex('u7a7', 'The system crashed while we (<b>were checking</b> / checked) the order.', note='Underline the correct option in each sentence.')
 _ex('u7a9', 'Complaints are good news → paragraph <b>A</b>', drop=1)
 _ex('u7a10', 'What is the "service recovery paradox"? → <b>Customers can be more loyal after a problem is solved well.</b>')
 _ex('u7a11', 'faithful, buying from the same company again → <b>loyal</b>')
@@ -146,7 +146,7 @@ _ex('u7a20', 'The team was loading two containers. → <b>Yes</b>', note=None)
 _ex('u7a21', 'The containers were in Santos. → <b>True</b>', note='Then do activity 19.')
 _ex('u7a22', 'While they were <b>loading</b>, the computer system crashed.')
 _ex('u7a16', 'Blue: “Dear Ms Seo, Thank you for letting us know …” → <b>thanks</b>')
-_ex('u7a6', "We use <i>I'm afraid</i> to give <b>bad</b> news.")
+_ex('u7a6', "We use <i>I'm afraid</i> to give (<b>bad</b> / good) news.")
 EX['u7a4']['note'] = 'Use the words in the table on the left (page 78).'
 # answers must not follow a predictable order
 _it = EX['u7a7']['items']
