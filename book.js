@@ -4134,7 +4134,7 @@ const BOOK = {
      "vec": "2ac1edf2"
     },
     {
-     "img": "pages/p054.jpg?v=83e381a1",
+     "img": "pages/p054.jpg?v=c7f1d723",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4144,15 +4144,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 35.7,
+       "y": 37.3,
        "ex": "u5a4"
       }
      ],
-     "hd": "b1ecbe52",
-     "vec": "8a5ab031"
+     "hd": "d1ce83c4",
+     "vec": "28701773"
     },
     {
-     "img": "pages/p055.jpg?v=62490f33",
+     "img": "pages/p055.jpg?v=ac4b5352",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4166,8 +4166,8 @@ const BOOK = {
        "ex": "u5a7"
       }
      ],
-     "hd": "2b5c668d",
-     "vec": "247ea521"
+     "hd": "a334a64d",
+     "vec": "1941d139"
     },
     {
      "img": "pages/p056.jpg?v=2ef6a5b2",
@@ -4451,7 +4451,8 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "eg": "The call was at 3 p.m. Now it's at 1 p.m. We've <b>brought it forward</b>."
+     "eg": "The call was at 3 p.m. Now it's at 1 p.m. We've <b>brought it forward</b>.",
+     "note": "Complete the sentences with the correct expression."
     },
     "u5a4": {
      "title": "4 · A phone call",
