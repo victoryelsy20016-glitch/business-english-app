@@ -55,9 +55,9 @@ EX = {
  'u5a7': quiz('7 · Future forms', [
    ("The line is terrible. – OK, ___ you on your mobile.", ["I'll call", "I'm calling"], 0),
    ("___ Tom at the port at ten tomorrow. It's all arranged.", ["I'm meeting", "I'll meet"], 0),
-   ('Look at the queue! We ___ miss the train.', ["'re going to", 'will'], 0),
+   ('Look at the queue! We ___ miss the train.', ["are going to", 'will'], 0),
    ("I can't find the link. – Don't worry, ___ it again.", ["I'll send", "I'm sending"], 0),
-   ("We've decided: we ___ hire two assistants next year.", ["'re going to", 'will'], 0),
+   ("We've decided: we ___ hire two assistants next year.", ["are going to", 'will'], 0),
    ('___ anything on Friday evening?', ['Are you doing', 'Will you do'], 0),
    ("I'm sure Hana ___ the candidates.", ['will like', 'is liking'], 0)]),
  'u5a9': gap('9 · Which tip?', [('A colleague in Singapore is always tired in your 9 a.m. meetings. → ___', ['a']),
@@ -124,7 +124,7 @@ PAGES = {
    bx('bc', 'Business culture · Punctuality and time', "<p>Ask students how many minutes late is acceptable for: a job interview, a team meeting, a video call, a dinner at a friend's house. Compare answers in multinational classes – they often differ a lot.</p>")]},
  '55': {'title': 'Grammar · What are you doing on Friday?', 'items': [
    it(6, 'Future forms', 'Individual → pairs · 6 min', 6, "<p>Students answer in pairs, then read <b>Check the rules</b>.</p>" + A('1 a and b  2 c  3 e  4 d (<i>going to</i>) – Leo can see the evidence now (2% battery). Sentence f (<i>will</i>) is also a prediction, but it is only his opinion.') + X('CONCEPT CHECK', "<i>I'm meeting Tom at ten.</i> Does Tom know? (Yes – it's arranged.) <i>I'm going to call Tom.</i> Does Tom know? (Maybe not – it's my plan.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 I'll call  2 I'm meeting  3 're going to  4 I'll send  5 're going to  6 Are you doing  7 will like") + X('WATCH OUT', 'Many learners use the Present Simple for decisions: <i>I call you back</i>. Correct it every time in this unit!')),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 I'll call  2 I'm meeting  3 are going to  4 I'll send  5 are going to  6 Are you doing  7 will like") + X('WATCH OUT', 'Many learners use the Present Simple for decisions: <i>I call you back</i>. Correct it every time in this unit!')),
    it(8, 'Find a time', 'Pairs · 5 min', 5, "<p>Students use their real diaries or phones. They must agree a time and say it back: <i>So that's Tuesday at four.</i></p>"),
    bx('ul', 'Contractions', "<p>Drill <i>I'll /aɪl/, we'll, she's going to /ˈɡəʊɪŋ tə/</i>. Weak <i>to</i> /tə/ makes speech sound natural.</p>")]},
  '56': {'title': 'Reading · Three time zones, one team', 'items': [
