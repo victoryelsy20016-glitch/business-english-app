@@ -30,7 +30,7 @@ const BOOK = {
      "vec": "51e78084"
     },
     {
-     "img": "pages/p009.jpg?v=9251dcaa",
+     "img": "pages/p009.jpg?v=c29b52df",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,8 +40,8 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "6fbce67f",
-     "vec": "1c4c02ce"
+     "hd": "5242813e",
+     "vec": "430d0c22"
     },
     {
      "img": "pages/p010.jpg?v=251878d4",
@@ -162,7 +162,7 @@ const BOOK = {
      "vec": "7b152536"
     },
     {
-     "img": "pages/p015.jpg?v=36cf2856",
+     "img": "pages/p015.jpg?v=073c0c06",
      "label": "p. 15 · Writing",
      "hotspots": [
       {
@@ -171,8 +171,8 @@ const BOOK = {
        "ex": "u1a16"
       }
      ],
-     "hd": "c9e27403",
-     "vec": "c7edd15e"
+     "hd": "40700cd9",
+     "vec": "ffa1f79a"
     },
     {
      "img": "pages/p016.jpg?v=c23fbe20",
