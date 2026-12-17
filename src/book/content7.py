@@ -3,6 +3,10 @@ from content4 import gap, quiz, cando, TF, A, X, it, bx
 
 YN = ['Yes', 'No']
 
+def E(d, eg):
+    d['eg'] = eg
+    return d
+
 TRACKS = [
  {'id': '7.1', 'title': 'Three complaints', 'src': '', 'script':
   "CALL 1\n"
@@ -95,8 +99,8 @@ EX = {
    note='Listen. You hear each sentence twice (a and b). Which version sounds warm and sympathetic?', audio='7.3'),
  'u7a16': quiz("21 · Leo's reply", [
    ('Blue: “Dear Ms Seo, Thank you for letting us know …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 2),
-   ('Teal: “I am very sorry for the inconvenience …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 1),
-   ('Amber: “While our team was loading two containers …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 0),
+   ('Green: “I am very sorry for the inconvenience …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 1),
+   ('Orange: “While our team was loading two containers …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 0),
    ('Purple: “The correct products will arrive by air …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 3),
    ('Grey: “Thank you again for your patience …”', ['explanation', 'apology', 'thanks', 'solution', 'closing'], 4)]),
  'u7a20': quiz('17 · What went wrong?', [
@@ -110,6 +114,36 @@ EX = {
  'u7can': cando('In a nutshell · Unit 7', ['listen to a complaint and show that I understand.', 'apologise sincerely and sound sympathetic.', 'explain what went wrong with the Past Continuous and Past Simple.',
    'use polite language to make requests.', 'offer solutions such as a refund or a replacement.', 'reply to a complaint in writing.']),
 }
+
+
+def _ex(key, eg, drop=1, renum=False, note=None, order=None):
+    """Worked example (EX in the book): the first item becomes 'eg' in the app; the other items are numbered from 1."""
+    d = EX[key]
+    items = d['items'][drop:]
+    if order: items = [items[i] for i in order]
+    if renum:
+        for n, it_ in enumerate(items, 1): it_['q'] = re.sub(r'^\d+\. ', f'{n}. ', it_['q'])
+    d['items'] = items
+    d['eg'] = eg
+    if note is not None: d['note'] = note
+
+import re
+_ex('u7a1b', 'Which company is the email from? → <b>Hanbit Foods.</b>', renum=True)
+_ex('u7L2a', "Call 1: What is the problem? → <b>The machine hasn't arrived.</b>")
+EX['u7L2a']['items'][0]['q'] = 'Call 1: What does the agent offer?'
+_ex('u7a3', 'a refund → <b>c</b>', renum=True)
+EX['u7a3']['note'] = EX['u7a3']['note'].replace('h solve', 'h solve a problem')
+_ex('u7a4', 'The Korean flavours are <b>missing</b> – Hanbit got Brazilian bars.')
+_ex('u7a7', 'The system crashed while we <b>were checking</b> the order.', note='Underline the correct option in each sentence.')
+_ex('u7a9', 'Complaints are good news → paragraph <b>A</b>', drop=0, order=[0, 1, 3, 4])
+_ex('u7a10', 'What is the "service recovery paradox"? → <b>Customers can be more loyal after a problem is solved well.</b>')
+_ex('u7a11', 'faithful, buying from the same company again → <b>loyal</b>')
+_ex('u7a12', "I'm afraid there <b>seems</b> to be a problem with your first delivery.", note='possibly · mind · seems · sorry · were · understand')
+_ex('u7L13', "I'm really sorry about that. → <b>b</b>", renum=True, note='Listen. You hear each sentence twice (a and b). Which version sounds warm and sympathetic?')
+_ex('u7a20', 'The team was loading two containers. → <b>Yes</b>', note='Read activities 18 and 19 first. Listen for their answers too.')
+_ex('u7a21', 'The containers were in Santos. → <b>True</b>', note='Then do activity 19.')
+_ex('u7a22', 'While they were <b>loading</b>, the computer system crashed.')
+_ex('u7a16', 'Blue: “Dear Ms Seo, Thank you for letting us know …” → <b>thanks</b>')
 
 OVERVIEW = {
  'lead': 'Students learn to handle complaints on the phone and in writing, sound sympathetic, explain what went wrong with the Past Continuous and Past Simple, use polite language and offer solutions.',
@@ -130,8 +164,8 @@ OVERVIEW = {
 
 PAGES = {
  '76': {'title': 'Opener · We have a problem', 'items': [
-   it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a call centre, customer service agents, headsets, complaints. Ask: <i>Would you like this job? Why (not)?</i></p>"),
-   it('1b', 'Read the email', 'Individual · 3 min', 3, A('1 Hanbit  2 KO-2291  3 Portuguese  4 (next) Friday, 21 November') + X('FOCUS', 'Ask: <i>Is Yuna angry? How do you know?</i> (She is polite but clear: <i>I am afraid … We need …</i>) This prepares the polite language on p. 79.')),
+   it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a call centre, customer service agents, headsets, complaints. Ask: <i>Would you like this job? Explain why / why not.</i></p>"),
+   it('1b', 'Read the email', 'Individual · 3 min', 3, A('EX Hanbit Foods · 1 KO-2291  2 Portuguese  3 (next) Friday, 21 November') + X('FOCUS', 'Ask: <i>Is Yuna angry? How do you know?</i> (She is polite but clear: <i>I am afraid … We need …</i>) This prepares the polite language on p. 79.')),
    it('1c', 'Your complaints', 'Pairs · 4 min', 4, "<p>Students share a complaint they made. Collect the most common problems on the board (late, broken, wrong, rude staff …).</p>")]},
  '77': {'title': 'Opener · Three complaints', 'items': [
    it('2a', 'Listen and complete', 'Individual · 6 min · Audio 7.1', 6, "<p>Students look at A–C and predict the problems. Play the audio twice.</p>" + A('<b>Call 1</b> coffee machine hasn\'t arrived · new machine, free express delivery<br><b>Call 2</b> charged twice · refund in 3–5 days<br><b>Call 3</b> software stopped working · technical team calls within 30 minutes')),
@@ -139,36 +173,36 @@ PAGES = {
    bx('st', 'Audioscript 7.1', "<p>Point out how the agents apologise (<i>I'm so sorry · I do apologise · I completely understand</i>) and how they always say what will happen next. This prepares the LAST method on p. 81.</p>")]},
  '78': {'title': 'Vocabulary · Problems and solutions', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Read the words aloud. Students sort them into <i>problems</i> and <i>solutions</i>. Check the stress: <i>compensation</i>, <i>replacement</i>, <i>inconvenience</i>.</p>"),
-   it(3, 'Match', 'Individual · 4 min', 4, A('1 c  2 e  3 a  4 g  5 b  6 h  7 d  8 f')),
-   it(4, "Leo's notes", 'Individual · 5 min', 5, A('1 missing  2 look  3 damaged  4 refund  5 gesture  6 sort') + X('WATCH OUT', '<i>look into</i> and <i>sort out</i> are phrasal verbs: <i>I\'ll look into it. I\'ll sort it out.</i>')),
+   it(3, 'Match', 'Individual · 4 min', 4, A('EX c · 1 e  2 a  3 g  4 b  5 h  6 d  7 f')),
+   it(4, "Leo's notes", 'Individual · 5 min', 5, A('EX missing · 1 look  2 damaged  3 refund  4 gesture  5 sort') + X('WATCH OUT', '<i>look into</i> and <i>sort out</i> are phrasal verbs: <i>I\'ll look into it. I\'ll sort it out.</i>')),
    it(5, 'Your story', 'Pairs · 5 min', 5, "<p>Students tell a complaint story using at least five words from the table. The partner says what the company should have done.</p>"),
    bx('bc', 'Business culture · Complaining across cultures', "<p>In some cultures customers complain directly and expect a fast solution; in others, people prefer not to complain at all – they simply don't come back. A silent customer is not always a happy customer. Ask: <i>How do people complain in your country?</i></p>")]},
  '79': {'title': 'Grammar · We were loading the container when …', 'items': [
    it(6, 'Polite language and past tenses', 'Individual → pairs · 6 min', 6, A('1 Would you mind sending me the photos?  2 the -ing form  3 were loading  4 Past Simple') + X('CONCEPT CHECK', "<i>We were loading the container when the system crashed.</i> Which started first? (loading) Did the loading stop? (Yes – the crash interrupted it.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('1 were checking  2 was  3 sending  4 if  5 seems  6 were unpacking  7 possibly') + X('WATCH OUT', 'State verbs (<i>be, know, seem</i>) are not usually used in the continuous form: <i>the box was damaged</i>.')),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX were checking · 1 was  2 sending  3 if  4 seems  5 were unpacking  6 possibly') + X('WATCH OUT', 'State verbs (<i>be, know, seem</i>) are not usually used in the continuous form: <i>the box was damaged</i>.')),
    it(8, 'What went wrong?', 'Pairs · 5 min', 5, "<p>Students use the prompts to explain a problem politely, e.g. <i>I'm afraid we were updating the website when it crashed, so your order wasn't saved.</i></p>"),
    bx('ul', 'Polite language', "<p>Drill the softeners with a friendly fall: <i>I'm afraid … · There seems to be … · Would you mind …? · I was wondering if …</i> Remind students that in English, directness can sound rude, especially in writing.</p>")]},
  '80': {'title': 'Reading · Turning angry customers into fans', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Have you ever become a loyal customer after a problem? What did the company do?</i></p>"),
-   it(9, 'Headings', 'Individual · 4 min', 4, A('Complaints are good news A · Listen first B · A real apology C · Solve and follow up D · The danger of silence E')),
-   it(10, 'Answer the questions', 'Individual · 5 min', 5, A('1 Customers can be more loyal after a problem is solved well.  2 Listen without interrupting.  3 "We\'re sorry, we made a mistake."  4 The customer feels in control.  5 It becomes a bad online review.')),
-   it(11, 'Find the words', 'Individual · 4 min', 4, A('1 loyal  2 excuses  3 sincerely  4 frustrated') + X('DISCUSSION', 'Use <b>Over to you</b>. Students rank the five steps from most to least important.'))]},
+   it(9, 'Headings', 'Individual · 4 min', 4, A('EX Complaints are good news A · 1 Listen first B  2 A real apology C  3 The danger of silence E  4 Solve and follow up D')),
+   it(10, 'Answer the questions', 'Individual · 5 min', 5, A('EX Customers can be more loyal after a problem is solved well. · 1 Listen without interrupting.  2 "We\'re sorry, we made a mistake."  3 The customer feels in control.  4 It becomes a bad online review.')),
+   it(11, 'Find the words', 'Individual · 4 min', 4, A('EX loyal · 1 excuses  2 sincerely  3 frustrated') + X('DISCUSSION', 'Use <b>Over to you</b>. Students rank the five steps from most to least important.'))]},
  '81': {'title': 'Functional language · I completely understand', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Introduce LAST: <b>L</b>isten, <b>A</b>pologise, <b>S</b>olve, <b>T</b>hank. Students find each step in the table.</p>"),
-   it(12, 'A call from Hanbit Foods', 'Individual → pairs · 6 min · Audio 7.2', 6, A('1 seems  2 were  3 sorry  4 mind  5 understand  6 possibly') + X('FOCUS', 'Ask: <i>Which LAST steps does Leo use?</i> (Listen, Apologise, Solve – he promises to call back. Thank comes in Episode 7.)')),
-   it(13, 'Sounding sympathetic', 'Individual · 4 min · Audio 7.3', 4, A('1 b  2 a  3 b  4 a  5 b · In the app: the stressed word in 4 is <i>very</i>') + X('TIP', 'Students say the sentences with a "flat" voice and then a "warm" voice. The partner guesses which.')),
+   it(12, 'A call from Hanbit Foods', 'Individual → pairs · 6 min · Audio 7.2', 6, A('EX seems · 1 were  2 sorry  3 mind  4 understand  5 possibly') + X('FOCUS', 'Ask: <i>Which LAST steps does Leo use?</i> (Listen, Apologise, Solve – he promises to call back. Thank comes in Episode 7.)')),
+   it(13, 'Sounding sympathetic', 'Individual · 4 min · Audio 7.3', 4, A('EX b · 1 a  2 b  3 a  4 b · In the app: the stressed word in 3 is <i>very</i>') + X('TIP', 'Students say the sentences with a "flat" voice and then a "warm" voice. The partner guesses which.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 7.3', 3, "<p>Pairs repeat the sentences, then react to short complaints from the teacher: <i>My hotel room was dirty.</i> – <i>Oh, I'm really sorry about that.</i></p>"),
    it(15, 'Role-play', 'Pairs · 8 min', 8, "<p>Students use the cards. The agent must use all four LAST steps; the customer gives one point for each.</p>" + X('MIXED ABILITY', 'Weaker students keep the table open; stronger customers can be more difficult!'))]},
  '82': {'title': 'Connected · Episode 7: The wrong delivery', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Leo hired Ji-woo in Busan. After the trade fair, Yuna at Hanbit Foods placed a small first order of Verdeo's new Korean flavours, to try them in five stores. Now the first delivery has arrived in Seoul …</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit possible problems: late, damaged, wrong products, wrong price. Students vote.</p>"),
-   it(17, 'What went wrong?', 'Individual · 4 min · Audio 7.4', 4, A('Yes: 1, 2, 4, 5 · No: 3 (no accident), 6 (Nordhaven pays)')),
-   it(18, 'True or false?', 'Individual · 5 min · Audio 7.4', 5, A('1 T  2 F – forty containers  3 T  4 F – she thanks him for being honest  5 T')),
-   it(19, 'What they say', 'Individual · 4 min', 4, A('1 loading  2 noticed  3 happened  4 patient  5 out  6 fix')),
+   it(17, 'What went wrong?', 'Individual · 4 min · Audio 7.4', 4, A('EX Yes · Yes: 1, 3, 4 · No: 2 (no accident), 5 (Nordhaven pays)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 7.4', 5, A('EX T · 1 F – forty containers  2 T  3 F – she thanks him for being honest  4 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('EX loading · 1 noticed  2 happened  3 patient  4 out  5 fix')),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Leo uses LAST – he thanks Yuna, explains honestly, solves the problem fast and adds a goodwill gesture with humour. Ask: <i>Would you buy from Verdeo again?</i></p>")]},
  '83': {'title': 'Writing · A reply to a complaint', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What makes you angrier: a slow reply or a bad reply?</i></p>"),
-   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue thanks · teal apology · amber explanation · purple solution · grey closing')),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('EX blue thanks · 1 grey closing  2 orange explanation  3 purple solution  4 green apology')),
    it(22, 'Formal phrases', 'Pairs · 4 min', 4, A('Thank you for letting us know … · I am very sorry for the inconvenience … · We have looked into the matter … · As a goodwill gesture, … · Please do not hesitate to contact me …')),
    it(23, 'Write a reply', 'Individual · 15 min', 15, "<p>Students reply to the customer's email. They write 120–150 words in five parts. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (thanks, apology, explanation, solution) · Language (polite forms, past tenses) · Organisation · Tone (sincere, no excuses). Mark out of 5 each.') + X('MODEL ANSWER', "Dear Mr Alves, Thank you for your email and for letting us know about the problem with your hotel booking. I am very sorry for the inconvenience. We have looked into the matter: while our system was updating on 3 March, some bookings were saved twice, and yours was one of them. We have now refunded the second payment, and you will see it in your account within five days. As a goodwill gesture, we would like to offer you a free breakfast on your next stay. Thank you again for your patience. Please do not hesitate to contact me if you have any questions. Kind regards, Laura Pinto, Customer Care"))]},
  '84': {'title': 'Real-world task · The complaints desk', 'items': [

@@ -79,7 +79,8 @@ EX = {
    ('If you have time, you ___ the fish market.', ['will love', 'love'], 1),
    ('The plane took ___ at 23.40.', ['out', 'off'], 1),
    ('Can you pick ___ at the airport?', ['me up', 'up me'], 0),
-   ('We need to set ___ early tomorrow.', ['on', 'off'], 1)]), "If the flight <b>is</b> late, we'll miss the dinner."),
+   ('We need to set ___ early tomorrow.', ['on', 'off'], 1)],
+   note='Underline the correct option in each sentence.'), "If the flight <b><u>is</u></b> late, we'll miss the dinner."),
  'u6a9': E(gap('9 · Planning a launch event', [('The day after → paragraph ___', ['e']), ('Book early → paragraph ___', ['b']),
    ('Keep it short → paragraph ___', ['d']), ('Look after your guests → paragraph ___', ['c'])], note='Write the letter of the paragraph (A–E).'), 'Know why → paragraph <b>A</b>'),
  'u6a10': E(quiz('10 · Five tips from the professionals', [
@@ -153,7 +154,7 @@ PAGES = {
    bx('bc', 'Business culture · Gifts and hospitality', "<p>In Korea, Japan and China, gifts are often given and received with both hands, and they may not be opened in front of the giver. In many Latin American countries, people open them at once and show their thanks. Ask: <i>What is a good business gift from your country? What would you never give?</i></p>")]},
  '65': {'title': 'Grammar · If you check in online, …', 'items': [
    it(6, 'The first conditional', 'Individual → pairs · 6 min', 6, A('EX the Present Simple · 1 will / won\'t + infinitive  2 if not  3 sure') + X('CONCEPT CHECK', "<i>If the flight is late, we'll miss the dinner.</i> Is the flight late now? (We don't know.) Is it possible? (Yes, quite possible.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("EX is · 1 arrive  2 Unless  3 love  4 off  5 me up  6 off") + X('WATCH OUT', 'No <i>will</i> after <i>if</i>, <i>when</i> or <i>unless</i>: <i>When I arrive</i>, not <i>When I will arrive</i>.')),
+   it(7, 'Underline the correct option', 'Individual · 5 min', 5, A("EX is · 1 arrive  2 Unless  3 love  4 off  5 me up  6 off") + X('WATCH OUT', 'No <i>will</i> after <i>if</i>, <i>when</i> or <i>unless</i>: <i>When I arrive</i>, not <i>When I will arrive</i>.')),
    it(8, 'Travel chain', 'Groups · 5 min', 5, "<p>Student A: <i>If my flight is delayed, I'll miss my connection.</i> Student B continues: <i>If I miss my connection, I'll …</i> The group that makes the longest logical chain wins.</p>"),
    bx('ul', 'Phrasal verbs', "<p>Point out the two types: <b>separable</b> (<i>pick sb up, drop sb off</i>) – a pronoun must go in the middle: <i>pick me up</i>, not <i>pick up me</i>; <b>not separable</b> (<i>get on the plane, look around the city</i>).</p>")]},
  '66': {'title': 'Reading · Planning a launch event?', 'items': [
