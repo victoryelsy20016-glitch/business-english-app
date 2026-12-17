@@ -11,8 +11,8 @@ def E(d, eg):
 TRACKS = [
  {'id': '6.1', 'title': 'Business travellers', 'src': '', 'script':
   "SARA: I fly to Frankfurt every month for work. My tip? Always check in online the night before. If you check in online, you can choose a good seat and you don't have to queue at the airport.\n"
-  "KENJI: When I visit clients in Mexico, I always take a small gift from my city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\n"
-  "AMARA: I organise conferences, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\n"
+  "KENJI: When I visit clients in Mexico, I always take a small gift from my home city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\n"
+  "AMARA: I organise conferences all over West Africa, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\n"
   "DAVID: I hate jet lag. When I fly to Asia, I set off on a morning flight and stay awake until ten p.m. local time. If you go to bed early, you wake up at three in the morning – every night for a week!"},
  {'id': '6.2', 'title': 'Small talk at the trade fair', 'src': '', 'script':
   "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\n"
@@ -37,7 +37,7 @@ TRACKS = [
   "LEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\n"
   "HANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\n"
   "LEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\n"
-  "JI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, sent new invitations and called everyone. We started only thirty minutes late.\n"
+  "JI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, messaged every guest with the new address and called the VIPs. We started only thirty minutes late.\n"
   "LEO: Impressive. And if you join Verdeo, what will you do in your first month?\n"
   "JI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\n"
   "HANA: Well?\n"
@@ -49,7 +49,7 @@ TRACKS = [
 ]
 
 EX = {
- 'u6a1b': E(gap("1b · Leo's itinerary", [('1. He stays at the hotel for ___ nights.', ['4', 'four']),
+ 'u6a1b': E(gap("1b · Leo's itinerary", [('1. He is staying at the hotel for ___ nights.', ['4', 'four']),
    ("2. Verdeo's stand at the fair is ___.", ['b14', 'b 14', 'stand b14']), ('3. The interviews are on Monday at ___.', ['10', '10.00', '10:00', '10 am', '10 a.m.', 'ten'])],
    note="Use Leo's itinerary on page 62."), "Where does Leo change planes? → <b>In Tokyo.</b>"),
  'u6L2a': E(quiz('2a · Business travellers', [
@@ -60,12 +60,12 @@ EX = {
    note='Listen to four business travellers and choose the correct answer.', audio='6.1'), "What is Sara's tip? → <b>Check in online the night before.</b>"),
  'u6a3': E(gap('3 · Travel and events', [('1. connecting flight → ___', ['f']), ('2. jet lag → ___', ['a']), ('3. itinerary → ___', ['g']),
    ('4. venue → ___', ['b']), ('5. catering → ___', ['h']), ('6. guest list → ___', ['c']), ('7. stand → ___', ['e'])],
-   note='a tiredness after flying · b where an event happens · c the names of the guests · d you show it to board · e a space at a trade fair · f a second flight · g a detailed plan of a trip · h food and drink'), 'boarding pass → <b>d</b>'),
+   note='a tiredness after flying · b where an event happens · c the names of the guests · d you show it to get on a plane · e a space at a trade fair · f a second flight · g a detailed plan of a trip · h food and drink'), 'boarding pass → <b>d</b>'),
  'u6a4': E(gap("4a · Leo's message", [("So I'll miss my ___ flight in Tokyo.", ['connecting']),
-   ("I've got a new boarding ___.", ['pass']), ("I'll ___ in at the hotel at midnight.", ['check']),
+   ("I've got a boarding ___ for the next one.", ['pass']), ("So I'll ___ in at the hotel around midnight.", ['check']),
    ("Can you send me the guest ___ for Monday's dinner?", ['list']), ('PS I\'ll have terrible jet ___ tomorrow!', ['lag'])]), 'Hi Hana, bad news! My flight is <b>delayed</b> – seven hours late.'),
- 'u6a4b': E(gap('4b · At the lost luggage desk', [("AGENT: Sorry. Can I see your baggage ___?", ['tag']),
-   ("AGENT: It's in Tokyo. Could you ___ in this form?", ['fill']), ('LEO: Sure. How long will it ___?', ['take']),
+ 'u6a4b': E(gap('4b · At the lost luggage desk', [("AGENT: I'm sorry. Can I see your baggage ___, please?", ['tag']),
+   ("AGENT: It's still in Tokyo. Could you ___ in this form?", ['fill']), ('LEO: Sure. How long will it ___?', ['take']),
    ("AGENT: If it's on the morning flight, we'll ___ it to your hotel.", ['deliver'])],
    note="take · deliver · hasn't · fill · tag"), "LEO: Excuse me. My suitcase <b>hasn't</b> arrived."),
  'u6a6': E(quiz('6 · The first conditional', [
@@ -137,11 +137,11 @@ OVERVIEW = {
 PAGES = {
  '62': {'title': 'Opener · Safe travels', 'items': [
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a trade fair, stands, visitors, samples, business cards. Ask: <i>Have you ever been to a trade fair? What did you do there?</i></p>"),
-   it('1b', "Read Leo's itinerary", 'Individual · 3 min', 3, A('EX Tokyo · 1 four  2 B14  3 10.00 (10 a.m.)') + X('FOCUS', 'Pre-teach <i>itinerary</i> and <i>stand</i>. Both come back on p. 64.')),
+   it('1b', "Read Leo's itinerary", 'Individual · 3 min', 3, A('EX In Tokyo. · 1 four  2 B14  3 10.00 (10 a.m.)') + X('FOCUS', 'Pre-teach <i>itinerary</i> and <i>stand</i>. Both come back on p. 64.')),
    it('1c', 'Your travel', 'Pairs · 4 min', 4, "<p>Students ask and answer the three questions. Collect the most common travel problems on the board – they come back in activity 8.</p>"),
    bx('bc', 'Teaching tip · The Verdeo story', "<p>At the end of Episode 5, Leo's phone was going to die and he was flying to Busan. Ask: <i>What do you think will happen in Busan?</i> Keep the predictions for p. 68.</p>")]},
  '63': {'title': 'Opener · On the road', 'items': [
-   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 6.1', 6, "<p>Students look at A–D and predict each person's tip. Play the audio twice.</p>" + A('1 <b>Sara</b> B · Frankfurt · check in online the night before<br>2 <b>Kenji</b> D · Mexico · take a small gift (not too expensive)<br>3 <b>Amara</b> A · on the road · if a flight is cancelled, call the hotel first<br>4 <b>David</b> C · Asia · morning flight, stay awake until 10 p.m.')),
+   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 6.1', 6, "<p>Students look at A–D and predict each person's tip. Play the audio twice.</p>" + A('1 <b>Sara</b> B · Frankfurt · check in online the night before<br>2 <b>Kenji</b> D · Mexico · take a small gift (not too expensive)<br>3 <b>Amara</b> A · West Africa · if a flight is cancelled, call the hotel first<br>4 <b>David</b> C · Asia · morning flight, stay awake until 10 p.m.')),
    it('2b', 'Your tips', 'Pairs · 4 min', 4, "<p>Pairs agree on the best tip and add one of their own. Write the best tips on the board – students can use them in the real-world task.</p>"),
    bx('st', 'Audioscript 6.1', "<p><b>Sara</b> If you check in online, you can choose a good seat … <b>Kenji</b> If you bring a gift, people remember you … <b>Amara</b> If my flight is cancelled, I call the hotel first … <b>David</b> If you go to bed early, you wake up at three in the morning.</p><p class='sm'>Notice: these are real conditionals; they prepare the grammar on p. 65.</p>")]},
  '64': {'title': 'Vocabulary · Travel, hotels and events', 'items': [
