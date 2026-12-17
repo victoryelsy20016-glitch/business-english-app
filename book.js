@@ -4134,7 +4134,7 @@ const BOOK = {
      "vec": "0c6c36a7"
     },
     {
-     "img": "pages/p054.jpg?v=b2f6fa4b",
+     "img": "pages/p054.jpg?v=08950c2c",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4148,11 +4148,11 @@ const BOOK = {
        "ex": "u5a4"
       }
      ],
-     "hd": "2d1b9fd9",
-     "vec": "707bbeb9"
+     "hd": "7e66ba7d",
+     "vec": "4e57e91e"
     },
     {
-     "img": "pages/p055.jpg?v=ac4b5352",
+     "img": "pages/p055.jpg?v=535558a7",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4166,8 +4166,8 @@ const BOOK = {
        "ex": "u5a7"
       }
      ],
-     "hd": "a334a64d",
-     "vec": "1941d139"
+     "hd": "1e3e25de",
+     "vec": "b42c42bf"
     },
     {
      "img": "pages/p056.jpg?v=813cbf9e",
@@ -4193,7 +4193,7 @@ const BOOK = {
      "vec": "a70af1fe"
     },
     {
-     "img": "pages/p057.jpg?v=16e5756d",
+     "img": "pages/p057.jpg?v=b5a7b594",
      "label": "p. 57 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -4227,8 +4227,8 @@ const BOOK = {
        "ex": "u5a14"
       }
      ],
-     "hd": "a6b5a334",
-     "vec": "62795fef"
+     "hd": "a1a3081f",
+     "vec": "0258f52e"
     },
     {
      "img": "pages/p058.jpg?v=8223bf72",
@@ -4535,7 +4535,7 @@ const BOOK = {
       {
        "q": "Look at the queue! We ___ miss the train.",
        "options": [
-        "'re going to",
+        "are going to",
         "will"
        ],
        "answer": 0
@@ -4552,7 +4552,7 @@ const BOOK = {
        "q": "We've decided: we ___ hire two assistants next year.",
        "options": [
         "will",
-        "'re going to"
+        "are going to"
        ],
        "answer": 1
       },
