@@ -7148,7 +7148,7 @@ const BOOK = {
      "vec": "f846eb8f"
     },
     {
-     "img": "pages/p087.jpg?v=fc8b9e30",
+     "img": "pages/p087.jpg?v=448e6e02",
      "label": "p. 87 · Opener",
      "hotspots": [
       {
@@ -7158,11 +7158,11 @@ const BOOK = {
        "lex": "u8L2a"
       }
      ],
-     "hd": "b412da10",
-     "vec": "0b63d09d"
+     "hd": "5218d119",
+     "vec": "80c26c0a"
     },
     {
-     "img": "pages/p088.jpg?v=7b36ee11",
+     "img": "pages/p088.jpg?v=eafe8c6b",
      "label": "p. 88 · Vocabulary",
      "hotspots": [
       {
@@ -7172,12 +7172,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 47.1,
+       "y": 48.5,
        "ex": "u8a4"
       }
      ],
-     "hd": "98f112ea",
-     "vec": "5bfd7d7c"
+     "hd": "88ef48bc",
+     "vec": "fbfcd251"
     },
     {
      "img": "pages/p089.jpg?v=37fed3e6",
@@ -7198,7 +7198,7 @@ const BOOK = {
      "vec": "ddfbdadb"
     },
     {
-     "img": "pages/p090.jpg?v=8429bc9a",
+     "img": "pages/p090.jpg?v=1c21049c",
      "label": "p. 90 · Reading",
      "hotspots": [
       {
@@ -7213,15 +7213,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 56.2,
+       "y": 54.6,
        "ex": "u8a11"
       }
      ],
-     "hd": "ea67424c",
-     "vec": "f444b78f"
+     "hd": "7f844871",
+     "vec": "77567aff"
     },
     {
-     "img": "pages/p091.jpg?v=6add51f7",
+     "img": "pages/p091.jpg?v=f64be588",
      "label": "p. 91 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -7246,8 +7246,8 @@ const BOOK = {
        "audio": "8.3"
       }
      ],
-     "hd": "a9f28507",
-     "vec": "04588e91"
+     "hd": "e95bb7c7",
+     "vec": "d081511f"
     },
     {
      "img": "pages/p092.jpg?v=71f98e1f",
@@ -7283,7 +7283,7 @@ const BOOK = {
      "vec": "61235177"
     },
     {
-     "img": "pages/p093.jpg?v=272e0748",
+     "img": "pages/p093.jpg?v=c7cae006",
      "label": "p. 93 · Writing",
      "hotspots": [
       {
@@ -7292,8 +7292,8 @@ const BOOK = {
        "ex": "u8a16"
       }
      ],
-     "hd": "032d28d1",
-     "vec": "5b4171e6"
+     "hd": "76f1ab44",
+     "vec": "a6b81061"
     },
     {
      "img": "pages/p094.jpg?v=5e53b968",
@@ -7320,13 +7320,13 @@ const BOOK = {
      "id": "8.1",
      "title": "Three products",
      "src": "",
-     "script": "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\nSPEAKER 2: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again.\nSPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancelling is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."
+     "script": "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\nSPEAKER 2: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again.\nSPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancellation is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."
     },
     {
      "id": "8.2",
      "title": "Features and benefits",
      "src": "",
-     "script": "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.\nYUNA: Interesting. How are they different from the bars you sell in Brazil?\nJI-WOO: They're less sweet, because Korean customers told us they prefer that. And the bars are a bit smaller – forty grams instead of fifty.\nYUNA: Why smaller?\nJI-WOO: People here eat them between meals, so a smaller bar is the perfect snack. It also means we can keep the price under two thousand won.\nYUNA: That's important for us. And the shelf life?\nJI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less."
+     "script": "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.\nYUNA: Interesting. How are they different from the bars you sell in Brazil?\nJI-WOO: They're less sweet, because Korean customers told us they prefer that. And the bars are a bit smaller – forty grams instead of fifty.\nYUNA: Why smaller?\nJI-WOO: People here eat them between meals, so a smaller bar is the perfect snack. It also means we can keep the price under two thousand won.\nYUNA: That's important for us. And the shelf life?\nJI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less food."
     },
     {
      "id": "8.3",
@@ -7338,7 +7338,7 @@ const BOOK = {
      "id": "8.4",
      "title": "Connected · Ep. 8: The taste test",
      "src": "",
-     "script": "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\nLEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\nMR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\nJI-WOO: Of course. This is our yuzu bar. Please try it.\nMR PARK: Hm. It's … good. Fresher than I expected.\nJI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\nMR PARK: Every company says \"healthy\". What makes you different?\nLEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\nMR PARK: \"By far the only one\"? Is that correct English, Mr Martins?\nLEO: Ha – no. It's the only one. Full stop.\nMR PARK: I like a man who admits his mistakes. And the packaging?\nJI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\nMR PARK: Hm. Five stores is too small, Yuna. Put them in twenty. Three months. Then we'll see.\nYUNA: Yes, Mr Park.\nLEO: Thank you. You won't regret it.\nMR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."
+     "script": "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\nLEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\nMR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\nJI-WOO: Of course. This is our yuzu bar. Please try it.\nMR PARK: Hm. It's … good. Fresher than I expected.\nJI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\nMR PARK: Every company says \"healthy\". What makes you different?\nLEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\nMR PARK: \"By far the only one\"? Is that correct English, Mr Martins?\nLEO: Ha – no. It's the only one. Full stop.\nMR PARK: I like a man who admits his mistakes. And the packaging?\nJI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\nMR PARK: Hm. Five stores isn't enough, Yuna. Put them in twenty. Three months. Then we'll see.\nYUNA: Yes, Mr Park.\nLEO: Thank you. You won't regret it.\nMR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."
     }
    ],
    "exercises": {
@@ -7468,7 +7468,7 @@ const BOOK = {
        ]
       }
      ],
-     "note": "a how long it stays good in a shop · b a group of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps you · g strong, lasting · h the price at which it is sold",
+     "note": "a how long it can be kept before it goes bad · b a set of similar products · c something a product has or does · d easy to use · e not harmful to the environment · f how a feature helps the customer · g strong and able to last · h the price at which it is sold",
      "eg": "feature → <b>c</b>"
     },
     "u8a4": {
@@ -7476,7 +7476,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "The zips are very ___ – even my mum uses them easily.",
+       "q": "The zips are very ___ – even my mum can use them.",
        "answer": [
         "user-friendly",
         "user friendly"
@@ -7495,13 +7495,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "The best ___ is that I never lose my keys now.",
+       "q": "The biggest ___ is that I never lose my keys now.",
        "answer": [
         "benefit"
        ]
       },
       {
-       "q": "It's also ___: made from recycled bottles.",
+       "q": "It's also ___: it's made from recycled bottles.",
        "answer": [
         "eco-friendly",
         "eco friendly"
@@ -7673,7 +7673,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "In paragraph D, after how long did viewers stop watching online demos, on average?",
+       "q": "In paragraph D, how long did viewers watch an online demo, on average?",
        "options": [
         "30 seconds",
         "ten minutes",
@@ -7714,7 +7714,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "And they're a bit ___ – forty grams instead of fifty.",
+       "q": "And the bars are a bit ___ – forty grams instead of fifty.",
        "answer": [
         "smaller"
        ]
@@ -7738,7 +7738,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "So your stores ___ less.",
+       "q": "So your stores ___ less food.",
        "answer": [
         "waste"
        ]
@@ -7746,7 +7746,7 @@ const BOOK = {
      ],
      "note": "means · less · waste · smaller · longer · perfect",
      "audio": "8.2",
-     "eg": "They're <b>less</b> sweet, because Korean customers prefer that."
+     "eg": "They're <b>less</b> sweet, because Korean customers told us they prefer that."
     },
     "u8L13": {
      "title": "13 · Stress in compound nouns",
@@ -12232,10 +12232,10 @@ const BOOK = {
      "vec": "9c03158a"
     },
     {
-     "img": "pages/p163.jpg?v=3ee49ab5",
+     "img": "pages/p163.jpg?v=a1530914",
      "label": "p. 163 · Audioscripts",
-     "hd": "21825d20",
-     "vec": "879f5819"
+     "hd": "e2594471",
+     "vec": "4c1d696b"
     },
     {
      "img": "pages/p164.jpg?v=dd2a7e35",
