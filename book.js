@@ -6271,7 +6271,7 @@ const BOOK = {
      "vec": "05c3bd6b"
     },
     {
-     "img": "pages/p077.jpg?v=15b53559",
+     "img": "pages/p077.jpg?v=60a03aea",
      "label": "p. 77 · Opener",
      "hotspots": [
       {
@@ -6281,11 +6281,11 @@ const BOOK = {
        "lex": "u7L2a"
       }
      ],
-     "hd": "7e6fcf09",
-     "vec": "bb0897d0"
+     "hd": "eed46c67",
+     "vec": "b5edc10f"
     },
     {
-     "img": "pages/p078.jpg?v=7d961eae",
+     "img": "pages/p078.jpg?v=230909fe",
      "label": "p. 78 · Vocabulary",
      "hotspots": [
       {
@@ -6299,11 +6299,11 @@ const BOOK = {
        "ex": "u7a4"
       }
      ],
-     "hd": "73665609",
-     "vec": "ee269b22"
+     "hd": "0c7d07b0",
+     "vec": "73837a83"
     },
     {
-     "img": "pages/p079.jpg?v=9ab2a9fe",
+     "img": "pages/p079.jpg?v=b6ced6ab",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6313,15 +6313,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 53.1,
+       "y": 54.2,
        "ex": "u7a7"
       }
      ],
-     "hd": "721e1526",
-     "vec": "d6f8121d"
+     "hd": "a0b12da0",
+     "vec": "a084291d"
     },
     {
-     "img": "pages/p080.jpg?v=95cca859",
+     "img": "pages/p080.jpg?v=b34f9b95",
      "label": "p. 80 · Reading",
      "hotspots": [
       {
@@ -6340,8 +6340,8 @@ const BOOK = {
        "ex": "u7a11"
       }
      ],
-     "hd": "2a89b58d",
-     "vec": "447da0fa"
+     "hd": "9cc4b535",
+     "vec": "58a200dc"
     },
     {
      "img": "pages/p081.jpg?v=dcb6d35e",
@@ -6373,7 +6373,7 @@ const BOOK = {
      "vec": "37c83b89"
     },
     {
-     "img": "pages/p082.jpg?v=9e4fff90",
+     "img": "pages/p082.jpg?v=e72c5e12",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -6388,12 +6388,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.9,
+       "y": 66.8,
        "audio": "7.4"
       },
       {
        "x": 3.6,
-       "y": 74.5,
+       "y": 71.4,
        "ex": "u7a21"
       },
       {
@@ -6402,8 +6402,8 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "31b95399",
-     "vec": "d24c5d46"
+     "hd": "25952538",
+     "vec": "e6450142"
     },
     {
      "img": "pages/p083.jpg?v=7d37a86a",
@@ -6627,18 +6627,18 @@ const BOOK = {
        ]
       }
      ],
-     "eg": "The Korean flavours are <b>missing</b> – Hanbit got Brazilian bars."
+     "eg": "The Korean flavours are <b>missing</b> – Hanbit got Brazilian bars.",
+     "note": "Use the words in the table on the left (page 78)."
     },
     "u7a6": {
      "title": "6 · Polite language and past tenses",
      "type": "quiz",
      "items": [
       {
-       "q": "Which sentence is the most polite?",
+       "q": "Circle the more polite one.",
        "options": [
-        "Send me the photos.",
-        "Would you mind sending me the photos?",
-        "You must send me the photos."
+        "Send me the photos",
+        "Would you mind sending me the photos?"
        ],
        "answer": 1
       },
@@ -6668,7 +6668,8 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "note": "Look at the sentences on page 79."
+     "note": "Look at the sentences on page 79.",
+     "eg": "Which phrase is for bad news? → <b>I'm afraid</b>"
     },
     "u7a7": {
      "title": "7 · Choose the correct form",
@@ -6685,10 +6686,10 @@ const BOOK = {
       {
        "q": "Would you mind ___ me the invoice again?",
        "options": [
-        "sending",
-        "to send"
+        "to send",
+        "sending"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "I was wondering ___ you could call me back.",
@@ -6701,18 +6702,18 @@ const BOOK = {
       {
        "q": "I'm afraid there ___ to be a problem with your order.",
        "options": [
-        "seems",
-        "is seeming"
+        "is seeming",
+        "seems"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "We ___ the boxes when we noticed the labels.",
        "options": [
-        "were unpacking",
-        "unpacked"
+        "unpacked",
+        "were unpacking"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Could you ___ check the address?",
@@ -6731,15 +6732,15 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Listen first → paragraph ___",
+       "q": "Solve and follow up → paragraph ___",
        "answer": [
-        "b"
+        "d"
        ]
       },
       {
-       "q": "A real apology → paragraph ___",
+       "q": "Listen first → paragraph ___",
        "answer": [
-        "c"
+        "b"
        ]
       },
       {
@@ -6749,9 +6750,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "Solve and follow up → paragraph ___",
+       "q": "A real apology → paragraph ___",
        "answer": [
-        "d"
+        "c"
        ]
       }
      ],
@@ -6874,7 +6875,7 @@ const BOOK = {
         "a",
         "b"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "2. I completely understand.",
@@ -6882,7 +6883,7 @@ const BOOK = {
         "a",
         "b"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "3. That must be very frustrating.",
@@ -6901,7 +6902,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Which word is stressed in sentence 4?",
+       "q": "Which word is stressed in sentence 3?",
        "options": [
         "must",
         "very",
@@ -7011,8 +7012,7 @@ const BOOK = {
       }
      ],
      "audio": "7.4",
-     "eg": "The team was loading two containers. → <b>Yes</b>",
-     "note": "Read activities 18 and 19 first. Listen for their answers too."
+     "eg": "The team was loading two containers. → <b>Yes</b>"
     },
     "u7a21": {
      "title": "18 · True or false?",
@@ -7035,20 +7035,20 @@ const BOOK = {
        "answer": 0
       },
       {
+       "q": "Yuna thanks Leo for being honest.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
        "q": "Yuna is angry with Leo at the end.",
        "options": [
         "True",
         "False"
        ],
        "answer": 1
-      },
-      {
-       "q": "Leo offers the Brazilian bars to Yuna's office.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
       }
      ],
      "audio": "7.4",
