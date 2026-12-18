@@ -19,6 +19,7 @@ li .abc{margin-top:.6mm;margin-bottom:1.4mm}
 .arow{display:flex;align-items:flex-start;gap:.8mm;margin-bottom:2.4mm}
 .arow.u3{min-height:14.6mm}.arow.u{min-height:11.6mm;align-items:center;margin-bottom:0}.arow .no{flex:0 0 5.6mm;text-align:right}.arow .tx{flex:1;padding-right:3mm}
 .lbox{flex:0 0 7mm;height:6mm;border:1.2px solid #6b7686;border-radius:1mm;background:#fff}
+.lbox{display:inline-flex;align-items:center;justify-content:center;font:700 12px Montserrat;color:#16202e}.lbox.x{background:#e4f3ef}
 .tf,.ab{flex:0 0 auto;display:flex;gap:1.4mm;align-items:center;font:700 10px Montserrat;color:#5d6b7e;padding-top:.5mm}
 .tf i,.ab i{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;background:#fff}
 .tf i{border-radius:.6mm}.ab i{border-radius:50%}
@@ -79,6 +80,9 @@ def lrows(items, box=LB, cls=''):
         return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(
             f'<div class="arow {cls}"><span class="tx" style="display:flex;gap:.8mm"><span style="flex:0 0 5.6mm;text-align:left">{i + 1}.</span><span>{t}</span></span>{box}</div>' for i, t in enumerate(items)) + '</div>'
     return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="arow"><span class="no">{i + 1}.</span><span class="tx">{t}</span>{box}</div>' for i, t in enumerate(items)) + '</div>'
+def qi(q, opts):
+    """Question with its options a) b) c) on one line (saves space and keeps the options together)."""
+    return f'{q}<div style="padding-left:1mm">' + ' &nbsp; '.join(f'<span style="white-space:nowrap">{chr(97 + i)}) {o}</span>' for i, o in enumerate(opts)) + '</div>'
 def nlines(items):
     return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="nl"><span class="no">{i + 1}.</span><div>{t}<div class="wl"></div></div></div>' for i, t in enumerate(items)) + '</div>'
 def dlg2(lines, size='12.4px'):
@@ -86,7 +90,7 @@ def dlg2(lines, size='12.4px'):
 def wgrp(label, n=2):
     return f'<div class="wgrp"><div class="gl">{label}</div><div class="gw">' + '<div class="wl"></div>' * n + '</div></div>'
 def pg(fn):
-    return lambda: LOCAL_CSS + fx(fn())
+    return lambda: LOCAL_CSS + nogap(fx(fn()))
 
 IC = {'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
       'chat': '<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21l3-4"/>',
@@ -219,7 +223,7 @@ def p23():
                ('L', 'Oh, hello. Please, call me Leo.'), ('E', f"Thank you, Leo. (1) {bl(40)} help me. We're preparing a quote for your shipment to Busan."),
                ('L', 'Of course. What do you need to know?'), ('E', f'(2) {bl(28)} how many containers you need?'), ('L', 'Two for the first order.'),
                ('E', f'Great. And (3) {bl(22)} when the goods will be ready?'), ('L', f"(4) {bl(20)} I'm not sure yet. Can I get back to you on that?"),
-               ('E', f'(5) {bl(22)}. Would you mind sending me an email when you know?'), ('L', f"(6) {bl(22)}. I'll do it by Friday.")], '12.4px')
+               ('E', f'(5) {bl(22)}. Would you mind sending me an email when you know?'), ('L', f"(6) {bl(22)}. I'll do it by Friday."), ('E', 'Perfect. Thanks, Leo.')], '12.4px')
     left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Complete the call with polite expressions. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
                body=dl)]
     right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body=lrows(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'], AB)
@@ -243,13 +247,13 @@ def p24():
     screen = (f'<div style="background:#13223a;border-radius:2.6mm;padding:2.6mm;display:flex;gap:2.6mm;margin-bottom:4.4mm">'
               f'{tile("u2-call-leo", "Leo · São Paulo · 8:02 a.m.", mute)}{tile("u2-call-hana", "Hana · Seoul · 8:02 p.m.", join)}</div>')
     left = [ex(16, 'Look at the screen. How do you think Leo feels? What will they talk about?', 'p', 3),
-            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and choose the correct answer. Listen for the answers to 18 and 19 too.', 'i', 4, audio='2.4', hs='u2a20', body=ol([
-                'Leo thanks Hana for …' + abc(['staying late', 'sending the link', 'reading his email']), 'The recruitment process usually takes about …' + abc(['two weeks', 'six weeks', 'three months']),
-                'Tom joins the call because he wants …' + abc(['a link', 'a job', 'the delivery dates'])], 'li tight')),
-            lex(ex(18, "Listen again and complete Hana's notes. Then do activity 19.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [['Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr', ['48%', '52%'])), 'u2L21')]
+            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and choose the correct answer. Listen for the answers to 18 and 19 too.', 'i', 4, audio='2.4', hs='u2a20', body=abc([qi('Leo thanks Hana for …', ['<b>staying late</b>', 'sending the link', 'reading his email']), qi('The recruitment process usually takes about …', ['two weeks', 'six weeks', 'three months']),
+                qi('Tom joins the call because he wants …', ['a link', 'a job', 'the delivery dates'])], 1, [EXL, '1.', '2.'])),
+            lex(ex(18, "Listen again and complete Hana's notes. Then do activity 19.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [[EXL + '&nbsp; Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr keycol', ['48%', '52%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)), 'u2L21')]
     right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check your answers in the audioscript on page 157.', 'i', 3, hs='u2a22', body=lrows([
                 'Could you tell me how long the process usually takes?', 'I was wondering if you could send me a short job description.', 'Can I get back to you on that?',
-                'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."], LB, 'u')),
+                'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."], LB, 'u').replace('text-align:left">1.<', 'text-align:left">' + EXL + '<', 1).replace('<span class="lbox"></span>', '<span class="lbox x">L</span>', 1)
+                    .replace('left">2.<', 'left">1.<').replace('left">3.<', 'left">2.<').replace('left">4.<', 'left">3.<').replace('left">5.<', 'left">4.<').replace('left">6.<', 'left">5.<')),
              ex(20, "Discuss. What are the 'rules' for video calls in your company or country? Camera on or off? Who speaks first? Is it OK to eat?", 'g', 5),
              box('tip', 'Next in Connected', "<p>Episode 3: <i>Welcome to Verdeo</i> – Hana visits Verdeo's office in São Paulo.</p>")]
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 2</span>

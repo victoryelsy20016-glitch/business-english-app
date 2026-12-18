@@ -2,7 +2,7 @@
 The audioscripts are read from book.js (with the corrections of content13.py), so they always match the app."""
 import os, json, re
 from kit import *
-from extras import back_page, as_block, AS_CSS
+from extras import back_page, as_block, as_blocks, AS_CSS
 import extras, content13
 extras.SPEAKER = re.compile(r'^([A-ZÁÉÍÓÚÃÇ][A-ZÁÉÍÓÚÃÇ0-9 \-]+):\s*(.*)$')
 
@@ -13,7 +13,7 @@ def g(title, rows, note, widths=('34%', '66%'), head=None):
 
 def p144():
     l = g('1 · Present Simple – your job and routines (p. 11)', [['I / you / we / they', '<b>work</b> in sales.'], ['he / she / it', '<b>manages</b> a team.'], ['questions', 'Do you <b>work</b> …? · What <b>does</b> she <b>do</b>?']],
-          'usually · every week · currently · at the moment (with jobs: <i>I work as … at the moment</i>)')
+          'usually · every week · currently (with jobs: <i>I currently work as …</i>)')
     l += g('1 · Present Perfect – experience up to now (p. 11)', [['+', "I<b>'ve worked</b> here for six years."], ['–', "She <b>hasn't finished</b> her degree yet."], ['?', '<b>Have</b> you ever <b>given</b> a presentation?']],
            'for + period (for six years) · since + point in time (since 2019) · so far · ever · never · yet', ('14%', '86%'))
     l += box('gr', '1 · Past Simple – finished career events (p. 11)', '<p>I <b>joined</b> the company <b>in 2019</b>. Before that, I <b>studied</b> business.<br>When did you <b>start</b> your job?</p><p class="sm">Use the Past Simple with a finished time: in 2019, two years ago, last month, before that.</p>')
@@ -45,7 +45,7 @@ def tracks():
     return {u: [content13.fix_track(dict(t)) for t in B['units'][u - 1]['tracks']] for u in (1, 2, 3)}
 
 def as_html(ts):
-    return ''.join(as_block(t, content13.PAGE_OF[t['id']]) for t in ts)
+    return as_blocks(ts, lambda t: content13.PAGE_OF.get(t['id'], content13.PAGE_OF.get(t['id'].rstrip('b'))))   # 1.3b → page of 1.3
 
 def p156():
     b = as_html(tracks()[1])

@@ -28,7 +28,7 @@ TRACKS = [
   "YUNA: Yes, please. I'll be in the office."},
  {'id': '7.3', 'title': 'Sounding sympathetic', 'src': '', 'script':
   "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\n"
-  "You hear each sentence twice (a and b). One version is flat and bored (warm version: EX b · 1 b · 2 a · 3 a · 4 b); the other is warm and sympathetic, with a fall at the end."},
+  "You hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."},
  {'id': '7.4', 'title': 'Connected · Ep. 7: The wrong delivery', 'src': '', 'script':
   "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\n"
   "DIEGO: OK. On the third of October our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\n"

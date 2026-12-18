@@ -218,3 +218,16 @@ def page(num, unit_no, unit_title, label, body, dark=False):
 
 def doc(pages_html):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{pages_html}</body></html>'
+
+
+# ---- no orphan gaps (used by the units in pg()) ----
+import re as _re
+_NW = '<span style="white-space:nowrap">'
+_GAPS = [r'<span class="blank" style="width:[\d.]+mm"></span>(?:&nbsp;\(\d\))?',
+         _NW + r'<span class="blank" style="width:[\d.]+mm"></span>&nbsp;\(\d\)</span>',
+         _NW + r'<span class="exl">EX</span>&nbsp;<span class="blank f" style="width:[\d.]+mm">[^<]*</span></span>']
+def nogap(h):
+    """A gap never starts a line on its own: the word before it stays with it."""
+    for g in _GAPS[::-1]:
+        h = _re.sub(r'([^\s<>;]+)&nbsp;(' + g + ')', lambda m: _NW + m.group(1) + '&nbsp;' + m.group(2) + '</span>', h)
+    return h

@@ -6,7 +6,7 @@ extras.SPEAKER = re.compile(r'^([A-ZÁÉÍÓÚÃÇ][A-ZÁÉÍÓÚÃÇ0-9 \-]+):\
 import content6, content7, content8, content9, content10, content11, content12, reviews
 
 def g(title, rows, note, widths=('58%', '42%'), head=('Form', 'Use')):
-    return box('gr', title, table(list(head), rows, 't keycol', list(widths)) + f'<p class="sm" style="margin-top:2mm">{note}</p>')
+    return box('gr', title, table(list(head), rows, 't', list(widths)) + f'<p class="sm" style="margin-top:2mm">{note}</p>')
 
 def gpage(num, left, right):
     return back_page(num, 'G', 'grammar overview', 'Grammar overview', f'<div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>')
@@ -24,7 +24,7 @@ def p147():
 
 def p148():
     l = g('8 · Comparatives and superlatives (p. 89)', [['cheap<b>er</b> than · <b>more</b> expensive than', 'comparing two things'], ['<b>the</b> cheap<b>est</b> · <b>the most</b> popular', 'one of a group'],
-          ['<b>much / far</b> better · <b>slightly</b> cheaper', 'big / small difference'], ['<b>by far</b> the best', 'superlative + by far']], 'good – better – the best · bad – worse – the worst · no <i>very</i> with comparatives')
+          ['<b>much / far</b> better · <b>slightly</b> cheaper', 'big / small difference'], ['<b>by far</b> the best', 'superlative + by far']], 'good – better – the best · bad – worse – the worst · <i>much better</i>, not <i>very better</i>')
     l += g('8 · (not) as … as (p. 89)', [["It's <b>as</b> good <b>as</b> the original.", 'the same'], ["It <b>isn't as</b> cheap <b>as</b> …", 'less'], ["It's <b>nearly as</b> sweet <b>as</b> …", 'a small difference']], '<i>as … as</i>, never <i>as … than</i>.')
     r = g('9 · The past passive (p. 99)', [['The video <b>was posted</b> on Friday.', 'singular'], ['The bars <b>were made</b> in Brazil.', 'plural'], ['… <b>by</b> Minji', 'only if the person is important']],
           'was / were + past participle · the action is more important than who did it.')
@@ -89,11 +89,11 @@ def _wl_pages():
     items = []
     for d in _words():
         items.append(('h', d['unit'])); items += [('c', d['unit'], c) for c in d['cards']]
-    pages, cur, used, cap = [], [], 0, 2 * 55
+    pages, cur, used, cap = [], [], 0, 2 * 52     # the first page also has the title and the note
     for it in items:
         cost = 3 if it[0] == 'h' else _cost(it[2])
         if used + cost > cap and cur:
-            pages.append(cur); cur, used = [], 0
+            pages.append(cur); cur, used, cap = [], 0, 2 * 55
             if it[0] == 'c': cur.append(('h', it[1], 'cont')); used += 3
         cur.append(it); used += cost
     pages.append(cur); return pages
@@ -105,9 +105,9 @@ def wl_page(num, items, first):
             out.append(f'<h3 class="{"cont" if cont else ""}"><span>Unit {it[1]}</span>{_h.escape(WL_TITLES[it[1]])}{" (continued)" if cont else ""}</h3>')
         else:
             c = it[2]; out.append(f'<p><i></i><b>{_h.escape(c["w"])}</b> – {_h.escape(c["d"])}</p>')
-    note = ('<p class="wlnote">The key words and expressions of every unit. Tick ✓ the words you know. '
+    note = ('<div class="kick">Wordlist</div><h1>Units 1–12</h1><p class="wlnote">The key words and expressions of every unit. Tick ✓ the words you know. '
             'Practise them all with the vocabulary cards in the app: you hear each word, see an example and review it at the right time.</p>') if first else ''
-    st = ' style="height:240mm"' if first else ''
+    st = ' style="height:218mm"' if first else ''
     return back_page(num, 'W', 'wordlist', 'Wordlist', WL_CSS + note + f'<div class="wl"{st}>{"".join(out)}</div>')
 _WLP = _wl_pages()
 for i, items in enumerate(_WLP):

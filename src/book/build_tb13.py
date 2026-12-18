@@ -43,3 +43,13 @@ pg = list(old.pages)
 for u, (_, _, first) in UNITS.items():
     pg[first - 1:first - 1 + N] = PdfReader(os.path.join(OUT, f'TB-{u}-notes.pdf')).pages[:N]
 w = PdfWriter(); [w.add_page(p) for p in pg]; w.write(book + '.new'); os.replace(book + '.new', book); print('TB-units1-3', len(pg))
+
+# Review 1 (SB pp. 38–41 → T43–T46): notes rebuilt from teacher.js, like the units
+R1P = [sb for sb in sorted(TEACH['3']['pages'], key=int) if 38 <= int(sb) <= 41]
+rp = [tb.notes_page(3, sb, TEACH['3']['pages'][sb], os.path.join(PAGES, f'p{int(sb):03d}.jpg'), f'T{43 + i}', 'odd' if i % 2 == 0 else 'even')
+          .replace("Teacher's Book · Unit 3</div>", "Teacher's Book · Review 1</div>") for i, sb in enumerate(R1P)]
+new = '/tmp/tb13-r1.pdf'; pdf(tb.tdoc(rp), new)
+r = PdfReader(new); assert len(r.pages) == 4, ('a Review 1 notes page overflows', len(r.pages))
+w = PdfWriter(); [w.add_page(p) for p in r.pages]; w.write(os.path.join(OUT, 'TB-r1-notes.pdf'))
+old = PdfReader(book); pg = list(old.pages); pg[43:47] = r.pages
+w = PdfWriter(); [w.add_page(p) for p in pg]; w.write(book + '.new'); os.replace(book + '.new', book); print('Review 1 notes', len(r.pages))
