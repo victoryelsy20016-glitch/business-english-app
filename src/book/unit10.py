@@ -68,7 +68,7 @@ EX = '<span class="exl">EX</span>'
 EXL = EX
 def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
-    return lambda: LOCAL_CSS + fx(fn())
+    return lambda: LOCAL_CSS + nogap(fx(fn()))
 
 
 
@@ -117,6 +117,36 @@ def heads(h):
     return '<div class="abc" style="grid-template-columns:1fr;gap:1.6mm;margin-top:2.4mm">' + ''.join(
         f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{a if i == 0 else ""}</span><span>{t}</span></div>' for i, (t, a) in enumerate(h)) + '</div>'
 
+def arrow_rows(rows, mm=60):
+    """Sentence, then → and the answer on its own line (EX filled in, in bold)."""
+    out = ''
+    for i, (t, a) in enumerate(rows):
+        ans = f'<b>{a}</b>' if i == 0 else (a if a else bl(mm))
+        out += f'<div><span class="ol{" exl" if i == 0 else ""}" style="padding-top:.5mm">{"EX" if i == 0 else f"{i}."}</span><span>{t}<br>→&nbsp;{ans}</span></div>'
+    return f'<div class="abc" style="grid-template-columns:1fr;gap:1.2mm;margin-top:2mm">{out}</div>'
+
+def mcq(rows, one=()):
+    """a / b / c: EX answer in bold; rows in `one` keep their options on one line."""
+    out = ''
+    for i, (q, op, k) in enumerate(rows):
+        o = [f'{chr(97 + j)})&nbsp;' + (f'<b>{x}</b>' if (i == 0 and j == k) else x) for j, x in enumerate(op)]
+        o = '&ensp;'.join(f'<span style="white-space:nowrap">{x}</span>' for x in o) if i in one else '<br>'.join(o)
+        out += f'<div><span class="ol{" exl" if i == 0 else ""}" style="padding-top:.5mm">{"EX" if i == 0 else f"{i}."}</span><span>{q}<br><span style="display:block;margin:.2mm 0 .4mm 1mm;font-size:11.8px;line-height:1.35">{o}</span></span></div>'
+    return f'<div class="abc" style="grid-template-columns:1fr;gap:1.2mm;margin-top:2mm">{out}</div>'
+
+def lrow(i, ans, t, w='5mm'):
+    """Answer box first (EX filled in), then the text; the rest numbered from 1."""
+    return f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 {w};text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{ans if i == 0 else ""}</span><span>{t}</span></div>'
+
+def ch(n, a, b, k=None):
+    """Choice (a / b) in a dialogue line: EX underlined in bold, the rest numbered."""
+    if n == 0:
+        a, b = [f'<b><u>{x}</u></b>' if j == k else x for j, x in enumerate((a, b))]
+        lab = EX
+    else:
+        lab = f'<span class="exl" style="letter-spacing:0">{n}</span>'
+    return f'<span style="white-space:nowrap">{lab}&nbsp;({a}&nbsp;/&nbsp;{b})</span>'
+
 def p110():
     card = card_doc('Negotiation plan · GoMart', 'Verdeo × GoMart contract', [
         '<b>Our first offer</b> 1,500 won per bar', '<b>Our cost</b> about 1,250 won per bar', '<b>Our bottom line</b> ?', '<b>Our alternative</b> ?',
@@ -144,9 +174,9 @@ def p112():
             ('payment terms', 'when the customer has to pay'), ('exclusivity', 'the right to be the only company that sells something'), ('make a concession', 'give something up to help reach an agreement'),
             ('counter-offer', 'a new offer in reply'), ('bottom line', 'the lowest you can accept'), ('walk away', 'stop without a deal'),
             ('deadlock', 'a situation where neither side will change its position'), ('compromise · win-win', 'both accept less · good for both sides')]
-    right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u10a3', body=mrows([('terms', 'c'), ('volume', 'g'), ('bottom line', 'a'), ('concession', 'f'), ('counter-offer', 'b'), ('deadlock', 'h'), ('compromise', 'd'), ('walk away', 'e')],
-                ['the lowest you can accept', 'a new offer in reply', 'the conditions of an agreement', 'both sides accept less', 'stop without a deal', 'something you agree to give', 'the amount in an order', 'nobody will change position'])),
-             ex(4, "Complete Rafael's notes with words from the table on the left.", 'i', 5, hs='u10a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:12.6px;margin-top:2.4mm;width:96%;line-height:1.75">GoMart – day 1<br>Their first offer was too low, so we made a&nbsp;{gx("counter", 16)}-offer.<br>They want&nbsp;{gp(1, 22)} in convenience stores.<br>We can\'t go below our <span style="white-space:nowrap">bottom&nbsp;{gp(2, 14)}.</span><br>We made one&nbsp;{gp(3, 20)}: longer payment terms.<br>Talks reached a&nbsp;{gp(4, 18)} over price.<br>Tomorrow: find a&nbsp;{gp(5, 12)}-win deal!</div>'),
+    right = [ex(3, 'Match the verbs 1–7 with the words a–h to make expressions.', 'i', 4, hs='u10a3', body=mrows([('reach', 'd'), ('split', 'f'), ('meet', 'c'), ('break', 'h'), ('seal', 'a'), ('offer', 'g'), ('set', 'e'), ('lose', 'b')],
+                ['the deal', 'money', 'in&nbsp;the&nbsp;middle', 'an agreement', 'a deadline', 'the&nbsp;difference', 'a discount', 'the deadlock'])),
+             ex(4, "Complete Rafael's notes with words from the table on the left.", 'i', 5, hs='u10a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:12.6px;margin-top:2.4mm;width:96%;line-height:1.75">GoMart – day 1<br>Their first offer was too low, so we made a&nbsp;{gx("counter", 16)}-offer.<br>They want&nbsp;{gp(1, 22)} in convenience stores.<br>We can\'t go below our <span style="white-space:nowrap">bottom&nbsp;{gp(2, 14)}.</span><br>We made one&nbsp;{gp(3, 20)}: longer payment terms.<br>Talks reached a&nbsp;{gp(4, 18)} over price – nobody would&nbsp;move.<br>Tomorrow: find a&nbsp;{gp(5, 12)}-win deal!</div>'),
              ex(5, 'Describe a deal you made (a car, a flat, a phone contract). Use five words from the table.', 'p', 5)]
     return UN.vocab(112, 'negotiation', 'Give and take', rows,
         ("When yes doesn't mean yes", 'In some cultures, "yes" can mean "I hear you" or "I understand", not "I agree". People may avoid saying "no" directly to protect the relationship and use phrases like "That might be difficult." Always check agreement with open questions – and a written summary.'), right)
@@ -158,13 +188,22 @@ def p113():
         ["We <b>won't</b> sign <b>unless</b> the price is right.", "<b>If</b> I <b>were</b> you, I<b>'d</b> accept."]], 't mt') +
         abc(ops(['In the first sentence, the situation is (<b><u>real&nbsp;and&nbsp;possible</u></b> / imaginary).', 'In <i>If we sold at 1,200</i>, the situation is (real / imaginary).', 'In the second conditional, <i>if</i> is followed by the (Past Simple / Present Simple).',
                  'In the other part of the sentence, we use (will / would or could).', 'Negotiators often use the second conditional because it sounds (more direct / softer).', '<i>Unless</i> means (if not / if).']), 1, nums(6))),
-        ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u10a7', body=abc(ops(['If we (<b><u>signed</u></b> / will sign) a longer contract, we could lower the price.', 'If you order today, we (would / will) deliver on Monday.',
-            'What would you do if they (said / say) no?', "If I (am / were) you, I'd accept the offer.", "We won't agree (if / unless) the price is right.",
-            'If we had more time, we (would / will) test the product first.', 'We can deliver weekly as (long / soon) as you pay within 30 days.']), 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
+        ex(7, 'Join the two sentences with the word in brackets. Change the verbs if necessary.', 'i', 6, hs='u10a7', body=arrow_rows([
+            ("You sign today. We'll include free delivery. <b>(provided&nbsp;that)</b>", "We'll include free delivery provided that you sign today."),
+            ("You must lower the price. If not, we won't sign the contract. <b>(unless)</b>", ''),
+            ("Our factory isn't bigger. That's why we can't produce 50,000 bars a&nbsp;month. <b>(if)</b>", ''),
+            ('You pay within 45 days. Then we can offer a 3% discount. <b>(as&nbsp;long&nbsp;as)</b>', ''),
+            ("We don't have more time. So we won't test the product in every&nbsp;store. <b>(if)</b>", '')], 82) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', "<p><b>First conditional</b> – real, likely<br><b>if</b> + Present Simple, <b>will / can</b> + infinitive<br><i>If you <b>order</b> today, we<b>'ll deliver</b> on Monday.</i></p><hr><p><b>Second conditional</b> – imaginary, unlikely or softer<br><b>if</b> + Past Simple, <b>would / could</b> + infinitive<br><i>If you <b>ordered</b> more, we <b>could</b> lower the price.</i><br><i>If I <b>were</b> you, …</i> (advice)</p><hr><p><b>as long as / provided that</b> = only if<br><b>unless</b> = if not</p>"),
              box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">If we would sell cheaper, …</span><span class="ok">If we sold cheaper, …</span><span class="x">If I was you …</span><span class="ok">If I were you …</span><span class="x">Unless you don\'t pay, …</span><span class="ok">Unless you pay, …</span><span class="x">If you order, we would …</span><span class="ok">If you order, we\'ll …</span></div>'),
              ex(8, 'Bargain with a partner. Make proposals with first and second conditionals. Always ask for something back.', 'p', 5, body='<div class="wbox">a used car · a holiday flat for a month · a new laptop for the office</div>' + model('If you paid in cash, I could lower the price a little.'))]
     return UN.two(113, 'second conditional · first vs second', 'Language focus · Grammar', 'If we sold at 1,200, …', left, right)
+
+B9 = ('<div class="abc" style="grid-template-columns:1fr;gap:.6mm;margin-top:2mm">' + ''.join(lrow(i, a, t) for i, (t, a) in enumerate([
+        ('A strong BATNA means …', 'e'), ('A position is …', ''), ('An interest is …', ''), ('If you understand their interest, …', ''),
+        ('If you give something for nothing, …', ''), ('A good relationship with the other side …', '')])) + '</div>'
+      + abc(['you can often find a solution for both&nbsp;sides.', 'is often worth more than one extra&nbsp;percent.', 'the other side will simply ask for&nbsp;more.',
+             'what people say they&nbsp;want.', "you won't accept a bad offer out of&nbsp;fear.", 'the reason why they want&nbsp;something.']).replace('margin-top:2mm', 'margin-top:2.6mm', 1))
 
 def p114():
     paras = ["<b>Know your alternative.</b> Your BATNA – Best Alternative To a Negotiated Agreement – is what you will do if there is no deal. A strong BATNA gives you confidence: you won't accept a bad offer just because you're afraid of leaving with nothing.",
@@ -172,11 +211,15 @@ def p114():
              "<b>Never give without getting.</b> Every concession should have a price. Not \"OK, we'll lower the price\", but \"If you increased the volume, we could lower the price.\" Otherwise, the other side will simply ask for more.",
              "<b>Separate the people from the problem.</b> Negotiations can become emotional. Be hard on the problem but soft on the people. You will probably work with them for years – a good relationship is often worth more than one extra percent."]
     text = '<div class="text"><div class="tk">Text 10.1 · From a negotiation course</div><h3>Four rules of win-win negotiation</h3>' + ''.join(f'<p><span class="pl">{i + 1}</span>{p}</p>' for i, p in enumerate(paras)) + '</div>'
-    left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the rule (1–4) for each heading.', 'i', 4, hs='u10a9', body=heads([('Know your alternative', '1'), ('People and problems', ''), ('Interests, not positions', ''), ('Never give without getting', '')]))]
+    left = [text, '<div style="height:2.6mm"></div>' + ex(9, 'Read the text. Match the sentence beginnings 1–5 with the endings a–f.', 'i', 5, hs='u10a9', body=B9)]
     right = [photo('u10-reading', 'Two business people shaking hands after a deal, both smiling', 'Photorealistic photo, two business people of different cultures shaking hands across a table after signing a contract, both smiling sincerely, colleagues clapping softly in the background, bright meeting room, 3:2', 'round', 'height:46mm;margin-bottom:4mm'),
-             ex(10, 'Answer the questions.', 'i', 5, hs='u10a10', body=abc(['In rule 1, what is a BATNA? <b>What you will do if there is no deal.</b>', 'In rule 3, what should every concession have?', 'In rule 1, why is a strong BATNA useful?', 'In rule 4, how should you treat the people in a negotiation?', 'In rule 2, is <i>Our margins are very small</i> a position or an interest?'], 1, nums(5))),
-             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u10a11', body=abc(['the feeling of being sure about yourself (1) <b>confidence</b>', 'the profit made on each product (2)', 'full of new, clever ideas (2)', 'with strong feelings (4)'], 1, nums(4))),
-             box('tip', 'Over to you', '<p>Think of a negotiation in your life. What was your position? What was your real interest?</p>')]
+             ex(10, 'Choose the correct answer: a, b or c.', 'i', 5, hs='u10a10', body=mcq([
+                 ('In paragraph 1, your BATNA is …', ['your first offer', 'what you will do if there is no deal', 'the lowest price you can accept'], 1),
+                 ('In paragraph 2, which of these is not an example the writer gives?', ['a smaller pack', 'a longer contract', 'a lower price'], 2),
+                 ('In paragraph 3, which is the better way to make a concession?', ['"If you increased the volume, we could lower the price."', '"OK, we\'ll lower the price."', '"We\'ll lower the price, and you can order less."'], 0),
+                 ('In paragraph 4, why is a good relationship important?', ['It makes the negotiation faster.', 'They will give you a better price.', 'You will probably work with them for years.'], 2),
+                 ('In paragraph 2, <i>We need a lower&nbsp;price</i>&nbsp;is …', ['a position', 'an interest', 'a BATNA'], 0)], one=(4,))),
+             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u10a11', body=abc(['the feeling of being sure about yourself (1) <b>confidence</b>', 'the profit made on each product (2)', 'full of new, clever ideas (2)', 'with strong feelings (4)'], 1, nums(4)))]
     return UN.two(114, 'preparing a negotiation', 'Reading', 'Everybody wins', left, right)
 
 def p115():
@@ -187,12 +230,12 @@ def p115():
         ['Tentative language', 'We were hoping for something a little lower. · Perhaps we could meet in the middle?'],
         ['Dealing with deadlock', "Can I ask what's really important for you here? · Let's look at it another way."],
         ['Closing', "That's our final offer. · I think we have a deal. · So, to sum up what we agreed …"]], 't keycol', ['27%', '73%'])
-    left = [ex(12, 'Leo and Rafael negotiate with Ms Han. Complete the conversation with the words in the box. Then listen and check.', 'ip', 6, audio='10.2', hs='u10a12', body='<div class="wbox">need · if · long · <s>lose</s> · ordered · if</div>' + dlgs([
-        ('MS HAN', "We've looked at your proposal. 1,500 won is too high. We'd like 1,200."), ('LEO', f"I understand. But if we sold at 1,200, we'd&nbsp;{gx('lose', 12)} money on every bar."),
+    left = [ex(12, 'Leo and Rafael negotiate with Ms Han. Underline the correct expression in each line. Then listen and check.', 'ip', 6, audio='10.2', hs='u10a12', body=dlgs([
+        ('MS HAN', "We've looked at your proposal. 1,500 won is too high. We'd like 1,200."), ('LEO', f"I understand. But if we {ch(0, 'sold', 'would sell', 0)} at 1,200, we'd lose money on every&nbsp;bar."),
         ('MS HAN', 'Then what can you do?'),
-        ('RAFAEL', f'What&nbsp;{gp(1, 10)} we looked at the volume? If you&nbsp;{gp(2, 16)} 30,000 bars a month, we could go down to 1,400.'),
-        ('MS HAN', '30,000 is a lot for a new brand. What about 20,000 at 1,350?'), ('LEO', f'1,350 might be possible, as&nbsp;{gp(3, 12)} as you agree to a twelve-month contract.'),
-        ('MS HAN', f'Twelve months … only&nbsp;{gp(4, 10)} you give us exclusivity in convenience stores.'), ('RAFAEL', f"Exclusivity is a big step. We'd&nbsp;{gp(5, 12)} to discuss it with our CEO.")], '15mm', '11.8px')),
+        ('RAFAEL', f"{ch(1, 'What about', 'What if')} we looked at the volume? If you ordered 30,000 bars a month, we {ch(2, 'will', 'could')} go down to&nbsp;1,400."),
+        ('MS HAN', f"30,000 is a lot for a new brand. {ch(3, 'What about', 'What if')} 20,000 at&nbsp;1,350?"), ('LEO', f"1,350 might be possible, {ch(4, 'unless', 'as long as')} you agree to a twelve-month&nbsp;contract."),
+        ('MS HAN', f"Twelve months … only {ch(5, 'if', 'unless')} you give us exclusivity in convenience&nbsp;stores."), ('RAFAEL', f"Exclusivity is a big step. We'd need to {ch(6, 'discuss', 'discuss about')} it with our&nbsp;CEO.")], '15mm', '11.8px')),
         box('str', 'Strategy · Win-win negotiating', '<p>Prepare three things: your <b>bottom line</b>, your <b>alternative</b> and a list of things you can <b>trade</b>. In the meeting, ask questions to find the other side\'s real interests – then look for solutions where both sides win something.</p>')]
     right = [lex(ex(13, 'Tentative intonation. Listen. You hear each sentence twice (a and b). Tick the version that sounds polite and tentative.', 'i', 4, audio='10.3', body=abrows_ex(('We were hoping for something a little lower.', 'b'), ['That might be a bit difficult for us.', 'Would you consider a longer contract?', "I'm not sure we could agree to that.", 'Perhaps we could meet in the middle?'])), 'u10L13'),
              ex(14, 'Listen again and repeat. Then make these sentences softer: <i>That\'s too expensive. · We want a discount. · No.</i>', 'p', 3, audio='10.3'),
@@ -211,35 +254,40 @@ def p116():
         '<span class="hl4">Our lawyers will send you the contract by Friday&nbsp;6&nbsp;March.</span>',
         '<span class="hl6">Could you please confirm that this summary is correct?<br>Kind regards,<br>Leo Martins</span>'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Deal with Ms Rossi (Milan)<br>– €4.20 / unit<br>– 5,000 units/month, 18 months<br>– delivery every 2 weeks<br>– payment 45 days<br>– displays free if orders &gt; 5,000<br>– contract by Fri 13 March</div>'
-    note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Deal with Ms Rossi (Milan)<br>– €4.20 / unit<br>– 5,000 units/month, 18 months<br>– delivery every 2 weeks<br>– payment 45 days<br>– displays free if orders &gt; 5,000<br>– contract by Fri 13 March</div>'
-    left = [m, '<div style="height:3mm"></div>', ex(21, 'Match each colour in the email with a part <span style="white-space:nowrap">(a–e)</span>.', 'i', 3, hs='u10a16', body=B21),
-            ex(22, 'Find the condition in the email above. Then rewrite it with <i>provided that</i>.', 'p', 4, body=model("If you pay within 30 days, we'll deliver weekly. → We'll deliver weekly <u>provided that</u> you pay within 30 days."))]
-    right = [box('ul', 'Useful phrases', "<p><b>Opening</b> Thank you for a very productive meeting. · I am writing to confirm what we agreed.<br><b>Agreement</b> Price: … · Volume: … · Delivery: … · Payment: …<br><b>Conditions</b> If …, … will … · as long as … · provided that …<br><b>Next steps</b> Our team will send … by …<br><b>Confirmation</b> Could you please confirm that this summary is correct?</p>"),
+    left = [m, '<div style="height:1.6mm"></div>', ex(21, 'Match each colour in the email with a part <span style="white-space:nowrap">(a–e)</span>.', 'i', 3, hs='u10a16', body=B21),
+            ex(22, 'Find the phrases in the email above that mean the same as these informal sentences. Write them.', 'i', 5, hs='u10a17', body=arrow_rows([
+                ('Thanks for a great meeting today.', 'Thank you for a very productive meeting today.'), ('Is that all OK with you?', ''),
+                ("We'll get the paperwork to you by Friday.", ''), ('Just a quick note about what we said.', ''),
+                ("If the bars don't sell, we'll take them&nbsp;back.", '')], 80))]
+    right = [box('ul', 'Useful phrases', "<p><b>Opening</b> Many thanks for your time today. · Here is a summary of our agreement.<br><b>Agreement</b> Price: … · Volume: … · Delivery: … · Payment: …<br><b>Conditions</b> If …, … will … · as long as … · provided that …<br><b>Next steps</b> You will receive … by …<br><b>Confirmation</b> Please let me know if anything is missing or incorrect.</p>"),
              box('str', 'Strategy · Write it down the same day', '<p>People\'s memories of a negotiation change fast. A clear summary on the same day avoids misunderstandings – especially when people come from different cultures or speak different first languages.</p>'),
              ex(23, 'Read the notes. Write a deal summary email (120–150 words). Use the five parts of the email on the left.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(117, 'closing a deal', 'Writing', 'A deal summary', left, right, intro='After a negotiation, a short written summary makes the deal clear for everybody – and gives the other side a chance to correct mistakes.')
 
+def _lowph(h): return h.replace('height:66mm;margin-bottom:4.4mm', 'height:50mm;margin-bottom:4mm', 1)
+
 def p117():
     cb = lambda n, t, on=False: f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm"><span class="cbx">{"✓" if on else ""}</span><span>{t}</span></span></div>'
     left = [ex(16, 'Look at the photo. Who looks happy and who looks worried? What do you think will happen?', 'p', 3),
-            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='10.4', hs='u10a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ['Verdeo offers exclusivity for twelve&nbsp;months.', 'Ms Han agrees to 4,000 stores by&nbsp;the&nbsp;till.', 'Rafael says 1,350 is the final offer.', 'Ms Han is worried about the risk.', 'Verdeo will take back unsold stock.', "They don't reach a deal."])) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='10.4', hs='u10a21', body=lrows_ex(('The space by the till is cheap.', False), ['They agree on 1,000 stores.', 'The final price is 1,300 won.', 'Rafael was ready to walk away.', 'Leo asked a question before making a new offer.']))]
+            ex(17, 'Listen to the episode. The summary below has five mistakes. Find them and correct them.', 'i', 5, audio='10.4', hs='u10a20', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Summary</b> · Episode 10</div><div class="db" style="line-height:1.6">Leo and Rafael have talked to their lawyers. They offer GoMart exclusivity in convenience stores for {EX}&nbsp;<s>six</s>&nbsp;<b>twelve</b> months – if the bars go by the till in every store. After some hard bargaining, Ms Han explains that the price is her real worry. So Leo offers to collect any bars that don\'t sell in the first year, for a small fee. Ms Han accepts, and Leo promises to send her a summary next&nbsp;week.</div></div>'),
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='10.4', hs='u10a21', body=lrows_ex(('The space by the till is cheap.', False), ['In the end, the price is 1,300&nbsp;won.', 'They agree on 1,000&nbsp;stores.', 'Rafael was ready to walk&nbsp;away.', 'Ms Han first offers 2,000&nbsp;stores.']))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 165.', 'i', 4, hs='u10a22', body=abc(['If the bars were by the till, sales <b>would</b> be much higher.', f'1,350 is our&nbsp;{bl(16)} offer.', f"Can I ask what's really&nbsp;{bl(20)} for you here?",
                 f'So what&nbsp;{bl(12)} we shared the risk?', f"If the bars don't sell, we'll take&nbsp;{bl(14)} the unsold stock.", f"Without that question, we'd&nbsp;{bl(12)} on the plane home now."], 1, nums(6))),
              ex(20, 'Discuss. How did Leo break the deadlock? Was it a win-win deal? And why?', 'g', 5)]
-    return UN.connected(116, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Rafael has flown in from São Paulo to join Leo in Seoul. There's one big question left: exclusivity.",
+    return _lowph(UN.connected(116, 10, 'Final offer', "After Leo's pitch, GoMart wants Verdeo's bars in its convenience stores. Today is the second day of negotiations. Rafael has flown in from São Paulo to join Leo in Seoul. There's one big question left: exclusivity.",
         ('u10-connected', 'Tense negotiation: Ms Han, Leo and Rafael at a table', 'Photorealistic photo, tense moment in a negotiation in a Seoul office, a calm Korean businesswoman in her fifties (Ms Han) with folded hands, a Brazilian man in his early thirties (Leo) leaning forward asking a question, a Brazilian man in his forties with glasses (Rafael) looking worried, contract papers on the table, 16:9'),
-        left, right, '<p>Episode 11: <i>The launch pitch</i> – Leo presents the Korea results to the board – and asks for something big.</p>')
+        left, right, '<p>Episode 11: <i>The launch pitch</i> – Leo presents the Korea results to the board – and asks for something big.</p>'))
 
-T24 = table(['', 'My notes'], [[EXL + '&nbsp; Bottom line', '€15 per kg – I won\'t go lower.'], ['Interests', ''], ['Alternative', ''], ['Things to trade', '']], 't mt wr keycol', ['35%', '65%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
+T24 = table(['', 'Round 1', 'Round 2'], [[EXL + '&nbsp; Bottom line', '€15 per kg', '€35 per user'], ['Interests', '', ''], ['Alternative', '', ''], ['Things to trade', '', '']], 't mt wr keycol', ['30%', '35%', '35%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
 
 def p118():
-    left = [ex(24, 'Prepare. Read your role card. Write your bottom line, your interests, your alternative and three things you can trade.', 'i', 8, body=T24)]
-    right = [ex(25, 'Negotiate for ten minutes. Use conditionals and tentative language. Try to reach a win-win deal.', 'p', 10),
-             ex(26, 'Compare. Write your deal on the board. Which pair got the best deal for both sides?', 'c', 7, body=stars(['Clear proposals with conditions', 'Asked about interests', 'Never gave without getting', 'Polite, tentative language', 'Clear summary at the end']))]
+    left = [ex(24, 'Prepare. Read your two role cards. For each round, write your bottom line, your interests, your alternative and three things you can trade.', 'i', 8, body=T24),
+            ex(25, 'Negotiate. In round 1, A is the supplier and B is the buyer. In round 2, change roles. Use conditionals and tentative language.', 'p', 12)]
+    right = [ex(26, 'Write the deal from round 2 in three or four lines: price, volume, conditions and next step.', 'p', 4, body=model('Price: €33 per user, provided that you sign a two-year contract.') + '<div class="lines"><div></div><div></div><div></div></div>'),
+             ex(27, "Put your deals on the board. Read the other pairs' deals and vote for the best win-win deal. And why?", 'c', 6)]
     return UN.task(118, 'Negotiate a supply deal', ('u10-task', 'Two people negotiating with papers and a calculator', 'Photorealistic wide banner photo, two professionals negotiating at a small round table, one using a calculator, the other pointing at a price list, coffee cups, both concentrating, bright office, 5:1 panoramic'),
-        '<b>Scenario</b> A supplier and a buyer meet to agree a new contract. Both want the deal – but not at any price. <b>Your mission:</b> prepare, make proposals, bargain, deal with deadlock and close a win-win deal in ten minutes.',
-        [('Prepare', '8 min'), ('Negotiate', '10 min'), ('Summarise', '2 min'), ('Compare', '7 min')], left, right)
+        '<b>Scenario</b> A supplier and a buyer meet to agree a new contract. Both want the deal – but not at any price. <b>Your mission:</b> negotiate twice – once as the supplier and once as the buyer – make proposals, bargain, deal with deadlock and close two win-win deals.',
+        [('Prepare', '8 min'), ('Negotiate', '2 × 6 min'), ('Summarise', '4 min'), ('Vote', '6 min')], left, right)
 
 def p119():
     return UN.nutshell(119, [
