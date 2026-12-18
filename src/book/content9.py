@@ -17,26 +17,24 @@ TRACKS = [
   "CUSTOMER 5: Do you sell it in convenience stores? I'd buy one every day on my way to work."},
  {'id': '9.2', 'title': 'Reporting results', 'src': '', 'script':
   "MARINA: So, Leo, how did the influencer test go?\n"
-  "LEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times, and the engagement rate was 9.4%.\n"
+  "LEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times.\n"
   "MARINA: And sales?\n"
-  "LEO: Sales in the twenty test stores went up by 65% in the first month. Ji-woo spoke to fifty customers, and almost two thirds said they had seen the bars on Minji's channel.\n"
+  "LEO: Sales went up by 65%. Almost two thirds of customers said they had seen the bars on Minji's channel.\n"
   "MARINA: Any negative comments?\n"
-  "LEO: A few people said the box was hard to open, and some told us it was a bit expensive. One customer said she couldn't find the bars in convenience stores.\n"
-  "MARINA: Convenience stores. Interesting. And the return on investment?\n"
-  "LEO: Nearly five to one. We spent 12,500 dollars and sold about 60,000 dollars' worth of bars."},
+  "LEO: Some told us it was a bit expensive, and one customer said she couldn't find the bars in convenience stores."},
  {'id': '9.3', 'title': 'Numbers and percentages', 'src': '', 'script':
   "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 5:1 – five to one"},
  {'id': '9.4', 'title': 'Connected · Ep. 9: Going viral', 'src': '', 'script':
   "JI-WOO: Leo! Leo, look at this!\n"
   "LEO: What is it?\n"
-  "JI-WOO: Minji's last video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\n"
+  "JI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\n"
   "LEO: In two days? That's amazing.\n"
   "JI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\n"
   "LEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\n"
-  "MS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director for new products.\n"
+  "MS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director of new products.\n"
   "LEO: Ms Han, good morning.\n"
   "MS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\n"
-  "LEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, with Korean customers.\n"
+  "LEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, together with Korean customers.\n"
   "MS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\n"
   "LEO: We'd be delighted. Thank you.\n[Leo ends the call]\n"
   "JI-WOO: GoMart? Four thousand stores?\n"
@@ -54,8 +52,8 @@ EX = {
    ('5. word of mouth → ___', ['h']), ('6. lead → ___', ['d']), ('7. return on investment → ___', ['a'])],
    note='a what you earn compared with what you spend · b the people you want to sell to · c how many people see an ad or a post · d a person or company that might buy · e how many people know a brand · f the percentage of people who buy · g likes, comments and shares · h people telling friends about a product'),
    'target market → <b>b</b> (the people you want to sell to)'),
- 'u9a4': E(gap("4 · Ji-woo's post", [('Our ___ market: young office workers in Seoul.', ['target']), ('We\'re giving out 5,000 free ___ in the subway.', ['samples']),
-   ('We want to build brand ___ fast.', ['awareness']), ('Please share this post – ___ of mouth is everything!', ['word']), ('Last month\'s posts had great ___: 9% likes and comments.', ['engagement'])]),
+ 'u9a4': E(gap("4 · Ji-woo's post", [('Our ___ market: young office workers in Seoul.', ['target']), ('We\'re giving out 5,000 free ___ at subway stations.', ['samples']),
+   ('We want to build brand ___ fast.', ['awareness']), ('Please share this post – ___ of mouth is everything!', ['word']), ('Last month\'s posts had great ___: 9% likes, comments and shares.', ['engagement'])]),
    'Our summer ___ starts today! → <b>campaign</b>'),
  'u9a6': E(quiz('6 · The passive and reported speech', [
    ('We use the passive when the ___ is more important.', ['person', 'action'], 1),
@@ -91,10 +89,10 @@ EX = {
  'u9a16': E(gap('21 · A campaign report', [('teal → ___', ['c']), ('amber → ___', ['a']), ('purple → ___', ['e']), ('grey → ___', ['b'])],
    note='a results · b recommendations · c what we did · d aim · e customer feedback'), 'blue → <b>d</b> (aim)'),
  'u9a20': E(quiz('17 · Going viral', [
-   ('Ms Han saw the video herself on TV.', YN, 1), ('GoMart has 4,000 stores.', YN, 0), ('Leo will meet Ms Han on Wednesday.', YN, 0),
-   ('It was watched three million times in a week.', YN, 1), ('The bars sold out in eleven stores.', YN, 0)], audio='9.4'), "Minji's video was posted on Friday. → <b>Yes</b>"),
- 'u9a21': E(quiz('18 · True or false?', [('Customers say the bars taste like home.', TF, 0), ('Ms Han asked for a long presentation.', TF, 1), ('Leo knows Ms Han already.', TF, 1),
-   ('Ms Han is the director for new products.', TF, 0)], audio='9.4'), 'In the video, Minji is eating a bar on the subway. → <b>True</b>'),
+   ('Ms Han found the video herself.', YN, 1), ('GoMart has 4,000 stores.', YN, 0), ('Leo will meet Ms Han on Wednesday.', YN, 0),
+   ('The video got three million views in a week.', YN, 1), ('The bars sold out in eleven stores.', YN, 0)], audio='9.4'), "Minji's video was posted on Friday. → <b>Yes</b>"),
+ 'u9a21': E(quiz('18 · True or false?', [('Customers say the bars taste like home.', TF, 0), ('Ms Han asked for a long presentation.', TF, 1), ('Leo already knows Ms Han.', TF, 1),
+   ('Ms Han is the director of new products.', TF, 0)], audio='9.4'), 'In the video, Minji is eating a bar on the subway. → <b>True</b>'),
  'u9a22': E(gap('19 · What they say', [('Hundreds of people said they ___ to buy the bars.', ['wanted']), ('She said the bars ___ sold out in eleven stores.', ['had']), ('My team ___ me it was your product.', ['told']),
    ('The flavours were ___ here in Seoul.', ['created', 'developed', 'made', 'designed']), ('She said she wanted to ___ our story.', ['hear'])]), 'It ___ posted on Friday night. → <b>was</b>'),
  'u9can': cando('In a nutshell · Unit 9', ['describe a marketing campaign and its aims.', 'talk about results with numbers and percentages.', 'use the past passive to describe what was done.',

@@ -8005,7 +8005,7 @@ const BOOK = {
    "icon": "mega",
    "pages": [
     {
-     "img": "pages/p096.jpg?v=f772cea6",
+     "img": "pages/p096.jpg?v=17b6a8e3",
      "label": "p. 96 · Opener",
      "hotspots": [
       {
@@ -8014,11 +8014,11 @@ const BOOK = {
        "ex": "u9a1b"
       }
      ],
-     "hd": "cca091ad",
-     "vec": "1dd1ec5d"
+     "hd": "26d37ebf",
+     "vec": "45f93989"
     },
     {
-     "img": "pages/p097.jpg?v=0ac88887",
+     "img": "pages/p097.jpg?v=33f3de48",
      "label": "p. 97 · Opener",
      "hotspots": [
       {
@@ -8028,11 +8028,11 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "3d582a61",
-     "vec": "08b5319e"
+     "hd": "eac2ccfe",
+     "vec": "358cea27"
     },
     {
-     "img": "pages/p098.jpg?v=36ae614c",
+     "img": "pages/p098.jpg?v=e2dcdb42",
      "label": "p. 98 · Vocabulary",
      "hotspots": [
       {
@@ -8046,11 +8046,11 @@ const BOOK = {
        "ex": "u9a4"
       }
      ],
-     "hd": "2eece1b0",
-     "vec": "4c2310c4"
+     "hd": "800bdbb1",
+     "vec": "86148015"
     },
     {
-     "img": "pages/p099.jpg?v=30d30f53",
+     "img": "pages/p099.jpg?v=2402ff23",
      "label": "p. 99 · Grammar",
      "hotspots": [
       {
@@ -8064,11 +8064,11 @@ const BOOK = {
        "ex": "u9a7"
       }
      ],
-     "hd": "b9e177ae",
-     "vec": "9eda9980"
+     "hd": "e1b6c6dc",
+     "vec": "2333f8ae"
     },
     {
-     "img": "pages/p100.jpg?v=776f7e4d",
+     "img": "pages/p100.jpg?v=0d577084",
      "label": "p. 100 · Reading",
      "hotspots": [
       {
@@ -8087,11 +8087,11 @@ const BOOK = {
        "ex": "u9a11"
       }
      ],
-     "hd": "6850f4a7",
-     "vec": "025baabe"
+     "hd": "8629a045",
+     "vec": "8edb1dbf"
     },
     {
-     "img": "pages/p101.jpg?v=f6fdf618",
+     "img": "pages/p101.jpg?v=44c59ce1",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -8116,11 +8116,11 @@ const BOOK = {
        "audio": "9.3"
       }
      ],
-     "hd": "cfe08abc",
-     "vec": "1702834c"
+     "hd": "ed57fc66",
+     "vec": "003650a3"
     },
     {
-     "img": "pages/p102.jpg?v=43a638f2",
+     "img": "pages/p102.jpg?v=d570e980",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8149,11 +8149,11 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "3b7703cc",
-     "vec": "6180aa5f"
+     "hd": "d7c2d702",
+     "vec": "940c21cd"
     },
     {
-     "img": "pages/p103.jpg?v=c1d392d7",
+     "img": "pages/p103.jpg?v=3c3282ed",
      "label": "p. 103 · Writing",
      "hotspots": [
       {
@@ -8162,17 +8162,17 @@ const BOOK = {
        "ex": "u9a16"
       }
      ],
-     "hd": "2348daa0",
-     "vec": "9aa43a35"
+     "hd": "0459f04d",
+     "vec": "9426dfdb"
     },
     {
-     "img": "pages/p104.jpg?v=4ee2c0fa",
+     "img": "pages/p104.jpg?v=c358814b",
      "label": "p. 104 · Real-world task",
-     "hd": "fde86e6a",
-     "vec": "d2c15328"
+     "hd": "fb856d16",
+     "vec": "facb9fa5"
     },
     {
-     "img": "pages/p105.jpg?v=a1ce3eef",
+     "img": "pages/p105.jpg?v=7342222a",
      "label": "p. 105 · In a nutshell",
      "hotspots": [
       {
@@ -8181,14 +8181,14 @@ const BOOK = {
        "ex": "u9can"
       }
      ],
-     "hd": "dbba66d9",
-     "vec": "309c552d"
+     "hd": "fb0e112f",
+     "vec": "2849d9d8"
     },
     {
-     "img": "pages/p106.jpg?v=c45bea14",
+     "img": "pages/p106.jpg?v=702516ba",
      "label": "p. 106 · Review 3 · Game",
-     "hd": "40eadb79",
-     "vec": "9470c8a1"
+     "hd": "5e5aa2da",
+     "vec": "f44ef388"
     },
     {
      "img": "pages/p107.jpg?v=9c40c872",
@@ -8242,7 +8242,7 @@ const BOOK = {
      "id": "9.2",
      "title": "Reporting results",
      "src": "",
-     "script": "MARINA: So, Leo, how did the influencer test go?\nLEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times, and the engagement rate was 9.4%.\nMARINA: And sales?\nLEO: Sales in the twenty test stores went up by 65% in the first month. Ji-woo spoke to fifty customers, and almost two thirds said they had seen the bars on Minji's channel.\nMARINA: Any negative comments?\nLEO: A few people said the box was hard to open, and some told us it was a bit expensive. One customer said she couldn't find the bars in convenience stores.\nMARINA: Convenience stores. Interesting. And the return on investment?\nLEO: Nearly five to one. We spent 12,500 dollars and sold about 60,000 dollars' worth of bars."
+     "script": "MARINA: So, Leo, how did the influencer test go?\nLEO: Better than we expected. Three videos were posted in four weeks. They were watched 1.8 million times.\nMARINA: And sales?\nLEO: Sales went up by 65%. Almost two thirds of customers said they had seen the bars on Minji's channel.\nMARINA: Any negative comments?\nLEO: Some told us it was a bit expensive, and one customer said she couldn't find the bars in convenience stores."
     },
     {
      "id": "9.3",
@@ -8254,7 +8254,7 @@ const BOOK = {
      "id": "9.4",
      "title": "Connected · Ep. 9: Going viral",
      "src": "",
-     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's last video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director for new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
+     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director of new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, together with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
     },
     {
      "id": "R3",
@@ -8395,7 +8395,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "We're giving out 5,000 free ___ in the subway.",
+       "q": "We're giving out 5,000 free ___ at subway stations.",
        "answer": [
         "samples"
        ]
@@ -8413,7 +8413,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Last month's posts had great ___: 9% likes and comments.",
+       "q": "Last month's posts had great ___: 9% likes, comments and shares.",
        "answer": [
         "engagement"
        ]
@@ -8746,7 +8746,7 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Ms Han saw the video herself on TV.",
+       "q": "Ms Han found the video herself.",
        "options": [
         "Yes",
         "No"
@@ -8770,7 +8770,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "It was watched three million times in a week.",
+       "q": "The video got three million views in a week.",
        "options": [
         "Yes",
         "No"
@@ -8810,7 +8810,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Leo knows Ms Han already.",
+       "q": "Leo already knows Ms Han.",
        "options": [
         "True",
         "False"
@@ -8818,7 +8818,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Ms Han is the director for new products.",
+       "q": "Ms Han is the director of new products.",
        "options": [
         "True",
         "False"
@@ -12134,10 +12134,10 @@ const BOOK = {
      "vec": "4c1d696b"
     },
     {
-     "img": "pages/p164.jpg?v=9cd78bb7",
+     "img": "pages/p164.jpg?v=c876efb0",
      "label": "p. 164 · Audioscripts",
-     "hd": "c450678f",
-     "vec": "14a71664"
+     "hd": "d66c660c",
+     "vec": "17a1a2da"
     },
     {
      "img": "pages/p165.jpg?v=dad14bad",
