@@ -3,6 +3,10 @@ from content4 import gap, quiz, cando, TF, A, X, it, bx
 
 YN = ['Yes', 'No']
 
+def E(d, eg):
+    d['eg'] = eg
+    return d
+
 TRACKS = [
  {'id': '9.1', 'title': 'What customers said', 'src': '', 'script':
   "JI-WOO: We asked fifty customers in the test stores about the bars. Here are some of the comments.\n"
@@ -21,7 +25,7 @@ TRACKS = [
   "MARINA: Convenience stores. Interesting. And the return on investment?\n"
   "LEO: Nearly five to one. We spent 12,500 dollars and sold about 60,000 dollars' worth of bars."},
  {'id': '9.3', 'title': 'Numbers and percentages', 'src': '', 'script':
-  "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 0.5% – nought point five percent (zero point five percent)\n7 5:1 – five to one\n8 2027 – twenty twenty-seven"},
+  "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 5:1 – five to one"},
  {'id': '9.4', 'title': 'Connected · Ep. 9: Going viral', 'src': '', 'script':
   "JI-WOO: Leo! Leo, look at this!\n"
   "LEO: What is it?\n"
@@ -42,67 +46,57 @@ TRACKS = [
 ]
 
 EX = {
- 'u9a1b': gap('1b · The campaign dashboard', [('1. The campaign ran for ___ weeks.', ['4', 'four']), ('2. The videos were watched ___ million times.', ['1.8', '1,8']),
-   ('3. Sales went up by ___%.', ['65']), ('4. The budget was $___.', ['12,500', '12500', '12.500'])], note='Use the dashboard on page 96.'),
- 'u9L2a': quiz('2a · What customers said', [
-   ('Why did customer 1 buy a bar?', ['She saw it on Minji\'s channel.', 'It was on special offer.', 'A friend recommended it.'], 0),
-   ("What is customer 2's problem?", ['The price.', 'The box is hard to open.', 'The taste.'], 1),
-   ('When will customer 3 buy it again?', ['next week', 'if there is a discount', 'never'], 1),
-   ('What surprised customer 4?', ['It is Brazilian.', 'It is vegan.', 'It is new.'], 0),
-   ('What does customer 5 want?', ['a bigger bar', 'the bars in convenience stores', 'more flavours'], 1)],
-   note='Listen to five customers and choose the correct answer.', audio='9.1'),
- 'u9a3': gap('3 · Marketing and sales', [('1. target market → ___', ['d']), ('2. brand awareness → ___', ['a']), ('3. reach → ___', ['g']), ('4. engagement → ___', ['b']),
-   ('5. conversion rate → ___', ['h']), ('6. word of mouth → ___', ['c']), ('7. lead → ___', ['f']), ('8. return on investment → ___', ['e'])],
-   note='a how many people know a brand · b likes, comments and shares · c people telling friends about a product · d the people you want to sell to · e what you earn compared with what you spend · f a possible customer · g how many people see a post · h the percentage of people who buy'),
- 'u9a4': gap("4 · Ji-woo's post", [('Our summer ___ starts today!', ['campaign']), ('Our ___ market: young office workers in Seoul.', ['target']),
-   ('We\'re giving out 5,000 free ___ in the subway.', ['samples']), ('We want to build brand ___ fast.', ['awareness']),
-   ('Please share this post – ___ of mouth is everything!', ['word']), ('Last month\'s posts had great ___: 9% likes and comments.', ['engagement'])]),
- 'u9a6': quiz('6 · The passive and reported speech', [
-   ('"Three videos were posted." Do we know who posted them?', ['Yes, it\'s important.', 'No, or it isn\'t important.'], 1),
-   ('How do we make the past passive?', ['was / were + past participle', 'had + past participle', 'did + infinitive'], 0),
-   ('"It\'s tasty." → She said it ___ tasty.', ['is', 'was'], 1),
-   ('Which is correct?', ['He told that the box was hard to open.', 'He said that the box was hard to open.'], 1)],
-   note='Look at the sentences on page 99.'),
- 'u9a7': quiz('7 · Choose the correct form', [
-   ('The campaign ___ by our Seoul team in March.', ['was launched', 'launched'], 0),
-   ('The bars ___ in Brazil.', ['were made', 'made'], 0),
+ 'u9a1b': E(gap('1b · The campaign dashboard', [('1. The videos were watched ___ million times.', ['1.8', '1,8']), ('2. Sales went up by ___%.', ['65']), ('3. The budget was $___.', ['12,500', '12500', '12.500'])], note='Use the dashboard on page 96.'), 'How long did the campaign run? → <b>Four weeks.</b>'),
+ 'u9L2a': E(gap('2a · What customers said', [("1. Customer 2's favourite flavour is ___.", ['yuzu']), ('2. Customer 2 says the box is hard to ___.', ['open']), ('3. Customer 3 says the bars are a bit ___.', ['expensive']),
+   ("4. Customer 4 didn't know the bars were ___.", ['brazilian', 'from brazil', 'made in brazil']), ('5. Customer 5 wants to buy the bars in ___ stores.', ['convenience'])],
+   note='Listen to five customers and complete the notes.', audio='9.1'), 'Customer 1 saw the bars on <b>Minji\'s</b> channel.'),
+ 'u9a3': E(gap('3 · Marketing and sales', [('1. brand awareness → ___', ['e']), ('2. reach → ___', ['c']), ('3. engagement → ___', ['g']), ('4. conversion rate → ___', ['f']),
+   ('5. word of mouth → ___', ['h']), ('6. lead → ___', ['d']), ('7. return on investment → ___', ['a'])],
+   note='a what you earn compared with what you spend · b the people you want to sell to · c how many people see an ad or a post · d a person or company that might buy · e how many people know a brand · f the percentage of people who buy · g likes, comments and shares · h people telling friends about a product'),
+   'target market → <b>b</b> (the people you want to sell to)'),
+ 'u9a4': E(gap("4 · Ji-woo's post", [('Our ___ market: young office workers in Seoul.', ['target']), ('We\'re giving out 5,000 free ___ in the subway.', ['samples']),
+   ('We want to build brand ___ fast.', ['awareness']), ('Please share this post – ___ of mouth is everything!', ['word']), ('Last month\'s posts had great ___: 9% likes and comments.', ['engagement'])]),
+   'Our summer ___ starts today! → <b>campaign</b>'),
+ 'u9a6': E(quiz('6 · The passive and reported speech', [
+   ('We use the passive when the ___ is more important.', ['person', 'action'], 1),
+   ('In reported speech, "will" usually becomes ___.', ['would', 'was'], 0),
+   ('"I saw the video." → He said he ___ the video.', ['saw', 'had seen'], 1),
+   ('After "tell", we need ___.', ['no person', 'a person'], 1),
+   ('We use ___ without a person after it.', ['said', 'told'], 0)],
+   note='Look at the table on page 99.'), 'We make the past passive with ___ + past participle. → <b>was or were</b>'),
+ 'u9a7': E(quiz('7 · Choose the correct form', [
+   ('The bars ___ in Brazil.', ['made', 'were made'], 1),
    ('She ___ me that she loved the yuzu bar.', ['told', 'said'], 0),
-   ('He said he ___ the video the day before.', ['had seen', 'has seen'], 0),
-   ('They told us they ___ order more.', ['would', 'will'], 0),
+   ('He said he ___ the video the day before.', ['has seen', 'had seen'], 1),
+   ('They told us they ___ order more.', ['will', 'would'], 1),
    ('One customer ___ the box was hard to open.', ['said', 'told'], 0),
-   ('The results ___ to the board last week.', ['were presented', 'are presented'], 0)]),
- 'u9a9': gap('9 · The small campaign that went big', [('The idea → paragraph ___', ['a']), ('The results → paragraph ___', ['b']), ('The secret → paragraph ___', ['c']), ('The lesson → paragraph ___', ['d'])],
-   note='Write the letter of the paragraph (A–D).'),
- 'u9a10': quiz('10 · The small campaign that went big', [
-   ('Why didn\'t the company buy ads?', ['It had a tiny budget.', 'Ads are illegal in Kenya.', 'It didn\'t want publicity.'], 0),
-   ('What was in each box?', ['a discount code', 'a handwritten card from the farmer', 'a free cup'], 1),
-   ('How many office managers ordered tea in the first month?', ['200', '40', '12'], 1),
-   ('What did the journalist ask?', ['if she could visit the farm', 'for a free sample', 'for an interview in Berlin'], 0),
-   ('What did customers say they loved?', ['the price', 'the story', 'the packaging'], 1)]),
- 'u9a11': gap('11 · Words from the text', [('very small → ___', ['tiny']), ('written by hand → ___', ['handwritten']),
-   ('was better than → ___ (every expectation)', ['exceeded']), ('a person who writes for newspapers → ___', ['journalist'])]),
- 'u9a12': gap('12 · Reporting results', [('Three videos ___ posted in four weeks.', ['were']), ('They were ___ 1.8 million times.', ['watched']),
-   ('Sales went ___ by 65%.', ['up']), ('Almost two thirds ___ they had seen the bars on Minji\'s channel.', ['said']),
+   ('The results ___ to the board last week.', ['were presented', 'are presented'], 0)]), 'The campaign ___ by our Seoul team in March. → <b>was launched</b>'),
+ 'u9a9': E(gap('9 · The small campaign that went big', [('The lesson → paragraph ___', ['d']), ('The idea → paragraph ___', ['a']), ('The secret → paragraph ___', ['c'])],
+   note='Write the letter of the paragraph (A–D).'), 'The results → paragraph <b>B</b>'),
+ 'u9a10': E(quiz('10 · The small campaign that went big', [
+   ('In paragraph B, what did the journalist ask?', ['for a free sample', 'if she could visit the farm', 'for an interview in Berlin'], 1),
+   ('In paragraph C, what did customers say they loved?', ['the story', 'the price', 'the packaging'], 0),
+   ('In paragraph A, what was in each box?', ['a discount code', 'a free cup', 'a handwritten card from the farmer'], 2),
+   ('In paragraph B, how many office managers ordered tea in the first month?', ['200', '40', '12'], 1)]),
+   'In paragraph A, why didn\'t the company buy ads? → <b>It had a tiny marketing budget.</b>'),
+ 'u9a11': E(gap('11 · Words from the text', [('a person who writes for newspapers (B) → ___', ['journalist']), ('written by hand (A) → ___', ['handwritten']), ('was better than (B) → ___', ['exceeded'])]),
+   'very small (A) → <b>tiny</b>'),
+ 'u9a12': E(gap('12 · Reporting results', [('They were ___ 1.8 million times.', ['watched']), ('Sales went ___ by 65%.', ['up']), ('Almost two thirds of customers ___ they had seen the bars on Minji\'s channel.', ['said']),
    ('Some ___ us it was a bit expensive.', ['told']), ('One customer said she ___ find the bars in convenience stores.', ["couldn't", 'couldn’t', 'couldnt', 'could not'])],
-   note="were · watched · up · said · told · couldn't", audio='9.2'),
- 'u9L13': quiz('13 · Numbers and percentages', [
-   ('1.8 million', ['one point eight million', 'one comma eight million'], 0), ('9.4%', ['nine point four percent', 'nine point four percents'], 0),
-   ('12,500', ['twelve thousand five hundred', 'twelve thousands five hundreds'], 0), ('2/3', ['two thirds', 'two three'], 0)],
-   note='Listen. How do we say these numbers?', audio='9.3'),
- 'u9a16': quiz('21 · A campaign report', [
-   ('Blue: “The aim of the campaign was to …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 0),
-   ('Teal: “Three videos were posted by …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 1),
-   ('Amber: “Sales in the test stores rose by 65% …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 2),
-   ('Purple: “Customers told us that the box was …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 3),
-   ('Grey: “We recommend redesigning the box and …”', ['aim', 'what we did', 'results', 'customer feedback', 'recommendations'], 4)]),
- 'u9a20': quiz('17 · Going viral', [
-   ("Minji's video was posted on Friday.", YN, 0), ('It was watched three million times in a week.', YN, 1), ('The bars sold out in eleven stores.', YN, 0),
-   ('Ms Han saw the video herself on TV.', YN, 1), ('GoMart has 4,000 stores.', YN, 0), ('Leo will meet Ms Han on Wednesday.', YN, 0)], audio='9.4'),
- 'u9a21': quiz('18 · True or false?', [("In the video, Minji is eating a bar on the subway.", TF, 0), ('Minji is laughing in the video.', TF, 0),
-   ('Ms Han is the director for new products.', TF, 0), ('Ms Han asked for a long presentation.', TF, 1), ('Customers say the bars taste like home.', TF, 0)], audio='9.4'),
- 'u9a22': gap('19 · What they say', [('It ___ posted on Friday night.', ['was']), ('Hundreds of people said they ___ to buy the bars.', ['wanted']),
-   ('She said the bars ___ sold out in eleven stores.', ['had']), ('My team ___ me it was your product.', ['told']),
-   ('The flavours were ___ here in Seoul.', ['created']), ('She said she wanted to ___ our story.', ['hear'])]),
+   note="up · couldn't · told · said · watched", audio='9.2'), 'Three videos ___ posted in four weeks. → <b>were</b>'),
+ 'u9L13': E(quiz('13 · Numbers and percentages', [
+   ('Which number do you hear? (1)', ['9.14%', '9.4%'], 1), ('Which number do you hear? (2)', ['65%', '56%'], 0), ('Which number do you hear? (3)', ['12,500', '12,050'], 0),
+   ('Which number do you hear? (4)', ['3/2', '2/3'], 1), ('Which number do you hear? (5)', ['1:5', '5:1'], 1)],
+   note='Listen and choose the number you hear.', audio='9.3'), '<b>1.8 million</b> (not 1.08 million)'),
+ 'u9a16': E(gap('21 · A campaign report', [('teal → ___', ['c']), ('amber → ___', ['a']), ('purple → ___', ['e']), ('grey → ___', ['b'])],
+   note='a results · b recommendations · c what we did · d aim · e customer feedback'), 'blue → <b>d</b> (aim)'),
+ 'u9a20': E(quiz('17 · Going viral', [
+   ('Ms Han saw the video herself on TV.', YN, 1), ('GoMart has 4,000 stores.', YN, 0), ('Leo will meet Ms Han on Wednesday.', YN, 0),
+   ('It was watched three million times in a week.', YN, 1), ('The bars sold out in eleven stores.', YN, 0)], audio='9.4'), "Minji's video was posted on Friday. → <b>Yes</b>"),
+ 'u9a21': E(quiz('18 · True or false?', [('Customers say the bars taste like home.', TF, 0), ('Ms Han asked for a long presentation.', TF, 1), ('Leo knows Ms Han already.', TF, 1),
+   ('Ms Han is the director for new products.', TF, 0)], audio='9.4'), 'In the video, Minji is eating a bar on the subway. → <b>True</b>'),
+ 'u9a22': E(gap('19 · What they say', [('Hundreds of people said they ___ to buy the bars.', ['wanted']), ('She said the bars ___ sold out in eleven stores.', ['had']), ('My team ___ me it was your product.', ['told']),
+   ('The flavours were ___ here in Seoul.', ['created', 'developed', 'made', 'designed']), ('She said she wanted to ___ our story.', ['hear'])]), 'It ___ posted on Friday night. → <b>was</b>'),
  'u9can': cando('In a nutshell · Unit 9', ['describe a marketing campaign and its aims.', 'talk about results with numbers and percentages.', 'use the past passive to describe what was done.',
    'report what customers and colleagues said.', 'tell a story to make a sales pitch.', 'write a short campaign report.']),
 }
@@ -127,44 +121,44 @@ OVERVIEW = {
 PAGES = {
  '96': {'title': 'Opener · Spread the word', 'items': [
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: an influencer, filming, a phone, followers, a post. Ask: <i>Do you follow any influencers? Have you ever bought something because of a post?</i></p>"),
-   it('1b', 'Read the dashboard', 'Individual · 3 min', 3, A('1 four  2 1.8  3 65  4 12,500') + X('FOCUS', 'Pre-teach <i>reach</i> and <i>engagement</i> (p. 98). Practise saying the numbers aloud – it prepares activity 13.')),
+   it('1b', 'Read the dashboard', 'Individual · 3 min', 3, A('EX four weeks · 1 1.8  2 65  3 12,500') + X('FOCUS', 'Pre-teach <i>reach</i> and <i>engagement</i> (p. 98). Practise saying the numbers aloud – it prepares activity 13.')),
    it('1c', 'Your opinion', 'Pairs · 4 min', 4, "<p>Students say which is better: ads, influencers or word of mouth. Keep their ideas for the reading.</p>")]},
  '97': {'title': 'Opener · What did customers say?', 'items': [
-   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 9.1', 6, A('1 saw it on Minji\'s channel · tasty  2 yuzu favourite · box hard to open  3 a bit expensive · will buy with a discount  4 thought it was Korean  5 wants it in convenience stores')),
+   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 9.1', 6, A('EX Minji\'s · 1 yuzu  2 open  3 expensive  4 Brazilian  5 convenience')),
    it('2b', 'What should Verdeo do?', 'Pairs · 4 min', 4, "<p>Pairs choose the two most useful comments and suggest actions. Keep the ideas for the campaign report on p. 103.</p>")]},
  '98': {'title': 'Vocabulary · Marketing and sales', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Go through the table. Ask: <i>Which words are about social media? Which are about money?</i> Check the stress: <i>enGAGEment, conVERsion, AWAREness</i>.</p>"),
-   it(3, 'Match', 'Individual · 4 min', 4, A('1 d  2 a  3 g  4 b  5 h  6 c  7 f  8 e')),
-   it(4, "Ji-woo's post", 'Individual · 5 min', 5, A('1 campaign  2 target  3 samples  4 awareness  5 word  6 engagement')),
+   it(3, 'Match', 'Individual · 4 min', 4, A('EX target market b · 1 e  2 c  3 g  4 f  5 h  6 d  7 a')),
+   it(4, "Ji-woo's post", 'Individual · 5 min', 5, A('EX campaign · 1 target  2 samples  3 awareness  4 word  5 engagement')),
    it(5, 'A campaign you liked', 'Pairs · 5 min', 5, "<p>Students describe a campaign using five words from the table.</p>"),
-   bx('bc', 'Business culture · Advertising across cultures', "<p>Humour, family, success, tradition – what works in one country can fail in another. Some famous brands changed their names or slogans because of translation problems. Ask: <i>What kind of advert would NOT work in your country? Why?</i></p>")]},
+   bx('bc', 'Business culture · Advertising across cultures', "<p>Humour, family, success, tradition – what works in one country can fail in another. Some famous brands changed their names or slogans because of translation problems. Ask: <i>What kind of advert would NOT work in your country? And why?</i></p>")]},
  '99': {'title': 'Grammar · It was posted … She said …', 'items': [
-   it(6, 'The passive and reported speech', 'Individual → pairs · 6 min', 6, A('1 No, or it isn\'t important.  2 was / were + past participle  3 was  4 He said that …') + X('CONCEPT CHECK', '<i>The bars were made in Brazil.</i> Who made them? (We don\'t say – the bars are more important.) <i>She told me …</i> – what comes after <i>told</i>? (a person)')),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('1 was launched  2 were made  3 told  4 had seen  5 would  6 said  7 were presented') + X('WATCH OUT', 'No person after <i>say</i>: <i>She said (that) …</i>, not <i>She said me …</i>. Always a person after <i>tell</i>: <i>She told me (that) …</i>')),
-   it(8, 'Report it', 'Pairs · 5 min', 5, "<p>Students report the comments from 9.1: <i>One customer said she had seen it on Minji's channel.</i></p>"),
+   it(6, 'The passive and reported speech', 'Individual → pairs · 6 min', 6, A('EX was or were · 1 action  2 would  3 had seen  4 a person  5 said') + X('CONCEPT CHECK', '<i>The bars were made in Brazil.</i> Who made them? (We don\'t say – the bars are more important.) <i>She told me …</i> – what comes after <i>told</i>? (a person)')),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX was launched · 1 were made  2 told  3 had seen  4 would  5 said  6 were presented') + X('WATCH OUT', 'No person after <i>say</i>: <i>She said (that) …</i>, not <i>She said me …</i>. Always a person after <i>tell</i>: <i>She told me (that) …</i>')),
+   it(8, 'Report it', 'Pairs · 5 min', 5, "<p>Students report the four quotes on the page. Model: <i>One customer said it was really tasty.</i> Key: 1 One customer said the box was hard to open. 2 One customer said she would buy it again if there was a discount. 3 One customer said he/she hadn't known it was Brazilian.</p>"),
    bx('ul', 'Say or tell?', "<p><b>say</b> (something): <i>She said (that) …</i> · <b>tell</b> + person: <i>She told <u>me</u> (that) …</i> </p><p>This unit only practises reported <b>statements</b> with <i>say</i> and <i>tell</i>. Students will meet reported questions in the reading on p. 100 (<i>asked if she could visit</i>); explain them if students ask, but do not test them.</p>")]},
  '100': {'title': 'Reading · The small campaign that went big', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Can a small company with no money compete with big brands? How?</i></p>"),
-   it(9, 'Headings', 'Individual · 4 min', 4, A('The idea A · The results B · The secret C · The lesson D')),
-   it(10, 'Answer the questions', 'Individual · 5 min', 5, A('1 It had a tiny budget.  2 a handwritten card from the farmer  3 40  4 if she could visit the farm  5 the story')),
-   it(11, 'Find the words', 'Individual · 4 min', 4, A('1 tiny  2 handwritten  3 exceeded  4 journalist') + X('GRAMMAR LINK', 'Students find four past passives and three examples of reported speech in the text.'))]},
+   it(9, 'Headings', 'Individual · 4 min', 4, A('EX The results B · 1 The lesson D  2 The idea A  3 The secret C')),
+   it(10, 'Answer the questions', 'Individual · 5 min', 5, A('EX It had a tiny marketing budget. · 1 if she could visit the farm  2 the story  3 a handwritten card from the farmer  4 40')),
+   it(11, 'Find the words', 'Individual · 4 min', 4, A('EX tiny · 1 journalist  2 handwritten  3 exceeded') + X('GRAMMAR LINK', 'Students find two past passives (<i>were seen</i>, <i>was asked</i>) and three examples of reported speech in the text.'))]},
  '101': {'title': 'Functional language · The figures show that …', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Go through the table. Ask: <i>Which phrases describe results? Which start a pitch?</i></p>"),
-   it(12, 'Reporting results', 'Individual → pairs · 6 min · Audio 9.2', 6, A("1 were  2 watched  3 up  4 said  5 told  6 couldn't")),
-   it(13, 'Numbers and percentages', 'Individual · 4 min · Audio 9.3', 4, A('1 one point eight million  2 nine point four percent  3 twelve thousand five hundred  4 two thirds') + X('WATCH OUT', 'No <i>-s</i>: <i>two million</i>, <i>five thousand</i>, <i>percent</i>. Decimals with <i>point</i>, not <i>comma</i>.')),
+   it(12, 'Reporting results', 'Individual → pairs · 6 min · Audio 9.2', 6, A("EX were · 1 watched  2 up  3 said  4 told  5 couldn't")),
+   it(13, 'Numbers and percentages', 'Individual · 4 min · Audio 9.3', 4, A('EX 1.8 million · 1 9.4%  2 65%  3 12,500  4 2/3  5 5:1') + X('WATCH OUT', 'No <i>-s</i>: <i>two million</i>, <i>five thousand</i>, <i>percent</i>. Decimals with <i>point</i>, not <i>comma</i>.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 9.3', 3, "<p>Student A writes six numbers; Student B says them. Then swap.</p>"),
    it(15, 'Report results', 'Pairs · 8 min', 8, "<p>Students use the data card to report a campaign in one minute, with the passive, two numbers and one customer comment.</p>")]},
  '102': {'title': 'Connected · Episode 9: Going viral', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Mr Park put the bars in twenty Hanbit stores for three months. Verdeo paid the influencer Minji to post three videos …</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Elicit: they are excited, looking at a phone – maybe good news about the video.</p>"),
-   it(17, 'Going viral', 'Individual · 4 min · Audio 9.4', 4, A('Yes: 1, 3, 5, 6 · No: 2 (in two days), 4 (her daughter showed her)')),
-   it(18, 'True or false?', 'Individual · 5 min · Audio 9.4', 5, A('1 T  2 T  3 T  4 F – ten minutes  5 T')),
-   it(19, 'What they say', 'Individual · 4 min', 4, A('1 was  2 wanted  3 had  4 told  5 created  6 hear')),
+   it(17, 'Going viral', 'Individual · 4 min · Audio 9.4', 4, A('EX ✓ · Yes: 2, 3, 5 · No: 1 (her daughter showed her), 4 (in two days)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 9.4', 5, A('EX T · 1 T  2 F – ten minutes  3 F  4 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('EX was · 1 wanted  2 had  3 told  4 created  5 hear')),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: people remember stories, not facts; a story shows who you are. Students suggest the first sentence of Leo's pitch.</p>")]},
  '103': {'title': 'Writing · A campaign report', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Who reads reports? What do busy managers want to see first?</i> (results and recommendations)</p>"),
-   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue aim · teal what we did · amber results · purple customer feedback · grey recommendations')),
-   it(22, 'Report language', 'Pairs · 4 min', 4, A('Passive: were posted, were watched, was spent. Reported speech: customers told us that …, many said they had …')),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('EX blue d · teal c · amber a · purple e · grey b')),
+   it(22, 'Report language', 'Pairs · 4 min', 4, A('EX were posted (model) · were given out · were watched')),
    it(23, 'Write a report', 'Individual · 15 min', 15, "<p>Students write about 150 words from the notes. Can be set as homework.</p>" + X('ASSESSMENT', 'Content (5 parts) · Language (passive, reported speech, numbers) · Organisation (headings) · Style (short, factual). Mark out of 5 each.') + X('MODEL ANSWER', "Aim: to make the new cold brew coffee known to students in Lisbon. What we did: 3,000 free samples were given out at two universities in May, and a short video was posted on social media. Results: the video was watched 240,000 times, and sales in the 30 test cafés rose by 38%. Feedback: many students said they loved the taste, but some told us the can was too big. One café owner said he wanted two deliveries a week. Recommendations: we recommend a smaller can and a second campaign in September, when the new students arrive."))]},
  '104': {'title': 'Real-world task · The 60-second pitch', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Read the scenario. Students work alone or in pairs. Hand out the pitch cards (Photocopiable 17).</p>"),
