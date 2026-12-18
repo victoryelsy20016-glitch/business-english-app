@@ -260,4 +260,5 @@ PAGES = [(62, pg(p62), 'Opener'), (63, pg(p63), 'Opener'), (64, pg(p64), 'Vocabu
          (67, pg(p67), 'Functional language & pronunciation'), (68, pg(p69), 'Connected · Ep. 6'), (69, pg(p68), 'Writing'), (70, pg(p70), 'Real-world task'), (71, pg(p71), 'In a nutshell')]
 
 import reviews as _rv
-PAGES = PAGES + _rv.pages(_rv.R2)
+_rv.H.update(ex=ex, abc=abc, nums=nums, gx=gx, EXL=EXL, model=model)
+PAGES = PAGES + [(n, pg(fn), lab) for n, fn, lab in _rv.pages(_rv.R2)]

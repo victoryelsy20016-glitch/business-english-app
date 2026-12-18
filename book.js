@@ -5204,7 +5204,7 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 61.9,
+       "y": 70.6,
        "ex": "u6a4b"
       }
      ],
@@ -5331,8 +5331,7 @@ const BOOK = {
      "img": "pages/p070.jpg?v=150c2f42",
      "label": "p. 70 · Real-world task",
      "hd": "df2cf349",
-     "vec": "ffc7cdf7",
-     "hotspots": []
+     "vec": "ffc7cdf7"
     },
     {
      "img": "pages/p071.jpg?v=856530fb",
@@ -5348,13 +5347,13 @@ const BOOK = {
      "vec": "65b60aee"
     },
     {
-     "img": "pages/p072.jpg?v=8a69af69",
+     "img": "pages/p072.jpg?v=00c94283",
      "label": "p. 72 · Review 2 · Game",
-     "hd": "87cbf0c8",
-     "vec": "8c539ae3"
+     "hd": "d8515eec",
+     "vec": "fd5e4dac"
     },
     {
-     "img": "pages/p073.jpg?v=886a6b8f",
+     "img": "pages/p073.jpg?v=e384a90f",
      "label": "p. 73 · Review 2 · Skills",
      "hotspots": [
       {
@@ -5374,24 +5373,24 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 39.9,
+       "y": 40.9,
        "ex": "r2a5"
       }
      ],
-     "hd": "775e6bc7",
-     "vec": "27abd1ef"
+     "hd": "970bd0aa",
+     "vec": "4e6516db"
     },
     {
-     "img": "pages/p074.jpg?v=578fd339",
+     "img": "pages/p074.jpg?v=3c335e03",
      "label": "p. 74 · Review 2 · Mediation",
-     "hd": "c3b1f90c",
-     "vec": "8b97f11d"
+     "hd": "9ed09103",
+     "vec": "57c6cc08"
     },
     {
-     "img": "pages/p075.jpg?v=0be4f3e8",
+     "img": "pages/p075.jpg?v=7a7327e6",
      "label": "p. 75 · Review 2 · Culture",
-     "hd": "aaa0a13a",
-     "vec": "dbf049cc"
+     "hd": "56f36f5f",
+     "vec": "f2fb43a5"
     }
    ],
    "tracks": [
@@ -6095,22 +6094,13 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Why did they move the date?",
-       "options": [
-        "The venue was booked up on the 21st.",
-        "Marina was busy.",
-        "The weather was bad."
-       ],
-       "answer": 0
-      },
-      {
        "q": "How many guests are coming from abroad?",
        "options": [
         "120",
-        "30",
-        "21"
+        "21",
+        "30"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "q": "What happens if the weather is good?",
@@ -6124,25 +6114,20 @@ const BOOK = {
       {
        "q": "When is Marina meeting Hanbit?",
        "options": [
-        "on Wednesday",
         "on Thursday",
+        "on Wednesday",
         "on Friday"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
-     "note": "Read the email on page 73."
+     "note": "Read the email on page 73.",
+     "eg": "Why did they move the date? → <b>The venue was booked up on the 21st.</b>"
     },
     "r2a4": {
      "title": "Review 2 · 4 · Ji-woo's voicemail",
      "type": "gap",
      "items": [
-      {
-       "q": "Venue: the rooftop at the Lotte Hotel in ___",
-       "answer": [
-        "myeongdong"
-       ]
-      },
       {
        "q": "Date: Friday the ___",
        "answer": [
@@ -6175,18 +6160,13 @@ const BOOK = {
       }
      ],
      "note": "Listen to Ji-woo's voicemail and complete the notes.",
-     "audio": "R2"
+     "audio": "R2",
+     "eg": "Venue: <b>the rooftop at the Lotte Hotel in Myeongdong</b>"
     },
     "r2a5": {
      "title": "Review 2 · 5 · Language check",
      "type": "gap",
      "items": [
-      {
-       "q": "We didn't ___ a decision – let's meet again on Monday.",
-       "answer": [
-        "reach"
-       ]
-      },
       {
        "q": "Sorry, you're breaking ___. Can you hear me?",
        "answer": [
@@ -6212,13 +6192,14 @@ const BOOK = {
        ]
       },
       {
-       "q": "Could I just ___? I haven't finished.",
+       "q": "Sorry, could I just come ___ here? I have a quick question.",
        "answer": [
-        "finish"
+        "in"
        ]
       }
      ],
-     "note": "Complete the sentences with one word."
+     "note": "Complete the sentences with one word.",
+     "eg": "We didn't <b>reach</b> a decision – let's meet again on Monday."
     }
    },
    "card": "pages/card-u6.jpg?v=553f1c52",
