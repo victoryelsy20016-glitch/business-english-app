@@ -305,7 +305,7 @@ def p14():
 <div style="width:15mm;height:15mm;border-radius:50%;overflow:hidden;flex:0 0 15mm">{photo('av-' + s, n, '', style='width:100%;height:100%')}</div>
 <div><div style="font:700 13.4px Montserrat">{n}</div><div style="font-size:11.2px;color:#5d6b7e">{c}</div></div></div>''' for s, n, c in (('leo', 'Leo Martins', 'São Paulo'), ('hana', 'Hana Kim', 'Seoul'), ('tom', 'Tom Clarke', 'Rotterdam')))
     left = [ex(16, 'Look at the name badges. Predict: what jobs might the three people have? What will they ask each other?', 'p', 3),
-            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and choose the correct answer. Listen for the answers to 18 and 19 too.', 'i', 3, audio='1.4', hs='u1a21', body=abc([
+            ex(17, 'Listen to the episode. Choose the correct answer: a, b or c.', 'i', 3, audio='1.4', hs='u1a21', body=abc([
                 qopts('Where did Hana and Tom meet?', ['in London', '<b>at the summit</b>', 'in Seoul']),
                 qopts('How well do Hana and Tom know each other?', ['they met a few minutes ago', 'old colleagues', 'they are friends']),
                 qopts('Why does the conversation end?', ['Hana has to make a call', 'Leo needs to leave', 'a session is starting'])], 1, nums(3))),

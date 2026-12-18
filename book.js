@@ -133,7 +133,7 @@ const BOOK = {
      "vec": "c118141f"
     },
     {
-     "img": "pages/p014.jpg?v=f1b466b3",
+     "img": "pages/p014.jpg?v=490dc095",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,8 +158,8 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "223356b6",
-     "vec": "e8038311"
+     "hd": "03da377c",
+     "vec": "40861218"
     },
     {
      "img": "pages/p015.jpg?v=f18755ef",
@@ -468,7 +468,7 @@ const BOOK = {
     },
     "u1a21": {
      "title": "17 · Episode 1: the big picture",
-     "note": "Read activities 18 and 19 first. Listen and choose the correct answer. Listen for their answers too.",
+     "note": "Listen to the episode. Choose the correct answer: a, b or c.",
      "type": "quiz",
      "items": [
       {
@@ -984,6 +984,391 @@ const BOOK = {
        "q": "I can write a short professional profile."
       }
      ]
+    },
+    "u2a9": {
+     "title": "9 · Which paragraph?",
+     "type": "gap",
+     "items": [
+      {
+       "q": "… compares one call with a lot of emails? → paragraph ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "… mentions messages late in the evening? → paragraph ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "… gives the number of messages per day? → paragraph ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "… says when to stop writing emails? → paragraph ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "… mentions celebrating success? → paragraph ___",
+       "answer": [
+        "5"
+       ]
+      }
+     ],
+     "note": "Which paragraph (1–6) …? Write the number.",
+     "eg": "… lists three questions to ask yourself? → paragraph <b>6</b>"
+    },
+    "u2a10": {
+     "title": "10 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Email is good for people in other time zones.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chat messages are easy to find later.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The writer thinks difficult feedback should be given by email.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "After a call, it is a good idea to send a summary.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Read Text 2.1 again.",
+     "eg": "Most communication problems are caused by grammar mistakes. → <b>False</b>"
+    },
+    "u2a11": {
+     "title": "11 · Find the words",
+     "type": "gap",
+     "items": [
+      {
+       "q": "at once, without waiting (paragraph 3) → ___",
+       "answer": [
+        "immediately"
+       ]
+      },
+      {
+       "q": "when people understand something wrongly (paragraph 4) → ___",
+       "answer": [
+        "misunderstanding",
+        "a misunderstanding"
+       ]
+      },
+      {
+       "q": "a written document you can check later (paragraph 6) → ___",
+       "answer": [
+        "record",
+        "a record",
+        "written record",
+        "a written record"
+       ]
+      }
+     ],
+     "note": "Write the word from the text.",
+     "eg": "a series of emails on one topic (paragraph 2) → <b>thread</b>"
+    },
+    "u2a12": {
+     "title": "12 · A call from Nordhaven",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "EMMA: I was wondering ___ help me.",
+       "options": [
+        "if you could",
+        "could you"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EMMA: Could you tell me how many containers ___?",
+       "options": [
+        "do you need",
+        "you need"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "EMMA: And do you know when ___ ready?",
+       "options": [
+        "the goods will be",
+        "will the goods be"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LEO: ___ I'm not sure yet.",
+       "options": [
+        "I fear",
+        "I'm afraid"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "LEO: Can I ___ to you on that?",
+       "options": [
+        "come back",
+        "get back"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "EMMA: ___. Would you mind … me an email?",
+       "options": [
+        "No problem",
+        "No worry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EMMA: Would you mind ___ me an email when you know?",
+       "options": [
+        "sending",
+        "to send"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LEO: ___. I'll do it by Friday.",
+       "options": [
+        "Yes, I mind",
+        "Not at all"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Choose the correct expression in each line. Then listen and check.",
+     "audio": "2.2",
+     "eg": "LEO: Verdeo Snacks, Leo Martins ___. → <b>speaking</b>"
+    },
+    "u2a20": {
+     "title": "17 · Episode 2: Is it true?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Hana hasn't read Leo's email yet.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Verdeo's launch is in September.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana wants a long, detailed job description.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tom apologises for interrupting.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tom has a question for Leo too.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen to the episode. Is it true? (In the book, tick the true sentences.)",
+     "audio": "2.4",
+     "eg": "It is evening in Seoul. → <b>Yes</b>"
+    },
+    "u2L21": {
+     "title": "18 · Correct the summary",
+     "type": "gap",
+     "items": [
+      {
+       "q": "The new marketing assistant will probably work \"two\" days a week in the office. → ___",
+       "answer": [
+        "three",
+        "three days"
+       ]
+      },
+      {
+       "q": "The recruitment process usually lasts about \"four\" weeks. → ___",
+       "answer": [
+        "six",
+        "six weeks"
+       ]
+      },
+      {
+       "q": "… he would like Hana to send him \"a report\". → ___",
+       "answer": [
+        "the link",
+        "a link",
+        "link",
+        "the link to the event",
+        "the link to the logistics event"
+       ]
+      },
+      {
+       "q": "Leo promises to email Tom \"the prices\" tomorrow. → ___",
+       "answer": [
+        "the delivery dates",
+        "delivery dates",
+        "the dates"
+       ]
+      },
+      {
+       "q": "… Hana tells Leo to check his \"camera\" next time. → ___",
+       "answer": [
+        "microphone",
+        "his microphone",
+        "mic",
+        "the microphone"
+       ]
+      }
+     ],
+     "note": "Listen again. The summary has five mistakes. Write the correct words. Then do activity 19.",
+     "audio": "2.4b",
+     "eg": "… Leo says he can send it on \"Friday\". → <b>Wednesday</b>"
+    },
+    "u2a22": {
+     "title": "19 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "You'd ___ a marketing assistant, right?",
+       "answer": [
+        "like"
+       ]
+      },
+      {
+       "q": "Could you tell me how long the process usually ___?",
+       "answer": [
+        "takes"
+       ]
+      },
+      {
+       "q": "Would Wednesday ___ OK?",
+       "answer": [
+        "be"
+       ]
+      },
+      {
+       "q": "Can I get ___ to you on that?",
+       "answer": [
+        "back"
+       ]
+      },
+      {
+       "q": "Let's touch ___ again next Friday?",
+       "answer": [
+        "base"
+       ]
+      }
+     ],
+     "note": "Then check your answers in the audioscript on page 157.",
+     "eg": "Thanks for ___ late, Hana. → <b>staying</b>"
+    },
+    "u2a16": {
+     "title": "21 · Leo's email in the right order",
+     "type": "gap",
+     "items": [
+      {
+       "q": "\"If you need any more information …\" → paragraph ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "\"Thank you for your call yesterday …\" → paragraph ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "\"Ideally, candidates should speak Korean and English …\" → paragraph ___",
+       "answer": [
+        "3"
+       ]
+      }
+     ],
+     "note": "The paragraphs of Leo's email on page 25 are in the wrong order. Number them 1–4.",
+     "eg": "\"As we discussed, we would like to hire …\" → paragraph <b>2</b>"
+    },
+    "u3a21": {
+     "title": "18 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "New flavours are tested by customers in the lab.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The marketing team is designing the packaging for Korea.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana wants to know about the company culture.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Helena is waiting for them in the canteen.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen again. True or false? Then do activity 19.",
+     "audio": "3.3b",
+     "eg": "Verdeo moved into this building two years ago. → <b>True</b>"
     }
    },
    "card": "pages/card-u1.jpg"
@@ -1053,30 +1438,30 @@ const BOOK = {
      "vec": "924d2a6f"
     },
     {
-     "img": "pages/p022.jpg?v=32080715",
+     "img": "pages/p022.jpg?v=5ff637a4",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
-       "x": 3.6,
-       "y": 79,
+       "x": 96.4,
+       "y": 13.4,
        "ex": "u2a9"
       },
       {
        "x": 96.4,
-       "y": 25.1,
+       "y": 39.6,
        "ex": "u2a10"
       },
       {
        "x": 96.4,
-       "y": 50,
+       "y": 67.3,
        "ex": "u2a11"
       }
      ],
-     "hd": "fa8ec8fb",
-     "vec": "0fdaef54"
+     "hd": "3b063598",
+     "vec": "5b28dc98"
     },
     {
-     "img": "pages/p023.jpg?v=69161b15",
+     "img": "pages/p023.jpg?v=269f2774",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1101,11 +1486,11 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "132550e7",
-     "vec": "c1b1fdbb"
+     "hd": "66c61763",
+     "vec": "94aa6d78"
     },
     {
-     "img": "pages/p024.jpg?v=583e6728",
+     "img": "pages/p024.jpg?v=6814d584",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1120,9 +1505,13 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 63.7,
-       "audio": "2.4b",
-       "lex": "u2L21"
+       "y": 58,
+       "audio": "2.4b"
+      },
+      {
+       "x": 3.6,
+       "y": 62.6,
+       "ex": "u2L21"
       },
       {
        "x": 96.4,
@@ -1130,21 +1519,21 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "fa983206",
-     "vec": "b7332258"
+     "hd": "7efc8b56",
+     "vec": "4b425fa4"
     },
     {
-     "img": "pages/p025.jpg?v=e60f8b6c",
+     "img": "pages/p025.jpg?v=f3e69783",
      "label": "p. 25 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 58,
+       "y": 63.3,
        "ex": "u2a16"
       }
      ],
-     "hd": "069b707f",
-     "vec": "9f083dca"
+     "hd": "c8ffeac0",
+     "vec": "6a75370c"
     },
     {
      "img": "pages/p026.jpg?v=33f91758",
@@ -1369,36 +1758,49 @@ const BOOK = {
      ]
     },
     "u2a9": {
-     "title": "9 · Reading for gist",
-     "note": "Which sentence is the best summary of Text 2.1?",
-     "type": "quiz",
+     "title": "9 · Which paragraph?",
+     "type": "gap",
      "items": [
       {
-       "q": "The best summary is …",
-       "options": [
-        "Email is always better than chat.",
-        "Each channel is good for different kinds of messages.",
-        "People send too many messages at work."
-       ],
-       "answer": 1
+       "q": "… compares one call with a lot of emails? → paragraph ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "… mentions messages late in the evening? → paragraph ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "… gives the number of messages per day? → paragraph ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "… says when to stop writing emails? → paragraph ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "… mentions celebrating success? → paragraph ___",
+       "answer": [
+        "5"
+       ]
       }
-     ]
+     ],
+     "note": "Which paragraph (1–6) …? Write the number.",
+     "eg": "… lists three questions to ask yourself? → paragraph <b>6</b>"
     },
     "u2a10": {
      "title": "10 · True or false?",
-     "note": "Read Text 2.1 again.",
      "type": "quiz",
      "items": [
       {
-       "q": "1. Most communication problems are caused by grammar mistakes.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "2. Email is good for people in other time zones.",
+       "q": "Email is good for people in other time zones.",
        "options": [
         "True",
         "False"
@@ -1406,7 +1808,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "3. Chat messages are easy to find later.",
+       "q": "Chat messages are easy to find later.",
        "options": [
         "True",
         "False"
@@ -1414,132 +1816,184 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "4. After a call, it is a good idea to send a summary.",
+       "q": "The writer thinks difficult feedback should be given by email.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "After a call, it is a good idea to send a summary.",
        "options": [
         "True",
         "False"
        ],
        "answer": 0
-      },
-      {
-       "q": "5. The writer thinks difficult feedback should be given by email.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
       }
-     ]
+     ],
+     "note": "Read Text 2.1 again.",
+     "eg": "Most communication problems are caused by grammar mistakes. → <b>False</b>"
     },
     "u2a12": {
      "title": "12 · A call from Nordhaven",
-     "note": "Complete the call. Then listen and check.",
-     "type": "gap",
-     "items": [
-      {
-       "q": "E: Thank you, Leo. (1) ___ help me.",
-       "answer": [
-        "i was wondering if you could"
-       ]
-      },
-      {
-       "q": "E: (2) ___ how many containers you need?",
-       "answer": [
-        "could you tell me"
-       ]
-      },
-      {
-       "q": "E: Great. And (3) ___ when the goods will be ready?",
-       "answer": [
-        "do you know"
-       ]
-      },
-      {
-       "q": "L: (4) ___ I'm not sure yet.",
-       "answer": [
-        "i'm afraid",
-        "i am afraid"
-       ]
-      },
-      {
-       "q": "E: (5) ___. Would you mind sending me an email when you know?",
-       "answer": [
-        "no problem"
-       ]
-      },
-      {
-       "q": "L: (6) ___. I'll do it by Friday.",
-       "answer": [
-        "not at all"
-       ]
-      }
-     ],
-     "audio": "2.2"
-    },
-    "u2a20": {
-     "title": "17 · Episode 2: You're on mute!",
-     "note": "Read activities 18 and 19 first. Listen and choose the correct answer. Listen for their answers too.",
      "type": "quiz",
      "items": [
       {
-       "q": "1. The recruitment process usually takes about …",
+       "q": "EMMA: I was wondering ___ help me.",
        "options": [
-        "two weeks",
-        "six weeks",
-        "three months"
+        "if you could",
+        "could you"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EMMA: Could you tell me how many containers ___?",
+       "options": [
+        "do you need",
+        "you need"
        ],
        "answer": 1
       },
       {
-       "q": "2. Tom joins the call because he wants …",
+       "q": "EMMA: And do you know when ___ ready?",
        "options": [
-        "a link",
-        "a job",
-        "the delivery dates"
+        "the goods will be",
+        "will the goods be"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LEO: ___ I'm not sure yet.",
+       "options": [
+        "I fear",
+        "I'm afraid"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "LEO: Can I ___ to you on that?",
+       "options": [
+        "come back",
+        "get back"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "EMMA: ___. Would you mind … me an email?",
+       "options": [
+        "No problem",
+        "No worry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EMMA: Would you mind ___ me an email when you know?",
+       "options": [
+        "sending",
+        "to send"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LEO: ___. I'll do it by Friday.",
+       "options": [
+        "Yes, I mind",
+        "Not at all"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Choose the correct expression in each line. Then listen and check.",
+     "audio": "2.2",
+     "eg": "LEO: Verdeo Snacks, Leo Martins ___. → <b>speaking</b>"
+    },
+    "u2a20": {
+     "title": "17 · Episode 2: Is it true?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Hana hasn't read Leo's email yet.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Verdeo's launch is in September.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana wants a long, detailed job description.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tom apologises for interrupting.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tom has a question for Leo too.",
+       "options": [
+        "Yes",
+        "No"
        ],
        "answer": 0
       }
      ],
+     "note": "Listen to the episode. Is it true? (In the book, tick the true sentences.)",
      "audio": "2.4",
-     "eg": "Leo thanks Hana for … → <b>staying late</b>"
+     "eg": "It is evening in Seoul. → <b>Yes</b>"
     },
     "u2a22": {
-     "title": "19 · Who says it?",
-     "note": "Write L (Leo), H (Hana) or T (Tom).",
+     "title": "19 · What they say",
      "type": "gap",
      "items": [
       {
-       "q": "1. I was wondering if you could send me a short job description. ___",
+       "q": "You'd ___ a marketing assistant, right?",
        "answer": [
-        "h"
+        "like"
        ]
       },
       {
-       "q": "2. Can I get back to you on that? ___",
+       "q": "Could you tell me how long the process usually ___?",
        "answer": [
-        "l"
+        "takes"
        ]
       },
       {
-       "q": "3. Would you mind sending me the link? ___",
+       "q": "Would Wednesday ___ OK?",
        "answer": [
-        "t"
+        "be"
        ]
       },
       {
-       "q": "4. Not at all. I'll put it in the chat now. ___",
+       "q": "Can I get ___ to you on that?",
        "answer": [
-        "h"
+        "back"
        ]
       },
       {
-       "q": "5. Let's touch base again next Friday. ___",
+       "q": "Let's touch ___ again next Friday?",
        "answer": [
-        "h"
+        "base"
        ]
       }
      ],
-     "eg": "Could you tell me how long the process usually takes? → <b>L</b>"
+     "note": "Then check your answers in the audioscript on page 157.",
+     "eg": "Thanks for ___ late, Hana. → <b>staying</b>"
     },
     "u2L2a": {
      "title": "2a · Tom's voicemail",
@@ -1634,43 +2088,54 @@ const BOOK = {
      ]
     },
     "u2L21": {
-     "title": "18 · Hana's notes",
-     "note": "Listen again and complete Hana's notes. Then do activity 19.",
+     "title": "18 · Correct the summary",
      "type": "gap",
-     "audio": "2.4b",
      "items": [
       {
-       "q": "Leo sends the job description on → ___",
+       "q": "The new marketing assistant will probably work \"two\" days a week in the office. → ___",
        "answer": [
-        "Wednesday",
-        "on Wednesday"
+        "three",
+        "three days"
        ]
       },
       {
-       "q": "Office or home? → ___",
+       "q": "The recruitment process usually lasts about \"four\" weeks. → ___",
        "answer": [
-        "probably three days in the office",
-        "three days in the office",
-        "3 days in the office",
-        "three days office",
-        "three days at the office",
-        "office three days",
-        "probably three days"
+        "six",
+        "six weeks"
        ]
       },
       {
-       "q": "Next call → ___",
+       "q": "… he would like Hana to send him \"a report\". → ___",
        "answer": [
-        "next Friday",
-        "next Friday, same time",
-        "next Friday same time",
-        "Friday",
-        "Friday, same time",
-        "next friday at the same time"
+        "the link",
+        "a link",
+        "link",
+        "the link to the event",
+        "the link to the logistics event"
+       ]
+      },
+      {
+       "q": "Leo promises to email Tom \"the prices\" tomorrow. → ___",
+       "answer": [
+        "the delivery dates",
+        "delivery dates",
+        "the dates"
+       ]
+      },
+      {
+       "q": "… Hana tells Leo to check his \"camera\" next time. → ___",
+       "answer": [
+        "microphone",
+        "his microphone",
+        "mic",
+        "the microphone"
        ]
       }
      ],
-     "eg": "Job → <b>marketing assistant</b>"
+     "note": "Listen again. The summary has five mistakes. Write the correct words. Then do activity 19.",
+     "audio": "2.4b",
+     "eg": "… Leo says he can send it on \"Friday\". → <b>Wednesday</b>"
     },
     "u2a6": {
      "title": "6 · Direct or polite?",
@@ -1717,7 +2182,6 @@ const BOOK = {
     },
     "u2a11": {
      "title": "11 · Find the words",
-     "note": "Example: a series of emails on one topic (paragraph 2) = thread. Write the word from the text.",
      "type": "gap",
      "items": [
       {
@@ -1742,86 +2206,35 @@ const BOOK = {
         "a written record"
        ]
       }
-     ]
+     ],
+     "note": "Write the word from the text.",
+     "eg": "a series of emails on one topic (paragraph 2) → <b>thread</b>"
     },
     "u2a16": {
-     "title": "21 · Leo's email",
-     "note": "What is the purpose of each part?",
-     "type": "quiz",
+     "title": "21 · Leo's email in the right order",
+     "type": "gap",
      "items": [
       {
-       "q": "Blue: “Subject: Marketing assistant – candidate profiles by 15 May?”",
-       "options": [
-        "a clear subject line",
-        "greeting and closing",
-        "context: why you are writing",
-        "the request and the deadline",
-        "details of the request",
-        "offer of help"
-       ],
-       "answer": 0
+       "q": "\"If you need any more information …\" → paragraph ___",
+       "answer": [
+        "4"
+       ]
       },
       {
-       "q": "Grey: “Dear Hana,” … “Best regards, Leo Martins”",
-       "options": [
-        "a clear subject line",
-        "greeting and closing",
-        "context: why you are writing",
-        "the request and the deadline",
-        "details of the request",
-        "offer of help"
-       ],
-       "answer": 1
+       "q": "\"Thank you for your call yesterday …\" → paragraph ___",
+       "answer": [
+        "1"
+       ]
       },
       {
-       "q": "Teal: “Thank you for your call yesterday …”",
-       "options": [
-        "a clear subject line",
-        "greeting and closing",
-        "context: why you are writing",
-        "the request and the deadline",
-        "details of the request",
-        "offer of help"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "Amber: “… Could you send me three or four candidate profiles by 15 May?”",
-       "options": [
-        "a clear subject line",
-        "greeting and closing",
-        "context: why you are writing",
-        "the request and the deadline",
-        "details of the request",
-        "offer of help"
-       ],
-       "answer": 3
-      },
-      {
-       "q": "Purple: “Ideally, candidates should speak Korean and English …”",
-       "options": [
-        "a clear subject line",
-        "greeting and closing",
-        "context: why you are writing",
-        "the request and the deadline",
-        "details of the request",
-        "offer of help"
-       ],
-       "answer": 4
-      },
-      {
-       "q": "Red: “If you need any more information, please let me know.”",
-       "options": [
-        "a clear subject line",
-        "greeting and closing",
-        "context: why you are writing",
-        "the request and the deadline",
-        "details of the request",
-        "offer of help"
-       ],
-       "answer": 5
+       "q": "\"Ideally, candidates should speak Korean and English …\" → paragraph ___",
+       "answer": [
+        "3"
+       ]
       }
-     ]
+     ],
+     "note": "The paragraphs of Leo's email on page 25 are in the wrong order. Number them 1–4.",
+     "eg": "\"As we discussed, we would like to hire …\" → paragraph <b>2</b>"
     },
     "u2can": {
      "title": "In a nutshell · Unit 2",
@@ -1847,6 +2260,47 @@ const BOOK = {
        "q": "I can say no or ask for more time without sounding rude."
       }
      ]
+    },
+    "u3a21": {
+     "title": "18 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "New flavours are tested by customers in the lab.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The marketing team is designing the packaging for Korea.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana wants to know about the company culture.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Helena is waiting for them in the canteen.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen again. True or false? Then do activity 19.",
+     "audio": "3.3b",
+     "eg": "Verdeo moved into this building two years ago. → <b>True</b>"
     }
    },
    "card": "pages/card-u2.jpg"
@@ -1964,7 +2418,7 @@ const BOOK = {
      "vec": "967716ba"
     },
     {
-     "img": "pages/p034.jpg?v=2eb52061",
+     "img": "pages/p034.jpg?v=7b7be731",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -1979,12 +2433,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 62,
+       "y": 68.4,
        "audio": "3.3b"
       },
       {
        "x": 3.6,
-       "y": 66.6,
+       "y": 73,
        "ex": "u3a21"
       },
       {
@@ -1993,8 +2447,8 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "5733cb40",
-     "vec": "461d4688"
+     "hd": "265698f9",
+     "vec": "37b5c118"
     },
     {
      "img": "pages/p035.jpg?v=fd531834",
@@ -2037,28 +2491,6 @@ const BOOK = {
     {
      "img": "pages/p039.jpg?v=5a7915db",
      "label": "p. 39 · Review 1 · Skills",
-     "hotspots": [
-      {
-       "x": 3.6,
-       "y": 13.4,
-       "ex": "r1a2"
-      },
-      {
-       "x": 96.4,
-       "y": 13.4,
-       "audio": "R1"
-      },
-      {
-       "x": 96.4,
-       "y": 18,
-       "ex": "r1a4"
-      },
-      {
-       "x": 96.4,
-       "y": 41.3,
-       "ex": "r1a5"
-      }
-     ],
      "hd": "b898c6d7",
      "vec": "dde54847"
     },
@@ -2353,16 +2785,10 @@ const BOOK = {
     },
     "u3a20": {
      "title": "17 · The tour",
-     "note": "Read activities 18 and 19 first. Number the places in the order they visit them (1–4). Listen for their answers too.",
+     "note": "Number the places in the order they visit them (1 = first, 4 = last).",
      "type": "gap",
      "audio": "3.3",
      "items": [
-      {
-       "q": "the marketing area → ___",
-       "answer": [
-        "1"
-       ]
-      },
       {
        "q": "the lab → ___",
        "answer": [
@@ -2370,61 +2796,60 @@ const BOOK = {
        ]
       },
       {
-       "q": "the canteen → ___",
-       "answer": [
-        "3"
-       ]
-      },
-      {
        "q": "the warehouse → ___",
        "answer": [
         "4"
        ]
+      },
+      {
+       "q": "the marketing area → ___",
+       "answer": [
+        "1"
+       ]
       }
-     ]
+     ],
+     "eg": "the canteen → <b>3</b>"
     },
     "u3a21": {
      "title": "18 · True or false?",
-     "note": "Listen again. True or false? Then do activity 19.",
-     "type": "gap",
-     "audio": "3.3b",
+     "type": "quiz",
      "items": [
       {
-       "q": "___ Verdeo moved into this building two years ago.",
-       "answer": [
-        "T",
-        "True"
-       ]
-      },
-      {
-       "q": "___ The marketing team is designing the packaging for Korea.",
-       "answer": [
-        "T",
-        "True"
-       ]
-      },
-      {
-       "q": "___ New flavours are tested by customers in the lab.",
-       "answer": [
-        "F",
+       "q": "New flavours are tested by customers in the lab.",
+       "options": [
+        "True",
         "False"
-       ]
+       ],
+       "answer": 1
       },
       {
-       "q": "___ Hana wants to know about the company culture.",
-       "answer": [
-        "T",
-        "True"
-       ]
-      },
-      {
-       "q": "___ Helena is waiting for them in the canteen.",
-       "answer": [
-        "F",
+       "q": "The marketing team is designing the packaging for Korea.",
+       "options": [
+        "True",
         "False"
-       ]
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana wants to know about the company culture.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Helena is waiting for them in the canteen.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
       }
-     ]
+     ],
+     "note": "Listen again. True or false? Then do activity 19.",
+     "audio": "3.3b",
+     "eg": "Verdeo moved into this building two years ago. → <b>True</b>"
     },
     "u3a22": {
      "title": "19 · What Leo says",
@@ -2994,6 +3419,350 @@ const BOOK = {
       }
      ],
      "eg": "What is in the first order? → <b>Two containers of snack bars – around 38,000 boxes.</b>"
+    },
+    "u2a9": {
+     "title": "9 · Which paragraph?",
+     "type": "gap",
+     "items": [
+      {
+       "q": "… compares one call with a lot of emails? → paragraph ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "… mentions messages late in the evening? → paragraph ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "… gives the number of messages per day? → paragraph ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "… says when to stop writing emails? → paragraph ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "… mentions celebrating success? → paragraph ___",
+       "answer": [
+        "5"
+       ]
+      }
+     ],
+     "note": "Which paragraph (1–6) …? Write the number.",
+     "eg": "… lists three questions to ask yourself? → paragraph <b>6</b>"
+    },
+    "u2a10": {
+     "title": "10 · True or false?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Email is good for people in other time zones.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Chat messages are easy to find later.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The writer thinks difficult feedback should be given by email.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "After a call, it is a good idea to send a summary.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Read Text 2.1 again.",
+     "eg": "Most communication problems are caused by grammar mistakes. → <b>False</b>"
+    },
+    "u2a11": {
+     "title": "11 · Find the words",
+     "type": "gap",
+     "items": [
+      {
+       "q": "at once, without waiting (paragraph 3) → ___",
+       "answer": [
+        "immediately"
+       ]
+      },
+      {
+       "q": "when people understand something wrongly (paragraph 4) → ___",
+       "answer": [
+        "misunderstanding",
+        "a misunderstanding"
+       ]
+      },
+      {
+       "q": "a written document you can check later (paragraph 6) → ___",
+       "answer": [
+        "record",
+        "a record",
+        "written record",
+        "a written record"
+       ]
+      }
+     ],
+     "note": "Write the word from the text.",
+     "eg": "a series of emails on one topic (paragraph 2) → <b>thread</b>"
+    },
+    "u2a12": {
+     "title": "12 · A call from Nordhaven",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "EMMA: I was wondering ___ help me.",
+       "options": [
+        "if you could",
+        "could you"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EMMA: Could you tell me how many containers ___?",
+       "options": [
+        "do you need",
+        "you need"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "EMMA: And do you know when ___ ready?",
+       "options": [
+        "the goods will be",
+        "will the goods be"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LEO: ___ I'm not sure yet.",
+       "options": [
+        "I fear",
+        "I'm afraid"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "LEO: Can I ___ to you on that?",
+       "options": [
+        "come back",
+        "get back"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "EMMA: ___. Would you mind … me an email?",
+       "options": [
+        "No problem",
+        "No worry"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "EMMA: Would you mind ___ me an email when you know?",
+       "options": [
+        "sending",
+        "to send"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "LEO: ___. I'll do it by Friday.",
+       "options": [
+        "Yes, I mind",
+        "Not at all"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Choose the correct expression in each line. Then listen and check.",
+     "audio": "2.2",
+     "eg": "LEO: Verdeo Snacks, Leo Martins ___. → <b>speaking</b>"
+    },
+    "u2a20": {
+     "title": "17 · Episode 2: Is it true?",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "Hana hasn't read Leo's email yet.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Verdeo's launch is in September.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Hana wants a long, detailed job description.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Tom apologises for interrupting.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Tom has a question for Leo too.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Listen to the episode. Is it true? (In the book, tick the true sentences.)",
+     "audio": "2.4",
+     "eg": "It is evening in Seoul. → <b>Yes</b>"
+    },
+    "u2L21": {
+     "title": "18 · Correct the summary",
+     "type": "gap",
+     "items": [
+      {
+       "q": "The new marketing assistant will probably work \"two\" days a week in the office. → ___",
+       "answer": [
+        "three",
+        "three days"
+       ]
+      },
+      {
+       "q": "The recruitment process usually lasts about \"four\" weeks. → ___",
+       "answer": [
+        "six",
+        "six weeks"
+       ]
+      },
+      {
+       "q": "… he would like Hana to send him \"a report\". → ___",
+       "answer": [
+        "the link",
+        "a link",
+        "link",
+        "the link to the event",
+        "the link to the logistics event"
+       ]
+      },
+      {
+       "q": "Leo promises to email Tom \"the prices\" tomorrow. → ___",
+       "answer": [
+        "the delivery dates",
+        "delivery dates",
+        "the dates"
+       ]
+      },
+      {
+       "q": "… Hana tells Leo to check his \"camera\" next time. → ___",
+       "answer": [
+        "microphone",
+        "his microphone",
+        "mic",
+        "the microphone"
+       ]
+      }
+     ],
+     "note": "Listen again. The summary has five mistakes. Write the correct words. Then do activity 19.",
+     "audio": "2.4b",
+     "eg": "… Leo says he can send it on \"Friday\". → <b>Wednesday</b>"
+    },
+    "u2a22": {
+     "title": "19 · What they say",
+     "type": "gap",
+     "items": [
+      {
+       "q": "You'd ___ a marketing assistant, right?",
+       "answer": [
+        "like"
+       ]
+      },
+      {
+       "q": "Could you tell me how long the process usually ___?",
+       "answer": [
+        "takes"
+       ]
+      },
+      {
+       "q": "Would Wednesday ___ OK?",
+       "answer": [
+        "be"
+       ]
+      },
+      {
+       "q": "Can I get ___ to you on that?",
+       "answer": [
+        "back"
+       ]
+      },
+      {
+       "q": "Let's touch ___ again next Friday?",
+       "answer": [
+        "base"
+       ]
+      }
+     ],
+     "note": "Then check your answers in the audioscript on page 157.",
+     "eg": "Thanks for ___ late, Hana. → <b>staying</b>"
+    },
+    "u2a16": {
+     "title": "21 · Leo's email in the right order",
+     "type": "gap",
+     "items": [
+      {
+       "q": "\"If you need any more information …\" → paragraph ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "\"Thank you for your call yesterday …\" → paragraph ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "\"Ideally, candidates should speak Korean and English …\" → paragraph ___",
+       "answer": [
+        "3"
+       ]
+      }
+     ],
+     "note": "The paragraphs of Leo's email on page 25 are in the wrong order. Number them 1–4.",
+     "eg": "\"As we discussed, we would like to hire …\" → paragraph <b>2</b>"
     }
    },
    "card": "pages/card-u3.jpg"
@@ -11777,31 +12546,31 @@ const BOOK = {
      "img": "pages/p151.jpg?v=d61f9b65",
      "label": "p. 151 · Wordlist",
      "hd": "8d4ad17b",
-     "vec": "80ee343e"
+     "vec": "2c8109b7"
     },
     {
      "img": "pages/p152.jpg?v=daee09cb",
      "label": "p. 152 · Wordlist",
      "hd": "b57757e1",
-     "vec": "3ea0d7f3"
+     "vec": "38552ee7"
     },
     {
      "img": "pages/p153.jpg?v=fe570ed8",
      "label": "p. 153 · Wordlist",
      "hd": "0d39a7e6",
-     "vec": "d8209b89"
+     "vec": "12e1d8fe"
     },
     {
      "img": "pages/p154.jpg?v=9c75738b",
      "label": "p. 154 · Wordlist",
      "hd": "4820b9f0",
-     "vec": "60d5011a"
+     "vec": "c4833fba"
     },
     {
      "img": "pages/p155.jpg?v=41c72a9c",
      "label": "p. 155 · Wordlist",
      "hd": "9e9847f5",
-     "vec": "6708fbe4"
+     "vec": "07e77e2e"
     },
     {
      "img": "pages/p156.jpg?v=c1f92a32",
