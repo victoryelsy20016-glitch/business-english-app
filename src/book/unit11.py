@@ -155,19 +155,19 @@ def p121():
     pos = [(15, 22), (106, 22), (15, 82), (106, 82)]
     collage = ''.join(f'<div class="tag" style="left:{x - 2}mm;top:{y - 2.5}mm;z-index:2">{l}</div><div class="wcard" style="left:{x}mm;top:{y}mm;width:89mm;height:54mm">{graph(p, lb, c, t)}</div>'
                       for (l, t, p, lb, c), (x, y) in zip(gs, pos))
-    collage += '<div class="sticky" style="left:60mm;top:141mm;width:90mm;transform:rotate(-1.5deg);font-size:14px">Rule of three: say it in 3 parts – people remember 3!</div>'
+    collage += '<div class="sticky" style="left:60mm;top:141mm;width:90mm;transform:rotate(-1.5deg);font-size:14px">Rule of three: give your talk three parts – people remember threes!</div>'
     return UN.opener2(121, collage, [
         lex(ex(2, 'Listen to four people describing graphs. Match each speaker with a graph A–D.', 'i', 6, sub='a', audio='11.1', body=spk([('Speaker 1', 'C'), ('Speaker 3', ''), ('Speaker 2', ''), ('Speaker 4', '')])), 'u11L2a'),
-        ex(2, 'Choose a graph and describe it. Your partner points to it.', 'p', 4, sub='b')])
+        ex(2, 'Describe one of the graphs. Your partner points to the right one.', 'p', 4, sub='b')])
 
 def p122():
     rows = [('rise / increase / go up', 'move to a higher level'), ('fall / decrease / go down', 'move to a lower level'), ('peak', 'reach the highest point'),
-            ('level off', 'stop rising or falling'), ('fluctuate', 'go up and down'), ('stand at', 'be at a level'), ('dramatically / sharply', 'very much and very fast'),
+            ('level off', 'stop rising or falling'), ('fluctuate', 'go up and down'), ('stand at', 'be at a particular level'), ('dramatically / sharply', 'very much and very fast'),
             ('steadily', 'slowly and regularly'), ('slightly', 'a little'), ('quarter (Q1–Q4)', 'a period of three months'),
             ('market share', 'the part of a market a company has'), ('forecast', 'what will probably happen')]
     right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u11a3', body=mrows([('rise / increase', 'c'), ('fall / decrease', 'f'), ('peak', 'a'), ('level off', 'g'), ('fluctuate', 'b'), ('dramatically', 'h'), ('steadily', 'd'), ('slightly', 'e')],
                 ['reach the highest point', 'go up and down', 'go up', 'slowly and regularly', 'a little', 'go down', 'stop changing', 'very much and very fast'])),
-             ex(4, 'Complete the description of the graph with words from the table on the left.', 'i', 5, hs='u11a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="db" style="line-height:1.9">Sales&nbsp;{gx("rose", 14)} steadily from January to April. They&nbsp;{gp(1, 18)} in May at 90,000. In June they fell&nbsp;{gp(2, 20)} – only 2%. Then they levelled&nbsp;{gp(3, 12)} at about 88,000. Prices&nbsp;{gp(4, 22)} a lot during the year: up, down, up. And online orders increased&nbsp;{gp(5, 24)} – from 5,000 to 20,000.</div></div>'),
+             ex(4, 'Complete the description of the graph with words from the table on the left.', 'i', 5, hs='u11a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="db" style="line-height:1.9">Sales&nbsp;{gx("rose", 14)} steadily from January to April. They&nbsp;{gp(1, 18)} in May at 90,000. In June they fell&nbsp;{gp(2, 20)} – by just 2%. Then they levelled&nbsp;{gp(3, 12)} at about 88,000. Prices&nbsp;{gp(4, 22)} a lot during the year: up, down, up. And online orders increased&nbsp;{gp(5, 24)} – from 5,000 to 20,000.</div></div>'),
              ex(5, 'Draw a simple graph about your life (sleep, coffee, sport, screen time). Describe it to a partner.', 'p', 5)]
     return UN.vocab(122, 'trends and graphs', 'Up, down and level', rows,
         ('Presentation styles', 'In some cultures, presenters give the background and the data first and the conclusion at the end. In others, the audience wants the conclusion in the first minute. Some audiences enjoy stories and humour; others expect facts and detail. What do audiences expect in your country?'), right)
@@ -175,14 +175,14 @@ def p122():
 def p123():
     left = [ex(6, 'Read the sentences in the table below. Then underline the correct option in each rule.', 'ip', 6, hs='u11a6', body=table(['Describing trends', 'Tenses for results'], [
         ['Sales <b>rose sharply</b>. (verb + adverb)', 'Last year, sales <b>rose</b> by 20%. (finished)'],
-        ['There was <b>a sharp rise</b> in sales. (adjective + noun)', 'This year, sales <b>have risen</b> by 30%. (until now)'],
+        ['There was <b>a sharp rise</b> in sales. (adjective + noun)', 'This year, sales <b>have risen</b> by 30%. (up to now)'],
         ['Costs <b>fell slightly</b> in May.', 'In May, sales <b>peaked</b> at 92,000.'],
         ['There was <b>a slight fall</b> in costs.', 'Since May, costs <b>have fallen</b> slightly.']], 't mt') +
         abc(ops(['In <i>Sales rose sharply</i>, <i>rose</i> is a (<b><u>verb</u></b> / noun).', 'In <i>a sharp rise</i>, <i>sharp</i> is an (adverb / adjective).', 'In <i>There was a slight fall</i>, <i>fall</i> is a (noun / verb).',
-                 'For a finished period (<i>last year, in May</i>), we use the (Past Simple / Present Perfect).', 'For a period that continues to now (<i>this year, since May</i>), we use the (Past Simple / Present Perfect).']), 1, nums(5))),
+                 'For a finished period (<i>last year, in May</i>), we use the (Past Simple / Present Perfect).', 'For a period up to now (<i>this year, since May</i>), we use the (Past Simple / Present Perfect).']), 1, nums(5))),
         ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u11a7', body=abc(ops(['Sales rose (<b><u>sharply</u></b> / sharp) in March.', 'There was a (slight / slightly) fall in costs.', 'Prices increased (by / of) 10%.',
             'There was an increase (by / of) 10%.', 'Last year our market share (has been / was) 2%.', 'Since January, costs (have risen / rose) steadily.', 'Sales (have risen / rose) to 92,000 in May.']), 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
-        ex(8, 'Describe the data in five sentences. Use both forms and the right tense.', 'p', 5, body=table(['Online shop', 'Last year', 'This year (so far)'], [['Orders', '24,000', '41,000'], ['Returns', '8%', '5%'], ['App users', '2,000', '9,500']], 't mt', ['30%', '26%', '44%']))]
+        ex(8, 'Describe the data in five sentences. Use both forms (verb + adverb, adjective + noun) and the correct tense.', 'p', 5, body=table(['Online shop', 'Last year', 'This year (so far)'], [['Orders', '24,000', '41,000'], ['Returns', '8%', '5%'], ['App users', '2,000', '9,500']], 't mt', ['30%', '26%', '44%']))]
     right = [box('gr', 'Check the rules', "<p><b>verb + adverb</b> rise sharply · fall slightly · increase steadily · grow dramatically<br><b>adjective + noun</b> a sharp rise · a slight fall · a steady increase · dramatic growth</p><p><b>Prepositions</b> rise <b>by</b> 20% (the change) · rise <b>to</b> 80k (the end point) · <b>from</b> 50k <b>to</b> 80k · a rise <b>of</b> 20% · stand <b>at</b> 60k</p><hr><p><b>Tenses for results</b><br>Past Simple – a finished time: <i>last year, in May, in Q1</i><br>Present Perfect – up to now: <i>this year, since May, so far</i></p>"),
              box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">Sales rose sharp.</span><span class="ok">Sales rose sharply.</span><span class="x">a rise by 20%</span><span class="ok">a rise of 20%</span><span class="x">Last year sales have risen.</span><span class="ok">Last year sales rose.</span><span class="x">Since May costs fell.</span><span class="ok">Since May costs have fallen.</span></div>')]
     return UN.two(123, 'verbs and adverbs for trends · tenses for results', 'Language focus · Grammar', 'Sales rose sharply', left, right)
@@ -195,7 +195,7 @@ def p124():
         "Online, it is even more important. Look at the camera, not the screen. Stop every few minutes to ask a question. And always prepare for the hardest question you could get – because someone will ask it."])
     left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–D) for each heading.', 'i', 4, hs='u11a9', body=heads([('The problem', 'A'), ('Online', ''), ('Structure and signposts', ''), ('Simple slides', '')]))]
     right = [photo('u11-reading', 'A bored audience looking at phones during a presentation full of text', 'Photorealistic photo, bored audience in a meeting room looking at their phones while a presenter reads a slide full of tiny text and bullet points, one person yawning, slightly humorous mood, 3:2', 'round', 'height:52mm;margin-bottom:4mm'),
-             ex(10, 'Answer the questions.', 'i', 5, hs='u11a10', body=abc(['In paragraph A, what is "death by PowerPoint"? <b>A speaker reads lots of slides full of text.</b>', 'In paragraph B, what is the simple structure? Answer in one sentence.', 'In paragraph C, how many ideas should a slide have? Write one word.',
+             ex(10, 'Answer the questions.', 'i', 5, hs='u11a10', body=abc(['In paragraph A, what is "death by PowerPoint"? <b>A speaker reads lots of slides full of text.</b>', 'In paragraph B, what simple structure does the writer suggest? Answer in one sentence.', 'In paragraph C, how many ideas should a slide have? Write one word.',
                  'In paragraph C, what should you do when you show a graph? Answer in one sentence.', 'In paragraph D, where should you look when you present online? Write two words.'], 1, nums(5))),
              ex(11, 'Find words in the text that mean …', 'i', 4, hs='u11a11', body=abc(['words that show where you are in a talk (B) <b>signposts</b>', 'the text you read from (C)', 'help, give strength to (C)', 'get ready for (D)'], 1, nums(4))),
              box('tip', 'Over to you', '<p>Look at your last presentation or a slide from work. How could you make it simpler?</p>')]
@@ -215,7 +215,7 @@ def p125():
         box('str', 'Strategy · The rule of three', '<p>People remember things in threes. Give three parts, three reasons or three key numbers – not seven. <i>Where we are, why it worked, what\'s next.</i></p>')]
     right = [lex(ex(13, 'Pausing and emphasis. Listen. Mark the pauses ( | ) and underline the stressed words.', 'i', 4, audio='11.3', body='<div class="wbox" style="font-size:12.6px;line-height:1.7"><span class="exl">EX</span>&nbsp; In our first six months | sales rose steadily | and in May | they reached | ninety-two <i>thousand</i> bars.<br>That\'s a rise of more than a thousand percent.</div><p style="font-size:11.2px;color:#5d6b7e">Pause between chunks of meaning. Stress the key word in each chunk – usually a number or a new idea.</p>'), 'u11L13'),
              ex(14, 'Listen again and read the text aloud with the same pauses. Your partner says: too fast, too slow or just right?', 'p', 3, audio='11.3'),
-             ex(15, 'Handling questions. Present a graph from page 121 for one minute. The group asks difficult questions.', 'g', 8, body=model("That's a good question. Let me show you the figures again."))]
+             ex(15, 'Handling questions. Talk about one of the graphs on page 121 for a minute. The group asks you difficult questions.', 'g', 8, body=model("That's a good question. Let me show you the figures again."))]
     return UN.two(125, 'signposting · handling questions', 'Functional language · Pronunciation', "Let's move on to …", left, right,
                   top=box('ul', 'Useful language · Signposting and questions', ul, style='padding-bottom:2mm'), lw='50%')
 
@@ -246,13 +246,13 @@ def p127():
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 166.', 'i', 4, hs='u11a22', body=abc(['Can everyone see the first <b>slide</b>?', f"I'd like to tell you&nbsp;{bl(16)} things today.", f'Then, after the influencer campaign, they rose&nbsp;{bl(22)}.',
                 f"I'm&nbsp;{bl(20)} to that.", f"That's a good&nbsp;{bl(20)}.", f'Which&nbsp;{bl(16)} me to my third point.'], 1, nums(6))),
              ex(20, 'Discuss. Why was the presentation successful? What do you think Marina wants to talk to Leo about? And why?', 'g', 5)]
-    return UN.connected(126, 11, 'The launch pitch', "It's June. The bars are now in 1,000 GoMart stores. Leo presents the first six months in Korea to Marina, Rafael and the board in São Paulo – online, from the Seoul office, late in the evening.",
+    return UN.connected(126, 11, 'The launch pitch', "It's June. The bars are now in 1,000 GoMart stores. Leo presents the results of the first six months in Korea to Marina, Rafael and the board in São Paulo – online, from the Seoul office, late in the evening.",
         ('u11-connected', 'Leo presenting online from a Seoul office at night, graph on screen', 'Photorealistic photo, a Brazilian man in his early thirties (Leo) presenting confidently on a video call from a small Seoul office at night, laptop camera, a second screen with a rising sales graph, city lights through the window, a young Korean woman (Ji-woo) watching nervously from the back, 16:9'),
         left, right, '<p>Episode 12: <i>One year later</i> – a lot has changed for Leo, Hana and Ji-woo. The final episode.</p>')
 
 def p128():
     left = [ex(24, 'Prepare a three-minute presentation of the data on your card. Plan three parts, one graph, signposts and a conclusion.', 'g', 12, body=T24)]
-    right = [ex(25, 'Present to the class. The audience asks one difficult question each.', 'g', 12),
+    right = [ex(25, 'Give your presentation to the class. Each listener asks one difficult question.', 'g', 12),
              ex(26, 'Feedback. Which presentation would you remember tomorrow?', 'c', 5, body=stars(['Clear structure in three parts', 'Signposting', 'Trends described accurately', 'Pausing and emphasis', 'Questions handled well']))]
     return UN.task(128, 'Present the results', ('u11-task', 'A small team presenting a chart to colleagues', 'Photorealistic wide banner photo, three young colleagues presenting a bar chart on a large screen to a small audience in a bright meeting room, one pointing at the chart, others listening, candid, 5:1 panoramic'),
         '<b>Scenario</b> The board wants to know how your company is doing. You have three minutes and one graph. <b>Your mission:</b> structure the talk, describe the trend clearly, use the rule of three and handle the hard questions.',
@@ -270,7 +270,7 @@ def p129():
         'rise <b>by</b> 20% · a rise <b>of</b> 20% · rise <b>to</b> 80k',
         'Interactive exercises for this unit: trends, tenses for results, the presentation blog and Episode 11.',
         ['structure a presentation with a clear beginning, middle and end.', 'use signposting language to guide my audience.', 'describe trends and graphs with verbs, nouns, adjectives and adverbs.',
-         'choose the right tense for results.', 'answer questions politely after a presentation.', 'present effectively online.'])
+         'choose the right tense for results.', 'handle questions politely after a presentation.', 'present effectively online.'])
 
 PAGES = [(n, pg(fn), lab) for n, fn, lab in [(120, p120, 'Opener'), (121, p121, 'Opener'), (122, p122, 'Vocabulary'), (123, p123, 'Grammar'), (124, p124, 'Reading'),
          (125, p125, 'Functional language & pronunciation'), (126, p127, 'Connected · Ep. 11'), (127, p126, 'Writing'), (128, p128, 'Real-world task'), (129, p129, 'In a nutshell')]]

@@ -50,7 +50,7 @@ EX = {
    ('5. dramatically → ___', ['h']), ('6. steadily → ___', ['d']), ('7. slightly → ___', ['e'])],
    note='a reach the highest point · b go up and down · c go up · d slowly and regularly · e a little · f go down · g stop changing · h very much and very fast'),
    'rise / increase → <b>c</b> (go up)'),
- 'u11a4': E(gap('4 · Describe the graph', [('They ___ in May at 90,000.', ['peaked']), ('In June they fell ___ – only 2%.', ['slightly']), ('Then they levelled ___ at about 88,000.', ['off']),
+ 'u11a4': E(gap('4 · Describe the graph', [('They ___ in May at 90,000.', ['peaked']), ('In June they fell ___ – by just 2%.', ['slightly']), ('Then they levelled ___ at about 88,000.', ['off']),
    ('Prices ___ a lot during the year: up, down, up.', ['fluctuated']), ('Online orders increased ___ – from 5,000 to 20,000.', ['dramatically', 'sharply'])],
    note='Use words from the table on page 122.'), 'Sales ___ steadily from January to April. → <b>rose</b>'),
  'u11a6': E(quiz('6 · Trends and tenses for results', [
@@ -69,7 +69,7 @@ EX = {
  'u11a9': E(gap('9 · Death by PowerPoint', [('Online → paragraph ___', ['d']), ('Structure and signposts → paragraph ___', ['b']), ('Simple slides → paragraph ___', ['c'])],
    note='Write the letter of the paragraph (A–D).'), 'The problem → paragraph <b>A</b>'),
  'u11a10': E(quiz('10 · Death by PowerPoint', [
-   ('In paragraph B, what is the simple structure?', ['start with a joke', 'tell them what you will say, say it, tell them what you said', 'show the data first'], 1),
+   ('In paragraph B, what simple structure does the writer suggest?', ['start with a joke', 'tell them what you will say, say it, tell them what you said', 'show the data first'], 1),
    ('In paragraph C, how many ideas should a slide have?', ['three', 'as many as possible', 'one'], 2),
    ('In paragraph C, what should you do when you show a graph?', ['read every number', 'show it very quickly', 'tell people what to look at'], 2),
    ('In paragraph D, where should you look when you present online?', ['the screen', 'the camera', 'your notes'], 1)]),
@@ -95,7 +95,7 @@ EX = {
  'u11a22': E(gap('19 · What they say', [("I'd like to tell you ___ things today.", ['three']), ('Then, after the influencer campaign, they rose ___.', ['dramatically']),
    ("I'm ___ to that.", ['coming']), ("That's a good ___.", ['question']), ('Which ___ me to my third point.', ['brings'])]), 'Can everyone see the first ___? → <b>slide</b>'),
  'u11can': cando('In a nutshell · Unit 11', ['structure a presentation with a clear beginning, middle and end.', 'use signposting language to guide my audience.', 'describe trends and graphs with verbs, nouns, adjectives and adverbs.',
-   'choose the right tense for results.', 'answer questions politely after a presentation.', 'present effectively online.']),
+   'choose the right tense for results.', 'handle questions politely after a presentation.', 'present effectively online.']),
 }
 
 OVERVIEW = {
@@ -132,7 +132,7 @@ PAGES = {
  '123': {'title': 'Grammar · Sales rose sharply', 'items': [
    it(6, 'Trends and tenses', 'Individual → pairs · 6 min', 6, A('EX verb · 1 adjective  2 noun  3 the Past Simple  4 the Present Perfect') + X('CONCEPT CHECK', "<i>Sales have risen this year.</i> Is this year finished? (No.) <i>Sales rose last year.</i> Is last year finished? (Yes.)")),
    it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX sharply · 1 slight  2 by  3 of  4 was  5 have risen  6 rose')),
-   it(8, 'Describe the data', 'Pairs · 5 min', 5, "<p>Students describe the table with verbs + adverbs and adjectives + nouns, using the right tense.</p>"),
+   it(8, 'Describe the data', 'Pairs · 5 min', 5, "<p>Students describe the table with verbs + adverbs and adjectives + nouns, using the correct tense.</p>"),
    bx('ul', 'Prepositions', "<p><i>rise <b>by</b> 20%</i> (the change) · <i>rise <b>to</b> 80,000</i> (the end point) · <i><b>from</b> … <b>to</b> …</i> · <i>a rise <b>of</b> 20%</i> · <i>stand <b>at</b> 60,000</i>.</p>")]},
  '124': {'title': 'Reading · Death by PowerPoint', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Show the list from the warmer. Students predict the expert advice.</p>"),
@@ -144,7 +144,7 @@ PAGES = {
    it(12, 'Signposting', 'Individual → pairs · 6 min · Audio 11.2', 6, A('EX parts · 1 First  2 Finally  3 start  4 on  5 sum')),
    it(13, 'Pausing and emphasis', 'Individual · 4 min · Audio 11.3', 4, A('EX thousand · 1 between chunks of meaning  2 to give the audience time to understand') + X('MARKED TEXT', "That's a rise | of more than | a <i>thousand</i> percent.") + X('TIP', 'Students mark | for pauses and underline stressed words in the next sentence, then read it aloud.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 11.3', 3, "<p>Pairs read the text with pauses and emphasis. The partner gives feedback: too fast, too slow, just right?</p>"),
-   it(15, 'Handling questions', 'Groups · 8 min', 8, "<p>One student presents a graph for one minute; the group asks difficult questions. The presenter uses the phrases from the table.</p>")]},
+   it(15, 'Handling questions', 'Groups · 8 min', 8, "<p>One student talks about a graph for a minute; the group asks difficult questions. The presenter uses the phrases from the table.</p>")]},
  '126': {'title': 'Connected · Episode 11: The launch pitch', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> Verdeo signed the GoMart deal. Six months after the launch, Leo presents the Korea results to Marina, Rafael and the board – online, from Seoul.</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what Leo will ask the board for. Collect ideas; check after the episode (an Asia office in Seoul).</p>"),
@@ -159,9 +159,9 @@ PAGES = {
    it(23, 'Write slides and notes', 'Individual · 15 min', 15, "<p>Students prepare three slides and short notes from the data card.</p>" + X('MODEL NOTES', "Slide 1: Today I'd like to show you how our online shop has grown this year. Slide 2: As you can see, orders have risen steadily since January – from 2,000 to 7,500 a month. That's an increase of 275%. Slide 3: There are three reasons: the new app, free delivery and our summer campaign. To sum up, the trend is very positive, and we expect 10,000 orders a month by December."))]},
  '128': {'title': 'Real-world task · Present the results', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Groups of three. Hand out the data cards (Photocopiable 21). Each group presents in three minutes.</p>"),
-   it(24, 'Prepare', 'Groups · 12 min', 12, "<p>Groups prepare an introduction with three parts, one graph, signposts and a conclusion.</p>"),
-   it(25, 'Present', 'Groups · 12 min', 12, "<p>Each group presents. The audience asks one hard question each.</p>"),
-   it(26, 'Feedback', 'Whole class · 5 min', 5, "<p>Use the criteria. Ask: <i>Which presentation would you remember tomorrow? Why?</i></p>")]},
+   it(24, 'Prepare', 'Groups · 12 min', 12, "<p>Groups prepare a presentation with three parts, one graph, signposts and a conclusion.</p>"),
+   it(25, 'Present', 'Groups · 12 min', 12, "<p>Each group presents. Each listener asks one hard question.</p>"),
+   it(26, 'Feedback', 'Whole class · 5 min', 5, "<p>Use the criteria. Ask: <i>Which presentation would you remember tomorrow? And why?</i></p>")]},
  '129': {'title': 'In a nutshell · Review and self-assessment', 'items': [
    it('', '', '', 0, "<p><b>Language review.</b> Students describe their English progress this year as a graph.</p><p><b>Self-assessment.</b> Students complete the table honestly.</p>"),
    bx('st', 'Revision and testing', "<p>Use <b>Photocopiable 21</b> (data cards) to repeat the task and <b>Photocopiable 22</b> (Trend match-up) for grammar practice. The Unit 11 test follows the photocopiables.</p>")]},
