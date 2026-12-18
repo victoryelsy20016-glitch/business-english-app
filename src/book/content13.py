@@ -48,8 +48,15 @@ def fix_ex(E):
         E['u2L21']['items'] = [it for it in E['u2L21']['items'] if it['q'] != 'Job:']
     if 'u1can' in E:                                                                                  # P3: can-do at B1+
         for it in E['u1can']['items']: it['q'] = it['q'].replace('adapt my language to formal and semi-formal situations.', 'choose polite language for formal and informal situations.')
-    if 'r1a4' in E:                                                                                   # A15
+    if 'r1a4' in E and 'eg' not in E['r1a4']:                                                         # A15
         E['r1a4']['items'][0]['answer'] = ['monday 2 june', '2 june', 'monday the second of june', '2nd june', 'june 2', 'monday 2nd june', 'monday june 2']
+    if 'r1a2' in E and 'eg' not in E['r1a2']:                                                         # R1 maquetación: worked example EX in book and app
+        d = E['r1a2']; d['eg'] = d['items'][0]['q'] + ' → <b>Two containers of snack bars – around 38,000 boxes.</b>'; d['items'] = d['items'][1:]
+    if 'r1a4' in E and 'eg' not in E['r1a4']:
+        d = E['r1a4']; d['eg'] = 'Date: <b>Monday 2 June</b>'; d['items'] = d['items'][1:]
+    if 'r1a5' in E and 'eg' not in E['r1a5']:
+        d = E['r1a5']; d['eg'] = "I work here since 2019. → <b>I've worked here since 2019.</b>"; d['items'] = d['items'][1:]
+        for n, it in enumerate(d['items'], 1): it['q'] = re.sub(r'^\d+\.', f'{n}.', it['q'])
     if 'u1a1b' in E:                                                                                  # bep-v233: new to the job
         E['u1a1b']['items'][1]['q'] = '2. … is new to the job? ___'
     if 'u1a3' in E:
@@ -79,19 +86,27 @@ def fix_ex(E):
 # ---- Teacher's notes -----------------------------------------------------
 SWAP = {'1': (14, 15), '2': (24, 25), '3': (34, 35)}    # (Connected now, Writing now)
 TB_FIX = [
+    ('ANSWERS</b>1 Two containers of snack bars – around 38,000 boxes. \xa02 They are being packed. \xa03 How long the journey', 'ANSWERS</b>EX Two containers of snack bars – around 38,000 boxes. \xa01 They are being packed. \xa02 How long the journey'),
+    ('customs documents. \xa04 Diego is working from', 'customs documents. \xa03 Diego is working from'),
+    ('ANSWERS</b>Date: Monday 2 June · Start time', 'ANSWERS</b>EX Date: Monday 2 June · Start time'),
+    ("1 I've worked / been working here since 2019. \xa02 … where the lab is? \xa03 She has worked / been working in Finance for six years. \xa04 … mind calling me back? \xa05 … are packed … \xa06 We need a new assistant. \xa07 … if / whether Tom speaks Portuguese? \xa08 … responsible for logistics. \xa09 What are you doing at the moment? – I'm writing a report. \xa010 What do you do?",
+     "EX I've worked / been working here since 2019. \xa01 … where the lab is? \xa02 She has worked / been working in Finance for six years. \xa03 … mind calling me back? \xa04 … are packed … \xa05 We need a new assistant. \xa06 … if / whether Tom speaks Portuguese? \xa07 … responsible for logistics. \xa08 What are you doing at the moment? – I'm writing a report. \xa09 What do you do?"),
+    ('1, 3, 10 → Unit 1 · 2, 4, 7 → Unit 2 · 5, 6, 8, 9 → Unit 3. Students who score below 7', 'EX, 2, 9 → Unit 1 · 1, 3, 6 → Unit 2 · 4, 5, 7, 8 → Unit 3. Students who score below 6'),
+    ("ANSWERS</b>Rules: which language and which channels to use; when meetings take place (and who has to get up early); how quickly people should reply. \xa0Small things: two minutes of small talk at the start of a call, a photo of your city, a 'thank you' in your colleague's language.",
+     'ANSWERS</b>EX São Paulo, Seoul and Rotterdam. \xa01 Which language and which channels to use; when meetings take place (and who has to get up early); how quickly people should reply. \xa02 A long misunderstanding. \xa03 Any two: two minutes of small talk at the start of a call; a photo of your city; a "thank you" in your colleague\'s language.'),
     ('1 g \xa02 c \xa03 e', '1 g \xa02 c (also b) \xa03 e'),
     ('(<i>worked, moved</i>)', '(<i>worked</i>)'),
     ('3 Sofia, Mark and Kofi all give tips', '3 Kofi'),
-    ('<b>ANSWERS</b>1 a (Leo)  2 b', '<b>ANSWERS</b>1 b (at the summit)  2 b'),
+    ('<b>ANSWERS</b>1 a (Leo) \xa02 b', '<b>ANSWERS</b>1 b (at the summit) \xa02 b'),
     ('launching in Asia next year', 'launching in Asia later this year'),
     ('b A conversation that opened a door', 'b A friendly chat in a coffee queue leads to a new business contract.'),
     ('Choose the best title', 'Choose the best summary'),
     ('Leo is on mute (the red microphone). They will probably talk about recruiting a marketing assistant in Seoul.',
      'Leo is on mute (the red microphone), so he probably feels a bit embarrassed. They will probably talk about recruiting a marketing assistant in Seoul.'),
-    ('1 b (hear Leo)  2 b (six weeks)  3 a (a link)', '1 a (staying late)  2 b (six weeks)  3 a (a link)'),
+    ('1 b (hear Leo) \xa02 b (six weeks) \xa03 a (a link)', '1 a (staying late) \xa02 b (six weeks) \xa03 a (a link)'),
     ('Accept ideas: they are at Verdeo\'s office; Leo is probably welcoming them or showing them around.',
      'Accept all ideas, e.g. the offices, the factory, the lab, the people; questions about the team, the products and the company culture.'),
-    ('1 reception  2 the marketing area  3 the lab  4 the canteen  5 the warehouse', '1 the marketing area  2 the lab  3 the canteen  4 the warehouse'),
+    ('1 reception \xa02 the marketing area \xa03 the lab \xa04 the canteen \xa05 the warehouse', '1 the marketing area \xa02 the lab \xa03 the canteen \xa04 the warehouse'),
     ('Date: Monday 3 June', 'Date: Monday 2 June'),
     ('blue c (overview) · teal d (history) · amber a (products and services) · purple f (people and structure) · red b (current projects) · grey e (values and contact)',
      'blue c (overview) · teal d (history) · amber a (products and services) · purple f (people and structure: five divisions) · red b (current projects) · grey e (values and contact)'),

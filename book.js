@@ -2186,13 +2186,13 @@ const BOOK = {
      "vec": "00ca943b"
     },
     {
-     "img": "pages/p038.jpg?v=a9d74fa9",
+     "img": "pages/p038.jpg?v=872a41e9",
      "label": "p. 38 · Review 1 · Game",
-     "hd": "c9d4887c",
-     "vec": "6cfa70d1"
+     "hd": "54d9eac8",
+     "vec": "2c49bf8d"
     },
     {
-     "img": "pages/p039.jpg?v=7f1783a8",
+     "img": "pages/p039.jpg?v=5a7915db",
      "label": "p. 39 · Review 1 · Skills",
      "hotspots": [
       {
@@ -2216,20 +2216,20 @@ const BOOK = {
        "ex": "r1a5"
       }
      ],
-     "hd": "dcdfd711",
-     "vec": "23445b77"
+     "hd": "b898c6d7",
+     "vec": "dde54847"
     },
     {
-     "img": "pages/p040.jpg?v=1b8a6c48",
+     "img": "pages/p040.jpg?v=4838cb43",
      "label": "p. 40 · Review 1 · Mediation",
-     "hd": "e56cee26",
-     "vec": "c98889e3"
+     "hd": "6a25263d",
+     "vec": "9f555750"
     },
     {
-     "img": "pages/p041.jpg?v=f38d1e88",
+     "img": "pages/p041.jpg?v=cd582a0e",
      "label": "p. 41 · Review 1 · Culture",
-     "hd": "1469f9fa",
-     "vec": "0b5e99c6"
+     "hd": "03cd20b4",
+     "vec": "12ac2334"
     }
    ],
    "tracks": [
@@ -2627,18 +2627,6 @@ const BOOK = {
      "audio": "R1",
      "items": [
       {
-       "q": "Date: ___",
-       "answer": [
-        "monday 2 june",
-        "2 june",
-        "monday the second of june",
-        "2nd june",
-        "june 2",
-        "monday 2nd june",
-        "monday june 2"
-       ]
-      },
-      {
        "q": "Start time: ___",
        "answer": [
         "830",
@@ -2671,7 +2659,8 @@ const BOOK = {
         "leo"
        ]
       }
-     ]
+     ],
+     "eg": "Date: <b>Monday 2 June</b>"
     },
     "r1a5": {
      "title": "Review 1 · 5 · Language check",
@@ -2679,23 +2668,14 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. I work here since 2019. → ___",
-       "answer": [
-        "i have worked here since 2019",
-        "i've worked here since 2019",
-        "i have been working here since 2019",
-        "i've been working here since 2019"
-       ]
-      },
-      {
-       "q": "2. Could you tell me where is the lab? → ___",
+       "q": "1. Could you tell me where is the lab? → ___",
        "answer": [
         "could you tell me where the lab is",
         "can you tell me where the lab is"
        ]
       },
       {
-       "q": "3. She is working in Finance for six years. → ___",
+       "q": "2. She is working in Finance for six years. → ___",
        "answer": [
         "she has worked in finance for six years",
         "she's worked in finance for six years",
@@ -2704,14 +2684,14 @@ const BOOK = {
        ]
       },
       {
-       "q": "4. Would you mind to call me back? → ___",
+       "q": "3. Would you mind to call me back? → ___",
        "answer": [
         "would you mind calling me back",
         "would you mind calling me back please"
        ]
       },
       {
-       "q": "5. The bars are pack by machines. → ___",
+       "q": "4. The bars are pack by machines. → ___",
        "answer": [
         "the bars are packed by machines",
         "the bars are packed by machine",
@@ -2719,7 +2699,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "6. We are needing a new assistant. → ___",
+       "q": "5. We are needing a new assistant. → ___",
        "answer": [
         "we need a new assistant",
         "we are looking for a new assistant",
@@ -2727,7 +2707,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "7. Do you know does Tom speak Portuguese? → ___",
+       "q": "6. Do you know does Tom speak Portuguese? → ___",
        "answer": [
         "do you know if tom speaks portuguese",
         "do you know whether tom speaks portuguese",
@@ -2736,25 +2716,26 @@ const BOOK = {
        ]
       },
       {
-       "q": "8. Diego is responsible of logistics. → ___",
+       "q": "7. Diego is responsible of logistics. → ___",
        "answer": [
         "diego is responsible for logistics"
        ]
       },
       {
-       "q": "9. What do you do at the moment? → What ___ at the moment?",
+       "q": "8. What do you do at the moment? → What ___ at the moment?",
        "answer": [
         "are you doing",
         "are you working on"
        ]
       },
       {
-       "q": "10. What is your work? → What ___?",
+       "q": "9. What is your work? → What ___?",
        "answer": [
         "do you do"
        ]
       }
-     ]
+     ],
+     "eg": "I work here since 2019. → <b>I've worked here since 2019.</b>"
     },
     "u3L2a": {
      "title": "2a · Who does what?",
@@ -3142,15 +3123,6 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "What is in the first order?",
-       "options": [
-        "two containers of snack bars – about 38,000 boxes",
-        "one container of crackers",
-        "38 boxes of samples"
-       ],
-       "answer": 0
-      },
-      {
        "q": "What is happening to the goods at the moment?",
        "options": [
         "They are on the ship",
@@ -3177,7 +3149,8 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "What is in the first order? → <b>Two containers of snack bars – around 38,000 boxes.</b>"
     }
    },
    "card": "pages/card-u3.jpg"
