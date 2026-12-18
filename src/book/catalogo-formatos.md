@@ -104,6 +104,6 @@ Columnas: ej. 3 · ej. 7 · ej. 9 · ej. 10 · ej. 17 · ej. 18 · ej. 21 · ej.
 | U9 | V8 | G5 | L8 | L7 | E4 | E1 | W6 | W3 | P2 + P7 | v293 (ej. 4: V9 · ej. 12: F2) |
 | U10 | V4 | G4 | L9 | L6 | E7 | E5 | W1 | W4 | P1 + P5 + P8 | v294 (ej. 4: V5 · ej. 12: F3) |
 | U11 | V1 | G3 | L2 | L5 | E3 | E6 | W5 | W3 | P2 + P9 + P7 | v295 (ej. 4: V6 · ej. 12: F4) |
-| U12 | V7 | G2 | L1 | L7 | E2 | E5 | W1 | W3 | P1 + P7 | pendiente |
+| U12 | V7 | G2 | L1 | L7 | E2 | E5 | W1 | W3 | P1 + P7 | v296 (ej. 4: V5 · ej. 12: F5 · P7 = "one strength, one thing to improve") |
 
-Orden de trabajo: U7 (v291) → U8 (v292) → U9 (v293) → U10 → U11 → U12 (un PR por unidad) y después los ajustes de U1–U6.
+Orden de trabajo: U7 (v291) → U8 (v292) → U9 (v293) → U10 (v294) → U11 (v295) → U12 (v296), un PR por unidad; ahora, los ajustes de U1–U6 y el ej. 12 de U1–U8.
