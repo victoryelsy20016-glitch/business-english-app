@@ -10637,7 +10637,7 @@ const BOOK = {
      "vec": "a7d5add8"
     },
     {
-     "img": "pages/p132.jpg?v=c43dd913",
+     "img": "pages/p132.jpg?v=4034ac6b",
      "label": "p. 132 · Vocabulary",
      "hotspots": [
       {
@@ -10651,8 +10651,8 @@ const BOOK = {
        "ex": "u12a4"
       }
      ],
-     "hd": "ac02078c",
-     "vec": "2976024a"
+     "hd": "8de432bb",
+     "vec": "621daef5"
     },
     {
      "img": "pages/p133.jpg?v=1bf96aad",
@@ -10673,7 +10673,7 @@ const BOOK = {
      "vec": "6d7c81ed"
     },
     {
-     "img": "pages/p134.jpg?v=fec2b55b",
+     "img": "pages/p134.jpg?v=74bc11bb",
      "label": "p. 134 · Reading",
      "hotspots": [
       {
@@ -10692,11 +10692,11 @@ const BOOK = {
        "ex": "u12a11"
       }
      ],
-     "hd": "1e85e577",
-     "vec": "f34c5bce"
+     "hd": "b91ef701",
+     "vec": "bfd60aa4"
     },
     {
-     "img": "pages/p135.jpg?v=4a6c05d5",
+     "img": "pages/p135.jpg?v=4d5db4b1",
      "label": "p. 135 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -10721,11 +10721,11 @@ const BOOK = {
        "audio": "12.3"
       }
      ],
-     "hd": "1a24cf62",
-     "vec": "63a85293"
+     "hd": "00196c28",
+     "vec": "7bb8f55c"
     },
     {
-     "img": "pages/p136.jpg?v=7c6e471d",
+     "img": "pages/p136.jpg?v=e2881665",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
@@ -10754,11 +10754,11 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "f06574dc",
-     "vec": "738de73b"
+     "hd": "a0f3cf82",
+     "vec": "b662d9a9"
     },
     {
-     "img": "pages/p137.jpg?v=e0bc772e",
+     "img": "pages/p137.jpg?v=5a1f1d26",
      "label": "p. 137 · Writing",
      "hotspots": [
       {
@@ -10767,8 +10767,8 @@ const BOOK = {
        "ex": "u12a16"
       }
      ],
-     "hd": "a7ad4d93",
-     "vec": "6dfebcc8"
+     "hd": "6ddd68eb",
+     "vec": "00b7c385"
     },
     {
      "img": "pages/p138.jpg?v=55a143cd",
@@ -10790,13 +10790,13 @@ const BOOK = {
      "vec": "6453fd52"
     },
     {
-     "img": "pages/p140.jpg?v=0c8b6dd0",
+     "img": "pages/p140.jpg?v=ce59f0f0",
      "label": "p. 140 · Review 4 · Game",
-     "hd": "e760342d",
-     "vec": "43798bb8"
+     "hd": "6fd37e55",
+     "vec": "2bab2528"
     },
     {
-     "img": "pages/p141.jpg?v=adb3ec9e",
+     "img": "pages/p141.jpg?v=b870ef86",
      "label": "p. 141 · Review 4 · Skills",
      "hotspots": [
       {
@@ -10820,8 +10820,8 @@ const BOOK = {
        "ex": "r4a5"
       }
      ],
-     "hd": "c94802a4",
-     "vec": "2b4a92db"
+     "hd": "8455907a",
+     "vec": "6f050e95"
     },
     {
      "img": "pages/p142.jpg?v=fc08fdf1",
@@ -10847,7 +10847,7 @@ const BOOK = {
      "id": "12.2",
      "title": "Giving feedback",
      "src": "",
-     "script": "LEO: Ji-woo, have you got ten minutes? I'd like to give you some feedback on the GoMart launch.\nJI-WOO: Sure. Should I be worried?\nLEO: Not at all. First, the store displays were excellent. GoMart said they were the best they'd seen this year. You've been managing fifty stores on your own – that's amazing.\nJI-WOO: Thank you!\nLEO: One thing you could improve is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll find more people.\nJI-WOO: You're right. I didn't want to look like I couldn't do it.\nLEO: I understand. But asking for help isn't a weakness. So, what would you like to do next?\nJI-WOO: I'd love to manage a campaign on my own.\nLEO: Then let's make that your goal for next quarter."
+     "script": "LEO: Ji-woo, have you got ten minutes? I'd like to give you some feedback on the GoMart launch.\nJI-WOO: Sure. Should I be worried?\nLEO: Not at all. First, the store displays were excellent. GoMart said they were the best they'd seen this year. You've been managing fifty stores on your own – that's amazing.\nJI-WOO: Thank you!\nLEO: One thing you could improve is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll get you more help.\nJI-WOO: You're right. I didn't want to look like I couldn't do it.\nLEO: I understand. But asking for help isn't a weakness. So, what would you like to do next?\nJI-WOO: I'd love to manage a campaign on my own.\nLEO: Then let's make that your goal for next quarter."
     },
     {
      "id": "12.3",
@@ -11028,7 +11028,7 @@ const BOOK = {
       }
      ],
      "note": "Use words from the table on page 132.",
-     "eg": "Get a ___ to manager in the next year. → <b>promotion</b>"
+     "eg": "Get a ___ to manager within a year. → <b>promotion</b>"
     },
     "u12a6": {
      "title": "6 · Present Perfect Continuous and third conditional",
@@ -11413,7 +11413,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Verdeo is launching in Japan because of Min-jun.",
+       "q": "Ji-woo's interview was last week.",
        "options": [
         "True",
         "False"
@@ -11797,10 +11797,10 @@ const BOOK = {
      "vec": "0932de01"
     },
     {
-     "img": "pages/p167.jpg?v=2aa97dd2",
+     "img": "pages/p167.jpg?v=66410070",
      "label": "p. 167 · Audioscripts",
-     "hd": "db710f8b",
-     "vec": "da0bea85"
+     "hd": "2888a0a6",
+     "vec": "a8985131"
     }
    ],
    "tracks": [],

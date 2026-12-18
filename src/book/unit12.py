@@ -172,7 +172,7 @@ def p132():
             ('set a goal', 'decide what you want to achieve'), ('promotion', 'a move to a more important job'), ('relocate', 'move to live and work in another place'),
             ('mentor', 'an experienced adviser'), ('work-life balance', 'a healthy mix of work and private life')]
     goals = ('<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:13.2px;margin-top:2.4mm;width:96%">My goals this year'
-             + abc([f'Get a&nbsp;{fb("promotion", 22)} to manager in the next year.', f"Learn to&nbsp;{bl(20)} – I can't do everything!", f'Ask Leo to be my&nbsp;{bl(20)}.',
+             + abc([f'Get a&nbsp;{fb("promotion", 22)} to manager within a year.', f"Learn to&nbsp;{bl(20)} – I can't do everything!", f'Ask Leo to be my&nbsp;{bl(20)}.',
                     f'Ask for&nbsp;{bl(20)} feedback every month.', f'Be ready to&nbsp;{bl(20)} to Tokyo.', f'Better work-life&nbsp;{bl(20)}: no emails after 9&nbsp;p.m.!'], 1, nums(6)).replace('class="abc" style="', 'class="abc" style="font-size:13.2px;line-height:1.6;', 1) + '</div>')
     right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u12a3', body=mrows([('delegate', 'e'), ('promotion', 'd'), ('empower', 'b'), ('work-life balance', 'f'), ('motivate', 'c'), ('mentor', 'a'), ('relocate', 'h'), ('constructive', 'g')],
                 ['an experienced adviser', 'give people freedom to decide', 'make someone want to work hard', 'a move to a more important job', 'give part of your work to someone', 'a healthy mix of work and private life', 'helpful, with the aim of improving', 'move to live and work in another place'])),
@@ -201,7 +201,7 @@ def p134():
     text = UN.reading_text('Text 12.1 · From a leadership magazine', 'What makes a good leader?', [
         "For many years, people thought that leaders were born, not made: confident, loud and always in control. Today, most research tells a different story. Many of the best leaders are quiet people who are very good at listening.",
         "In a large study of successful teams, one factor was more important than any other: psychological safety. In these teams, people were not afraid to make mistakes, ask questions or disagree with the boss. And the person who made people feel safe was usually the leader.",
-        "Good leaders do three things well. They delegate, which means trusting people to do work their own way. They give regular feedback, both positive and constructive – not just once a year. And they help each person to grow, often by acting as a mentor.",
+        "Good leaders do three things well. They delegate, which means trusting people to do work their own way. They give regular feedback, both positive and constructive – not just once a year. And they help each person grow, often by acting as a mentor.",
         "Leadership styles also change with culture. A style that seems direct and efficient in one country can feel rude in another. The best international leaders learn to adapt – and they never stop asking their teams what they need."])
     left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–D) for each heading.', 'i', 4, hs='u12a9', body=heads([('Old ideas', 'A'), ('Culture', ''), ('Feeling safe', ''), ('Three things good leaders do', '')]))]
     right = [photo('u12-reading', 'A relaxed team meeting where a junior colleague disagrees with the boss', 'Photorealistic photo, relaxed team meeting, a young colleague confidently disagreeing with a senior manager who listens with interest, other team members nodding, bright modern office, 3:2', 'round', 'height:52mm;margin-bottom:4mm'),
@@ -224,7 +224,7 @@ def p135():
         ('JI-WOO', 'Sure. Should I be worried?'),
         ('LEO', f"Not at all. First, the store displays were&nbsp;{gp(1, 20)}. GoMart said they were the best they'd seen this year. You've been&nbsp;{gp(2, 20)} fifty stores on your own – that's amazing."),
         ('JI-WOO', 'Thank you!'),
-        ('LEO', f"One thing you could&nbsp;{gp(3, 18)} is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll find more people."),
+        ('LEO', f"One thing you could&nbsp;{gp(3, 18)} is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll get you more help."),
         ('JI-WOO', "You're right. I didn't want to look like I couldn't do it."),
         ('LEO', f"I understand. But asking for help isn't a&nbsp;{gp(4, 20)}. So, what would you like to do next?"),
         ('JI-WOO', "I'd love to manage a campaign on my own."),
@@ -243,7 +243,7 @@ T24 = table(['STAR', 'My notes'], [[EXL + '&nbsp; Situation', 'Last year, a big 
 def p136():
     m = mail('<b>To</b> careers@verdeo.com · <b>Subject</b> Application: Marketing Manager, Japan launch', [
         '<span class="hl1">Dear Ms Kim,<br>I am writing to apply for the position of Marketing Manager for the Japan launch, advertised on the Verdeo intranet.</span>',
-        '<span class="hl2">For the past year and a half, I have been working as Marketing Assistant in the Seoul office. I have been managing our convenience store campaigns, and last year I organised the launch in 50 GoMart stores, which increased sales by 40%.</span>',
+        '<span class="hl2">For the past year and a half, I have been working as a Marketing Assistant in the Seoul office. I have been managing our convenience store campaigns, and last year I organised the launch in 50 GoMart stores, which increased sales by 40%.</span>',
         '<span class="hl3">I am particularly good at solving problems under pressure, and I enjoy working with partners from different cultures. I speak Korean, English and some Japanese, and I would be happy to relocate to Tokyo.</span>',
         '<span class="hl4">I would welcome the opportunity to discuss my application at an interview. Thank you for your time.<br>Yours sincerely,<br>Ji-woo Park</span>'])
     ad = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.2px;margin:2.4mm 0 4mm;width:96%">JOB · Events Coordinator<br>Global conference company&nbsp;·&nbsp;Lisbon<br>– events for 300+ guests<br>– English + one other language<br>– problem-solver, team player<br>– apply with CV + cover letter</div>'
@@ -257,7 +257,7 @@ def p136():
 def p137():
     left = [ex(16, 'Look at the photo. What has changed since Episode 6 in Busan?', 'p', 3),
             ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='12.4', hs='u12a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ['Leo has been Head of Asia for a year.', 'Marina is unhappy with the numbers.', 'Hana has been interviewing for the Japan launch.', 'Ji-woo talked about the wrong delivery in her interview.', 'Ji-woo says no to the job.', 'Leo is wearing the shirt from Busan.'])) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='12.4', hs='u12a21', body=lrows_ex(("Leo thinks it's the best job he has ever had.", True), ['Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', 'Verdeo is launching in Japan because of Min-jun.']))]
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='12.4', hs='u12a21', body=lrows_ex(("Leo thinks it's the best job he has ever had.", True), ['Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', "Ji-woo's interview was last week."]))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 167.', 'i', 4, hs='u12a22', body=abc(["We've been working non-<b>stop</b> since the GoMart deal.", f"She's been&nbsp;{bl(22)} all week for the Japan launch.", f"She's been doing half of that job for&nbsp;{bl(18)} already.",
                 f"I won't let you&nbsp;{bl(16)}.", f"If you'd asked for help last year, you&nbsp;{bl(20)} have been so tired.", f"If you hadn't hired Ji-woo, we wouldn't have&nbsp;{bl(18)} our Japan manager."], 1, nums(6))),
              ex(20, 'Discuss. Which character has changed most since Unit 1? And why? Where will they be in five years?', 'g', 5)]
