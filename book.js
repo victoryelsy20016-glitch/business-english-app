@@ -17,7 +17,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p008.jpg?v=f7cfc5be",
+     "img": "pages/p008.jpg?v=200c2a09",
      "label": "p. 8 · Opener",
      "hotspots": [
       {
@@ -26,11 +26,11 @@ const BOOK = {
        "ex": "u1a1b"
       }
      ],
-     "hd": "da82d056",
-     "vec": "51e78084"
+     "hd": "63eafa14",
+     "vec": "e2c5ab01"
     },
     {
-     "img": "pages/p009.jpg?v=c29b52df",
+     "img": "pages/p009.jpg?v=0ccfbbbc",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,11 +40,11 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "5242813e",
-     "vec": "430d0c22"
+     "hd": "86fc098e",
+     "vec": "f720ebe5"
     },
     {
-     "img": "pages/p010.jpg?v=251878d4",
+     "img": "pages/p010.jpg?v=ddd0d21c",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,11 +58,11 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "23140fad",
-     "vec": "b52eee25"
+     "hd": "f243db54",
+     "vec": "9dbc0180"
     },
     {
-     "img": "pages/p011.jpg?v=e081c38e",
+     "img": "pages/p011.jpg?v=18a89acc",
      "label": "p. 11 · Grammar",
      "hotspots": [
       {
@@ -72,15 +72,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 51,
+       "y": 50.1,
        "ex": "u1a7"
       }
      ],
-     "hd": "e0cfd12b",
-     "vec": "a2557a27"
+     "hd": "8bb52539",
+     "vec": "a4573c32"
     },
     {
-     "img": "pages/p012.jpg?v=3c4f2056",
+     "img": "pages/p012.jpg?v=26a49389",
      "label": "p. 12 · Reading",
      "hotspots": [
       {
@@ -95,15 +95,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 62.2,
+       "y": 65.5,
        "ex": "u1a11"
       }
      ],
-     "hd": "fb58018a",
-     "vec": "8091a854"
+     "hd": "e4457bd8",
+     "vec": "a710fa2c"
     },
     {
-     "img": "pages/p013.jpg?v=990326ef",
+     "img": "pages/p013.jpg?v=9ef52da2",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -124,16 +124,16 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 59.6,
+       "y": 59.1,
        "audio": "1.3b",
        "lex": "u1L15"
       }
      ],
-     "hd": "8e151080",
-     "vec": "b8ada7a4"
+     "hd": "8963f66a",
+     "vec": "c118141f"
     },
     {
-     "img": "pages/p014.jpg?v=3e69bf21",
+     "img": "pages/p014.jpg?v=f1b466b3",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -147,22 +147,22 @@ const BOOK = {
        "ex": "u1a21"
       },
       {
-       "x": 3.6,
-       "y": 76,
+       "x": 96.4,
+       "y": 42.7,
        "audio": "1.4b",
        "lex": "u1L22"
       },
       {
        "x": 96.4,
-       "y": 42.7,
+       "y": 62.7,
        "ex": "u1a23"
       }
      ],
-     "hd": "e92f4be7",
-     "vec": "72ca4d87"
+     "hd": "223356b6",
+     "vec": "e8038311"
     },
     {
-     "img": "pages/p015.jpg?v=073c0c06",
+     "img": "pages/p015.jpg?v=f18755ef",
      "label": "p. 15 · Writing",
      "hotspots": [
       {
@@ -171,17 +171,17 @@ const BOOK = {
        "ex": "u1a16"
       }
      ],
-     "hd": "40700cd9",
-     "vec": "ffa1f79a"
+     "hd": "a83d1205",
+     "vec": "efaf59cc"
     },
     {
-     "img": "pages/p016.jpg?v=c23fbe20",
+     "img": "pages/p016.jpg?v=a147a22b",
      "label": "p. 16 · Real-world task",
-     "hd": "b18741d2",
-     "vec": "e75366b1"
+     "hd": "bd3e1205",
+     "vec": "fb068fae"
     },
     {
-     "img": "pages/p017.jpg?v=e49cad7d",
+     "img": "pages/p017.jpg?v=a374e468",
      "label": "p. 17 · In a nutshell",
      "hotspots": [
       {
@@ -190,8 +190,8 @@ const BOOK = {
        "ex": "u1can"
       }
      ],
-     "hd": "3e2d2f2d",
-     "vec": "ad5e7036"
+     "hd": "acc344ee",
+     "vec": "7a79e894"
     }
    ],
    "tracks": [
@@ -239,42 +239,37 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. … has changed careers? ___",
-       "answer": [
-        "james"
-       ]
-      },
-      {
-       "q": "2. … is new to the job? ___",
+       "q": "1. … is new to the job? ___",
        "answer": [
         "kofi"
        ]
       },
       {
-       "q": "3. … repeats people's names? ___",
+       "q": "2. … repeats people's names? ___",
        "answer": [
         "kofi"
        ]
       },
       {
-       "q": "4. … meets clients at conferences? ___",
+       "q": "3. … meets clients at conferences? ___",
        "answer": [
         "james"
        ]
       },
       {
-       "q": "5. … has a client meeting today? ___",
+       "q": "4. … has a client meeting today? ___",
        "answer": [
         "mark"
        ]
       },
       {
-       "q": "6. … travels a lot for work? ___",
+       "q": "5. … travels a lot for work? ___",
        "answer": [
         "sofia"
        ]
       }
-     ]
+     ],
+     "eg": "has changed careers? → <b>James</b>"
     },
     "u1a3": {
      "title": "3 · Make collocations",
@@ -282,55 +277,50 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1 exchange ___",
-       "answer": [
-        "g"
-       ]
-      },
-      {
-       "q": "2 build ___",
+       "q": "1. build ___",
        "answer": [
         "c",
         "b"
        ]
       },
       {
-       "q": "3 follow up ___",
+       "q": "2. follow up ___",
        "answer": [
         "e"
        ]
       },
       {
-       "q": "4 make ___",
+       "q": "3. make ___",
        "answer": [
         "b"
        ]
       },
       {
-       "q": "5 gain ___",
+       "q": "4. gain ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "6 take on ___",
+       "q": "5. take on ___",
        "answer": [
         "f"
        ]
       },
       {
-       "q": "7 achieve ___",
+       "q": "6. achieve ___",
        "answer": [
         "d"
        ]
       },
       {
-       "q": "8 attend ___",
+       "q": "7. attend ___",
        "answer": [
         "a"
        ]
       }
-     ]
+     ],
+     "eg": "exchange → <b>g</b> (contact details)"
     },
     "u1a4": {
      "title": "4 · Complete the sentences",
@@ -338,37 +328,32 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. I've worked in retail for ten years, but I'd like to change my ___ and become a nurse.",
-       "answer": [
-        "career path"
-       ]
-      },
-      {
-       "q": "2. I know a lot about data analysis – it's my main ___.",
+       "q": "1. I know a lot about data analysis – it's my main ___.",
        "answer": [
         "area of expertise"
        ]
       },
       {
-       "q": "3. Thanks for the meeting. I'll ___ on our discussion with a short email on Monday.",
+       "q": "2. Thanks for the meeting. I'll ___ on our discussion with a short email on Monday.",
        "answer": [
         "follow up"
        ]
       },
       {
-       "q": "4. Small talk about hobbies helps you ___ with a new client.",
+       "q": "3. Small talk about hobbies helps you ___ with a new client.",
        "answer": [
         "build rapport",
         "establish rapport"
        ]
       },
       {
-       "q": "5. Her ___ include planning events and managing the budget.",
+       "q": "4. Her ___ include planning events and managing the budget.",
        "answer": [
         "responsibilities"
        ]
       }
-     ]
+     ],
+     "eg": "I've worked in retail for ten years, but I'd like to change my ___ and become a nurse. → <b>career path</b>"
     },
     "u1a7": {
      "title": "7 · Daniel's profile",
@@ -376,33 +361,26 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Daniel ___ (work) as a project manager for a solar energy company.",
-       "answer": [
-        "works",
-        "is working"
-       ]
-      },
-      {
-       "q": "2. He ___ (study) engineering in Munich from 2009 to 2014.",
+       "q": "1. He ___ (study) engineering in Munich from 2009 to 2014.",
        "answer": [
         "studied"
        ]
       },
       {
-       "q": "3. He ___ (manage) projects in four countries so far.",
+       "q": "2. He ___ (manage) projects in four countries so far.",
        "answer": [
         "has managed",
         "'s managed"
        ]
       },
       {
-       "q": "4. He ___ (join) his current company in 2019.",
+       "q": "3. He ___ (join) his current company in 2019.",
        "answer": [
         "joined"
        ]
       },
       {
-       "q": "5. He ___ (live) in Hamburg since 2017.",
+       "q": "4. He ___ (live) in Hamburg since 2017.",
        "answer": [
         "has lived",
         "'s lived",
@@ -410,24 +388,25 @@ const BOOK = {
        ]
       },
       {
-       "q": "6. Every month, he ___ (visit) construction sites.",
+       "q": "5. Every month, he ___ (visit) construction sites.",
        "answer": [
         "visits"
        ]
       },
       {
-       "q": "7. In 2015, he ___ (spend) six months in Chile.",
+       "q": "6. In 2015, he ___ (spend) six months in Chile.",
        "answer": [
         "spent"
        ]
       },
       {
-       "q": "8. ___ you ever given a presentation in English?",
+       "q": "7. ___ you ever given a presentation in English?",
        "answer": [
         "have"
        ]
       }
-     ]
+     ],
+     "eg": "Daniel ___ (work) as a project manager for a solar energy company. → <b>works</b>"
     },
     "u1a9": {
      "title": "9 · Reading for gist",
@@ -450,13 +429,6 @@ const BOOK = {
      "note": "Complete the dialogue. Then listen and check.",
      "type": "gap",
      "items": [
-      {
-       "q": "S: Excuse me, I don't ___. Is this seat free?",
-       "answer": [
-        "think we've met",
-        "think we have met"
-       ]
-      },
       {
        "q": "S: Thanks. I'm Sara, ___.",
        "answer": [
@@ -491,7 +463,8 @@ const BOOK = {
        ]
       }
      ],
-     "audio": "1.2"
+     "audio": "1.2",
+     "eg": "S: Excuse me, I don't ___. Is this seat free? → <b>think we've met</b>"
     },
     "u1a21": {
      "title": "17 · Episode 1: the big picture",
@@ -499,34 +472,26 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "1. Where did Hana and Tom meet?",
+       "q": "1. How well do Hana and Tom know each other?",
        "options": [
-        "in London",
-        "at the summit",
-        "in Seoul"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "2. How well do Hana and Tom know each other?",
-       "options": [
-        "old colleagues",
         "they met a few minutes ago",
+        "old colleagues",
         "they are friends"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
-       "q": "3. Why does the conversation end?",
+       "q": "2. Why does the conversation end?",
        "options": [
         "Hana has to make a call",
-        "a session is starting",
-        "Leo needs to leave"
+        "Leo needs to leave",
+        "a session is starting"
        ],
-       "answer": 1
+       "answer": 2
       }
      ],
-     "audio": "1.4"
+     "audio": "1.4",
+     "eg": "Where did Hana and Tom meet? → <b>at the summit</b>"
     },
     "u1L2a": {
      "title": "2a · The welcome session",
@@ -534,47 +499,6 @@ const BOOK = {
      "type": "gap",
      "audio": "1.1",
      "items": [
-      {
-       "q": "Rania · Job → ___",
-       "answer": [
-        "accountant",
-        "an accountant"
-       ]
-      },
-      {
-       "q": "Rania · Company / industry → ___",
-       "answer": [
-        "engineering company",
-        "an engineering company",
-        "engineering"
-       ]
-      },
-      {
-       "q": "Rania · City → ___",
-       "answer": [
-        "Cairo"
-       ]
-      },
-      {
-       "q": "Lucas · Job → ___",
-       "answer": [
-        "customer service",
-        "works in customer service"
-       ]
-      },
-      {
-       "q": "Lucas · Company / industry → ___",
-       "answer": [
-        "airline",
-        "an airline"
-       ]
-      },
-      {
-       "q": "Lucas · City → ___",
-       "answer": [
-        "Lisbon"
-       ]
-      },
       {
        "q": "Mei · Job → ___",
        "answer": [
@@ -620,8 +544,29 @@ const BOOK = {
        "answer": [
         "Prague"
        ]
+      },
+      {
+       "q": "Lucas · Job → ___",
+       "answer": [
+        "customer service",
+        "works in customer service"
+       ]
+      },
+      {
+       "q": "Lucas · Company / industry → ___",
+       "answer": [
+        "airline",
+        "an airline"
+       ]
+      },
+      {
+       "q": "Lucas · City → ___",
+       "answer": [
+        "Lisbon"
+       ]
       }
-     ]
+     ],
+     "eg": "Rania · <b>accountant · engineering company · Cairo</b>"
     },
     "u1L14": {
      "title": "14 · Sentence stress",
@@ -629,15 +574,6 @@ const BOOK = {
      "type": "quiz",
      "audio": "1.3",
      "items": [
-      {
-       "q": "Nice to meet you.",
-       "options": [
-        "Nice",
-        "meet",
-        "you"
-       ],
-       "answer": 1
-      },
       {
        "q": "What do you do?",
        "options": [
@@ -665,7 +601,8 @@ const BOOK = {
        ],
        "answer": 2
       }
-     ]
+     ],
+     "eg": "Nice to meet you. → <b>meet</b>"
     },
     "u1L15": {
      "title": "15 · Up or down?",
@@ -673,14 +610,6 @@ const BOOK = {
      "type": "quiz",
      "audio": "1.3b",
      "items": [
-      {
-       "q": "What brings you here?",
-       "options": [
-        "↗ up",
-        "↘ down"
-       ],
-       "answer": 1
-      },
       {
        "q": "Have you been to this event before?",
        "options": [
@@ -705,7 +634,8 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "What brings you here? → <b>↘ down</b>"
     },
     "u1L22": {
      "title": "18 · Leo, Hana and Tom",
@@ -713,42 +643,6 @@ const BOOK = {
      "type": "gap",
      "audio": "1.4b",
      "items": [
-      {
-       "q": "Leo · Job → ___",
-       "answer": [
-        "marketing manager",
-        "a marketing manager",
-        "marketing"
-       ]
-      },
-      {
-       "q": "Leo · Industry → ___",
-       "answer": [
-        "food-tech",
-        "food tech",
-        "food-tech start-up",
-        "a food-tech start-up",
-        "food tech start-up",
-        "plant-based snacks",
-        "snacks",
-        "food",
-        "food industry"
-       ]
-      },
-      {
-       "q": "Leo · Extra detail → ___",
-       "answer": [
-        "launching in Asia",
-        "launching in Asia later this year",
-        "launch in Asia",
-        "planning to launch in Asia",
-        "plans to launch in Asia",
-        "São Paulo",
-        "sao paulo",
-        "lives in São Paulo",
-        "makes plant-based snacks"
-       ]
-      },
       {
        "q": "Hana · Job → ___",
        "answer": [
@@ -814,22 +708,14 @@ const BOOK = {
         "fintech sessions"
        ]
       }
-     ]
+     ],
+     "eg": "Leo · <b>marketing manager · food tech · launching in Asia</b>"
     },
     "u1a6": {
      "title": "6 · Which tense?",
      "note": "Look at sentences a–f in your book.",
      "type": "quiz",
      "items": [
-      {
-       "q": "Which sentences describe a current job or a regular activity?",
-       "options": [
-        "a and b",
-        "c and d",
-        "e and f"
-       ],
-       "answer": 0
-      },
       {
        "q": "Which sentences connect the past and the present?",
        "options": [
@@ -866,22 +752,14 @@ const BOOK = {
        ],
        "answer": 2
       }
-     ]
+     ],
+     "eg": "Which sentences describe a current job or a regular activity? → <b>a and b</b>"
     },
     "u1a10": {
      "title": "10 · Ten minutes before the keynote",
      "note": "Read again and choose the correct answer.",
      "type": "quiz",
      "items": [
-      {
-       "q": "Where is Daniel's company based?",
-       "options": [
-        "Lisbon",
-        "Hamburg",
-        "Munich"
-       ],
-       "answer": 1
-      },
       {
        "q": "What does Priya's app help nurses do?",
        "options": [
@@ -918,20 +796,14 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "Where is Daniel's company based? → <b>In Hamburg.</b>"
     },
     "u1a11": {
      "title": "11 · Find the words",
      "note": "Write the word or phrase from the text.",
      "type": "gap",
      "items": [
-      {
-       "q": "becoming full of people → filling ___",
-       "answer": [
-        "up",
-        "up fast"
-       ]
-      },
       {
        "q": "hearing something by accident → ___",
        "answer": [
@@ -952,25 +824,14 @@ const BOOK = {
         "a contract"
        ]
       }
-     ]
+     ],
+     "eg": "becoming full of people → <b>filling up</b>"
     },
     "u1a16": {
      "title": "21 · Marta's profile",
      "note": "What is the purpose of each part?",
      "type": "quiz",
      "items": [
-      {
-       "q": "Blue: “Hello, I'm Marta Ruiz, a learning and development coordinator based in Valencia …”",
-       "options": [
-        "name, role and location",
-        "current responsibilities",
-        "past career history",
-        "achievements",
-        "interests and goals",
-        "invitation to connect"
-       ],
-       "answer": 0
-      },
       {
        "q": "Teal: “I currently design online training programmes …”",
        "options": [
@@ -1031,7 +892,8 @@ const BOOK = {
        ],
        "answer": 5
       }
-     ]
+     ],
+     "eg": "Blue: “Hello, I'm Marta Ruiz, a learning and development coordinator based in Valencia …” → <b>name, role and location</b>"
     },
     "u1a23": {
      "title": "19 · Which expressions do they use?",
@@ -1039,14 +901,6 @@ const BOOK = {
      "type": "quiz",
      "audio": "1.4",
      "items": [
-      {
-       "q": "Do you mind if I join you?",
-       "options": [
-        "✓ Yes, they use it",
-        "✗ No"
-       ],
-       "answer": 0
-      },
       {
        "q": "May I introduce myself?",
        "options": [
@@ -1103,7 +957,8 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "Do you mind if I join you? → <b>✓ Yes, they use it</b>"
     },
     "u1can": {
      "title": "In a nutshell · Unit 1",
@@ -1218,10 +1073,10 @@ const BOOK = {
       }
      ],
      "hd": "fa8ec8fb",
-     "vec": "a29af377"
+     "vec": "0fdaef54"
     },
     {
-     "img": "pages/p023.jpg?v=7412094e",
+     "img": "pages/p023.jpg?v=69161b15",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1246,11 +1101,11 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "e3d9fd43",
-     "vec": "36a79090"
+     "hd": "132550e7",
+     "vec": "c1b1fdbb"
     },
     {
-     "img": "pages/p024.jpg?v=c806f7bd",
+     "img": "pages/p024.jpg?v=583e6728",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1265,7 +1120,7 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.9,
+       "y": 63.7,
        "audio": "2.4b",
        "lex": "u2L21"
       },
@@ -1275,8 +1130,8 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "6f55a23d",
-     "vec": "0b34e3fa"
+     "hd": "fa983206",
+     "vec": "b7332258"
     },
     {
      "img": "pages/p025.jpg?v=e60f8b6c",
@@ -1627,16 +1482,7 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "1. Leo thanks Hana for …",
-       "options": [
-        "staying late",
-        "sending the link",
-        "reading his email"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "2. The recruitment process usually takes about …",
+       "q": "1. The recruitment process usually takes about …",
        "options": [
         "two weeks",
         "six weeks",
@@ -1645,7 +1491,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "3. Tom joins the call because he wants …",
+       "q": "2. Tom joins the call because he wants …",
        "options": [
         "a link",
         "a job",
@@ -1654,7 +1500,8 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "2.4"
+     "audio": "2.4",
+     "eg": "Leo thanks Hana for … → <b>staying late</b>"
     },
     "u2a22": {
      "title": "19 · Who says it?",
@@ -1662,42 +1509,37 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Could you tell me how long the process usually takes? ___",
-       "answer": [
-        "l"
-       ]
-      },
-      {
-       "q": "2. I was wondering if you could send me a short job description. ___",
+       "q": "1. I was wondering if you could send me a short job description. ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "3. Can I get back to you on that? ___",
+       "q": "2. Can I get back to you on that? ___",
        "answer": [
         "l"
        ]
       },
       {
-       "q": "4. Would you mind sending me the link? ___",
+       "q": "3. Would you mind sending me the link? ___",
        "answer": [
         "t"
        ]
       },
       {
-       "q": "5. Not at all. I'll put it in the chat now. ___",
+       "q": "4. Not at all. I'll put it in the chat now. ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "6. Let's touch base again next Friday. ___",
+       "q": "5. Let's touch base again next Friday. ___",
        "answer": [
         "h"
        ]
       }
-     ]
+     ],
+     "eg": "Could you tell me how long the process usually takes? → <b>L</b>"
     },
     "u2L2a": {
      "title": "2a · Tom's voicemail",
@@ -1827,7 +1669,8 @@ const BOOK = {
         "next friday at the same time"
        ]
       }
-     ]
+     ],
+     "eg": "Job → <b>marketing assistant</b>"
     },
     "u2a6": {
      "title": "6 · Direct or polite?",
@@ -5189,7 +5032,7 @@ const BOOK = {
      "vec": "63569e88"
     },
     {
-     "img": "pages/p064.jpg?v=5e8eecfb",
+     "img": "pages/p064.jpg?v=649ade05",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5208,8 +5051,8 @@ const BOOK = {
        "ex": "u6a4b"
       }
      ],
-     "hd": "6fd51bc9",
-     "vec": "57c07894"
+     "hd": "bde149e6",
+     "vec": "87571e0a"
     },
     {
      "img": "pages/p065.jpg?v=e7e2b534",
@@ -5253,7 +5096,7 @@ const BOOK = {
      "vec": "80091e39"
     },
     {
-     "img": "pages/p067.jpg?v=c80e6461",
+     "img": "pages/p067.jpg?v=e3b6f87c",
      "label": "p. 67 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -5278,11 +5121,11 @@ const BOOK = {
        "audio": "6.3"
       }
      ],
-     "hd": "1c40c3ad",
-     "vec": "9f806e09"
+     "hd": "19d4c168",
+     "vec": "44809905"
     },
     {
-     "img": "pages/p068.jpg?v=b0c1f356",
+     "img": "pages/p068.jpg?v=116d7f38",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5311,8 +5154,8 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "2ccfd2df",
-     "vec": "cc3fdc1e"
+     "hd": "77c56ca3",
+     "vec": "309114a5"
     },
     {
      "img": "pages/p069.jpg?v=9c57e5fd",
@@ -5353,7 +5196,7 @@ const BOOK = {
      "vec": "fd5e4dac"
     },
     {
-     "img": "pages/p073.jpg?v=e384a90f",
+     "img": "pages/p073.jpg?v=66a8f4bc",
      "label": "p. 73 · Review 2 · Skills",
      "hotspots": [
       {
@@ -5377,8 +5220,8 @@ const BOOK = {
        "ex": "r2a5"
       }
      ],
-     "hd": "970bd0aa",
-     "vec": "4e6516db"
+     "hd": "58cfb36b",
+     "vec": "4e6033d7"
     },
     {
      "img": "pages/p074.jpg?v=3c335e03",
@@ -5387,10 +5230,10 @@ const BOOK = {
      "vec": "57c6cc08"
     },
     {
-     "img": "pages/p075.jpg?v=7a7327e6",
+     "img": "pages/p075.jpg?v=80017e43",
      "label": "p. 75 · Review 2 · Culture",
-     "hd": "56f36f5f",
-     "vec": "f2fb43a5"
+     "hd": "cc95eb25",
+     "vec": "5e388736"
     }
    ],
    "tracks": [
@@ -6254,7 +6097,7 @@ const BOOK = {
       }
      ],
      "hd": "0c7d07b0",
-     "vec": "73837a83"
+     "vec": "2b0c76f1"
     },
     {
      "img": "pages/p079.jpg?v=2b1d0f06",
@@ -6298,7 +6141,7 @@ const BOOK = {
      "vec": "58a200dc"
     },
     {
-     "img": "pages/p081.jpg?v=dcb6d35e",
+     "img": "pages/p081.jpg?v=91f5b60c",
      "label": "p. 81 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -6323,11 +6166,11 @@ const BOOK = {
        "audio": "7.3"
       }
      ],
-     "hd": "2d165def",
-     "vec": "37c83b89"
+     "hd": "12389f89",
+     "vec": "82e2e6d0"
     },
     {
-     "img": "pages/p082.jpg?v=e72c5e12",
+     "img": "pages/p082.jpg?v=5a78d39c",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -6356,8 +6199,8 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "25952538",
-     "vec": "e6450142"
+     "hd": "22419cf2",
+     "vec": "24eec25d"
     },
     {
      "img": "pages/p083.jpg?v=7d37a86a",
@@ -6376,8 +6219,7 @@ const BOOK = {
      "img": "pages/p084.jpg?v=24ed6275",
      "label": "p. 84 · Real-world task",
      "hd": "c9ff2e44",
-     "vec": "fa0a97fc",
-     "hotspots": []
+     "vec": "fa0a97fc"
     },
     {
      "img": "pages/p085.jpg?v=f8d2a7b5",
@@ -6410,7 +6252,7 @@ const BOOK = {
      "id": "7.3",
      "title": "Sounding sympathetic",
      "src": "",
-     "script": "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end."
+     "script": "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."
     },
     {
      "id": "7.4",
@@ -11659,148 +11501,148 @@ const BOOK = {
    "kind": "extras",
    "pages": [
     {
-     "img": "pages/p144.jpg?v=73c440d7",
+     "img": "pages/p144.jpg?v=1c25acf4",
      "label": "p. 144 · Grammar overview",
-     "hd": "06983530",
-     "vec": "006d41a4"
+     "hd": "52795d38",
+     "vec": "f29c2f3c"
     },
     {
-     "img": "pages/p145.jpg?v=b08485b1",
+     "img": "pages/p145.jpg?v=1ddf7b99",
      "label": "p. 145 · Grammar overview",
-     "hd": "aef9c149",
-     "vec": "8e3e6cff"
+     "hd": "9f0747dd",
+     "vec": "94adb0d9"
     },
     {
-     "img": "pages/p146.jpg?v=6a73f107",
+     "img": "pages/p146.jpg?v=48162ce6",
      "label": "p. 146 · Grammar overview",
-     "hd": "49278aee",
-     "vec": "9a6c32dc"
+     "hd": "1e88f033",
+     "vec": "0c6cad8c"
     },
     {
-     "img": "pages/p147.jpg?v=932163fa",
+     "img": "pages/p147.jpg?v=fd8251b4",
      "label": "p. 147 · Grammar overview",
-     "hd": "9d298998",
-     "vec": "b89e0657"
+     "hd": "f1ea871f",
+     "vec": "01e2a948"
     },
     {
-     "img": "pages/p148.jpg?v=007de997",
+     "img": "pages/p148.jpg?v=47cb3c8f",
      "label": "p. 148 · Grammar overview",
-     "hd": "141cf537",
-     "vec": "fe469ea7"
+     "hd": "567d6b1e",
+     "vec": "5b1567b3"
     },
     {
-     "img": "pages/p149.jpg?v=f7b53bf6",
+     "img": "pages/p149.jpg?v=2011ed40",
      "label": "p. 149 · Grammar overview",
-     "hd": "6aff5c0f",
-     "vec": "66c983c3"
+     "hd": "7f0aeb6d",
+     "vec": "d7af19f3"
     },
     {
-     "img": "pages/p150.jpg?v=7ab51bf3",
+     "img": "pages/p150.jpg?v=ad870b76",
      "label": "p. 150 · Grammar overview",
-     "hd": "90ecdee6",
-     "vec": "55758723"
+     "hd": "245bf65b",
+     "vec": "9878cc54"
     },
     {
-     "img": "pages/p151.jpg?v=deddd917",
+     "img": "pages/p151.jpg?v=d61f9b65",
      "label": "p. 151 · Wordlist",
-     "hd": "34c7cf13",
-     "vec": "0ed244ce"
+     "hd": "8d4ad17b",
+     "vec": "2c8109b7"
     },
     {
-     "img": "pages/p152.jpg?v=0119dac8",
+     "img": "pages/p152.jpg?v=daee09cb",
      "label": "p. 152 · Wordlist",
-     "hd": "3d347c3e",
-     "vec": "d300cfcd"
+     "hd": "b57757e1",
+     "vec": "38552ee7"
     },
     {
-     "img": "pages/p153.jpg?v=8b8e48a0",
+     "img": "pages/p153.jpg?v=fe570ed8",
      "label": "p. 153 · Wordlist",
-     "hd": "dc81f863",
-     "vec": "84f5a5d0"
+     "hd": "0d39a7e6",
+     "vec": "12e1d8fe"
     },
     {
-     "img": "pages/p154.jpg?v=587c9801",
+     "img": "pages/p154.jpg?v=9c75738b",
      "label": "p. 154 · Wordlist",
-     "hd": "8f66fdf5",
-     "vec": "11028e8b"
+     "hd": "4820b9f0",
+     "vec": "c4833fba"
     },
     {
-     "img": "pages/p155.jpg?v=09a745a8",
+     "img": "pages/p155.jpg?v=41c72a9c",
      "label": "p. 155 · Wordlist",
-     "hd": "c0e3be71",
-     "vec": "7120dbc2"
+     "hd": "9e9847f5",
+     "vec": "07e77e2e"
     },
     {
-     "img": "pages/p156.jpg?v=135f840b",
+     "img": "pages/p156.jpg?v=c1f92a32",
      "label": "p. 156 · Audioscripts",
-     "hd": "e52dd638",
-     "vec": "32b8d83b"
+     "hd": "69e4a5d6",
+     "vec": "18ccd78e"
     },
     {
-     "img": "pages/p157.jpg?v=5926c366",
+     "img": "pages/p157.jpg?v=039e0785",
      "label": "p. 157 · Audioscripts",
-     "hd": "11ad3644",
-     "vec": "fbadbf76"
+     "hd": "fdb132b4",
+     "vec": "9eeab2c0"
     },
     {
-     "img": "pages/p158.jpg?v=994ec4fc",
+     "img": "pages/p158.jpg?v=2a6d780b",
      "label": "p. 158 · Audioscripts",
-     "hd": "1ea592b0",
-     "vec": "dc537985"
+     "hd": "9f38d112",
+     "vec": "13a167f5"
     },
     {
-     "img": "pages/p159.jpg?v=1a5f1bdc",
+     "img": "pages/p159.jpg?v=6381c212",
      "label": "p. 159 · Audioscripts",
-     "hd": "7bb434ef",
-     "vec": "7bee7496"
+     "hd": "877fd9d9",
+     "vec": "472b665e"
     },
     {
-     "img": "pages/p160.jpg?v=bb068937",
+     "img": "pages/p160.jpg?v=7d433394",
      "label": "p. 160 · Audioscripts",
-     "hd": "60125cdd",
-     "vec": "610ec625"
+     "hd": "a72e25dc",
+     "vec": "0bf10384"
     },
     {
-     "img": "pages/p161.jpg?v=db4fc1de",
+     "img": "pages/p161.jpg?v=00c9ce72",
      "label": "p. 161 · Audioscripts",
-     "hd": "fef0908a",
-     "vec": "9ab59c9b"
+     "hd": "08ac905d",
+     "vec": "33eabd52"
     },
     {
-     "img": "pages/p162.jpg?v=46dc27fb",
+     "img": "pages/p162.jpg?v=55d9479a",
      "label": "p. 162 · Audioscripts",
-     "hd": "42771cd0",
-     "vec": "9c03158a"
+     "hd": "338e7536",
+     "vec": "b6d86801"
     },
     {
-     "img": "pages/p163.jpg?v=a1530914",
+     "img": "pages/p163.jpg?v=4237b08c",
      "label": "p. 163 · Audioscripts",
-     "hd": "e2594471",
-     "vec": "4c1d696b"
+     "hd": "cab14b47",
+     "vec": "3e29b28e"
     },
     {
-     "img": "pages/p164.jpg?v=21a7e534",
+     "img": "pages/p164.jpg?v=3229c3d0",
      "label": "p. 164 · Audioscripts",
-     "hd": "553d6efb",
-     "vec": "2334dbe3"
+     "hd": "e78d802e",
+     "vec": "aabf1cc3"
     },
     {
-     "img": "pages/p165.jpg?v=5be60a14",
+     "img": "pages/p165.jpg?v=87af953f",
      "label": "p. 165 · Audioscripts",
-     "hd": "2ddd6c83",
-     "vec": "40a226db"
+     "hd": "48e0e044",
+     "vec": "5b324e1e"
     },
     {
-     "img": "pages/p166.jpg?v=607745fd",
+     "img": "pages/p166.jpg?v=04646954",
      "label": "p. 166 · Audioscripts",
-     "hd": "95030bc2",
-     "vec": "0932de01"
+     "hd": "817c0579",
+     "vec": "01ad9d3b"
     },
     {
-     "img": "pages/p167.jpg?v=66410070",
+     "img": "pages/p167.jpg?v=ca355d72",
      "label": "p. 167 · Audioscripts",
-     "hd": "2888a0a6",
-     "vec": "a8985131"
+     "hd": "70547bbd",
+     "vec": "3483312a"
     }
    ],
    "tracks": [],

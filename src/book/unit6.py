@@ -68,7 +68,7 @@ EX = '<span class="exl">EX</span>'
 EXL = EX
 def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
-    return lambda: LOCAL_CSS + fx(fn())
+    return lambda: LOCAL_CSS + nogap(fx(fn()))
 
 
 
@@ -190,9 +190,10 @@ def p67():
         ['Recommending', 'You should try … · If you like …, you\'ll love … · I\'d really recommend …'],
         ['Responding', 'That sounds great. · I\'ll definitely try it. · Thanks for the tip!'],
         ['Ending', 'It was great talking to you. · Let\'s keep in touch. · Enjoy the rest of the fair!']], 't keycol', ['27%', '73%'])
-    d12 = dlgs([('YUNA', f'Is this your first&nbsp;{gx("time", 14)} in Busan?'), ('LEO', 'It is, yes. I got in on Sunday night.'), ('YUNA', f'Where are you&nbsp;{gp(1, 18)}?'),
-                ('LEO', f'Near Haeundae Beach. Can you&nbsp;{gp(2, 22)} anywhere to eat?'), ('YUNA', f"If you like fish, you should&nbsp;{gp(3, 14)} Jagalchi market. And if you like spicy food, you'll&nbsp;{gp(4, 14)} dwaeji gukbap."),
-                ('LEO', f"That sounds great. I'll&nbsp;{gp(5, 22)} try it.")], '12mm')
+    d12 = dlgs([('YUNA', "Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods."), ('LEO', 'Nice to meet you, Yuna. Leo Martins.'), ('YUNA', f'Is this your first&nbsp;{gx("time", 14)} in Busan?'), ('LEO', 'It is, yes. I got in on Sunday night.'), ('YUNA', f'Where are you&nbsp;{gp(1, 18)}?'),
+                ('LEO', f'Near Haeundae Beach. Can you&nbsp;{gp(2, 22)} anywhere to eat?'), ('YUNA', f"If you like fish, you should&nbsp;{gp(3, 14)} Jagalchi market. And if you like spicy food, you'll&nbsp;{gp(4, 14)} dwaeji gukbap – it's a pork soup. It's a Busan speciality."),
+                ('LEO', f"That sounds great. I'll&nbsp;{gp(5, 22)} try it. And how's the fair going for Hanbit?"),
+                ('YUNA', "Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars."), ('LEO', "Of course. Here's my card – and a sample.")], '12mm')
     left = [ex(12, 'Leo meets Yuna Seo at the trade fair. Complete the conversation with the words in the box. Then listen and check.', 'ip', 6, audio='6.2', hs='u6a12', body='<div class="wbox">definitely · try · <s>time</s> · love · recommend · staying</div>' + d12),
         box('str', 'Strategy · Safe small-talk topics', '<p><b>Safe:</b> the trip, the city, food, the event, sport, weather.<br><b>Risky with new contacts:</b> money and salaries, politics, religion, age, family problems. Ask open questions and listen for something to follow up.</p>')]
     pgs = ''.join(f'<div class="pg"><b>{a}</b><span>{b}</span></div>' for a, b in [('Start', 'a conversation on a safe topic.'), ('Ask for', 'and give one recommendation.'), ('End', 'politely and move on.')])

@@ -68,7 +68,7 @@ EX = '<span class="exl">EX</span>'
 EXL = EX
 def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
-    return lambda: LOCAL_CSS + fx(fn())
+    return lambda: LOCAL_CSS + nogap(fx(fn()))
 
 
 
@@ -196,9 +196,10 @@ def p81():
         ['<b>S</b>olve', "What I can do is … · We'll send you … by … · Would you prefer a refund or a replacement?"],
         ['<b>T</b>hank', 'Thank you for letting us know. · Thanks for your patience. · It won\'t happen again.']], 't keycol', ['20%', '80%'])
     left = [ex(12, 'Yuna calls Leo about the delivery. Complete the call with the words in the box. Then listen and check.', 'ip', 6, audio='7.2', hs='u7a12', body='<div class="wbox">possibly · mind · <s>seems</s> · sorry · were · understand</div>' + dlgs([
-        ('YUNA', f"I'm afraid there&nbsp;{gx('seems', 16)} to be a problem with your first delivery. We&nbsp;{gp(1, 14)} unpacking the boxes this morning when we noticed the labels."),
-        ('LEO', f"I'm really&nbsp;{gp(2, 16)}, Yuna. Would you&nbsp;{gp(3, 14)} sending me some photos?"), ('YUNA', 'Of course. But our stores are expecting the Korean flavours next week.'),
-        ('LEO', f"I completely&nbsp;{gp(4, 18)}. Could I&nbsp;{gp(5, 18)} call you back by five o'clock?")], '12mm')),
+        ('YUNA', f"Leo, it's Yuna from Hanbit Foods. I'm afraid there&nbsp;{gx('seems', 16)} to be a problem with your first delivery."), ('LEO', "Oh no. What's happened?"),
+        ('YUNA', f"We&nbsp;{gp(1, 14)} unpacking the boxes this morning when we noticed the labels. They're in Portuguese. And the flavours are wrong – there's no yuzu, no sesame. These are your Brazilian bars."),
+        ('LEO', f"I'm really&nbsp;{gp(2, 16)}, Yuna. That's not what you ordered. Would you&nbsp;{gp(3, 14)} sending me some photos of the labels?"), ('YUNA', 'Of course. But our stores are expecting the Korean flavours next week.'),
+        ('LEO', f"I completely&nbsp;{gp(4, 18)}. I'll find out what happened today. Could I&nbsp;{gp(5, 18)} call you back by five o'clock with a solution?"), ('YUNA', "Yes, please. I'll be in the office.")], '12mm')),
         box('str', 'Strategy · The LAST method', '<p><b>LAST</b> = <b>L</b>isten · <b>A</b>pologise · <b>S</b>olve · <b>T</b>hank. Use the four steps in order: <b>Listen</b> without interrupting, <b>Apologise</b> sincerely, <b>Solve</b> the problem with a clear next step and a time, and <b>Thank</b> the customer. Don\'t argue about who was right.</p>')]
     right = [lex(ex(13, 'Sounding sympathetic. Listen. You hear each sentence twice (a and b). Tick the version that sounds warm and sympathetic.', 'i', 4, audio='7.3', body=abrows_ex(("I'm really sorry about that.", 'b'), ['I do apologise.', 'I completely understand.', 'That must be very frustrating.', 'Let me sort it out for you.']) + '<p style="font-size:11.2px;color:#5d6b7e">A sympathetic voice is a little slower, with a clear fall at the end.</p>'), 'u7L13'),
              ex(14, 'Listen again and repeat with a warm voice. Then react to your partner\'s problems.', 'p', 3, audio='7.3'),

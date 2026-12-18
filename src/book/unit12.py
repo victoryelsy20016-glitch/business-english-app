@@ -120,15 +120,6 @@ def heads(h):
 
 LOCAL_CSS = LOCAL_CSS.replace('</style>', 'table.t.wr.tall td{height:19mm;vertical-align:top}</style>')
 
-_NW = '<span style="white-space:nowrap">'
-_GAPS = [r'<span class="blank" style="width:[\d.]+mm"></span>(?:&nbsp;\(\d\))?',
-         _NW + r'<span class="blank" style="width:[\d.]+mm"></span>&nbsp;\(\d\)</span>',
-         _NW + r'<span class="exl">EX</span>&nbsp;<span class="blank f" style="width:[\d.]+mm">[^<]*</span></span>']
-def nogap(h):
-    """A gap never starts a line on its own: the word before it stays with it."""
-    for g in _GAPS[::-1]:
-        h = re.sub(r'([^\s<>;]+)&nbsp;(' + g + ')', lambda m: _NW + m.group(1) + '&nbsp;' + m.group(2) + '</span>', h)
-    return h
 def pg(fn):
     return lambda: LOCAL_CSS + nogap(fx(fn()))
 

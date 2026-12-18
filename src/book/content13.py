@@ -27,26 +27,28 @@ SUMMARIES = ['Priya gives a talk at a conference and sells her app to a hospital
              'Three people discuss the problems of hospital technology at the keynote.']
 
 def fix_ex(E):
+    u2old = 'eg' not in E.get('u2a20', {})          # Unit 2, p. 24 before EX
+    u1old = 'eg' not in E.get('u1a1b', {})          # Unit 1 before the worked examples (EX) were added
     for k, n in NEWNUM.items():
         if k in E: E[k]['title'] = re.sub(r'^\d+', str(n), E[k]['title'])
-    if 'u1a1b' in E:                                                                                  # A2
+    if u1old and 'u1a1b' in E:                                                                                  # A2
         E['u1a1b']['items'][2] = {'q': "3. … repeats people's names? ___", 'answer': ['kofi']}
-    if 'u1a9' in E:                                                                                   # A3
+    if u1old and 'u1a9' in E:                                                                                   # A3
         E['u1a9'].update({'note': 'Choose the best summary of Text 1.1.', 'items': [{'q': 'The best summary is …', 'options': SUMMARIES, 'answer': 1}]})
-    if 'u1a12' in E:                                                                                  # A4
+    if u1old and 'u1a12' in E:                                                                                  # A4
         for it in E['u1a12']['items']: it['q'] = it['q'].replace('Sofía', 'Sara')
-    if 'u1a21' in E:                                                                                  # A5
+    if u1old and 'u1a21' in E:                                                                                  # A5
         E['u1a21']['items'][0] = {'q': '1. Where did Hana and Tom meet?', 'options': ['in London', 'at the summit', 'in Seoul'], 'answer': 1}
-    if 'u2a20' in E:                                                                                  # A7, A14
+    if u2old and 'u2a20' in E:                                                                                  # A7, A14
         E['u2a20']['items'][0] = {'q': '1. Leo thanks Hana for …', 'options': ['staying late', 'sending the link', 'reading his email'], 'answer': 0}
         E['u2a20']['items'][2]['options'] = ['a link', 'a job', 'the delivery dates']
     if 'u3a20' in E:                                                                                  # A12
-        E['u3a20']['note'] = 'Number the places in the order they visit them (1–4).'
+        E['u3a20']['note'] = 'Read activities 18 and 19 first. Number the places in the order they visit them (1–4). Listen for their answers too.'
         E['u3a20']['items'] = [{'q': 'the marketing area → ___', 'answer': ['1']}, {'q': 'the lab → ___', 'answer': ['2']},
                                {'q': 'the canteen → ___', 'answer': ['3']}, {'q': 'the warehouse → ___', 'answer': ['4']}]
-    if 'u2L21' in E:                                                                                  # P3: "Job" is already printed in the book
+    if u2old and 'u2L21' in E:                                                                                  # P3: "Job" is already printed in the book
         E['u2L21']['items'] = [it for it in E['u2L21']['items'] if it['q'] != 'Job:']
-    if 'u1can' in E:                                                                                  # P3: can-do at B1+
+    if u1old and 'u1can' in E:                                                                                  # P3: can-do at B1+
         for it in E['u1can']['items']: it['q'] = it['q'].replace('adapt my language to formal and semi-formal situations.', 'choose polite language for formal and informal situations.')
     if 'r1a4' in E and 'eg' not in E['r1a4']:                                                         # A15
         E['r1a4']['items'][0]['answer'] = ['monday 2 june', '2 june', 'monday the second of june', '2nd june', 'june 2', 'monday 2nd june', 'monday june 2']
@@ -57,30 +59,71 @@ def fix_ex(E):
     if 'r1a5' in E and 'eg' not in E['r1a5']:
         d = E['r1a5']; d['eg'] = "I work here since 2019. → <b>I've worked here since 2019.</b>"; d['items'] = d['items'][1:]
         for n, it in enumerate(d['items'], 1): it['q'] = re.sub(r'^\d+\.', f'{n}.', it['q'])
-    if 'u1a1b' in E:                                                                                  # bep-v233: new to the job
+    if u1old and 'u1a1b' in E:                                                                                  # bep-v233: new to the job
         E['u1a1b']['items'][1]['q'] = '2. … is new to the job? ___'
-    if 'u1a3' in E:
+    if u1old and 'u1a3' in E:
         E['u1a3']['items'][3]['q'] = '4 make ___'
         E['u1a3']['items'][1]['answer'] = ['c', 'b']
-    if 'u1a4' in E:
+    if u1old and 'u1a4' in E:
         it = E['u1a4']['items']
         it[0]['q'] = "1. I've worked in retail for ten years, but I'd like to change my ___ and become a nurse."
         it[1]['q'] = "2. I know a lot about data analysis – it's my main ___."
         it[3]['answer'] = ['build rapport', 'establish rapport']
-    if 'u1a6' in E:
+    if u1old and 'u1a6' in E:
         E['u1a6']['items'][1]['q'] = 'Which sentences connect the past and the present?'
-    if 'u1a7' in E:
+    if u1old and 'u1a7' in E:
         it = E['u1a7']['items']
         it[0]['q'] = '1. Daniel ___ (work) as a project manager for a solar energy company.'
         it[1]['q'] = '2. He ___ (study) engineering in Munich from 2009 to 2014.'
-    if 'u1a11' in E:
+    if u1old and 'u1a11' in E:
         E['u1a11']['items'][0]['q'] = 'becoming full of people → filling ___'
-    if 'u1a12' in E:
+    if u1old and 'u1a12' in E:
         it = E['u1a12']['items']
         if "that's fascinating" not in it[3]['answer']: it[3]['answer'] = it[3]['answer'] + ["that's fascinating"]
         if 'connect online' not in it[5]['answer']: it[5]['answer'] = it[5]['answer'] + ['connect online']
-    if 'u1L22' in E:
+    if u1old and 'u1L22' in E:
         for x in E['u1L22']['items']: x['q'] = x['q'].replace('One extra detail', 'Extra detail')
+
+    if u1old:                                                                                         # U1 revisión (v290): worked example EX in book and app
+        def ren(items):
+            for n, it in enumerate(items, 1): it['q'] = re.sub(r'^\d+[.)]?\s+', f'{n}. ', it['q'])
+            return items
+        def first(k, eg, renum=False):
+            if k in E:
+                d = E[k]; d['eg'] = eg; d['items'] = d['items'][1:]
+                if renum: ren(d['items'])
+        first('u1a1b', 'has changed careers? → <b>James</b>', True)
+        first('u1a3', 'exchange → <b>g</b> (contact details)', True)
+        first('u1a4', "I've worked in retail for ten years, but I'd like to change my ___ and become a nurse. → <b>career path</b>", True)
+        first('u1a6', 'Which sentences describe a current job or a regular activity? → <b>a and b</b>')
+        first('u1a7', 'Daniel ___ (work) as a project manager for a solar energy company. → <b>works</b>', True)
+        first('u1a10', "Where is Daniel's company based? → <b>In Hamburg.</b>")
+        first('u1a11', 'becoming full of people → <b>filling up</b>')
+        first('u1a12', "S: Excuse me, I don't ___. Is this seat free? → <b>think we've met</b>")
+        first('u1L14', 'Nice to meet you. → <b>meet</b>')
+        first('u1L15', 'What brings you here? → <b>↘ down</b>')
+        first('u1a21', 'Where did Hana and Tom meet? → <b>at the summit</b>', True)
+        if 'u1a21' in E:   # answers are not always b
+            it = E['u1a21']['items']
+            it[0].update(options=['they met a few minutes ago', 'old colleagues', 'they are friends'], answer=0)
+            it[1].update(options=['Hana has to make a call', 'Leo needs to leave', 'a session is starting'], answer=2)
+        first('u1a23', 'Do you mind if I join you? → <b>✓ Yes, they use it</b>')
+        first('u1a16', 'Blue: “Hello, I\'m Marta Ruiz, a learning and development coordinator based in Valencia …” → <b>name, role and location</b>')
+        pass
+    if u2old:                                                                                         # p. 24 (v290): EX in activities 17–19
+        for k, eg in (('u2a20', 'Leo thanks Hana for … → <b>staying late</b>'), ('u2a22', 'Could you tell me how long the process usually takes? → <b>L</b>')):
+            if k in E:
+                d = E[k]; d['eg'] = eg; d['items'] = d['items'][1:]
+                for n, it in enumerate(d['items'], 1): it['q'] = re.sub(r'^\d+[.)]?\s+', f'{n}. ', it['q'])
+        if 'u2L21' in E: E['u2L21']['eg'] = 'Job → <b>marketing assistant</b>'
+    if u1old:
+        if 'u1L2a' in E:
+            d = E['u1L2a']; d['eg'] = 'Rania · <b>accountant · engineering company · Cairo</b>'
+            order = {'Mei': 0, 'David': 1, 'Lucas': 2}
+            d['items'] = sorted([it for it in d['items'] if not it['q'].startswith('Rania')], key=lambda it: order.get(it['q'].split(' ')[0], 9))
+        if 'u1L22' in E:
+            d = E['u1L22']; d['eg'] = 'Leo · <b>marketing manager · food tech · launching in Asia</b>'
+            d['items'] = [it for it in d['items'] if not it['q'].startswith('Leo')]
     return E
 
 # ---- Teacher's notes -----------------------------------------------------
