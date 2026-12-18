@@ -3819,7 +3819,7 @@ const BOOK = {
      "vec": "457d07e9"
     },
     {
-     "img": "pages/p045.jpg?v=c0e208f0",
+     "img": "pages/p045.jpg?v=26a3ec14",
      "label": "p. 45 · Grammar",
      "hotspots": [
       {
@@ -3833,11 +3833,11 @@ const BOOK = {
        "ex": "u4a7"
       }
      ],
-     "hd": "3aa3f078",
-     "vec": "98c673e5"
+     "hd": "00a4d277",
+     "vec": "71980fdc"
     },
     {
-     "img": "pages/p046.jpg?v=65a1e021",
+     "img": "pages/p046.jpg?v=951fbbc1",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3852,15 +3852,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 52.5,
+       "y": 73.1,
        "ex": "u4a11"
       }
      ],
-     "hd": "f5c87cf5",
-     "vec": "17d19b13"
+     "hd": "6e99da1b",
+     "vec": "cdcea241"
     },
     {
-     "img": "pages/p047.jpg?v=c3b273da",
+     "img": "pages/p047.jpg?v=0e8140a5",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3889,54 +3889,59 @@ const BOOK = {
        "audio": "4.3b"
       }
      ],
-     "hd": "8fbdc58c",
-     "vec": "782e1fbd"
+     "hd": "e74cfe58",
+     "vec": "2ec4c458"
     },
     {
-     "img": "pages/p048.jpg?v=b8127011",
+     "img": "pages/p048.jpg?v=b6ad3bc9",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 50.6,
+       "y": 45,
        "audio": "4.4"
       },
       {
        "x": 3.6,
-       "y": 55.2,
+       "y": 49.6,
        "ex": "u4a20"
       },
       {
        "x": 3.6,
-       "y": 67.7,
+       "y": 62.8,
        "audio": "4.4b"
       },
       {
        "x": 3.6,
-       "y": 72.3,
+       "y": 67.4,
        "ex": "u4a21"
       },
       {
        "x": 96.4,
-       "y": 44.5,
+       "y": 39,
        "ex": "u4a22"
       }
      ],
-     "hd": "f4290b83",
-     "vec": "0b5e72a2"
+     "hd": "39a7bd8a",
+     "vec": "7c0be837"
     },
     {
-     "img": "pages/p049.jpg?v=adfd3208",
+     "img": "pages/p049.jpg?v=0471b33b",
      "label": "p. 49 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 53.4,
+       "y": 55.2,
        "ex": "u4a16"
+      },
+      {
+       "x": 3.6,
+       "y": 70.3,
+       "ex": "u4w22"
       }
      ],
-     "hd": "2653e905",
-     "vec": "771437b1"
+     "hd": "24919d40",
+     "vec": "0e1088ac"
     },
     {
      "img": "pages/p050.jpg?v=34321882",
@@ -4226,74 +4231,84 @@ const BOOK = {
      "eg": "Which modal shows a strong opinion or something necessary? → <b>must</b>"
     },
     "u4a7": {
-     "title": "7 · Modals for opinions and suggestions",
-     "type": "quiz",
+     "title": "7 · Find the mistake",
+     "type": "gap",
      "items": [
       {
-       "q": "___ start with the budget?",
-       "options": [
-        "Why don't we",
-        "Why we don't"
-       ],
-       "answer": 0
+       "q": "How about to move the meeting to Thursday? → ___",
+       "answer": [
+        "moving",
+        "how about moving",
+        "how about moving the meeting to thursday"
+       ]
       },
       {
-       "q": "How about ___ the meeting to Thursday?",
-       "options": [
-        "to move",
-        "moving"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "The launch ___ be in September, but we aren't sure yet.",
-       "options": [
+       "q": "The launch must be in September, but we aren't sure yet. → ___",
+       "answer": [
         "might",
-        "must"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "We ___ decide today – there's no hurry.",
-       "options": [
-        "mustn't",
-        "don't have to"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "___ I take the minutes today?",
-       "options": [
-        "Shall",
-        "Will"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "I think we ___ try a 15-minute stand-up instead.",
-       "options": [
         "could",
-        "can to"
-       ],
-       "answer": 0
+        "may",
+        "might be",
+        "could be",
+        "may be"
+       ]
+      },
+      {
+       "q": "Why we don't start with the budget? → ___",
+       "answer": [
+        "why don't we",
+        "why don't we start",
+        "why don't we start with the budget",
+        "why do not we"
+       ]
+      },
+      {
+       "q": "We mustn't decide today – there's no hurry. → ___",
+       "answer": [
+        "don't have to",
+        "do not have to",
+        "we don't have to",
+        "needn't",
+        "don't need to"
+       ]
+      },
+      {
+       "q": "Will I take the minutes today? → ___",
+       "answer": [
+        "shall",
+        "shall i",
+        "shall i take the minutes today"
+       ]
+      },
+      {
+       "q": "I think we can to try a 15-minute stand-up instead. → ___",
+       "answer": [
+        "can try",
+        "could try",
+        "can",
+        "could",
+        "i think we can try a 15-minute stand-up instead",
+        "i think we could try a 15-minute stand-up instead"
+       ]
       }
      ],
-     "eg": "We <b>should</b> send the agenda the day before."
+     "note": "Each sentence has one mistake. Write the correct word or words.",
+     "eg": "We should to send the agenda the day before. → We <b>should send</b> the agenda the day before."
     },
     "u4a9": {
      "title": "9 · Fewer, shorter, better",
      "type": "gap",
      "items": [
       {
-       "q": "No agenda, no meeting → paragraph ___",
+       "q": "Always end with tasks → paragraph ___",
        "answer": [
-        "b"
+        "e"
        ]
       },
       {
-       "q": "Keep it short → paragraph ___",
+       "q": "The problem → paragraph ___",
        "answer": [
-        "c"
+        "a"
        ]
       },
       {
@@ -4303,65 +4318,58 @@ const BOOK = {
        ]
       },
       {
-       "q": "Always end with tasks → paragraph ___",
+       "q": "No agenda, no meeting → paragraph ___",
        "answer": [
-        "e"
+        "b"
        ]
       }
      ],
      "note": "Write the letter of the paragraph (A–E).",
-     "eg": "The problem → paragraph <b>A</b>"
+     "eg": "Keep it short → paragraph <b>C</b>"
     },
     "u4a10": {
      "title": "10 · How Verdeo fixed its meetings",
      "type": "quiz",
      "items": [
       {
-       "q": "What was the problem with Verdeo's meetings a year ago?",
+       "q": "If there is no agenda, people can …",
        "options": [
-        "There were too few meetings.",
-        "They started late, ran over time and ended without a decision.",
-        "Nobody came to them."
-       ],
-       "answer": 1
-      },
-      {
-       "q": "What can people do if there is no agenda?",
-       "options": [
-        "decline the invitation",
-        "chair the meeting",
-        "write the agenda themselves"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Why do production teams stand up?",
-       "options": [
-        "There are no chairs in the factory.",
-        "It's healthy.",
-        "Nobody wants to talk for too long."
+        "cancel the meeting",
+        "write one",
+        "decline the invitation"
        ],
        "answer": 2
       },
       {
-       "q": "Why does the most senior person speak last?",
+       "q": "Production teams stand up so that …",
        "options": [
-        "Junior staff won't share their ideas if the CEO has already decided.",
-        "The CEO is always late.",
-        "It is a rule in Brazil."
+        "nobody talks for too long",
+        "they can see the machines",
+        "the boss can speak first"
        ],
        "answer": 0
       },
       {
-       "q": "What has changed since the experiment?",
+       "q": "The most senior person speaks last because …",
        "options": [
-        "There are no long meetings now.",
-        "Meeting time is down by 40% and decisions are made faster.",
-        "All meetings are online."
+        "they are often late",
+        "junior staff won't share ideas otherwise",
+        "they take the minutes"
        ],
        "answer": 1
+      },
+      {
+       "q": "Since the experiment, meeting time has …",
+       "options": [
+        "gone down by 40%",
+        "gone up by 40%",
+        "stayed the same"
+       ],
+       "answer": 0
       }
-     ]
+     ],
+     "note": "Choose the correct answer: a, b or c.",
+     "eg": "A year ago, the managers spent about … in meetings. → <b>fifteen hours a week</b>"
     },
     "u4a11": {
      "title": "11 · Words from the text",
@@ -4395,40 +4403,45 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Sorry. ___? In Korea, green is everywhere on snacks.",
+       "q": "LEO: That's a good point. Why don't we test two designs with Korean customers? → ___",
        "answer": [
-        "can i just come in here"
+        "6"
        ]
       },
       {
-       "q": "___? Green shows that the bars are plant-based.",
+       "q": "LEO: So, the packaging for Korea. What do you think, Bia? → ___",
        "answer": [
-        "could i just finish"
+        "1"
        ]
       },
       {
-       "q": "___, but we need to stand out on the shelf.",
+       "q": "BIA: OK. So, to sum up: two designs, one online test, then we decide. → ___",
        "answer": [
-        "i see what you mean"
+        "7"
        ]
       },
       {
-       "q": "___. Why don't we test two designs?",
+       "q": "CAIO: Sorry. Can I just come in here? In Korea, green is everywhere on snacks. → ___",
        "answer": [
-        "that's a good point",
-        "that is a good point"
+        "3"
        ]
       },
       {
-       "q": "OK. So, ___: two designs, one online test, then we decide.",
+       "q": "CAIO: I see what you mean, but we need to stand out on the shelf. → ___",
        "answer": [
-        "to sum up"
+        "5"
+       ]
+      },
+      {
+       "q": "BIA: I think we should use green. It's our brand colour and – → ___",
+       "answer": [
+        "2"
        ]
       }
      ],
-     "note": "I see what you mean · Can I just come in here · What do you think · Could I just finish · That's a good point · to sum up",
+     "note": "Number the lines in the correct order (1 = first, 7 = last). Then listen and check.",
      "audio": "4.2",
-     "eg": "So, the packaging for Korea. <b>What do you think</b>, Bia?"
+     "eg": "BIA: Could I just finish? Green shows that the bars are plant-based. → <b>4</b>"
     },
     "u4L13": {
      "title": "13 · Stress for contrast",
@@ -4471,51 +4484,63 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Green: “We agreed to launch in Seoul first …”",
+       "q": "Thanks for a really useful meeting this morning. (1) ___.",
        "options": [
-        "decisions",
-        "next meeting",
-        "closing",
-        "greeting and purpose",
-        "who does what, when"
+        "We decided to test",
+        "Please let me know if I've missed anything",
+        "Our next meeting is on",
+        "Here's a quick summary",
+        "We agreed to launch"
        ],
-       "answer": 0
+       "answer": 3
       },
       {
-       "q": "Orange: “Action points · Leo: send the influencer proposal …”",
+       "q": "(2) ___ in Seoul first, in November, rather than across the whole country.",
        "options": [
-        "decisions",
-        "next meeting",
-        "closing",
-        "greeting and purpose",
-        "who does what, when"
+        "We decided to test",
+        "Please let me know if I've missed anything",
+        "Our next meeting is on",
+        "Here's a quick summary",
+        "We agreed to launch"
        ],
        "answer": 4
       },
       {
-       "q": "Purple: “Our next meeting is on Tuesday 20 May …”",
+       "q": "(3) ___ one influencer for one month before spending any more.",
        "options": [
-        "decisions",
-        "next meeting",
-        "closing",
-        "greeting and purpose",
-        "who does what, when"
+        "We decided to test",
+        "Please let me know if I've missed anything",
+        "Our next meeting is on",
+        "Here's a quick summary",
+        "We agreed to launch"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
-       "q": "Grey: “Please let me know if I've missed anything …”",
+       "q": "(4) ___ Tuesday 20 May at 9.30.",
        "options": [
-        "decisions",
-        "next meeting",
-        "closing",
-        "greeting and purpose",
-        "who does what, when"
+        "We decided to test",
+        "Please let me know if I've missed anything",
+        "Our next meeting is on",
+        "Here's a quick summary",
+        "We agreed to launch"
        ],
        "answer": 2
+      },
+      {
+       "q": "(5) ___. Best, Rafael",
+       "options": [
+        "We decided to test",
+        "Please let me know if I've missed anything",
+        "Our next meeting is on",
+        "Here's a quick summary",
+        "We agreed to launch"
+       ],
+       "answer": 1
       }
      ],
-     "eg": "Blue: “Hi everyone, thanks for a really useful meeting …” → <b>greeting and purpose</b>"
+     "note": "Choose the phrase from the box for each gap.",
+     "eg": "Hi everyone, ___ this morning. → <b>Thanks for a really useful meeting</b>"
     },
     "u4a20": {
      "title": "17 · What do they decide?",
@@ -4528,14 +4553,6 @@ const BOOK = {
         "No"
        ],
        "answer": 1
-      },
-      {
-       "q": "to launch in Seoul first, in November",
-       "options": [
-        "Yes, they decide this",
-        "No"
-       ],
-       "answer": 0
       },
       {
        "q": "to test one influencer for a month",
@@ -4554,72 +4571,79 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "to interview candidates in October",
-       "options": [
-        "Yes, they decide this",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
        "q": "to hire two marketing assistants",
        "options": [
         "Yes, they decide this",
         "No"
        ],
        "answer": 1
+      },
+      {
+       "q": "to interview candidates in October",
+       "options": [
+        "Yes, they decide this",
+        "No"
+       ],
+       "answer": 0
       }
      ],
+     "note": "Listen to the episode. What do they decide?",
      "audio": "4.4",
-     "note": "Read activities 18 and 19 first. Listen for their answers too."
+     "eg": "to launch in Seoul first, in November → <b>Yes, they decide this</b>"
     },
     "u4a21": {
-     "title": "18 · True or false?",
+     "title": "18 · Choose the correct answer",
      "type": "quiz",
      "items": [
       {
-       "q": "Marina says yes to the Busan trip straight away.",
+       "q": "What is Rafael's problem with Leo's plan?",
        "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "The meeting finishes on time.",
-       "options": [
-        "True",
-        "False"
+        "the budget",
+        "the sound",
+        "the time"
        ],
        "answer": 0
       },
       {
-       "q": "Rafael wants to start with one influencer.",
+       "q": "What is Leo worried about?",
        "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Marina speaks first on every point.",
-       "options": [
-        "True",
-        "False"
+        "the costs",
+        "the competitors",
+        "the influencers"
        ],
        "answer": 1
       },
       {
-       "q": "Leo wants to go to a trade fair in Busan.",
+       "q": "What does Marina ask Leo to write?",
        "options": [
-        "True",
-        "False"
+        "the minutes",
+        "a proposal",
+        "an agenda"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "When is Rafael's new budget due?",
+       "options": [
+        "by Friday",
+        "by Monday",
+        "by Wednesday"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "How does the meeting end?",
+       "options": [
+        "on time",
+        "late",
+        "with a break"
        ],
        "answer": 0
       }
      ],
+     "note": "Listen again. Then do activity 19.",
      "audio": "4.4b",
-     "note": "Then do activity 19."
+     "eg": "Who is taking the minutes? → <b>Rafael</b>"
     },
     "u4a22": {
      "title": "19 · What they say",
@@ -4682,6 +4706,54 @@ const BOOK = {
        "q": "I can summarise decisions and write action points."
       }
      ]
+    },
+    "u4w22": {
+     "title": "22 · Informal → formal",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "before we spend more money",
+       "options": [
+        "prepare a new budget by Wednesday",
+        "before spending any more",
+        "Leo: send the influencer proposal to Marina by Friday",
+        "organise interviews"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "set up the interviews",
+       "options": [
+        "prepare a new budget by Wednesday",
+        "before spending any more",
+        "Leo: send the influencer proposal to Marina by Friday",
+        "organise interviews"
+       ],
+       "answer": 3
+      },
+      {
+       "q": "get the new budget ready by Wed",
+       "options": [
+        "prepare a new budget by Wednesday",
+        "before spending any more",
+        "Leo: send the influencer proposal to Marina by Friday",
+        "organise interviews"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo – influencer thing to Marina by Fri",
+       "options": [
+        "prepare a new budget by Wednesday",
+        "before spending any more",
+        "Leo: send the influencer proposal to Marina by Friday",
+        "organise interviews"
+       ],
+       "answer": 2
+      }
+     ],
+     "note": "Rafael's first notes were too informal. Which phrase from his email did he use instead?",
+     "eg": "instead of the whole country → <b>rather than across the whole country</b>"
     }
    },
    "card": "pages/card-u4.jpg?v=8e61ed29",
