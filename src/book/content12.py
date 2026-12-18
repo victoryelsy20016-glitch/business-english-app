@@ -13,7 +13,7 @@ TRACKS = [
   "JI-WOO: Sure. Should I be worried?\n"
   "LEO: Not at all. First, the store displays were excellent. GoMart said they were the best they'd seen this year. You've been managing fifty stores on your own – that's amazing.\n"
   "JI-WOO: Thank you!\n"
-  "LEO: One thing you could improve is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll find more people.\n"
+  "LEO: One thing you could improve is asking for help earlier. You've been working until midnight all week. Next time, tell me, and we'll get you more help.\n"
   "JI-WOO: You're right. I didn't want to look like I couldn't do it.\n"
   "LEO: I understand. But asking for help isn't a weakness. So, what would you like to do next?\n"
   "JI-WOO: I'd love to manage a campaign on my own.\n"
@@ -64,7 +64,7 @@ EX = {
  'u12a4': E(gap("4 · Ji-woo's goals", [('Learn to ___ – I can\'t do everything!', ['delegate']),
    ('Ask Leo to be my ___.', ['mentor']), ('Ask for ___ feedback every month.', ['constructive']),
    ('Be ready to ___ to Tokyo.', ['relocate']), ('Better work-life ___: no emails after 9 p.m.!', ['balance'])], note='Use words from the table on page 132.'),
-   'Get a ___ to manager in the next year. → <b>promotion</b>'),
+   'Get a ___ to manager within a year. → <b>promotion</b>'),
  'u12a6': E(quiz('6 · Present Perfect Continuous and third conditional', [
    ('We make the Present Perfect Continuous with … + -ing.', ['had been', 'have been'], 1),
    ('"If Leo hadn\'t gone to Busan, …" Leo … to Busan.', ["didn't go", 'went'], 1),
@@ -108,7 +108,7 @@ EX = {
    ('Ji-woo talked about the wrong delivery in her interview.', YN, 0), ('Ji-woo says no to the job.', YN, 1), ('Leo is wearing the shirt from Busan.', YN, 0)], audio='12.4'),
    'Leo has been Head of Asia for a year. → <b>Yes</b>'),
  'u12a21': E(quiz('18 · True or false?', [('Hana has been building the team since June.', TF, 1),
-   ("Ji-woo's interview answer followed the STAR method.", TF, 0), ('Marina tells Ji-woo to delegate more.', TF, 0), ('Verdeo is launching in Japan because of Min-jun.', TF, 1)], audio='12.4'),
+   ("Ji-woo's interview answer followed the STAR method.", TF, 0), ('Marina tells Ji-woo to delegate more.', TF, 0), ("Ji-woo's interview was last week.", TF, 1)], audio='12.4'),
    'Leo thinks it is the best job he has ever had. → <b>True</b>'),
  'u12a22': E(gap('19 · What they say', [("She's been ___ all week for the Japan launch.", ['interviewing']),
    ("She's been doing half of that job for ___ already.", ['months']), ("I won't let you ___.", ['down']),
@@ -169,13 +169,13 @@ PAGES = {
    it('', '', '', 0, "<p><b>The story so far.</b> After his presentation, Leo became Head of Asia and stayed in Seoul. Hana joined Verdeo as Head of People. Now it is one year later …</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict what has changed for each character.</p>"),
    it(17, 'One year later', 'Individual · 4 min · Audio 12.4', 4, A('EX ✓ · True: 2, 3, 5 · Not true: 1 (she is very happy), 4 (she accepts)')),
-   it(18, 'True or false?', 'Individual · 5 min · Audio 12.4', 5, A('EX T · 1 F – since January  2 T  3 T  4 F – because of Ji-woo')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 12.4', 5, A('EX T · 1 F – since January  2 T  3 T  4 F – it was yesterday')),
    it(19, 'What they say', 'Individual · 4 min', 4, A("EX stop · 1 interviewing  2 months  3 down  4 wouldn't  5 found")),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Students say which character has changed most and why. Finish the story: <i>Where will they be in five years?</i></p>")]},
  '137': {'title': 'Writing · A cover letter', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Do employers read cover letters? What makes them stop reading?</i></p>"),
    it(21, 'Match the colours', 'Individual · 3 min', 3, A('EX blue c (reason for writing) · 1 amber d (strengths and fit)  2 teal b (experience)  3 purple a (closing)')),
-   it(22, 'Present Perfect Continuous', 'Pairs · 4 min', 4, A('<i>I have been working as Marketing Assistant · I have been managing our convenience store campaigns</i> – activities that started in the past and continue now.')),
+   it(22, 'Present Perfect Continuous', 'Pairs · 4 min', 4, A('<i>I have been working as a Marketing Assistant · I have been managing our convenience store campaigns</i> – activities that started in the past and continue now.')),
    it(23, 'Write a cover letter', 'Individual · 15 min', 15, "<p>Students answer the job advert in 150–180 words.</p>" + X('MODEL ANSWER', "Dear Ms Tanaka, I am writing to apply for the position of Events Coordinator advertised on your website. For the past three years, I have been working as an assistant at a conference centre in Porto, where I have been organising events for up to 400 guests. Last year I managed a three-day trade fair on my own, and the client booked us again for this year. I am particularly good at solving problems under pressure, and I enjoy working with international teams in English and Spanish. I believe I would bring energy, organisation and a calm head to your team. I would welcome the opportunity to discuss my application at an interview. Thank you for your time. Yours sincerely, Inês Costa"))]},
  '138': {'title': 'Real-world task · The job interview', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Pairs: interviewer and candidate. Hand out the interview cards (Photocopiable 23).</p>"),
