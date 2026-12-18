@@ -9024,7 +9024,7 @@ const BOOK = {
      "vec": "71abc9c7"
     },
     {
-     "img": "pages/p111.jpg?v=2f621cf7",
+     "img": "pages/p111.jpg?v=38cbad09",
      "label": "p. 111 · Opener",
      "hotspots": [
       {
@@ -9034,11 +9034,11 @@ const BOOK = {
        "lex": "u10L2a"
       }
      ],
-     "hd": "8e8bb9a0",
-     "vec": "3b8ad20c"
+     "hd": "03f3d5a1",
+     "vec": "a015a779"
     },
     {
-     "img": "pages/p112.jpg?v=b9b2a352",
+     "img": "pages/p112.jpg?v=42353bb0",
      "label": "p. 112 · Vocabulary",
      "hotspots": [
       {
@@ -9052,11 +9052,11 @@ const BOOK = {
        "ex": "u10a4"
       }
      ],
-     "hd": "44510155",
-     "vec": "57c31e25"
+     "hd": "530fab52",
+     "vec": "ac02ea5e"
     },
     {
-     "img": "pages/p113.jpg?v=74145f3b",
+     "img": "pages/p113.jpg?v=dae4f11b",
      "label": "p. 113 · Grammar",
      "hotspots": [
       {
@@ -9070,11 +9070,11 @@ const BOOK = {
        "ex": "u10a7"
       }
      ],
-     "hd": "373ae98b",
-     "vec": "4e6c7e4a"
+     "hd": "be2ac0b0",
+     "vec": "cf3a1b89"
     },
     {
-     "img": "pages/p114.jpg?v=be33438e",
+     "img": "pages/p114.jpg?v=d1e64b87",
      "label": "p. 114 · Reading",
      "hotspots": [
       {
@@ -9093,11 +9093,11 @@ const BOOK = {
        "ex": "u10a11"
       }
      ],
-     "hd": "7890a990",
-     "vec": "b88552e9"
+     "hd": "bf5aefeb",
+     "vec": "e7cac3a1"
     },
     {
-     "img": "pages/p115.jpg?v=31fd6626",
+     "img": "pages/p115.jpg?v=49cadac6",
      "label": "p. 115 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -9122,8 +9122,8 @@ const BOOK = {
        "audio": "10.3"
       }
      ],
-     "hd": "7b1cceb3",
-     "vec": "4f3c448d"
+     "hd": "a7e446a8",
+     "vec": "1a980b0e"
     },
     {
      "img": "pages/p116.jpg?v=c517714c",
@@ -9159,7 +9159,7 @@ const BOOK = {
      "vec": "67d75bbd"
     },
     {
-     "img": "pages/p117.jpg?v=e7ed78e2",
+     "img": "pages/p117.jpg?v=5d5d2eff",
      "label": "p. 117 · Writing",
      "hotspots": [
       {
@@ -9168,8 +9168,8 @@ const BOOK = {
        "ex": "u10a16"
       }
      ],
-     "hd": "4026df6a",
-     "vec": "f08a70a9"
+     "hd": "329d5521",
+     "vec": "571a47b8"
     },
     {
      "img": "pages/p118.jpg?v=6694d2d4",
@@ -9394,7 +9394,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "In the other half of the sentence, we use …",
+       "q": "In the other part of the sentence, we use …",
        "options": [
         "will",
         "would or could"
@@ -9567,7 +9567,7 @@ const BOOK = {
        ]
       }
      ],
-     "eg": "feeling sure about yourself (1) → <b>confidence</b>"
+     "eg": "the feeling of being sure about yourself (1) → <b>confidence</b>"
     },
     "u10a12": {
      "title": "12 · Making proposals",
