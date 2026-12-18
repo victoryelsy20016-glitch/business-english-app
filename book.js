@@ -9796,7 +9796,7 @@ const BOOK = {
    "icon": "chart",
    "pages": [
     {
-     "img": "pages/p120.jpg?v=08bf12be",
+     "img": "pages/p120.jpg?v=2b02b7d5",
      "label": "p. 120 · Opener",
      "hotspots": [
       {
@@ -9805,11 +9805,11 @@ const BOOK = {
        "ex": "u11a1b"
       }
      ],
-     "hd": "cd6c676d",
-     "vec": "ffded37b"
+     "hd": "d05170a2",
+     "vec": "8e00ab98"
     },
     {
-     "img": "pages/p121.jpg?v=9c0214e1",
+     "img": "pages/p121.jpg?v=c6a08e38",
      "label": "p. 121 · Opener",
      "hotspots": [
       {
@@ -9819,11 +9819,11 @@ const BOOK = {
        "lex": "u11L2a"
       }
      ],
-     "hd": "4810be6a",
-     "vec": "5b33fd00"
+     "hd": "13d813b4",
+     "vec": "3054c25c"
     },
     {
-     "img": "pages/p122.jpg?v=42984d0f",
+     "img": "pages/p122.jpg?v=f1a820a3",
      "label": "p. 122 · Vocabulary",
      "hotspots": [
       {
@@ -9833,15 +9833,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 34.8,
+       "y": 44.4,
        "ex": "u11a4"
       }
      ],
-     "hd": "dd81ea56",
-     "vec": "de4a825a"
+     "hd": "c17b0814",
+     "vec": "b77307ab"
     },
     {
-     "img": "pages/p123.jpg?v=b047bb4a",
+     "img": "pages/p123.jpg?v=c3c5e6f2",
      "label": "p. 123 · Grammar",
      "hotspots": [
       {
@@ -9851,20 +9851,20 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 53.6,
+       "y": 56.2,
        "ex": "u11a7"
       }
      ],
-     "hd": "9d900a53",
-     "vec": "587305bf"
+     "hd": "79851f37",
+     "vec": "fb17e876"
     },
     {
-     "img": "pages/p124.jpg?v=d8d12067",
+     "img": "pages/p124.jpg?v=25c4b4c2",
      "label": "p. 124 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 59,
+       "y": 60.1,
        "ex": "u11a9"
       },
       {
@@ -9874,15 +9874,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 49.1,
+       "y": 57.9,
        "ex": "u11a11"
       }
      ],
-     "hd": "c46fbce4",
-     "vec": "e1992116"
+     "hd": "798ce5ee",
+     "vec": "a1b9ef09"
     },
     {
-     "img": "pages/p125.jpg?v=ea2c13c1",
+     "img": "pages/p125.jpg?v=bc84c046",
      "label": "p. 125 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -9903,15 +9903,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 62.2,
+       "y": 62.4,
        "audio": "11.3"
       }
      ],
-     "hd": "00b703ec",
-     "vec": "0ea94202"
+     "hd": "1f30d852",
+     "vec": "d7b5cdca"
     },
     {
-     "img": "pages/p126.jpg?v=7373eb8b",
+     "img": "pages/p126.jpg?v=fb475817",
      "label": "p. 126 · Connected · Ep. 11",
      "hotspots": [
       {
@@ -9926,12 +9926,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 69.5,
+       "y": 66.7,
        "audio": "11.4"
       },
       {
        "x": 3.6,
-       "y": 74.1,
+       "y": 71.3,
        "ex": "u11a21"
       },
       {
@@ -9940,30 +9940,30 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "0e3441ec",
-     "vec": "623f85fd"
+     "hd": "4712a19d",
+     "vec": "adfa52c3"
     },
     {
-     "img": "pages/p127.jpg?v=3f1ec039",
+     "img": "pages/p127.jpg?v=2222b66b",
      "label": "p. 127 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 50,
+       "y": 51.1,
        "ex": "u11a16"
       }
      ],
-     "hd": "ae58b9e7",
-     "vec": "65c7f9ed"
+     "hd": "a29494df",
+     "vec": "9b008a80"
     },
     {
-     "img": "pages/p128.jpg?v=23bc1d3e",
+     "img": "pages/p128.jpg?v=7106d70d",
      "label": "p. 128 · Real-world task",
-     "hd": "0d7b7197",
-     "vec": "821b5839"
+     "hd": "e75ebca8",
+     "vec": "a70f5878"
     },
     {
-     "img": "pages/p129.jpg?v=6f51c7a8",
+     "img": "pages/p129.jpg?v=6b5c015e",
      "label": "p. 129 · In a nutshell",
      "hotspots": [
       {
@@ -9972,8 +9972,8 @@ const BOOK = {
        "ex": "u11can"
       }
      ],
-     "hd": "7440491c",
-     "vec": "963ab4f3"
+     "hd": "809f7836",
+     "vec": "71251056"
     }
    ],
    "tracks": [
@@ -10008,21 +10008,13 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Sales in December: ___ bars.",
-       "answer": [
-        "8,000",
-        "8000",
-        "8.000"
-       ]
-      },
-      {
-       "q": "2. The peak was in ___.",
+       "q": "1. The peak was in ___.",
        "answer": [
         "may"
        ]
       },
       {
-       "q": "3. Peak sales: ___ bars.",
+       "q": "2. Peak sales: ___ bars.",
        "answer": [
         "92,000",
         "92000",
@@ -10030,125 +10022,108 @@ const BOOK = {
        ]
       },
       {
-       "q": "4. Repeat customers: ___%",
+       "q": "3. Repeat customers: ___%",
        "answer": [
         "40"
        ]
       }
      ],
-     "note": "Use the slide on page 120."
+     "note": "Use the slide on page 120.",
+     "eg": "How many bars were sold in December? → <b>8,000.</b>"
     },
     "u11L2a": {
      "title": "2a · Describing graphs",
      "type": "quiz",
      "items": [
       {
-       "q": "Speaker 1: When did users peak?",
+       "q": "Speaker 3: which graph?",
        "options": [
-        "in June",
-        "in July",
-        "in January"
+        "A · Costs",
+        "B · Online orders",
+        "C · Users",
+        "D · Market share"
        ],
-       "answer": 1
+       "answer": 3
       },
       {
-       "q": "Speaker 2: What happened in the third quarter?",
+       "q": "Speaker 2: which graph?",
        "options": [
-        "Costs fell sharply.",
-        "Costs rose sharply.",
-        "Costs fluctuated."
+        "A · Costs",
+        "B · Online orders",
+        "C · Users",
+        "D · Market share"
        ],
        "answer": 0
       },
       {
-       "q": "Speaker 3: What is the market share now?",
+       "q": "Speaker 4: which graph?",
        "options": [
-        "2%",
-        "2.5%",
-        "3%"
+        "A · Costs",
+        "B · Online orders",
+        "C · Users",
+        "D · Market share"
        ],
        "answer": 1
-      },
-      {
-       "q": "Speaker 4: How many online orders were there at the end of November?",
-       "options": [
-        "5,000",
-        "about 15,000",
-        "almost 20,000"
-       ],
-       "answer": 2
       }
      ],
-     "note": "Listen to four people describing graphs and choose the correct answer.",
-     "audio": "11.1"
+     "note": "Listen to four people describing graphs and match each speaker with a graph.",
+     "audio": "11.1",
+     "eg": "Speaker 1 → <b>C</b> (Users)"
     },
     "u11a3": {
      "title": "3 · Trends",
      "type": "gap",
      "items": [
       {
-       "q": "1. rise / increase → ___",
-       "answer": [
-        "c"
-       ]
-      },
-      {
-       "q": "2. fall / decrease → ___",
+       "q": "1. fall / decrease → ___",
        "answer": [
         "f"
        ]
       },
       {
-       "q": "3. peak → ___",
+       "q": "2. peak → ___",
        "answer": [
         "a"
        ]
       },
       {
-       "q": "4. level off → ___",
+       "q": "3. level off → ___",
        "answer": [
         "g"
        ]
       },
       {
-       "q": "5. fluctuate → ___",
+       "q": "4. fluctuate → ___",
        "answer": [
         "b"
        ]
       },
       {
-       "q": "6. dramatically → ___",
+       "q": "5. dramatically → ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "7. steadily → ___",
+       "q": "6. steadily → ___",
        "answer": [
         "d"
        ]
       },
       {
-       "q": "8. slightly → ___",
+       "q": "7. slightly → ___",
        "answer": [
         "e"
        ]
       }
      ],
-     "note": "a reach the highest point · b go up and down · c go up · d slowly and regularly · e a little · f go down · g stop changing · h very much and very fast"
+     "note": "a reach the highest point · b go up and down · c go up · d slowly and regularly · e a little · f go down · g stop changing · h very much and very fast",
+     "eg": "rise / increase → <b>c</b> (go up)"
     },
     "u11a4": {
      "title": "4 · Describe the graph",
      "type": "gap",
      "items": [
-      {
-       "q": "Sales ___ steadily from January to April.",
-       "answer": [
-        "rose",
-        "increased",
-        "grew"
-       ]
-      },
       {
        "q": "They ___ in May at 90,000.",
        "answer": [
@@ -10180,59 +10155,54 @@ const BOOK = {
         "sharply"
        ]
       }
-     ]
+     ],
+     "note": "Use words from the table on page 122.",
+     "eg": "Sales ___ steadily from January to April. → <b>rose</b>"
     },
     "u11a6": {
      "title": "6 · Trends and tenses for results",
      "type": "quiz",
      "items": [
       {
-       "q": "\"Sales rose sharply.\" Rose is a …",
+       "q": "In \"a sharp rise\", sharp is an …",
        "options": [
-        "verb",
-        "noun"
+        "adverb",
+        "adjective"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "In \"There was a slight fall\", fall is a …",
+       "options": [
+        "noun",
+        "verb"
        ],
        "answer": 0
       },
       {
-       "q": "\"There was a sharp rise in sales.\" Sharp is an …",
+       "q": "For a finished period (last year, in May), we use the …",
        "options": [
-        "adjective",
-        "adverb"
+        "Past Simple",
+        "Present Perfect"
        ],
        "answer": 0
       },
       {
-       "q": "Which tense do we use for a finished period (last year, in May)?",
+       "q": "For a period that continues to now (this year, since May), we use the …",
        "options": [
-        "the Past Simple",
-        "the Present Perfect"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Which tense do we use for a period that continues to now (this year, since May)?",
-       "options": [
-        "the Past Simple",
-        "the Present Perfect"
+        "Past Simple",
+        "Present Perfect"
        ],
        "answer": 1
       }
      ],
-     "note": "Look at the sentences on page 123."
+     "note": "Look at the sentences on page 123.",
+     "eg": "In \"Sales rose sharply\", rose is a … → <b>verb</b>"
     },
     "u11a7": {
      "title": "7 · Choose the correct form",
      "type": "quiz",
      "items": [
-      {
-       "q": "Sales rose ___ in March.",
-       "options": [
-        "sharply",
-        "sharp"
-       ],
-       "answer": 0
-      },
       {
        "q": "There was a ___ fall in costs.",
        "options": [
@@ -10252,18 +10222,18 @@ const BOOK = {
       {
        "q": "There was an increase ___ 10%.",
        "options": [
-        "of",
-        "by"
+        "by",
+        "of"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Last year our market share ___ 2%.",
        "options": [
-        "was",
-        "has been"
+        "has been",
+        "was"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Since January, costs ___ steadily.",
@@ -10276,21 +10246,22 @@ const BOOK = {
       {
        "q": "Sales ___ to 92,000 in May.",
        "options": [
-        "rose",
-        "have risen"
+        "have risen",
+        "rose"
        ],
-       "answer": 0
+       "answer": 1
       }
-     ]
+     ],
+     "eg": "Sales rose ___ in March. → <b>sharply</b>"
     },
     "u11a9": {
      "title": "9 · Death by PowerPoint",
      "type": "gap",
      "items": [
       {
-       "q": "The problem → paragraph ___",
+       "q": "Online → paragraph ___",
        "answer": [
-        "a"
+        "d"
        ]
       },
       {
@@ -10304,58 +10275,44 @@ const BOOK = {
        "answer": [
         "c"
        ]
-      },
-      {
-       "q": "Online → paragraph ___",
-       "answer": [
-        "d"
-       ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–D)."
+     "note": "Write the letter of the paragraph (A–D).",
+     "eg": "The problem → paragraph <b>A</b>"
     },
     "u11a10": {
      "title": "10 · Death by PowerPoint",
      "type": "quiz",
      "items": [
       {
-       "q": "What is \"death by PowerPoint\"?",
+       "q": "In paragraph B, what is the simple structure?",
        "options": [
-        "a speaker who reads lots of slides full of text",
-        "a broken projector",
-        "a presentation without slides"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What is the simple structure?",
-       "options": [
-        "tell them what you will say, say it, tell them what you said",
         "start with a joke",
+        "tell them what you will say, say it, tell them what you said",
         "show the data first"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "How many ideas per slide?",
-       "options": [
-        "one",
-        "three",
-        "as many as possible"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What should you do when you show a graph?",
-       "options": [
-        "read every number",
-        "tell people what to look at",
-        "show it very quickly"
        ],
        "answer": 1
       },
       {
-       "q": "Online, you should look at …",
+       "q": "In paragraph C, how many ideas should a slide have?",
+       "options": [
+        "three",
+        "as many as possible",
+        "one"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "In paragraph C, what should you do when you show a graph?",
+       "options": [
+        "read every number",
+        "show it very quickly",
+        "tell people what to look at"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "In paragraph D, where should you look when you present online?",
        "options": [
         "the screen",
         "the camera",
@@ -10363,48 +10320,38 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "In paragraph A, what is \"death by PowerPoint\"? → <b>A speaker reads lots of slides full of text.</b>"
     },
     "u11a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
       {
-       "q": "words that show where you are in a talk → ___",
-       "answer": [
-        "signposts"
-       ]
-      },
-      {
-       "q": "the written text you read from → ___",
+       "q": "the text you read from (C) → ___",
        "answer": [
         "script"
        ]
       },
       {
-       "q": "help, give strength to → ___",
+       "q": "help, give strength to (C) → ___",
        "answer": [
         "support"
        ]
       },
       {
-       "q": "get ready for → prepare ___",
+       "q": "get ready for (D) → prepare ___",
        "answer": [
         "for"
        ]
       }
-     ]
+     ],
+     "eg": "words that show where you are in a talk (B) → <b>signposts</b>"
     },
     "u11a12": {
      "title": "12 · Signposting",
      "type": "gap",
      "items": [
-      {
-       "q": "I've divided my presentation into three ___.",
-       "answer": [
-        "parts"
-       ]
-      },
       {
        "q": "___, I'll show you the sales figures.",
        "answer": [
@@ -10436,8 +10383,9 @@ const BOOK = {
        ]
       }
      ],
-     "note": "parts · First · Finally · start · on · sum",
-     "audio": "11.2"
+     "note": "on · Finally · parts · sum · First · start",
+     "audio": "11.2",
+     "eg": "I've divided my presentation into three ___. → <b>parts</b>"
     },
     "u11L13": {
      "title": "13 · Pausing and emphasis",
@@ -10446,17 +10394,8 @@ const BOOK = {
       {
        "q": "Where does the speaker pause?",
        "options": [
-        "between chunks of meaning",
-        "after every word"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Which word is stressed? \"ninety-two THOUSAND bars\"",
-       "options": [
-        "ninety-two",
-        "thousand",
-        "bars"
+        "after every word",
+        "between chunks of meaning"
        ],
        "answer": 1
       },
@@ -10470,21 +10409,22 @@ const BOOK = {
       }
      ],
      "note": "Listen. Mark the pauses and the stressed words.",
-     "audio": "11.3"
+     "audio": "11.3",
+     "eg": "Which word is stressed? \"ninety-two THOUSAND bars\" → <b>thousand</b>"
     },
     "u11a16": {
      "title": "21 · Slides and speaker notes",
      "type": "quiz",
      "items": [
       {
-       "q": "Blue: “Korea · six months in numbers”",
+       "q": "Amber: “Why? Flavours · Influencer · GoMart”",
        "options": [
         "title slide",
         "key number",
         "reason",
         "next step"
        ],
-       "answer": 0
+       "answer": 2
       },
       {
        "q": "Teal: “+1,000% – 8,000 to 92,000 bars”",
@@ -10497,16 +10437,6 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Amber: “Why? Flavours · Influencer · GoMart”",
-       "options": [
-        "title slide",
-        "key number",
-        "reason",
-        "next step"
-       ],
-       "answer": 2
-      },
-      {
        "q": "Purple: “Next: Japan 2027”",
        "options": [
         "title slide",
@@ -10516,14 +10446,15 @@ const BOOK = {
        ],
        "answer": 3
       }
-     ]
+     ],
+     "eg": "Blue: “Korea · six months in numbers” → <b>title slide</b>"
     },
     "u11a20": {
      "title": "17 · The launch pitch",
      "type": "quiz",
      "items": [
       {
-       "q": "Leo says he will talk about three things.",
+       "q": "Shipping costs have fallen slightly.",
        "options": [
         "Yes",
         "No"
@@ -10539,7 +10470,15 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Shipping costs have fallen slightly.",
+       "q": "Marina wants to talk to Rafael alone.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Leo proposes an Asia office in Seoul.",
        "options": [
         "Yes",
         "No"
@@ -10553,38 +10492,15 @@ const BOOK = {
         "No"
        ],
        "answer": 0
-      },
-      {
-       "q": "Leo proposes an Asia office in Seoul.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Marina wants to talk to Rafael after the call.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
       }
      ],
-     "audio": "11.4"
+     "audio": "11.4",
+     "eg": "Leo says he will talk about three things. → <b>Yes</b>"
     },
     "u11a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
-      {
-       "q": "Costs have risen faster than sales.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
       {
        "q": "Rafael's question is about the summer.",
        "options": [
@@ -10610,26 +10526,21 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "No Japanese distributors have contacted Verdeo.",
+       "q": "Forty percent of the buyers are repeat customers.",
        "options": [
         "True",
         "False"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
-     "audio": "11.4"
+     "audio": "11.4",
+     "eg": "Costs have risen faster than sales. → <b>False</b>"
     },
     "u11a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "Can everyone see the first ___?",
-       "answer": [
-        "slide"
-       ]
-      },
       {
        "q": "I'd like to tell you ___ things today.",
        "answer": [
@@ -10660,7 +10571,8 @@ const BOOK = {
         "brings"
        ]
       }
-     ]
+     ],
+     "eg": "Can everyone see the first ___? → <b>slide</b>"
     },
     "u11can": {
      "title": "In a nutshell · Unit 11",
