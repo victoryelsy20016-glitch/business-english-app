@@ -8185,13 +8185,13 @@ const BOOK = {
      "vec": "2849d9d8"
     },
     {
-     "img": "pages/p106.jpg?v=702516ba",
+     "img": "pages/p106.jpg?v=ac11937b",
      "label": "p. 106 · Review 3 · Game",
-     "hd": "5e5aa2da",
-     "vec": "f44ef388"
+     "hd": "f18af31d",
+     "vec": "546de0d1"
     },
     {
-     "img": "pages/p107.jpg?v=9c40c872",
+     "img": "pages/p107.jpg?v=78c78b2e",
      "label": "p. 107 · Review 3 · Skills",
      "hotspots": [
       {
@@ -8215,20 +8215,20 @@ const BOOK = {
        "ex": "r3a5"
       }
      ],
-     "hd": "70925f86",
-     "vec": "b6b3b312"
+     "hd": "9d2b8704",
+     "vec": "09f899af"
     },
     {
-     "img": "pages/p108.jpg?v=7ac06ce9",
+     "img": "pages/p108.jpg?v=cafdd479",
      "label": "p. 108 · Review 3 · Mediation",
-     "hd": "77f59969",
-     "vec": "e5161922"
+     "hd": "d058e323",
+     "vec": "a6663db4"
     },
     {
-     "img": "pages/p109.jpg?v=470bfa8c",
+     "img": "pages/p109.jpg?v=956b60a3",
      "label": "p. 109 · Review 3 · Culture",
-     "hd": "44f27391",
-     "vec": "1e457d78"
+     "hd": "5a6e472e",
+     "vec": "76aa5d3a"
     }
    ],
    "tracks": [
@@ -8260,7 +8260,7 @@ const BOOK = {
      "id": "R3",
      "title": "Review 3 · A customer call",
      "src": "",
-     "script": "AGENT: Good afternoon, Verdeo customer service, this is Sara speaking.\nCUSTOMER: Hello. I bought a box of your sesame bars at a Hanbit store yesterday, and two of the bars were broken.\nAGENT: I'm really sorry to hear that. Could you tell me the date on the box?\nCUSTOMER: Yes, it says best before the twelfth of June.\nAGENT: Thank you. What I can do is send you two new boxes – any flavour you like – free of charge.\nCUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\nAGENT: Of course. And would you mind telling me which store it was? We'd like to check the delivery.\nCUSTOMER: The Hanbit store near Gangnam Station.\nAGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."
+     "script": "AGENT: Good afternoon, Verdeo customer service. This is Sara. How can I help?\nCUSTOMER: Hello. I bought a box of your sesame bars at a Hanbit store yesterday, and two of the bars were broken.\nAGENT: I'm really sorry to hear that. Could you tell me the date on the box?\nCUSTOMER: Yes, it says best before the twelfth of June.\nAGENT: Thank you. I can send you two new boxes, any flavour you like, free of charge.\nCUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\nAGENT: Of course. And would you mind telling me which store it was? We'd like to look into what happened.\nCUSTOMER: The Hanbit store near Gangnam Station.\nAGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."
     }
    ],
    "exercises": {
@@ -12028,10 +12028,10 @@ const BOOK = {
      "vec": "4c1d696b"
     },
     {
-     "img": "pages/p164.jpg?v=c876efb0",
+     "img": "pages/p164.jpg?v=21a7e534",
      "label": "p. 164 · Audioscripts",
-     "hd": "d66c660c",
-     "vec": "17a1a2da"
+     "hd": "553d6efb",
+     "vec": "2334dbe3"
     },
     {
      "img": "pages/p165.jpg?v=5be60a14",

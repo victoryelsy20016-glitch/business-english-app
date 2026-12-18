@@ -206,12 +206,12 @@ R3 = {
            ('One-star review! Go back 2.', 're'), ('Offer a refund or a replacement.', ''), ('What is the best product you own? And why?', ''),
            ('Start a pitch with <i>Imagine if …</i>', ''), ('Use LAST for: <i>My order is late.</i>', ''), ('Say three things a customer told you.', ''), ('Tell a 30-second story about a product.', ''),
            ('FINISH · Employee of the Month!', 'st')],
- 'strat': ('Strategy · Record yourself', 'Record one answer from the game on your phone. Listen and check: grammar, pronunciation, a sympathetic voice. Then record it again – better!'),
+ 'strat': ('Strategy · Record yourself', 'Record one answer from the game on your phone. Listen and check: grammar, pronunciation and tone. Then record it again – you\'ll hear the difference!'),
  'skills_title': 'Happy customers',
  'read_q': 'Read the customer review. Then answer the questions.',
  'read_doc': mail('<b>★★★★☆</b> Jun, Seoul · <i>Verdeo Sesame & Honey Bar</i>', [
      "I was looking for a healthy snack for my office when a colleague gave me one of these. It's much less sweet than most bars and nearly as filling as a sandwich.",
-     "My first box was damaged when it arrived, so I called customer service. The agent apologised, told me she would send a new box, and it was delivered the next day – with a free sample of the yuzu flavour! Only one star missing: the pack is still hard to open."]),
+     "My first box was damaged when it arrived, so I called customer service. The agent apologised, told me she would send a new box, and it was delivered the next day – with a free sample of the yuzu flavour! I'm docking one star because the pack is still hard to open."]),
  'read_items': ['Where did Jun first try the bar?', 'How is it different from most bars?', 'What was the problem with the first box?', "Why isn't the review five stars?"],
  'read_talk': 'Have you ever written an online review? Was it positive or negative? And why?',
  'listen_q': 'Listen to a customer call. Complete the notes.',
@@ -220,13 +220,13 @@ R3 = {
            ("It's ___ far the best product on the market.", ['by']), ("It isn't as cheap ___ the basic model.", ['as']),
            ('The campaign was ___ in May.', ['launched']), ('She ___ me that she loved the new flavour.', ['told'])],
  'track': {'id': 'R3', 'title': 'Review 3 · A customer call', 'src': '', 'script':
-   "AGENT: Good afternoon, Verdeo customer service, this is Sara speaking.\n"
+   "AGENT: Good afternoon, Verdeo customer service. This is Sara. How can I help?\n"
    "CUSTOMER: Hello. I bought a box of your sesame bars at a Hanbit store yesterday, and two of the bars were broken.\n"
    "AGENT: I'm really sorry to hear that. Could you tell me the date on the box?\n"
    "CUSTOMER: Yes, it says best before the twelfth of June.\n"
-   "AGENT: Thank you. What I can do is send you two new boxes – any flavour you like – free of charge.\n"
+   "AGENT: Thank you. I can send you two new boxes, any flavour you like, free of charge.\n"
    "CUSTOMER: Oh, that's very kind. Can I have the yuzu ones?\n"
-   "AGENT: Of course. And would you mind telling me which store it was? We'd like to check the delivery.\n"
+   "AGENT: Of course. And would you mind telling me which store it was? We'd like to look into what happened.\n"
    "CUSTOMER: The Hanbit store near Gangnam Station.\n"
    "AGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."},
  'read_title': "Jun's review", 'read_quiz': [
@@ -245,14 +245,14 @@ R3 = {
  'med2_q': 'Your manager asks: "Why do customers call us?" Look at the chart and explain the main points in four sentences.',
  'med2_visual': '<div style="font-size:12px;margin-top:2mm">' + ''.join(f'<div style="display:flex;align-items:center;gap:2mm;margin:1.2mm 0"><span style="width:30mm;text-align:right">{a}</span><span style="height:5mm;width:{w}mm;background:#1ea898;border-radius:1mm"></span><b>{n}%</b></div>' for a, w, n in [('Late delivery', 60, 38), ('Damaged product', 40, 24), ('Hard-to-open pack', 30, 18), ('Wrong product', 20, 12), ('Other', 13, 8)]) + '<div style="color:#7b8796;font-size:10.6px">Customer calls, last 3 months (total 1,250)</div></div>',
  'med2_model': 'Most calls – about four in ten – are about late deliveries …',
- 'med3_q': 'Work in groups of three. Student A describes a product they love. Student B tells Student C what A said (reported speech). Student C asks A if B was right.',
+ 'med3_q': 'Work in groups of three. Student A describes a product they love. Student B tells Student C what A said (reported speech). Student C asks A whether B reported it accurately.',
  'cul_title': 'Customers around the world', 'cul_tk': 'From a service training guide', 'cul_h': 'One complaint, three cultures',
  'cul_text': ["Imagine the same problem in three countries: a hotel guest's room isn't ready. In the USA, the guest may complain loudly and expect an upgrade. In Japan, the guest may say nothing – and never come back. In Brazil, the guest may joke with the receptionist and then expect a personal solution.",
    "Good service teams learn to read these signals. A quiet customer is not always a happy one. A friendly customer can still be very disappointed. And a direct customer is not necessarily rude – they may simply want the problem solved fast.",
    "The safest strategy everywhere? Listen carefully, apologise sincerely and ask what would make things right."],
  'cul_photo': ('r3-culture', 'A hotel receptionist helping an international guest', 'Photorealistic photo, friendly hotel receptionist helping a tired international guest with a suitcase at a modern hotel reception desk, both smiling, warm lobby light, 3:2'),
  'cul_q1': 'Read the text. Then answer the questions.',
- 'cul_items': ['What might a guest in the USA expect?', 'Why is a quiet customer a risk?', 'Is a direct customer always rude?', 'What is the safest strategy?'],
+ 'cul_items': ['What might a guest in the USA expect?', "Why isn't a quiet customer always a happy one?", 'Is a direct customer always rude?', 'What is the safest strategy?'],
  'cul_q2': 'Discuss. How do customers complain in your country? What surprises visitors about service there?',
  'cul_box': ('Service expectations', 'In some countries, staff are expected to be very formal; in others, friendly and personal. Tipping, waiting times and "the customer is always right" all change from culture to culture.'),
  'progress': 'What can you do better in English now than at the start of Unit 7? Write two things.',
