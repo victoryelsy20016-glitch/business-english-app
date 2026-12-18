@@ -8015,7 +8015,7 @@ const BOOK = {
       }
      ],
      "hd": "cca091ad",
-     "vec": "610b2f1b"
+     "vec": "1dd1ec5d"
     },
     {
      "img": "pages/p097.jpg?v=0ac88887",
@@ -8029,7 +8029,7 @@ const BOOK = {
       }
      ],
      "hd": "3d582a61",
-     "vec": "92bdc042"
+     "vec": "08b5319e"
     },
     {
      "img": "pages/p098.jpg?v=36ae614c",
@@ -8047,7 +8047,7 @@ const BOOK = {
       }
      ],
      "hd": "2eece1b0",
-     "vec": "c4a17a05"
+     "vec": "4c2310c4"
     },
     {
      "img": "pages/p099.jpg?v=30d30f53",
@@ -8065,7 +8065,7 @@ const BOOK = {
       }
      ],
      "hd": "b9e177ae",
-     "vec": "5f776e76"
+     "vec": "9eda9980"
     },
     {
      "img": "pages/p100.jpg?v=776f7e4d",
@@ -8088,7 +8088,7 @@ const BOOK = {
       }
      ],
      "hd": "6850f4a7",
-     "vec": "8726516e"
+     "vec": "025baabe"
     },
     {
      "img": "pages/p101.jpg?v=f6fdf618",
@@ -8117,7 +8117,7 @@ const BOOK = {
       }
      ],
      "hd": "cfe08abc",
-     "vec": "e1ebfd2e"
+     "vec": "1702834c"
     },
     {
      "img": "pages/p102.jpg?v=43a638f2",
@@ -8150,7 +8150,7 @@ const BOOK = {
       }
      ],
      "hd": "3b7703cc",
-     "vec": "cba28db0"
+     "vec": "6180aa5f"
     },
     {
      "img": "pages/p103.jpg?v=c1d392d7",
@@ -8163,13 +8163,13 @@ const BOOK = {
       }
      ],
      "hd": "2348daa0",
-     "vec": "6c717605"
+     "vec": "9aa43a35"
     },
     {
      "img": "pages/p104.jpg?v=4ee2c0fa",
      "label": "p. 104 · Real-world task",
      "hd": "fde86e6a",
-     "vec": "83dfc3af"
+     "vec": "d2c15328"
     },
     {
      "img": "pages/p105.jpg?v=a1ce3eef",
@@ -8185,13 +8185,13 @@ const BOOK = {
      "vec": "309c552d"
     },
     {
-     "img": "pages/p106.jpg?v=63feb422",
+     "img": "pages/p106.jpg?v=c45bea14",
      "label": "p. 106 · Review 3 · Game",
-     "hd": "70920341",
-     "vec": "15bda7d7"
+     "hd": "40eadb79",
+     "vec": "9470c8a1"
     },
     {
-     "img": "pages/p107.jpg?v=f53e4655",
+     "img": "pages/p107.jpg?v=9c40c872",
      "label": "p. 107 · Review 3 · Skills",
      "hotspots": [
       {
@@ -8211,24 +8211,24 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 38.4,
+       "y": 37.4,
        "ex": "r3a5"
       }
      ],
-     "hd": "18629796",
-     "vec": "2e02313f"
+     "hd": "70925f86",
+     "vec": "b6b3b312"
     },
     {
-     "img": "pages/p108.jpg?v=1cc03462",
+     "img": "pages/p108.jpg?v=7ac06ce9",
      "label": "p. 108 · Review 3 · Mediation",
-     "hd": "2cf3cd05",
-     "vec": "61fdcd5b"
+     "hd": "77f59969",
+     "vec": "e5161922"
     },
     {
-     "img": "pages/p109.jpg?v=b6ad43d1",
+     "img": "pages/p109.jpg?v=470bfa8c",
      "label": "p. 109 · Review 3 · Culture",
-     "hd": "6eb659e5",
-     "vec": "cddc4ad4"
+     "hd": "44f27391",
+     "vec": "1e457d78"
     }
    ],
    "tracks": [
@@ -8899,22 +8899,13 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Where did Jun first try the bar?",
-       "options": [
-        "at the office, from a colleague",
-        "at a trade fair",
-        "in a supermarket"
-       ],
-       "answer": 0
-      },
-      {
        "q": "How is it different from most bars?",
        "options": [
         "It is cheaper.",
-        "It is much less sweet.",
-        "It is bigger."
+        "It is bigger.",
+        "It is much less sweet."
        ],
-       "answer": 1
+       "answer": 2
       },
       {
        "q": "What was the problem with the first box?",
@@ -8935,18 +8926,13 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "note": "Read the review on page 107."
+     "note": "Read the review on page 107.",
+     "eg": "Where did Jun first try the bar? → <b>At the office, from a colleague.</b>"
     },
     "r3a4": {
      "title": "Review 3 · 4 · A customer call",
      "type": "gap",
      "items": [
-      {
-       "q": "Problem: two bars were ___",
-       "answer": [
-        "broken"
-       ]
-      },
       {
        "q": "Best before: the twelfth of ___",
        "answer": [
@@ -8973,18 +8959,13 @@ const BOOK = {
       }
      ],
      "note": "Listen to the call and complete the notes.",
-     "audio": "R3"
+     "audio": "R3",
+     "eg": "Problem: two bars were <b>two bars were broken</b>"
     },
     "r3a5": {
      "title": "Review 3 · 5 · Language check",
      "type": "gap",
      "items": [
-      {
-       "q": "I'm afraid there ___ to be a problem with your order.",
-       "answer": [
-        "seems"
-       ]
-      },
       {
        "q": "Would you mind ___ me the photos?",
        "answer": [
@@ -9016,7 +8997,8 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Complete the sentences with one word."
+     "note": "Complete the sentences with one word.",
+     "eg": "I'm afraid there <b>seems</b> to be a problem with your order."
     }
    },
    "card": "pages/card-u9.jpg?v=7b7d1644",
