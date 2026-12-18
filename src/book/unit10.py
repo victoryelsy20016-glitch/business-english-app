@@ -137,13 +137,13 @@ def p111():
     T2A = table(['', 'Notes'], [[EXL + '&nbsp; Bottom line', '1,300 won per bar'], ['GoMart will want', ''], ['Our alternative', ''], ['We can offer', '']], 't mt wr keycol', ['35%', '65%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
     return UN.opener2(111, collage, [
         lex(ex(2, 'Listen to Leo and Rafael preparing the negotiation. Complete the notes.', 'i', 6, sub='a', audio='10.1', body=T2A), 'u10L2a'),
-        ex(2, 'Why is a good alternative so important in a negotiation? And why does it make you stronger?', 'p', 4, sub='b')])
+        ex(2, 'Why is a good alternative so important in a negotiation?', 'p', 4, sub='b')])
 
 def p112():
-    rows = [('negotiate', 'discuss to reach an agreement'), ('terms', 'the conditions of an agreement'), ('volume', 'the amount in an order'), ('discount', 'a lower price'),
-            ('payment terms', 'when the customer has to pay'), ('exclusivity', 'only one company can sell it'), ('make a concession', 'agree to give something'),
+    rows = [('negotiate', 'discuss something in order to reach an agreement'), ('terms', 'the conditions of an agreement'), ('volume', 'the amount in an order'), ('discount', 'a reduction in the usual price'),
+            ('payment terms', 'when the customer has to pay'), ('exclusivity', 'the right to be the only company that sells something'), ('make a concession', 'give something up to help reach an agreement'),
             ('counter-offer', 'a new offer in reply'), ('bottom line', 'the lowest you can accept'), ('walk away', 'stop without a deal'),
-            ('deadlock', 'nobody will change position'), ('compromise · win-win', 'both accept less · good for both sides')]
+            ('deadlock', 'a situation where neither side will change its position'), ('compromise · win-win', 'both accept less · good for both sides')]
     right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u10a3', body=mrows([('terms', 'c'), ('volume', 'g'), ('bottom line', 'a'), ('concession', 'f'), ('counter-offer', 'b'), ('deadlock', 'h'), ('compromise', 'd'), ('walk away', 'e')],
                 ['the lowest you can accept', 'a new offer in reply', 'the conditions of an agreement', 'both sides accept less', 'stop without a deal', 'something you agree to give', 'the amount in an order', 'nobody will change position'])),
              ex(4, "Complete Rafael's notes with words from the table on the left.", 'i', 5, hs='u10a4', body=f'<div class="sticky" style="position:relative;transform:rotate(-1deg);font-size:12.6px;margin-top:2.4mm;width:96%;line-height:1.75">GoMart – day 1<br>Their first offer was too low, so we made a&nbsp;{gx("counter", 16)}-offer.<br>They want&nbsp;{gp(1, 22)} in convenience stores.<br>We can\'t go below our <span style="white-space:nowrap">bottom&nbsp;{gp(2, 14)}.</span><br>We made one&nbsp;{gp(3, 20)}: longer payment terms.<br>Talks reached a&nbsp;{gp(4, 18)} over price.<br>Tomorrow: find a&nbsp;{gp(5, 12)}-win deal!</div>'),
@@ -157,7 +157,7 @@ def p113():
         ["We<b>'ll deliver</b> weekly <b>as long as</b> you pay within 30 days.", "<b>If</b> you <b>ordered</b> more, we <b>could</b> lower the price."],
         ["We <b>won't</b> sign <b>unless</b> the price is right.", "<b>If</b> I <b>were</b> you, I<b>'d</b> accept."]], 't mt') +
         abc(ops(['In the first sentence, the situation is (<b><u>real&nbsp;and&nbsp;possible</u></b> / imaginary).', 'In <i>If we sold at 1,200</i>, the situation is (real / imaginary).', 'In the second conditional, <i>if</i> is followed by the (Past Simple / Present Simple).',
-                 'In the other half of the sentence, we use (will / would or could).', 'Negotiators often use the second conditional because it sounds (more direct / softer).', '<i>Unless</i> means (if not / if).']), 1, nums(6))),
+                 'In the other part of the sentence, we use (will / would or could).', 'Negotiators often use the second conditional because it sounds (more direct / softer).', '<i>Unless</i> means (if not / if).']), 1, nums(6))),
         ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u10a7', body=abc(ops(['If we (<b><u>signed</u></b> / will sign) a longer contract, we could lower the price.', 'If you order today, we (would / will) deliver on Monday.',
             'What would you do if they (said / say) no?', "If I (am / were) you, I'd accept the offer.", "We won't agree (if / unless) the price is right.",
             'If we had more time, we (would / will) test the product first.', 'We can deliver weekly as (long / soon) as you pay within 30 days.']), 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
@@ -167,7 +167,7 @@ def p113():
     return UN.two(113, 'second conditional · first vs second', 'Language focus · Grammar', 'If we sold at 1,200, …', left, right)
 
 def p114():
-    paras = ["<b>Know your alternative.</b> Your BATNA – Best Alternative To a Negotiated Agreement – is what you will do if there is no deal. A strong BATNA gives you confidence: you won't accept a bad offer just because you're afraid to leave with nothing.",
+    paras = ["<b>Know your alternative.</b> Your BATNA – Best Alternative To a Negotiated Agreement – is what you will do if there is no deal. A strong BATNA gives you confidence: you won't accept a bad offer just because you're afraid of leaving with nothing.",
              "<b>Talk about interests, not positions.</b> A position is what people say they want: \"We need a lower price.\" An interest is why they want it: \"Our margins are very small in convenience stores.\" When you understand the interest, you can often find a creative solution – a smaller pack, a longer contract, a shared risk.",
              "<b>Never give without getting.</b> Every concession should have a price. Not \"OK, we'll lower the price\", but \"If you increased the volume, we could lower the price.\" Otherwise, the other side will simply ask for more.",
              "<b>Separate the people from the problem.</b> Negotiations can become emotional. Be hard on the problem but soft on the people. You will probably work with them for years – a good relationship is often worth more than one extra percent."]
@@ -175,7 +175,7 @@ def p114():
     left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the rule (1–4) for each heading.', 'i', 4, hs='u10a9', body=heads([('Know your alternative', '1'), ('People and problems', ''), ('Interests, not positions', ''), ('Never give without getting', '')]))]
     right = [photo('u10-reading', 'Two business people shaking hands after a deal, both smiling', 'Photorealistic photo, two business people of different cultures shaking hands across a table after signing a contract, both smiling sincerely, colleagues clapping softly in the background, bright meeting room, 3:2', 'round', 'height:46mm;margin-bottom:4mm'),
              ex(10, 'Answer the questions.', 'i', 5, hs='u10a10', body=abc(['In rule 1, what is a BATNA? <b>What you will do if there is no deal.</b>', 'In rule 3, what should every concession have?', 'In rule 1, why is a strong BATNA useful?', 'In rule 4, how should you treat the people in a negotiation?', 'In rule 2, is <i>Our margins are very small</i> a position or an interest?'], 1, nums(5))),
-             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u10a11', body=abc(['feeling sure about yourself (1) <b>confidence</b>', 'the profit made on each product (2)', 'full of new, clever ideas (2)', 'with strong feelings (4)'], 1, nums(4))),
+             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u10a11', body=abc(['the feeling of being sure about yourself (1) <b>confidence</b>', 'the profit made on each product (2)', 'full of new, clever ideas (2)', 'with strong feelings (4)'], 1, nums(4))),
              box('tip', 'Over to you', '<p>Think of a negotiation in your life. What was your position? What was your real interest?</p>')]
     return UN.two(114, 'preparing a negotiation', 'Reading', 'Everybody wins', left, right)
 
@@ -196,7 +196,7 @@ def p115():
         box('str', 'Strategy · Win-win negotiating', '<p>Prepare three things: your <b>bottom line</b>, your <b>alternative</b> and a list of things you can <b>trade</b>. In the meeting, ask questions to find the other side\'s real interests – then look for solutions where both sides win something.</p>')]
     right = [lex(ex(13, 'Tentative intonation. Listen. You hear each sentence twice (a and b). Tick the version that sounds polite and tentative.', 'i', 4, audio='10.3', body=abrows_ex(('We were hoping for something a little lower.', 'b'), ['That might be a bit difficult for us.', 'Would you consider a longer contract?', "I'm not sure we could agree to that.", 'Perhaps we could meet in the middle?'])), 'u10L13'),
              ex(14, 'Listen again and repeat. Then make these sentences softer: <i>That\'s too expensive. · We want a discount. · No.</i>', 'p', 3, audio='10.3'),
-             ex(15, 'Mini-negotiation. Choose a situation. Make two proposals and one concession.', 'p', 8, body='<div class="cards"><div class="card"><b>A</b> sells a used bike (€300). Bottom line €220.</div><div class="card"><b>B</b> wants to buy it. Budget €200–250.</div></div>' + model('If you paid today, I could go down to €260.'))]
+             ex(15, 'Mini-negotiation. Choose a situation. Make two proposals and one concession.', 'p', 8, body='<div class="cards"><div class="card"><b>A</b> is selling a used bike for €300. Bottom line: €220.</div><div class="card"><b>B</b> wants to buy it. Budget: €200–250.</div></div>' + model('If you paid today, I could go down to €260.'))]
     return UN.two(115, 'making proposals · bargaining', 'Functional language · Pronunciation', 'What if we …?', left, right,
                   top=box('ul', 'Useful language · Negotiating', ul, style='padding-bottom:2mm'), lw='50%')
 
@@ -215,7 +215,7 @@ def p116():
     left = [m, '<div style="height:3mm"></div>', ex(21, 'Match each colour in the email with a part <span style="white-space:nowrap">(a–e)</span>.', 'i', 3, hs='u10a16', body=B21),
             ex(22, 'Find the condition in the email above. Then rewrite it with <i>provided that</i>.', 'p', 4, body=model("If you pay within 30 days, we'll deliver weekly. → We'll deliver weekly <u>provided that</u> you pay within 30 days."))]
     right = [box('ul', 'Useful phrases', "<p><b>Opening</b> Thank you for a very productive meeting. · I am writing to confirm what we agreed.<br><b>Agreement</b> Price: … · Volume: … · Delivery: … · Payment: …<br><b>Conditions</b> If …, … will … · as long as … · provided that …<br><b>Next steps</b> Our team will send … by …<br><b>Confirmation</b> Could you please confirm that this summary is correct?</p>"),
-             box('str', 'Strategy · Write it down the same day', '<p>Memories change fast after a negotiation. A clear summary on the same day avoids misunderstandings – especially when people come from different cultures or speak different first languages.</p>'),
+             box('str', 'Strategy · Write it down the same day', '<p>People's memories of a negotiation change fast. A clear summary on the same day avoids misunderstandings – especially when people come from different cultures or speak different first languages.</p>'),
              ex(23, 'Read the notes. Write a deal summary email (120–150 words). Use the five parts of the email on the left.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(117, 'closing a deal', 'Writing', 'A deal summary', left, right, intro='After a negotiation, a short written summary makes the deal clear for everybody – and gives the other side a chance to correct mistakes.')
 
