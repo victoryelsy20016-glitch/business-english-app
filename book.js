@@ -8909,7 +8909,7 @@ const BOOK = {
      "vec": "a015a779"
     },
     {
-     "img": "pages/p112.jpg?v=42353bb0",
+     "img": "pages/p112.jpg?v=d9a72d00",
      "label": "p. 112 · Vocabulary",
      "hotspots": [
       {
@@ -8919,15 +8919,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 47.1,
+       "y": 41.6,
        "ex": "u10a4"
       }
      ],
-     "hd": "530fab52",
-     "vec": "ac02ea5e"
+     "hd": "64a59f7f",
+     "vec": "8642aa22"
     },
     {
-     "img": "pages/p113.jpg?v=dae4f11b",
+     "img": "pages/p113.jpg?v=0c0dd34d",
      "label": "p. 113 · Grammar",
      "hotspots": [
       {
@@ -8941,16 +8941,16 @@ const BOOK = {
        "ex": "u10a7"
       }
      ],
-     "hd": "be2ac0b0",
-     "vec": "cf3a1b89"
+     "hd": "2d36c1b9",
+     "vec": "390c91fd"
     },
     {
-     "img": "pages/p114.jpg?v=d1e64b87",
+     "img": "pages/p114.jpg?v=3eef96df",
      "label": "p. 114 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 66,
+       "y": 65.8,
        "ex": "u10a9"
       },
       {
@@ -8960,15 +8960,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 51,
+       "y": 75.2,
        "ex": "u10a11"
       }
      ],
-     "hd": "bf5aefeb",
-     "vec": "e7cac3a1"
+     "hd": "f0c4bf70",
+     "vec": "78ae4292"
     },
     {
-     "img": "pages/p115.jpg?v=49cadac6",
+     "img": "pages/p115.jpg?v=ab22120b",
      "label": "p. 115 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -8993,60 +8993,65 @@ const BOOK = {
        "audio": "10.3"
       }
      ],
-     "hd": "a7e446a8",
-     "vec": "1a980b0e"
+     "hd": "d6712890",
+     "vec": "fe29df0f"
     },
     {
-     "img": "pages/p116.jpg?v=c517714c",
+     "img": "pages/p116.jpg?v=0554be6b",
      "label": "p. 116 · Connected · Ep. 10",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 50.6,
+       "y": 45,
        "audio": "10.4"
       },
       {
        "x": 3.6,
-       "y": 55.2,
+       "y": 49.6,
        "ex": "u10a20"
       },
       {
        "x": 3.6,
-       "y": 70,
+       "y": 73,
        "audio": "10.4"
       },
       {
        "x": 3.6,
-       "y": 74.6,
+       "y": 77.6,
        "ex": "u10a21"
       },
       {
        "x": 96.4,
-       "y": 44.5,
+       "y": 39,
        "ex": "u10a22"
       }
      ],
-     "hd": "1f17b3c0",
-     "vec": "67d75bbd"
+     "hd": "f8c9e6b7",
+     "vec": "74c8d753"
     },
     {
-     "img": "pages/p117.jpg?v=5d5d2eff",
+     "img": "pages/p117.jpg?v=7dbe2ef0",
      "label": "p. 117 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 52.4,
+       "y": 51.9,
        "ex": "u10a16"
+      },
+      {
+       "x": 3.6,
+       "y": 72.4,
+       "ex": "u10a17"
       }
      ],
-     "hd": "329d5521",
-     "vec": "571a47b8"
+     "hd": "df47b295",
+     "vec": "67543b79"
     },
     {
-     "img": "pages/p118.jpg?v=6694d2d4",
+     "img": "pages/p118.jpg?v=44690e43",
      "label": "p. 118 · Real-world task",
-     "hd": "c6952a50",
-     "vec": "45036db1"
+     "hd": "32d4bdba",
+     "vec": "4254a193"
     },
     {
      "img": "pages/p119.jpg?v=369794c8",
@@ -9158,54 +9163,54 @@ const BOOK = {
      "eg": "Verdeo's bottom line → <b>1,300 won per bar</b>"
     },
     "u10a3": {
-     "title": "3 · Negotiating",
+     "title": "3 · Negotiation expressions",
      "type": "gap",
      "items": [
       {
-       "q": "1. volume → ___",
-       "answer": [
-        "g"
-       ]
-      },
-      {
-       "q": "2. bottom line → ___",
-       "answer": [
-        "a"
-       ]
-      },
-      {
-       "q": "3. concession → ___",
+       "q": "1. split → ___",
        "answer": [
         "f"
        ]
       },
       {
-       "q": "4. counter-offer → ___",
+       "q": "2. meet → ___",
        "answer": [
-        "b"
+        "c"
        ]
       },
       {
-       "q": "5. deadlock → ___",
+       "q": "3. break → ___",
        "answer": [
         "h"
        ]
       },
       {
-       "q": "6. compromise → ___",
+       "q": "4. seal → ___",
        "answer": [
-        "d"
+        "a"
        ]
       },
       {
-       "q": "7. walk away → ___",
+       "q": "5. offer → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "6. set → ___",
        "answer": [
         "e"
        ]
+      },
+      {
+       "q": "7. lose → ___",
+       "answer": [
+        "b"
+       ]
       }
      ],
-     "note": "a the lowest you can accept · b a new offer in reply · c the conditions of an agreement · d both sides accept less · e stop without a deal · f something you agree to give · g the amount in an order · h nobody will change position",
-     "eg": "terms → <b>c</b> (the conditions of an agreement)"
+     "note": "Match the verbs with the words. a the deal · b money · c in the middle · d an agreement · e a deadline · f the difference · g a discount · h the deadlock",
+     "eg": "reach → <b>d</b> (an agreement)"
     },
     "u10a4": {
      "title": "4 · Rafael's notes",
@@ -9230,7 +9235,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Talks reached a ___ over price.",
+       "q": "Talks reached a ___ over price – nobody would move.",
        "answer": [
         "deadlock"
        ]
@@ -9293,127 +9298,127 @@ const BOOK = {
      "eg": "In the first sentence, the situation is … → <b>real and possible</b>"
     },
     "u10a7": {
-     "title": "7 · Choose the correct form",
+     "title": "7 · Join the sentences",
      "type": "quiz",
      "items": [
       {
-       "q": "If you order today, we ___ deliver on Monday.",
+       "q": "1. You must lower the price. If not, we won't sign the contract. (unless)",
        "options": [
-        "would",
-        "will"
+        "We won't sign the contract unless you don't lower the price.",
+        "We won't sign the contract unless you lower the price."
        ],
        "answer": 1
       },
       {
-       "q": "What would you do if they ___ no?",
+       "q": "2. Our factory isn't bigger. That's why we can't produce 50,000 bars a month. (if)",
        "options": [
-        "said",
-        "say"
+        "If our factory were bigger, we could produce 50,000 bars a month.",
+        "If our factory would be bigger, we could produce 50,000 bars a month.",
+        "If our factory is bigger, we could produce 50,000 bars a month."
        ],
        "answer": 0
       },
       {
-       "q": "If I ___ you, I'd accept the offer.",
+       "q": "3. You pay within 45 days. Then we can offer a 3% discount. (as long as)",
        "options": [
-        "am",
-        "were"
+        "We can offer a 3% discount as long as you will pay within 45 days.",
+        "We can offer a 3% discount as long as you pay within 45 days."
        ],
        "answer": 1
       },
       {
-       "q": "We won't agree ___ the price is right.",
+       "q": "4. We don't have more time. So we won't test the product in every store. (if)",
        "options": [
-        "if",
-        "unless"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "If we had more time, we ___ test the product first.",
-       "options": [
-        "would",
-        "will"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "We can deliver weekly as ___ as you pay within 30 days.",
-       "options": [
-        "long",
-        "soon"
+        "If we had more time, we would test the product in every store.",
+        "If we would have more time, we tested the product in every store.",
+        "If we have more time, we would test the product in every store."
        ],
        "answer": 0
       }
      ],
-     "eg": "If we ___ a longer contract, we could lower the price. → <b>signed</b>"
+     "note": "Choose the correct sentence. Then write the sentences in activity 7 of the book (page 113).",
+     "eg": "You sign today. We'll include free delivery. (provided that) → <b>We'll include free delivery provided that you sign today.</b>"
     },
     "u10a9": {
      "title": "9 · Four rules of win-win negotiation",
      "type": "gap",
      "items": [
       {
-       "q": "People and problems → rule ___",
+       "q": "1. A position is … → ___",
        "answer": [
-        "4"
+        "d"
        ]
       },
       {
-       "q": "Interests, not positions → rule ___",
+       "q": "2. An interest is … → ___",
        "answer": [
-        "2"
+        "f"
        ]
       },
       {
-       "q": "Never give without getting → rule ___",
+       "q": "3. If you understand their interest, … → ___",
        "answer": [
-        "3"
+        "a"
+       ]
+      },
+      {
+       "q": "4. If you give something for nothing, … → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "5. A good relationship with the other side … → ___",
+       "answer": [
+        "b"
        ]
       }
      ],
-     "note": "Write the number of the rule (1–4).",
-     "eg": "Know your alternative → rule <b>1</b>"
+     "note": "Match the beginnings with the endings. a you can often find a solution for both sides · b is often worth more than one extra percent · c the other side will simply ask for more · d what people say they want · e you won't accept a bad offer out of fear · f the reason why they want something",
+     "eg": "A strong BATNA means … → <b>e</b>"
     },
     "u10a10": {
-     "title": "10 · Four rules of win-win negotiation",
+     "title": "10 · Choose the correct answer",
      "type": "quiz",
      "items": [
       {
-       "q": "In rule 3, what should every concession have?",
+       "q": "In paragraph 2, which of these is not an example the writer gives?",
        "options": [
-        "a price",
-        "no conditions",
-        "a deadline"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "In rule 1, why is a strong BATNA useful?",
-       "options": [
-        "You can ask for more money.",
-        "You won't accept a bad offer because you're afraid.",
-        "It makes negotiations shorter."
-       ],
-       "answer": 1
-      },
-      {
-       "q": "In rule 4, how should you treat the people in a negotiation?",
-       "options": [
-        "hard on people, soft on problems",
-        "You should not talk to them.",
-        "hard on the problem, soft on the people"
+        "a smaller pack",
+        "a longer contract",
+        "a lower price"
        ],
        "answer": 2
       },
       {
-       "q": "In rule 2, \"Our margins are very small\" is …",
+       "q": "In paragraph 3, which is the better way to make a concession?",
+       "options": [
+        "\"If you increased the volume, we could lower the price.\"",
+        "\"OK, we'll lower the price.\"",
+        "\"We'll lower the price, and you can order less.\""
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In paragraph 4, why is a good relationship important?",
+       "options": [
+        "It makes the negotiation faster.",
+        "They will give you a better price.",
+        "You will probably work with them for years."
+       ],
+       "answer": 2
+      },
+      {
+       "q": "In paragraph 2, \"We need a lower price\" is …",
        "options": [
         "a position",
-        "an interest"
+        "an interest",
+        "a BATNA"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
-     "eg": "In rule 1, what is a BATNA? → <b>What you will do if there is no deal.</b>"
+     "eg": "In paragraph 1, your BATNA is … → <b>what you will do if there is no deal</b>"
     },
     "u10a11": {
      "title": "11 · Words from the text",
@@ -9442,42 +9447,60 @@ const BOOK = {
     },
     "u10a12": {
      "title": "12 · Making proposals",
-     "type": "gap",
+     "type": "quiz",
      "items": [
       {
-       "q": "What ___ we looked at the volume?",
-       "answer": [
-        "if"
-       ]
+       "q": "RAFAEL: ___ we looked at the volume?",
+       "options": [
+        "What about",
+        "What if"
+       ],
+       "answer": 1
       },
       {
-       "q": "If you ___ 30,000 bars a month, we could go down to 1,400.",
-       "answer": [
-        "ordered"
-       ]
+       "q": "RAFAEL: If you ordered 30,000 bars a month, we ___ go down to 1,400.",
+       "options": [
+        "will",
+        "could"
+       ],
+       "answer": 1
       },
       {
-       "q": "1,350 might be possible, as ___ as you agree to a twelve-month contract.",
-       "answer": [
-        "long"
-       ]
+       "q": "MS HAN: 30,000 is a lot for a new brand. ___ 20,000 at 1,350?",
+       "options": [
+        "What about",
+        "What if"
+       ],
+       "answer": 0
       },
       {
-       "q": "Twelve months … only ___ you give us exclusivity in convenience stores.",
-       "answer": [
-        "if"
-       ]
+       "q": "LEO: 1,350 might be possible, ___ you agree to a twelve-month contract.",
+       "options": [
+        "unless",
+        "as long as"
+       ],
+       "answer": 1
       },
       {
-       "q": "Exclusivity is a big step. We'd ___ to discuss it with our CEO.",
-       "answer": [
-        "need"
-       ]
+       "q": "MS HAN: Twelve months … only ___ you give us exclusivity in convenience stores.",
+       "options": [
+        "if",
+        "unless"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "RAFAEL: Exclusivity is a big step. We'd need to ___ it with our CEO.",
+       "options": [
+        "discuss",
+        "discuss about"
+       ],
+       "answer": 0
       }
      ],
-     "note": "need · if · long · ordered · if",
+     "note": "Choose the correct expression in each line. Then listen and check.",
      "audio": "10.2",
-     "eg": "But if we sold at 1,200, we'd ___ money on every bar. → <b>lose</b>"
+     "eg": "LEO: But if we ___ at 1,200, we'd lose money on every bar. → <b>sold</b>"
     },
     "u10L13": {
      "title": "13 · Tentative intonation",
@@ -9552,58 +9575,118 @@ const BOOK = {
      "note": "a conditions · b request for confirmation · c thanks · d what we agreed · e next steps",
      "eg": "blue → <b>c</b> (thanks)"
     },
-    "u10a20": {
-     "title": "17 · Final offer",
+    "u10a17": {
+     "title": "22 · Informal → formal",
      "type": "quiz",
      "items": [
       {
-       "q": "Ms Han agrees to 4,000 stores by the till.",
+       "q": "Is that all OK with you?",
        "options": [
-        "Yes",
-        "No"
+        "Could you please confirm that this summary is correct?",
+        "I am writing to confirm what we agreed.",
+        "Thank you for a very productive meeting today."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "We'll get the paperwork to you by Friday.",
+       "options": [
+        "If bars remain unsold after 90 days, Verdeo will take back the stock at the original price.",
+        "Our lawyers will send you the contract by Friday 6 March.",
+        "Could you please confirm that this summary is correct?"
        ],
        "answer": 1
       },
       {
-       "q": "Rafael says 1,350 is the final offer.",
+       "q": "Just a quick note about what we said.",
        "options": [
-        "Yes",
-        "No"
+        "Our lawyers will send you the contract by Friday 6 March.",
+        "Thank you for a very productive meeting today.",
+        "I am writing to confirm what we agreed."
        ],
-       "answer": 0
+       "answer": 2
       },
       {
-       "q": "Ms Han is worried about the risk.",
+       "q": "If the bars don't sell, we'll take them back.",
        "options": [
-        "Yes",
-        "No"
+        "If bars remain unsold after 90 days, Verdeo will take back the stock at the original price.",
+        "I am writing to confirm what we agreed.",
+        "Our lawyers will send you the contract by Friday 6 March."
        ],
        "answer": 0
-      },
-      {
-       "q": "Verdeo will take back unsold stock.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "They don't reach a deal.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
       }
      ],
+     "note": "Which phrase in the email on page 117 means the same?",
+     "eg": "Thanks for a great meeting today. → <b>Thank you for a very productive meeting today.</b>"
+    },
+    "u10a20": {
+     "title": "17 · Correct the summary",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Leo and Rafael have talked to \"their lawyers\". → ___",
+       "answer": [
+        "Marina",
+        "their CEO",
+        "the CEO",
+        "Marina, their CEO",
+        "Marina, the CEO"
+       ]
+      },
+      {
+       "q": "Ms Han explains that \"the price\" is her real worry. → ___",
+       "answer": [
+        "the risk",
+        "risk"
+       ]
+      },
+      {
+       "q": "… any bars that don't sell in \"the first year\" → ___",
+       "answer": [
+        "the first three months",
+        "first three months",
+        "three months",
+        "the first 3 months",
+        "first 3 months",
+        "3 months"
+       ]
+      },
+      {
+       "q": "… \"for a small fee\" → ___",
+       "answer": [
+        "at no cost",
+        "no cost",
+        "for free",
+        "free",
+        "at no cost to GoMart",
+        "for nothing"
+       ]
+      },
+      {
+       "q": "Leo promises to send her a summary \"next week\". → ___",
+       "answer": [
+        "today",
+        "the same day",
+        "that day"
+       ]
+      }
+     ],
+     "note": "Listen to the episode and correct the mistakes in the summary on page 116.",
      "audio": "10.4",
-     "eg": "Verdeo offers exclusivity for twelve months. → <b>Yes</b>"
+     "eg": "exclusivity for \"six\" months → <b>twelve</b>"
     },
     "u10a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
+      {
+       "q": "In the end, the price is 1,300 won.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
       {
        "q": "They agree on 1,000 stores.",
        "options": [
@@ -9611,14 +9694,6 @@ const BOOK = {
         "False"
        ],
        "answer": 0
-      },
-      {
-       "q": "The final price is 1,300 won.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
       },
       {
        "q": "Rafael was ready to walk away.",
@@ -9629,14 +9704,15 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Leo asked a question before making a new offer.",
+       "q": "Ms Han first offers 2,000 stores.",
        "options": [
         "True",
         "False"
        ],
-       "answer": 0
+       "answer": 1
       }
      ],
+     "note": "Then do activity 19.",
      "audio": "10.4",
      "eg": "The space by the till is cheap. → <b>False</b>"
     },
