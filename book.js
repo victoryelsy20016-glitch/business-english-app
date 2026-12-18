@@ -6082,7 +6082,7 @@ const BOOK = {
      "vec": "b5edc10f"
     },
     {
-     "img": "pages/p078.jpg?v=230909fe",
+     "img": "pages/p078.jpg?v=d914e9b6",
      "label": "p. 78 · Vocabulary",
      "hotspots": [
       {
@@ -6092,15 +6092,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 47.1,
+       "y": 37.8,
        "ex": "u7a4"
       }
      ],
-     "hd": "0c7d07b0",
-     "vec": "2b0c76f1"
+     "hd": "25629a4f",
+     "vec": "8a3f5959"
     },
     {
-     "img": "pages/p079.jpg?v=2b1d0f06",
+     "img": "pages/p079.jpg?v=2ae94c10",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6114,11 +6114,11 @@ const BOOK = {
        "ex": "u7a7"
       }
      ],
-     "hd": "d7b87202",
-     "vec": "26907055"
+     "hd": "6041cbd1",
+     "vec": "bfd900c7"
     },
     {
-     "img": "pages/p080.jpg?v=b34f9b95",
+     "img": "pages/p080.jpg?v=8777b5c2",
      "label": "p. 80 · Reading",
      "hotspots": [
       {
@@ -6128,17 +6128,17 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 32.3,
+       "y": 23.3,
        "ex": "u7a10"
       },
       {
        "x": 96.4,
-       "y": 53,
+       "y": 68.5,
        "ex": "u7a11"
       }
      ],
-     "hd": "9cc4b535",
-     "vec": "58a200dc"
+     "hd": "d1b27f41",
+     "vec": "87333dbe"
     },
     {
      "img": "pages/p081.jpg?v=91f5b60c",
@@ -6170,56 +6170,61 @@ const BOOK = {
      "vec": "82e2e6d0"
     },
     {
-     "img": "pages/p082.jpg?v=5a78d39c",
+     "img": "pages/p082.jpg?v=4e57d963",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 50.6,
+       "y": 45,
        "audio": "7.4"
       },
       {
        "x": 3.6,
-       "y": 55.2,
+       "y": 49.6,
        "ex": "u7a20"
       },
       {
        "x": 3.6,
-       "y": 66.8,
+       "y": 67.6,
        "audio": "7.4"
       },
       {
        "x": 3.6,
-       "y": 71.4,
+       "y": 72.2,
        "ex": "u7a21"
       },
       {
        "x": 96.4,
-       "y": 44.5,
+       "y": 39,
        "ex": "u7a22"
       }
      ],
-     "hd": "22419cf2",
-     "vec": "24eec25d"
+     "hd": "c864fd06",
+     "vec": "4806040b"
     },
     {
-     "img": "pages/p083.jpg?v=7d37a86a",
+     "img": "pages/p083.jpg?v=a43f5924",
      "label": "p. 83 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 56.1,
+       "y": 64.6,
        "ex": "u7a16"
+      },
+      {
+       "x": 3.6,
+       "y": 69.1,
+       "ex": "u7w22"
       }
      ],
-     "hd": "84de8dab",
-     "vec": "880686d2"
+     "hd": "963ce995",
+     "vec": "2c0b3463"
     },
     {
-     "img": "pages/p084.jpg?v=24ed6275",
+     "img": "pages/p084.jpg?v=33ba8e84",
      "label": "p. 84 · Real-world task",
-     "hd": "c9ff2e44",
-     "vec": "fa0a97fc"
+     "hd": "0249d083",
+     "vec": "24c72bda"
     },
     {
      "img": "pages/p085.jpg?v=f8d2a7b5",
@@ -6339,92 +6344,104 @@ const BOOK = {
      "eg": "Call 1: What is the problem? → <b>The machine hasn't arrived.</b>"
     },
     "u7a3": {
-     "title": "3 · Problems and solutions",
-     "type": "gap",
+     "title": "3 · Odd one out",
+     "type": "quiz",
      "items": [
       {
-       "q": "1. a replacement → ___",
-       "answer": [
-        "e"
-       ]
+       "q": "a replacement · delayed · compensation · a goodwill gesture",
+       "options": [
+        "a replacement",
+        "delayed",
+        "compensation",
+        "a goodwill gesture"
+       ],
+       "answer": 1
       },
       {
-       "q": "2. faulty → ___",
-       "answer": [
-        "a"
-       ]
+       "q": "look into · sort out · deal with · damaged",
+       "options": [
+        "look into",
+        "sort out",
+        "deal with",
+        "damaged"
+       ],
+       "answer": 3
       },
       {
-       "q": "3. damaged → ___",
-       "answer": [
-        "g"
-       ]
+       "q": "a goodwill gesture · missing · faulty · delayed",
+       "options": [
+        "a goodwill gesture",
+        "missing",
+        "faulty",
+        "delayed"
+       ],
+       "answer": 0
       },
       {
-       "q": "4. look into → ___",
-       "answer": [
-        "b"
-       ]
+       "q": "escalate · look into · compensation · sort out",
+       "options": [
+        "escalate",
+        "look into",
+        "compensation",
+        "sort out"
+       ],
+       "answer": 2
       },
       {
-       "q": "5. sort out → ___",
-       "answer": [
-        "h"
-       ]
-      },
-      {
-       "q": "6. compensation → ___",
-       "answer": [
-        "d"
-       ]
-      },
-      {
-       "q": "7. a goodwill gesture → ___",
-       "answer": [
-        "f"
-       ]
+       "q": "a refund · faulty · a replacement · compensation",
+       "options": [
+        "a refund",
+        "faulty",
+        "a replacement",
+        "compensation"
+       ],
+       "answer": 1
       }
      ],
-     "note": "a not working correctly · b try to find out the facts · c money you give back · d money or a service because of a problem · e a new product instead of a broken one · f something you give to keep a good relationship · g broken or harmed · h solve a problem",
-     "eg": "a refund → <b>c</b>"
+     "note": "Choose the odd one out in each group. Then say why in class (activity 3, page 78).",
+     "eg": "faulty · damaged · a refund · missing → <b>a refund</b> (a solution, not a problem)"
     },
     "u7a4": {
      "title": "4 · Leo's notes",
      "type": "gap",
      "items": [
       {
-       "q": "I'll ___ into it with Diego today.",
+       "q": "I'll <b>find out the facts about</b> it with Diego today. → ___",
        "answer": [
-        "look"
+        "look into"
        ]
       },
       {
-       "q": "Some boxes are also ___.",
+       "q": "Some boxes are also <b>broken</b>. → ___",
        "answer": [
         "damaged"
        ]
       },
       {
-       "q": "Offer a full ___ or a replacement?",
+       "q": "Offer them <b>their money back</b> or a replacement? → ___",
        "answer": [
-        "refund"
+        "a refund",
+        "refund",
+        "a full refund"
        ]
       },
       {
-       "q": "Maybe a goodwill ___: free samples.",
+       "q": "Maybe <b>a little present to keep them happy</b>: free samples. → ___",
        "answer": [
-        "gesture"
+        "a goodwill gesture",
+        "goodwill gesture"
        ]
       },
       {
-       "q": "We'll ___ it out by Wednesday!",
+       "q": "We'll <b>solve the problem</b> by Wednesday! → ___",
        "answer": [
-        "sort"
+        "sort it out",
+        "sort out"
        ]
       }
      ],
-     "eg": "The Korean flavours are <b>missing</b> – Hanbit got Brazilian bars.",
-     "note": "Use the words in the table on the left (page 78)."
+     "note": "Replace the words in bold with words from the table on the left (page 78).",
+     "eg": "The Korean flavours are <b>not there</b> → <b>missing</b>"
     },
     "u7a6": {
      "title": "6 · Polite language and past tenses",
@@ -6475,134 +6492,124 @@ const BOOK = {
      "eg": "We use <i>I'm afraid</i> to give (<b>bad</b> / good) news."
     },
     "u7a7": {
-     "title": "7 · Choose the correct form",
-     "type": "quiz",
-     "items": [
-      {
-       "q": "While Emma ___, the line went dead.",
-       "options": [
-        "was talking",
-        "talked"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Would you mind ___ the invoice?",
-       "options": [
-        "to send",
-        "sending"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "I was wondering ___ you could call me back.",
-       "options": [
-        "if",
-        "that"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "There ___ to be a problem with your order.",
-       "options": [
-        "is seeming",
-        "seems"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "We ___ when we saw the labels.",
-       "options": [
-        "unpacked",
-        "were unpacking"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Could you ___ check this?",
-       "options": [
-        "possibly",
-        "possible"
-       ],
-       "answer": 0
-      }
-     ],
-     "eg": "The system crashed while we (<b>were checking</b> / checked) the order.",
-     "note": "Underline the correct option in each sentence."
-    },
-    "u7a9": {
-     "title": "9 · Turning angry customers into fans",
+     "title": "7 · Verbs in brackets",
      "type": "gap",
      "items": [
       {
-       "q": "Solve and follow up → paragraph ___",
+       "q": "While Emma ___ (talk), the line went dead.",
        "answer": [
-        "d"
+        "was talking"
        ]
       },
       {
-       "q": "Listen first → paragraph ___",
+       "q": "Would you mind ___ (send) the invoice?",
        "answer": [
-        "b"
+        "sending"
        ]
       },
       {
-       "q": "The danger of silence → paragraph ___",
+       "q": "When I ___ (open) the box, I saw the problem.",
        "answer": [
-        "e"
+        "opened"
        ]
       },
       {
-       "q": "A real apology → paragraph ___",
+       "q": "We ___ (unpack) the boxes when we saw the labels.",
        "answer": [
-        "c"
+        "were unpacking"
+       ]
+      },
+      {
+       "q": "There ___ (seem) to be a problem.",
+       "answer": [
+        "seems"
+       ]
+      },
+      {
+       "q": "I was wondering if you ___ (can) call me.",
+       "answer": [
+        "could"
        ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–E).",
-     "eg": "Complaints are good news → paragraph <b>A</b>"
+     "note": "Complete the sentences with the correct form of the verbs in brackets.",
+     "eg": "While we <b>were checking</b> (check) the order, it crashed."
+    },
+    "u7a9": {
+     "title": "9 · The steps of good service",
+     "type": "gap",
+     "items": [
+      {
+       "q": "Follow up a week later. → ___",
+       "answer": [
+        "5"
+       ]
+      },
+      {
+       "q": "Listen without interrupting. → ___",
+       "answer": [
+        "1"
+       ]
+      },
+      {
+       "q": "Offer a solution – and a choice if possible. → ___",
+       "answer": [
+        "4"
+       ]
+      },
+      {
+       "q": "Apologise sincerely. → ___",
+       "answer": [
+        "2"
+       ]
+      }
+     ],
+     "note": "Number the steps in the order the text gives them (1 = first, 5 = last).",
+     "eg": "Explain what went wrong in simple words. → <b>3</b>"
     },
     "u7a10": {
      "title": "10 · Turning angry customers into fans",
      "type": "quiz",
      "items": [
       {
-       "q": "What should you do while the customer is explaining?",
+       "q": "In paragraph B, what should agents do while the customer is talking?",
        "options": [
-        "interrupt with solutions",
-        "listen without interrupting",
-        "check the computer"
+        "offer a quick solution",
+        "check the computer",
+        "listen without interrupting"
        ],
-       "answer": 1
+       "answer": 2
       },
       {
-       "q": "Which apology is better?",
+       "q": "In paragraph C, which apology is better?",
        "options": [
+        "\"We're sorry, we made a mistake.\"",
         "\"We're sorry if you were unhappy.\"",
-        "\"We're sorry, we made a mistake.\""
+        "\"We're sorry for any problems.\""
        ],
-       "answer": 1
+       "answer": 0
       },
       {
-       "q": "Why do good agents offer a choice?",
+       "q": "In paragraph D, why do good agents offer a choice?",
        "options": [
-        "It is cheaper.",
+        "It is cheaper for the company.",
         "The customer feels in control.",
-        "The manager says so."
+        "The manager asks them to."
        ],
        "answer": 1
       },
       {
-       "q": "What happens to a complaint without an answer?",
+       "q": "In paragraph E, what happens to a complaint without an answer?",
        "options": [
-        "It disappears.",
-        "It becomes a bad online review.",
+        "It becomes a one-star review.",
+        "It disappears after a week.",
         "It goes to the manager."
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
-     "eg": "What is the \"service recovery paradox\"? → <b>Customers can be more loyal after a problem is solved well.</b>"
+     "note": "Choose the correct answer: a, b or c.",
+     "eg": "In paragraph A, after a problem is solved well, customers … → <b>can become more loyal.</b>"
     },
     "u7a11": {
      "title": "11 · Words from the text",
@@ -6719,144 +6726,168 @@ const BOOK = {
      "eg": "I'm really sorry about that. → <b>b</b>"
     },
     "u7a16": {
-     "title": "21 · Leo's reply",
+     "title": "21 · Leo's reply in the right order",
+     "type": "gap",
+     "items": [
+      {
+       "q": "\"I am very sorry for the inconvenience …\" → paragraph ___",
+       "answer": [
+        "2"
+       ]
+      },
+      {
+       "q": "\"Thank you again for your patience …\" → paragraph ___",
+       "answer": [
+        "5"
+       ]
+      },
+      {
+       "q": "\"We have looked into the matter …\" → paragraph ___",
+       "answer": [
+        "3"
+       ]
+      },
+      {
+       "q": "\"Thank you for letting us know about the problem …\" → paragraph ___",
+       "answer": [
+        "1"
+       ]
+      }
+     ],
+     "note": "The paragraphs of Leo's email on page 83 are in the wrong order. Number them 1–5.",
+     "eg": "\"The correct products will arrive by air …\" → paragraph <b>4</b>"
+    },
+    "u7w22": {
+     "title": "22 · Informal → formal",
      "type": "quiz",
      "items": [
       {
-       "q": "Green: “I am very sorry for the inconvenience …”",
+       "q": "We checked what happened.",
        "options": [
-        "explanation",
-        "apology",
-        "thanks",
-        "solution",
-        "closing"
+        "I am very sorry for the inconvenience.",
+        "We have looked into the matter.",
+        "As a goodwill gesture, …",
+        "Please do not hesitate to contact me."
        ],
        "answer": 1
       },
       {
-       "q": "Orange: “While our team was loading two containers …”",
+       "q": "Call me if you need anything.",
        "options": [
-        "explanation",
-        "apology",
-        "thanks",
-        "solution",
-        "closing"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Purple: “The correct products will arrive by air …”",
-       "options": [
-        "explanation",
-        "apology",
-        "thanks",
-        "solution",
-        "closing"
+        "I am very sorry for the inconvenience.",
+        "We have looked into the matter.",
+        "As a goodwill gesture, …",
+        "Please do not hesitate to contact me."
        ],
        "answer": 3
       },
       {
-       "q": "Grey: “Thank you again for your patience …”",
+       "q": "Sorry about the mess.",
        "options": [
-        "explanation",
-        "apology",
-        "thanks",
-        "solution",
-        "closing"
+        "I am very sorry for the inconvenience.",
+        "We have looked into the matter.",
+        "As a goodwill gesture, …",
+        "Please do not hesitate to contact me."
        ],
-       "answer": 4
+       "answer": 0
+      },
+      {
+       "q": "Here's something free to say sorry: …",
+       "options": [
+        "I am very sorry for the inconvenience.",
+        "We have looked into the matter.",
+        "As a goodwill gesture, …",
+        "Please do not hesitate to contact me."
+       ],
+       "answer": 2
       }
      ],
-     "eg": "Blue: “Dear Ms Seo, Thank you for letting us know …” → <b>thanks</b>"
+     "note": "Leo's first draft was too informal. Which phrase from his email did he use instead?",
+     "eg": "Thanks for telling us about … → <b>Thank you for letting us know about …</b>"
     },
     "u7a20": {
      "title": "17 · What went wrong?",
-     "type": "quiz",
+     "type": "gap",
      "items": [
       {
-       "q": "The system crashed.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
+       "q": "Emma offered to send the Korean bars by air. → ___",
+       "answer": [
+        "5"
+       ]
       },
       {
-       "q": "A truck had an accident.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
+       "q": "Ji-woo checked every box with Yuna. → ___",
+       "answer": [
+        "4"
+       ]
       },
       {
-       "q": "The labels were swapped.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
+       "q": "The computer system crashed. → ___",
+       "answer": [
+        "1"
+       ]
       },
       {
-       "q": "The Korean bars went to Lisbon.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
+       "q": "Leo phoned Yuna. → ___",
+       "answer": [
+        "6"
+       ]
       },
       {
-       "q": "Verdeo pays for the air freight.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
+       "q": "The customer in Lisbon called Diego. → ___",
+       "answer": [
+        "3"
+       ]
       }
      ],
+     "note": "Listen and number the events in the order you hear them (1 = first, 6 = last).",
      "audio": "7.4",
-     "eg": "The team was loading two containers. → <b>Yes</b>"
+     "eg": "The labels were swapped. → <b>2</b>"
     },
     "u7a21": {
-     "title": "18 · True or false?",
+     "title": "18 · Choose the correct answer",
      "type": "quiz",
      "items": [
       {
-       "q": "Nordhaven was moving four containers that day.",
+       "q": "How many containers was Nordhaven moving that day?",
        "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "The Korean bars will arrive on Wednesday.",
-       "options": [
-        "True",
-        "False"
+        "forty",
+        "four",
+        "two"
        ],
        "answer": 0
       },
       {
-       "q": "Yuna thanks Leo for being honest.",
+       "q": "When will the Korean bars arrive?",
        "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Yuna is angry with Leo at the end.",
-       "options": [
-        "True",
-        "False"
+        "on Friday",
+        "on Wednesday",
+        "next week"
        ],
        "answer": 1
+      },
+      {
+       "q": "Who pays for the air freight?",
+       "options": [
+        "Verdeo",
+        "Hanbit",
+        "Nordhaven"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Why does Yuna thank Leo?",
+       "options": [
+        "He is honest.",
+        "He is fast.",
+        "He is funny."
+       ],
+       "answer": 0
       }
      ],
+     "note": "Listen again. Then do activity 19.",
      "audio": "7.4",
-     "eg": "The containers were in Santos. → <b>True</b>",
-     "note": "Then do activity 19."
+     "eg": "Where were the containers? → <b>in Santos</b>"
     },
     "u7a22": {
      "title": "19 · What they say",
@@ -11546,31 +11577,31 @@ const BOOK = {
      "img": "pages/p151.jpg?v=d61f9b65",
      "label": "p. 151 · Wordlist",
      "hd": "8d4ad17b",
-     "vec": "2c8109b7"
+     "vec": "80ee343e"
     },
     {
      "img": "pages/p152.jpg?v=daee09cb",
      "label": "p. 152 · Wordlist",
      "hd": "b57757e1",
-     "vec": "38552ee7"
+     "vec": "3ea0d7f3"
     },
     {
      "img": "pages/p153.jpg?v=fe570ed8",
      "label": "p. 153 · Wordlist",
      "hd": "0d39a7e6",
-     "vec": "12e1d8fe"
+     "vec": "d8209b89"
     },
     {
      "img": "pages/p154.jpg?v=9c75738b",
      "label": "p. 154 · Wordlist",
      "hd": "4820b9f0",
-     "vec": "c4833fba"
+     "vec": "60d5011a"
     },
     {
      "img": "pages/p155.jpg?v=41c72a9c",
      "label": "p. 155 · Wordlist",
      "hd": "9e9847f5",
-     "vec": "07e77e2e"
+     "vec": "6708fbe4"
     },
     {
      "img": "pages/p156.jpg?v=c1f92a32",
