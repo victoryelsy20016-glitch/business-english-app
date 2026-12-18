@@ -9809,7 +9809,7 @@ const BOOK = {
      "vec": "8e00ab98"
     },
     {
-     "img": "pages/p121.jpg?v=c6a08e38",
+     "img": "pages/p121.jpg?v=8857da82",
      "label": "p. 121 · Opener",
      "hotspots": [
       {
@@ -9819,11 +9819,11 @@ const BOOK = {
        "lex": "u11L2a"
       }
      ],
-     "hd": "13d813b4",
-     "vec": "3054c25c"
+     "hd": "5c7f3054",
+     "vec": "b940ce87"
     },
     {
-     "img": "pages/p122.jpg?v=f1a820a3",
+     "img": "pages/p122.jpg?v=d8e3e678",
      "label": "p. 122 · Vocabulary",
      "hotspots": [
       {
@@ -9837,11 +9837,11 @@ const BOOK = {
        "ex": "u11a4"
       }
      ],
-     "hd": "c17b0814",
-     "vec": "b77307ab"
+     "hd": "43811e75",
+     "vec": "a56dff3f"
     },
     {
-     "img": "pages/p123.jpg?v=c3c5e6f2",
+     "img": "pages/p123.jpg?v=bc0183e6",
      "label": "p. 123 · Grammar",
      "hotspots": [
       {
@@ -9851,15 +9851,15 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 56.2,
+       "y": 54.6,
        "ex": "u11a7"
       }
      ],
-     "hd": "79851f37",
-     "vec": "fb17e876"
+     "hd": "dfa89848",
+     "vec": "3fd26b61"
     },
     {
-     "img": "pages/p124.jpg?v=25c4b4c2",
+     "img": "pages/p124.jpg?v=334d556a",
      "label": "p. 124 · Reading",
      "hotspots": [
       {
@@ -9874,15 +9874,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 57.9,
+       "y": 59.5,
        "ex": "u11a11"
       }
      ],
-     "hd": "798ce5ee",
-     "vec": "a1b9ef09"
+     "hd": "8ea6595b",
+     "vec": "3724c57f"
     },
     {
-     "img": "pages/p125.jpg?v=bc84c046",
+     "img": "pages/p125.jpg?v=bd504c5b",
      "label": "p. 125 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -9907,11 +9907,11 @@ const BOOK = {
        "audio": "11.3"
       }
      ],
-     "hd": "1f30d852",
-     "vec": "d7b5cdca"
+     "hd": "25dfb08a",
+     "vec": "7b4a4121"
     },
     {
-     "img": "pages/p126.jpg?v=fb475817",
+     "img": "pages/p126.jpg?v=c311dff5",
      "label": "p. 126 · Connected · Ep. 11",
      "hotspots": [
       {
@@ -9940,8 +9940,8 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "4712a19d",
-     "vec": "adfa52c3"
+     "hd": "e0954c11",
+     "vec": "8451ff6e"
     },
     {
      "img": "pages/p127.jpg?v=2222b66b",
@@ -9957,13 +9957,13 @@ const BOOK = {
      "vec": "9b008a80"
     },
     {
-     "img": "pages/p128.jpg?v=7106d70d",
+     "img": "pages/p128.jpg?v=27643326",
      "label": "p. 128 · Real-world task",
-     "hd": "e75ebca8",
-     "vec": "a70f5878"
+     "hd": "67bb756a",
+     "vec": "27969c55"
     },
     {
-     "img": "pages/p129.jpg?v=6b5c015e",
+     "img": "pages/p129.jpg?v=6d574da3",
      "label": "p. 129 · In a nutshell",
      "hotspots": [
       {
@@ -9972,8 +9972,8 @@ const BOOK = {
        "ex": "u11can"
       }
      ],
-     "hd": "809f7836",
-     "vec": "71251056"
+     "hd": "c65e1460",
+     "vec": "110506e7"
     }
    ],
    "tracks": [
@@ -10131,7 +10131,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "In June they fell ___ – only 2%.",
+       "q": "In June they fell ___ – by just 2%.",
        "answer": [
         "slightly"
        ]
@@ -10285,7 +10285,7 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "In paragraph B, what is the simple structure?",
+       "q": "In paragraph B, what simple structure does the writer suggest?",
        "options": [
         "start with a joke",
         "tell them what you will say, say it, tell them what you said",
@@ -10592,7 +10592,7 @@ const BOOK = {
        "q": "I can choose the right tense for results."
       },
       {
-       "q": "I can answer questions politely after a presentation."
+       "q": "I can handle questions politely after a presentation."
       },
       {
        "q": "I can present effectively online."
