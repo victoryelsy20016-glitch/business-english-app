@@ -68,7 +68,7 @@ EX = '<span class="exl">EX</span>'
 EXL = EX
 def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
-    return lambda: LOCAL_CSS + fx(fn())
+    return lambda: LOCAL_CSS + nogap(fx(fn()))
 
 
 
@@ -134,6 +134,21 @@ def spk(rows):
     return SPK_CSS + '<div style="margin-top:2mm">' + ''.join(
         f'<div class="mrow"><span class="no">{EX if i == 0 else ""}</span><span class="vb">{w}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span></div>' for i, (w, l) in enumerate(rows)) + '</div>'
 
+def arrow_rows(rows, mm=60):
+    """Sentence, then → and the answer on its own line (EX filled in, in bold)."""
+    out = ''
+    for i, (t, a) in enumerate(rows):
+        ans = f'<b>{a}</b>' if i == 0 else (a if a else bl(mm))
+        out += f'<div><span class="ol{" exl" if i == 0 else ""}" style="padding-top:.5mm">{"EX" if i == 0 else f"{i}."}</span><span>{t}<br>→&nbsp;{ans}</span></div>'
+    return f'<div class="abc" style="grid-template-columns:1fr;gap:1.2mm;margin-top:2mm">{out}</div>'
+
+def lrow(i, ans, t, w='5mm'):
+    """Answer box first (EX filled in), then the text; the rest numbered from 1."""
+    return f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 {w};text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{ans if i == 0 else ""}</span><span>{t}</span></div>'
+def lbox_list(rows, gap='1.2mm'):
+    return f'<div class="abc" style="grid-template-columns:1fr;gap:{gap};margin-top:2.2mm">' + ''.join(lrow(i, a, t) for i, (t, a) in enumerate(rows)) + '</div>'
+def ux(t): return f'{EX}&nbsp;<b><u>{t}</u></b>'
+
 def p120():
     card = ('<div class="wk">Slide 2 · Korea in numbers</div><div style="font:700 13.4px Montserrat;margin-bottom:1.4mm">Six months, one big trend</div>'
             + graph([(0, 2), (20, 6), (40, 32), (60, 55), (80, 98), (100, 92)], [(0, 'Dec'), (40, 'Feb'), (80, 'May')], '#2a6fd6')
@@ -167,7 +182,10 @@ def p122():
             ('market share', 'the part of a market a company has'), ('forecast', 'what will probably happen')]
     right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u11a3', body=mrows([('rise / increase', 'c'), ('fall / decrease', 'f'), ('peak', 'a'), ('level off', 'g'), ('fluctuate', 'b'), ('dramatically', 'h'), ('steadily', 'd'), ('slightly', 'e')],
                 ['reach the highest point', 'go up and down', 'go up', 'slowly and regularly', 'a little', 'go down', 'stop changing', 'very much and very fast'])),
-             ex(4, 'Complete the description of the graph with words from the table on the left.', 'i', 5, hs='u11a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="db" style="line-height:1.9">Sales&nbsp;{gx("rose", 14)} steadily from January to April. They&nbsp;{gp(1, 18)} in May at 90,000. In June they fell&nbsp;{gp(2, 20)} – by just 2%. Then they levelled&nbsp;{gp(3, 12)} at about 88,000. Prices&nbsp;{gp(4, 22)} a lot during the year: up, down, up. And online orders increased&nbsp;{gp(5, 24)} – from 5,000 to 20,000.</div></div>'),
+             ex(4, 'Replace the words in bold with words from the table on the left.', 'i', 5, hs='u11a4', body=abc([
+                 f'Sales <b>went up</b> steadily from January to April. →&nbsp;{fb("rose", 18)}', f'They <b>hit their highest level</b> in May, at 90,000. →&nbsp;{bl(22)}',
+                 f'In June they fell <b>by a small amount</b> – just 2%. →&nbsp;{bl(22)}', f'Then they <b>stayed at the same level</b>, at about 88,000. →&nbsp;{bl(22)}',
+                 f'Prices <b>went up one month and down the next</b>. →&nbsp;{bl(22)}', f'Online orders increased <b>very fast and by a lot</b> – from 5,000 to 20,000. →&nbsp;{bl(22)}'], 1, nums(6))),
              ex(5, 'Draw a simple graph about your life (sleep, coffee, sport, screen time). Describe it to a partner.', 'p', 5)]
     return UN.vocab(122, 'trends and graphs', 'Up, down and level', rows,
         ('Presentation styles', 'In some cultures, presenters give the background and the data first and the conclusion at the end. In others, the audience wants the conclusion in the first minute. Some audiences enjoy stories and humour; others expect facts and detail. What do audiences expect in your country?'), right)
@@ -180,11 +198,13 @@ def p123():
         ['There was <b>a slight fall</b> in costs.', 'Since May, costs <b>have fallen</b> slightly.']], 't mt') +
         abc(ops(['In <i>Sales rose sharply</i>, <i>rose</i> is a (<b><u>verb</u></b> / noun).', 'In <i>a sharp rise</i>, <i>sharp</i> is an (adverb / adjective).', 'In <i>There was a slight fall</i>, <i>fall</i> is a (noun / verb).',
                  'For a finished period (<i>last year, in May</i>), we use the (Past Simple / Present Perfect).', 'For a period up to now (<i>this year, since May</i>), we use the (Past Simple / Present Perfect).']), 1, nums(5))),
-        ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u11a7', body=abc(ops(['Sales rose (<b><u>sharply</u></b> / sharp) in March.', 'There was a (slight / slightly) fall in costs.', 'Prices increased (by / of) 10%.',
-            'There was an increase (by / of) 10%.', 'Last year our market share (has been / was) 2%.', 'Since January, costs (have risen / rose) steadily.', 'Sales (have risen / rose) to 92,000 in May.']), 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
-        ex(8, 'Describe the data in five sentences. Use both forms (verb + adverb, adjective + noun) and the correct tense.', 'p', 5, body=table(['Online shop', 'Last year', 'This year (so far)'], [['Orders', '24,000', '41,000'], ['Returns', '8%', '5%'], ['App users', '2,000', '9,500']], 't mt', ['30%', '26%', '44%']))]
+        ex(7, 'Each sentence has one mistake. Find it and correct it.', 'i', 6, hs='u11a7', body=arrow_rows([
+            ('Costs rose steady last year.', 'Costs rose steadily last year.'), ('There was a dramatically increase in&nbsp;orders.', ''),
+            ('Since January, sales rose by&nbsp;15%.', ''), ('Prices increased of 10% in&nbsp;March.', ''), ('In May, sales have peaked at&nbsp;92,000.', ''),
+            ('Our market share has stood at 2% last&nbsp;year.', '')], 70) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', "<p><b>verb + adverb</b> rise sharply · fall slightly · increase steadily · grow dramatically<br><b>adjective + noun</b> a sharp rise · a slight fall · a steady increase · dramatic growth</p><p><b>Prepositions</b> rise <b>by</b> 20% (the change) · rise <b>to</b> 80k (the end point) · <b>from</b> 50k <b>to</b> 80k · a rise <b>of</b> 20% · stand <b>at</b> 60k</p><hr><p><b>Tenses for results</b><br>Past Simple – a finished time: <i>last year, in May, in Q1</i><br>Present Perfect – up to now: <i>this year, since May, so far</i></p>"),
-             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">Sales rose sharp.</span><span class="ok">Sales rose sharply.</span><span class="x">a rise by 20%</span><span class="ok">a rise of 20%</span><span class="x">Last year sales have risen.</span><span class="ok">Last year sales rose.</span><span class="x">Since May costs fell.</span><span class="ok">Since May costs have fallen.</span></div>')]
+             box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">Sales were risen.</span><span class="ok">Sales rose.</span><span class="x">from 50k until 80k</span><span class="ok">from 50k to 80k</span><span class="x">Costs stood on 60k.</span><span class="ok">Costs stood at 60k.</span><span class="x">Sales have levelled.</span><span class="ok">Sales have levelled off.</span></div>'),
+             ex(8, 'Describe the data in five sentences. Use both forms (verb + adverb, adjective + noun) and the correct tense.', 'p', 5, body=table(['Online shop', 'Last year', 'This year (so far)'], [['Orders', '24,000', '41,000'], ['Returns', '8%', '5%'], ['App users', '2,000', '9,500']], 't mt', ['30%', '26%', '44%']))]
     return UN.two(123, 'verbs and adverbs for trends · tenses for results', 'Language focus · Grammar', 'Sales rose sharply', left, right)
 
 def p124():
@@ -193,12 +213,13 @@ def p124():
         "So what makes a presentation work? Start with a simple structure that the audience can follow: tell them what you are going to say, say it, then tell them what you said. Use signposts – \"First …\", \"Let's move on to …\", \"To sum up …\" – so they always know where they are.",
         "Keep the slides simple: one idea per slide, a big number or a clear picture, and only a few words. The slides support you; they are not your script. When you show a graph, tell people what to look at: \"As you can see, sales doubled after the campaign.\"",
         "Online, it is even more important. Look at the camera, not the screen. Stop every few minutes to ask a question. And always prepare for the hardest question you could get – because someone will ask it."])
-    left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–D) for each heading.', 'i', 4, hs='u11a9', body=heads([('The problem', 'A'), ('Online', ''), ('Structure and signposts', ''), ('Simple slides', '')]))]
+    left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Choose the best summary: a, b or c.', 'i', 3, hs='u11a9', body=abc(['Online presentations are harder than presentations in a room, so speakers need more slides.',
+                 'A good presentation has a clear structure, simple slides and a speaker who guides the&nbsp;audience.', "Most business presentations fail because speakers don't practise enough at&nbsp;home."]))]
     right = [photo('u11-reading', 'A bored audience looking at phones during a presentation full of text', 'Photorealistic photo, bored audience in a meeting room looking at their phones while a presenter reads a slide full of tiny text and bullet points, one person yawning, slightly humorous mood, 3:2', 'round', 'height:52mm;margin-bottom:4mm'),
-             ex(10, 'Answer the questions.', 'i', 5, hs='u11a10', body=abc(['In paragraph A, what is "death by PowerPoint"? <b>A speaker reads lots of slides full of text.</b>', 'In paragraph B, what simple structure does the writer suggest? Answer in one sentence.', 'In paragraph C, how many ideas should a slide have? Write one word.',
-                 'In paragraph C, what should you do when you show a graph? Answer in one sentence.', 'In paragraph D, where should you look when you present online? Write two words.'], 1, nums(5))),
-             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u11a11', body=abc(['words that show where you are in a talk (B) <b>signposts</b>', 'the text you read from (C)', 'help, give strength to (C)', 'get ready for (D)'], 1, nums(4))),
-             box('tip', 'Over to you', '<p>Look at your last presentation or a slide from work. How could you make it simpler?</p>')]
+             ex(10, 'Read the text again. True or false?', 'i', 5, hs='u11a10', body=lrows_ex(('"Death by PowerPoint" wastes a lot of&nbsp;time.', True), [
+                 'Online, you should look at the&nbsp;screen.', 'You tell the audience your main points three&nbsp;times.',
+                 'You should explain what a graph&nbsp;shows.', 'Nobody will ask the hardest&nbsp;question.', 'A slide should have a lot of&nbsp;words.'])),
+             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u11a11', body=abc(['words that show where you are in a talk (B) <b>signposts</b>', 'the text you read from (C)', 'help, give strength to (C)', 'get ready for (D)'], 1, nums(4)))]
     return UN.two(124, 'structuring a presentation', 'Reading', 'Less is more', left, right)
 
 def p125():
@@ -209,9 +230,9 @@ def p125():
         ['Visuals', 'As you can see, … · If you look at this graph, … · The key number here is …'],
         ['Concluding', 'To sum up, … · So, the three key points are … · Thank you for listening.'],
         ['Questions', "That's a good question. · I'm coming to that. · Can I get back to you on that?"]], 't keycol', ['27%', '73%'])
-    left = [ex(12, "Complete Leo's presentation with the words in the box. Then listen and check.", 'ip', 6, audio='11.2', hs='u11a12', body='<div class="wbox">on · Finally · <s>parts</s> · sum · First · start</div>' + dlgs([
-        ('LEO', f"Good morning, everyone, and thanks for joining. Today I'd like to talk about our first six months in Korea. I've divided my presentation into three&nbsp;{gx('parts', 14)}. {gp(1, 14)}, I'll show you the sales figures. Then I'll talk about our partners, Hanbit and GoMart. {gp(2, 16)}, I'll look at the plan for next year. Please feel free to ask questions at the end."),
-        ('LEO', f"So, let's&nbsp;{gp(3, 14)} with sales. … That brings me to the end of the first part. Let's move&nbsp;{gp(4, 10)} to our partners. … To&nbsp;{gp(5, 12)} up, then: strong sales, two good partners and a clear plan. Thank you. I'm happy to take any questions.")], '12mm', '12px')),
+    left = [ex(12, "Complete Leo's presentation with the phrases in the box. Then listen and check.", 'ip', 6, audio='11.2', hs='u11a12', body='<div class="wbox" style="line-height:1.6"><span style="white-space:nowrap">To sum up, then</span> · <span style="white-space:nowrap">Let\'s move on to our partners</span> · <span style="white-space:nowrap"><s>I\'ve divided my presentation into three parts</s></span> · <span style="white-space:nowrap">Please feel free to ask questions at the end</span> · <span style="white-space:nowrap">That brings me to the end of the first part</span> · <span style="white-space:nowrap">let\'s start with sales</span></div>' + dlgs([
+        ('LEO', f"Good morning, everyone, and thanks for joining. Today I'd like to talk about our first six months in Korea. {ux('I&#39;ve divided my presentation into three parts')}. First, I'll show you the sales figures. Then I'll talk about our partners, Hanbit and GoMart. Finally, I'll look at the plan for next year. {gp(1, 52)}."),
+        ('LEO', f"So,&nbsp;{gp(2, 40)}. … {gp(3, 56)}. {gp(4, 48)}. … {gp(5, 32)}: strong sales, two good partners and a clear plan. Thank you. I'm happy to take any questions.")], '12mm', '12px')),
         box('str', 'Strategy · The rule of three', '<p>People remember things in threes. Give three parts, three reasons or three key numbers – not seven. <i>Where we are, why it worked, what\'s next.</i></p>')]
     right = [lex(ex(13, 'Pausing and emphasis. Listen. Mark the pauses ( | ) and underline the stressed words.', 'i', 4, audio='11.3', body='<div class="wbox" style="font-size:12.6px;line-height:1.7"><span class="exl">EX</span>&nbsp; In our first six months | sales rose steadily | and in May | they reached | ninety-two <i>thousand</i> bars.<br>That\'s a rise of more than a thousand percent.</div><p style="font-size:11.2px;color:#5d6b7e">Pause between chunks of meaning. Stress the key word in each chunk – usually a number or a new idea.</p>'), 'u11L13'),
              ex(14, 'Listen again and read the text aloud with the same pauses. Your partner says: too fast, too slow or just right?', 'p', 3, audio='11.3'),
@@ -227,13 +248,14 @@ T24 = table(['Part', 'Key message', 'Signpost'], [[EXL + '&nbsp; 1', 'Users rose
 def p126():
     def slide(cls, t, sub):
         return f'<div class="{cls}" style="border:1.2px solid #d5dce5;border-radius:1.6mm;padding:2.4mm 3mm;margin-bottom:2mm"><div style="font:800 13px Montserrat">{t}</div><div style="font-size:11px;color:#5d6b7e">{sub}</div></div>'
-    slides = (slide('hl1', 'Korea · six months in numbers', 'Leo Martins · board meeting · June') + slide('hl2', '+1,000%', '8,000 → 92,000 bars a month')
-              + slide('hl3', 'Why? Flavours · Influencer · GoMart', 'three reasons') + slide('hl4', 'Next: Japan 2027', 'an Asia office in Seoul'))
-    notes = '<div class="doc" style="margin-top:2mm"><div class="dh"><b>Speaker notes · slide 2</b></div><div class="db">As you can see, sales started slowly in December. After the influencer campaign they rose dramatically, and in May they peaked at 92,000. That\'s a rise of more than a thousand percent.</div></div>'
+    slides = ('<div style="display:grid;grid-template-columns:1fr 1fr;column-gap:2mm">' + slide('', 'Korea · six months in numbers', 'Leo Martins · board meeting · June') + slide('', '+1,000%', '8,000 → 92,000 bars a month')
+              + slide('', 'Why? Flavours · Influencer · GoMart', 'three reasons') + slide('', 'Next: Japan 2027', 'an Asia office in Seoul') + '</div>')
+    notes = ('<div class="wbox" style="line-height:1.6"><span style="white-space:nowrap">That\'s a rise of</span> · <span style="white-space:nowrap"><s>As you can see</s></span> · <span style="white-space:nowrap">There are three reasons for this</span> · <span style="white-space:nowrap">That brings me to</span> · <span style="white-space:nowrap">After the influencer campaign</span></div>'
+             f'<div class="doc" style="margin-top:2mm"><div class="dh"><b>Speaker notes</b> · slides 2 and 3</div><div class="db" style="line-height:1.85">{ux("As you can see")}, sales started slowly in December. {gp(1, 44)}, they rose dramatically, and in May they peaked at 92,000. {gp(2, 30)} more than a thousand percent in six months. {gp(3, 50)}: our Korean flavours, Minji\'s video and the GoMart launch. {gp(4, 32)} my last slide: Japan.</div></div>')
     card = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.4px;margin:2.4mm 0 4mm;width:96%">Online shop · this year<br>– orders: 2,000 (Jan) → 7,500 (now)<br>– why? new app, free delivery, summer campaign<br>– forecast: 10,000/month by Dec</div>'
-    left = [slides, notes, '<div style="height:3.4mm"></div>', ex(21, 'Match each colour to its slide type.', 'i', 3, hs='u11a16', body=B21),
-            ex(22, 'Compare the slide and the speaker notes. What is on the slide? What is only in the notes?', 'p', 4)]
-    right = [box('ul', 'Useful phrases for notes', "<p><b>Start</b> Today I'd like to show you …<br><b>Graph</b> As you can see, … rose / fell / peaked …<br><b>Reasons</b> There are three reasons: … · This was because …<br><b>End</b> To sum up, … · So the next step is …</p>"),
+    left = [slides, ex(21, "Complete Leo's speaker notes for the slides above with the phrases in the box.", 'i', 4, hs='u11a16', body=notes),
+            ex(22, 'Find these in the speaker notes. Write them.', 'i', 4, hs='u11a17', body=abc([f'a verb + adverb <b>started slowly</b>', f'another verb + adverb&nbsp;{bl(30)}', f'a verb + <i>at</i> + a number&nbsp;{bl(30)}', f'the three reasons for the rise&nbsp;{bl(40)}'], 1, nums(4)))]
+    right = [box('ul', 'Useful phrases for notes', "<p><b>Start</b> Today I'd like to show you …<br><b>Graph</b> As you can see, … rose / fell / peaked …<br><b>Reasons</b> The main reason is … · This was because …<br><b>End</b> To sum up, … · So the next step is …</p>"),
              box('str', 'Strategy · Slides vs notes', '<p>Slides: one idea, a big number, under ten words. Notes: full sentences, signposts and the story behind the number. If you can read your slide in two seconds, it\'s a good slide.</p>'),
              ex(23, 'Read the data card. Write three slides and short speaker notes for each.', 'i', 15, body=card + T23)]
     return UN.two(127, 'structuring a presentation', 'Writing', 'Slides and speaker notes', left, right, intro='Good slides are short. The story is in what you say – so write your speaker notes as carefully as your slides.')
@@ -241,8 +263,12 @@ def p126():
 def p127():
     cb = lambda n, t, on=False: f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm"><span class="cbx">{"✓" if on else ""}</span><span>{t}</span></span></div>'
     left = [ex(16, 'Look at the photo. What do you think Leo will ask the board for? How do you think he feels?', 'p', 3),
-            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='11.4', hs='u11a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ['Leo says he will talk about three things.', 'Shipping costs have fallen slightly.', 'Sales peaked in December.', 'Marina wants to talk to Rafael alone.', 'Leo proposes an Asia office in Seoul.', 'Leo expects sales to fall in the summer.'])) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='11.4', hs='u11a21', body=lrows_ex(('Costs have risen faster than sales.', False), ["Rafael's question is about the summer.", 'The summer forecast is 90,000 bars a month.', 'Leo presents in the morning, Seoul time.', 'Forty percent of the buyers are repeat customers.']))]
+            ex(17, 'Listen to the episode. Number the events in the order you hear them (1&nbsp;=&nbsp;first, 6&nbsp;=&nbsp;last).', 'i', 4, audio='11.4', hs='u11a20', body=lbox_list([
+                ('Leo proposes an Asia office in Seoul.', '5'), ('Leo talks about shipping costs.', ''), ('Marina asks Leo to stay on the call.', ''),
+                ('Leo shares his screen.', ''), ('Leo describes the sales figures.', ''), ('Leo gives the summer forecast.', '')])),
+            ex(18, 'Listen again. Who says it? Write L (Leo), M (Marina), R (Rafael) or J (Ji-woo). Then do activity 19.', 'i', 5, audio='11.4', hs='u11a21', body=lbox_list([
+                ('"Won\'t sales fall?"', 'R'), ('"Seoul is on the line."', ''), ('"No idea at all."', ''), ('"Yes, we can see it."', ''), ('"Very clear."', ''),
+                ('"Why does Marina want to talk to you alone?"', '')]))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 166.', 'i', 4, hs='u11a22', body=abc(['Can everyone see the first <b>slide</b>?', f"I'd like to tell you&nbsp;{bl(16)} things today.", f'Then, after the influencer campaign, they rose&nbsp;{bl(22)}.',
                 f"I'm&nbsp;{bl(20)} to that.", f"That's a good&nbsp;{bl(20)}.", f'Which&nbsp;{bl(16)} me to my third point.'], 1, nums(6))),
              ex(20, 'Discuss. Why was the presentation successful? What do you think Marina wants to talk to Leo about? And why?', 'g', 5)]
@@ -252,10 +278,12 @@ def p127():
 
 def p128():
     left = [ex(24, 'Prepare a three-minute presentation of the data on your card. Plan three parts, one graph, signposts and a conclusion.', 'g', 12, body=T24)]
-    right = [ex(25, 'Give your presentation to the class. Each listener asks one difficult question.', 'g', 12),
-             ex(26, 'Feedback. Which presentation would you remember tomorrow?', 'c', 5, body=stars(['Clear structure in three parts', 'Signposting', 'Trends described accurately', 'Pausing and emphasis', 'Questions handled well']))]
+    chk = table(['Did the speaker …', 'Talk 1', 'Talk 2', 'Talk 3'], [[c, '', '', ''] for c in ['give the talk three clear parts?', 'use signposts?', 'describe the trend accurately?', 'pause and stress the key numbers?', 'deal well with the surprise card?', 'answer the questions politely?']], 't mt', ['55%', '15%', '15%', '15%'])
+    right = [ex(25, 'Give your presentation to the class. Halfway through, your teacher gives you a surprise card: change your talk. Then each listener asks one difficult question.', 'g', 12,
+                body='<div class="cards"><div class="card"><b>Surprise card A</b><br>"Sorry – the board has to leave in one minute. Finish now!"</div><div class="card"><b>Surprise card B</b><br>"New figures just in: sales fell 10% last month. Explain why."</div></div>'),
+             ex(26, 'Feedback. Tick (✓) what each speaker did. Which presentation would you remember tomorrow? And why?', 'c', 5, body=chk)]
     return UN.task(128, 'Present the results', ('u11-task', 'A small team presenting a chart to colleagues', 'Photorealistic wide banner photo, three young colleagues presenting a bar chart on a large screen to a small audience in a bright meeting room, one pointing at the chart, others listening, candid, 5:1 panoramic'),
-        '<b>Scenario</b> The board wants to know how your company is doing. You have three minutes and one graph. <b>Your mission:</b> structure the talk, describe the trend clearly, use the rule of three and handle the hard questions.',
+        '<b>Scenario</b> The board wants to know how your company is doing. You have three minutes and one graph. <b>Your mission:</b> structure the talk, describe the trend clearly, use the rule of three, deal with a surprise and handle the hard questions.',
         [('Prepare', '12 min'), ('Present', '3 min each'), ('Questions', '2 min each'), ('Feedback', '5 min')], left, right)
 
 def p129():
