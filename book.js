@@ -7897,11 +7897,11 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "eac2ccfe",
-     "vec": "358cea27"
+     "hd": "50312a10",
+     "vec": "19622237"
     },
     {
-     "img": "pages/p098.jpg?v=e2dcdb42",
+     "img": "pages/p098.jpg?v=a477c896",
      "label": "p. 98 · Vocabulary",
      "hotspots": [
       {
@@ -7911,15 +7911,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 48.5,
+       "y": 41.6,
        "ex": "u9a4"
       }
      ],
-     "hd": "800bdbb1",
-     "vec": "86148015"
+     "hd": "67b8bd1e",
+     "vec": "183db63d"
     },
     {
-     "img": "pages/p099.jpg?v=2402ff23",
+     "img": "pages/p099.jpg?v=bf659321",
      "label": "p. 99 · Grammar",
      "hotspots": [
       {
@@ -7933,11 +7933,11 @@ const BOOK = {
        "ex": "u9a7"
       }
      ],
-     "hd": "e1b6c6dc",
-     "vec": "2333f8ae"
+     "hd": "ed6175b6",
+     "vec": "d7e79f5a"
     },
     {
-     "img": "pages/p100.jpg?v=0d577084",
+     "img": "pages/p100.jpg?v=218f0ed6",
      "label": "p. 100 · Reading",
      "hotspots": [
       {
@@ -7952,15 +7952,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 56.2,
+       "y": 54.6,
        "ex": "u9a11"
       }
      ],
-     "hd": "8629a045",
-     "vec": "8edb1dbf"
+     "hd": "639e6acd",
+     "vec": "648416cd"
     },
     {
-     "img": "pages/p101.jpg?v=44c59ce1",
+     "img": "pages/p101.jpg?v=4cae9a64",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -7985,11 +7985,11 @@ const BOOK = {
        "audio": "9.3"
       }
      ],
-     "hd": "ed57fc66",
-     "vec": "003650a3"
+     "hd": "a889b6a6",
+     "vec": "7b9286dd"
     },
     {
-     "img": "pages/p102.jpg?v=d570e980",
+     "img": "pages/p102.jpg?v=c0623a99",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8004,12 +8004,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 66.8,
+       "y": 73.1,
        "audio": "9.4"
       },
       {
        "x": 3.6,
-       "y": 71.4,
+       "y": 77.7,
        "ex": "u9a21"
       },
       {
@@ -8018,11 +8018,11 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "d7c2d702",
-     "vec": "940c21cd"
+     "hd": "3aa25752",
+     "vec": "a1be669f"
     },
     {
-     "img": "pages/p103.jpg?v=3c3282ed",
+     "img": "pages/p103.jpg?v=80ded38e",
      "label": "p. 103 · Writing",
      "hotspots": [
       {
@@ -8031,14 +8031,14 @@ const BOOK = {
        "ex": "u9a16"
       }
      ],
-     "hd": "0459f04d",
-     "vec": "9426dfdb"
+     "hd": "b90244f5",
+     "vec": "07b325cf"
     },
     {
-     "img": "pages/p104.jpg?v=c358814b",
+     "img": "pages/p104.jpg?v=c3ca2697",
      "label": "p. 104 · Real-world task",
-     "hd": "fb856d16",
-     "vec": "facb9fa5"
+     "hd": "74ca8d6d",
+     "vec": "6d8c3003"
     },
     {
      "img": "pages/p105.jpg?v=7342222a",
@@ -8060,7 +8060,7 @@ const BOOK = {
      "vec": "546de0d1"
     },
     {
-     "img": "pages/p107.jpg?v=78c78b2e",
+     "img": "pages/p107.jpg?v=78406660",
      "label": "p. 107 · Review 3 · Skills",
      "hotspots": [
       {
@@ -8084,8 +8084,8 @@ const BOOK = {
        "ex": "r3a5"
       }
      ],
-     "hd": "9d2b8704",
-     "vec": "09f899af"
+     "hd": "9eb93c0d",
+     "vec": "f8b211e7"
     },
     {
      "img": "pages/p108.jpg?v=cafdd479",
@@ -8097,7 +8097,7 @@ const BOOK = {
      "img": "pages/p109.jpg?v=956b60a3",
      "label": "p. 109 · Review 3 · Culture",
      "hd": "5a6e472e",
-     "vec": "76aa5d3a"
+     "vec": "70e094e5"
     }
    ],
    "tracks": [
@@ -8204,91 +8204,80 @@ const BOOK = {
      "eg": "Customer 1 saw the bars on <b>Minji's</b> channel."
     },
     "u9a3": {
-     "title": "3 · Marketing and sales",
+     "title": "3 · Word families",
      "type": "gap",
      "items": [
       {
-       "q": "1. brand awareness → ___",
+       "q": "1. market · ___ · marketer",
        "answer": [
-        "e"
+        "marketing"
        ]
       },
       {
-       "q": "2. reach → ___",
+       "q": "2. ___ · sale · seller",
        "answer": [
-        "c"
+        "sell"
        ]
       },
       {
-       "q": "3. engagement → ___",
+       "q": "3. influence · influence · ___",
        "answer": [
-        "g"
+        "influencer"
        ]
       },
       {
-       "q": "4. conversion rate → ___",
+       "q": "4. consume · ___ · consumer",
        "answer": [
-        "f"
+        "consumption"
        ]
       },
       {
-       "q": "5. word of mouth → ___",
+       "q": "5. invest · investment · ___",
        "answer": [
-        "h"
-       ]
-      },
-      {
-       "q": "6. lead → ___",
-       "answer": [
-        "d"
-       ]
-      },
-      {
-       "q": "7. return on investment → ___",
-       "answer": [
-        "a"
+        "investor"
        ]
       }
      ],
-     "note": "a what you earn compared with what you spend · b the people you want to sell to · c how many people see an ad or a post · d a person or company that might buy · e how many people know a brand · f the percentage of people who buy · g likes, comments and shares · h people telling friends about a product",
-     "eg": "target market → <b>b</b> (the people you want to sell to)"
+     "note": "Verb · noun (thing) · noun (person). Complete the word families.",
+     "eg": "advertise · advertisement · <b>advertiser</b>"
     },
     "u9a4": {
      "title": "4 · Ji-woo's post",
      "type": "gap",
      "items": [
       {
-       "q": "Our ___ market: young office workers in Seoul.",
+       "q": "Our t___ market: young office workers in Seoul.",
        "answer": [
         "target"
        ]
       },
       {
-       "q": "We're giving out 5,000 free ___ at subway stations.",
+       "q": "We're giving out 5,000 free s___ at subway stations.",
        "answer": [
         "samples"
        ]
       },
       {
-       "q": "We want to build brand ___ fast.",
+       "q": "… to build brand a___ fast.",
        "answer": [
         "awareness"
        ]
       },
       {
-       "q": "Please share this post – ___ of mouth is everything!",
+       "q": "Please share this post – w___ of mouth is everything!",
        "answer": [
         "word"
        ]
       },
       {
-       "q": "Last month's posts had great ___: 9% likes, comments and shares.",
+       "q": "Last month's posts had great e___: 9% likes, comments and shares.",
        "answer": [
         "engagement"
        ]
       }
      ],
-     "eg": "Our summer ___ starts today! → <b>campaign</b>"
+     "note": "The first letter of each word is given. Write the whole word.",
+     "eg": "Our summer c___ starts today! → <b>campaign</b>"
     },
     "u9a6": {
      "title": "6 · The passive and reported speech",
@@ -8339,128 +8328,127 @@ const BOOK = {
      "eg": "We make the past passive with ___ + past participle. → <b>was or were</b>"
     },
     "u9a7": {
-     "title": "7 · Choose the correct form",
-     "type": "quiz",
-     "items": [
-      {
-       "q": "The bars ___ in Brazil.",
-       "options": [
-        "made",
-        "were made"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "She ___ me that she loved the yuzu bar.",
-       "options": [
-        "told",
-        "said"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "He said he ___ the video the day before.",
-       "options": [
-        "has seen",
-        "had seen"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "They told us they ___ order more.",
-       "options": [
-        "will",
-        "would"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "One customer ___ the box was hard to open.",
-       "options": [
-        "said",
-        "told"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The results ___ to the board last week.",
-       "options": [
-        "were presented",
-        "are presented"
-       ],
-       "answer": 0
-      }
-     ],
-     "eg": "The campaign ___ by our Seoul team in March. → <b>was launched</b>"
-    },
-    "u9a9": {
-     "title": "9 · The small campaign that went big",
+     "title": "7 · Rewrite the sentences",
      "type": "gap",
      "items": [
       {
-       "q": "The lesson → paragraph ___",
+       "q": "\"I love the yuzu bar,\" she said. → She said she ___ the yuzu bar.",
        "answer": [
-        "d"
+        "loved"
        ]
       },
       {
-       "q": "The idea → paragraph ___",
+       "q": "The team gave out 5,000 samples. → 5,000 samples ___.",
        "answer": [
-        "a"
+        "were given out",
+        "were given"
        ]
       },
       {
-       "q": "The secret → paragraph ___",
+       "q": "\"I can't find the bars,\" he told me. → He told me he ___ the bars.",
        "answer": [
-        "c"
+        "couldn't find",
+        "could not find"
+       ]
+      },
+      {
+       "q": "Leo sent the report to Marina. → The report ___ to Marina.",
+       "answer": [
+        "was sent"
+       ]
+      },
+      {
+       "q": "\"I saw it on her channel,\" he said. → He said he ___ it on her channel.",
+       "answer": [
+        "had seen",
+        "saw"
+       ]
+      },
+      {
+       "q": "A journalist saw the post. → The post ___ by a journalist.",
+       "answer": [
+        "was seen"
        ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–D).",
-     "eg": "The results → paragraph <b>B</b>"
+     "note": "Use the past passive or reported speech.",
+     "eg": "Minji posted three videos. → Three videos <b>were posted</b>."
+    },
+    "u9a9": {
+     "title": "9 · The summary",
+     "type": "gap",
+     "items": [
+      {
+       "q": "It sent free ___ to office managers in Europe.",
+       "answer": [
+        "samples"
+       ]
+      },
+      {
+       "q": "… each with a card from the ___.",
+       "answer": [
+        "farmer"
+       ]
+      },
+      {
+       "q": "Many managers posted ___ of the cards online.",
+       "answer": [
+        "photos"
+       ]
+      },
+      {
+       "q": "Customers said they loved the ___.",
+       "answer": [
+        "story"
+       ]
+      },
+      {
+       "q": "The campaign showed that ___ is not everything.",
+       "answer": [
+        "reach"
+       ]
+      }
+     ],
+     "note": "Complete the summary with one word from the text on page 100.",
+     "eg": "A small tea company from Kenya had a tiny marketing <b>budget</b>."
     },
     "u9a10": {
      "title": "10 · The small campaign that went big",
-     "type": "quiz",
+     "type": "gap",
      "items": [
       {
-       "q": "In paragraph B, what did the journalist ask?",
-       "options": [
-        "for a free sample",
+       "q": "In paragraph C, who explained why the campaign worked? ___",
+       "answer": [
+        "the marketing director",
+        "marketing director",
+        "the director"
+       ]
+      },
+      {
+       "q": "In paragraph B, what did the journalist ask? ___",
+       "answer": [
         "if she could visit the farm",
-        "for an interview in Berlin"
-       ],
-       "answer": 1
+        "to visit the farm",
+        "could she visit the farm",
+        "if she could visit"
+       ]
       },
       {
-       "q": "In paragraph C, what did customers say they loved?",
-       "options": [
-        "the story",
-        "the price",
-        "the packaging"
-       ],
-       "answer": 0
+       "q": "In paragraph D, what can money often not buy? ___",
+       "answer": [
+        "word of mouth"
+       ]
       },
       {
-       "q": "In paragraph A, what was in each box?",
-       "options": [
-        "a discount code",
-        "a free cup",
-        "a handwritten card from the farmer"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "In paragraph B, how many office managers ordered tea in the first month?",
-       "options": [
-        "200",
-        "40",
-        "12"
-       ],
-       "answer": 1
+       "q": "In paragraph B, how many managers ordered tea in the first month? ___",
+       "answer": [
+        "forty",
+        "40"
+       ]
       }
      ],
-     "eg": "In paragraph A, why didn't the company buy ads? → <b>It had a tiny marketing budget.</b>"
+     "note": "Write no more than five words.",
+     "eg": "In paragraph A, where were the office managers? → <b>In Berlin and Amsterdam.</b>"
     },
     "u9a11": {
      "title": "11 · Words from the text",
@@ -8492,42 +8480,39 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "They were ___ 1.8 million times.",
+       "q": "LEO: Some told us it was a bit expensive, and one customer said she couldn't find the bars … → ___",
        "answer": [
-        "watched"
+        "6"
        ]
       },
       {
-       "q": "Sales went ___ by 65%.",
+       "q": "MARINA: So, Leo, how did the influencer test go? → ___",
        "answer": [
-        "up"
+        "1"
        ]
       },
       {
-       "q": "Almost two thirds of customers ___ they had seen the bars on Minji's channel.",
+       "q": "LEO: Sales went up by 65%. Almost two thirds of customers said they had seen the bars … → ___",
        "answer": [
-        "said"
+        "4"
        ]
       },
       {
-       "q": "Some ___ us it was a bit expensive.",
+       "q": "MARINA: Any negative comments? → ___",
        "answer": [
-        "told"
+        "5"
        ]
       },
       {
-       "q": "One customer said she ___ find the bars in convenience stores.",
+       "q": "LEO: Better than we expected. Three videos were posted in four weeks. … → ___",
        "answer": [
-        "couldn't",
-        "couldn’t",
-        "couldnt",
-        "could not"
+        "2"
        ]
       }
      ],
-     "note": "up · couldn't · told · said · watched",
+     "note": "Number the lines of the conversation in the correct order (1 = first, 6 = last). Then listen and check.",
      "audio": "9.2",
-     "eg": "Three videos ___ posted in four weeks. → <b>were</b>"
+     "eg": "MARINA: And sales? → <b>3</b>"
     },
     "u9L13": {
      "title": "13 · Numbers and percentages",
@@ -8579,124 +8564,141 @@ const BOOK = {
      "eg": "<b>1.8 million</b> (not 1.08 million)"
     },
     "u9a16": {
-     "title": "21 · A campaign report",
+     "title": "21 · Ji-woo's draft",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "\"We gave out 5,000 bars at three stations.\"",
+       "options": [
+        "5,000 bars were given out at three stations.",
+        "5,000 bars gave out at three stations.",
+        "We were giving loads of bars at three stations."
+       ],
+       "answer": 0
+      },
+      {
+       "q": "\"Loads more people bought them – sales up 20%!\"",
+       "options": [
+        "Sales were up loads, about 20%.",
+        "Sales rose by 20%.",
+        "People bought a lot more bars!"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "\"People said: 'The bar is too small.'\"",
+       "options": [
+        "Customers said me the bar is too small.",
+        "People told the bar was too small.",
+        "Customers told us that the bar was too small."
+       ],
+       "answer": 2
+      },
+      {
+       "q": "\"Let's do it again at more stations!\"",
+       "options": [
+        "We recommend repeating the event at more stations.",
+        "Let's repeat it at more stations.",
+        "We recommend to repeat the event."
+       ],
+       "answer": 0
+      }
+     ],
+     "note": "Choose the sentence in the style of the report on page 103. In the book, you write it yourself.",
+     "eg": "\"We wanted office workers to know our bars.\" → <b>The aim of the event was to build brand awareness among office workers.</b>"
+    },
+    "u9a20": {
+     "title": "17 · Ji-woo's notes",
      "type": "gap",
      "items": [
       {
-       "q": "teal → ___",
+       "q": "Views in two days: ___ million",
        "answer": [
-        "c"
+        "3",
+        "three"
        ]
       },
       {
-       "q": "amber → ___",
+       "q": "Sold out in ___ stores",
        "answer": [
-        "a"
+        "11",
+        "eleven"
        ]
       },
       {
-       "q": "purple → ___",
+       "q": "Ms Han, director of new ___",
        "answer": [
-        "e"
+        "products"
        ]
       },
       {
-       "q": "grey → ___",
+       "q": "___ convenience stores",
        "answer": [
-        "b"
+        "4,000",
+        "4000",
+        "four thousand",
+        "4.000"
+       ]
+      },
+      {
+       "q": "Meeting on ___ – ten minutes",
+       "answer": [
+        "wednesday"
        ]
       }
      ],
-     "note": "a results · b recommendations · c what we did · d aim · e customer feedback",
-     "eg": "blue → <b>d</b> (aim)"
-    },
-    "u9a20": {
-     "title": "17 · Going viral",
-     "type": "quiz",
-     "items": [
-      {
-       "q": "Ms Han found the video herself.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "GoMart has 4,000 stores.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Leo will meet Ms Han on Wednesday.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "The video got three million views in a week.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "The bars sold out in eleven stores.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      }
-     ],
+     "note": "Listen to the episode and complete the notes.",
      "audio": "9.4",
-     "eg": "Minji's video was posted on Friday. → <b>Yes</b>"
+     "eg": "Minji is eating a yuzu bar on the <b>subway</b>."
     },
     "u9a21": {
-     "title": "18 · True or false?",
+     "title": "18 · Tick the true sentences",
      "type": "quiz",
      "items": [
+      {
+       "q": "The video was posted on Monday.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
       {
        "q": "Customers say the bars taste like home.",
        "options": [
-        "True",
-        "False"
+        "Yes",
+        "No"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "Leo says Korean customers helped with the flavours.",
+       "options": [
+        "Yes",
+        "No"
        ],
        "answer": 0
       },
       {
        "q": "Ms Han asked for a long presentation.",
        "options": [
-        "True",
-        "False"
+        "Yes",
+        "No"
        ],
        "answer": 1
       },
       {
        "q": "Leo already knows Ms Han.",
        "options": [
-        "True",
-        "False"
+        "Yes",
+        "No"
        ],
        "answer": 1
-      },
-      {
-       "q": "Ms Han is the director of new products.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
       }
      ],
+     "note": "Is it true? Then do activity 19.",
      "audio": "9.4",
-     "eg": "In the video, Minji is eating a bar on the subway. → <b>True</b>"
+     "eg": "Ms Han's daughter showed her the video. → <b>Yes</b>"
     },
     "u9a22": {
      "title": "19 · What they say",

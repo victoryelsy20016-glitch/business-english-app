@@ -10,6 +10,9 @@ Objetivo: que las unidades no repitan siempre los mismos ejercicios en los mismo
 - Cada formato sigue el modelo de corrección: EX en el primer ítem, respuestas en orden aleatorio, instrucción que nombra la tarea, "above" / "below".
 - La app hace lo mismo que el libro: si el libro ordena, la app ordena; si el libro elige a/b/c, la app elige a/b/c. Las respuestas abiertas (opinión, reescritura libre) no se corrigen en la app: se convierten en elegir la versión correcta o llevan una nota que remite al libro.
 - El guion del episodio no cambia al cambiar el formato: las preguntas nuevas salen del audioscript que ya existe.
+- Objetivo: un libro variado y nada predecible, sin rehacerlo entero. Se cambia solo lo necesario para que no se repitan los formatos.
+- Se pueden inventar formatos nuevos para que el libro no sea monótono (sumarlos a esta lista con su código). El orden de las secciones no cambia nunca: el alumno siempre encuentra lo mismo en el mismo sitio, pero con actividades distintas.
+- Los ejercicios sin columna en la tabla (p. ej. el ej. 4) tampoco repiten el formato de la unidad anterior.
 
 ## Formatos
 
@@ -21,7 +24,8 @@ Objetivo: que las unidades no repitan siempre los mismos ejercicios en los mismo
 - **V5** Completar un texto con palabras de la tabla o del cuadro.
 - **V6** Sustituir las palabras en negrita por palabras de la tabla ("Replace the words in bold with words from the table on the left.").
 - **V7** Elegir la palabra correcta en contexto, "(a / b)".
-- **V8** Familias de palabras (verbo → sustantivo → adjetivo) en una tabla de escribir.
+- **V8** Familias de palabras (verbo → sustantivo → adjetivo / persona) en una tabla de escribir.
+- **V9** Completar palabras de un texto con la primera letra dada (una raya por letra que falta).
 
 ### Gramática (ej. 7)
 - **G1** "Underline the correct option in each sentence."
@@ -41,6 +45,17 @@ Objetivo: que las unidades no repitan siempre los mismos ejercicios en los mismo
 - **L7** Preguntas abiertas cortas ("Answer in one sentence." / "Write one word.").
 - **L8** Completar un resumen o unas notas con palabras del texto.
 - **L9** Emparejar principios y finales de frase.
+
+### Lenguaje funcional (ej. 12, diálogo con audio)
+El diálogo del libro es siempre el audioscript palabra por palabra y termina en "Then listen and check."
+- **F1** Completar el diálogo con las palabras del cuadro (U1–U8).
+- **F2** Numerar las líneas del diálogo en el orden correcto (el EX no es la línea 1).
+- **F3** Elegir la expresión correcta en cada línea, "(a / b)".
+- **F4** Completar el diálogo con frases (no palabras sueltas) del cuadro.
+- **F5** Completar palabras del diálogo con la primera letra dada.
+- **F6** Emparejar cada pregunta del diálogo con su respuesta.
+Reparto: U9 F2 · U10 F3 · U11 F4 · U12 F5.
+**Pendiente al final (después de U12):** U1–U8 usan todas F1; cambiar el ej. 12 de algunas para que ninguna repita el formato de la anterior (p. ej. U2 F3, U4 F2, U6 F6, U8 F4).
 
 ### Episodio (ej. 17 y 18)
 - **E1** "Listen to the episode and tick (✓) the true sentences."
@@ -86,9 +101,9 @@ Columnas: ej. 3 · ej. 7 · ej. 9 · ej. 10 · ej. 17 · ej. 18 · ej. 21 · ej.
 | U6 | V1 | G1 | L1 | L7 | E1 | E5 | W6 | W4 | P4 + P9 + P2 + P8 | ajustar 21 |
 | U7 | V2 | G2 | L3 | L6 | E3 | E2 | W2 | W4 | P1 + P5 + P7 | v291 |
 | U8 | V3 | G3 | L4 | L5 | E6 | E5 | W5 | W3 | P2 + P8 | v292 |
-| U9 | V8 | G5 | L8 | L7 | E4 | E1 | W6 | W3 | P2 + P7 | pendiente |
+| U9 | V8 | G5 | L8 | L7 | E4 | E1 | W6 | W3 | P2 + P7 | v293 (ej. 4: V9 · ej. 12: F2) |
 | U10 | V4 | G4 | L9 | L6 | E7 | E5 | W1 | W4 | P1 + P5 + P8 | pendiente |
 | U11 | V1 | G3 | L2 | L5 | E3 | E6 | W5 | W3 | P2 + P9 + P7 | pendiente |
 | U12 | V7 | G2 | L1 | L7 | E2 | E5 | W1 | W3 | P1 + P7 | pendiente |
 
-Orden de trabajo: U7 (v291) → U8 (v292) → U9 → U10 → U11 → U12 (un PR por unidad) y después los ajustes de U1–U6.
+Orden de trabajo: U7 (v291) → U8 (v292) → U9 (v293) → U10 → U11 → U12 (un PR por unidad) y después los ajustes de U1–U6.
