@@ -96,7 +96,7 @@ def app_ex(R):
     r = R['r']
     if R.get('eg_on'):
         q0 = R['read_quiz'][0][0]
-        g0 = R['listen_gap'][0][0].replace('___', '<b>' + R['listen_ex'] + '</b>')
+        g0 = f"{R['listen_rows'][0]}: <b>{R['listen_ex']}</b>"
         c0 = R['check'][0][0].replace('___', '<b>' + R['check'][0][1][0] + '</b>')
         return {
             f'r{r}a2': E(quiz(f'Review {r} · 2 · {R["read_title"]}', R['read_quiz'][1:], note=R.get('read_note')), f'{q0} → <b>{R["read_ex"]}</b>'),
@@ -267,6 +267,7 @@ R3 = {
 
 # ===================== REVIEW 4 · Units 10–12 =====================
 R4 = {
+ 'eg_on': True, 'read_ex': 'Japan.', 'listen_ex': 'Head of People', 'cul_ex': 'Employers want people who can use English with confidence.',
  'r': 4, 'units': '10–12', 'p': 140,
  'game_title': 'The final deal', 'winner': 'The first player to reach FINISH gets the job!',
  'board': [('START', 'st'), ('Make a proposal with <i>What if we …?</i>', ''), ('Say your bottom line for a used car.', ''), ('Finish: <i>If I won a million euros, …</i>', ''),
@@ -294,9 +295,9 @@ R4 = {
    "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."},
  'read_title': 'The job advert', 'read_quiz': [
    ('Which country is Verdeo launching in next?', ['Korea', 'Japan', 'China'], 1),
-   ('How big is the team?', ['four people', 'twelve people', 'twenty-five people'], 0),
-   ('Is Japanese necessary?', ['Yes, it is a must.', 'No, it is a plus.'], 1),
-   ('Where will the interviews take place?', ['in Seoul', 'online', 'in São Paulo'], 0)], 'read_note': 'Read the job advert on page 141.',
+   ('How big is the team?', ['twelve people', 'four people', 'twenty-two people'], 1),
+   ('Is Japanese necessary?', ['No, it is a plus.', 'Yes, it is a must.'], 0),
+   ('Where will the interviews take place?', ['online', 'in São Paulo', 'in Seoul'], 2)], 'read_note': 'Read the job advert on page 141.',
  'listen_title': "Hana's welcome talk", 'listen_note': "Listen to Hana's talk and complete the notes.",
  'listen_gap': [("Hana's job: Head of ___", ['people']), ('Team now: ___ people', ['22', 'twenty-two']), ('Team in December: ___', ['30', 'thirty']),
    ('Sales growth last year: more than ___%', ['1000', '1,000', 'a thousand', 'one thousand']), ('New market this year: ___', ['japan'])],
@@ -320,9 +321,9 @@ R4 = {
  'cul_box': ('Building your network', 'In many international companies, jobs are found through contacts. A short message after a conference, a thank-you after a project and a regular update to old colleagues keep your network alive.'),
  'progress': 'Look back at Unit 1. What can you do in English now that you couldn\'t do then? Write three things.',
  'tb_game': 'This is the last game of the book – make it a celebration. Revise the first, second and third conditionals, trends, signposting, feedback and the STAR method before you start. Accept any correct third conditional for <i>If I hadn\'t studied English, …</i> (<i>… I wouldn\'t have got this job</i>).',
- 'tb_read': '1 Japan  2 four people  3 No, it is a plus.  4 in Seoul',
- 'tb_listen': "Head of People · 22 · 30 · more than 1,000% · Japan",
+ 'tb_read': 'EX Japan · 1 four people  2 No, it is a plus.  3 in Seoul',
+ 'tb_listen': "EX Hana's job: Head of People · 1 Team now: 22  2 Team in December: 30  3 Sales growth last year: more than 1,000%  4 New market this year: Japan",
  'tb_med1': "Hi! The GoMart contract in simple words: only GoMart can sell our bars in convenience stores in Korea for 12 months. If bars are still unsold 90 days after delivery, we buy them back at the same price. GoMart pays us within 30 days of the invoice. Easy!",
  'tb_med2': 'Sales started slowly in December, then rose sharply from February and peaked in May at about 90,000 bars. In the summer they fell slightly and levelled off at around 65,000 a month. So the trend is very positive.',
- 'tb_cul': "1 Employers want people who can use English with confidence.  2 people who can lead meetings, handle complaints, present and build relationships  3 silence  4 use English every week, not just in class",
+ 'tb_cul': "EX Employers want people who can use English with confidence. · 1 people who can lead meetings, handle complaints, present and build relationships  2 silence  3 use English every week, not just in class",
 }

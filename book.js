@@ -8914,7 +8914,7 @@ const BOOK = {
      ],
      "note": "Listen to the call and complete the notes.",
      "audio": "R3",
-     "eg": "Problem: two bars were <b>two bars were broken</b>"
+     "eg": "Problem: <b>two bars were broken</b>"
     },
     "r3a5": {
      "title": "Review 3 · 5 · Language check",
@@ -10610,7 +10610,7 @@ const BOOK = {
    "icon": "compass",
    "pages": [
     {
-     "img": "pages/p130.jpg?v=f203b0c0",
+     "img": "pages/p130.jpg?v=b98d021e",
      "label": "p. 130 · Opener",
      "hotspots": [
       {
@@ -10619,11 +10619,11 @@ const BOOK = {
        "ex": "u12a1b"
       }
      ],
-     "hd": "27ce03d2",
-     "vec": "3d3059fc"
+     "hd": "79b8798e",
+     "vec": "7d3968f9"
     },
     {
-     "img": "pages/p131.jpg?v=0f0be893",
+     "img": "pages/p131.jpg?v=cada55eb",
      "label": "p. 131 · Opener",
      "hotspots": [
       {
@@ -10633,11 +10633,11 @@ const BOOK = {
        "lex": "u12L2a"
       }
      ],
-     "hd": "a6975294",
-     "vec": "f1732778"
+     "hd": "cd875304",
+     "vec": "a7d5add8"
     },
     {
-     "img": "pages/p132.jpg?v=cc6f4648",
+     "img": "pages/p132.jpg?v=c43dd913",
      "label": "p. 132 · Vocabulary",
      "hotspots": [
       {
@@ -10647,15 +10647,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 42.9,
+       "y": 47.1,
        "ex": "u12a4"
       }
      ],
-     "hd": "2a5aa533",
-     "vec": "0834a0ab"
+     "hd": "ac02078c",
+     "vec": "2976024a"
     },
     {
-     "img": "pages/p133.jpg?v=f2cae25e",
+     "img": "pages/p133.jpg?v=1bf96aad",
      "label": "p. 133 · Grammar",
      "hotspots": [
       {
@@ -10665,20 +10665,20 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 49,
+       "y": 54.8,
        "ex": "u12a7"
       }
      ],
-     "hd": "ff967a28",
-     "vec": "b3f01eb9"
+     "hd": "c5d80ffe",
+     "vec": "6d7c81ed"
     },
     {
-     "img": "pages/p134.jpg?v=a6514efc",
+     "img": "pages/p134.jpg?v=fec2b55b",
      "label": "p. 134 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 63.8,
+       "y": 64.9,
        "ex": "u12a9"
       },
       {
@@ -10688,15 +10688,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 52.5,
+       "y": 59.5,
        "ex": "u12a11"
       }
      ],
-     "hd": "33b2b214",
-     "vec": "a919e369"
+     "hd": "1e85e577",
+     "vec": "f34c5bce"
     },
     {
-     "img": "pages/p135.jpg?v=41baae56",
+     "img": "pages/p135.jpg?v=4a6c05d5",
      "label": "p. 135 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -10717,15 +10717,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 66,
+       "y": 69.2,
        "audio": "12.3"
       }
      ],
-     "hd": "5527edf8",
-     "vec": "a527f43a"
+     "hd": "1a24cf62",
+     "vec": "63a85293"
     },
     {
-     "img": "pages/p136.jpg?v=9cfca7d7",
+     "img": "pages/p136.jpg?v=7c6e471d",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
@@ -10740,12 +10740,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 70,
+       "y": 68.4,
        "audio": "12.4"
       },
       {
        "x": 3.6,
-       "y": 74.6,
+       "y": 73,
        "ex": "u12a21"
       },
       {
@@ -10754,30 +10754,30 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "7aeadbe6",
-     "vec": "8a525c6f"
+     "hd": "f06574dc",
+     "vec": "738de73b"
     },
     {
-     "img": "pages/p137.jpg?v=47049f4d",
+     "img": "pages/p137.jpg?v=e0bc772e",
      "label": "p. 137 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 55.9,
+       "y": 57.1,
        "ex": "u12a16"
       }
      ],
-     "hd": "c6006e97",
-     "vec": "ca4f090b"
+     "hd": "a7ad4d93",
+     "vec": "6dfebcc8"
     },
     {
-     "img": "pages/p138.jpg?v=1d6554de",
+     "img": "pages/p138.jpg?v=55a143cd",
      "label": "p. 138 · Real-world task",
-     "hd": "9768d1fa",
-     "vec": "d881e4df"
+     "hd": "98baa11d",
+     "vec": "2cd1fc37"
     },
     {
-     "img": "pages/p139.jpg?v=591c0276",
+     "img": "pages/p139.jpg?v=a0557b65",
      "label": "p. 139 · In a nutshell",
      "hotspots": [
       {
@@ -10786,17 +10786,17 @@ const BOOK = {
        "ex": "u12can"
       }
      ],
-     "hd": "8f14ec1e",
-     "vec": "1c690ba3"
+     "hd": "e148debf",
+     "vec": "6453fd52"
     },
     {
-     "img": "pages/p140.jpg?v=20d61f05",
+     "img": "pages/p140.jpg?v=0c8b6dd0",
      "label": "p. 140 · Review 4 · Game",
-     "hd": "1a29be48",
-     "vec": "bfc93a03"
+     "hd": "e760342d",
+     "vec": "43798bb8"
     },
     {
-     "img": "pages/p141.jpg?v=e7b4d81d",
+     "img": "pages/p141.jpg?v=adb3ec9e",
      "label": "p. 141 · Review 4 · Skills",
      "hotspots": [
       {
@@ -10816,24 +10816,24 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 41.5,
+       "y": 42.5,
        "ex": "r4a5"
       }
      ],
-     "hd": "027571eb",
-     "vec": "53848f44"
+     "hd": "c94802a4",
+     "vec": "2b4a92db"
     },
     {
-     "img": "pages/p142.jpg?v=d278dcaf",
+     "img": "pages/p142.jpg?v=fc08fdf1",
      "label": "p. 142 · Review 4 · Mediation",
-     "hd": "702c2dbd",
-     "vec": "07bb5e3b"
+     "hd": "4b347c7b",
+     "vec": "87056482"
     },
     {
-     "img": "pages/p143.jpg?v=5de54e48",
+     "img": "pages/p143.jpg?v=0daef697",
      "label": "p. 143 · Review 4 · Culture",
-     "hd": "284dd223",
-     "vec": "6e13ca9d"
+     "hd": "6514a0b2",
+     "vec": "0379d61d"
     }
    ],
    "tracks": [
@@ -10874,152 +10874,128 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Leo's job now: Head of ___",
-       "answer": [
-        "asia"
-       ]
-      },
-      {
-       "q": "2. Based in: ___",
+       "q": "1. Based in: ___",
        "answer": [
         "seoul"
        ]
       },
       {
-       "q": "3. He has been working for Verdeo for ___ years.",
+       "q": "2. He has been working for Verdeo for ___ years.",
        "answer": [
         "5",
         "five"
        ]
       },
       {
-       "q": "4. Team: ___ people",
+       "q": "3. Team: ___ people",
        "answer": [
         "22",
         "twenty-two"
        ]
       }
      ],
-     "note": "Use the profile on page 130."
+     "note": "Use the profile on page 130.",
+     "eg": "What is Leo's job now? → <b>Head of Asia.</b>"
     },
     "u12L2a": {
      "title": "2a · My best boss",
      "type": "quiz",
      "items": [
       {
-       "q": "Speaker 1: What did Ruth do?",
-       "options": [
-        "She told her exactly what to do.",
-        "She let her decide.",
-        "She gave her more money."
-       ],
-       "answer": 1
-      },
-      {
        "q": "Speaker 2: When did the hotel manager give feedback?",
        "options": [
-        "every Friday",
         "once a year",
-        "never"
+        "never",
+        "every Friday"
        ],
-       "answer": 0
+       "answer": 2
       },
       {
        "q": "Speaker 2: How did the speaker feel at first?",
        "options": [
-        "She loved it.",
         "She hated it.",
+        "She loved it.",
         "She didn't notice."
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "Speaker 3: What did the first manager encourage her to do?",
        "options": [
-        "apply for a job abroad",
         "study a new language",
+        "apply for a job abroad",
         "start her own company"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Speaker 3: Where does she work today?",
        "options": [
         "Lisbon",
-        "Singapore",
-        "Seoul"
+        "Seoul",
+        "Singapore"
        ],
-       "answer": 1
+       "answer": 2
       }
      ],
      "note": "Listen to three people talking about their best boss and choose the correct answer.",
-     "audio": "12.1"
+     "audio": "12.1",
+     "eg": "Speaker 1: What did Ruth do? → <b>She let her decide.</b>"
     },
     "u12a3": {
      "title": "3 · Leadership and careers",
      "type": "gap",
      "items": [
       {
-       "q": "1. delegate → ___",
-       "answer": [
-        "c"
-       ]
-      },
-      {
-       "q": "2. empower → ___",
-       "answer": [
-        "f"
-       ]
-      },
-      {
-       "q": "3. motivate → ___",
-       "answer": [
-        "a"
-       ]
-      },
-      {
-       "q": "4. constructive → ___",
-       "answer": [
-        "h"
-       ]
-      },
-      {
-       "q": "5. promotion → ___",
-       "answer": [
-        "b"
-       ]
-      },
-      {
-       "q": "6. relocate → ___",
-       "answer": [
-        "g"
-       ]
-      },
-      {
-       "q": "7. mentor → ___",
+       "q": "1. promotion → ___",
        "answer": [
         "d"
        ]
       },
       {
-       "q": "8. work-life balance → ___",
+       "q": "2. empower → ___",
        "answer": [
-        "e"
+        "b"
+       ]
+      },
+      {
+       "q": "3. work-life balance → ___",
+       "answer": [
+        "f"
+       ]
+      },
+      {
+       "q": "4. motivate → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "5. mentor → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "6. relocate → ___",
+       "answer": [
+        "h"
+       ]
+      },
+      {
+       "q": "7. constructive → ___",
+       "answer": [
+        "g"
        ]
       }
      ],
-     "note": "a make someone want to work hard · b a move to a more important job · c give part of your work to someone · d an experienced adviser · e a healthy mix of work and private life · f give people freedom to decide · g move to live and work in another place · h helpful, with the aim of improving"
+     "note": "a an experienced adviser · b give people freedom to decide · c make someone want to work hard · d a move to a more important job · e give part of your work to someone · f a healthy mix of work and private life · g helpful, with the aim of improving · h move to live and work in another place",
+     "eg": "delegate → <b>e</b> (give part of your work to someone)"
     },
     "u12a4": {
      "title": "4 · Ji-woo's goals",
      "type": "gap",
      "items": [
-      {
-       "q": "Get a ___ to manager in the next year.",
-       "answer": [
-        "promotion"
-       ]
-      },
       {
        "q": "Learn to ___ – I can't do everything!",
        "answer": [
@@ -11039,7 +11015,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Be ready to ___ to Tokyo if needed.",
+       "q": "Be ready to ___ to Tokyo.",
        "answer": [
         "relocate"
        ]
@@ -11050,71 +11026,64 @@ const BOOK = {
         "balance"
        ]
       }
-     ]
+     ],
+     "note": "Use words from the table on page 132.",
+     "eg": "Get a ___ to manager in the next year. → <b>promotion</b>"
     },
     "u12a6": {
      "title": "6 · Present Perfect Continuous and third conditional",
      "type": "quiz",
      "items": [
       {
-       "q": "\"I've been working here for a year.\" Do I still work here?",
+       "q": "We make the Present Perfect Continuous with … + -ing.",
        "options": [
-        "Yes",
-        "No"
+        "had been",
+        "have been"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "\"If Leo hadn't gone to Busan, …\" Leo … to Busan.",
+       "options": [
+        "didn't go",
+        "went"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "After if in the third conditional, we use the …",
+       "options": [
+        "Past Perfect",
+        "Past Simple"
        ],
        "answer": 0
       },
       {
-       "q": "How do we make the Present Perfect Continuous?",
+       "q": "In the other part of the sentence, we use …",
        "options": [
-        "have / has + been + -ing",
-        "had + been + -ing",
-        "have + -ing"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "\"If Leo hadn't gone to Busan, he wouldn't have met Yuna.\" Did Leo go to Busan?",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Which tense do we use after if in these sentences?",
-       "options": [
-        "the Past Simple",
-        "the Past Perfect",
+        "would + infinitive",
         "would have + past participle"
        ],
        "answer": 1
       }
      ],
-     "note": "Look at the sentences on page 133."
+     "note": "Look at the sentences on page 133.",
+     "eg": "\"I've been working here for a year.\" I … here. → <b>still work</b>"
     },
     "u12a7": {
-     "title": "7 · Choose the correct form",
+     "title": "7 · Underline the correct option",
      "type": "quiz",
      "items": [
       {
-       "q": "I've ___ English for six years.",
-       "options": [
-        "been studying",
-        "studying"
-       ],
-       "answer": 0
-      },
-      {
        "q": "How long ___ working here?",
        "options": [
-        "have you been",
-        "are you"
+        "are you",
+        "have you been"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
-       "q": "She's been ___ all morning – she's tired.",
+       "q": "She's been ___ all morning.",
        "options": [
         "interviewing",
         "interviewed"
@@ -11124,18 +11093,18 @@ const BOOK = {
       {
        "q": "I've ___ three reports today.",
        "options": [
-        "written",
-        "been writing"
+        "been writing",
+        "written"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "If I hadn't moved to Seoul, I ___ Korean.",
        "options": [
-        "wouldn't have learned",
-        "wouldn't learn"
+        "wouldn't learn",
+        "wouldn't have learned"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "If she ___ the job last year, she would have moved to Tokyo.",
@@ -11153,16 +11122,17 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "I've ___ English for six years. → <b>been studying</b>"
     },
     "u12a9": {
      "title": "9 · What makes a good leader?",
      "type": "gap",
      "items": [
       {
-       "q": "Old ideas → paragraph ___",
+       "q": "Culture → paragraph ___",
        "answer": [
-        "a"
+        "d"
        ]
       },
       {
@@ -11176,31 +11146,17 @@ const BOOK = {
        "answer": [
         "c"
        ]
-      },
-      {
-       "q": "Culture → paragraph ___",
-       "answer": [
-        "d"
-       ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–D)."
+     "note": "Write the letter of the paragraph (A–D).",
+     "eg": "Old ideas → paragraph <b>A</b>"
     },
     "u12a10": {
      "title": "10 · What makes a good leader?",
      "type": "quiz",
      "items": [
       {
-       "q": "What did people use to think about leaders?",
-       "options": [
-        "They were born, not made.",
-        "They were quiet.",
-        "They were good listeners."
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What was the most important factor in successful teams?",
+       "q": "In paragraph B, what was the most important factor in successful teams?",
        "options": [
         "high salaries",
         "psychological safety",
@@ -11209,76 +11165,66 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "What does delegating mean?",
+       "q": "In paragraph C, what does delegate mean?",
        "options": [
-        "trusting people to do work their own way",
         "doing everything yourself",
-        "giving feedback once a year"
+        "giving feedback once a year",
+        "trusting people to do work their own way"
        ],
-       "answer": 0
+       "answer": 2
       },
       {
-       "q": "How often do good leaders give feedback?",
+       "q": "In paragraph C, how often do good leaders give feedback?",
        "options": [
-        "once a year",
         "regularly",
+        "once a year",
         "only when there is a problem"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
-       "q": "What do international leaders learn to do?",
+       "q": "In paragraph D, what do the best international leaders learn to do?",
        "options": [
-        "adapt their style",
         "use one style everywhere",
+        "adapt",
         "avoid feedback"
        ],
-       "answer": 0
+       "answer": 1
       }
-     ]
+     ],
+     "eg": "In paragraph A, what did people use to think about leaders? → <b>They were born, not made.</b>"
     },
     "u12a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
       {
-       "q": "a reason that helps something happen → ___",
-       "answer": [
-        "factor"
-       ]
-      },
-      {
-       "q": "not worried about how others will react → feeling ___",
+       "q": "not worried about what others will think (B) → ___",
        "answer": [
         "safe"
        ]
       },
       {
-       "q": "help someone develop → help them ___",
+       "q": "develop, become better (C) → ___",
        "answer": [
         "grow"
        ]
       },
       {
-       "q": "change to suit a new situation → ___",
+       "q": "change to suit a new situation (D) → ___",
        "answer": [
         "adapt"
        ]
       }
-     ]
+     ],
+     "eg": "a reason that helps something happen (B) → <b>factor</b>"
     },
     "u12a12": {
      "title": "12 · Giving feedback",
      "type": "gap",
      "items": [
       {
-       "q": "I'd like to give you some ___ on the GoMart launch.",
-       "answer": [
-        "feedback"
-       ]
-      },
-      {
-       "q": "The store displays were ___.",
+       "q": "First, the store displays were ___.",
        "answer": [
         "excellent"
        ]
@@ -11296,27 +11242,44 @@ const BOOK = {
        ]
       },
       {
-       "q": "Asking for help isn't a ___.",
+       "q": "But asking for help isn't a ___.",
        "answer": [
         "weakness"
        ]
       },
       {
-       "q": "Let's make that your ___ for next quarter.",
+       "q": "Then let's make that your ___ for next quarter.",
        "answer": [
         "goal"
        ]
       }
      ],
-     "note": "feedback · excellent · managing · improve · weakness · goal",
-     "audio": "12.2"
+     "note": "excellent · goal · feedback · weakness · managing · improve",
+     "audio": "12.2",
+     "eg": "I'd like to give you some ___ on the GoMart launch. → <b>feedback</b>"
     },
     "u12L13": {
      "title": "13 · Sounding confident",
      "type": "quiz",
      "items": [
       {
-       "q": "1. I'm very interested in this position.",
+       "q": "1. I've been leading a team of twelve people.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "2. My greatest strength is solving problems.",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "3. I'm ready to take on a new challenge.",
        "options": [
         "a",
         "b"
@@ -11324,108 +11287,59 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "2. I've been leading a team of twelve people.",
+       "q": "4. I'd be happy to relocate.",
        "options": [
         "a",
         "b"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "3. My greatest strength is solving problems.",
-       "options": [
-        "a",
-        "b"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "4. I'm ready to take on a new challenge.",
-       "options": [
-        "a",
-        "b"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "5. I'd be happy to relocate.",
-       "options": [
-        "a",
-        "b"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Which word is stressed in sentence 3?",
-       "options": [
-        "my",
-        "greatest",
-        "is"
        ],
        "answer": 1
       }
      ],
      "note": "Listen. You hear each sentence twice (a and b). Which version sounds confident?",
-     "audio": "12.3"
+     "audio": "12.3",
+     "eg": "I'm very interested in this position. → <b>a</b>"
     },
     "u12a16": {
      "title": "21 · A cover letter",
      "type": "quiz",
      "items": [
       {
-       "q": "Blue: “I am writing to apply for the position of …”",
+       "q": "Amber: “I am particularly good at solving problems under pressure …”",
        "options": [
-        "reason for writing",
+        "closing",
         "experience",
-        "strengths and fit",
-        "closing"
+        "reason for writing",
+        "strengths and fit"
        ],
-       "answer": 0
+       "answer": 3
       },
       {
-       "q": "Teal: “For the past three years, I have been working as …”",
+       "q": "Teal: “For the past year and a half, I have been working as …”",
        "options": [
-        "reason for writing",
+        "closing",
         "experience",
-        "strengths and fit",
-        "closing"
+        "reason for writing",
+        "strengths and fit"
        ],
        "answer": 1
       },
       {
-       "q": "Amber: “I am particularly good at … and I would bring …”",
+       "q": "Purple: “I would welcome the opportunity to discuss my application …”",
        "options": [
-        "reason for writing",
+        "closing",
         "experience",
-        "strengths and fit",
-        "closing"
-       ],
-       "answer": 2
-      },
-      {
-       "q": "Purple: “I would welcome the opportunity to discuss …”",
-       "options": [
         "reason for writing",
-        "experience",
-        "strengths and fit",
-        "closing"
+        "strengths and fit"
        ],
-       "answer": 3
+       "answer": 0
       }
-     ]
+     ],
+     "eg": "Blue: “I am writing to apply for the position of …” → <b>reason for writing</b>"
     },
     "u12a20": {
      "title": "17 · One year later",
      "type": "quiz",
      "items": [
-      {
-       "q": "Leo has been Head of Asia for a year.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
       {
        "q": "Marina is unhappy with the numbers.",
        "options": [
@@ -11467,20 +11381,13 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "12.4"
+     "audio": "12.4",
+     "eg": "Leo has been Head of Asia for a year. → <b>Yes</b>"
     },
     "u12a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
-      {
-       "q": "Leo thinks it is the best job he has ever had.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
       {
        "q": "Hana has been building the team since June.",
        "options": [
@@ -11514,18 +11421,13 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "audio": "12.4"
+     "audio": "12.4",
+     "eg": "Leo thinks it is the best job he has ever had. → <b>True</b>"
     },
     "u12a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "We've been working non-___ since the GoMart deal.",
-       "answer": [
-        "stop"
-       ]
-      },
       {
        "q": "She's been ___ all week for the Japan launch.",
        "answer": [
@@ -11557,7 +11459,8 @@ const BOOK = {
         "found"
        ]
       }
-     ]
+     ],
+     "eg": "We've been working non-___ since the GoMart deal. → <b>stop</b>"
     },
     "u12can": {
      "title": "In a nutshell · Unit 12",
@@ -11589,53 +11492,39 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Which country is Verdeo launching in next?",
-       "options": [
-        "Korea",
-        "Japan",
-        "China"
-       ],
-       "answer": 1
-      },
-      {
        "q": "How big is the team?",
        "options": [
-        "four people",
         "twelve people",
-        "twenty-five people"
+        "four people",
+        "twenty-two people"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Is Japanese necessary?",
        "options": [
-        "Yes, it is a must.",
-        "No, it is a plus."
+        "No, it is a plus.",
+        "Yes, it is a must."
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "Where will the interviews take place?",
        "options": [
-        "in Seoul",
         "online",
-        "in São Paulo"
+        "in São Paulo",
+        "in Seoul"
        ],
-       "answer": 0
+       "answer": 2
       }
      ],
-     "note": "Read the job advert on page 141."
+     "note": "Read the job advert on page 141.",
+     "eg": "Which country is Verdeo launching in next? → <b>Japan.</b>"
     },
     "r4a4": {
      "title": "Review 4 · 4 · Hana's welcome talk",
      "type": "gap",
      "items": [
-      {
-       "q": "Hana's job: Head of ___",
-       "answer": [
-        "people"
-       ]
-      },
       {
        "q": "Team now: ___ people",
        "answer": [
@@ -11667,18 +11556,13 @@ const BOOK = {
       }
      ],
      "note": "Listen to Hana's talk and complete the notes.",
-     "audio": "R4"
+     "audio": "R4",
+     "eg": "Hana's job: <b>Head of People</b>"
     },
     "r4a5": {
      "title": "Review 4 · 5 · Language check",
      "type": "gap",
      "items": [
-      {
-       "q": "If you order 20,000 bars, we'll ___ you a discount.",
-       "answer": [
-        "give"
-       ]
-      },
       {
        "q": "If I ___ you, I would accept the offer.",
        "answer": [
@@ -11711,7 +11595,8 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Complete the sentences with one word."
+     "note": "Complete the sentences with one word.",
+     "eg": "If you order 20,000 bars, we'll <b>give</b> you a discount."
     }
    },
    "card": "pages/card-u12.jpg?v=2a1dea92",
