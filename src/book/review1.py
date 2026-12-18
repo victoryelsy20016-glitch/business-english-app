@@ -9,9 +9,9 @@ R1 = {'r': 1, 'units': '1–3', 'p': 38, 'game_title': 'Up the career ladder', '
       'board': [('START', 'st'), ('Introduce yourself in 30 seconds.', ''), ('Name five departments.', ''), ('Make it polite: <i>Send me the file.</i>', ''),
                 ('Coffee break! Miss a turn.', 'am'), ('What are you working on at the moment?', ''), ('Say three things you have done this year.', ''),
                 ('Start a conversation with a stranger at a conference.', ''), ('Promotion! Go forward 2.', 'te'), ('Explain what HR does.', ''),
-                ('Make it indirect: <i>Where is the meeting?</i>', ''), ('Describe a process with 3 passive sentences.', ''), ('Leave a voicemail for a client.', ''),
+                ('Make it indirect: <i>Where is the meeting?</i>', ''), ('Use three passive sentences to describe a process.', ''), ('Leave a voicemail for a client.', ''),
                 ("You're on mute! Go back 2.", 're'), ('End a conversation politely.', ''), ('Who do you report to? Who reports to you?', ''), ('Say no politely to a request.', ''),
-                ('Describe your company in 3 sentences.', ''), ("Ask about someone's job: 3 questions.", ''), ('Show us around your workplace.', ''), ("FINISH · You're the CEO!", 'st')],
+                ('Describe your company in three sentences.', ''), ("Ask someone about their job: three questions.", ''), ('Show us around your workplace.', ''), ("FINISH · You're the CEO!", 'st')],
       'strat': ('Strategy · Learn from mistakes', 'When someone makes a mistake in the game, write the correct sentence on a card. At the end, read all the cards together. Mistakes we notice are mistakes we remember.')}
 
 def p38():
@@ -28,7 +28,7 @@ def p39():
     ri = ['What is in the first order? <b>Two containers of snack bars – around 38,000 boxes.</b>', 'What is happening to the goods at the moment?',
           'What three things does Diego want to know?', 'Why should Tom email and not call?']
     left = (ex(2, "Read Diego's email. Then answer the questions.", 'i', 6, hs='r1a2', body='<div style="margin-top:2mm">' + email + '</div>' + abc(ri, 1, nums(len(ri))))
-            + ex(3, 'You are Tom. Write a reply to Diego (80–100 words). Answer his questions and ask one question of your own.', 'i', 12,
+            + ex(3, 'You are Tom. Write a reply to Diego (80–100 words). Answer his questions and ask one of your own.', 'i', 12,
                  body='<p style="font-size:11.2px;color:#5d6b7e;margin-top:1.6mm">Journey: about 35 days · No refrigeration needed below 25&nbsp;°C · List of documents: attached</p><div class="lines">' + '<div></div>' * 7 + '</div>'))
     checks = ["I work here since 2019. → <b>I've worked here since 2019.</b>", 'Could you tell me where is the lab?', 'She is working in Finance for six years.', 'Would you mind to call me back?', 'The bars are pack by machines.',
               'We are needing a new assistant.', 'Do you know does Tom speak Portuguese?', 'Diego is responsible of logistics.', 'What do you do at the moment? – I write a report.',
@@ -45,7 +45,7 @@ def p40():
     policy = ('All visitors are required to register at reception upon arrival and must present valid photo identification. Visitor badges must be worn visibly at all times while on company premises. '
               'For reasons of food safety, access to production areas is restricted to visitors accompanied by an authorised member of staff; protective clothing (coats, hairnets and overshoes) will be provided and must be worn. '
               'Photography is not permitted in production or laboratory areas without prior written consent from the Quality Department. Visitors are kindly requested to return badges to reception upon departure.')
-    left = (ex(6, 'Tom is visiting Verdeo tomorrow. Read the visitor policy. Then write him a short, friendly chat message (40–60 words) with the four most important points.', 'i', 10,
+    left = (ex(6, 'Tom is visiting Verdeo tomorrow. Read the visitor policy. Then write him a short, friendly chat message (40–60 words) covering the four most important points.', 'i', 10,
                body=f'<div class="text" style="margin-top:2mm;font-size:11.6px;line-height:1.55"><div class="tk">Verdeo Snacks · Visitor policy (extract)</div><p style="margin-top:1.4mm">{policy}</p></div>'
                     '<div class="doc" style="margin-top:3mm"><div class="db" style="padding:2.4mm 3.4mm"><b>You</b> Hi Tom! Quick info for tomorrow: …</div></div><div class="lines"><div></div><div></div><div></div><div></div></div>')
             + box('str', 'Strategy · Simplify', "<p>Change formal words into everyday words: <i>upon arrival → when you arrive, is not permitted → you can't, is required to → you need to</i>. Use short sentences and leave out details the reader doesn't need.</p>"))

@@ -2186,13 +2186,13 @@ const BOOK = {
      "vec": "00ca943b"
     },
     {
-     "img": "pages/p038.jpg?v=a9d74fa9",
+     "img": "pages/p038.jpg?v=872a41e9",
      "label": "p. 38 · Review 1 · Game",
-     "hd": "c9d4887c",
-     "vec": "6cfa70d1"
+     "hd": "54d9eac8",
+     "vec": "2c49bf8d"
     },
     {
-     "img": "pages/p039.jpg?v=f15e8afc",
+     "img": "pages/p039.jpg?v=5a7915db",
      "label": "p. 39 · Review 1 · Skills",
      "hotspots": [
       {
@@ -2216,14 +2216,14 @@ const BOOK = {
        "ex": "r1a5"
       }
      ],
-     "hd": "6541d278",
-     "vec": "361e6d02"
+     "hd": "b898c6d7",
+     "vec": "dde54847"
     },
     {
-     "img": "pages/p040.jpg?v=39b01c0a",
+     "img": "pages/p040.jpg?v=4838cb43",
      "label": "p. 40 · Review 1 · Mediation",
-     "hd": "b60e0860",
-     "vec": "7049e03d"
+     "hd": "6a25263d",
+     "vec": "9f555750"
     },
     {
      "img": "pages/p041.jpg?v=cd582a0e",
