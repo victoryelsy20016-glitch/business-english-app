@@ -97,8 +97,8 @@ Columnas: ej. 3 · ej. 7 · ej. 9 · ej. 10 · ej. 17 · ej. 18 · ej. 21 · ej.
 | U2 | V5 | G5 | L4 | L5 | E1 | E7 | W2 | W4 | P4 + P5 + P1 + P8 | v297 (ej. 12: F3 · ej. 19 = completar lo que dicen) |
 | U3 | (departamentos) | G1 | L3 | L7 | E3 | E5 | W1 | W3 | P2 + P6 | hecho (v297: EX y orden mezclado en 17, EX en 18) |
 | U4 | V4 | G3 | L1 | L6 | E1 | E2 | W5 | W4 | P1 + P6 | v298 (ej. 12: F2) |
-| U5 | V7 | G4 | L4 | L5 | E2 | E4 | W1 | W3 | P1 + P9 + P5 | ajustar 7 y 17 |
-| U6 | V1 | G1 | L1 | L7 | E1 | E5 | W6 | W4 | P4 + P9 + P2 + P8 | ajustar 21 |
+| U5 | V7 | G2 | L4 | L5 | E3 | E4 | W1 | W3 | P1 + P9 + P5 | v299 (G2 en vez de G4: practica los tiempos de futuro; E3 en vez de E2, que ya está en el 18 de U4) |
+| U6 | V1 | G1 | L1 | L7 | E1 | E5 | W6 | W4 | P4 + P9 + P2 + P8 | v299 (ej. 12: F6) |
 | U7 | V2 | G2 | L3 | L6 | E3 | E2 | W2 | W4 | P1 + P5 + P7 | v291 |
 | U8 | V3 | G3 | L4 | L5 | E6 | E5 | W5 | W3 | P2 + P8 | v292 |
 | U9 | V8 | G5 | L8 | L7 | E4 | E1 | W6 | W3 | P2 + P7 | v293 (ej. 4: V9 · ej. 12: F2) |

@@ -64,7 +64,21 @@ U4 = {
    note='Listen again. Then do activity 19.', audio='4.4b', eg='Who is taking the minutes? → <b>Rafael</b>'),
 }
 
-EX = {4: U4, 5: {}}
+# ---- v299 · Unit 5: 7 verbs in brackets (G2) · 17 order the events (E3)
+U5 = {
+ 'u5a7': gap('7 · Future forms', [("We ___ (have) a video call with the Seoul team at 8 a.m. tomorrow. It's in the calendar.", ["'re having", 'are having', "we're having", 'we are having']),
+   ('Look at the queue! We ___ (miss) the train.', ["'re going to miss", 'are going to miss', "we're going to miss", 'we are going to miss']),
+   ("A) I can't find the link. B) Don't worry, ___ (send) it again.", ["i'll send", 'i will send', "'ll send", 'will send']),
+   ("We've decided: we ___ (hire) two assistants next year.", ["'re going to hire", 'are going to hire', "we're going to hire", 'we are going to hire']),
+   ('Hana ___ (visit) the Busan office on Monday – her train ticket is booked.', ["'s visiting", 'is visiting', "hana's visiting", 'hana is visiting']),
+   ("I'm sure Hana ___ (like) the candidates.", ["'ll like", 'will like', "she'll like"])],
+   note='Write the correct future form of the verb in brackets.', eg="A) The line is terrible. B) OK, ___ (call) you on your mobile. → <b>I'll call</b>"),
+ 'u5a20': gap('17 · Can we move the call?', [("Leo's battery starts to die. → ___", ['6']), ("Hana can't hear Leo well. → ___", ['1']), ('Hana checks the time. → ___', ['4']),
+   ('Leo asks where Hana is staying. → ___', ['5']), ('Leo apologises about Thursday. → ___', ['3'])],
+   note='Listen and number the events in the order you hear them (1 = first, 6 = last).', audio='5.4', eg='Leo switches off his camera. → <b>2</b>'),
+}
+
+EX = {4: U4, 5: U5}
 
 def fix_ex(E, unit):
     E.update(EX[unit])
@@ -85,6 +99,9 @@ TB = {
  ('4', '49', '21'): ('Complete the email', 'Individual · 4 min', A("EX Thanks for a really useful meeting · 1 Here's a quick summary  2 We agreed to launch  3 We decided to test  4 Our next meeting is on  5 Please let me know if I've missed anything")),
  ('4', '49', '22'): ('Informal → formal', 'Individual · 4 min', A('EX rather than across the whole country · 1 before spending any more  2 organise interviews  3 prepare a new budget by Wednesday  4 Leo: send the influencer proposal to Marina by Friday',
      X('FOCUS', 'Decisions: <i>We agreed to …, We decided to …</i> – Past Simple, because the decisions are finished. Action points: name + verb + deadline (<i>Leo: send … by Friday</i>).'))),
+ ('5', '55', '7'): ('Future forms', 'Individual · 6 min', A("EX I'll call · 1 're having  2 're going to miss  3 I'll send  4 're going to hire  5 is visiting  6 will like",
+     X('WATCH OUT', 'Present Continuous for arrangements (1, 5: a time in the calendar, a booked ticket) · <i>going to</i> for plans already decided and for predictions from what we can see (2, 4) · <i>will</i> for decisions now, offers and opinions (EX, 3, 6).'))),
+ ('5', '58', '17'): ('Order the events', 'Individual · 4 min · Audio 5.4', A('EX 2 · 1 6  2 1  3 4  4 5  5 3')),
 }
 
 def fix_teach(T):

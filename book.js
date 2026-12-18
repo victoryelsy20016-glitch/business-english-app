@@ -4811,7 +4811,7 @@ const BOOK = {
      "vec": "4e57e91e"
     },
     {
-     "img": "pages/p055.jpg?v=535558a7",
+     "img": "pages/p055.jpg?v=bc4cab83",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4825,8 +4825,8 @@ const BOOK = {
        "ex": "u5a7"
       }
      ],
-     "hd": "1e3e25de",
-     "vec": "b42c42bf"
+     "hd": "dfe74db6",
+     "vec": "676adfd9"
     },
     {
      "img": "pages/p056.jpg?v=813cbf9e",
@@ -4890,7 +4890,7 @@ const BOOK = {
      "vec": "0258f52e"
     },
     {
-     "img": "pages/p058.jpg?v=ab72cd7d",
+     "img": "pages/p058.jpg?v=43d5165f",
      "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4905,12 +4905,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 64.3,
+       "y": 71.2,
        "audio": "5.4"
       },
       {
        "x": 3.6,
-       "y": 68.9,
+       "y": 75.8,
        "ex": "u5a21"
       },
       {
@@ -4919,8 +4919,8 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "f1f15248",
-     "vec": "140cbfd8"
+     "hd": "f51be3f0",
+     "vec": "3714eee2"
     },
     {
      "img": "pages/p059.jpg?v=8e4e4c93",
@@ -4938,7 +4938,6 @@ const BOOK = {
     {
      "img": "pages/p060.jpg?v=bc00c637",
      "label": "p. 60 · Real-world task",
-     "hotspots": [],
      "hd": "279ce448",
      "vec": "51c1e6cd"
     },
@@ -5181,58 +5180,64 @@ const BOOK = {
     },
     "u5a7": {
      "title": "7 · Future forms",
-     "type": "quiz",
+     "type": "gap",
      "items": [
       {
-       "q": "___ Tom at the port at ten tomorrow. It's all arranged.",
-       "options": [
-        "I'll meet",
-        "I'm meeting"
-       ],
-       "answer": 1
+       "q": "We ___ (have) a video call with the Seoul team at 8 a.m. tomorrow. It's in the calendar.",
+       "answer": [
+        "'re having",
+        "are having",
+        "we're having",
+        "we are having"
+       ]
       },
       {
-       "q": "Look at the queue! We ___ miss the train.",
-       "options": [
-        "are going to",
-        "will"
-       ],
-       "answer": 0
+       "q": "Look at the queue! We ___ (miss) the train.",
+       "answer": [
+        "'re going to miss",
+        "are going to miss",
+        "we're going to miss",
+        "we are going to miss"
+       ]
       },
       {
-       "q": "I can't find the link. – Don't worry, ___ it again.",
-       "options": [
-        "I'm sending",
-        "I'll send"
-       ],
-       "answer": 1
+       "q": "A) I can't find the link. B) Don't worry, ___ (send) it again.",
+       "answer": [
+        "i'll send",
+        "i will send",
+        "'ll send",
+        "will send"
+       ]
       },
       {
-       "q": "We've decided: we ___ hire two assistants next year.",
-       "options": [
-        "will",
-        "are going to"
-       ],
-       "answer": 1
+       "q": "We've decided: we ___ (hire) two assistants next year.",
+       "answer": [
+        "'re going to hire",
+        "are going to hire",
+        "we're going to hire",
+        "we are going to hire"
+       ]
       },
       {
-       "q": "___ anything on Friday evening?",
-       "options": [
-        "Are you doing",
-        "Will you do"
-       ],
-       "answer": 0
+       "q": "Hana ___ (visit) the Busan office on Monday – her train ticket is booked.",
+       "answer": [
+        "'s visiting",
+        "is visiting",
+        "hana's visiting",
+        "hana is visiting"
+       ]
       },
       {
-       "q": "I'm sure Hana ___ the candidates.",
-       "options": [
-        "is liking",
-        "will like"
-       ],
-       "answer": 1
+       "q": "I'm sure Hana ___ (like) the candidates.",
+       "answer": [
+        "'ll like",
+        "will like",
+        "she'll like"
+       ]
       }
      ],
-     "eg": "The line is terrible. – OK, <b>I'll call</b> you on your mobile."
+     "note": "Write the correct future form of the verb in brackets.",
+     "eg": "A) The line is terrible. B) OK, ___ (call) you on your mobile. → <b>I'll call</b>"
     },
     "u5a9": {
      "title": "9 · Which tip?",
@@ -5699,45 +5704,43 @@ const BOOK = {
      "eg": "Blue: “I'm really sorry, but I'm afraid I can't do the interviews …” → <b>apologising and giving a reason</b>"
     },
     "u5a20": {
-     "title": "17 · Which problems do they have?",
-     "type": "quiz",
+     "title": "17 · Can we move the call?",
+     "type": "gap",
      "items": [
       {
-       "q": "Hana can't hear Leo – he's breaking up.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
+       "q": "Leo's battery starts to die. → ___",
+       "answer": [
+        "6"
+       ]
       },
       {
-       "q": "There's a lot of background noise.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
+       "q": "Hana can't hear Leo well. → ___",
+       "answer": [
+        "1"
+       ]
       },
       {
-       "q": "Leo's battery is going to die.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
+       "q": "Hana checks the time. → ___",
+       "answer": [
+        "4"
+       ]
       },
       {
-       "q": "Tom joins the call by mistake.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
+       "q": "Leo asks where Hana is staying. → ___",
+       "answer": [
+        "5"
+       ]
+      },
+      {
+       "q": "Leo apologises about Thursday. → ___",
+       "answer": [
+        "3"
+       ]
       }
      ],
+     "note": "Listen and number the events in the order you hear them (1 = first, 6 = last).",
      "audio": "5.4",
-     "eg": "Leo's screen freezes. → <b>Yes</b>",
-     "note": "Read activities 18 and 19 first. Listen for their answers too."
+     "eg": "Leo switches off his camera. → <b>2</b>"
     },
     "u5a21": {
      "title": "18 · Hana's notes",
@@ -5937,7 +5940,7 @@ const BOOK = {
      "vec": "80091e39"
     },
     {
-     "img": "pages/p067.jpg?v=e3b6f87c",
+     "img": "pages/p067.jpg?v=4626558a",
      "label": "p. 67 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -5962,11 +5965,11 @@ const BOOK = {
        "audio": "6.3"
       }
      ],
-     "hd": "19d4c168",
-     "vec": "44809905"
+     "hd": "996f870c",
+     "vec": "de49cac1"
     },
     {
-     "img": "pages/p068.jpg?v=116d7f38",
+     "img": "pages/p068.jpg?v=8894add8",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5981,12 +5984,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 70,
+       "y": 66.9,
        "audio": "6.4"
       },
       {
        "x": 3.6,
-       "y": 74.6,
+       "y": 71.5,
        "ex": "u6a21"
       },
       {
@@ -5995,11 +5998,11 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "77c56ca3",
-     "vec": "309114a5"
+     "hd": "8579affb",
+     "vec": "ec4cd3b7"
     },
     {
-     "img": "pages/p069.jpg?v=9c57e5fd",
+     "img": "pages/p069.jpg?v=7d5414a2",
      "label": "p. 69 · Writing",
      "hotspots": [
       {
@@ -6008,8 +6011,8 @@ const BOOK = {
        "ex": "u6a16"
       }
      ],
-     "hd": "9c0b0e28",
-     "vec": "4a145b07"
+     "hd": "ed8211e9",
+     "vec": "30c256ed"
     },
     {
      "img": "pages/p070.jpg?v=150c2f42",
@@ -6500,42 +6503,56 @@ const BOOK = {
     },
     "u6a12": {
      "title": "12 · Small talk at the trade fair",
-     "type": "gap",
+     "type": "quiz",
      "items": [
       {
-       "q": "Where are you ___?",
-       "answer": [
-        "staying"
-       ]
+       "q": "YUNA: Where are you staying?",
+       "options": [
+        "Of course. Here's my card – and a sample.",
+        "Near Haeundae Beach.",
+        "Very busy!",
+        "If you like fish, you should try Jagalchi market.",
+        "About twenty minutes by taxi."
+       ],
+       "answer": 1
       },
       {
-       "q": "Can you ___ anywhere to eat?",
-       "answer": [
-        "recommend"
-       ]
+       "q": "LEO: Can you recommend anywhere to eat?",
+       "options": [
+        "Of course. Here's my card – and a sample.",
+        "Near Haeundae Beach.",
+        "Very busy!",
+        "If you like fish, you should try Jagalchi market.",
+        "About twenty minutes by taxi."
+       ],
+       "answer": 3
       },
       {
-       "q": "If you like fish, you should ___ Jagalchi market.",
-       "answer": [
-        "try"
-       ]
+       "q": "LEO: And how's the fair going for Hanbit?",
+       "options": [
+        "Of course. Here's my card – and a sample.",
+        "Near Haeundae Beach.",
+        "Very busy!",
+        "If you like fish, you should try Jagalchi market.",
+        "About twenty minutes by taxi."
+       ],
+       "answer": 2
       },
       {
-       "q": "If you like spicy food, you'll ___ dwaeji gukbap.",
-       "answer": [
-        "love"
-       ]
-      },
-      {
-       "q": "That sounds great. I'll ___ try it.",
-       "answer": [
-        "definitely"
-       ]
+       "q": "YUNA: If you have a minute, I'd love to hear about your bars.",
+       "options": [
+        "Of course. Here's my card – and a sample.",
+        "Near Haeundae Beach.",
+        "Very busy!",
+        "If you like fish, you should try Jagalchi market.",
+        "About twenty minutes by taxi."
+       ],
+       "answer": 0
       }
      ],
-     "note": "definitely · try · time · love · recommend · staying",
+     "note": "Match the questions with the answers. Then listen and check.",
      "audio": "6.2",
-     "eg": "Is this your first <b>time</b> in Busan?"
+     "eg": "YUNA: Is this your first time in Busan? → <b>It is, yes. I got in on Sunday night.</b>"
     },
     "u6L13": {
      "title": "13 · Linking sounds",
@@ -6571,55 +6588,48 @@ const BOOK = {
      "eg": "check in → <b>k + i</b>"
     },
     "u6a16": {
-     "title": "21 · Ji-woo's invitation",
+     "title": "21 · Bia's draft",
      "type": "quiz",
      "items": [
       {
-       "q": "Green: “The party will take place on Friday 28 November …”",
+       "q": "\"It's on Thu 5 June, 6–9, at our São Paulo office.\"",
        "options": [
-        "programme",
-        "reply",
-        "closing",
-        "date, time and venue",
-        "greeting and purpose"
-       ],
-       "answer": 3
-      },
-      {
-       "q": "Orange: “After a short welcome at 7.30, our CEO …”",
-       "options": [
-        "programme",
-        "reply",
-        "closing",
-        "date, time and venue",
-        "greeting and purpose"
+        "The event will take place on Thursday 5 June from 6 to 9 p.m. at our São Paulo office.",
+        "It will be on Thu 5 June, 6–9, at our office, OK?",
+        "The event takes place on Thursday 5 June, I think."
        ],
        "answer": 0
       },
       {
-       "q": "Purple: “Please let us know by 14 November …”",
+       "q": "\"Our chef shows the new bars at 6.30, then there's food at 7.\"",
        "options": [
-        "programme",
-        "reply",
-        "closing",
-        "date, time and venue",
-        "greeting and purpose"
+        "Our chef shows the bars, and then there is food.",
+        "After a short welcome at 6.30, our chef will present the new bars. Dinner will be served at 7.",
+        "At 6.30 the chef will presenting the bars, and dinner serves at 7."
        ],
        "answer": 1
       },
       {
-       "q": "Grey: “We look forward to seeing you …”",
+       "q": "\"Tell us by 20 May if you're coming – and if you can't eat anything!\"",
        "options": [
-        "programme",
-        "reply",
-        "closing",
-        "date, time and venue",
-        "greeting and purpose"
+        "Tell us by 20 May if you're coming, please.",
+        "Please let us know by 20 May if you come and if you eat everything!",
+        "Please let us know by 20 May whether you will be able to attend, and tell us about any dietary needs."
        ],
        "answer": 2
+      },
+      {
+       "q": "\"See you there! Cheers, Bia\"",
+       "options": [
+        "We look forward to seeing you there. Kind regards, Bia",
+        "See you there! Best, Bia",
+        "We are looking forward to see you. Regards, Bia"
+       ],
+       "answer": 0
       }
      ],
-     "eg": "Blue: “Dear Ms Seo, We are delighted to invite you …” → <b>greeting and purpose</b>"
+     "note": "Choose the sentence in the style of the invitation on page 69. In the book, you write it yourself.",
+     "eg": "\"Hey! Wanna come to our tasting day?\" → <b>We are delighted to invite you to our tasting day.</b>"
     },
     "u6a20": {
      "title": "17 · What happens to Leo?",
@@ -6634,20 +6644,20 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "He took the metro to the hotel.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
-      },
-      {
        "q": "A taxi driver who spoke Portuguese helped him.",
        "options": [
         "Yes",
         "No"
        ],
        "answer": 0
+      },
+      {
+       "q": "He took the metro to the hotel.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
       },
       {
        "q": "He bought a suit at the fair.",
@@ -6666,7 +6676,7 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "note": "Read activities 18 and 19 first. Listen for their answers too.",
+     "note": "Listen to the episode. Is it true?",
      "audio": "6.4",
      "eg": "His phone died on the plane. → <b>Yes</b>"
     },
@@ -6675,20 +6685,20 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "It was sunny when Leo arrived.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 1
-      },
-      {
        "q": "Ji-woo solved a problem at a launch event.",
        "options": [
         "True",
         "False"
        ],
        "answer": 0
+      },
+      {
+       "q": "It was sunny when Leo arrived.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
       },
       {
        "q": "Min-jun arrived early for his interview.",
@@ -12618,31 +12628,31 @@ const BOOK = {
      "img": "pages/p151.jpg?v=d61f9b65",
      "label": "p. 151 · Wordlist",
      "hd": "8d4ad17b",
-     "vec": "2c8109b7"
+     "vec": "80ee343e"
     },
     {
      "img": "pages/p152.jpg?v=daee09cb",
      "label": "p. 152 · Wordlist",
      "hd": "b57757e1",
-     "vec": "38552ee7"
+     "vec": "3ea0d7f3"
     },
     {
      "img": "pages/p153.jpg?v=fe570ed8",
      "label": "p. 153 · Wordlist",
      "hd": "0d39a7e6",
-     "vec": "12e1d8fe"
+     "vec": "d8209b89"
     },
     {
      "img": "pages/p154.jpg?v=9c75738b",
      "label": "p. 154 · Wordlist",
      "hd": "4820b9f0",
-     "vec": "c4833fba"
+     "vec": "60d5011a"
     },
     {
      "img": "pages/p155.jpg?v=41c72a9c",
      "label": "p. 155 · Wordlist",
      "hd": "9e9847f5",
-     "vec": "07e77e2e"
+     "vec": "6708fbe4"
     },
     {
      "img": "pages/p156.jpg?v=c1f92a32",

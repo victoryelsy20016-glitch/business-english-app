@@ -190,11 +190,15 @@ def p67():
         ['Recommending', 'You should try … · If you like …, you\'ll love … · I\'d really recommend …'],
         ['Responding', 'That sounds great. · I\'ll definitely try it. · Thanks for the tip!'],
         ['Ending', 'It was great talking to you. · Let\'s keep in touch. · Enjoy the rest of the fair!']], 't keycol', ['27%', '73%'])
-    d12 = dlgs([('YUNA', "Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods."), ('LEO', 'Nice to meet you, Yuna. Leo Martins.'), ('YUNA', f'Is this your first&nbsp;{gx("time", 14)} in Busan?'), ('LEO', 'It is, yes. I got in on Sunday night.'), ('YUNA', f'Where are you&nbsp;{gp(1, 18)}?'),
-                ('LEO', f'Near Haeundae Beach. Can you&nbsp;{gp(2, 22)} anywhere to eat?'), ('YUNA', f"If you like fish, you should&nbsp;{gp(3, 14)} Jagalchi market. And if you like spicy food, you'll&nbsp;{gp(4, 14)} dwaeji gukbap – it's a pork soup. It's a Busan speciality."),
-                ('LEO', f"That sounds great. I'll&nbsp;{gp(5, 22)} try it. And how's the fair going for Hanbit?"),
-                ('YUNA', "Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars."), ('LEO', "Of course. Here's my card – and a sample.")], '12mm')
-    left = [ex(12, 'Leo meets Yuna Seo at the trade fair. Complete the conversation with the words in the box. Then listen and check.', 'ip', 6, audio='6.2', hs='u6a12', body='<div class="wbox">definitely · try · <s>time</s> · love · recommend · staying</div>' + d12),
+    q12 = [('YUNA', 'Is this your first time in Busan?', 'c'), ('YUNA', 'Where are you staying?', ''), ('LEO', 'Can you recommend anywhere to eat?', ''),
+           ('LEO', "And how's the fair going for Hanbit?", ''), ('YUNA', "If you have a minute, I'd love to hear about your bars.", '')]
+    a12 = ["Of course. Here's my card – and a sample.", 'Near Haeundae Beach.', 'It is, yes. I got in on Sunday night.', 'Very busy!',
+           'If you like fish, you should try Jagalchi market.', 'About twenty minutes by taxi.']
+    d12 = ('<div class="abc" style="grid-template-columns:1fr;gap:1.4mm;margin-top:2.2mm">' + ''.join(
+        f'<div style="align-items:flex-start;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right;padding-top:1.2mm">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{l}</span><b style="flex:0 0 11mm;padding-top:.6mm">{w}</b><span style="padding-top:.6mm">{t}</span></div>'
+        for i, (w, t, l) in enumerate(q12)) + '</div>'
+        + abc([f'<s>{x}</s>' if j == 2 else x for j, x in enumerate(a12)], 1).replace('class="abc"', 'class="abc" style="margin-top:3mm;border-top:1px solid #dde3ea;padding-top:2mm"', 1).replace('style="margin-top:3mm;border-top:1px solid #dde3ea;padding-top:2mm" style="grid-template-columns:repeat(1,1fr)"', 'style="grid-template-columns:1fr;margin-top:3mm;border-top:1px solid #dde3ea;padding-top:2mm"', 1))
+    left = [ex(12, 'Leo meets Yuna Seo at the trade fair. Match the questions 1–4 with the answers a–f. Then listen and check.', 'ip', 6, audio='6.2', hs='u6a12', body=d12),
         box('str', 'Strategy · Safe small-talk topics', '<p><b>Safe:</b> the trip, the city, food, the event, sport, weather.<br><b>Risky with new contacts:</b> money and salaries, politics, religion, age, family problems. Ask open questions and listen for something to follow up.</p>')]
     pgs = ''.join(f'<div class="pg"><b>{a}</b><span>{b}</span></div>' for a, b in [('Start', 'a conversation on a safe topic.'), ('Ask for', 'and give one recommendation.'), ('End', 'politely and move on.')])
     b13 = abc(['check in <b>k + i</b>', 'pick it up', 'get on a plane', 'look around'], 1, nums(4)) + '<p style="font-size:11.2px;color:#5d6b7e">A consonant at the end of a word often links to a vowel at the start of the next word: <i>pi-ki-tup</i>.</p>'
@@ -206,15 +210,17 @@ def p67():
 
 def p68():
     m = mail('<b>To</b> Yuna Seo, Hanbit Foods<br><b>Subject</b> Invitation: Verdeo launch party, Seoul', [
-        '<span class="hl1">Dear Ms Seo,<br>We are delighted to invite you to the launch party for Verdeo Snacks in Korea.</span>',
-        '<span class="hl2">The party will take place on Friday 28 November from 7 to 10 p.m. at the Sky Garden, Lotte Hotel, Myeongdong.</span>',
-        '<span class="hl3">After a short welcome at 7.30, our CEO will present our new Korean flavours, and you will be able to taste them. Dinner will be served at 8.15.</span>',
-        '<span class="hl4">Please let us know by 14 November whether you will be able to attend, and tell us about any dietary needs.</span>',
-        '<span class="hl6">We look forward to seeing you there.<br>Kind regards,<br>Ji-woo Park · Marketing Assistant, Verdeo Snacks</span>'])
+        '<span>Dear Ms Seo,<br>We are delighted to invite you to the launch party for Verdeo Snacks in Korea.</span>',
+        '<span>The party will take place on Friday 28 November from 7 to 10 p.m. at the Sky Garden, Lotte Hotel, Myeongdong.</span>',
+        '<span>After a short welcome at 7.30, our CEO will present our new Korean flavours, and you will be able to taste them. Dinner will be served at 8.15.</span>',
+        '<span>Please let us know by 14 November whether you will be able to attend, and tell us about any dietary needs.</span>',
+        '<span>We look forward to seeing you there.<br>Kind regards,<br>Ji-woo Park · Marketing Assistant, Verdeo Snacks</span>'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:14px;margin:2.4mm 0 4mm;width:96%">End-of-year dinner<br>– Fri 12 Dec, 7 p.m.<br>– Casa Verde, Rua Augusta 24<br>– CEO: results 7.45 / dinner 8.30<br>– reply to Ana by 1 Dec<br>– smart casual</div>'
     cols = [('#dceefc', 'blue'), ('#d9f3ec', 'green'), ('#fdeacc', 'orange'), ('#ece4fb', 'purple'), ('#e7eaef', 'grey')]
     b21 = '<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else ""}</span><span class="lbox{" x" if i == 0 else ""}">{"e" if i == 0 else ""}</span><span class="sw" style="background:{c}"></span><span>{n}</span></div>' for i, (c, n) in enumerate(cols)) + '</div>' + abc(['programme', 'reply', 'closing', 'date, time and venue', 'greeting and purpose'], 2).replace('class="abc"', 'class="abc" data-x="1"', 1).replace('repeat(2,1fr)', '1fr;margin-top:2.6mm', 1)
-    left = [m, '<div style="height:3.5mm"></div>', ex(21, 'Match each colour in the invitation with a part (a–e).', 'i', 3, hs='u6a16', body=b21),
+    b21 = '<div class="abc" style="grid-template-columns:1fr;gap:1.2mm;margin-top:2mm">' + ''.join(
+        f'<div><span class="ol{" exl" if i == 0 else ""}" style="padding-top:.5mm">{"EX" if i == 0 else f"{i}."}</span><span>{t}<br>→&nbsp;{f"<b>{a}</b>" if a else bl(64)}</span></div>' for i, (t, a) in enumerate([('"Hey! Wanna come to our tasting day?"', 'We are delighted to invite you to our tasting day.'), ('"It\'s on Thu 5 June, 6–9, at our São Paulo office."', None), ('"Our chef shows the new bars at 6.30, then there\'s food at 7."', None), ('"Tell us by 20 May if you\'re coming – and if you can\'t eat anything!"', None), ('"See you there! Cheers, Bia"', None)])) + '</div>'
+    left = [m, '<div style="height:3.5mm"></div>', ex(21, "Bia's draft invitation to another event is too informal. Rewrite her sentences in the style of the invitation above.", 'i', 6, hs='u6a16', body=b21),
             ex(22, 'Find four formal phrases in the invitation. How would you say them in a message to a friend?', 'p', 4)]
     right = [box('ul', 'Useful phrases', "<p><b>Purpose</b> We are delighted / pleased to invite you to …<br><b>Details</b> The event will take place on … at … · It starts at … and ends at …<br><b>Programme</b> After a welcome drink, … · There will be …<br><b>Reply</b> Please let us know by … whether you will be able to attend. · Please RSVP by …<br><b>Closing</b> We look forward to seeing you. · Kind regards,</p>"),
              box('str', 'Strategy · Make it easy to say yes', '<p>Put the date, time and place in the first two lines. Say clearly how and by when to reply – and ask about dietary needs or access.</p>'),
@@ -223,8 +229,8 @@ def p68():
 
 def p69():
     left = [ex(16, 'Look at the photo. How does Leo look? What do you think happened to him?', 'p', 3),
-            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and tick (✓) the true sentences. Listen for the answers to 18 and 19 too.', 'i', 4, audio='6.4', hs='u6a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if n == EX else ""}</span>{t}</span></div>' for n, t in zip(nums(6), ['His phone died on the plane.', 'His suitcase went to Tokyo.', 'He took the metro to the hotel.', 'A taxi driver who spoke Portuguese helped him.', 'He bought a suit at the fair.', 'His suitcase arrives at the end.'])) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='6.4', hs='u6a21', body=lrows_ex(('Hana called Leo ten times.', True), ['It was sunny when Leo arrived.', 'Ji-woo solved a problem at a launch event.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
+            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='6.4', hs='u6a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if n == EX else ""}</span>{t}</span></div>' for n, t in zip(nums(6), ['His phone died on the plane.', 'His suitcase went to Tokyo.', 'A taxi driver who spoke Portuguese helped him.', 'He took the metro to the hotel.', 'He bought a suit at the fair.', 'His suitcase arrives at the end.'])) + '</div>'),
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='6.4', hs='u6a21', body=lrows_ex(('Hana called Leo ten times.', True), ['Ji-woo solved a problem at a launch event.', 'It was sunny when Leo arrived.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 161.', 'i', 4, hs='u6a22', body=abc(['A taxi driver picked me <b>up</b>.', f"If the airline doesn't find my bag, I'll&nbsp;{bl(22)} to buy a suit.", f"If they find it, they'll drop it&nbsp;{bl(22)} at your hotel.",
                 f'What will you do if a big event&nbsp;{bl(22)} wrong?', f'If you join Verdeo, what&nbsp;{bl(22)} you do in your first month?', f'Your suitcase has&nbsp;{bl(22)} from Tokyo!'], 1, nums(6))),
              ex(20, 'Discuss. Who would you hire, Ji-woo or Min-jun? And why? What question would you ask in a job interview?', 'g', 5)]
