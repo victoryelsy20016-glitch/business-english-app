@@ -3,6 +3,10 @@ from content4 import gap, quiz, cando, TF, A, X, it, bx
 
 YN = ['Yes', 'No']
 
+def E(d, eg):
+    d['eg'] = eg
+    return d
+
 TRACKS = [
  {'id': '10.1', 'title': 'Preparing the negotiation', 'src': '', 'script':
   "RAFAEL: OK, Leo. GoMart. What's our bottom line?\n"
@@ -24,8 +28,12 @@ TRACKS = [
   "MS HAN: Twelve months … only if you give us exclusivity in convenience stores.\n"
   "RAFAEL: Exclusivity is a big step. We'd need to discuss it with our CEO."},
  {'id': '10.3', 'title': 'Tentative intonation', 'src': '', 'script':
-  "1 We were hoping for something a little lower. 2 That might be a bit difficult for us. 3 Would you consider a longer contract? 4 I'm not sure we could agree to that. 5 Perhaps we could meet in the middle?\n"
-  "You hear each sentence twice (a and b). One version is flat and direct; the other is soft and tentative, with a rising-falling voice."},
+  "You hear each sentence twice (a and b). One version is flat and direct; the other is soft and tentative, with a rising-falling voice.\n"
+  "EX a (flat) We were hoping for something a little lower. b (tentative) We were hoping for something a little lower.\n"
+  "1 a (tentative) That might be a bit difficult for us. b (flat) That might be a bit difficult for us.\n"
+  "2 a (tentative) Would you consider a longer contract? b (flat) Would you consider a longer contract?\n"
+  "3 a (flat) I'm not sure we could agree to that. b (tentative) I'm not sure we could agree to that.\n"
+  "4 a (flat) Perhaps we could meet in the middle? b (tentative) Perhaps we could meet in the middle?"},
  {'id': '10.4', 'title': 'Connected · Ep. 10: Final offer', 'src': '', 'script':
   "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\n"
   "LEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\n"
@@ -50,66 +58,63 @@ TRACKS = [
 ]
 
 EX = {
- 'u10a1b': gap('1b · The negotiation plan', [('1. Our first offer: ___ won per bar.', ['1,500', '1500', '1.500']), ('2. Our cost: about ___ won per bar.', ['1,250', '1250', '1.250']), ('The plan is for a contract with ___.', ['GoMart', 'Go Mart']), ('How many points of the plan are still open (?)? ___', ['4', 'four'])], note='Use the plan on page 110.'),
- 'u10L2a': quiz('2a · Preparing the negotiation', [
-   ("What is Verdeo's cost per bar?", ['about 1,250 won', 'about 1,300 won', 'about 1,500 won'], 0),
-   ('What will Ms Han probably ask for?', ['free samples', 'exclusivity in convenience stores', 'a lower volume'], 1),
-   ("What will Verdeo do if there's no deal?", ['stop selling in Korea', 'stay with Hanbit', 'find another chain'], 1),
-   ('Why does Rafael say they are stronger?', ["They don't need the deal.", 'Their price is low.', 'Ms Han likes them.'], 0),
-   ("What is Rafael's rule?", ['Always say yes.', 'Never give without getting something back.', 'Never talk about price first.'], 1)],
-   note='Listen to Rafael and Leo and choose the correct answer.', audio='10.1'),
- 'u10a3': gap('3 · Negotiating', [('1. terms → ___', ['c']), ('2. volume → ___', ['g']), ('3. bottom line → ___', ['a']), ('4. concession → ___', ['f']),
-   ('5. counter-offer → ___', ['b']), ('6. deadlock → ___', ['h']), ('7. compromise → ___', ['d']), ('8. walk away → ___', ['e'])],
+ 'u10a1b': E(gap('1b · The negotiation plan', [('1. How much does one bar cost Verdeo? About ___ won.', ['1,250', '1250', '1.250']), ('2. Who is Verdeo negotiating with? ___', ['GoMart', 'Go Mart'])],
+   note='Use the plan on page 110. Questions 3–4 are your ideas: check them in activity 2a.'), "What is Verdeo's first offer? → <b>1,500 won per bar.</b>"),
+ 'u10L2a': E(quiz('2a · Preparing the negotiation', [
+   ('What will GoMart want?', ['free samples and a lower volume', 'a low price and exclusivity in convenience stores', 'faster delivery only'], 1),
+   ("What is Verdeo's alternative if there's no deal?", ['stop selling in Korea', 'find another chain', 'stay with Hanbit'], 2),
+   ('What can Verdeo offer?', ['faster delivery, a marketing budget, longer payment terms', 'a lower price and free bars', 'exclusivity in supermarkets'], 0),
+   ('Why does Rafael say they are stronger?', ['Their price is low.', "They don't need the deal.", 'Ms Han likes them.'], 1)],
+   note='Listen to Rafael and Leo and choose the correct answer.', audio='10.1'), "Verdeo's bottom line → <b>1,300 won per bar</b>"),
+ 'u10a3': E(gap('3 · Negotiating', [('1. volume → ___', ['g']), ('2. bottom line → ___', ['a']), ('3. concession → ___', ['f']),
+   ('4. counter-offer → ___', ['b']), ('5. deadlock → ___', ['h']), ('6. compromise → ___', ['d']), ('7. walk away → ___', ['e'])],
    note='a the lowest you can accept · b a new offer in reply · c the conditions of an agreement · d both sides accept less · e stop without a deal · f something you agree to give · g the amount in an order · h nobody will change position'),
- 'u10a4': gap("4 · Rafael's notes", [('Their first offer was too low, so we made a ___-offer.', ['counter']), ('They want ___: only GoMart in convenience stores.', ['exclusivity']),
+   'terms → <b>c</b> (the conditions of an agreement)'),
+ 'u10a4': E(gap("4 · Rafael's notes", [('They want ___ in convenience stores.', ['exclusivity']),
    ("We can't go below our bottom ___.", ['line']), ('We made one ___: longer payment terms.', ['concession']),
-   ('Talks reached a ___ over price.', ['deadlock']), ('In the end, a ___-win deal!', ['win'])]),
- 'u10a6': quiz('6 · First or second conditional?', [
-   ('"If you order 20,000 bars, we\'ll give you a discount." The situation is …', ['real and possible', 'imaginary or unlikely'], 0),
-   ('"If we sold at 1,200, we\'d lose money." The situation is …', ['real and possible', 'imaginary or unlikely'], 1),
-   ('Which form follows if in the second conditional?', ['the Present Simple', 'the Past Simple'], 1),
-   ('Why do negotiators often use the second conditional?', ['It sounds softer and less direct.', 'It is about the past.'], 0)],
-   note='Look at the sentences on page 113.'),
- 'u10a7': quiz('7 · Choose the correct form', [
-   ('If we ___ a longer contract, we could lower the price.', ['signed', 'will sign'], 0),
-   ('If you order today, we ___ deliver on Monday.', ["'ll", "'d"], 0),
+   ('Talks reached a ___ over price.', ['deadlock']), ('Tomorrow: find a ___-win deal!', ['win'])]),
+   'Their first offer was too low, so we made a ___-offer. → <b>counter</b>'),
+ 'u10a6': E(quiz('6 · First or second conditional?', [
+   ('In "If we sold at 1,200", the situation is …', ['real', 'imaginary'], 1),
+   ('In the second conditional, if is followed by the …', ['Past Simple', 'Present Simple'], 0),
+   ('In the other half of the sentence, we use …', ['will', 'would or could'], 1),
+   ('Negotiators often use the second conditional because it sounds …', ['more direct', 'softer'], 1),
+   ('"Unless" means …', ['if not', 'if'], 0)],
+   note='Look at the table on page 113.'), 'In the first sentence, the situation is … → <b>real and possible</b>'),
+ 'u10a7': E(quiz('7 · Choose the correct form', [
+   ('If you order today, we ___ deliver on Monday.', ['would', 'will'], 1),
    ('What would you do if they ___ no?', ['said', 'say'], 0),
-   ('If I ___ you, I\'d accept the offer.', ['were', 'am'], 0),
-   ("We won't agree ___ the price is right.", ['unless', 'if'], 0),
-   ("If we had more time, we ___ test the product first.", ['would', 'will'], 0),
-   ('We can deliver weekly as ___ as you pay within 30 days.', ['long', 'soon'], 0)]),
- 'u10a9': gap('9 · Four rules of win-win negotiation', [('Interests, not positions → rule ___', ['2']), ('Never give without getting → rule ___', ['3']), ('Know your alternative → rule ___', ['1']),
-   ('People and problems → rule ___', ['4'])], note='Write the number of the rule (1–4).'),
- 'u10a10': quiz('10 · Four rules of win-win negotiation', [
-   ('What is a BATNA?', ['your first offer', 'what you will do if there is no deal', 'the other side\'s price'], 1),
-   ('Why is a strong BATNA useful?', ["You won't accept a bad deal because you're afraid.", 'You can ask for more money.', 'It makes negotiations shorter.'], 0),
-   ('"Our margins are very small" is …', ['a position', 'an interest'], 1),
-   ('Every concession should …', ['be free', 'have a price'], 1),
-   ('Good negotiators are …', ['hard on people, soft on problems', 'hard on problems, soft on people'], 1)]),
- 'u10a11': gap('11 · Words from the text', [('feeling sure about yourself → ___', ['confidence']), ('the profit a seller makes on each product → ___', ['margins']),
-   ('full of new, clever ideas → ___', ['creative']), ('with strong feelings → ___', ['emotional'])]),
- 'u10a12': gap('12 · Making proposals', [("If we sold at 1,200, we'd ___ money on every bar.", ['lose']), ('What ___ we looked at the volume?', ['if']),
+   ("If I ___ you, I'd accept the offer.", ['am', 'were'], 1),
+   ("We won't agree ___ the price is right.", ['if', 'unless'], 1),
+   ('If we had more time, we ___ test the product first.', ['would', 'will'], 0),
+   ('We can deliver weekly as ___ as you pay within 30 days.', ['long', 'soon'], 0)]), 'If we ___ a longer contract, we could lower the price. → <b>signed</b>'),
+ 'u10a9': E(gap('9 · Four rules of win-win negotiation', [('People and problems → rule ___', ['4']), ('Interests, not positions → rule ___', ['2']), ('Never give without getting → rule ___', ['3'])],
+   note='Write the number of the rule (1–4).'), 'Know your alternative → rule <b>1</b>'),
+ 'u10a10': E(quiz('10 · Four rules of win-win negotiation', [
+   ('In rule 3, what should every concession have?', ['a price', 'no conditions', 'a deadline'], 0),
+   ('In rule 1, why is a strong BATNA useful?', ['You can ask for more money.', "You won't accept a bad offer because you're afraid.", 'It makes negotiations shorter.'], 1),
+   ('In rule 4, how should you treat the people in a negotiation?', ['hard on people, soft on problems', 'You should not talk to them.', 'hard on the problem, soft on the people'], 2),
+   ('In rule 2, "Our margins are very small" is …', ['a position', 'an interest'], 1)]), 'In rule 1, what is a BATNA? → <b>What you will do if there is no deal.</b>'),
+ 'u10a11': E(gap('11 · Words from the text', [('the profit made on each product (2) → ___', ['margins']),
+   ('full of new, clever ideas (2) → ___', ['creative']), ('with strong feelings (4) → ___', ['emotional'])]), 'feeling sure about yourself (1) → <b>confidence</b>'),
+ 'u10a12': E(gap('12 · Making proposals', [('What ___ we looked at the volume?', ['if']),
    ('If you ___ 30,000 bars a month, we could go down to 1,400.', ['ordered']), ('1,350 might be possible, as ___ as you agree to a twelve-month contract.', ['long']),
-   ('Twelve months … only ___ you give us exclusivity.', ['if']), ("We'd ___ to discuss it with our CEO.", ['need'])], note='lose · if · ordered · long · if · need', audio='10.2'),
- 'u10L13': quiz('13 · Tentative intonation', [
-   ('1. We were hoping for something a little lower.', ['a', 'b'], 1), ('2. That might be a bit difficult for us.', ['a', 'b'], 1),
-   ('3. Would you consider a longer contract?', ['a', 'b'], 0), ("4. I'm not sure we could agree to that.", ['a', 'b'], 1),
-   ('5. Perhaps we could meet in the middle?', ['a', 'b'], 0)],
-   note='Listen. You hear each sentence twice (a and b). Which version sounds polite and tentative?', audio='10.3'),
- 'u10a16': quiz('21 · A deal summary email', [
-   ('Blue: “Thank you for a very productive meeting …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 0),
-   ('Teal: “Price: 1,350 won per bar. Volume: 20,000 bars a month …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 1),
-   ('Amber: “If bars remain unsold after 90 days, Verdeo will …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 2),
-   ('Purple: “Our lawyers will send the contract by …”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 3),
-   ('Grey: “Could you confirm that this summary is correct?”', ['thanks', 'what we agreed', 'conditions', 'next steps', 'request for confirmation'], 4)]),
- 'u10a20': quiz('17 · Final offer', [
-   ('Verdeo offers exclusivity for twelve months.', YN, 0), ('Ms Han agrees to 4,000 stores by the till.', YN, 1), ('Rafael says 1,350 is the final offer.', YN, 0),
-   ('Ms Han is worried about the risk.', YN, 0), ('Verdeo will take back unsold stock.', YN, 0), ('They don\'t reach a deal.', YN, 1)], audio='10.4'),
- 'u10a21': quiz('18 · True or false?', [('The space by the till is cheap.', TF, 1), ('They agree on 1,000 stores.', TF, 0),
-   ('The final price is 1,300 won.', TF, 1), ('Rafael was ready to walk away.', TF, 0), ('Leo asked a question before making a new offer.', TF, 0)], audio='10.4'),
- 'u10a22': gap('19 · What they say', [("If the bars were by the till, sales ___ be much higher.", ['would']), ('1,350 is our ___ offer.', ['final']),
+   ('Twelve months … only ___ you give us exclusivity in convenience stores.', ['if']), ("Exclusivity is a big step. We'd ___ to discuss it with our CEO.", ['need'])], note='need · if · long · ordered · if', audio='10.2'),
+   "But if we sold at 1,200, we'd ___ money on every bar. → <b>lose</b>"),
+ 'u10L13': E(quiz('13 · Tentative intonation', [
+   ('1. That might be a bit difficult for us.', ['a', 'b'], 0), ('2. Would you consider a longer contract?', ['a', 'b'], 0),
+   ("3. I'm not sure we could agree to that.", ['a', 'b'], 1), ('4. Perhaps we could meet in the middle?', ['a', 'b'], 1)],
+   note='Listen. You hear each sentence twice (a and b). Which version sounds polite and tentative?', audio='10.3'), 'We were hoping for something a little lower. → <b>b</b>'),
+ 'u10a16': E(gap('21 · A deal summary email', [('teal → ___', ['d']), ('amber → ___', ['a']), ('purple → ___', ['e']), ('grey → ___', ['b'])],
+   note='a conditions · b request for confirmation · c thanks · d what we agreed · e next steps'), 'blue → <b>c</b> (thanks)'),
+ 'u10a20': E(quiz('17 · Final offer', [
+   ('Ms Han agrees to 4,000 stores by the till.', YN, 1), ('Rafael says 1,350 is the final offer.', YN, 0),
+   ('Ms Han is worried about the risk.', YN, 0), ('Verdeo will take back unsold stock.', YN, 0), ("They don't reach a deal.", YN, 1)], audio='10.4'), 'Verdeo offers exclusivity for twelve months. → <b>Yes</b>'),
+ 'u10a21': E(quiz('18 · True or false?', [('They agree on 1,000 stores.', TF, 0),
+   ('The final price is 1,300 won.', TF, 1), ('Rafael was ready to walk away.', TF, 0), ('Leo asked a question before making a new offer.', TF, 0)], audio='10.4'), 'The space by the till is cheap. → <b>False</b>'),
+ 'u10a22': E(gap('19 · What they say', [('1,350 is our ___ offer.', ['final']),
    ("Can I ask what's really ___ for you here?", ['important']), ('So what ___ we shared the risk?', ['if']),
-   ("If the bars don't sell, we'll take ___ the unsold stock.", ['back']), ("Without that question, we'd ___ on the plane home now.", ['be'])]),
+   ("If the bars don't sell, we'll take ___ the unsold stock.", ['back']), ("Without that question, we'd ___ on the plane home now.", ['be'])]), 'If the bars were by the till, sales ___ be much higher. → <b>would</b>'),
  'u10can': cando('In a nutshell · Unit 10', ['prepare a negotiation: my bottom line, interests and alternative.', 'make proposals and counter-offers.', 'use first and second conditionals to bargain.',
    'make concessions and get something back.', 'deal with deadlock politely, with tentative language.', 'close a deal and summarise it in writing.']),
 }
@@ -134,44 +139,44 @@ OVERVIEW = {
 PAGES = {
  '110': {'title': "Opener · Let's make a deal", 'items': [
    it('1a', 'Look at the photo', 'Pairs · 3 min', 3, "<p>Elicit: a negotiation, two teams, a contract, a handshake. Ask: <i>Who looks more confident? Why?</i></p>"),
-   it('1b', 'Read the plan', 'Individual · 3 min', 3, A('1 1,500 won  2 about 1,250 won  3–4 open answers – students check in 2a') + X('FOCUS', 'Pre-teach <i>bottom line</i> and <i>exclusivity</i>. Ask: <i>Why is our first offer higher than our bottom line?</i>')),
+   it('1b', 'Read the plan', 'Individual · 3 min', 3, A('EX 1,500 won per bar · 1 about 1,250 won  2 GoMart  3–4 open answers – students check in 2a') + X('FOCUS', 'Pre-teach <i>bottom line</i> and <i>exclusivity</i>. Ask: <i>Why is our first offer higher than our bottom line?</i>')),
    it('1c', 'Your experience', 'Pairs · 4 min', 4, "<p>Students talk about a negotiation they had. Collect tips on the board.</p>")]},
  '111': {'title': 'Opener · Before the meeting', 'items': [
-   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 10.1', 6, A('bottom line 1,300 won · they want a low price and exclusivity · alternative: stay with Hanbit · offers: faster delivery, marketing budget, longer payment terms')),
+   it('2a', 'Listen and complete', 'Individual · 6 min · Audio 10.1', 6, A('EX bottom line 1,300 won per bar · GoMart will want: a low price and exclusivity in convenience stores · alternative: stay with Hanbit · we can offer: faster delivery, a marketing budget, longer payment terms')),
    it('2b', 'Discuss', 'Pairs · 4 min', 4, "<p>Ask: <i>Why is a good alternative so important?</i> (You don't need the deal, so you can say no.) This prepares the reading.</p>")]},
  '112': {'title': 'Vocabulary · Negotiation', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Go through the table. Students act out <i>walk away</i>, <i>deadlock</i> and <i>seal the deal</i>.</p>"),
-   it(3, 'Match', 'Individual · 4 min', 4, A('1 c  2 g  3 a  4 f  5 b  6 h  7 d  8 e')),
-   it(4, "Rafael's notes", 'Individual · 5 min', 5, A('1 counter  2 exclusivity  3 line  4 concession  5 deadlock  6 win')),
+   it(3, 'Match', 'Individual · 4 min', 4, A('EX terms c · 1 g  2 a  3 f  4 b  5 h  6 d  7 e')),
+   it(4, "Rafael's notes", 'Individual · 5 min', 5, A('EX counter · 1 exclusivity  2 line  3 concession  4 deadlock  5 win')),
    it(5, 'A deal', 'Pairs · 5 min', 5, "<p>Students describe a deal (buying a car, renting a flat) with five words from the table.</p>"),
    bx('bc', "Business culture · When yes doesn't mean yes", "<p>In some cultures, <i>yes</i> can mean <i>I hear you</i> or <i>I understand</i>, not <i>I agree</i>. People may avoid saying no directly to protect the relationship. Check agreement with open questions and a written summary.</p>")]},
  '113': {'title': 'Grammar · If we sold at 1,200, …', 'items': [
-   it(6, 'First or second conditional?', 'Individual → pairs · 6 min', 6, A('1 real and possible  2 imaginary or unlikely  3 the Past Simple  4 It sounds softer and less direct.') + X('CONCEPT CHECK', "<i>If we sold at 1,200, we'd lose money.</i> Are they selling at 1,200? (No.) Will they? (Probably not – it's imaginary.)")),
-   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A("1 signed  2 'll  3 said  4 were  5 unless  6 would  7 long")),
+   it(6, 'First or second conditional?', 'Individual → pairs · 6 min', 6, A('EX real and possible · 1 imaginary  2 Past Simple  3 would or could  4 softer  5 if not') + X('CONCEPT CHECK', "<i>If we sold at 1,200, we'd lose money.</i> Are they selling at 1,200? (No.) Will they? (Probably not – it's imaginary.)")),
+   it(7, 'Choose the correct form', 'Individual · 5 min', 5, A('EX signed · 1 will  2 said  3 were  4 unless  5 would  6 long')),
    it(8, 'Bargain', 'Pairs · 5 min', 5, "<p>Students bargain over the items on the card with first and second conditionals. Each proposal must ask for something back.</p>"),
    bx('ul', 'Softening', "<p>The second conditional makes proposals softer: <i>If you ordered more, we could …</i> sounds more open than <i>If you order more, we'll …</i>. Add <i>might, could, perhaps</i> for even softer language.</p>")]},
  '114': {'title': 'Reading · Four rules of win-win negotiation', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>What is a win-win deal? Can both sides really win?</i></p>"),
-   it(9, 'Rules', 'Individual · 4 min', 4, A('Interests, not positions 2 · Never give without getting 3 · Know your alternative 1 · People and problems 4')),
-   it(10, 'Answer the questions', 'Individual · 5 min', 5, A("1 what you will do if there is no deal  2 You won't accept a bad deal because you're afraid.  3 an interest  4 have a price  5 hard on problems, soft on people")),
-   it(11, 'Find the words', 'Individual · 4 min', 4, A('1 confidence  2 margins  3 creative  4 emotional'))]},
+   it(9, 'Rules', 'Individual · 4 min', 4, A('EX Know your alternative 1 · 1 People and problems 4  2 Interests, not positions 2  3 Never give without getting 3')),
+   it(10, 'Answer the questions', 'Individual · 5 min', 5, A("EX what you will do if there is no deal · 1 a price  2 You won't accept a bad offer because you're afraid.  3 hard on the problem, soft on the people  4 an interest")),
+   it(11, 'Find the words', 'Individual · 4 min', 4, A('EX confidence · 1 margins  2 creative  3 emotional'))]},
  '115': {'title': 'Functional language · What if we …?', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Go through the table. Ask students to find the phrases that ask for something back.</p>"),
-   it(12, 'Making proposals', 'Individual → pairs · 6 min · Audio 10.2', 6, A('1 lose  2 if  3 ordered  4 long  5 if  6 need')),
-   it(13, 'Tentative intonation', 'Individual · 4 min · Audio 10.3', 4, A('1 b  2 b  3 a  4 b  5 a') + X('TIP', 'Students say <i>We want a lower price</i> and then <i>We were hoping for something a little lower</i>. Which would make them say yes?')),
+   it(12, 'Making proposals', 'Individual → pairs · 6 min · Audio 10.2', 6, A('EX lose · 1 if  2 ordered  3 long  4 if  5 need')),
+   it(13, 'Tentative intonation', 'Individual · 4 min · Audio 10.3', 4, A('EX b · 1 a  2 a  3 b  4 b') + X('TIP', 'Students say <i>We want a lower price</i> and then <i>We were hoping for something a little lower</i>. Which would make them say yes?')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 10.3', 3, "<p>Pairs soften direct sentences from the teacher: <i>That's too expensive.</i> → <i>That might be a bit expensive for us.</i></p>"),
    it(15, 'Mini-negotiation', 'Pairs · 8 min', 8, "<p>Students negotiate a used bike or a holiday flat with the cards. They must make two proposals and one concession.</p>")]},
  '116': {'title': 'Connected · Episode 10: Final offer', 'items': [
    it('', '', '', 0, "<p><b>The story so far.</b> After Minji's video went viral, GoMart's Ms Han invited Leo to pitch. Rafael has flown in from São Paulo, and now he and Leo are negotiating the contract for 4,000 convenience stores.</p>"),
    it(16, 'Predict', 'Pairs · 3 min', 3, "<p>Students predict the result: deal, no deal, or a surprise?</p>"),
-   it(17, 'Final offer', 'Individual · 4 min · Audio 10.4', 4, A('Yes: 1, 3, 4, 5 · No: 2 (1,000 stores), 6 (they reach a deal)')),
-   it(18, 'True or false?', 'Individual · 5 min · Audio 10.4', 5, A('1 F – very expensive  2 T  3 F – 1,350  4 T  5 T')),
-   it(19, 'What they say', 'Individual · 4 min', 4, A('1 would  2 final  3 important  4 if  5 back  6 be') + X('LANGUAGE NOTE', "<i>Without that question, we'd be on the plane home now</i>: <i>would</i> for an imaginary situation, with no <i>if</i>-clause.")),
+   it(17, 'Final offer', 'Individual · 4 min · Audio 10.4', 4, A('EX ✓ · Yes: 2, 3, 4 · No: 1 (1,000 stores), 5 (they reach a deal)')),
+   it(18, 'True or false?', 'Individual · 5 min · Audio 10.4', 5, A('EX F – very expensive · 1 T  2 F – 1,350  3 T  4 T')),
+   it(19, 'What they say', 'Individual · 4 min', 4, A('EX would · 1 final  2 important  3 if  4 back  5 be') + X('LANGUAGE NOTE', "<i>Without that question, we'd be on the plane home now</i>: <i>would</i> for an imaginary situation, with no <i>if</i>-clause.")),
    it(20, 'Discuss', 'Groups · 5 min', 5, "<p>Possible ideas: Leo asked about the real interest (risk) and found a creative solution; both sides gave something.</p>")]},
  '117': {'title': 'Writing · A deal summary', 'items': [
    it('', '', '', 0, "<p><b>Lead-in.</b> Ask: <i>Why should you summarise a deal in writing on the same day?</i> (No misunderstandings – especially across cultures.)</p>"),
-   it(21, 'Match the colours', 'Individual · 3 min', 3, A('blue thanks · teal what we agreed · amber conditions · purple next steps · grey request for confirmation')),
-   it(22, 'Conditions', 'Pairs · 4 min', 4, A('If bars remain unsold …, Verdeo will … · as long as … · provided that …')),
+   it(21, 'Match the colours', 'Individual · 3 min', 3, A('EX blue c · teal d · amber a · purple e · grey b')),
+   it(22, 'Conditions', 'Pairs · 4 min', 4, A('Verdeo will take back the stock at the original price provided that the bars remain unsold after 90 days.')),
    it(23, 'Write a summary', 'Individual · 15 min', 15, "<p>Students write 120–150 words from the notes. Can be set as homework.</p>" + X('MODEL ANSWER', "Dear Ms Rossi, Thank you for a very productive meeting today. Here is a summary of what we agreed. Price: €4.20 per unit. Volume: 5,000 units a month for 18 months. Delivery: every two weeks to your Milan warehouse. Payment: within 45 days. As long as monthly orders stay above 5,000 units, we will cover the cost of in-store displays. Our legal team will send you the contract by Friday 14 March. Could you please confirm that this summary is correct? Kind regards, Pedro Lima"))]},
  '118': {'title': 'Real-world task · Negotiate a supply deal', 'items': [
    it('', '', '', 0, "<p><b>Set up.</b> Pairs: supplier and buyer. Hand out the role cards (Photocopiable 19). Give ten minutes for the negotiation.</p>"),
