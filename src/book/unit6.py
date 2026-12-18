@@ -135,14 +135,21 @@ def p64():
             ('connecting flight', 'a second flight to complete a journey'), ('delayed / cancelled', 'later than planned / not happening'), ('lost luggage', 'bags the airline cannot find'),
             ('jet lag', 'tiredness after a long flight'), ('itinerary', 'a detailed plan of a trip'), ('venue', 'the place where an event happens'),
             ('trade fair · stand', 'a big product event · a company\'s space there'), ('catering', 'the food and drink at an event'), ('guest list', 'the names of the people invited')]
-    msg = f'<div class="doc" style="margin-top:2mm"><div class="dh"><b>Leo Martins</b> → Hana Kim</div><div class="db" style="line-height:1.55;font-size:11.6px">Hi Hana, bad news! My flight is&nbsp;{gx("delayed", 17)} – seven hours late, so I\'ll miss my&nbsp;{gp(1, 15)} flight in Tokyo. I\'ve got a boarding&nbsp;{gp(2, 14)} for the next one, so I\'ll&nbsp;{gp(3, 12)} in at the hotel around midnight. Can you send me the guest&nbsp;{gp(4, 13)} for Monday\'s dinner? PS I\'ll have terrible jet&nbsp;{gp(5, 13)} tomorrow! 😴</div></div>'
+    def ch(n, a_, b_, k=None):
+        if n == 0:
+            a_, b_ = [f'<b><u>{x}</u></b>' if j == k else x for j, x in enumerate((a_, b_))]
+            lab = EX
+        else:
+            lab = f'<span class="exl" style="letter-spacing:0">{n}</span>'
+        return f'<span style="white-space:nowrap">{lab}&nbsp;({a_}&nbsp;/&nbsp;{b_})</span>'
+    msg = f'<div class="doc" style="margin-top:2mm"><div class="dh"><b>Leo Martins</b> → Hana Kim</div><div class="db" style="line-height:1.6;font-size:11.6px">Hi Hana, bad news! My flight is&nbsp;{ch(0, "delayed", "cancelled", 0)} – seven hours late, so I\'ll miss my&nbsp;{ch(1, "boarding", "connecting")} flight in Tokyo. I\'ve got a boarding&nbsp;{ch(2, "pass", "list")} for the next one, so I\'ll&nbsp;{ch(3, "book", "check")} in at the hotel around midnight. Can you send me the&nbsp;{ch(4, "venue", "guest")} list for Monday\'s dinner? PS I\'ll have terrible&nbsp;{ch(5, "jet lag", "itinerary")} tomorrow! 😴</div></div>'
     hnt = "hasn't"
     d4b = dlgs([('LEO', f"Excuse me. My suitcase&nbsp;{gx(hnt, 16)} arrived."), ('AGENT', f"I'm sorry. Can I see your baggage&nbsp;{gp(1, 14)}, please?"),
                 ('LEO', "Here you are. It's a big black one."), ('AGENT', f"It's still in Tokyo. Could you&nbsp;{gp(2, 12)} in this form?"),
                 ('LEO', f"Sure. How long will it&nbsp;{gp(3, 12)}?"), ('AGENT', f"If it's on the morning flight, we'll&nbsp;{gp(4, 14)} it to your hotel.")], '13mm', '11.6px')
     right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u6a3', body=mrows([('boarding pass', 'd'), ('connecting flight', 'f'), ('jet lag', 'a'), ('itinerary', 'g'), ('venue', 'b'), ('catering', 'h'), ('guest list', 'c'), ('stand', 'e')],
                 ['tiredness after flying', 'where an event happens', 'the names of the guests', 'you show it to get on a plane', 'a space at a trade fair', 'a second flight', 'a detailed plan of a trip', 'food and drink'])),
-             ex(4, "Complete Leo's message to Hana with words from the vocabulary box.", 'i', 5, sub='a', hs='u6a4', body=msg),
+             ex(4, "Underline the correct word or expression in Leo's message to Hana.", 'i', 5, sub='a', hs='u6a4', body=msg),
              ex(4, "Leo's suitcase is not in Busan. Complete the conversation with the words in the box below. Then practise it in pairs.", 'ip', 5, sub='b', hs='u6a4b', body='<div class="wbox" style="margin-bottom:1.6mm">take · deliver · <s>hasn\'t</s> · fill · tag</div>' + d4b),
              ex(5, 'Tell a partner about your last trip. Use at least five words from the vocabulary box.', 'p', 5)]
     return UN.vocab(64, 'travel, hotels and events', 'On the road', rows,

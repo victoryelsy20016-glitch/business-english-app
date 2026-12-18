@@ -26,6 +26,9 @@ P = ' → paragraph ___'
 _W5 = ['We decided to test', "Please let me know if I've missed anything", 'Our next meeting is on', "Here's a quick summary", 'We agreed to launch']
 _W4 = ['prepare a new budget by Wednesday', 'before spending any more', 'Leo: send the influencer proposal to Marina by Friday', 'organise interviews']
 U4 = {
+ 'u4a4': gap("4 · Rafael's message", [("We didn't r___ a decision on the budget.", ['reach']), ('Marina wants to p___ it until next week.', ['postpone']),
+   ("I took the m___ – they're in the shared folder.", ['minutes']), ('Please read your a___ points before Friday.', ['action']), ("Next time, let's s___ to the agenda!", ['stick'])],
+   note='The first letter of each word is given. Write the whole word.', eg='Our meeting yesterday r___ over time again. → <b>ran</b>'),
  'u4a7': gap('7 · Find the mistake', [
    ('How about to move the meeting to Thursday? → ___', ['moving', 'how about moving', 'how about moving the meeting to thursday']),
    ("The launch must be in September, but we aren't sure yet. → ___", ['might', 'could', 'may', 'might be', 'could be', 'may be']),
@@ -88,6 +91,7 @@ def fix_ex(E, unit):
 def A(t, extra=''): return f'<div class="ans"><b class="k">ANSWERS</b>{t}</div>' + extra
 def X(k, t): return f'<div class="xt"><b class="k">{k}</b>{t}</div>'
 TB = {
+ ('4', '44', '4'): ("Rafael's message", None, A('EX ran · 1 reach  2 postpone  3 minutes  4 action  5 stick', X('TIP', 'Each dash is one missing letter: <i>r _ _ _ _</i> = <i>reach</i>, not <i>make</i>. <i>put off</i> means the same as <i>postpone</i>, but it does not fit the letters.'))),
  ('4', '45', '7'): ('Find the mistake', 'Individual · 6 min', A("EX should to send → should send · 1 to move → moving  2 must → might / could  3 Why we don't → Why don't we  4 mustn't → don't have to  5 Will → Shall  6 can to try → can / could try",
      X('WATCH OUT', "Item 4: <i>mustn't</i> = don't do it; <i>don't have to</i> = it isn't necessary. Item 5: <i>Shall I …?</i> is an offer; <i>Will I …?</i> is not used for offers."))),
  ('4', '46', '9'): ('Headings', None, A('EX C · 1 E  2 A  3 D  4 B')),

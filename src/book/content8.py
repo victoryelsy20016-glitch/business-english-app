@@ -4,6 +4,7 @@ from content4 import gap, quiz, cando, TF, A, X, it, bx
 YN = ['Yes', 'No']
 NA = ['Nouns', 'Adjectives']
 
+PH12 = ['your stores waste less food', 'a bit smaller', 'we can keep the price under two thousand won', "That's much longer than", 'a smaller bar is the perfect snack']
 def E(d, eg):
     d['eg'] = eg
     return d
@@ -79,9 +80,10 @@ EX = {
    note='Read the text on page 90 again.'), 'The two sellers talk about different features. → <b>False</b>'),
  'u8a11': E(gap('11 · Words from the text', [('people who watch something → ___', ['viewers']), ('gets slower → slows ___', ['down']), ('change into other words → ___', ['translate'])]),
    'a tool for making holes → <b>drill</b>'),
- 'u8a12': E(gap('12 · Features and benefits', [('And the bars are a bit ___ – forty grams instead of fifty.', ['smaller']), ('A smaller bar is the ___ snack.', ['perfect']),
-   ('It also ___ we can keep the price under 2,000 won.', ['means']), ("That's much ___ than most fresh snacks.", ['longer']), ('So your stores ___ less food.', ['waste'])],
-   note='means · less · waste · smaller · longer · perfect', audio='8.2'), "They're <b>less</b> sweet, because Korean customers told us they prefer that."),
+ 'u8a12': E(quiz('12 · Features and benefits', [('And the bars are (1) ___ – forty grams instead of fifty.', PH12, 1),
+   ('People here eat them between meals, so (2) ___.', PH12, 4), ('It also means (3) ___.', PH12, 2),
+   ('Nine months. (4) ___ most fresh snacks, …', PH12, 3), ('… so (5) ___.', PH12, 0)],
+   note='Choose the phrase from the box for each gap. Then listen and check.', audio='8.2'), "They're less sweet, ___. → <b>because Korean customers told us they prefer that</b>"),
  'u8L13': E(quiz('13 · Stress in compound nouns', [
    ('price point', ['price POINT', 'PRICE point'], 1), ('snack bar', ['SNACK bar', 'snack BAR'], 0), ('trade fair', ['trade FAIR', 'TRADE fair'], 1),
    ('customer service', ['CUSTOMER service', 'customer SERVICE'], 0), ('sales team', ['sales TEAM', 'SALES team'], 1)],
@@ -147,7 +149,7 @@ PAGES = {
    it(11, 'Find the words', 'Individual · 4 min', 4, A('EX drill · 1 viewers  2 slows down  3 translate') + X('DISCUSSION', 'Use <b>Over to you</b>: students translate three features of their own product into benefits.'))]},
  '91': {'title': 'Functional language · What this means for you is …', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Students sort the expressions into the stages of a demo. Ask: <i>Which phrase turns a feature into a benefit?</i> (<i>which means …, so you can …, what this means for you is …</i>)</p>"),
-   it(12, 'Features and benefits', 'Individual → pairs · 6 min · Audio 8.2', 6, A('EX less · 1 smaller  2 perfect  3 means  4 longer  5 waste')),
+   it(12, 'Features and benefits', 'Individual → pairs · 6 min · Audio 8.2', 6, A("EX because Korean customers told us they prefer that · 1 a bit smaller  2 a smaller bar is the perfect snack  3 we can keep the price under two thousand won  4 That's much longer than  5 your stores waste less food") + X('FOCUS', 'Ask: <i>Which phrases give a feature? Which give a benefit?</i> (Features: smaller, longer shelf life. Benefits: the perfect snack, a low price, less waste.)')),
    it(13, 'Stress in compound nouns', 'Individual · 4 min · Audio 8.3', 4, A('EX SHELF life · The first word is stressed in all five: PRICE point, SNACK bar, TRADE fair, CUSTOMER service, SALES team.') + X('TIP', 'Contrast: a <i>GREEN house</i> (a plant house) vs a <i>green HOUSE</i> (a house that is green).')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 8.3', 3, "<p>Pairs make sentences with six compound nouns from the unit and check the stress.</p>"),
    it(15, 'Mini-demo', 'Pairs · 8 min', 8, "<p>Students choose an object from their bag and give a one-minute demo with two features and two benefits.</p>" + X('MIXED ABILITY', 'Weaker students write their benefit sentences first; stronger students take a "tough customer" question.'))]},
