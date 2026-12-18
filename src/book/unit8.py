@@ -68,7 +68,7 @@ EX = '<span class="exl">EX</span>'
 EXL = EX
 def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
-    return lambda: LOCAL_CSS + fx(fn())
+    return lambda: LOCAL_CSS + nogap(fx(fn()))
 
 
 
@@ -83,6 +83,11 @@ def lrows_ex(first, items):
 def nums(n): return [EX] + [f'{i}.' for i in range(1, n)]
 def gp(n, mm=22): return f'<span style="white-space:nowrap">{bl(mm)}&nbsp;({n})</span>'
 def gx(t, mm=22): return f'<span style="white-space:nowrap">{EX}&nbsp;{fb(t, mm)}</span>'
+def lrow(i, ans, t, w='5mm'):
+    """Answer box first (EX filled in), then the text; the rest numbered from 1."""
+    return f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 {w};text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{ans if i == 0 else ""}</span><span>{t}</span></div>'
+def lbox_list(rows, gap='1.6mm'):
+    return f'<div class="abc" style="grid-template-columns:1fr;gap:{gap};margin-top:2.4mm">' + ''.join(lrow(i, a, t) for i, (t, a) in enumerate(rows)) + '</div>'
 
 
 
@@ -106,15 +111,11 @@ def abrows_ex(first, items):
     ab = lambda on: '<span class="tf"><i class="on"></i>a <i></i>b</span>' if on == 'a' else '<span class="tf"><i></i>a <i class="on"></i>b</span>'
     rows = f'<div class="trow"><span class="tx"><span class="exl" style="padding-top:.6mm">EX</span><span>{t}</span></span>{ab(a_ok)}</div>'
     rows += ''.join(f'<div class="trow"><span class="tx"><span>{i + 1}.</span><span>{x}</span></span><span class="tf"><i></i>a <i></i>b</span></div>' for i, x in enumerate(items))
+    return TFCSS + '<div class="trows" style="margin-top:2mm;font-size:12.9px;line-height:1.4;grid-auto-rows:minmax(8.6mm,1fr)">' + rows + '</div>'
 
 
 def ops(L):
     return [re.sub(r'\(([^()]* / [^()]*)\)', lambda m: '(' + m.group(1).replace(' / ', '&nbsp;/&nbsp;') + ')', t) for t in L]
-
-def heads9():
-    h = [('Three steps', 'C'), ('Two sellers', 'B'), ('Keep it short', 'D'), ('Customers buy results', 'A')]
-    return '<div class="abc" style="grid-template-columns:1fr;gap:1.6mm;margin-top:2.4mm">' + ''.join(
-        f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{a if i == 0 else ""}</span><span>{t}</span></div>' for i, (t, a) in enumerate(h)) + '</div>'
 
 def p86():
     card = card_doc('Product card · Verdeo Korea', 'The Korean range', [
@@ -149,17 +150,30 @@ def p87():
         lex(ex(2, 'Listen to three product descriptions. Complete the table below.', 'i', 6, sub='a', audio='8.1', body=T2A), 'u8L2a'),
         ex(2, 'Which product would you buy? And why?', 'p', 4, sub='b')])
 
+# ex 3 · nouns and adjectives (the EX row is done; the words in the box are mixed)
+B3 = ('<div class="wbox">compact · <s>feature</s> · shelf life · eco-friendly · range · <s>durable</s> · benefit · lightweight · ingredients · user-friendly</div>'
+      + table(['Nouns · <i>a / the …</i>', "Adjectives · <i>It's …</i>"], [[EXL + '&nbsp; feature', 'durable'], ['', ''], ['', ''], ['', ''], ['', '']], 't mt wr free', ['50%', '50%'])
+      .replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1))
+
 def p88():
     rows = [('feature', 'something a product has or does'), ('benefit', 'how a feature helps the customer'), ('ingredients', 'the things a food is made from'), ('shelf life', 'how long a product can be kept before it goes bad'),
             ('price point', 'the price at which a product is sold'), ('range', 'a set of similar products from one company'), ('value for money', 'good quality for the price'),
             ('durable', 'strong and able to last a long time'), ('user-friendly', 'easy to use'), ('eco-friendly', 'not harmful to the environment'), ('lightweight · compact', 'not heavy · small and easy to carry'),
             ('unique selling point (USP)', 'the feature that makes a product different from others')]
-    right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u8a3', body=mrows([('feature', 'c'), ('benefit', 'f'), ('shelf life', 'a'), ('price point', 'h'), ('range', 'b'), ('durable', 'g'), ('user-friendly', 'd'), ('eco-friendly', 'e')],
-                ['how long it can be kept before it goes bad', 'a set of similar products', 'something a product has or does', 'easy to use', 'not harmful to the environment', 'how a feature helps the customer', 'strong and able to last', 'the price at which it is sold'])),
+    right = [ex(3, 'Write the words in the box in the correct column of the table below.', 'i', 4, hs='u8a3', body=B3),
              ex(4, 'Complete the online review with words from the table on the left.', 'i', 5, hs='u8a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>★★★★★</b> Anna, Lisbon · <i>Urban backpack</i></div><div class="db">It\'s the most&nbsp;{gx("durable", 17)} bag I\'ve ever had – it\'s ten years old! The zips are very&nbsp;{gp(1, 17)} – even my mum can use them. Great value for&nbsp;{gp(2, 14)} at only €35. My favourite&nbsp;{gp(3, 14)} is the hidden pocket, and the biggest&nbsp;{gp(4, 14)} is that I never lose my keys now. It\'s also&nbsp;{gp(5, 17)}: it\'s made from recycled bottles.</div></div>'),
              ex(5, 'Describe an object without saying its name. Use three words from the table on the left. Your partner guesses what it is.', 'p', 5)]
     return UN.vocab(88, 'product features', 'What makes it special?', rows,
         ('Quality and price', 'In some markets, a high price means high quality, and customers don\'t trust cheap products. In others, value for money is everything. Some customers pay more for a famous brand; others prefer local products. What do people in your country pay more for?'), right)
+
+# ex 7 · one mistake in each sentence (none of them is in the "Common errors" box)
+_err = [('This bar is <s>more healthy</s> than a chocolate bar.', 'healthier'), ('The new model is by far cheaper than the Pro.', None),
+        ("It's the popularest flavour in Korea.", None), ("This plan is slightly more cheaper than last year's.", None),
+        ('Our delivery is faster that theirs.', None), ("It's the lighter bag we've ever made.", None), ("The basic model isn't as fast like the Pro.", None)]
+def _erow(i, t, a):
+    ans = f'<b>{a}</b>' if i == 0 else bl(34)
+    return f'<div><span class="ol{" exl" if i == 0 else ""}" style="padding-top:.5mm">{"EX" if i == 0 else f"{i}."}</span><span>{t}<br>→&nbsp;{ans}</span></div>'
+B7 = '<div class="abc" style="grid-template-columns:1fr;gap:1.2mm;margin-top:2mm">' + ''.join(_erow(i, t, a) for i, (t, a) in enumerate(_err)) + '</div>'
 
 def p89():
     left = [ex(6, 'Read the sentences in the table below. Then underline the correct option in each rule.', 'ip', 6, hs='u8a6', body=table(['Comparatives and superlatives', '(not) as … as'], [
@@ -169,12 +183,15 @@ def p89():
         ['This is <b>the lightest</b> bag we\'ve ever made.', "It's <b>not quite as cheap as</b> theirs."]], 't mt') +
         abc(ops(['Short adjectives form the comparative with (<b><u>‑er</u></b> / more).', 'Long adjectives form the comparative with (‑er / more).', 'We form the superlative of a short adjective with (the most / the + ‑est).',
              '(Much / Slightly) shows a big difference.', "<i>It isn't as sweet as the original</i> means it is (sweeter / less sweet).", 'The superlative of <i>good</i> is (the best / the most good).']), 1, nums(6))),
-        ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u8a7', body=abc(ops(['This model is (<b><u>lighter</u></b> / more light) than the old one.', "It's (a lot / by far) the cheapest option on the market.", 'The new bar is (nearly / much) as sweet as the old one.',
-            'This plan is (far / slightly) more expensive – only €1 more.', "It's the (popularest / most popular) product we've ever made.", 'Our delivery is (faster / more fast) than theirs.', "It isn't (so much / as) good as I expected."]), 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
+        ex(7, 'Each sentence has one mistake. Find it and correct it.', 'i', 5, hs='u8a7', body=B7 + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', "<p><b>Comparatives</b><br>short adjectives: <i>cheap<b>er</b>, light<b>er</b>, bigg<b>er</b>, heal<b>thier</b></i><br>long adjectives: <i><b>more</b> expensive</i></p><hr><p><b>Superlatives</b><br><i><b>the</b> cheap<b>est</b>, <b>the most</b> popular</i><br>irregular: <i>good – better – the best · bad – worse – the worst · far – further – the furthest</i></p><hr><p><b>Modifiers</b><br>big difference: <i><b>much / far / a lot</b> better</i><br>small difference: <i><b>slightly / a bit / a little</b> cheaper</i><br>superlatives: <i><b>by far / easily</b> the best</i></p><hr><p><b>(not) as … as</b><br><i>It's <b>as</b> good <b>as</b> … · It <b>isn't as</b> cheap <b>as</b> …</i><br><i>nearly as / not quite as</i> = a small difference</p>"),
              box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">It\'s very cheaper.</span><span class="ok">It\'s much cheaper.</span><span class="x">more cheap than</span><span class="ok">cheaper than</span><span class="x">as good than</span><span class="ok">as good as</span><span class="x">the most good</span><span class="ok">the best</span></div>'),
              ex(8, 'Compare the three phones. Write five sentences with <i>much, slightly, by far</i> and <i>(not) as … as</i>.', 'p', 5, body=table(['', 'X1', 'X2', 'Pro'], [['Price', '€299', '€449', '€999'], ['Battery', '20 h', '22 h', '30 h'], ['Camera', '★★', '★★★', '★★★★★'], ['Weight', '160 g', '170 g', '210 g']], 't mt') + model('The X1 is <b>much</b> cheaper than the Pro.'))]
     return UN.two(89, 'comparatives and superlatives · (not) as … as', 'Language focus · Grammar', 'Much better, slightly cheaper', left, right)
+
+# ex 9 · which paragraph? (the answers are mixed; one paragraph is used twice)
+B9 = lbox_list([('… gives two phrases you can use to explain a benefit?', 'C'), ('… mentions how long people watch a demo?', None), ('… uses a famous example from a professor?', None),
+                ('… compares two sellers talking about the same feature?', None), ('… says you should not show every feature?', None)])
 
 def p90():
     text = UN.reading_text('Text 8.1 · From a sales training blog', "Don't sell the drill – sell the hole", [
@@ -182,9 +199,11 @@ def p90():
         "Imagine two sellers. The first says: \"This laptop has 32 gigabytes of memory.\" The second says: \"You can have twenty programs open and it never slows down.\" They are talking about the same feature, but only the second seller is speaking the customer's language – the language of benefits.",
         "The best product demos follow three steps. First, find out what the customer needs. Second, show only the two or three features that answer that need – not all twenty. Third, translate each feature into a benefit with a simple phrase such as \"which means that …\" or \"so you can …\".",
         "And keep it short. In one study of online product demos, viewers stopped watching after an average of two and a half minutes. If they haven't seen a clear benefit by then, you have probably lost them – however good your product is."])
-    left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–D) for each heading.', 'i', 4, hs='u8a9', body=heads9())]
+    left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Which paragraph (A–D) …', 'i', 4, hs='u8a9', body=B9)]
     right = [photo('u8-reading', 'A salesperson showing a laptop to a customer in a store', 'Photorealistic photo, friendly young salesperson showing a thin laptop to an interested middle-aged customer in a modern electronics store, both smiling, pointing at the screen, bright light, 3:2', 'round', 'height:52mm;margin-bottom:4mm'),
-             ex(10, 'Answer the questions.', 'i', 5, hs='u8a10', body=abc(['In paragraph A, what do customers really buy? <b>What the features do for them.</b>', 'In paragraph B, why is the second seller better?', 'In paragraph C, what is the first step of a good demo?', 'In paragraph C, how many features should you show?', 'In paragraph D, how long did viewers watch an online demo, on average?'], 1, nums(5))),
+             ex(10, 'Read the text again. True or false?', 'i', 5, hs='u8a10', body=lrows_ex(('The two sellers talk about different features.', False), [
+                 'The second seller speaks the customer\'s language.', 'A good demo shows every feature.', 'The professor says customers want the drill.',
+                 'First, find out what the customer needs.', 'You should show a clear benefit early.'])),
              ex(11, 'Find words in the text that mean …', 'i', 4, hs='u8a11', body=abc(['a tool for making holes (A) <b>drill</b>', 'people who watch something (D)', 'gets slower (B)', 'change into other words (C)'], 1, nums(4))),
              box('tip', 'Over to you', '<p>Choose a product you sell, use or know well. Translate three of its features into benefits: <i>It has …, which means you can …</i></p>')]
     return UN.two(90, 'explaining features and benefits', 'Reading', 'Sell the hole', left, right)
@@ -208,44 +227,50 @@ def p91():
     return UN.two(91, 'giving a product demo', 'Functional language · Pronunciation', 'What this means for you is …', left, right,
                   top=box('ul', 'Useful language · Giving a product demo', ul, style='padding-bottom:2mm'), lw='50%')
 
-_c8 = [('#dceefc', 'blue', 'd'), ('#d9f3ec', 'teal', 'c'), ('#fdeacc', 'amber', 'a'), ('#ece4fb', 'purple', 'b')]
-B21 = '<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span><span class="sw" style="background:{c}"></span><span>{n}</span></div>' for i, (c, n, l) in enumerate(_c8)) + '</div>' + abc(['a comparison', 'a call to action', 'features and benefits', 'a name and what it is'], 2).replace('repeat(2,1fr)', '1fr 1fr;margin-top:2.6mm', 1)
+B21 = '<div class="wbox">' + ' · '.join(w.replace(' ', '&nbsp;') for w in ['the resealable paper pack', 'Try all three flavours', '<s>a light, fresh snack</s>', 'With 10 g of protein', 'less sweet than', 'The 40 g size']) + '</div>'
 
 def p92():
     m = mail('<b>Hanbit Foods online shop</b> · Product page', [
-        '<span class="hl1">Meet the Verdeo Yuzu Bar – a light, fresh snack made for busy days in Seoul.</span>',
-        '<span class="hl2">With 10 g of protein and no added sugar, it keeps you going between meals. The 40 g size fits in any pocket, and the resealable paper pack means you can eat half now and half later.</span>',
-        "<span class=\"hl3\">It's less sweet than most snack bars, but just as tasty – and it's much better for you than a chocolate bar.</span>",
-        '<span class="hl4">Try all three flavours – now in Hanbit stores and online.</span>'])
+        f'Meet the Verdeo Yuzu Bar –&nbsp;{gx("a light, fresh snack", 36)} made for busy days in Seoul.',
+        f'{gp(1, 34)} and no added sugar, it keeps you going between meals.&nbsp;{gp(2, 28)} fits in any pocket, and&nbsp;{gp(3, 40)} means you can eat half now and half later.',
+        f"It's&nbsp;{gp(4, 26)} most snack bars, but just as tasty – and it's much better for you than a chocolate bar.",
+        f'{gp(5, 38)} – now in Hanbit stores and online.'])
     note = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.6px;margin:2.4mm 0 4mm;width:96%">AirLite backpack<br>– 900 g (most laptop bags 1.5 kg)<br>– padded pocket for a 16-inch laptop<br>– waterproof, recycled bottles<br>– 5-year guarantee · €79</div>'
-    left = [m, '<div style="height:3.5mm"></div>', ex(21, 'Match each colour in the product page above with a part (a–d).', 'i', 3, hs='u8a16', body=B21),
-            ex(22, 'Underline two more phrases in the product page above that turn a feature into a benefit.', 'p', 4, body=model('With 10 g of protein and no added sugar, it <u>keeps you going between meals</u>.'))]
+    left = [m, '<div style="height:3.5mm"></div>', ex(21, 'Complete the product page above with the phrases in the box.', 'i', 3, hs='u8a16', body=B21),
+            ex(22, 'Underline two more phrases in the product page above that turn a feature into a benefit.', 'p', 4, body=model('… and no added sugar, it <u>keeps you going between meals</u>.'))]
     right = [box('ul', 'Useful phrases', "<p><b>Introducing</b> Meet the … · Introducing … – the perfect … for …<br><b>Features → benefits</b> With …, it … · …, which means … · …, so you can …<br><b>Comparing</b> It's much … than … · It's just as … as … · It's by far the …<br><b>Call to action</b> Try it now. · Order today and get … · Now available in …</p>"),
              box('str', 'Strategy · Write for scanners', '<p>Online, people scan before they read. Start with the name and the main benefit, use short sentences, write numbers as figures (<i>10 g, 5 years</i>) and finish with one clear call to action.</p>'),
-             ex(23, 'Read the notes. Write a product description (100–120 words). Use the four parts of the product page on the left.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+             ex(23, 'Read the notes. Write a product description (100–120 words). Follow the product page on the left: name, features and benefits, a comparison and a call to action.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(93, 'describing products', 'Writing', 'A product description', left, right, intro='A good product description tells customers three things quickly: what it is, why it\'s better and what to do next.')
 
+# ex 17 · who says it? (not in the order of the episode)
+B17 = lbox_list([('"He\'s … not easy to impress."', 'Y'), ('"Recyclable paper, and the pack closes again."', None), ('"Every company says \'healthy\'."', None),
+                 ('"Then let\'s keep it simple."', None), ('"Five stores isn\'t enough, Yuna."', None), ('"Yes, Mr Park."', None), ('"You won\'t regret it."', None)], '1.2mm')
+
+def _lowph(h): return h.replace('height:66mm;margin-bottom:4.4mm', 'height:50mm;margin-bottom:4mm', 1)
+
 def p93():
-    cb = lambda n, t, on=False: f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if on else ""}</span>{t}</span></div>'
     left = [ex(16, 'Look at the photo. Who do you think the older man is? How does Ji-woo feel?', 'p', 3),
-            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='8.4', hs='u8a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ['Mr Park tries the yuzu bar.', 'Mr Park puts the bars in 200 stores.', 'Mr Park wants a box of the black rice bars.', 'Leo makes a mistake in English.', 'He thinks the bar is too sweet.', 'The test lasts three months.'])) + '</div>'),
+            ex(17, 'Listen to the episode. Who says it? Write Y (Yuna), L (Leo), J&nbsp;(Ji-woo) or P&nbsp;(Mr&nbsp;Park).', 'i', 4, audio='8.4', hs='u8a20', body=B17),
             ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='8.4', hs='u8a21', body=lrows_ex(('Mr Park has thirty minutes.', False), ['Mr Park likes people who admit mistakes.', 'Yuna is not at the meeting.', 'Hanbit already sells the bars in twenty stores.', 'Ji-woo starts the presentation.']))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 163.', 'i', 4, hs='u8a22', body=abc(["It's <b>fresher</b> than I expected.", f'What this&nbsp;{bl(20)} for your customers is a healthy snack.', f'Our bar is&nbsp;{bl(22)} cheaper than the imported brands.',
                 f"… but it's just as&nbsp;{bl(18)}.", f"It's the&nbsp;{bl(18)} one made for this market.", f'Leave me a&nbsp;{bl(18)}.'], 1, nums(6))),
              ex(20, 'Discuss. Why do you think Mr Park says yes? Would you have said yes? Explain why / why not.', 'g', 5)]
-    return UN.connected(92, 8, 'The taste test', "The Korean bars arrived on time, and Leo has moved to Seoul for six months to lead the launch. Yuna's five test stores are selling well, and she wants a bigger order. Now Leo and Ji-woo are at Hanbit Foods' head office. Yuna has invited someone important.",
+    return _lowph(UN.connected(92, 8, 'The taste test', "The Korean bars arrived on time, and Leo has moved to Seoul for six months to lead the launch. Yuna's five test stores are selling well, and she wants a bigger order. Now Leo and Ji-woo are at Hanbit Foods' head office. Yuna has invited someone important.",
         ('u8-connected', 'Ji-woo presenting snack bars to a serious older Korean man and Yuna', 'Photorealistic photo, meeting room at a Korean food company head office, a confident young Korean woman (Ji-woo) presenting snack bars on a plate, a serious Korean man in his sixties in a dark suit (Mr Park) tasting one with a thoughtful face, a Korean woman in her thirties (Yuna) and a Brazilian man in his early thirties (Leo) watching, natural light, 16:9'),
-        left, right, '<p>Episode 9: <i>Going viral</i> – an influencer posts a video about Verdeo, and suddenly everybody wants the bars.</p>')
+        left, right, '<p>Episode 9: <i>Going viral</i> – an influencer posts a video about Verdeo, and suddenly everybody wants the bars.</p>'))
 
 T24 = table(['', 'Feature', '→ which means / so you can …'], [[EXL, 'it has 10 g of protein', 'which means you can stay full between meals'], ['1', '', ''], ['2', '', ''], ['3', '', '']], 't mt wr', ['11%', '37%', '52%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
+
+T26 = table(['Group · product', 'Votes', 'Best benefit you heard'], [[EXL + '&nbsp; SmartBottle', '3', 'it reminds you to drink, so you never feel tired'], ['', '', ''], ['', '', ''], ['', '', '']], 't mt wr', ['30%', '14%', '56%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
 
 def p94():
     left = [ex(24, 'Prepare. Choose a product. Write three features and a benefit for each. Then write one comparison with a competitor.', 'g', 10, body=T24 + f'<p style="margin-top:3mm;font-size:12.4px"><b>Comparison</b>&nbsp;&nbsp;<i>It\'s much … than …</i></p><div style="margin-top:5mm">{bl(78)}</div>')]
     right = [ex(25, 'Present your demo in two minutes. A "tough buyer" from another group asks two questions.', 'g', 12),
-             ex(26, 'Feedback. Would you buy it? Give stars.', 'c', 5, body=stars(['Started with the customer\'s need', 'Clear features and benefits', 'Good comparisons', 'Handled the buyer\'s questions', 'Under two minutes']))]
+             ex(26, "Vote. You are the retail chain's buyers. Vote for one demo – not your own – and write the best benefit you heard. Then compare the results. Which product wins? And why?", 'g', 5, body=T26)]
     return UN.task(94, 'The two-minute demo', ('u8-task', 'A young team presenting a product to buyers at a table', 'Photorealistic wide banner photo, three young entrepreneurs presenting a small product prototype to two buyers across a table, one holding the product up, the buyers taking notes, bright modern office, candid, 5:1 panoramic'),
         '<b>Scenario</b> A big retail chain is looking for new products. You have two minutes with their buyer. <b>Your mission:</b> show the product, turn features into benefits, compare it with the competition and answer tough questions.',
-        [('Prepare', '10 min'), ('Demo', '2 min each'), ('Questions', '2 min'), ('Feedback', '5 min')], left, right)
+        [('Prepare', '10 min'), ('Demo', '2 min each'), ('Questions', '2 min'), ('Vote', '5 min')], left, right)
 
 def p95():
     return UN.nutshell(95, [
