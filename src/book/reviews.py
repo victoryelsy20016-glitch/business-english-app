@@ -200,7 +200,7 @@ R3 = {
  'r': 3, 'units': '7–9', 'p': 106,
  'game_title': 'The customer is always right', 'winner': 'The first player to reach FINISH is Employee of the Month!',
  'board': [('START', 'st'), ('Apologise in three different ways.', ''), ('Name four problems with a product.', ''), ('Make it polite: <i>Send me the invoice.</i>', ''),
-           ('Coffee break! Miss a turn.', 'am'), ('Compare two phones with <i>much</i> and <i>slightly</i>.', ''), ('Say: 1.8 m · 9.4% · 12,500', ''),
+           ('Coffee break! Miss a turn.', 'am'), ('Compare two phones with <i>much</i> and <i>slightly</i>.', ''), ('Say: 1.8M · 9.4% · 12,500', ''),
            ('Explain: <i>While we were …, …</i>', ''), ('Five-star review! Go forward 2.', 'te'), ('Turn a feature into a benefit.', ''),
            ('Report: <i>"I love it," she said.</i>', ''), ('Describe your phone in three sentences.', ''), ('Use the past passive about your company.', ''),
            ('One-star review! Go back 2.', 're'), ('Offer a refund or a replacement.', ''), ('What is the best product you own? And why?', ''),

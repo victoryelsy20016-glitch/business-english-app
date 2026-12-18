@@ -120,7 +120,7 @@ def p96():
     card = ('<div class="wk">Campaign dashboard · Korea</div><div style="font:700 13.4px Montserrat;margin-bottom:1.4mm">Influencer test · Minji × Verdeo</div>'
             '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.6mm 3mm;font-size:11.4px">'
             '<div><b style="font:800 17px Montserrat;color:#2a6fd6">4</b> weeks</div><div><b style="font:800 17px Montserrat;color:#2a6fd6">3</b> videos</div>'
-            '<div><b style="font:800 17px Montserrat;color:#1ea898">1.8 m</b> views</div><div><b style="font:800 17px Montserrat;color:#1ea898">9.4%</b> engagement</div>'
+            '<div><b style="font:800 17px Montserrat;color:#1ea898">1.8M</b> views</div><div><b style="font:800 17px Montserrat;color:#1ea898">9.4%</b> engagement</div>'
             '<div><b style="font:800 17px Montserrat;color:#e8a038">+65%</b> sales</div><div><b style="font:800 17px Montserrat;color:#e8a038">$12,500</b> budget</div></div>')
     return UN.opener1(96, ['describing a campaign', 'talking about results', 'reporting what customers said', 'pitching a product'],
         'Marketing & Sales', 'Spread the<br>word',
@@ -142,16 +142,16 @@ def p97():
                  f"Customer 4 didn't know the bars were&nbsp;{bl(22)}.", f'Customer 5 wants to buy the bars in&nbsp;{bl(22)} stores.'], 1, nums(6))
     return UN.opener2(97, collage, [
         lex(ex(2, 'Listen to five customers. Complete the notes.', 'i', 6, sub='a', audio='9.1', body=notes), 'u9L2a'),
-        ex(2, 'Which two comments are the most useful for Verdeo? What should they do?', 'p', 4, sub='b')])
+        ex(2, 'Which two comments are the most useful for Verdeo? What should the company do about them?', 'p', 4, sub='b')])
 
 def p98():
-    rows = [('campaign', 'planned activities to sell or promote something'), ('target market', 'the people you want to sell to'), ('brand awareness', 'how many people know a brand'),
-            ('launch a campaign', 'start a campaign'), ('influencer', 'a person with many followers who promotes products'), ('reach', 'how many people see an ad or a post'),
-            ('engagement', 'likes, comments and shares'), ('conversion rate', 'the percentage of people who buy'), ('free sample', 'a small product people can try'),
+    rows = [('campaign', 'a series of planned activities to promote or sell something'), ('target market', 'the people you want to sell to'), ('brand awareness', 'how many people know a brand'),
+            ('launch a campaign', 'start a campaign'), ('influencer', 'a person with many online followers who promotes products'), ('reach', 'how many people see an ad or a post'),
+            ('engagement', 'likes, comments and shares'), ('conversion rate', 'the percentage of people who buy'), ('free sample', 'a small amount of a product that people can try for free'),
             ('word of mouth', 'people telling friends about a product'), ('lead', 'a person or company that might buy'), ('return on investment (ROI)', 'what you earn compared with what you spend')]
     right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u9a3', body=mrows([('target market', 'b'), ('brand awareness', 'e'), ('reach', 'c'), ('engagement', 'g'), ('conversion rate', 'f'), ('word of mouth', 'h'), ('lead', 'd'), ('ROI', 'a')],
                 ['what you earn compared with what you spend', 'the people you want to sell to', 'how many people see an ad or a post', 'a person or company that might buy', 'how many people know a brand', 'the percentage of people who buy', 'likes, comments and shares', 'people telling friends about a product'])),
-             ex(4, "Complete Ji-woo's post with words from the table on the left.", 'i', 5, hs='u9a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Ji-woo Park</b> · Verdeo Korea · team chat</div><div class="db">Our summer&nbsp;{gx("campaign", 17)} starts today! 🎉 Our&nbsp;{gp(1, 14)} market: young office workers in Seoul. We\'re giving out 5,000 free&nbsp;{gp(2, 14)} in the subway to build brand&nbsp;{gp(3, 17)} fast. Please share this post –&nbsp;{gp(4, 12)} of mouth is everything! PS last month\'s posts had great&nbsp;{gp(5, 17)}: 9% likes and comments.</div></div>'),
+             ex(4, "Complete Ji-woo's post with words from the table on the left.", 'i', 5, hs='u9a4', body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Ji-woo Park</b> · Verdeo Korea · team chat</div><div class="db">Our summer&nbsp;{gx("campaign", 17)} starts today! 🎉 Our&nbsp;{gp(1, 14)} market: young office workers in Seoul. We\'re giving out 5,000 free&nbsp;{gp(2, 14)} at subway stations to build brand&nbsp;{gp(3, 17)} fast. Please share this post –&nbsp;{gp(4, 12)} of mouth is everything! PS: last month\'s posts had great&nbsp;{gp(5, 17)}: 9% likes, comments and shares.</div></div>'),
              ex(5, 'Describe a campaign you liked. Who was the target market? How did it reach people?', 'p', 5)]
     return UN.vocab(98, 'marketing and sales · social media', 'Getting noticed', rows,
         ('Advertising across cultures', 'Humour, family, success, tradition – an advert that works in one country can fail in another. Some brands have changed their names or slogans because of embarrassing translations. In some markets, people trust influencers; in others, they trust experts or friends. What kind of advert would NOT work in your country? And why?'), right)
@@ -168,13 +168,13 @@ def p99():
             'He said he (has seen / had seen) the video the day before.', 'They told us they (will / would) order more.', 'One customer (said / told) the box was hard to open.', 'The results (were presented / are presented) to the board last week.']), 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', "<p><b>Past passive</b><br>was / were + past participle<br>We use it when the action is more important than the person who did it: <i>The video <b>was posted</b> on Friday.</i><br>Add <i><b>by</b> Minji</i> only if it is important.</p><hr><p><b>Reported speech</b><br>the tense usually moves back:<br>is → was · will → would · saw → had seen · can → could</p><hr><p><b>say</b> (that) …<br><i>She <b>said</b> (that) it was good.</i><br><b>tell</b> + person (that) …<br><i>She <b>told me</b> (that) it was good.</i><br>Pronouns change too: <i>\"<b>I</b> love it.\"</i> → <i>She said <b>she</b> loved it.</i></p>"),
              box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">He told that it was good.</span><span class="ok">He said that it was good.</span><span class="x">She said she will order more.</span><span class="ok">She said she would order more.</span><span class="x">The bars made in Brazil.</span><span class="ok">The bars were made in Brazil.</span><span class="x">She said me …</span><span class="ok">She told me …</span></div>'),
-             ex(8, 'Report what four customers said.', 'p', 5, body=abc(['"It\'s really tasty." <b>One customer said it was really tasty.</b>', f'"The box is hard to open."<div>{bl(54)}</div>', f'"I\'ll buy it again if there\'s a discount."<div>{bl(54)}</div>', f'"I didn\'t know it was Brazilian."<div>{bl(54)}</div>'], 1, nums(4)))]
+             ex(8, 'Report what the four customers said.', 'p', 5, body=abc(['"It\'s really tasty." <b>One customer said it was really tasty.</b>', f'"The box is hard to open."<div>{bl(54)}</div>', f'"I\'ll buy it again if there\'s a discount."<div>{bl(54)}</div>', f'"I didn\'t know it was Brazilian."<div>{bl(54)}</div>'], 1, nums(4)))]
     return UN.two(99, 'the passive (past) · reported speech', 'Language focus · Grammar', 'It was posted … She said …', left, right)
 
 def p100():
     text = UN.reading_text('Text 9.1 · From a business magazine', 'The small campaign that went big', [
         "When a small tea company in Kenya wanted to sell in Europe, it had a tiny marketing budget. So instead of buying ads, the team sent free samples to two hundred office managers in Berlin and Amsterdam. Each box contained a handwritten card from the farmer who grew the tea.",
-        "The results exceeded every expectation. Forty office managers ordered tea for their teams in the first month. Many of them posted photos of the cards online, and the posts were seen by half a million people. A food journalist saw one, called the company and asked if she could visit the farm.",
+        "The results exceeded all expectations. Forty office managers ordered tea for their teams in the first month. Many of them posted photos of the cards online, and the posts were seen by half a million people. A food journalist saw one, called the company and asked if she could visit the farm.",
         "When the marketing director was asked what made the campaign work, she said it wasn't the tea. \"People told us they loved the story,\" she explained. \"They said they felt they knew the farmer.\" The return on investment was more than twelve to one.",
         "The lesson? Reach is not everything. A small campaign with a real story can create something that money often can't buy: word of mouth."])
     left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–D) for each heading.', 'i', 4, hs='u9a9', body=heads([('The results', 'B'), ('The lesson', 'D'), ('The idea', 'A'), ('The secret', 'C')]))]
@@ -191,11 +191,11 @@ def p101():
         ['What people said', 'Customers told us that … · Many said they had … · One customer said she couldn\'t …'],
         ['Starting a pitch', 'Imagine if … · Let me tell you a story. · Last year, …'],
         ['Proof', 'In our test, … · 40% of buyers came back. · One customer told us …'],
-        ['Closing', 'So what we\'re proposing is … · Can we start with …? · What would you need to say yes?']], 't keycol', ['27%', '73%'])
+        ['Closing', 'So what we\'re proposing is … · Can we start with …? · What would it take for you to say yes?']], 't keycol', ['27%', '73%'])
     left = [ex(12, 'Leo reports the results to Marina. Complete the conversation with the words in the box. Then listen and check.', 'ip', 6, audio='9.2', hs='u9a12', body='<div class="wbox">up · couldn\'t · told · <s>were</s> · said · watched</div>' + dlgs([
-        ('LEO', f'Three videos&nbsp;{gx("were", 14)} posted in four weeks. They were&nbsp;{gp(1, 16)} 1.8 million times.'), ('MARINA', 'And sales?'),
+        ('MARINA', 'So, Leo, how did the influencer test go?'), ('LEO', f'Better than we expected. Three videos&nbsp;{gx("were", 14)} posted in four weeks. They were&nbsp;{gp(1, 16)} 1.8 million times.'), ('MARINA', 'And sales?'),
         ('LEO', f'Sales went&nbsp;{gp(2, 12)} by 65%. Almost two thirds of customers&nbsp;{gp(3, 14)} they had seen the bars on Minji\'s channel.'),
-        ('LEO', f'Some&nbsp;{gp(4, 14)} us it was a bit expensive, and one customer said she&nbsp;{gp(5, 16)} find the bars in convenience stores.')], '15mm')),
+        ('MARINA', 'Any negative comments?'), ('LEO', f'Some&nbsp;{gp(4, 14)} us it was a bit expensive, and one customer said she&nbsp;{gp(5, 16)} find the bars in convenience stores.')], '15mm')),
         box('str', 'Strategy · Storytelling in sales', '<p>Facts tell, stories sell. Start with a person and a problem (<i>Every morning, Mina has no time for breakfast …</i>), show how your product helps, then add one or two figures as proof. End with a clear next step.</p>')]
     right = [lex(ex(13, 'Numbers and percentages. Listen and underline the number you hear.', 'i', 4, audio='9.3', body=abc(ops(['(<b><u>1.8 million</u></b> / 1.08 million)', '(9.14% / 9.4%)', '(65% / 56%)', '(12,500 / 12,050)', '(3/2 / 2/3)', '(1:5 / 5:1)']), 1, nums(6)) + '<p style="font-size:11.2px;color:#5d6b7e">No -s: <i>two million, five thousand, ten percent</i>. Decimals: <i>point</i>.</p>'), 'u9L13'),
              ex(14, 'Listen again and repeat. Then write six numbers for your partner to say.', 'p', 3, audio='9.3'),
@@ -209,7 +209,7 @@ B21 = '<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join
 def p102():
     m = mail('<b>Report</b> · Influencer test, Seoul · <b>To</b> Marina Lopes · <b>From</b> Leo Martins', [
         '<span class="hl1"><b>Aim</b> The aim of the campaign was to build brand awareness among young office workers in Seoul.</span>',
-        '<span class="hl2"><b>What we did</b> Three videos were posted by the influencer Minji over four weeks, and 5,000 samples were given out in the subway.</span>',
+        '<span class="hl2"><b>What we did</b> Three videos were posted by the influencer Minji over four weeks, and 5,000 samples were given out at subway stations.</span>',
         '<span class="hl3"><b>Results</b> Sales in the twenty test stores rose by 65%, and the videos were watched 1.8 million times. ROI: nearly 5:1.</span>',
         '<span class="hl4"><b>Feedback</b> Customers told us that the box was hard to open. Many said they had discovered us on Minji\'s channel.</span>',
         '<span class="hl6"><b>Recommendations</b> We recommend redesigning the box and talking to convenience store chains.</span>'])
@@ -219,13 +219,13 @@ def p102():
     right = [box('ul', 'Useful phrases', "<p><b>Aim</b> The aim of the campaign was to …<br><b>What we did</b> … were given out / posted / sent …<br><b>Results</b> Sales rose / fell by … · … was / were seen by …<br><b>Feedback</b> Customers told us that … · Many said (that) … · Some told us they couldn't …<br><b>Recommendations</b> We recommend +&nbsp;‑ing … · We suggest …</p>"),
              box('str', 'Strategy · Headings and numbers', '<p>Busy managers scan reports. Use short headings, put the most important number in the first line of each part, and keep opinions for the recommendations.</p>'),
              ex(23, 'Read the notes. Write a campaign report (about 150 words). Use the five parts of the report on the left.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
-    return UN.two(103, 'describing results', 'Writing', 'A campaign report', left, right, intro='A short report tells busy readers what you did, what happened and what to do next – in less than a minute.')
+    return UN.two(103, 'describing results', 'Writing', 'A campaign report', left, right, intro='A short report tells busy readers what you did, what happened and what to do next – in under a minute.')
 
 def p103():
     cb = lambda n, t, on=False: f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm"><span class="cbx">{"✓" if on else ""}</span><span>{t}</span></span></div>'
     left = [ex(16, 'Look at the photo. Why are Ji-woo and Leo so excited?', 'p', 3),
-            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='9.4', hs='u9a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ["Minji's video was posted on Friday.", 'Ms Han saw the video herself on TV.', 'GoMart has 4,000 stores.', 'Leo will meet Ms Han on Wednesday.', 'It was watched three million times in a week.', 'The bars sold out in eleven stores.'])) + '</div>'),
-            ex(18, 'Listen again. True or false?', 'i', 5, audio='9.4', hs='u9a21', body=lrows_ex(('In the video, Minji is eating a bar on the subway.', True), ['Customers say the bars taste like home.', 'Ms Han asked for a long presentation.', 'Leo knows Ms Han already.', 'Ms Han is the director for new products.']))]
+            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='9.4', hs='u9a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ["Minji's video was posted on Friday.", 'Ms Han found the video herself.', 'GoMart has 4,000 stores.', 'Leo will meet Ms Han on Wednesday.', 'The video got three million views in a week.', 'The bars sold out in eleven stores.'])) + '</div>'),
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='9.4', hs='u9a21', body=lrows_ex(('In the video, Minji is eating a bar on the subway.', True), ['Customers say the bars taste like home.', 'Ms Han asked for a long presentation.', 'Leo already knows Ms Han.', 'Ms Han is the director of new products.']))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 164.', 'i', 4, hs='u9a22', body=abc(["It <b>was</b> posted on Friday night.", f'Hundreds of people said they&nbsp;{bl(20)} to buy the bars.', f'She said the bars&nbsp;{bl(14)} sold out in eleven stores.',
                 f'My team&nbsp;{bl(16)} me it was your product.', f'The flavours were&nbsp;{bl(20)} here in Seoul.', f'She said she wanted to&nbsp;{bl(16)} our story.'], 1, nums(6))),
              ex(20, "Discuss. Why does Ms Han want a story, not a product presentation? Write the first sentence of Leo's pitch.", 'g', 5)]
@@ -236,9 +236,9 @@ def p103():
 T24 = table(['Part', 'Your notes'], [[EXL + '&nbsp; Hook · Imagine if …', 'Imagine if you never had to skip breakfast again.'], ['Story · a customer and a problem', ''], ['Proof · two figures', ''], ['Next step', '']], 't mt wr', ['38%', '62%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
 
 def p104():
-    left = [ex(24, 'Prepare a 60-second pitch for a product (your own or a card from your teacher).', 'i', 10, body=T24)]
+    left = [ex(24, 'Prepare a 60-second pitch for a product (your own idea or a card from your teacher).', 'i', 10, body=T24)]
     right = [ex(25, 'Pitch in groups of four. The others are buyers: after each pitch they say yes or no – and why.', 'g', 10),
-             ex(26, 'Feedback. Give stars and choose the best pitch.', 'g', 5, body=stars(['A strong hook', 'A short, clear story', 'Figures said correctly', 'What customers said (reported speech)', 'A clear next step']))]
+             ex(26, 'Feedback. Give stars and choose the best pitch.', 'g', 5, body=stars(['A strong hook', 'A short, clear story', 'Numbers said correctly', 'What customers said (reported speech)', 'A clear next step']))]
     return UN.task(104, 'The 60-second pitch', ('u9-task', 'A young woman pitching to two buyers in a lift', 'Photorealistic wide banner photo, a confident young professional woman talking enthusiastically to two senior business people in a modern glass elevator, holding a tablet, city view behind, candid, 5:1 panoramic'),
         '<b>Scenario</b> You meet an important buyer in the lift. You have 60 seconds before the doors open. <b>Your mission:</b> tell a short story, prove it with numbers and what customers said, and get a meeting.',
         [('Prepare', '10 min'), ('Pitch', '60 sec each'), ('Decide', '2 min'), ('Feedback', '5 min')], left, right)
@@ -248,7 +248,7 @@ def p105():
         ('Marketing and sales', 'campaign · target market · brand awareness · influencer · reach · engagement · conversion rate · word of mouth · lead · ROI'),
         ('Describing results', 'The figures show that … · Sales went up / rose by … · It exceeded our expectations.'),
         ('Reporting', 'Customers told us that … · Many said they had … · One customer said she couldn\'t …'),
-        ('Pitching', 'Imagine if … · Let me tell you a story. · What would you need to say yes?'),
+        ('Pitching', 'Imagine if … · Let me tell you a story. · What would it take for you to say yes?'),
         ('Numbers', '1.8 million · 9.4% · 12,500 · two thirds · five to one')],
         'The past passive · reported speech', [['past passive', 'The video <b>was posted</b> on Friday.'], ['say', 'She <b>said</b> (that) it <b>was</b> tasty.'],
         ['tell', 'He <b>told me</b> (that) he <b>had seen</b> it.'], ['tense moves back', 'is → was · will → would · can → could']],
