@@ -10687,7 +10687,7 @@ const BOOK = {
      "vec": "a7d5add8"
     },
     {
-     "img": "pages/p132.jpg?v=4034ac6b",
+     "img": "pages/p132.jpg?v=488cfda8",
      "label": "p. 132 · Vocabulary",
      "hotspots": [
       {
@@ -10697,15 +10697,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 47.1,
+       "y": 47.3,
        "ex": "u12a4"
       }
      ],
-     "hd": "8de432bb",
-     "vec": "621daef5"
+     "hd": "b07d39d0",
+     "vec": "ebe710f2"
     },
     {
-     "img": "pages/p133.jpg?v=1bf96aad",
+     "img": "pages/p133.jpg?v=2c4bbc58",
      "label": "p. 133 · Grammar",
      "hotspots": [
       {
@@ -10719,8 +10719,8 @@ const BOOK = {
        "ex": "u12a7"
       }
      ],
-     "hd": "c5d80ffe",
-     "vec": "6d7c81ed"
+     "hd": "f211be96",
+     "vec": "c34dde04"
     },
     {
      "img": "pages/p134.jpg?v=74bc11bb",
@@ -10746,7 +10746,7 @@ const BOOK = {
      "vec": "bfd60aa4"
     },
     {
-     "img": "pages/p135.jpg?v=4d5db4b1",
+     "img": "pages/p135.jpg?v=4e7dee49",
      "label": "p. 135 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -10771,60 +10771,65 @@ const BOOK = {
        "audio": "12.3"
       }
      ],
-     "hd": "00196c28",
-     "vec": "7bb8f55c"
+     "hd": "be5f07c1",
+     "vec": "0251def8"
     },
     {
-     "img": "pages/p136.jpg?v=e2881665",
+     "img": "pages/p136.jpg?v=fc401929",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 49,
+       "y": 43.5,
        "audio": "12.4"
       },
       {
        "x": 3.6,
-       "y": 53.6,
+       "y": 48.1,
        "ex": "u12a20"
       },
       {
-       "x": 3.6,
-       "y": 68.4,
+       "x": 96.4,
+       "y": 39,
        "audio": "12.4"
       },
       {
-       "x": 3.6,
-       "y": 73,
+       "x": 96.4,
+       "y": 43.6,
        "ex": "u12a21"
       },
       {
        "x": 96.4,
-       "y": 44.5,
+       "y": 63.8,
        "ex": "u12a22"
       }
      ],
-     "hd": "a0f3cf82",
-     "vec": "b662d9a9"
+     "hd": "c9c16460",
+     "vec": "31cabd93"
     },
     {
-     "img": "pages/p137.jpg?v=5a1f1d26",
+     "img": "pages/p137.jpg?v=cbbdc66d",
      "label": "p. 137 · Writing",
      "hotspots": [
       {
        "x": 3.6,
        "y": 57.1,
        "ex": "u12a16"
+      },
+      {
+       "x": 3.6,
+       "y": 71.4,
+       "ex": "u12a17"
       }
      ],
-     "hd": "6ddd68eb",
-     "vec": "00b7c385"
+     "hd": "39e9686a",
+     "vec": "e7ff4f39"
     },
     {
-     "img": "pages/p138.jpg?v=55a143cd",
+     "img": "pages/p138.jpg?v=3c2012d3",
      "label": "p. 138 · Real-world task",
-     "hd": "98baa11d",
-     "vec": "2cd1fc37"
+     "hd": "d1167887",
+     "vec": "17b6a718"
     },
     {
      "img": "pages/p139.jpg?v=a0557b65",
@@ -10993,54 +10998,51 @@ const BOOK = {
      "eg": "Speaker 1: What did Ruth do? → <b>She let her decide.</b>"
     },
     "u12a3": {
-     "title": "3 · Leadership and careers",
-     "type": "gap",
+     "title": "3 · Underline the correct word or expression",
+     "type": "quiz",
      "items": [
       {
-       "q": "1. promotion → ___",
-       "answer": [
-        "d"
-       ]
+       "q": "Good managers ___ their teams, so people can make their own decisions.",
+       "options": [
+        "relocate",
+        "empower"
+       ],
+       "answer": 1
       },
       {
-       "q": "2. empower → ___",
-       "answer": [
-        "b"
-       ]
+       "q": "A simple \"thank you\" can ___ people more than money.",
+       "options": [
+        "motivate",
+        "delegate"
+       ],
+       "answer": 0
       },
       {
-       "q": "3. work-life balance → ___",
-       "answer": [
-        "f"
-       ]
+       "q": "Every Friday, my manager would ___ on our work.",
+       "options": [
+        "give feedback",
+        "set a goal"
+       ],
+       "answer": 0
       },
       {
-       "q": "4. motivate → ___",
-       "answer": [
-        "c"
-       ]
+       "q": "At the start of the year, we each ___ and then check it in December.",
+       "options": [
+        "empower",
+        "set a goal"
+       ],
+       "answer": 1
       },
       {
-       "q": "5. mentor → ___",
-       "answer": [
-        "a"
-       ]
-      },
-      {
-       "q": "6. relocate → ___",
-       "answer": [
-        "h"
-       ]
-      },
-      {
-       "q": "7. constructive → ___",
-       "answer": [
-        "g"
-       ]
+       "q": "Be honest about your ___: \"I'm great with numbers, but I need to work on deadlines.\"",
+       "options": [
+        "strengths and weaknesses",
+        "work-life balance"
+       ],
+       "answer": 0
       }
      ],
-     "note": "a an experienced adviser · b give people freedom to decide · c make someone want to work hard · d a move to a more important job · e give part of your work to someone · f a healthy mix of work and private life · g helpful, with the aim of improving · h move to live and work in another place",
-     "eg": "delegate → <b>e</b> (give part of your work to someone)"
+     "eg": "Ruth's ___ is very open – she always asks for our ideas. → <b>leadership style</b>"
     },
     "u12a4": {
      "title": "4 · Ji-woo's goals",
@@ -11121,59 +11123,53 @@ const BOOK = {
      "eg": "\"I've been working here for a year.\" I … here. → <b>still work</b>"
     },
     "u12a7": {
-     "title": "7 · Underline the correct option",
-     "type": "quiz",
+     "title": "7 · Verbs in brackets",
+     "type": "gap",
      "items": [
       {
-       "q": "How long ___ working here?",
-       "options": [
-        "are you",
-        "have you been"
-       ],
-       "answer": 1
+       "q": "How long ___ (you / look) for a new job?",
+       "answer": [
+        "have you been looking"
+       ]
       },
       {
-       "q": "She's been ___ all morning.",
-       "options": [
-        "interviewing",
-        "interviewed"
-       ],
-       "answer": 0
+       "q": "We ___ (call) twenty customers so far today.",
+       "answer": [
+        "have called",
+        "'ve called"
+       ]
       },
       {
-       "q": "I've ___ three reports today.",
-       "options": [
-        "been writing",
-        "written"
-       ],
-       "answer": 1
+       "q": "Hana ___ (prepare) for the Tokyo launch since January.",
+       "answer": [
+        "has been preparing",
+        "'s been preparing"
+       ]
       },
       {
-       "q": "If I hadn't moved to Seoul, I ___ Korean.",
-       "options": [
-        "wouldn't learn",
-        "wouldn't have learned"
-       ],
-       "answer": 1
+       "q": "If we ___ (not sign) the GoMart deal, we wouldn't have hired so many people.",
+       "answer": [
+        "hadn't signed",
+        "had not signed"
+       ]
       },
       {
-       "q": "If she ___ the job last year, she would have moved to Tokyo.",
-       "options": [
-        "had taken",
-        "took"
-       ],
-       "answer": 0
+       "q": "If you had left earlier, you ___ (catch) the train.",
+       "answer": [
+        "would have caught",
+        "'d have caught"
+       ]
       },
       {
-       "q": "If I'd known about the job, I ___ for it.",
-       "options": [
-        "would have applied",
-        "would apply"
-       ],
-       "answer": 0
+       "q": "If I ___ (read) the email, I would have answered it.",
+       "answer": [
+        "had read",
+        "'d read"
+       ]
       }
      ],
-     "eg": "I've ___ English for six years. → <b>been studying</b>"
+     "note": "Complete the sentences with the correct form of the verbs in brackets.",
+     "eg": "Ji-woo <b>has been working</b> (work) late every night this week."
     },
     "u12a9": {
      "title": "9 · What makes a good leader?",
@@ -11274,39 +11270,39 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "First, the store displays were ___.",
+       "q": "Sure. Should I be w___?",
        "answer": [
-        "excellent"
+        "worried"
        ]
       },
       {
-       "q": "You've been ___ fifty stores on your own.",
+       "q": "You've been m___ fifty stores on your own.",
        "answer": [
         "managing"
        ]
       },
       {
-       "q": "One thing you could ___ is asking for help earlier.",
+       "q": "One thing you could improve is asking for help e___.",
        "answer": [
-        "improve"
+        "earlier"
        ]
       },
       {
-       "q": "But asking for help isn't a ___.",
+       "q": "But asking for help isn't a w___.",
        "answer": [
         "weakness"
        ]
       },
       {
-       "q": "Then let's make that your ___ for next quarter.",
+       "q": "Then let's make that your g___ for next quarter.",
        "answer": [
         "goal"
        ]
       }
      ],
-     "note": "excellent · goal · feedback · weakness · managing · improve",
+     "note": "The first letter of each word is given. Write the whole word.",
      "audio": "12.2",
-     "eg": "I'd like to give you some ___ on the GoMart launch. → <b>feedback</b>"
+     "eg": "I'd like to give you some f___ on the GoMart launch. → <b>feedback</b>"
     },
     "u12L13": {
      "title": "13 · Sounding confident",
@@ -11386,53 +11382,80 @@ const BOOK = {
      ],
      "eg": "Blue: “I am writing to apply for the position of …” → <b>reason for writing</b>"
     },
+    "u12a17": {
+     "title": "22 · Ji-woo's letter",
+     "type": "gap",
+     "items": [
+      {
+       "q": "the same tense for her campaigns → ___",
+       "answer": [
+        "have been managing",
+        "I have been managing"
+       ]
+      },
+      {
+       "q": "her best result, with a number → ___",
+       "answer": [
+        "increased sales by 40%",
+        "increased sales by 40 %",
+        "sales increased by 40%",
+        "which increased sales by 40%"
+       ]
+      },
+      {
+       "q": "a word for \"move to another city for work\" → ___",
+       "answer": [
+        "relocate"
+       ]
+      }
+     ],
+     "note": "Find the words in the letter on page 137.",
+     "eg": "the Present Perfect Continuous for her job → <b>have been working</b>"
+    },
     "u12a20": {
      "title": "17 · One year later",
      "type": "quiz",
      "items": [
       {
-       "q": "Marina is unhappy with the numbers.",
+       "q": "How many people are in the team now?",
        "options": [
-        "Yes",
-        "No"
+        "twelve",
+        "twenty-two",
+        "fifty"
        ],
        "answer": 1
       },
       {
-       "q": "Hana has been interviewing for the Japan launch.",
+       "q": "What job does Ji-woo get?",
        "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ji-woo talked about the wrong delivery in her interview.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ji-woo says no to the job.",
-       "options": [
-        "Yes",
-        "No"
+        "Head of People",
+        "Marketing Manager for Japan",
+        "Head of Asia"
        ],
        "answer": 1
       },
       {
-       "q": "Leo is wearing the shirt from Busan.",
+       "q": "Who offers Ji-woo the job?",
        "options": [
-        "Yes",
-        "No"
+        "Leo",
+        "Hana",
+        "Marina"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "Why is Leo still wearing the shirt?",
+       "options": [
+        "It's his lucky shirt.",
+        "It was a present.",
+        "It's comfortable."
        ],
        "answer": 0
       }
      ],
+     "note": "Listen to the episode. Choose the correct answer.",
      "audio": "12.4",
-     "eg": "Leo has been Head of Asia for a year. → <b>Yes</b>"
+     "eg": "How does Leo say his first year as Head of Asia felt? → <b>like five years</b>"
     },
     "u12a21": {
      "title": "18 · True or false?",
