@@ -8005,7 +8005,7 @@ const BOOK = {
    "icon": "mega",
    "pages": [
     {
-     "img": "pages/p096.jpg?v=8764e5f7",
+     "img": "pages/p096.jpg?v=f772cea6",
      "label": "p. 96 · Opener",
      "hotspots": [
       {
@@ -8014,11 +8014,11 @@ const BOOK = {
        "ex": "u9a1b"
       }
      ],
-     "hd": "d2d4a734",
-     "vec": "04ab9733"
+     "hd": "cca091ad",
+     "vec": "610b2f1b"
     },
     {
-     "img": "pages/p097.jpg?v=bb3b8cb7",
+     "img": "pages/p097.jpg?v=0ac88887",
      "label": "p. 97 · Opener",
      "hotspots": [
       {
@@ -8028,11 +8028,11 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "55e9aaa8",
-     "vec": "077bee6f"
+     "hd": "3d582a61",
+     "vec": "92bdc042"
     },
     {
-     "img": "pages/p098.jpg?v=c4bd49db",
+     "img": "pages/p098.jpg?v=36ae614c",
      "label": "p. 98 · Vocabulary",
      "hotspots": [
       {
@@ -8042,15 +8042,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 38.8,
+       "y": 48.5,
        "ex": "u9a4"
       }
      ],
-     "hd": "a027dac9",
-     "vec": "37e17c35"
+     "hd": "2eece1b0",
+     "vec": "c4a17a05"
     },
     {
-     "img": "pages/p099.jpg?v=f8f4dde5",
+     "img": "pages/p099.jpg?v=30d30f53",
      "label": "p. 99 · Grammar",
      "hotspots": [
       {
@@ -8060,20 +8060,20 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 51.9,
+       "y": 59.7,
        "ex": "u9a7"
       }
      ],
-     "hd": "f5df0514",
-     "vec": "e182ee04"
+     "hd": "b9e177ae",
+     "vec": "5f776e76"
     },
     {
-     "img": "pages/p100.jpg?v=0f5ee8a9",
+     "img": "pages/p100.jpg?v=776f7e4d",
      "label": "p. 100 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 63.1,
+       "y": 64.2,
        "ex": "u9a9"
       },
       {
@@ -8083,15 +8083,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 47.5,
+       "y": 56.2,
        "ex": "u9a11"
       }
      ],
-     "hd": "0b34912f",
-     "vec": "80f595ed"
+     "hd": "6850f4a7",
+     "vec": "8726516e"
     },
     {
-     "img": "pages/p101.jpg?v=f710beee",
+     "img": "pages/p101.jpg?v=f6fdf618",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -8112,15 +8112,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 62,
+       "y": 65.1,
        "audio": "9.3"
       }
      ],
-     "hd": "694edcf1",
-     "vec": "29ed2797"
+     "hd": "cfe08abc",
+     "vec": "e1ebfd2e"
     },
     {
-     "img": "pages/p102.jpg?v=62fd8ec2",
+     "img": "pages/p102.jpg?v=43a638f2",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8135,12 +8135,12 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 68,
+       "y": 66.8,
        "audio": "9.4"
       },
       {
        "x": 3.6,
-       "y": 72.6,
+       "y": 71.4,
        "ex": "u9a21"
       },
       {
@@ -8149,30 +8149,30 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "439c6c41",
-     "vec": "17dff6fd"
+     "hd": "3b7703cc",
+     "vec": "cba28db0"
     },
     {
-     "img": "pages/p103.jpg?v=e221a8a4",
+     "img": "pages/p103.jpg?v=c1d392d7",
      "label": "p. 103 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 49.6,
+       "y": 50.8,
        "ex": "u9a16"
       }
      ],
-     "hd": "b74302cb",
-     "vec": "c1c179a1"
+     "hd": "2348daa0",
+     "vec": "6c717605"
     },
     {
-     "img": "pages/p104.jpg?v=5430e3f0",
+     "img": "pages/p104.jpg?v=4ee2c0fa",
      "label": "p. 104 · Real-world task",
-     "hd": "4ac679dd",
-     "vec": "55664db8"
+     "hd": "fde86e6a",
+     "vec": "83dfc3af"
     },
     {
-     "img": "pages/p105.jpg?v=4f7dbb5b",
+     "img": "pages/p105.jpg?v=a1ce3eef",
      "label": "p. 105 · In a nutshell",
      "hotspots": [
       {
@@ -8181,8 +8181,8 @@ const BOOK = {
        "ex": "u9can"
       }
      ],
-     "hd": "40a7fb5b",
-     "vec": "a957befb"
+     "hd": "dbba66d9",
+     "vec": "309c552d"
     },
     {
      "img": "pages/p106.jpg?v=63feb422",
@@ -8191,7 +8191,7 @@ const BOOK = {
      "vec": "15bda7d7"
     },
     {
-     "img": "pages/p107.jpg?v=74ca8cd7",
+     "img": "pages/p107.jpg?v=f53e4655",
      "label": "p. 107 · Review 3 · Skills",
      "hotspots": [
       {
@@ -8211,12 +8211,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 37,
+       "y": 38.4,
        "ex": "r3a5"
       }
      ],
-     "hd": "0b97bb40",
-     "vec": "862a8be8"
+     "hd": "18629796",
+     "vec": "2e02313f"
     },
     {
      "img": "pages/p108.jpg?v=1cc03462",
@@ -8248,7 +8248,7 @@ const BOOK = {
      "id": "9.3",
      "title": "Numbers and percentages",
      "src": "",
-     "script": "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 0.5% – nought point five percent (zero point five percent)\n7 5:1 – five to one\n8 2027 – twenty twenty-seven"
+     "script": "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 5:1 – five to one"
     },
     {
      "id": "9.4",
@@ -8269,27 +8269,20 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. The campaign ran for ___ weeks.",
-       "answer": [
-        "4",
-        "four"
-       ]
-      },
-      {
-       "q": "2. The videos were watched ___ million times.",
+       "q": "1. The videos were watched ___ million times.",
        "answer": [
         "1.8",
         "1,8"
        ]
       },
       {
-       "q": "3. Sales went up by ___%.",
+       "q": "2. Sales went up by ___%.",
        "answer": [
         "65"
        ]
       },
       {
-       "q": "4. The budget was $___.",
+       "q": "3. The budget was $___.",
        "answer": [
         "12,500",
         "12500",
@@ -8297,126 +8290,104 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Use the dashboard on page 96."
+     "note": "Use the dashboard on page 96.",
+     "eg": "How long did the campaign run? → <b>Four weeks.</b>"
     },
     "u9L2a": {
      "title": "2a · What customers said",
-     "type": "quiz",
+     "type": "gap",
      "items": [
       {
-       "q": "Why did customer 1 buy a bar?",
-       "options": [
-        "She saw it on Minji's channel.",
-        "It was on special offer.",
-        "A friend recommended it."
-       ],
-       "answer": 0
+       "q": "1. Customer 2's favourite flavour is ___.",
+       "answer": [
+        "yuzu"
+       ]
       },
       {
-       "q": "What is customer 2's problem?",
-       "options": [
-        "The price.",
-        "The box is hard to open.",
-        "The taste."
-       ],
-       "answer": 1
+       "q": "2. Customer 2 says the box is hard to ___.",
+       "answer": [
+        "open"
+       ]
       },
       {
-       "q": "When will customer 3 buy it again?",
-       "options": [
-        "next week",
-        "if there is a discount",
-        "never"
-       ],
-       "answer": 1
+       "q": "3. Customer 3 says the bars are a bit ___.",
+       "answer": [
+        "expensive"
+       ]
       },
       {
-       "q": "What surprised customer 4?",
-       "options": [
-        "It is Brazilian.",
-        "It is vegan.",
-        "It is new."
-       ],
-       "answer": 0
+       "q": "4. Customer 4 didn't know the bars were ___.",
+       "answer": [
+        "brazilian",
+        "from brazil",
+        "made in brazil"
+       ]
       },
       {
-       "q": "What does customer 5 want?",
-       "options": [
-        "a bigger bar",
-        "the bars in convenience stores",
-        "more flavours"
-       ],
-       "answer": 1
+       "q": "5. Customer 5 wants to buy the bars in ___ stores.",
+       "answer": [
+        "convenience"
+       ]
       }
      ],
-     "note": "Listen to five customers and choose the correct answer.",
-     "audio": "9.1"
+     "note": "Listen to five customers and complete the notes.",
+     "audio": "9.1",
+     "eg": "Customer 1 saw the bars on <b>Minji's</b> channel."
     },
     "u9a3": {
      "title": "3 · Marketing and sales",
      "type": "gap",
      "items": [
       {
-       "q": "1. target market → ___",
+       "q": "1. brand awareness → ___",
        "answer": [
-        "d"
+        "e"
        ]
       },
       {
-       "q": "2. brand awareness → ___",
-       "answer": [
-        "a"
-       ]
-      },
-      {
-       "q": "3. reach → ___",
-       "answer": [
-        "g"
-       ]
-      },
-      {
-       "q": "4. engagement → ___",
-       "answer": [
-        "b"
-       ]
-      },
-      {
-       "q": "5. conversion rate → ___",
-       "answer": [
-        "h"
-       ]
-      },
-      {
-       "q": "6. word of mouth → ___",
+       "q": "2. reach → ___",
        "answer": [
         "c"
        ]
       },
       {
-       "q": "7. lead → ___",
+       "q": "3. engagement → ___",
+       "answer": [
+        "g"
+       ]
+      },
+      {
+       "q": "4. conversion rate → ___",
        "answer": [
         "f"
        ]
       },
       {
-       "q": "8. return on investment → ___",
+       "q": "5. word of mouth → ___",
        "answer": [
-        "e"
+        "h"
+       ]
+      },
+      {
+       "q": "6. lead → ___",
+       "answer": [
+        "d"
+       ]
+      },
+      {
+       "q": "7. return on investment → ___",
+       "answer": [
+        "a"
        ]
       }
      ],
-     "note": "a how many people know a brand · b likes, comments and shares · c people telling friends about a product · d the people you want to sell to · e what you earn compared with what you spend · f a possible customer · g how many people see a post · h the percentage of people who buy"
+     "note": "a what you earn compared with what you spend · b the people you want to sell to · c how many people see an ad or a post · d a person or company that might buy · e how many people know a brand · f the percentage of people who buy · g likes, comments and shares · h people telling friends about a product",
+     "eg": "target market → <b>b</b> (the people you want to sell to)"
     },
     "u9a4": {
      "title": "4 · Ji-woo's post",
      "type": "gap",
      "items": [
-      {
-       "q": "Our summer ___ starts today!",
-       "answer": [
-        "campaign"
-       ]
-      },
       {
        "q": "Our ___ market: young office workers in Seoul.",
        "answer": [
@@ -8447,67 +8418,68 @@ const BOOK = {
         "engagement"
        ]
       }
-     ]
+     ],
+     "eg": "Our summer ___ starts today! → <b>campaign</b>"
     },
     "u9a6": {
      "title": "6 · The passive and reported speech",
      "type": "quiz",
      "items": [
       {
-       "q": "\"Three videos were posted.\" Do we know who posted them?",
+       "q": "We use the passive when the ___ is more important.",
        "options": [
-        "Yes, it's important.",
-        "No, or it isn't important."
+        "person",
+        "action"
        ],
        "answer": 1
       },
       {
-       "q": "How do we make the past passive?",
+       "q": "In reported speech, \"will\" usually becomes ___.",
        "options": [
-        "was / were + past participle",
-        "had + past participle",
-        "did + infinitive"
+        "would",
+        "was"
        ],
        "answer": 0
       },
       {
-       "q": "\"It's tasty.\" → She said it ___ tasty.",
+       "q": "\"I saw the video.\" → He said he ___ the video.",
        "options": [
-        "is",
-        "was"
+        "saw",
+        "had seen"
        ],
        "answer": 1
       },
       {
-       "q": "Which is correct?",
+       "q": "After \"tell\", we need ___.",
        "options": [
-        "He told that the box was hard to open.",
-        "He said that the box was hard to open."
+        "no person",
+        "a person"
        ],
        "answer": 1
+      },
+      {
+       "q": "We use ___ without a person after it.",
+       "options": [
+        "said",
+        "told"
+       ],
+       "answer": 0
       }
      ],
-     "note": "Look at the sentences on page 99."
+     "note": "Look at the table on page 99.",
+     "eg": "We make the past passive with ___ + past participle. → <b>was or were</b>"
     },
     "u9a7": {
      "title": "7 · Choose the correct form",
      "type": "quiz",
      "items": [
       {
-       "q": "The campaign ___ by our Seoul team in March.",
-       "options": [
-        "was launched",
-        "launched"
-       ],
-       "answer": 0
-      },
-      {
        "q": "The bars ___ in Brazil.",
        "options": [
-        "were made",
-        "made"
+        "made",
+        "were made"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "She ___ me that she loved the yuzu bar.",
@@ -8520,18 +8492,18 @@ const BOOK = {
       {
        "q": "He said he ___ the video the day before.",
        "options": [
-        "had seen",
-        "has seen"
+        "has seen",
+        "had seen"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "They told us they ___ order more.",
        "options": [
-        "would",
-        "will"
+        "will",
+        "would"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "One customer ___ the box was hard to open.",
@@ -8549,12 +8521,19 @@ const BOOK = {
        ],
        "answer": 0
       }
-     ]
+     ],
+     "eg": "The campaign ___ by our Seoul team in March. → <b>was launched</b>"
     },
     "u9a9": {
      "title": "9 · The small campaign that went big",
      "type": "gap",
      "items": [
+      {
+       "q": "The lesson → paragraph ___",
+       "answer": [
+        "d"
+       ]
+      },
       {
        "q": "The idea → paragraph ___",
        "answer": [
@@ -8562,117 +8541,87 @@ const BOOK = {
        ]
       },
       {
-       "q": "The results → paragraph ___",
-       "answer": [
-        "b"
-       ]
-      },
-      {
        "q": "The secret → paragraph ___",
        "answer": [
         "c"
        ]
-      },
-      {
-       "q": "The lesson → paragraph ___",
-       "answer": [
-        "d"
-       ]
       }
      ],
-     "note": "Write the letter of the paragraph (A–D)."
+     "note": "Write the letter of the paragraph (A–D).",
+     "eg": "The results → paragraph <b>B</b>"
     },
     "u9a10": {
      "title": "10 · The small campaign that went big",
      "type": "quiz",
      "items": [
       {
-       "q": "Why didn't the company buy ads?",
+       "q": "In paragraph B, what did the journalist ask?",
        "options": [
-        "It had a tiny budget.",
-        "Ads are illegal in Kenya.",
-        "It didn't want publicity."
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What was in each box?",
-       "options": [
-        "a discount code",
-        "a handwritten card from the farmer",
-        "a free cup"
+        "for a free sample",
+        "if she could visit the farm",
+        "for an interview in Berlin"
        ],
        "answer": 1
       },
       {
-       "q": "How many office managers ordered tea in the first month?",
+       "q": "In paragraph C, what did customers say they loved?",
+       "options": [
+        "the story",
+        "the price",
+        "the packaging"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "In paragraph A, what was in each box?",
+       "options": [
+        "a discount code",
+        "a free cup",
+        "a handwritten card from the farmer"
+       ],
+       "answer": 2
+      },
+      {
+       "q": "In paragraph B, how many office managers ordered tea in the first month?",
        "options": [
         "200",
         "40",
         "12"
        ],
        "answer": 1
-      },
-      {
-       "q": "What did the journalist ask?",
-       "options": [
-        "if she could visit the farm",
-        "for a free sample",
-        "for an interview in Berlin"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "What did customers say they loved?",
-       "options": [
-        "the price",
-        "the story",
-        "the packaging"
-       ],
-       "answer": 1
       }
-     ]
+     ],
+     "eg": "In paragraph A, why didn't the company buy ads? → <b>It had a tiny marketing budget.</b>"
     },
     "u9a11": {
      "title": "11 · Words from the text",
      "type": "gap",
      "items": [
       {
-       "q": "very small → ___",
+       "q": "a person who writes for newspapers (B) → ___",
        "answer": [
-        "tiny"
+        "journalist"
        ]
       },
       {
-       "q": "written by hand → ___",
+       "q": "written by hand (A) → ___",
        "answer": [
         "handwritten"
        ]
       },
       {
-       "q": "was better than → ___ (every expectation)",
+       "q": "was better than (B) → ___",
        "answer": [
         "exceeded"
        ]
-      },
-      {
-       "q": "a person who writes for newspapers → ___",
-       "answer": [
-        "journalist"
-       ]
       }
-     ]
+     ],
+     "eg": "very small (A) → <b>tiny</b>"
     },
     "u9a12": {
      "title": "12 · Reporting results",
      "type": "gap",
      "items": [
-      {
-       "q": "Three videos ___ posted in four weeks.",
-       "answer": [
-        "were"
-       ]
-      },
       {
        "q": "They were ___ 1.8 million times.",
        "answer": [
@@ -8686,7 +8635,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "Almost two thirds ___ they had seen the bars on Minji's channel.",
+       "q": "Almost two thirds of customers ___ they had seen the bars on Minji's channel.",
        "answer": [
         "said"
        ]
@@ -8707,138 +8656,95 @@ const BOOK = {
        ]
       }
      ],
-     "note": "were · watched · up · said · told · couldn't",
-     "audio": "9.2"
+     "note": "up · couldn't · told · said · watched",
+     "audio": "9.2",
+     "eg": "Three videos ___ posted in four weeks. → <b>were</b>"
     },
     "u9L13": {
      "title": "13 · Numbers and percentages",
      "type": "quiz",
      "items": [
       {
-       "q": "1.8 million",
+       "q": "Which number do you hear? (1)",
        "options": [
-        "one point eight million",
-        "one comma eight million"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "9.4%",
-       "options": [
-        "nine point four percent",
-        "nine point four percents"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "12,500",
-       "options": [
-        "twelve thousand five hundred",
-        "twelve thousands five hundreds"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "2/3",
-       "options": [
-        "two thirds",
-        "two three"
-       ],
-       "answer": 0
-      }
-     ],
-     "note": "Listen. How do we say these numbers?",
-     "audio": "9.3"
-    },
-    "u9a16": {
-     "title": "21 · A campaign report",
-     "type": "quiz",
-     "items": [
-      {
-       "q": "Blue: “The aim of the campaign was to …”",
-       "options": [
-        "aim",
-        "what we did",
-        "results",
-        "customer feedback",
-        "recommendations"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Teal: “Three videos were posted by …”",
-       "options": [
-        "aim",
-        "what we did",
-        "results",
-        "customer feedback",
-        "recommendations"
+        "9.14%",
+        "9.4%"
        ],
        "answer": 1
       },
       {
-       "q": "Amber: “Sales in the test stores rose by 65% …”",
+       "q": "Which number do you hear? (2)",
        "options": [
-        "aim",
-        "what we did",
-        "results",
-        "customer feedback",
-        "recommendations"
+        "65%",
+        "56%"
        ],
-       "answer": 2
+       "answer": 0
       },
       {
-       "q": "Purple: “Customers told us that the box was …”",
+       "q": "Which number do you hear? (3)",
        "options": [
-        "aim",
-        "what we did",
-        "results",
-        "customer feedback",
-        "recommendations"
+        "12,500",
+        "12,050"
        ],
-       "answer": 3
+       "answer": 0
       },
       {
-       "q": "Grey: “We recommend redesigning the box and …”",
+       "q": "Which number do you hear? (4)",
        "options": [
-        "aim",
-        "what we did",
-        "results",
-        "customer feedback",
-        "recommendations"
+        "3/2",
+        "2/3"
        ],
-       "answer": 4
+       "answer": 1
+      },
+      {
+       "q": "Which number do you hear? (5)",
+       "options": [
+        "1:5",
+        "5:1"
+       ],
+       "answer": 1
       }
-     ]
+     ],
+     "note": "Listen and choose the number you hear.",
+     "audio": "9.3",
+     "eg": "<b>1.8 million</b> (not 1.08 million)"
+    },
+    "u9a16": {
+     "title": "21 · A campaign report",
+     "type": "gap",
+     "items": [
+      {
+       "q": "teal → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "amber → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "purple → ___",
+       "answer": [
+        "e"
+       ]
+      },
+      {
+       "q": "grey → ___",
+       "answer": [
+        "b"
+       ]
+      }
+     ],
+     "note": "a results · b recommendations · c what we did · d aim · e customer feedback",
+     "eg": "blue → <b>d</b> (aim)"
     },
     "u9a20": {
      "title": "17 · Going viral",
      "type": "quiz",
      "items": [
-      {
-       "q": "Minji's video was posted on Friday.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "It was watched three million times in a week.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "The bars sold out in eleven stores.",
-       "options": [
-        "Yes",
-        "No"
-       ],
-       "answer": 0
-      },
       {
        "q": "Ms Han saw the video herself on TV.",
        "options": [
@@ -8862,32 +8768,33 @@ const BOOK = {
         "No"
        ],
        "answer": 0
+      },
+      {
+       "q": "It was watched three million times in a week.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "The bars sold out in eleven stores.",
+       "options": [
+        "Yes",
+        "No"
+       ],
+       "answer": 0
       }
      ],
-     "audio": "9.4"
+     "audio": "9.4",
+     "eg": "Minji's video was posted on Friday. → <b>Yes</b>"
     },
     "u9a21": {
      "title": "18 · True or false?",
      "type": "quiz",
      "items": [
       {
-       "q": "In the video, Minji is eating a bar on the subway.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Minji is laughing in the video.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Ms Han is the director for new products.",
+       "q": "Customers say the bars taste like home.",
        "options": [
         "True",
         "False"
@@ -8903,7 +8810,15 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Customers say the bars taste like home.",
+       "q": "Leo knows Ms Han already.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "Ms Han is the director for new products.",
        "options": [
         "True",
         "False"
@@ -8911,18 +8826,13 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "audio": "9.4"
+     "audio": "9.4",
+     "eg": "In the video, Minji is eating a bar on the subway. → <b>True</b>"
     },
     "u9a22": {
      "title": "19 · What they say",
      "type": "gap",
      "items": [
-      {
-       "q": "It ___ posted on Friday night.",
-       "answer": [
-        "was"
-       ]
-      },
       {
        "q": "Hundreds of people said they ___ to buy the bars.",
        "answer": [
@@ -8944,7 +8854,10 @@ const BOOK = {
       {
        "q": "The flavours were ___ here in Seoul.",
        "answer": [
-        "created"
+        "created",
+        "developed",
+        "made",
+        "designed"
        ]
       },
       {
@@ -8953,7 +8866,8 @@ const BOOK = {
         "hear"
        ]
       }
-     ]
+     ],
+     "eg": "It ___ posted on Friday night. → <b>was</b>"
     },
     "u9can": {
      "title": "In a nutshell · Unit 9",
@@ -12238,10 +12152,10 @@ const BOOK = {
      "vec": "4c1d696b"
     },
     {
-     "img": "pages/p164.jpg?v=dd2a7e35",
+     "img": "pages/p164.jpg?v=9cd78bb7",
      "label": "p. 164 · Audioscripts",
-     "hd": "93f63a91",
-     "vec": "f97ec012"
+     "hd": "c450678f",
+     "vec": "14a71664"
     },
     {
      "img": "pages/p165.jpg?v=dad14bad",
