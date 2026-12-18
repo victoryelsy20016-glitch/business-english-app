@@ -53,7 +53,7 @@ def ex(*a, **k):
     m = re.search(r'<div class="hp">(.*?)</div>', h)
     if m:   # audio chip goes inline, so every number sits on the same left edge
         h = h.replace(m.group(0), '', 1).replace('<div class="q">', '<div class="q"><span class="ach">' + m.group(1) + '</span>', 1)
-    return h.replace('<span class="meta">', '<span class="sp"> </span><span class="meta">')
+    return h.replace('<span class="meta">', '<span class="sp">&nbsp;</span><span class="meta">')
 
 def gl(t, mm=20):
     a, b = t.rsplit(' ', 1)
@@ -261,4 +261,5 @@ PAGES = [(n, pg(fn), lab) for n, fn, lab in [(96, p96, 'Opener'), (97, p97, 'Ope
          (101, p101, 'Functional language & pronunciation'), (102, p103, 'Connected · Ep. 9'), (103, p102, 'Writing'), (104, p104, 'Real-world task'), (105, p105, 'In a nutshell')]]
 
 import reviews as _rv
-PAGES = PAGES + _rv.pages(_rv.R3)
+_rv.H.update(ex=ex, abc=abc, nums=nums, gx=gx, EXL=EXL, model=model)
+PAGES = PAGES + [(n, pg(fn), lab) for n, fn, lab in _rv.pages(_rv.R3)]

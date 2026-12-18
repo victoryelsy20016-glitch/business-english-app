@@ -5,6 +5,12 @@ from kit import *
 from ukit import opts, mail
 from content4 import gap, quiz, A, X, it, bx
 
+H = {}   # a unit file may inject abc, nums, gx, EXL, model, ex: then the review follows the correction model (worked examples EX)
+
+def E(d, eg):
+    d['eg'] = eg
+    return d
+
 def rpage(num, r, units, label, body):
     side = 'even' if num % 2 == 0 else 'odd'
     return (f'<div class="page {side}"><div class="hd"><div class="nb">R{r}</div><div class="ln"></div><div class="lb">{label}</div></div>'
@@ -34,10 +40,21 @@ def game_page(R):
     return rpage(R['p'], R['r'], R['units'], 'review game', body)
 
 def skills_page(R):
-    left = (ex(2, R['read_q'], 'i', 6, hs=f'r{R["r"]}a2', body=R['read_doc'] + ol(R['read_items']))
-            + ex(3, R['read_talk'], 'p', 4))
-    right = (ex(4, R['listen_q'], 'i', 6, audio=R['track']['id'], hs=f'r{R["r"]}a4', body=table(['', 'Notes'], [[a, ''] for a in R['listen_rows']], 't wr mt keycol', ['40%', '60%']))
-             + ex(5, 'Language check. Complete the sentences with one word.', 'i', 6, hs=f'r{R["r"]}a5', body=ol([s.replace('___', B()) for s, _ in R['check']])))
+    if R.get('eg_on') and H:
+        exf, abc, nums, gx, EXL = H['ex'], H['abc'], H['nums'], H['gx'], H['EXL']
+        ri = [f'{R["read_items"][0]} <b>{R["read_ex"]}</b>'] + R['read_items'][1:]
+        rows = [[EXL + '&nbsp; ' + R['listen_rows'][0], R['listen_ex']]] + [[a, ''] for a in R['listen_rows'][1:]]
+        tb = table(['', 'Notes'], rows, 't wr mt keycol', ['40%', '60%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
+        ck = [R['check'][0][0].replace('___', '<span class="blank f" style="width:14mm">' + R['check'][0][1][0] + '</span>')] + [t.replace('___', B()) for t, _ in R['check'][1:]]
+        left = (exf(2, R['read_q'], 'i', 6, hs=f'r{R["r"]}a2', body=R['read_doc'] + abc(ri, 1, nums(len(ri))))
+                + exf(3, R['read_talk'], 'p', 4))
+        right = (exf(4, R['listen_q'], 'i', 6, audio=R['track']['id'], hs=f'r{R["r"]}a4', body=tb)
+                 + exf(5, 'Language check. Complete the sentences with one word.', 'i', 6, hs=f'r{R["r"]}a5', body=abc(ck, 1, nums(len(ck)))))
+    else:
+        left = (ex(2, R['read_q'], 'i', 6, hs=f'r{R["r"]}a2', body=R['read_doc'] + ol(R['read_items']))
+                + ex(3, R['read_talk'], 'p', 4))
+        right = (ex(4, R['listen_q'], 'i', 6, audio=R['track']['id'], hs=f'r{R["r"]}a4', body=table(['', 'Notes'], [[a, ''] for a in R['listen_rows']], 't wr mt keycol', ['40%', '60%']))
+                 + ex(5, 'Language check. Complete the sentences with one word.', 'i', 6, hs=f'r{R["r"]}a5', body=ol([s.replace('___', B()) for s, _ in R['check']])))
     body = (f'<div class="kick">Review {R["r"]} · Skills</div><h1>{R["skills_title"]}</h1>'
             f'<div class="cols"><div class="col">{left}</div><div class="col">{right}</div></div>')
     return rpage(R['p'] + 1, R['r'], R['units'], 'skills practice', body)
@@ -48,7 +65,7 @@ def mediation_page(R):
     left = (ex(6, R['med1_q'], 'i', 10, body=f'<div class="text" style="margin-top:2mm;font-size:11.8px;line-height:1.55"><div class="tk">{R["med1_src"][0]}</div>{R["med1_src"][1]}</div>'
                f'<div class="doc" style="margin-top:3mm"><div class="db" style="padding:2.4mm 3.4mm"><b>You</b> {R["med1_start"]}</div></div><div class="lines"><div></div><div></div></div>')
             + box('str', 'Strategy · ' + R['med_strat'][0], f'<p>{R["med_strat"][1]}</p>'))
-    right = (ex(7, R['med2_q'], 'ip', 6, body=R['med2_visual'] + f'<div class="model">{R["med2_model"]}</div>')
+    right = (ex(7, R['med2_q'], 'ip', 6, body=R['med2_visual'] + (H['model'](R['med2_model']) if R.get('eg_on') and H else f'<div class="model">{R["med2_model"]}</div>'))
              + box('ul', 'Useful language · Mediating', '<p><b>Summarising</b> Basically, … · The main point is … · In short, …<br><b>Simplifying</b> In other words, … · What it means is … · So for you, this means …<br><b>Comparing</b> Most / About half / Only a few … · … is twice as … as …<br><b>Checking</b> Does that make sense? · Is that clear?</p>')
              + ex(8, R['med3_q'], 'g', 8))
     body = (DIV_CSS + f'<div class="kick">Review {R["r"]} · Mediation</div><h1>{R["med_title"]}</h1><div class="intro">Mediation means helping other people understand something: you take information from a text, a chart or a conversation and pass it on in a clear, simple way.</div>'
@@ -58,7 +75,12 @@ def mediation_page(R):
 def culture_page(R):
     text = f'<div class="text"><div class="tk">{R["cul_tk"]}</div><h3>{R["cul_h"]}</h3>' + ''.join(f'<p>{p}</p>' for p in R['cul_text']) + '</div>'
     left = text + photo(R['cul_photo'][0], R['cul_photo'][1], R['cul_photo'][2], 'round', 'height:46mm;margin-top:4mm')
-    right = (ex(9, R['cul_q1'], 'ip', 6, body=ol(R['cul_items']))
+    if R.get('eg_on') and H:
+        ci = [f'{R["cul_items"][0]} <b>{R["cul_ex"]}</b>'] + R['cul_items'][1:]
+        q9 = H['ex'](9, R['cul_q1'], 'ip', 6, body=H['abc'](ci, 1, H['nums'](len(ci))))
+    else:
+        q9 = ex(9, R['cul_q1'], 'ip', 6, body=ol(R['cul_items']))
+    right = (q9
              + ex(10, R['cul_q2'], 'g', 8)
              + box('cul', 'Business culture · ' + R['cul_box'][0], f'<p>{R["cul_box"][1]}</p>')
              + box('tip', 'My progress', f'<p>{R["progress"]}</p><div class="lines"><div></div><div></div></div>'))
@@ -72,6 +94,15 @@ def pages(R):
 
 def app_ex(R):
     r = R['r']
+    if R.get('eg_on'):
+        q0 = R['read_quiz'][0][0]
+        g0 = R['listen_gap'][0][0].replace('___', '<b>' + R['listen_ex'] + '</b>')
+        c0 = R['check'][0][0].replace('___', '<b>' + R['check'][0][1][0] + '</b>')
+        return {
+            f'r{r}a2': E(quiz(f'Review {r} · 2 · {R["read_title"]}', R['read_quiz'][1:], note=R.get('read_note')), f'{q0} → <b>{R["read_ex"]}</b>'),
+            f'r{r}a4': E(gap(f'Review {r} · 4 · {R["listen_title"]}', R['listen_gap'][1:], note=R['listen_note'], audio=R['track']['id']), g0),
+            f'r{r}a5': E(gap(f'Review {r} · 5 · Language check', R['check'][1:], note='Complete the sentences with one word.'), c0),
+        }
     return {
         f'r{r}a2': quiz(f'Review {r} · 2 · {R["read_title"]}', R['read_quiz'], note=R.get('read_note')),
         f'r{r}a4': gap(f'Review {r} · 4 · {R["listen_title"]}', R['listen_gap'], note=R['listen_note'], audio=R['track']['id']),
@@ -89,7 +120,7 @@ def tb_pages(R):
             it(2, R['read_title'], 'Individual · 6 min', 6, A(R['tb_read'])),
             it(3, 'Discuss', 'Pairs · 4 min', 4, '<p>Pairs answer in their own words. Encourage follow-up questions.</p>'),
             it(4, R['listen_title'], f'Individual · 6 min · Audio {R["track"]["id"]}', 6, A(R['tb_listen'])),
-            it(5, 'Language check', 'Individual · 6 min', 6, A(' · '.join(f'{i + 1} {a[0]}' for i, (_, a) in enumerate(R['check'])))),
+            it(5, 'Language check', 'Individual · 6 min', 6, A(('EX ' + R['check'][0][1][0] + ' · ' + '  '.join(f'{i} {a[0]}' for i, (_, a) in enumerate(R['check'][1:], 1))) if R.get('eg_on') else ' · '.join(f'{i + 1} {a[0]}' for i, (_, a) in enumerate(R['check'])))),
             bx('st', f'Audioscript {R["track"]["id"]}', f'<p>{html.escape(R["track"]["script"][:420])} …</p>')]},
         str(p + 2): {'title': f'Review {r} · Mediation · {R["med_title"]}', 'items': [
             it(6, 'Simplify a text', 'Individual · 10 min', 10, X('MODEL ANSWER', R['tb_med1'])),
@@ -165,13 +196,14 @@ R2 = {
 
 # ===================== REVIEW 3 · Units 7–9 =====================
 R3 = {
+ 'eg_on': True, 'read_ex': 'At the office, from a colleague.', 'listen_ex': 'two bars were broken', 'cul_ex': 'An upgrade.',
  'r': 3, 'units': '7–9', 'p': 106,
  'game_title': 'The customer is always right', 'winner': 'The first player to reach FINISH is Employee of the Month!',
  'board': [('START', 'st'), ('Apologise in three different ways.', ''), ('Name four problems with a product.', ''), ('Make it polite: <i>Send me the invoice.</i>', ''),
            ('Coffee break! Miss a turn.', 'am'), ('Compare two phones with <i>much</i> and <i>slightly</i>.', ''), ('Say: 1.8 m · 9.4% · 12,500', ''),
            ('Explain: <i>While we were …, …</i>', ''), ('Five-star review! Go forward 2.', 'te'), ('Turn a feature into a benefit.', ''),
            ('Report: <i>"I love it," she said.</i>', ''), ('Describe your phone in three sentences.', ''), ('Use the past passive about your company.', ''),
-           ('One-star review! Go back 2.', 're'), ('Offer a refund or a replacement.', ''), ('What is the best product you own? Why?', ''),
+           ('One-star review! Go back 2.', 're'), ('Offer a refund or a replacement.', ''), ('What is the best product you own? And why?', ''),
            ('Start a pitch with <i>Imagine if …</i>', ''), ('Use LAST for: <i>My order is late.</i>', ''), ('Say three things a customer told you.', ''), ('Tell a 30-second story about a product.', ''),
            ('FINISH · Employee of the Month!', 'st')],
  'strat': ('Strategy · Record yourself', 'Record one answer from the game on your phone. Listen and check: grammar, pronunciation, a sympathetic voice. Then record it again – better!'),
@@ -181,7 +213,7 @@ R3 = {
      "I was looking for a healthy snack for my office when a colleague gave me one of these. It's much less sweet than most bars and nearly as filling as a sandwich.",
      "My first box was damaged when it arrived, so I called customer service. The agent apologised, told me she would send a new box, and it was delivered the next day – with a free sample of the yuzu flavour! Only one star missing: the pack is still hard to open."]),
  'read_items': ['Where did Jun first try the bar?', 'How is it different from most bars?', 'What was the problem with the first box?', "Why isn't the review five stars?"],
- 'read_talk': 'Have you ever written an online review? Was it positive or negative? Why?',
+ 'read_talk': 'Have you ever written an online review? Was it positive or negative? And why?',
  'listen_q': 'Listen to a customer call. Complete the notes.',
  'listen_rows': ['Problem', 'Best before date', 'Solution', 'Flavour chosen', 'Store'],
  'check': [("I'm afraid there ___ to be a problem with your order.", ['seems']), ('Would you mind ___ me the photos?', ['sending']),
@@ -199,7 +231,7 @@ R3 = {
    "AGENT: Perfect. You'll receive the boxes within three days. Thank you for letting us know."},
  'read_title': "Jun's review", 'read_quiz': [
    ('Where did Jun first try the bar?', ['at the office, from a colleague', 'at a trade fair', 'in a supermarket'], 0),
-   ('How is it different from most bars?', ['It is cheaper.', 'It is much less sweet.', 'It is bigger.'], 1),
+   ('How is it different from most bars?', ['It is cheaper.', 'It is bigger.', 'It is much less sweet.'], 2),
    ('What was the problem with the first box?', ['It was late.', 'It was damaged.', 'It was the wrong flavour.'], 1),
    ("Why isn't the review five stars?", ['The pack is hard to open.', 'The agent was rude.', 'The price is high.'], 0)], 'read_note': 'Read the review on page 107.',
  'listen_title': 'A customer call', 'listen_note': 'Listen to the call and complete the notes.',
@@ -225,11 +257,11 @@ R3 = {
  'cul_box': ('Service expectations', 'In some countries, staff are expected to be very formal; in others, friendly and personal. Tipping, waiting times and "the customer is always right" all change from culture to culture.'),
  'progress': 'What can you do better in English now than at the start of Unit 7? Write two things.',
  'tb_game': 'Before playing, revise LAST, polite language, comparatives, the passive and reported speech with quick examples on the board.',
- 'tb_read': '1 at the office, from a colleague  2 It is much less sweet.  3 It was damaged.  4 The pack is hard to open.',
+ 'tb_read': 'EX at the office, from a colleague · 1 It is much less sweet.  2 It was damaged.  3 The pack is hard to open.',
  'tb_listen': 'Problem: two bars were broken · Best before: 12 June · Solution: two new boxes, free · Flavour: yuzu · Store: near Gangnam Station',
  'tb_med1': 'Hi team, a quick summary of the review: the customer loves the taste, especially black rice, but the pack is very hard to open – it tears and makes crumbs. After that it doesn\'t close again. The text on the back is also too small. If we fix the pack, she says she will buy a box every week.',
  'tb_med2': 'Most calls – about four in ten – are about late deliveries. About a quarter are about damaged products. Almost one in five calls is about the pack, which is hard to open. Only a few calls are about the wrong product.',
- 'tb_cul': '1 an upgrade  2 They may never come back.  3 No – they may just want a fast solution.  4 Listen, apologise and ask what would make things right.',
+ 'tb_cul': 'EX an upgrade · 1 They may never come back.  2 No – they may just want a fast solution.  3 Listen, apologise and ask what would make things right.',
 }
 
 # ===================== REVIEW 4 · Units 10–12 =====================
