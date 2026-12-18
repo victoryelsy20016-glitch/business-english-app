@@ -94,8 +94,8 @@ Columnas: ej. 3 · ej. 7 · ej. 9 · ej. 10 · ej. 17 · ej. 18 · ej. 21 · ej.
 | Unidad | 3 | 7 | 9 | 10 | 17 | 18 | 21 | 22 | Proyecto | Estado |
 |---|---|---|---|---|---|---|---|---|---|---|
 | U1 | V4 | G2 | L2 | L7 | E2 | E4 | W1 | W3 | P3 + P4 | hecho |
-| U2 | V5 | G5 | L4 | L5 | E1 | E7 | W2 | W4 | P4 + P5 + P1 + P8 | ajustar 9, 17, 18 y 21 |
-| U3 | (departamentos) | G1 | L3 | L7 | E3 | E5 | W1 | W3 | P2 + P6 | hecho |
+| U2 | V5 | G5 | L4 | L5 | E1 | E7 | W2 | W4 | P4 + P5 + P1 + P8 | v297 (ej. 12: F3 · ej. 19 = completar lo que dicen) |
+| U3 | (departamentos) | G1 | L3 | L7 | E3 | E5 | W1 | W3 | P2 + P6 | hecho (v297: EX y orden mezclado en 17, EX en 18) |
 | U4 | V4 | G3 | L1 | L6 | E1 | E2 | W5 | W4 | P1 + P6 | ajustar 7, 10, 18, 21 y 22 |
 | U5 | V7 | G4 | L4 | L5 | E2 | E4 | W1 | W3 | P1 + P9 + P5 | ajustar 7 y 17 |
 | U6 | V1 | G1 | L1 | L7 | E1 | E5 | W6 | W4 | P4 + P9 + P2 + P8 | ajustar 21 |

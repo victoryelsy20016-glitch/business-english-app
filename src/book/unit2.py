@@ -49,6 +49,8 @@ table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.55)}
 .card b{display:block;margin-bottom:.8mm}.card i{display:block;font-style:normal}
 .opbig{right:15.5mm}
 .l18 .ex.hassub>.abc,.l18 .ex.hassub>div:not(.q){margin-left:5.4mm}.l18 .abc .ol{text-align:left}
+.cbx{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;border-radius:.6mm;background:#fff;text-align:center;font:800 9.4px/3.4mm Inter;color:#16202e;margin-top:.7mm}
+.tf i.on{background:#e4f3ef;position:relative}.tf i.on::after{content:"✓";position:absolute;left:.3mm;top:-1.2mm;font:800 10px Inter;color:#16202e}
 .optags{width:145mm}.optags span{white-space:nowrap}
 </style>"""
 
@@ -91,6 +93,30 @@ def wgrp(label, n=2):
     return f'<div class="wgrp"><div class="gl">{label}</div><div class="gw">' + '<div class="wl"></div>' * n + '</div></div>'
 def pg(fn):
     return lambda: LOCAL_CSS + nogap(fx(fn()))
+def ch(n, a, b, k=None):
+    """Choice (a / b) in a dialogue line: EX underlined in bold, the rest numbered."""
+    if n == 0:
+        a, b = [f'<b><u>{x}</u></b>' if j == k else x for j, x in enumerate((a, b))]
+        lab = EXL
+    else:
+        lab = f'<span class="exl" style="letter-spacing:0">{n}</span>'
+    return f'<span style="white-space:nowrap">{lab}&nbsp;({a}&nbsp;/&nbsp;{b})</span>'
+def lrow(i, ans, t, w='5mm'):
+    """Answer box first (EX filled in), then the text; the rest numbered from 1."""
+    return f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 {w};text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{ans if i == 0 else ""}</span><span>{t}</span></div>'
+def lbox_list(rows, gap='1.2mm'):
+    return f'<div class="abc" style="grid-template-columns:1fr;gap:{gap};margin-top:2.2mm">' + ''.join(lrow(i, a, t) for i, (t, a) in enumerate(rows)) + '</div>'
+def nums(n): return [EXL] + [f'{i}.' for i in range(1, n)]
+from tfkit import CSS as TFCSS
+def lrows_ex(first, items):
+    """True / false rows with a worked example first (EX, T or F ticked); the rest numbered from 1."""
+    t, ok = first
+    tf_ex = '<span class="tf"><i class="on"></i>T <i></i>F</span>' if ok else '<span class="tf"><i></i>T <i class="on"></i>F</span>'
+    rows = f'<div class="trow"><span class="tx"><span class="exl" style="padding-top:.6mm">EX</span><span>{t}</span></span>{tf_ex}</div>'
+    rows += ''.join(f'<div class="trow"><span class="tx"><span>{i + 1}.</span><span>{x}</span></span><span class="tf"><i></i>T <i></i>F</span></div>' for i, x in enumerate(items))
+    return TFCSS + '<div class="trows" style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + rows + '</div>'
+CBX = '<span class="cbx" style="flex:0 0 3.6mm">{}</span>'
+
 
 IC = {'mail': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
       'chat': '<rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21l3-4"/>',
@@ -204,14 +230,16 @@ def p22():
     parts = text.split('<p>')
     text = parts[0] + ''.join(f'<p><span class="pl">{n}</span>{p}' for n, p in enumerate(parts[1:], 1))
     left = [text.replace('<div class="text">', '<div class="text" style="font-size:12.2px;line-height:1.56;margin-bottom:4mm">'),
-            ex(9, 'Read the text quickly. Which sentence is the best summary?', 'i', 2, hs='u2a9', body=abc(['Email is always better than chat.', 'Each channel is good for different kinds of messages.', 'People send too many messages at work.']))]
-    right = [photo('u2-reading', 'A woman at her desk with a laptop and a phone', '', 'round', 'height:31mm;margin-bottom:3.6mm'),
-             ex(10, 'True or false?', 'i', 5, hs='u2a10', body=lrows(['Most communication problems are caused by grammar mistakes.', 'Email is good for people in other time zones.',
-                 'Chat messages are easy to find later.', 'After a call, it is a good idea to send a summary.', 'The writer thinks difficult feedback should be given by email.'], TF, 'u u3')),
-             ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc(['a series of emails on one topic (paragraph&nbsp;2) <b>thread</b>'] + [gl(t, 22) for t in [
+            box('cul', 'Business culture · Direct or indirect?', "<p>In some cultures, people say exactly what they mean: <i>'Send me the report by Friday.'</i> In others, requests are softer: <i>'I was wondering if the report might be ready by Friday?'</i> Both are polite – in their own culture. Which style is more common in your country? How could this cause problems in an international team?</p>")]
+    right = [ex(9, 'Which paragraph (1–6) …? Write the number.', 'i', 4, hs='u2a9', body=lbox_list([
+                ('… lists three questions to ask yourself?', '6'), ('… compares one call with a lot of emails?', ''), ('… mentions messages late in the evening?', ''),
+                ('… gives the number of messages per day?', ''), ('… says when to stop writing emails?', ''), ('… mentions celebrating success?', '')], '1mm')),
+             ex(10, 'True or false?', 'i', 5, hs='u2a10', body=lrows_ex(('Most communication problems are caused by grammar mistakes.', False), ['Email is good for people in other time zones.',
+                 'Chat messages are easy to find later.', 'The writer thinks difficult feedback should be given by email.', 'After a call, it is a good idea to send a summary.'])),
+             ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc(['a series of emails on one topic (paragraph&nbsp;2) → <b>thread</b>'] + [gl(t, 22) for t in [
                  'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']],
-                 labels=['<span style="font:700 9.4px Montserrat;color:#7b8796">Ex.</span>', 'a)', 'b)', 'c)'])),
-             box('cul', 'Business culture · Direct or indirect?', "<p>In some cultures, people say exactly what they mean: <i>'Send me the report by Friday.'</i> In others, requests are softer and the context matters more: <i>'I was wondering if the report might be ready by Friday?'</i> Both are polite – in their own culture. Which style is more common in your country? How could this cause problems in an international team?</p>")]
+                 labels=[EXL, '1.', '2.', '3.'])),
+             ]
     return UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right)
 
 def p23():
@@ -219,12 +247,12 @@ def p23():
         ['Making a request', 'Can you …? · Could you …?', 'Would you mind + -ing …? · I was wondering if you could …'], ['Saying yes', 'Sure. · No problem. · Of course.', "Not at all. · I'd be happy to."],
         ['Saying no politely', "Sorry, I can't today.", "I'm afraid I won't be able to … · Unfortunately, …"], ['Asking for time', 'Can I get back to you on that?', 'Would it be possible to send it on Monday?'],
         ['Following up', 'Just checking: did you get my email?', "I'm writing to follow up on …"]], 't keycol vt', ['24%', '34%', '42%'])
-    dl = dlg2([('L', 'Verdeo Snacks, Leo Martins speaking.'), ('E', 'Hello, Mr Martins. This is Emma Visser from Nordhaven Shipping. Tom Clarke gave me your number.'),
-               ('L', 'Oh, hello. Please, call me Leo.'), ('E', f"Thank you, Leo. (1) {bl(40)} help me. We're preparing a quote for your shipment to Busan."),
-               ('L', 'Of course. What do you need to know?'), ('E', f'(2) {bl(28)} how many containers you need?'), ('L', 'Two for the first order.'),
-               ('E', f'Great. And (3) {bl(22)} when the goods will be ready?'), ('L', f"(4) {bl(20)} I'm not sure yet. Can I get back to you on that?"),
-               ('E', f'(5) {bl(22)}. Would you mind sending me an email when you know?'), ('L', f"(6) {bl(22)}. I'll do it by Friday."), ('E', 'Perfect. Thanks, Leo.')], '12.4px')
-    left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Complete the call with polite expressions. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
+    dl = dlg2([('L', f"Verdeo Snacks, Leo Martins {ch(0, 'speaking', 'talking', 0)}."), ('E', 'Hello, Mr Martins. This is Emma Visser from Nordhaven Shipping. Tom Clarke gave me your number.'),
+               ('L', 'Oh, hello. Please, call me Leo.'), ('E', f"Thank you, Leo. I was wondering {ch(1, 'if you could', 'could you')} help me. We're preparing a quote for your shipment to&nbsp;Busan."),
+               ('L', 'Of course. What do you need to know?'), ('E', f"Could you tell me how many containers {ch(2, 'do you need', 'you need')}?"), ('L', 'Two for the first order.'),
+               ('E', f"Great. And do you know when {ch(3, 'the goods will be', 'will the goods be')} ready?"), ('L', f"{ch(4, 'I fear', "I'm afraid")} I'm not sure yet. Can I {ch(5, 'come back', 'get back')} to you on&nbsp;that?"),
+               ('E', f"{ch(6, 'No problem', 'No worry')}. Would you mind {ch(7, 'sending', 'to send')} me an email when you&nbsp;know?"), ('L', f"{ch(8, 'Yes, I mind', 'Not at all')}. I'll do it by Friday."), ('E', 'Perfect. Thanks, Leo.')], '12.2px')
+    left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Underline the correct expression in each line. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
                body=dl)]
     right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body=lrows(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'], AB)
                  + '<p style="font-size:11.2px;color:#5d6b7e">A friendly voice goes up and down more. A flat voice can sound bored or even rude – even when the words are polite.</p>'), 'u2L13'),
@@ -247,13 +275,14 @@ def p24():
     screen = (f'<div style="background:#13223a;border-radius:2.6mm;padding:2.6mm;display:flex;gap:2.6mm;margin-bottom:4.4mm">'
               f'{tile("u2-call-leo", "Leo · São Paulo · 8:02 a.m.", mute)}{tile("u2-call-hana", "Hana · Seoul · 8:02 p.m.", join)}</div>')
     left = [ex(16, 'Look at the screen. How do you think Leo feels? What will they talk about?', 'p', 3),
-            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and choose the correct answer. Listen for the answers to 18 and 19 too.', 'i', 4, audio='2.4', hs='u2a20', body=abc([qi('Leo thanks Hana for …', ['<b>staying late</b>', 'sending the link', 'reading his email']), qi('The recruitment process usually takes about …', ['two weeks', 'six weeks', 'three months']),
-                qi('Tom joins the call because he wants …', ['a link', 'a job', 'the delivery dates'])], 1, [EXL, '1.', '2.'])),
-            lex(ex(18, "Listen again and complete Hana's notes. Then do activity 19.", 'i', 5, audio='2.4b', body=table(["Hana's notes", ''], [[EXL + '&nbsp; Job', 'marketing assistant'], ['Leo sends the job description on', ''], ['Office or home?', ''], ['Next call', '']], 't mt wr keycol', ['48%', '52%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)), 'u2L21')]
-    right = [ex(19, 'Who says it – Leo (L), Hana (H) or Tom (T)? Then check your answers in the audioscript on page 157.', 'i', 3, hs='u2a22', body=lrows([
-                'Could you tell me how long the process usually takes?', 'I was wondering if you could send me a short job description.', 'Can I get back to you on that?',
-                'Would you mind sending me the link?', "Not at all. I'll put it in the chat now.", "Let's touch base again next Friday."], LB, 'u').replace('text-align:left">1.<', 'text-align:left">' + EXL + '<', 1).replace('<span class="lbox"></span>', '<span class="lbox x">L</span>', 1)
-                    .replace('left">2.<', 'left">1.<').replace('left">3.<', 'left">2.<').replace('left">4.<', 'left">3.<').replace('left">5.<', 'left">4.<').replace('left">6.<', 'left">5.<')),
+            ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='2.4', hs='u2a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(
+                f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm">{CBX.format("✓" if n == EXL else "")}<span>{t}</span></span></div>' for n, t in zip(nums(6), [
+                'It is evening in Seoul.', "Hana hasn't read Leo's email yet.", "Verdeo's launch is in September.", 'Hana wants a long, detailed job description.',
+                'Tom apologises for interrupting.', 'Tom has a question for Leo too.'])) + '</div>'),
+            ex(18, 'Listen again. The summary below has five mistakes. Find them and correct them. Then do activity 19.', 'i', 5, audio='2.4b', hs='u2L21',
+               body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Summary</b> · Episode 2</div><div class="db" style="line-height:1.6;font-size:12.4px">Hana asks Leo to send a job description, and Leo says he can send it&nbsp;on&nbsp;{EXL}&nbsp;<s>Friday</s>&nbsp;<b>Wednesday</b>. The new marketing assistant will probably work two days a week in the office. The recruitment process usually lasts about four weeks. Then Tom joins the call: he would like Hana to send him a report. Leo promises to email Tom the prices tomorrow. At the end, Hana tells Leo to check his camera next&nbsp;time.</div></div>')]
+    right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 157.', 'i', 4, hs='u2a22', body=abc(['Thanks for <b>staying</b> late, Hana.', f"You'd&nbsp;{bl(16)} a marketing assistant, right?",
+                f'Could you tell me how long the process usually&nbsp;{bl(16)}?', f'Would Wednesday&nbsp;{bl(12)} OK?', f'Can I get&nbsp;{bl(14)} to you on that?', f"Let's touch&nbsp;{bl(14)} again next Friday?"], 1, nums(6))),
              ex(20, "Discuss. What are the 'rules' for video calls in your company or country? Camera on or off? Who speaks first? Is it OK to eat?", 'g', 5),
              box('tip', 'Next in Connected', "<p>Episode 3: <i>Welcome to Verdeo</i> – Hana visits Verdeo's office in São Paulo.</p>")]
     body = f'''<span class="conn"><span class="ci">{ICONS["link"]}</span>CONNECTED · Episode 2</span>
@@ -264,19 +293,21 @@ def p24():
     return UN.P(24, 'Connected · Episode 2', body)
 
 def p25():
-    m = mail('<b>From:</b> Leo Martins &nbsp; <b>To:</b> Hana Kim', [
-        '<span class="hl1">Subject: Marketing assistant – candidate profiles by 15 May?</span>', '<span class="hl6">Dear Hana,</span>',
-        '<span class="hl2">Thank you for your call yesterday. It was very helpful to hear how recruitment works in Seoul.</span>',
-        '<span class="hl3">As we discussed, we would like to hire a marketing assistant for our Seoul office before the launch in September. Could you send me three or four candidate profiles by 15 May?</span>',
-        '<span class="hl4">Ideally, candidates should speak Korean and English and have some experience in food or retail marketing. I would also be grateful if you could let me know your fees for this kind of search.</span>',
-        '<span class="hl5">If you need any more information, please let me know.</span>', '<span class="hl6">Best regards,<br>Leo Martins<br>Marketing Manager · Verdeo Snacks · São Paulo</span>'])
+    def para(i, n, t):
+        lab = f'<span class="exl" style="flex:0 0 5mm;text-align:right">EX</span>' if i == 0 else '<span style="flex:0 0 5mm"></span>'
+        return f'<div style="display:flex;gap:2mm;align-items:flex-start">{lab}<span class="lbox{" x" if i == 0 else ""}" style="margin-top:.4mm">{n if i == 0 else ""}</span><span>{t}</span></div>'
+    paras = [('As we discussed, we would like to hire a marketing assistant for our Seoul office before the launch in September. Could you send me three or four candidate profiles by 15 May?', 2),
+             ('If you need any more information, please let me know.', None),
+             ('Thank you for your call yesterday. It was very helpful to hear how recruitment works in Seoul.', None),
+             ('Ideally, candidates should speak Korean and English and have some experience in food or retail marketing. I would also be grateful if you could let me know your fees for this kind of search.', None)]
+    m = mail('<b>From:</b> Leo Martins &nbsp; <b>To:</b> Hana Kim', ['<b>Subject:</b> Marketing assistant – candidate profiles by 15&nbsp;May?', 'Dear Hana,']
+             + [para(i, n, t) for i, (t, n) in enumerate(paras)] + ['Best regards,<br>Leo Martins<br>Marketing Manager · Verdeo Snacks · São Paulo'])
     left = [m, '<div style="height:4mm"></div>',
-            ex(21, "Match each colour in Leo's email to its purpose.", 'i', 4, hs='u2a16', body=abc(['the request and the deadline', 'context: why you are writing', 'details of the request', 'offer of help', 'a clear subject line', 'greeting and closing'], 2, ['a)', 'd)', 'b)', 'e)', 'c)', 'f)'])
-                + '<div class="ckey">' + ''.join(f'<div><span class="rk s"></span><span class="sw {c}"></span><span>{n}</span></div>' for c, n in [('hl1', 'blue'), ('hl2', 'teal'), ('hl3', 'amber'), ('hl4', 'purple'), ('hl5', 'red'), ('hl6', 'grey')]) + '</div>'),
+            ex(21, "The paragraphs of Leo's email above are in the wrong order. Number them 1–4.", 'i', 3, hs='u2a16'),
             ex(22, 'Rewrite this chat message as a polite email to a client.', 'ip', 5, body='<div class="wbox" style="font-size:12.4px;color:#16202e;background:#fff;border:1.2px solid #dde3ea">hey, need the signed contract asap. send by fri?? thx</div><div class="lines"><div></div><div></div><div></div></div>')]
-    right = [box('ul', 'Useful phrases', '<div class="pg"><b>Context</b><span>Thank you for … · Following our call, … · As we discussed, …</span></div>'
-                 '<div class="pg"><b>Request</b><span>Could you …? · I would be grateful if you could … · Would it be possible to …?</span></div>'
-                 '<div class="pg"><b>Deadline</b><span>by Friday · before the end of the month · at your earliest convenience</span></div>'
+    right = [box('ul', 'Useful phrases', '<div class="pg"><b>Asking</b><span>Could you …? · I would be grateful if you could … · Would it be possible to …?</span></div>'
+                 '<div class="pg"><b>Timing</b><span>by Friday · before the end of the month · at your earliest convenience</span></div>'
+                 '<div class="pg"><b>Opening</b><span>Thank you for … · Following our call, … · As we discussed, …</span></div>'
                  '<div class="pg"><b>Closing</b><span>If you need any more information, please let me know. · I look forward to hearing from you.</span></div>'),
              box('str', 'Strategy · Write a subject line that works', '<p>Put the topic and the action in the subject line: <i>Q3 report – comments by Monday?</i> is better than <i>Report</i>.</p>'),
              ex(23, "Write a request email (80–120 words) to a supplier, a colleague or a university office. Use Leo's email as a model.", 'i', 12, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]

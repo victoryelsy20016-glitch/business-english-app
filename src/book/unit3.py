@@ -33,6 +33,7 @@ table.t.wr td.exc{background:#e4f3ef!important;font-weight:600}
 .wbox s{text-decoration:line-through;text-decoration-thickness:.35mm;color:#8a96a6}
 table.t:not(.wr) td+td,table.t:not(.wr) th+th{border-left:1px solid #d5dde6}
 table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.55)}
+.tf i.on{background:#e4f3ef;position:relative}.tf i.on::after{content:"✓";position:absolute;left:.3mm;top:-1.2mm;font:800 10px Inter;color:#16202e}
 .exl{font:700 9.4px/1 Montserrat;letter-spacing:.18em;color:#7b8796;text-transform:uppercase;font-style:normal}
 </style>"""
 
@@ -62,6 +63,14 @@ def lrows(items, box, cls='u u3'):
     return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(
         f'<div class="arow {cls}"><span class="tx" style="display:flex;gap:.8mm"><span style="flex:0 0 5.6mm;text-align:left">{i + 1}.</span><span>{t}</span></span>{box}</div>' for i, t in enumerate(items)) + '</div>'
 EX = '<span class="exl">EX</span>'
+from tfkit import CSS as TFCSS
+def lrows_ex(first, items):
+    """True / false rows with a worked example first (EX, T or F ticked); the rest numbered from 1."""
+    t, ok = first
+    tf_ex = '<span class="tf"><i class="on"></i>T <i></i>F</span>' if ok else '<span class="tf"><i></i>T <i class="on"></i>F</span>'
+    rows = f'<div class="trow"><span class="tx"><span class="exl" style="padding-top:.6mm">EX</span><span>{t}</span></span>{tf_ex}</div>'
+    rows += ''.join(f'<div class="trow"><span class="tx"><span>{i + 1}.</span><span>{x}</span></span><span class="tf"><i></i>T <i></i>F</span></div>' for i, x in enumerate(items))
+    return TFCSS + '<div class="trows" style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + rows + '</div>'
 EXL = EX
 def model(t): return f'<div class="model"><small>EX</small>{t}</div>'
 def pg(fn):
@@ -201,10 +210,11 @@ def p33():
 
 def p34():
     left = [ex(16, 'Look at the photo. What do you think Hana and Tom want to see at Verdeo? What questions will they ask?', 'p', 3),
-            ex(17, 'Read activities 18 and 19 first. Then listen to the episode and number the places in the order they visit them. Listen for the answers to 18 and 19 too.', 'i', 4, audio='3.3', hs='u3a20',
-               body='<div class="ord" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div><span class="lbox"></span><span>{p}</span></div>' for p in ['the lab', 'the marketing area', 'the canteen', 'the warehouse']) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='3.3b', hs='u3a21', body=lrows(['Verdeo moved into this building two years ago.', 'The marketing team is designing the packaging for Korea.',
-                'New flavours are tested by customers in the lab.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.'], TF))]
+            ex(17, 'Listen to the episode and number the places in the order they visit them (1&nbsp;=&nbsp;first, 4&nbsp;=&nbsp;last).', 'i', 4, audio='3.3', hs='u3a20',
+               body='<div class="ord" style="grid-template-columns:1fr;gap:1.4mm">' + ''.join(f'<div><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{"3" if i == 0 else ""}</span><span>{p}</span></div>'
+                   for i, p in enumerate(['the canteen', 'the lab', 'the warehouse', 'the marketing area'])) + '</div>'),
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='3.3b', hs='u3a21', body=lrows_ex(('Verdeo moved into this building two years ago.', True), ['New flavours are tested by customers in the lab.',
+                'The marketing team is designing the packaging for Korea.', 'Hana wants to know about the company culture.', 'Helena is waiting for them in the canteen.']))]
     right = [ex(19, 'Complete what Leo says. Then check your answers in the audioscript on page 158.', 'i', 4, hs='u3a22', body=abc(['Let me <b>show</b> you around.', f'This is {B()} the magic happens.',
                 f"They're {B()} on the campaign for Korea at the moment.", f'All our new flavours {B()} here first.', f"I'd like you to {B()} Diego. He's in {B()} of logistics."], 1, [EX, '1.', '2.', '3.', '4.'])),
              ex(20, 'Discuss. If a visitor came to your workplace or school, where would you take them first? What would you not show them?', 'g', 5),
