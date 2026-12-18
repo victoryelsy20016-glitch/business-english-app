@@ -77,7 +77,7 @@ EX = {
  'u10a6': E(quiz('6 · First or second conditional?', [
    ('In "If we sold at 1,200", the situation is …', ['real', 'imaginary'], 1),
    ('In the second conditional, if is followed by the …', ['Past Simple', 'Present Simple'], 0),
-   ('In the other half of the sentence, we use …', ['will', 'would or could'], 1),
+   ('In the other part of the sentence, we use …', ['will', 'would or could'], 1),
    ('Negotiators often use the second conditional because it sounds …', ['more direct', 'softer'], 1),
    ('"Unless" means …', ['if not', 'if'], 0)],
    note='Look at the table on page 113.'), 'In the first sentence, the situation is … → <b>real and possible</b>'),
@@ -96,7 +96,7 @@ EX = {
    ('In rule 4, how should you treat the people in a negotiation?', ['hard on people, soft on problems', 'You should not talk to them.', 'hard on the problem, soft on the people'], 2),
    ('In rule 2, "Our margins are very small" is …', ['a position', 'an interest'], 1)]), 'In rule 1, what is a BATNA? → <b>What you will do if there is no deal.</b>'),
  'u10a11': E(gap('11 · Words from the text', [('the profit made on each product (2) → ___', ['margins']),
-   ('full of new, clever ideas (2) → ___', ['creative']), ('with strong feelings (4) → ___', ['emotional'])]), 'feeling sure about yourself (1) → <b>confidence</b>'),
+   ('full of new, clever ideas (2) → ___', ['creative']), ('with strong feelings (4) → ___', ['emotional'])]), 'the feeling of being sure about yourself (1) → <b>confidence</b>'),
  'u10a12': E(gap('12 · Making proposals', [('What ___ we looked at the volume?', ['if']),
    ('If you ___ 30,000 bars a month, we could go down to 1,400.', ['ordered']), ('1,350 might be possible, as ___ as you agree to a twelve-month contract.', ['long']),
    ('Twelve months … only ___ you give us exclusivity in convenience stores.', ['if']), ("Exclusivity is a big step. We'd ___ to discuss it with our CEO.", ['need'])], note='need · if · long · ordered · if', audio='10.2'),
