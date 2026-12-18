@@ -55,7 +55,7 @@ El diálogo del libro es siempre el audioscript palabra por palabra y termina en
 - **F5** Completar palabras del diálogo con la primera letra dada.
 - **F6** Emparejar cada pregunta del diálogo con su respuesta.
 Reparto: U9 F2 · U10 F3 · U11 F4 · U12 F5.
-**Pendiente al final (después de U12):** U1–U8 usan todas F1; cambiar el ej. 12 de algunas para que ninguna repita el formato de la anterior (p. ej. U2 F3, U4 F2, U6 F6, U8 F4).
+Reparto en U1–U8 (v297–v300): U1 F1 · U2 F3 · U3 F1 · U4 F2 · U5 (escuchar y completar un mensaje) · U6 F6 · U7 F1 · U8 F4.
 
 ### Episodio (ej. 17 y 18)
 - **E1** "Listen to the episode and tick (✓) the true sentences."
@@ -106,4 +106,12 @@ Columnas: ej. 3 · ej. 7 · ej. 9 · ej. 10 · ej. 17 · ej. 18 · ej. 21 · ej.
 | U11 | V1 | G3 | L2 | L5 | E3 | E6 | W5 | W3 | P2 + P9 + P7 | v295 (ej. 4: V6 · ej. 12: F4) |
 | U12 | V7 | G2 | L1 | L7 | E2 | E5 | W1 | W3 | P1 + P7 | v296 (ej. 4: V5 · ej. 12: F5 · P7 = "one strength, one thing to improve") |
 
-Orden de trabajo: U7 (v291) → U8 (v292) → U9 (v293) → U10 (v294) → U11 (v295) → U12 (v296), un PR por unidad; ahora, los ajustes de U1–U6 y el ej. 12 de U1–U8.
+Orden de trabajo: U7 (v291) → U8 (v292) → U9 (v293) → U10 (v294) → U11 (v295) → U12 (v296) → U2 (v297) → U4 (v298) → U5 y U6 (v299) → ej. 4, ej. 12 de U8 y pronunciación (v300). Terminado.
+
+## Ej. 4 (vocabulario, segunda actividad)
+
+U1 V5 · U2 V3 (tres listas) · U3 V5 · U4 V9 · U5 V5 · U6 V7 (4a) · U7 V6 · U8 V5 · U9 V9 · U10 V5 · U11 V6 · U12 V5. Ninguna unidad repite el de la anterior.
+
+## Pronunciación (ej. 13–15)
+
+Mecánicas: U1 palabra acentuada + flechas ↗ ↘ · U2 elegir la versión (a / b) · U3 marcar la sílaba + columnas · U4 palabra acentuada · U5 rodear lo que oyes · U6 qué sonidos se unen · U7 elegir la versión (a / b) · U8 subrayar · U9 escribir los números (dictado) · U10 elegir la versión (a / b) · U11 pausas y subrayar · U12 elegir la versión (a / b). Ninguna unidad repite la mecánica de la anterior; todas con EX.

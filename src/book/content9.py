@@ -79,10 +79,9 @@ EX = {
    ('MARINA: So, Leo, how did the influencer test go? → ___', ['1']), ("LEO: Sales went up by 65%. Almost two thirds of customers said they had seen the bars … → ___", ['4']),
    ('MARINA: Any negative comments? → ___', ['5']), ('LEO: Better than we expected. Three videos were posted in four weeks. … → ___', ['2'])],
    note='Number the lines of the conversation in the correct order (1 = first, 6 = last). Then listen and check.', audio='9.2'), 'MARINA: And sales? → <b>3</b>'),
- 'u9L13': E(quiz('13 · Numbers and percentages', [
-   ('Which number do you hear? (1)', ['9.14%', '9.4%'], 1), ('Which number do you hear? (2)', ['65%', '56%'], 0), ('Which number do you hear? (3)', ['12,500', '12,050'], 0),
-   ('Which number do you hear? (4)', ['3/2', '2/3'], 1), ('Which number do you hear? (5)', ['1:5', '5:1'], 1)],
-   note='Listen and choose the number you hear.', audio='9.3'), '<b>1.8 million</b> (not 1.08 million)'),
+ 'u9L13': E(gap('13 · Numbers and percentages', [('1. ___', ['9.4%', '9.4 %', '9.4 percent', '9.4 per cent', 'nine point four percent']), ('2. ___', ['65%', '65 %', '65 percent', '65 per cent', 'sixty-five percent']),
+   ('3. ___', ['12,500', '12500', '12 500', '12.500', 'twelve thousand five hundred']), ('4. ___', ['2/3', 'two thirds', 'two-thirds']), ('5. ___', ['5:1', '5 to 1', 'five to one'])],
+   note='Listen and write the numbers you hear.', audio='9.3'), '<b>1.8 million</b>'),
  'u9a16': E(quiz("21 · Ji-woo's draft", [
    ('"We gave out 5,000 bars at three stations."', ['5,000 bars were given out at three stations.', '5,000 bars gave out at three stations.', 'We were giving loads of bars at three stations.'], 0),
    ('"Loads more people bought them – sales up 20%!"', ['Sales were up loads, about 20%.', 'Sales rose by 20%.', 'People bought a lot more bars!'], 1),
@@ -146,7 +145,7 @@ PAGES = {
  '101': {'title': 'Functional language · The figures show that …', 'items': [
    it('', '', '', 0, "<p><b>Useful language.</b> Go through the table. Ask: <i>Which phrases describe results? Which start a pitch?</i></p>"),
    it(12, 'Order the conversation', 'Individual → pairs · 6 min · Audio 9.2', 6, A('EX And sales? 3 · 1 So, Leo, how did …  2 Better than we expected …  4 Sales went up …  5 Any negative comments?  6 Some told us …') + X('TIP', 'Students look for links between the lines: a question and its answer, <i>And sales?</i> after the views. Then they read the conversation in pairs.')),
-   it(13, 'Numbers and percentages', 'Individual · 4 min · Audio 9.3', 4, A('EX 1.8 million · 1 9.4%  2 65%  3 12,500  4 2/3  5 5:1') + X('WATCH OUT', 'No <i>-s</i>: <i>two million</i>, <i>five thousand</i>, <i>percent</i>. Decimals with <i>point</i>, not <i>comma</i>.')),
+   it(13, 'Numbers and percentages', 'Individual · 4 min · Audio 9.3', 4, A('EX 1.8 million · 1 9.4%  2 65%  3 12,500  4 2/3 (two thirds)  5 5:1') + X('WATCH OUT', 'No <i>-s</i>: <i>two million</i>, <i>five thousand</i>, <i>percent</i>. Decimals with <i>point</i>, not <i>comma</i>.')),
    it(14, 'Repeat', 'Pairs · 3 min · Audio 9.3', 3, "<p>Student A writes six numbers; Student B says them. Then swap.</p>"),
    it(15, 'Report results', 'Pairs · 8 min', 8, "<p>Students use the data card to report a campaign in one minute, with the passive, two numbers and one customer comment.</p>")]},
  '102': {'title': 'Connected · Episode 9: Going viral', 'items': [

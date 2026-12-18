@@ -1369,6 +1369,48 @@ const BOOK = {
      "note": "Listen again. True or false? Then do activity 19.",
      "audio": "3.3b",
      "eg": "Verdeo moved into this building two years ago. → <b>True</b>"
+    },
+    "u2L13": {
+     "title": "13–14 · Polite intonation",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1. Would you mind waiting a moment?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2. Sorry, could you repeat that?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3. Thanks so much!",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "A friendly voice …",
+       "options": [
+        "stays flat",
+        "goes up and down more",
+        "is very fast"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen. Which version sounds friendly?",
+     "audio": "2.3",
+     "eg": "Could you send me the file? → <b>b</b>"
     }
    },
    "card": "pages/card-u1.jpg"
@@ -1461,7 +1503,7 @@ const BOOK = {
      "vec": "5b28dc98"
     },
     {
-     "img": "pages/p023.jpg?v=269f2774",
+     "img": "pages/p023.jpg?v=668bbf58",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1486,8 +1528,8 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "66c61763",
-     "vec": "94aa6d78"
+     "hd": "e6106615",
+     "vec": "dfc1257b"
     },
     {
      "img": "pages/p024.jpg?v=6814d584",
@@ -2040,20 +2082,10 @@ const BOOK = {
     },
     "u2L13": {
      "title": "13–14 · Polite intonation",
-     "note": "Listen. Which version sounds friendly?",
      "type": "quiz",
-     "audio": "2.3",
      "items": [
       {
-       "q": "1. Could you send me the file?",
-       "options": [
-        "a",
-        "b"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "2. Would you mind waiting a moment?",
+       "q": "1. Would you mind waiting a moment?",
        "options": [
         "a",
         "b"
@@ -2061,7 +2093,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "3. Sorry, could you repeat that?",
+       "q": "2. Sorry, could you repeat that?",
        "options": [
         "a",
         "b"
@@ -2069,7 +2101,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "4. Thanks so much!",
+       "q": "3. Thanks so much!",
        "options": [
         "a",
         "b"
@@ -2085,7 +2117,10 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "note": "Listen. Which version sounds friendly?",
+     "audio": "2.3",
+     "eg": "Could you send me the file? → <b>b</b>"
     },
     "u2L21": {
      "title": "18 · Correct the summary",
@@ -3763,6 +3798,48 @@ const BOOK = {
      ],
      "note": "The paragraphs of Leo's email on page 25 are in the wrong order. Number them 1–4.",
      "eg": "\"As we discussed, we would like to hire …\" → paragraph <b>2</b>"
+    },
+    "u2L13": {
+     "title": "13–14 · Polite intonation",
+     "type": "quiz",
+     "items": [
+      {
+       "q": "1. Would you mind waiting a moment?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "2. Sorry, could you repeat that?",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 0
+      },
+      {
+       "q": "3. Thanks so much!",
+       "options": [
+        "a",
+        "b"
+       ],
+       "answer": 1
+      },
+      {
+       "q": "A friendly voice …",
+       "options": [
+        "stays flat",
+        "goes up and down more",
+        "is very fast"
+       ],
+       "answer": 1
+      }
+     ],
+     "note": "Listen. Which version sounds friendly?",
+     "audio": "2.3",
+     "eg": "Could you send me the file? → <b>b</b>"
     }
    },
    "card": "pages/card-u3.jpg"
@@ -3801,7 +3878,7 @@ const BOOK = {
      "vec": "019f1341"
     },
     {
-     "img": "pages/p044.jpg?v=5a3ef87d",
+     "img": "pages/p044.jpg?v=41be6662",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3815,8 +3892,8 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "f1bb058a",
-     "vec": "457d07e9"
+     "hd": "34d401e5",
+     "vec": "ed252e2d"
     },
     {
      "img": "pages/p045.jpg?v=26a3ec14",
@@ -4161,39 +4238,38 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "We didn't ___ a decision on the budget.",
+       "q": "We didn't r___ a decision on the budget.",
        "answer": [
-        "reach",
-        "make"
+        "reach"
        ]
       },
       {
-       "q": "Marina wants to ___ it until next week.",
+       "q": "Marina wants to p___ it until next week.",
        "answer": [
-        "postpone",
-        "put off"
+        "postpone"
        ]
       },
       {
-       "q": "I took the ___ – they're in the shared folder.",
+       "q": "I took the m___ – they're in the shared folder.",
        "answer": [
         "minutes"
        ]
       },
       {
-       "q": "Please read your ___ points before Friday.",
+       "q": "Please read your a___ points before Friday.",
        "answer": [
         "action"
        ]
       },
       {
-       "q": "Next time, let's ___ to the agenda!",
+       "q": "Next time, let's s___ to the agenda!",
        "answer": [
         "stick"
        ]
       }
      ],
-     "eg": "Our meeting yesterday <b>ran</b> over time again."
+     "note": "The first letter of each word is given. Write the whole word.",
+     "eg": "Our meeting yesterday r___ over time again. → <b>ran</b>"
     },
     "u4a6": {
      "title": "6 · Opinions and suggestions",
@@ -5876,7 +5952,7 @@ const BOOK = {
      "vec": "63569e88"
     },
     {
-     "img": "pages/p064.jpg?v=649ade05",
+     "img": "pages/p064.jpg?v=c7def39f",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5895,8 +5971,8 @@ const BOOK = {
        "ex": "u6a4b"
       }
      ],
-     "hd": "bde149e6",
-     "vec": "87571e0a"
+     "hd": "d1408822",
+     "vec": "1678471f"
     },
     {
      "img": "pages/p065.jpg?v=e7e2b534",
@@ -6244,40 +6320,51 @@ const BOOK = {
     },
     "u6a4": {
      "title": "4a · Leo's message",
-     "type": "gap",
+     "type": "quiz",
      "items": [
       {
        "q": "So I'll miss my ___ flight in Tokyo.",
-       "answer": [
+       "options": [
+        "boarding",
         "connecting"
-       ]
+       ],
+       "answer": 1
       },
       {
        "q": "I've got a boarding ___ for the next one.",
-       "answer": [
-        "pass"
-       ]
+       "options": [
+        "pass",
+        "list"
+       ],
+       "answer": 0
       },
       {
        "q": "So I'll ___ in at the hotel around midnight.",
-       "answer": [
+       "options": [
+        "book",
         "check"
-       ]
+       ],
+       "answer": 1
       },
       {
-       "q": "Can you send me the guest ___ for Monday's dinner?",
-       "answer": [
-        "list"
-       ]
+       "q": "Can you send me the ___ list for Monday's dinner?",
+       "options": [
+        "venue",
+        "guest"
+       ],
+       "answer": 1
       },
       {
-       "q": "PS I'll have terrible jet ___ tomorrow!",
-       "answer": [
-        "lag"
-       ]
+       "q": "PS I'll have terrible ___ tomorrow!",
+       "options": [
+        "jet lag",
+        "itinerary"
+       ],
+       "answer": 0
       }
      ],
-     "eg": "Hi Hana, bad news! My flight is <b>delayed</b> – seven hours late."
+     "note": "Choose the correct word or expression.",
+     "eg": "My flight is ___ – seven hours late. → <b>delayed</b>"
     },
     "u6a4b": {
      "title": "4b · At the lost luggage desk",
@@ -7899,7 +7986,7 @@ const BOOK = {
      "vec": "fc956543"
     },
     {
-     "img": "pages/p091.jpg?v=583a241e",
+     "img": "pages/p091.jpg?v=737134c5",
      "label": "p. 91 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -7924,8 +8011,8 @@ const BOOK = {
        "audio": "8.3"
       }
      ],
-     "hd": "603f2f64",
-     "vec": "aea450e5"
+     "hd": "bdfe4fe9",
+     "vec": "c4c6ef4d"
     },
     {
      "img": "pages/p092.jpg?v=a51f71c0",
@@ -8420,42 +8507,67 @@ const BOOK = {
     },
     "u8a12": {
      "title": "12 · Features and benefits",
-     "type": "gap",
+     "type": "quiz",
      "items": [
       {
-       "q": "And the bars are a bit ___ – forty grams instead of fifty.",
-       "answer": [
-        "smaller"
-       ]
+       "q": "And the bars are (1) ___ – forty grams instead of fifty.",
+       "options": [
+        "your stores waste less food",
+        "a bit smaller",
+        "we can keep the price under two thousand won",
+        "That's much longer than",
+        "a smaller bar is the perfect snack"
+       ],
+       "answer": 1
       },
       {
-       "q": "A smaller bar is the ___ snack.",
-       "answer": [
-        "perfect"
-       ]
+       "q": "People here eat them between meals, so (2) ___.",
+       "options": [
+        "your stores waste less food",
+        "a bit smaller",
+        "we can keep the price under two thousand won",
+        "That's much longer than",
+        "a smaller bar is the perfect snack"
+       ],
+       "answer": 4
       },
       {
-       "q": "It also ___ we can keep the price under 2,000 won.",
-       "answer": [
-        "means"
-       ]
+       "q": "It also means (3) ___.",
+       "options": [
+        "your stores waste less food",
+        "a bit smaller",
+        "we can keep the price under two thousand won",
+        "That's much longer than",
+        "a smaller bar is the perfect snack"
+       ],
+       "answer": 2
       },
       {
-       "q": "That's much ___ than most fresh snacks.",
-       "answer": [
-        "longer"
-       ]
+       "q": "Nine months. (4) ___ most fresh snacks, …",
+       "options": [
+        "your stores waste less food",
+        "a bit smaller",
+        "we can keep the price under two thousand won",
+        "That's much longer than",
+        "a smaller bar is the perfect snack"
+       ],
+       "answer": 3
       },
       {
-       "q": "So your stores ___ less food.",
-       "answer": [
-        "waste"
-       ]
+       "q": "… so (5) ___.",
+       "options": [
+        "your stores waste less food",
+        "a bit smaller",
+        "we can keep the price under two thousand won",
+        "That's much longer than",
+        "a smaller bar is the perfect snack"
+       ],
+       "answer": 0
       }
      ],
-     "note": "means · less · waste · smaller · longer · perfect",
+     "note": "Choose the phrase from the box for each gap. Then listen and check.",
      "audio": "8.2",
-     "eg": "They're <b>less</b> sweet, because Korean customers told us they prefer that."
+     "eg": "They're less sweet, ___. → <b>because Korean customers told us they prefer that</b>"
     },
     "u8L13": {
      "title": "13 · Stress in compound nouns",
@@ -8811,7 +8923,7 @@ const BOOK = {
      "vec": "648416cd"
     },
     {
-     "img": "pages/p101.jpg?v=4cae9a64",
+     "img": "pages/p101.jpg?v=e35d8754",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -8832,12 +8944,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 65.1,
+       "y": 59.5,
        "audio": "9.3"
       }
      ],
-     "hd": "a889b6a6",
-     "vec": "7b9286dd"
+     "hd": "9208c763",
+     "vec": "d196f208"
     },
     {
      "img": "pages/p102.jpg?v=c0623a99",
@@ -9367,52 +9479,58 @@ const BOOK = {
     },
     "u9L13": {
      "title": "13 · Numbers and percentages",
-     "type": "quiz",
+     "type": "gap",
      "items": [
       {
-       "q": "Which number do you hear? (1)",
-       "options": [
-        "9.14%",
-        "9.4%"
-       ],
-       "answer": 1
+       "q": "1. ___",
+       "answer": [
+        "9.4%",
+        "9.4 %",
+        "9.4 percent",
+        "9.4 per cent",
+        "nine point four percent"
+       ]
       },
       {
-       "q": "Which number do you hear? (2)",
-       "options": [
+       "q": "2. ___",
+       "answer": [
         "65%",
-        "56%"
-       ],
-       "answer": 0
+        "65 %",
+        "65 percent",
+        "65 per cent",
+        "sixty-five percent"
+       ]
       },
       {
-       "q": "Which number do you hear? (3)",
-       "options": [
+       "q": "3. ___",
+       "answer": [
         "12,500",
-        "12,050"
-       ],
-       "answer": 0
+        "12500",
+        "12 500",
+        "12.500",
+        "twelve thousand five hundred"
+       ]
       },
       {
-       "q": "Which number do you hear? (4)",
-       "options": [
-        "3/2",
-        "2/3"
-       ],
-       "answer": 1
+       "q": "4. ___",
+       "answer": [
+        "2/3",
+        "two thirds",
+        "two-thirds"
+       ]
       },
       {
-       "q": "Which number do you hear? (5)",
-       "options": [
-        "1:5",
-        "5:1"
-       ],
-       "answer": 1
+       "q": "5. ___",
+       "answer": [
+        "5:1",
+        "5 to 1",
+        "five to one"
+       ]
       }
      ],
-     "note": "Listen and choose the number you hear.",
+     "note": "Listen and write the numbers you hear.",
      "audio": "9.3",
-     "eg": "<b>1.8 million</b> (not 1.08 million)"
+     "eg": "<b>1.8 million</b>"
     },
     "u9a16": {
      "title": "21 · Ji-woo's draft",

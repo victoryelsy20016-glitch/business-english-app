@@ -50,6 +50,7 @@ table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.55)}
 .opbig{right:15.5mm}
 .l18 .ex.hassub>.abc,.l18 .ex.hassub>div:not(.q){margin-left:5.4mm}.l18 .abc .ol{text-align:left}
 .cbx{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #6b7686;border-radius:.6mm;background:#fff;text-align:center;font:800 9.4px/3.4mm Inter;color:#16202e;margin-top:.7mm}
+.ab i.on{background:#e4f3ef;position:relative}.ab i.on::after{content:"✓";position:absolute;left:.2mm;top:-1.3mm;font:800 10px Inter;color:#16202e}
 .tf i.on{background:#e4f3ef;position:relative}.tf i.on::after{content:"✓";position:absolute;left:.3mm;top:-1.2mm;font:800 10px Inter;color:#16202e}
 .optags{width:145mm}.optags span{white-space:nowrap}
 </style>"""
@@ -254,7 +255,7 @@ def p23():
                ('E', f"{ch(6, 'No problem', 'No worry')}. Would you mind {ch(7, 'sending', 'to send')} me an email when you&nbsp;know?"), ('L', f"{ch(8, 'Yes, I mind', 'Not at all')}. I'll do it by Friday."), ('E', 'Perfect. Thanks, Leo.')], '12.2px')
     left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Underline the correct expression in each line. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
                body=dl)]
-    right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body=lrows(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'], AB)
+    right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body='<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="arow"><span class="no{" exl" if i == 0 else ""}">{"EX" if i == 0 else f"{i}."}</span><span class="tx">{t}</span>{AB.replace("<i></i>b", "<i class=\"on\"></i>b") if i == 0 else AB}</div>' for i, t in enumerate(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'])) + '</div>'
                  + '<p style="font-size:11.2px;color:#5d6b7e">A friendly voice goes up and down more. A flat voice can sound bored or even rude – even when the words are polite.</p>'), 'u2L13'),
              ex(14, 'Listen again and repeat the friendly versions.', 'p', 3, audio='2.3b'),
              ex(15, 'Role-play. Student A makes a request; Student B says yes, says no politely or asks for more time. Then swap.', 'p', 6,

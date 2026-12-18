@@ -216,10 +216,12 @@ def p91():
         ['Comparing', "It's much lighter than … · It's just as … as … · It's by far the …"],
         ['Checking interest', 'Is this something you could use? · How does that sound?'],
         ['Handling questions', "That's a good question. · Let me show you. · I'll find out and get back to you."]], 't keycol', ['27%', '73%'])
-    left = [ex(12, 'Ji-woo presents the new flavours to Yuna. Complete the conversation with the words in the box. Then listen and check.', 'ip', 6, audio='8.2', hs='u8a12', body='<div class="wbox">means · <s>less</s> · waste · smaller · longer · perfect</div>' + dlgs([
-        ('YUNA', 'How are they different from the bars you sell in Brazil?'), ('JI-WOO', f"They're&nbsp;{gx('less', 14)} sweet, because Korean customers told us they prefer that. And the bars are a bit&nbsp;{gp(1, 16)} – forty&nbsp;grams instead of&nbsp;fifty."),
-        ('JI-WOO', f'People eat them between meals, so a smaller bar is the&nbsp;{gp(2, 16)} snack. It also&nbsp;{gp(3, 16)} we can keep the price under 2,000 won.'),
-        ('YUNA', 'And the shelf life?'), ('JI-WOO', f"Nine months. That's much&nbsp;{gp(4, 16)} than most fresh snacks, so your stores&nbsp;{gp(5, 16)} less&nbsp;food.")], '14mm')),
+    ph = ['your stores waste less food', 'a bit smaller', '<s>because Korean customers told us they prefer that</s>', 'we can keep the price under two thousand won', "That's much longer than", 'a smaller bar is the perfect snack']
+    left = [ex(12, 'Ji-woo presents the new flavours to Yuna. Complete the conversation with the phrases from the box. Then listen and check.', 'ip', 6, audio='8.2', hs='u8a12', body='<div class="wbox" style="line-height:1.7">' + ' · '.join(f'<span style="white-space:nowrap">{x}</span>' for x in ph) + '</div>' + dlgs([
+        ('JI-WOO', 'So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.'), ('YUNA', 'Interesting. How are they different from the bars you sell in Brazil?'),
+        ('JI-WOO', f"They're less sweet, {EX} <b>because Korean customers told us they prefer that</b>. And the bars are&nbsp;{gp(1, 20)} – forty&nbsp;grams instead of&nbsp;fifty."), ('YUNA', 'Why smaller?'),
+        ('JI-WOO', f'People here eat them between meals, so&nbsp;{gp(2, 40)}. It also means&nbsp;{gp(3, 44)}.'),
+        ('YUNA', "That's important for us. And the shelf life?"), ('JI-WOO', f"Nine months. {gp(4, 30)} most fresh snacks, so&nbsp;{gp(5, 38)}.")], '14mm')),
         box('str', 'Strategy · Features vs benefits', '<p>A <b>feature</b> is a fact about the product (<i>40 grams</i>). A <b>benefit</b> is what it means for the customer (<i>the perfect size between meals</i>). Customers remember benefits – so always answer the question <i>So what?</i></p>')]
     right = [lex(ex(13, 'Stress in compound nouns. Listen and underline the stressed word in each compound noun.', 'i', 4, audio='8.3', body=abc(['<b><u>shelf</u></b> life', 'price point', 'snack bar', 'trade fair', 'customer service', 'sales team'], 1, nums(6)) + '<p style="font-size:11.2px;color:#5d6b7e">In most compound nouns, the first word is stressed: <i>SHELF life</i>.</p>'), 'u8L13'),
              ex(14, 'Listen again and repeat. Then make sentences with three compound nouns from the unit.', 'p', 3, audio='8.3'),
