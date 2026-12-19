@@ -2392,7 +2392,7 @@ const BOOK = {
      "vec": "243c4d05"
     },
     {
-     "img": "pages/p031.jpg?v=a04c48e3",
+     "img": "pages/p031.jpg?v=5d594544",
      "label": "p. 31 · Grammar",
      "hotspots": [
       {
@@ -2406,8 +2406,8 @@ const BOOK = {
        "ex": "u3a7"
       }
      ],
-     "hd": "8c536495",
-     "vec": "6027bcbd"
+     "hd": "1a519627",
+     "vec": "b15857b1"
     },
     {
      "img": "pages/p032.jpg?v=83092208",
@@ -2696,18 +2696,18 @@ const BOOK = {
       {
        "q": "Verdeo ___ plant-based snacks.",
        "options": [
-        "makes",
-        "is making"
+        "is making",
+        "makes"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "At the moment, the company ___ very fast.",
        "options": [
-        "grows",
-        "is growing"
+        "is growing",
+        "grows"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "Leo ___ to Asia.",
@@ -2734,7 +2734,8 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "eg": "Diego <b>organises</b> deliveries to supermarkets every day."
+     "eg": "Diego <b><u>organises</u></b> deliveries to supermarkets every day.",
+     "note": "Underline the correct option in each sentence."
     },
     "u3a9": {
      "title": "9 · How a Verdeo bar is made",
@@ -4869,7 +4870,7 @@ const BOOK = {
      "vec": "0c6c36a7"
     },
     {
-     "img": "pages/p054.jpg?v=08950c2c",
+     "img": "pages/p054.jpg?v=2de926e3",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4879,12 +4880,12 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 38.9,
+       "y": 39,
        "ex": "u5a4"
       }
      ],
-     "hd": "7e66ba7d",
-     "vec": "4e57e91e"
+     "hd": "fcf7ca82",
+     "vec": "6b9a7aed"
     },
     {
      "img": "pages/p055.jpg?v=bc4cab83",
@@ -5164,18 +5165,18 @@ const BOOK = {
       {
        "q": "There's no meeting this week. They've ___.",
        "options": [
-        "called it off",
-        "brought it forward"
+        "brought it forward",
+        "called it off"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Can we ___ the call by an hour? I'm stuck in traffic.",
        "options": [
-        "bring forward",
-        "put back"
+        "put back",
+        "bring forward"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "Marina has to leave at three. Can we ___ the meeting to two?",
@@ -5186,8 +5187,8 @@ const BOOK = {
        "answer": 0
       }
      ],
-     "eg": "The call was at 3 p.m. Now it's at 1 p.m. We've <b>brought it forward</b>.",
-     "note": "Complete the sentences with the correct expression."
+     "note": "Underline the correct option in each sentence.",
+     "eg": "The call was at 3 p.m. Now it's at 1 p.m. We've <b><u>brought it forward</u></b>."
     },
     "u5a4": {
      "title": "4 · A phone call",
@@ -5975,7 +5976,7 @@ const BOOK = {
      "vec": "1678471f"
     },
     {
-     "img": "pages/p065.jpg?v=e7e2b534",
+     "img": "pages/p065.jpg?v=b3455b26",
      "label": "p. 65 · Grammar",
      "hotspots": [
       {
@@ -5989,8 +5990,8 @@ const BOOK = {
        "ex": "u6a7"
       }
      ],
-     "hd": "7d06e2f1",
-     "vec": "f2fe90d3"
+     "hd": "e3c90617",
+     "vec": "6cc81b4b"
     },
     {
      "img": "pages/p066.jpg?v=a50308b3",
@@ -6455,8 +6456,8 @@ const BOOK = {
       {
        "q": "If you have time, you ___ the fish market.",
        "options": [
-        "will love",
-        "love"
+        "love",
+        "will love"
        ],
        "answer": 1
       },
@@ -12746,31 +12747,31 @@ const BOOK = {
      "img": "pages/p151.jpg?v=d61f9b65",
      "label": "p. 151 · Wordlist",
      "hd": "8d4ad17b",
-     "vec": "2c8109b7"
+     "vec": "80ee343e"
     },
     {
      "img": "pages/p152.jpg?v=daee09cb",
      "label": "p. 152 · Wordlist",
      "hd": "b57757e1",
-     "vec": "38552ee7"
+     "vec": "3ea0d7f3"
     },
     {
      "img": "pages/p153.jpg?v=fe570ed8",
      "label": "p. 153 · Wordlist",
      "hd": "0d39a7e6",
-     "vec": "12e1d8fe"
+     "vec": "d8209b89"
     },
     {
      "img": "pages/p154.jpg?v=9c75738b",
      "label": "p. 154 · Wordlist",
      "hd": "4820b9f0",
-     "vec": "c4833fba"
+     "vec": "60d5011a"
     },
     {
      "img": "pages/p155.jpg?v=41c72a9c",
      "label": "p. 155 · Wordlist",
      "hd": "9e9847f5",
-     "vec": "07e77e2e"
+     "vec": "6708fbe4"
     },
     {
      "img": "pages/p156.jpg?v=c1f92a32",
