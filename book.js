@@ -8900,7 +8900,7 @@ const BOOK = {
      "vec": "d7e79f5a"
     },
     {
-     "img": "pages/p100.jpg?v=218f0ed6",
+     "img": "pages/p100.jpg?v=6ab3ede9",
      "label": "p. 100 · Reading",
      "hotspots": [
       {
@@ -8919,8 +8919,8 @@ const BOOK = {
        "ex": "u9a11"
       }
      ],
-     "hd": "639e6acd",
-     "vec": "648416cd"
+     "hd": "5683a0a2",
+     "vec": "efc56793"
     },
     {
      "img": "pages/p101.jpg?v=e35d8754",
@@ -10924,10 +10924,10 @@ const BOOK = {
      "vec": "3189aa63"
     },
     {
-     "img": "pages/p128.jpg?v=72b0c89b",
+     "img": "pages/p128.jpg?v=7c43666e",
      "label": "p. 128 · Real-world task",
-     "hd": "e987521c",
-     "vec": "1e3520c9"
+     "hd": "81bc3a84",
+     "vec": "7ef73154"
     },
     {
      "img": "pages/p129.jpg?v=6d574da3",
@@ -12746,31 +12746,31 @@ const BOOK = {
      "img": "pages/p151.jpg?v=d61f9b65",
      "label": "p. 151 · Wordlist",
      "hd": "8d4ad17b",
-     "vec": "80ee343e"
+     "vec": "2c8109b7"
     },
     {
      "img": "pages/p152.jpg?v=daee09cb",
      "label": "p. 152 · Wordlist",
      "hd": "b57757e1",
-     "vec": "3ea0d7f3"
+     "vec": "38552ee7"
     },
     {
      "img": "pages/p153.jpg?v=fe570ed8",
      "label": "p. 153 · Wordlist",
      "hd": "0d39a7e6",
-     "vec": "d8209b89"
+     "vec": "12e1d8fe"
     },
     {
      "img": "pages/p154.jpg?v=9c75738b",
      "label": "p. 154 · Wordlist",
      "hd": "4820b9f0",
-     "vec": "60d5011a"
+     "vec": "c4833fba"
     },
     {
      "img": "pages/p155.jpg?v=41c72a9c",
      "label": "p. 155 · Wordlist",
      "hd": "9e9847f5",
-     "vec": "6708fbe4"
+     "vec": "07e77e2e"
     },
     {
      "img": "pages/p156.jpg?v=c1f92a32",
