@@ -969,8 +969,6 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
 /* Save buttons */
 .exacts .savex,.exacts .cdsave{margin:0;min-height:40px;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
 .exacts .savex{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.exacts .askai{margin:0;min-height:40px;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;background:var(--card);color:var(--ink);border:1.5px solid var(--line);-webkit-tap-highlight-color:transparent}
-.exacts .askai.alt{font-weight:600;color:var(--muted)}
 .exacts .cdsave{background:var(--brand);color:#fff;border:none;padding:10px 20px}
 .exacts .cdsave:disabled{opacity:.45}
 .exacts svg{width:17px;height:17px}
@@ -2373,7 +2371,7 @@ function openEx(id, k = V.k, fresh = false){
   $('exSheet').querySelector('.exin').classList.remove('tview');
   $('exBody').innerHTML = `<h3>${esc(ex.title)}</h3>${ex.note ? `<p class="exnote">${esc(ex.note)}</p>` : ''}${ex.eg ? `<p class="exeg"><b>Example</b> ${ex.eg}</p>` : ''}
     ${t ? playerHTML(t) : ''}
-    <div class="ex">${body}</div>${ex.type !== 'cando' ? `<div class="exacts"><button class="check">Check answers</button><button class="savex">${IC_SAVE}<span>Save</span></button><button class="askai" data-ai="claude">${IC_ASK}<span>Preguntar a Claude</span></button><button class="askai alt" data-ai="gemini"><span>Gemini</span></button>${isTeacher() ? '<button class="showans"><span>Show answers</span></button>' : ''}</div>` : `<div class="exacts"><button class="cdsave">${IC_SAVE}<span>Save and see my report</span></button></div>`}${navHTML(id, k)}`;
+    <div class="ex">${body}</div>${ex.type !== 'cando' ? `<div class="exacts"><button class="check">Check answers</button><button class="savex">${IC_SAVE}<span>Save</span></button>${isTeacher() ? '<button class="showans"><span>Show answers</span></button>' : ''}</div>` : `<div class="exacts"><button class="cdsave">${IC_SAVE}<span>Save and see my report</span></button></div>`}${navHTML(id, k)}`;
   $('exSheet').classList.add('on'); syncInline(); if (ex.type === 'cando') cdSummary(); else if (!fresh) restoreAns();
 }
 /* all interactive exercises of a unit in book order (page by page, left column then right) */
@@ -3561,39 +3559,6 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
 }
 if (/[?&]test\b/.test(location.search)) window.__t = { goPage, openEx, $, reportPDF: r => reportPDF(r), REP: () => REP, writeReport: (k, id, v) => writeReport(k, id, v) };   // automatic checks only
 /* ===== saved answers: every exercise keeps what the learner wrote or chose ===== */
-const IC_ASK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>';
-/* "Ask Claude / Gemini": copies a ready-made question (unit, page, exercise and what the student wrote) and opens the chat in another tab. No API, no keys, no server. */
-const AI_URL = { claude: 'https://claude.ai/new', gemini: 'https://gemini.google.com/app' };
-function askText(){
-  const k = V.exK != null ? V.exK : V.k, u = BOOK.units[k], ex = u && u.exercises[V.ex]; if (!ex) return '';
-  const box = $('exBody'), clean = t => String(t || '').replace(/\s+/g, ' ').trim();
-  const L = unitExList(k).find(o => o.id === V.ex), pg = L && L.pi >= 0 ? L.pi + 1 : (V.k === k ? V.page + 1 : 0);
-  const rows = [];
-  box.querySelectorAll('.q').forEach((q, i) => {
-    const pk = q.dataset.pick, b = pk != null ? q.querySelector('.opt[data-o="' + pk + '"]') : null;
-    { const qt = clean(q.querySelector('p') && q.querySelector('p').textContent); rows.push((/^\d+[.)]\s/.test(qt) ? '' : (i + 1) + '. ') + qt + '  →  ' + (b ? clean(b.textContent) : '(sin responder)')); } });
-  box.querySelectorAll('.gapq').forEach((g, i) => {
-    const v = clean(g.querySelector('input') && g.querySelector('input').value);
-    if (g.classList.contains('tc')) rows.push('Casilla ' + (i + 1) + '  →  ' + (v || '(vacía)'));
-    else { const sp = g.querySelectorAll(':scope > span'), a = clean(sp[0] && sp[0].textContent), c = clean(sp[1] && sp[1].textContent);
-      const q = clean(a + ' ___ ' + c); rows.push((/^\d+[.)]\s/.test(q) ? '' : (i + 1) + '. ') + q + '  →  ' + (v || '(vacío)')); } });
-  const note = clean(ex.note);
-  return 'Soy alumno de inglés de negocios (nivel B1+) y uso el libro "Business English in Practice".\n'
-    + 'Estoy en ' + u.short + ' · ' + u.title + (pg ? ', página ' + pg : '') + ', ejercicio "' + clean(ex.title) + '"' + (note ? ' (' + note + ')' : '') + '.\n\n'
-    + 'Esto es lo que he escrito:\n' + (rows.join('\n') || '(todavía no he respondido nada)') + '\n\n'
-    + 'Por favor, dime qué tengo bien y qué tengo mal, y explícame cada error con un ejemplo sencillo. Respóndeme en español.';
-}
-function copyText(t){
-  try { if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(() => {}); return true; } } catch {}
-  try { const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
-    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); ta.remove(); return ok; } catch { return false; }
-}
-function askAI(which){
-  const t = askText(); if (!t) return;
-  const ok = copyText(t);                                  // copy and open in the same tap: iPhone and iPad only allow both inside the tap
-  window.open(AI_URL[which] || AI_URL.claude, '_blank', 'noopener');
-  toast(ok ? 'Pregunta copiada, pégala en ' + (which === 'gemini' ? 'Gemini' : 'Claude') : 'No se pudo copiar: mantén pulsado el texto y cópialo');
-}
 function saveAns(checked){
   if (!V.ex || document.querySelector('#exBody .showans.shown')) return;
   const box = $('exBody'), qs = [...box.querySelectorAll('.q')], gs = [...box.querySelectorAll('.gapq input')];
@@ -3622,7 +3587,6 @@ function restoreAns(){
 let ansT = 0;
 document.addEventListener('input', e => { if (e.target.closest('#exBody .gapq')){ clearTimeout(ansT); ansT = setTimeout(() => saveAns(), 400); } });
 document.addEventListener('click', e => {
-  const ai = e.target.closest('#exBody .askai'); if (ai){ askAI(ai.dataset.ai); return; }
   if (e.target.closest('#exBody .savex')){ saveAns(); logDay(); toast('Progress saved ✓'); sfx && sfx('ok'); return; }
   if (e.target.closest('#exBody .cdsave')){ openReport(V.exK ?? V.k, V.ex); return; }
   if (e.target.closest('[data-repclose]') || e.target.id === 'rep'){ closeSheetAnim($('repIn'), () => $('rep').classList.remove('on')); return; }
