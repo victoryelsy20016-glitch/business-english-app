@@ -1,7 +1,7 @@
 # Rediseño de la Unidad 1 (prueba, sin publicar)
 
-Estado: **versión 4** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
-Las 10 páginas de la versión 4 están en `muestras/`.
+Estado: **versión 6** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
+Las 10 páginas de la versión 6 están en `muestras/`.
 
 ## Cómo seguir en un chat nuevo
 
@@ -30,6 +30,7 @@ Las 10 páginas de la versión 4 están en `muestras/`.
 - v1: "muy gris", faltaba color en las unidades y los cuadros.
 - v2: el turquesa no le convencía; lo quería "más senior", un poco más oscuro, y un poco más de color en general → v3.
 - v3: "se ve muy plano": cambiar el verde petróleo por **vino tinto** (`#7b1e34`, tinte claro arena `#f6eee6`, sin rosado), cuadros con color sin exagerar y aspecto más tridimensional (sombras suaves, relieve en números y pestañas), Strategy y My performance / tips como **hojas arrancadas de libreta** (borde rasgado, agujeritos, renglones, cinta o chincheta) flotando sobre la página; también las notas de las fotos de la apertura → v4 (capas `v4` y `v4b` al final de `r1kit.py`; sin `filter` ni `mask`, porque Chrome rasteriza el texto en el PDF).
+- v4: "sigue simplón, le falta diseño": más tridimensionalidad, bordecitos negros, ocre, cuadros con un poco más de color y que cada cuadro tenga una razón de ser → v5 (contorno casi negro `#1b2130` y sombras duras desplazadas en números, pestañas, tablas, cuadros, fotos y tarjetas; ocre `#c47f12` como segundo acento) y v6 (cada cuadro con forma propia: Check the rules = ficha con pestaña de carpeta; Useful language = bocadillo; Common errors = hoja cuadriculada corregida con sello CHECK!; Business culture = globo; Next in Connected = reproductor con barra de progreso; In the app = móvil; Scenario = billete con muescas; tarjetas de rol = acreditaciones con ranura).
 
 ## Cambios de contenido que habría que llevar a la app si se aprueba
 

@@ -473,3 +473,112 @@ CSS += """
 CSS += """
 .p-tsk .fly{margin-top:2mm}.p-tsk .bx.note{padding:4.8mm 4mm 1mm 9.6mm}
 """
+
+# ---------- v5 (19 dic. 2026, noche): "le falta diseño" → fine near-black outlines, hard offset shadows (printed 3D),
+# ochre as second accent, stronger box tints. Torn sheets stay realistic (no outline).
+CSS += """
+:root{--k:#1b2130;--ocre:#c47f12;--ocre-d:#8c5a07;--ocre-l:#f7e3b8}
+/* solid shapes: outline + small hard shadow, like pressed buttons */
+.ex .n,.sech .si{border:1.1px solid var(--k);box-shadow:.7mm .7mm 0 var(--k)}
+.ex .n{line-height:calc(6.1mm - 2.2px)}
+.ft .pn{border:1.1px solid var(--k);box-shadow:.6mm .6mm 0 var(--k);line-height:calc(6mm - 2.2px)}
+.etab{border:1.1px solid var(--k);box-shadow:none}.even .etab{border-left:none}.odd .etab{border-right:none}
+.hd .nb{border-right:1.2px solid var(--k);border-bottom:1.2px solid var(--k);box-shadow:1.2mm 1.2mm 0 var(--ocre)}
+.odd .hd .nb{border-right:none;border-left:1.2px solid var(--k);box-shadow:-1.2mm 1.2mm 0 var(--ocre)}
+.tag{background:var(--ocre);color:#fff;border:1.1px solid var(--k);box-shadow:.7mm .7mm 0 var(--k)}
+/* title: section bar + ochre stub + hairline */
+.h1r{background:var(--k);height:.9px}
+.h1r::after{content:"";position:absolute;left:21mm;top:-.7mm;width:7mm;height:1.5mm;background:var(--ocre)}
+.sech .sl{color:var(--k)}
+.sech .sl::first-letter{color:inherit}
+/* tables: framed, lifted */
+.bd>table.t,.col>table.t,.ex table.t.wr{border:1.2px solid var(--k);box-shadow:1.5mm 1.5mm 0 var(--acm)}
+table.t th{border-bottom:1.2px solid var(--k)!important}
+table.t.wr th,table.t.wr td{border-color:#7f8ba0}
+table.t.wr tr.exr td,table.t.wr tr.exr:nth-child(even) td,table.t.wr td.exc{background:var(--ocre-l)!important}
+.lbox.x,.tf i.on{background:var(--ocre-l);border-color:var(--k)}
+.lbox{border-color:var(--k)}
+/* boxes: outline, a firmer tint, hard shadow + soft shadow */
+.bx.ul,.bx.gr,.bx.err,.bx.cul,.bx.next,.bx.inapp{border:1.2px solid var(--k);border-radius:1.6mm}
+.bx.ul{background:linear-gradient(180deg,#e3edfb,#cfe0f6);box-shadow:1.6mm 1.6mm 0 #9fbce4,0 3mm 6mm rgba(20,35,59,.12)}
+.bx.ul .bh{border-bottom:1.2px solid var(--k);background:linear-gradient(180deg,#2a4a7a,var(--ink))}
+.bx.ul .bh .ic{background:var(--ocre);border:1px solid #0d1626}
+.bx.gr{background:linear-gradient(180deg,#fff4d3,#ffe7a8);border-left:1.2px solid var(--k);box-shadow:1.6mm 1.6mm 0 var(--ocre),0 3mm 6mm rgba(20,35,59,.12)}
+.bx.gr .ic{border:1px solid var(--k);box-shadow:.5mm .5mm 0 var(--k)}
+.bx.gr hr{border-top-color:var(--ocre)}
+.bx.err{background:linear-gradient(180deg,#e8eff8,#d4e1f0);box-shadow:1.6mm 1.6mm 0 #b5c4d8,0 3mm 6mm rgba(20,35,59,.12)}
+.bx.err .ic{border:1px solid var(--k)}
+.bx.cul{background:linear-gradient(160deg,#27426b,var(--ink) 70%);box-shadow:1.6mm 1.6mm 0 var(--ocre),0 3mm 6mm rgba(20,35,59,.16)}
+.bx.cul .bh{color:#f4c45c}
+.bx.next{background:linear-gradient(180deg,#f8efe6,#efdfd0);border-left:2mm solid var(--teal);box-shadow:1.6mm 1.6mm 0 #e0c2b0,0 3mm 6mm rgba(20,35,59,.12)}
+.bx.next .ic{border:1px solid var(--k)}
+.bx.inapp{background:linear-gradient(180deg,#e3edfb,#d0e0f6);border-left:2mm solid var(--blue);box-shadow:1.6mm 1.6mm 0 #a9c6ec}
+/* reading article, cards, photos, scenario */
+.text.art{border:1.2px solid var(--k);box-shadow:1.8mm 1.8mm 0 var(--acm),0 3mm 7mm rgba(20,35,59,.12)}
+.text.art p:first-of-type::first-letter{color:var(--ocre)}
+.card{border:1.2px solid var(--k);border-top:1.6mm solid var(--ac);box-shadow:1.3mm 1.3mm 0 var(--k)}
+.ph.round,.frame,.epwrap .ph{outline:1.2px solid var(--k);outline-offset:0}
+.frame{box-shadow:1.8mm 1.8mm 0 var(--ocre),0 2mm 6mm rgba(20,35,59,.2)}
+.cast .av{box-shadow:0 0 0 .5mm #fff,0 0 0 1.1mm var(--k)}
+.scen{border:1.2px solid var(--k);border-left:2mm solid var(--ocre);background:linear-gradient(180deg,#fff4d3,#ffe7a8);box-shadow:1.5mm 1.5mm 0 var(--ocre)}
+.steps div,.steps div:nth-child(n){border-top-color:var(--k)}
+.steps div::before{border-color:var(--k)}
+.steps div:first-child::before{background:var(--ocre)}
+.epb{border:1px solid #000;box-shadow:.6mm .6mm 0 #000}
+.epb i{background:var(--ocre)}
+.ex .q .ach{background:var(--ocre-l);color:var(--ocre-d);border:1px solid var(--ocre)}
+.opn{color:var(--ocre);text-shadow:1.6mm 1.6mm 0 rgba(27,33,48,.12)}
+.opband{border-top:1.2px solid var(--k);border-bottom:1.2px solid var(--k)}
+.opband::before,.opband::after{display:none}
+/* torn sheets: a touch more lift */
+.bx.str,.bx.note{box-shadow:0 .3mm .5mm rgba(20,35,59,.2),0 3.4mm 6mm rgba(20,35,59,.22)}
+.bx.str .bh .ic svg path,.bx.str .bh svg{stroke:var(--ocre-d)}
+.bx.str .bh{color:var(--ocre-d)}
+.bx.str::before,.bx.note::before{background:rgba(196,127,18,.6)}
+"""
+
+# ---------- v6: every box shape says what the box is for.
+_GLOBE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f4c45c' stroke-opacity='.28' stroke-width='1'%3E"
+          "%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18M5 7.5h14M5 16.5h14'/%3E%3C/svg%3E")
+_PHONE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e5cab' stroke-width='1.3' stroke-linecap='round'%3E"
+          "%3Crect x='6.5' y='2.5' width='11' height='19' rx='2.5'/%3E%3Cpath d='M11 18h2M9 6h6M9 9h6M9 12h4'/%3E%3C/svg%3E")
+CSS += """
+/* Check the rules = a file card: the label is the folder tab */
+.bx.gr{margin-top:6.6mm;border-top-left-radius:0;padding-top:3.2mm}
+.bx.gr .bh{position:absolute;left:-1.2px;top:-6.5mm;height:6.5mm;box-sizing:border-box;margin:0;padding:0 3.6mm 0 1.6mm;
+  background:#fff4d3;border:1.2px solid var(--k);border-bottom:none;border-radius:1.6mm 1.6mm 0 0}
+.bx.gr .bh .ic{flex-basis:4.6mm;height:4.6mm;font-size:10.6px}
+/* Useful language = what you say: a speech bubble */
+.bx.ul{overflow:visible;margin-bottom:6mm}
+.bx.ul .bh{border-radius:1.3mm 1.3mm 0 0}
+.bx.ul::after{content:"";position:absolute;left:30mm;bottom:-2.35mm;width:4mm;height:4mm;background:#cfe0f6;
+  border-right:1.2px solid var(--k);border-bottom:1.2px solid var(--k);transform:rotate(45deg)}
+/* Common errors = a marked exercise sheet: squared paper, red margin, a teacher's stamp */
+.bx.err{background:linear-gradient(rgba(30,92,171,.09) 1px,transparent 1px) 0 0/4mm 4mm,linear-gradient(90deg,rgba(30,92,171,.09) 1px,transparent 1px) 0 0/4mm 4mm,#fbfdff;
+  box-shadow:1.6mm 1.6mm 0 #b5c4d8,0 3mm 6mm rgba(20,35,59,.12)}
+.bx.err::after{content:"CHECK!";position:absolute;right:3mm;top:2.4mm;font:800 8.4px/1 Inter;letter-spacing:.18em;color:#c23a2b;
+  border:1.4px solid #c23a2b;border-radius:1mm;padding:1mm 1.6mm .9mm 2mm;transform:rotate(8deg);opacity:.85}
+/* Business culture = the world: a globe in the corner */
+.bx.cul{background:url("GLB") right -5mm bottom -7mm/27mm 27mm no-repeat,linear-gradient(160deg,#27426b,var(--ink) 70%)}
+.bx.cul .bb{position:relative}
+/* Next in Connected = an episode player: progress bar */
+.bx.next{padding-bottom:6.6mm}
+.bx.next::after{content:"";position:absolute;left:3.6mm;right:3.6mm;bottom:2.6mm;height:1.1mm;border-radius:1mm;
+  background:linear-gradient(90deg,var(--teal) 0 34%,rgba(123,30,52,.18) 34%)}
+.bx.next::before{content:"";position:absolute;left:calc(3.6mm + (100% - 7.2mm) * .34 - 1.4mm);bottom:2.05mm;width:2.2mm;height:2.2mm;border-radius:50%;
+  background:#fff;border:1.2px solid var(--k);z-index:1}
+/* In the app = a phone */
+.bx.inapp{background:url("PHN") right 3mm center/11mm 11mm no-repeat,linear-gradient(180deg,#e3edfb,#d0e0f6);padding-right:16mm}
+/* Scenario = a mission ticket: punched notches */
+.scen{position:relative;border-left:1.2px solid var(--k);padding-left:7mm}
+.scen::before,.scen::after{content:"";position:absolute;top:50%;width:4.6mm;height:4.6mm;margin-top:-2.3mm;border-radius:50%;background:#fff;border:1.2px solid var(--k)}
+.scen::before{left:-2.4mm;clip-path:inset(0 0 0 50%)}
+.scen::after{right:-2.4mm;clip-path:inset(0 50% 0 0)}
+/* role cards = conference badges: a lanyard slot */
+.card{position:relative}
+.card::before{content:"";position:absolute;left:50%;top:-1.3mm;width:8mm;height:1.1mm;margin-left:-4mm;border-radius:.6mm;background:#fff;border:1px solid var(--k)}
+""".replace('GLB', _GLOBE).replace('PHN', _PHONE)
+CSS += """
+.scen{padding-left:7mm!important;padding-right:7mm!important}
+.p-tsk .scen{margin-top:2.2mm!important}.p-tsk .bx.note{padding-bottom:.4mm}
+"""
