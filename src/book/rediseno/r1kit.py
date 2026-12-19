@@ -582,3 +582,39 @@ CSS += """
 .scen{padding-left:7mm!important;padding-right:7mm!important}
 .p-tsk .scen{margin-top:2.2mm!important}.p-tsk .bx.note{padding-bottom:.4mm}
 """
+
+# ---------- v7 (19 dic. 2026, noche): navy replaces ochre everywhere; the unit opener is loaded with navy
+# (full-bleed panel on the first page, navy band on the second), like the openers of the big publishers.
+CSS += """
+:root{--ocre:#14233b;--ocre-d:#14233b;--ocre-l:#dfe9f7;--navy2:#1d3a66}
+.hd .nb{box-shadow:1.2mm 1.2mm 0 var(--ink)}.odd .hd .nb{box-shadow:-1.2mm 1.2mm 0 var(--ink)}
+.h1r::after{background:var(--ink)}
+.tag{background:var(--ink);color:#fff}
+.bx.gr{box-shadow:1.6mm 1.6mm 0 var(--ink),0 3mm 6mm rgba(20,35,59,.12)}
+.bx.gr hr{border-top-color:#d9a635}
+.bx.cul{box-shadow:1.6mm 1.6mm 0 #7d9fd0,0 3mm 6mm rgba(20,35,59,.16)}
+.bx.ul .bh .ic{background:#3f6db0}
+.frame{box-shadow:1.8mm 1.8mm 0 var(--ink),0 2mm 6mm rgba(20,35,59,.2)}
+.scen{border-left:2mm solid var(--ink);box-shadow:1.5mm 1.5mm 0 var(--ink)}
+.steps div:first-child::before{background:var(--ink)}
+.epb i{background:#3f6db0}
+.ex .q .ach{background:#dfe9f7;color:var(--ink);border-color:#7d9fd0}
+.text.art p:first-of-type::first-letter{color:var(--ink)}
+.bx.str .bh{color:var(--ink)}
+.bx.str::before,.bx.note::before{background:rgba(204,76,40,.55)}
+/* ---- opener: navy ---- */
+.p-open .opband{background:linear-gradient(160deg,#1f3d6b 0%,#14233b 62%,#0f1b2e 100%);border-color:#0b1422}
+.p-open .opband::before{display:block;content:"";position:absolute;inset:0;height:auto;
+  background:radial-gradient(circle,rgba(255,255,255,.075) .32mm,transparent .4mm) 0 0/4.2mm 4.2mm}
+.p-open .opband::after{display:block;content:"";position:absolute;left:0;right:0;bottom:0;top:auto;height:1.6mm;background:linear-gradient(90deg,var(--teal) 0 33%,#e0a019 33% 66%,#1e5cab 66%)}
+.even.p-open .opband{top:0;height:176mm;border-top:none}
+.p-open .opu{color:#a9c6ec;z-index:1}
+.p-open .opn{color:#fff;text-shadow:2mm 2mm 0 #3f6db0;z-index:1}
+.p-open .opv{border-left-color:rgba(255,255,255,.28);z-index:1}
+.p-open .opk2{color:#a9c6ec;z-index:1}
+.p-open .opt2{color:#fff;z-index:1}
+.p-open .frame{box-shadow:1.8mm 1.8mm 0 #5f86c2,0 3mm 8mm rgba(0,0,0,.35);outline-color:#0b1422}
+.p-open .tag{background:#fff;color:var(--ink);box-shadow:.8mm .8mm 0 #5f86c2}
+.p-open .pnote.paper{box-shadow:0 .4mm .6mm rgba(0,0,0,.3),0 3.4mm 7mm rgba(0,0,0,.35)}
+.p-open .pfly .paper::after{filter:none}
+"""
