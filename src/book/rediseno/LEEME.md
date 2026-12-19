@@ -1,7 +1,7 @@
 # Rediseño de la Unidad 1 (prueba, sin publicar)
 
-Estado: **versión 7** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
-Las 10 páginas de la versión 7 están en `muestras/`.
+Estado: **versión 8 (prueba)** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
+Las 10 páginas de la versión 8 están en `muestras/`.
 
 ## Cómo seguir en un chat nuevo
 
@@ -32,6 +32,7 @@ Las 10 páginas de la versión 7 están en `muestras/`.
 - v3: "se ve muy plano": cambiar el verde petróleo por **vino tinto** (`#7b1e34`, tinte claro arena `#f6eee6`, sin rosado), cuadros con color sin exagerar y aspecto más tridimensional (sombras suaves, relieve en números y pestañas), Strategy y My performance / tips como **hojas arrancadas de libreta** (borde rasgado, agujeritos, renglones, cinta o chincheta) flotando sobre la página; también las notas de las fotos de la apertura → v4 (capas `v4` y `v4b` al final de `r1kit.py`; sin `filter` ni `mask`, porque Chrome rasteriza el texto en el PDF).
 - v4: "sigue simplón, le falta diseño": más tridimensionalidad, bordecitos negros, ocre, cuadros con un poco más de color y que cada cuadro tenga una razón de ser → v5 (contorno casi negro `#1b2130` y sombras duras desplazadas en números, pestañas, tablas, cuadros, fotos y tarjetas; ocre `#c47f12` como segundo acento) y v6 (cada cuadro con forma propia: Check the rules = ficha con pestaña de carpeta; Useful language = bocadillo; Common errors = hoja cuadriculada corregida con sello CHECK!; Business culture = globo; Next in Connected = reproductor con barra de progreso; In the app = móvil; Scenario = billete con muescas; tarjetas de rol = acreditaciones con ranura).
 - v6: el ocre fuera, en su lugar **azul navy** en todo; la apertura de la unidad "muy blanca/pálida": cargarla de color como las aperturas de las editoriales grandes → v7 (p. 8 con panel navy a sangre arriba, trama de puntos y franja con los colores de sección; p. 9 con la banda de fotos en navy).
+- v7: "vino tinto por el azul navy, a ver cómo se ve" → v8 (prueba): Vocabulary y Connected en navy en lugar de vino tinto (capa `v8` al final de `r1kit.py`; para volver al vino tinto basta con quitar esa capa; la v7 está en el commit 966a179).
 
 ## Cambios de contenido que habría que llevar a la app si se aprueba
 

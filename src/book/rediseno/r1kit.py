@@ -618,3 +618,12 @@ CSS += """
 .p-open .pnote.paper{box-shadow:0 .4mm .6mm rgba(0,0,0,.3),0 3.4mm 7mm rgba(0,0,0,.35)}
 .p-open .pfly .paper::after{filter:none}
 """
+
+# ---------- v8 (19 dic. 2026): prueba "vino tinto por azul navy": Vocabulary y Connected pasan de vino tinto a navy.
+CSS += """
+:root{--teal:#1a2d4d;--teal-d:#14233b}
+.page.s-voc{--acl:#e4eaf3;--acm:#b8c5d9}
+.bx.next{background:linear-gradient(180deg,#eef2f8,#dde5f0);box-shadow:1.6mm 1.6mm 0 #b8c5d9,0 3mm 6mm rgba(20,35,59,.12)}
+.bx.next::after{background:linear-gradient(90deg,var(--teal) 0 34%,rgba(26,45,77,.18) 34%)}
+.p-open .opband::after{background:linear-gradient(90deg,#7d9fd0 0 33%,#e0a019 33% 66%,#1e5cab 66%)}
+"""
