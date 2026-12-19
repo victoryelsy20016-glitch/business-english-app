@@ -1,7 +1,7 @@
 # Rediseño de la Unidad 1 (prueba, sin publicar)
 
-Estado: **versión 3** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
-Las 10 páginas de la versión 3 están en `muestras/`.
+Estado: **versión 4** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
+Las 10 páginas de la versión 4 están en `muestras/`.
 
 ## Cómo seguir en un chat nuevo
 
@@ -19,7 +19,7 @@ Las 10 páginas de la versión 3 están en `muestras/`.
 ## Sistema de diseño (lo que pidió Víctor)
 
 - Cada sección se reconoce por **un solo color**, repetido igual en todas las unidades; nunca un color distinto por página ni páginas de un solo color ni oscuras. **Sin morado ni rosado.**
-- Colores v3: Vocabulary y Connected **verde petróleo** `#0b6570` · Grammar y Real-world task **dorado** `#e0a019` · Reading, apertura e In a nutshell **azul** `#1e5cab` · Functional language / Pronunciation **terracota** `#cc4c28` · Writing **verde bosque** `#2f7b3b` · tinta común azul marino `#14233b`.
+- Colores v3: Vocabulary y Connected **vino tinto** `#7b1e34` (v3: verde petróleo) · Grammar y Real-world task **dorado** `#e0a019` · Reading, apertura e In a nutshell **azul** `#1e5cab` · Functional language / Pronunciation **terracota** `#cc4c28` · Writing **verde bosque** `#2f7b3b` · tinta común azul marino `#14233b`.
 - El color de la sección va en: bloque del número de unidad, pestaña del borde, icono y etiqueta de sección, raya del título, números de ejercicio, cabeceras de tabla, primera columna de las tablas de escribir, número de página.
 - Tipografía: títulos en **Source Serif 4** (600); texto en Inter; la lectura (Reading) en serif, como un artículo sobre papel con capitular.
 - Cuadros con forma y color fijos en todo el libro: Useful language (cabecera azul marino, fondo azul claro) · Check the rules (crema, borde dorado, icono G) · Common errors / Do–Avoid (gris azulado, icono rojo, ✗ rojo / ✓ verde) · Strategy (hoja de libreta amarilla con borde terracota) · Business culture (azul marino) · Next in Connected (verde petróleo claro) · In the app (azul claro) · My performance (verde claro, etiqueta verde sobre el borde) · Scenario (dorado claro).
@@ -29,6 +29,7 @@ Las 10 páginas de la versión 3 están en `muestras/`.
 
 - v1: "muy gris", faltaba color en las unidades y los cuadros.
 - v2: el turquesa no le convencía; lo quería "más senior", un poco más oscuro, y un poco más de color en general → v3.
+- v3: "se ve muy plano": cambiar el verde petróleo por **vino tinto** (`#7b1e34`, tinte claro arena `#f6eee6`, sin rosado), cuadros con color sin exagerar y aspecto más tridimensional (sombras suaves, relieve en números y pestañas), Strategy y My performance / tips como **hojas arrancadas de libreta** (borde rasgado, agujeritos, renglones, cinta o chincheta) flotando sobre la página; también las notas de las fotos de la apertura → v4 (capas `v4` y `v4b` al final de `r1kit.py`; sin `filter` ni `mask`, porque Chrome rasteriza el texto en el PDF).
 
 ## Cambios de contenido que habría que llevar a la app si se aprueba
 

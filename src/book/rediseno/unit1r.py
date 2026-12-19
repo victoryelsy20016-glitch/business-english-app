@@ -181,7 +181,8 @@ def person(tag, fx_, fy, fw, fh, slot, desc, side, name, city, text, pos='center
     g = lambda v: f'{v:.1f}'
     return (f'<div class="tag" style="left:{g(fx_ - 2.6)}mm;top:{g(fy - 2.4)}mm;z-index:3">{tag}</div>'
             f'<div class="frame" style="left:{g(fx_)}mm;top:{g(fy)}mm;width:{g(fw)}mm;height:{g(fh)}mm">{photo(slot, desc, desc, pos=pos)}</div>'
-            f'<div class="pnote" style="left:{g(nl)}mm;top:{g(nt)}mm;width:{g(nw)}mm"><b>{name}</b> · {city}<br>{text}</div>')
+            f'<div class="pfly" style="left:{g(nl)}mm;top:{g(nt)}mm;width:{g(nw)}mm;transform:rotate({"-1.4" if side == "L" else "1.2"}deg)">'
+            f'<div class="pnote paper"><b>{name}</b> · {city}<br>{text}</div></div>')
 
 def p8():
     body = f'''<div class="opband"></div>

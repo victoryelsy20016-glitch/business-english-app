@@ -45,8 +45,10 @@ def box(kind, title, body, icon=None, style=''):
         kind = 'err' if ('error' in t or 'avoid' in t) else 'next' if 'next in' in t else 'note'
     if kind == 'app': kind = 'inapp'
     ic = 'G' if kind == 'gr' else BI.get({'note': 'chk', 'inapp': 'app'}.get(kind, kind), '')
-    return (f'<div class="bx {kind}" style="{style}"><div class="bh"><span class="ic">{ic}</span><span>{title}</span></div>'
-            f'<div class="bb">{body}</div></div>')
+    inner = f'<div class="bh"><span class="ic">{ic}</span><span>{title}</span></div><div class="bb">{body}</div>'
+    if kind in ('str', 'note'):   # v4: torn notebook sheet floating over the page (wrapper carries shadow + tilt)
+        return f'<div class="fly f-{kind}" style="{style}"><div class="bx {kind} paper">{inner}</div></div>'
+    return f'<div class="bx {kind}" style="{style}">{inner}</div>'
 
 def sechead(sec, label, h1):
     return (f'<div class="sech"><span class="si">{SI[sec]}</span><span class="sl">{label}</span></div>'
@@ -379,4 +381,95 @@ table.t.wr tr.exr td,table.t.wr tr.exr:nth-child(even) td,table.t.wr td.exc{back
 .ex .q .ach{background:#ffe9b0}
 .cb,.cbx{border-color:var(--acd)}
 .nutl h4{color:var(--blue-d)}
+"""
+
+# ---------- v4 (19 dic. 2026): wine red instead of petrol green; depth. Boxes float over the page with soft shadows,
+# strategy / tips / photo notes are sheets torn from a spiral notebook (ragged top edge, punched holes, ruled lines).
+_TEAR = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='65' height='50' viewBox='0 0 65 50'%3E"
+         "%3Cpath fill-rule='evenodd' d='M0 11 L6 7 L11 12 L17 8 L22 11 L28 6 L33 10 L39 7 L44 12 L50 8 L55 11 L60 7 L65 11 V50 H0 Z "
+         "M32.5 20 a10 10 0 1 0 0.01 0 Z'/%3E%3C/svg%3E")
+CSS += """
+:root{--teal:#7b1e34;--teal-d:#5c1426}
+.page.s-voc{--acl:#f6eee6;--acm:#e5d0c2}
+/* small solid shapes get a little relief */
+.hd .nb,.ex .n,.sech .si,.etab,.ft .pn{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 78%,#fff) 0%,var(--ac) 55%,color-mix(in srgb,var(--ac) 88%,#000) 100%)}
+.ex .n,.sech .si,.ft .pn{box-shadow:0 .45mm .9mm rgba(20,35,59,.22),inset 0 1px 0 rgba(255,255,255,.28)}
+.hd .nb{box-shadow:0 .8mm 2.2mm rgba(20,35,59,.22)}
+.etab{box-shadow:0 .6mm 1.8mm rgba(20,35,59,.25)}
+.tag{background:linear-gradient(180deg,#f3c14b,var(--amber));box-shadow:0 .8mm 1.8mm rgba(20,35,59,.28)}
+table.t th{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 84%,#fff),var(--ac))}
+.bx table.t th{background:transparent}
+.bd>table.t,.col>table.t,.ex table.t.wr{box-shadow:0 1mm 3.2mm rgba(20,35,59,.10)}
+/* boxes: a calm colour each, lifted off the page */
+.bx.ul,.bx.gr,.bx.err,.bx.cul,.bx.next,.bx.inapp{box-shadow:0 .35mm .7mm rgba(20,35,59,.08),0 2.2mm 6mm rgba(20,35,59,.14),inset 0 1px 0 rgba(255,255,255,.6)}
+.bx.ul{background:linear-gradient(180deg,#eaf1fb,#dbe7f7);border:none}
+.bx.ul .bh{background:linear-gradient(180deg,#24406a,var(--ink))}
+.bx.gr{background:linear-gradient(180deg,#fff8e1,#ffefc4);border:none;border-left:1.3mm solid var(--amber)}
+.bx.gr .ic{box-shadow:0 .4mm .8mm rgba(20,35,59,.25)}
+.bx.err{background:linear-gradient(180deg,#eef3f9,#dfe8f3)}
+.bx.err .ic{box-shadow:0 .4mm .8mm rgba(120,20,10,.3)}
+.bx.cul{background:linear-gradient(160deg,#22395c,var(--ink) 70%)}
+.bx.next{background:linear-gradient(180deg,#faf4ee,#f1e6dc);border-left-color:var(--teal)}
+.bx.inapp{background:linear-gradient(180deg,#e9f1fb,#d9e6f7)}
+.text.art{box-shadow:0 .5mm 1mm rgba(20,35,59,.08),0 2.6mm 7mm rgba(20,35,59,.13)}
+.card{box-shadow:0 1.6mm 4.6mm rgba(20,35,59,.12)}
+/* torn notebook sheets: the wrapper floats (shadow + tilt), the paper is cut by the mask (ragged edge + holes) */
+.fly{position:relative;margin:0 0 4mm;filter:drop-shadow(0 .5mm .6mm rgba(20,35,59,.18)) drop-shadow(0 3mm 4mm rgba(20,35,59,.16))}
+.fly>.bx{margin:0!important}
+.paper{-webkit-mask:url("TEAR") 0 0/6.5mm 5mm repeat-x,linear-gradient(#000,#000) 0 4.9mm/100% calc(100% - 4.9mm) no-repeat;
+       mask:url("TEAR") 0 0/6.5mm 5mm repeat-x,linear-gradient(#000,#000) 0 4.9mm/100% calc(100% - 4.9mm) no-repeat}
+.f-str{transform:rotate(-.9deg)}
+.f-note{transform:rotate(.8deg)}
+.bx.str,.bx.note{border:none;border-radius:0 0 1mm 1mm;padding:7.4mm 4mm 3.2mm 9.6mm;margin:0}
+.bx.str::before,.bx.note::before{content:"";position:absolute;left:6.6mm;top:4.9mm;bottom:0;width:.35mm;background:rgba(204,76,40,.55);height:auto;right:auto}
+.bx.str{background:linear-gradient(180deg,#fff6c4,#ffef9e)}
+.bx.str .bb{line-height:19px;background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(30,92,171,.20) 18px 19px)}
+.bx.str .bh{color:var(--coral-d);margin-bottom:1.4mm}
+.f-str::after{content:"";position:absolute;right:7mm;top:-1.6mm;width:17mm;height:5.6mm;background:rgba(236,226,196,.82);transform:rotate(4deg);
+  box-shadow:0 .3mm .6mm rgba(20,35,59,.12);clip-path:polygon(2% 8%,6% 0,12% 10%,18% 2%,100% 0,98% 30%,100% 62%,97% 100%,10% 100%,4% 92%,0 60%,3% 30%)}
+.bx.note{background:linear-gradient(180deg,#ffffff,#f6faf4)}
+.bx.note .bb{background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(47,123,59,.18) 18px 19px)}
+.bx.note .bh{position:static;display:inline-flex;margin:0 0 1.6mm;background:var(--green);color:#fff;padding:.9mm 3mm .9mm 1.6mm;border-radius:1.2mm;box-shadow:0 .4mm .8mm rgba(20,35,59,.2)}
+.f-note::after{content:"";position:absolute;left:50%;top:-.6mm;width:4.2mm;height:4.2mm;margin-left:-2.1mm;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ef8a7a,#c0392b 55%,#7d1a12);box-shadow:0 .7mm 1mm rgba(20,35,59,.35)}
+/* photo notes on the opener: small torn sheets */
+.pfly{position:absolute;z-index:2;filter:drop-shadow(0 .5mm .6mm rgba(20,35,59,.2)) drop-shadow(0 3.2mm 4.4mm rgba(20,35,59,.2))}
+.pnote.paper{position:relative;left:auto!important;top:auto!important;width:auto!important;box-shadow:none;border-top:none;padding:6.6mm 3.6mm 3mm;
+  background:linear-gradient(180deg,#fff,#f7f9fc)}
+.pnote.paper b{color:var(--teal)}
+""".replace('TEAR', _TEAR)
+CSS += """
+.p-tsk .fly{margin:.6mm 0 0}.p-tsk .f-note{transform:rotate(.3deg)}
+.p-tsk .bx.note{padding:5.8mm 4mm 1.6mm 9.6mm}.p-tsk .bx.note .bh{margin-bottom:1mm}
+"""
+
+# ---------- v4b: same look without filter / mask (Chrome rasterises text under them in the PDF).
+# Ragged edge = small vector strip above the sheet; holes = vector circles in the sheet's background.
+def _strip(fill):
+    f = fill.replace('#', '%23')
+    return ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='65' height='24' viewBox='0 0 65 24' preserveAspectRatio='none'%3E"
+            f"%3Cpath fill='{f}' d='M0 10 L6 4 L11 11 L17 5 L22 10 L28 2 L33 9 L39 4 L44 11 L50 5 L55 10 L60 3 L65 10 V24 H0 Z'/%3E%3C/svg%3E")
+_HOLE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='65' height='40' viewBox='0 0 65 40'%3E"
+         "%3Ccircle cx='32.5' cy='20' r='10' fill='%23e4e9f0'/%3E%3Cpath d='M23.6 15.5 A10 10 0 0 1 41.4 15.5' fill='none' stroke='rgba(20,35,59,.38)' stroke-width='3'/%3E%3C/svg%3E")
+CSS += """
+.fly,.pfly{filter:none}
+.paper{-webkit-mask:none;mask:none}
+.fly{margin-top:2.4mm}
+.fly .paper,.pfly .paper{position:relative;overflow:visible}
+.fly .paper::after,.pfly .paper::after{content:"";position:absolute;left:0;right:0;top:-2.3mm;height:2.4mm;background:url("SW") 0 0/6.5mm 100% repeat-x}
+.bx.str.paper::after{background-image:url("SY")}
+.bx.str,.bx.note{padding-top:5.6mm;
+  box-shadow:0 .3mm .5mm rgba(20,35,59,.16),0 2.6mm 5mm rgba(20,35,59,.17)}
+.bx.str::before,.bx.note::before{top:0}
+.bx.str{background:url("HO") 0 .5mm/6.5mm 4mm repeat-x,linear-gradient(180deg,#fff6c4,#ffef9e)}
+.bx.note{background:url("HO") 0 .5mm/6.5mm 4mm repeat-x,linear-gradient(180deg,#ffffff,#f6faf4)}
+.pnote.paper{padding-top:5.4mm;background:url("HO") 0 .5mm/6.5mm 4mm repeat-x,linear-gradient(180deg,#fff,#f7f9fc);
+  box-shadow:0 .4mm .6mm rgba(20,35,59,.18),0 3mm 6mm rgba(20,35,59,.2)}
+.f-str::after{top:-3.4mm}
+.f-note::after{top:-2.2mm}
+.p-spk .f-str{transform:rotate(-.3deg)}
+.p-tsk .fly{margin-top:2.6mm}.p-tsk .bx.note{padding-top:5mm}
+""".replace('SW', _strip('#ffffff')).replace('SY', _strip('#fff6c4')).replace('HO', _HOLE)
+CSS += """
+.p-tsk .fly{margin-top:2mm}.p-tsk .bx.note{padding:4.8mm 4mm 1mm 9.6mm}
 """
