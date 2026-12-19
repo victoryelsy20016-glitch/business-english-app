@@ -69,6 +69,13 @@ U4 = {
 
 # ---- v299 · Unit 5: 7 verbs in brackets (G2) · 17 order the events (E3)
 U5 = {
+ # v302 · note on p. 54: the options are in the sentence, so the task is "underline"; answers no longer alternate
+ 'u5a3': quiz('3 · Bring forward, put back or call off?', [
+   ("The meeting was on Monday. Now it's on Thursday. They've ___.", ['called it off', 'put it back'], 1),
+   ("There's no meeting this week. They've ___.", ['brought it forward', 'called it off'], 1),
+   ("Can we ___ the call by an hour? I'm stuck in traffic.", ['put back', 'bring forward'], 0),
+   ('Marina has to leave at three. Can we ___ the meeting to two?', ['bring forward', 'put back'], 0)],
+   note='Underline the correct option in each sentence.', eg="The call was at 3 p.m. Now it's at 1 p.m. We've <b><u>brought it forward</u></b>."),
  'u5a7': gap('7 · Future forms', [("We ___ (have) a video call with the Seoul team at 8 a.m. tomorrow. It's in the calendar.", ["'re having", 'are having', "we're having", 'we are having']),
    ('Look at the queue! We ___ (miss) the train.', ["'re going to miss", 'are going to miss', "we're going to miss", 'we are going to miss']),
    ("A) I can't find the link. B) Don't worry, ___ (send) it again.", ["i'll send", 'i will send', "'ll send", 'will send']),
