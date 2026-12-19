@@ -1,0 +1,40 @@
+# Rediseño de la Unidad 1 (prueba, sin publicar)
+
+Estado: **versión 3** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
+Las 10 páginas de la versión 3 están en `muestras/`.
+
+## Cómo seguir en un chat nuevo
+
+1. Clonar el repo y cambiar a la rama `rediseno-u1`.
+2. Instalar la fuente de los títulos: `cd src/book/rediseno/fonts && npm install`
+3. Renderizar: `cd src/book/rediseno && python3 build.py /tmp/r1` (con `DPI=200` delante para más resolución; `python3 build.py /tmp/r1 10,11` solo esas páginas).
+   El script avisa si el contenido de alguna página pasa de la línea del pie (282,4 mm).
+
+## Archivos
+
+- `r1kit.py`: todo el aspecto nuevo (CSS, cuadros, cabecera de sección, pestaña del borde). Va por capas: la base, luego `v2` (más color) y `v3` (gama más oscura y "senior", más color). Para cambiar colores, tocar la capa `v3` del final.
+- `unit1r.py`: copia de `unit1.py` con el mismo contenido; solo cambia el aspecto y algunos detalles de maquetación de la apertura, Connected y Writing.
+- `build.py`: renderiza a JPG con Chrome (igual que `render.py`).
+
+## Sistema de diseño (lo que pidió Víctor)
+
+- Cada sección se reconoce por **un solo color**, repetido igual en todas las unidades; nunca un color distinto por página ni páginas de un solo color ni oscuras. **Sin morado ni rosado.**
+- Colores v3: Vocabulary y Connected **verde petróleo** `#0b6570` · Grammar y Real-world task **dorado** `#e0a019` · Reading, apertura e In a nutshell **azul** `#1e5cab` · Functional language / Pronunciation **terracota** `#cc4c28` · Writing **verde bosque** `#2f7b3b` · tinta común azul marino `#14233b`.
+- El color de la sección va en: bloque del número de unidad, pestaña del borde, icono y etiqueta de sección, raya del título, números de ejercicio, cabeceras de tabla, primera columna de las tablas de escribir, número de página.
+- Tipografía: títulos en **Source Serif 4** (600); texto en Inter; la lectura (Reading) en serif, como un artículo sobre papel con capitular.
+- Cuadros con forma y color fijos en todo el libro: Useful language (cabecera azul marino, fondo azul claro) · Check the rules (crema, borde dorado, icono G) · Common errors / Do–Avoid (gris azulado, icono rojo, ✗ rojo / ✓ verde) · Strategy (hoja de libreta amarilla con borde terracota) · Business culture (azul marino) · Next in Connected (verde petróleo claro) · In the app (azul claro) · My performance (verde claro, etiqueta verde sobre el borde) · Scenario (dorado claro).
+- Fila de ejemplo (EX) de las tablas y casillas de ejemplo en amarillo suave.
+
+## Comentarios de Víctor
+
+- v1: "muy gris", faltaba color en las unidades y los cuadros.
+- v2: el turquesa no le convencía; lo quería "más senior", un poco más oscuro, y un poco más de color en general → v3.
+
+## Cambios de contenido que habría que llevar a la app si se aprueba
+
+- p. 15, ej. 21: los colores del texto modelo pasan de "purple" a "green" y de "red" a "orange" (sin morado ni rosado).
+- Los objetivos de la unidad pasan de la p. 8 a la parte de arriba de la p. 9 ("In this unit").
+
+## Para aplicarlo al libro (cuando lo apruebe)
+
+Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada página en cada `unitN.py` (como `SECOF` en `unit1r.py`), regenerar las páginas e integrarlas como siempre (ver modelo de corrección), y extenderlo a U2–U12, Reviews y extras.

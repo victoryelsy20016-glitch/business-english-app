@@ -1,0 +1,382 @@
+"""Redesign kit (prueba, Unidad 1) · Business English in Practice.
+Sits on top of kit.py / ukit.py: same content and helpers, new look.
+One ink colour (navy) for the whole book; each section adds ONE accent, used only in four places:
+edge tab, section label, title rule and page-number bar. Box types keep one shape and colour everywhere."""
+import os, re, html
+import kit, ukit
+from kit import ICONS, photo, table, ol, meta
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FD = os.path.join(HERE, 'fonts/node_modules/@fontsource/source-serif-4/files')
+
+# section -> (css class, edge-tab label, edge-tab position in mm)
+SECS = {'open': ('s-rea', '', None), 'voc': ('s-voc', 'Vocabulary', 40), 'gra': ('s-gra', 'Grammar', 65), 'rea': ('s-rea', 'Reading', 90),
+        'spk': ('s-spk', 'Speaking', 115), 'con': ('s-voc', 'Connected', 140), 'wri': ('s-wri', 'Writing', 165),
+        'tsk': ('s-gra', 'Task', 190), 'nut': ('s-rea', 'Nutshell', 215)}
+
+SI = {  # section icons (24 x 24, stroke)
+ 'voc': '<svg viewBox="0 0 24 24"><text x="12" y="16.6" text-anchor="middle" font-family="Inter" font-weight="800" font-size="12.5" stroke="none" fill="currentColor">Aa</text></svg>',
+ 'gra': '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="7.5" height="6" rx="1.2"/><rect x="13.5" y="4.5" width="7.5" height="6" rx="1.2"/><rect x="3" y="13.5" width="18" height="6" rx="1.2"/></svg>',
+ 'rea': '<svg viewBox="0 0 24 24"><path d="M12 6.2C10 4.8 7 4.3 4 4.8v13c3-.5 6 0 8 1.4 2-1.4 5-1.9 8-1.4v-13c-3-.5-6 0-8 1.4zM12 6.2v13"/></svg>',
+ 'spk': '<svg viewBox="0 0 24 24"><path d="M4.5 4.5h9a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2H9l-3.5 2.8V12.5h-1a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z"/><path d="M18.5 9.5h1a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.6v2.6L15.4 17.5h-2.9"/></svg>',
+ 'con': '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke-width="1.4"/></svg>',
+ 'wri': '<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.4L16.4 4.4l3.2 3.2L8.4 18.8 4 20zM14 6.8l3.2 3.2"/></svg>',
+ 'tsk': '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></svg>',
+ 'nut': '<svg viewBox="0 0 24 24"><path d="M10 6.5h10M10 12h10M10 17.5h10M3.6 6.4l1.3 1.3 2.3-2.5M3.6 11.9l1.3 1.3 2.3-2.5M3.6 17.4l1.3 1.3 2.3-2.5"/></svg>',
+}
+BI = {  # box icons
+ 'ul': '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21l3-4M8 9h8M8 12.5h5"/></svg>',
+ 'str': '<svg viewBox="0 0 24 24" fill="none" stroke="#b5411f" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ 'cul': '<svg viewBox="0 0 24 24" fill="none" stroke="#14233b" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>',
+ 'err': '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 6.5v7M12 17.4v.2"/></svg>',
+ 'note': '<svg viewBox="0 0 24 24" fill="none" stroke="#b5411f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19l1-4L16.5 4.5l3 3L9 18l-4 1z"/></svg>',
+ 'next': '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 6.5v11l9-5.5z" fill="#fff"/></svg>',
+ 'app': '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
+ 'chk': '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
+}
+
+def box(kind, title, body, icon=None, style=''):
+    """Fixed box types – one shape and colour each, the same in every unit:
+    ul useful language (navy cap) · gr check the rules (cream, amber border) · err common errors / do–avoid (grey-blue)
+    note tip / self-check (yellow notepad, coral border) · str strategy (outlined, label on the border) · cul business culture (navy)
+    next 'Next in Connected' · app 'In the app'."""
+    if kind == 'tip':   # the old grey "tip" box was used for four different things
+        t = title.lower()
+        kind = 'err' if ('error' in t or 'avoid' in t) else 'next' if 'next in' in t else 'note'
+    if kind == 'app': kind = 'inapp'
+    ic = 'G' if kind == 'gr' else BI.get({'note': 'chk', 'inapp': 'app'}.get(kind, kind), '')
+    return (f'<div class="bx {kind}" style="{style}"><div class="bh"><span class="ic">{ic}</span><span>{title}</span></div>'
+            f'<div class="bb">{body}</div></div>')
+
+def sechead(sec, label, h1):
+    return (f'<div class="sech"><span class="si">{SI[sec]}</span><span class="sl">{label}</span></div>'
+            f'<h1>{h1}</h1><div class="h1r"></div>')
+
+_KICK = re.compile(r'<div class="kick[^"]*">(.*?)</div>\s*<h1[^>]*>(.*?)</h1>', re.S)
+
+def page(num, unit_no, unit_title, label, body, sec, opener=False):
+    side = 'even' if num % 2 == 0 else 'odd'
+    cls, tab, pos = SECS[sec]
+    ftx = f'Business English in Practice · Unit {unit_no} · {html.escape(unit_title)}'
+    body = _KICK.sub(lambda m: sechead(sec, m.group(1), m.group(2)), body, count=1)
+    et = f'<div class="etab" style="top:{pos}mm"><span>{tab}</span></div>' if pos else ''
+    hd = '' if opener else f'<div class="hd"><div class="nb">{unit_no}</div><div class="lb">{label}</div></div>'
+    bd = body if opener else f'<div class="bd">{body}</div>'
+    return (f'<div class="page {side} {cls} p-{sec}">{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
+
+SECOF = {}   # page number -> section, filled by the unit file
+
+class RUnit(ukit.Unit):
+    def P(self, num, label, body, dark=False):
+        return page(num, self.u, self.title, label, body, SECOF[num], opener=dark)
+
+    def reading_text(self, tk, title, paras, letters=True):
+        ps = ''.join(f'<p>{f"<span class=pl>{chr(65 + i)}</span>" if letters else ""}{p}</p>' for i, p in enumerate(paras))
+        return f'<div class="text art"><div class="tk">{tk}</div><h3>{title}</h3>{ps}</div>'
+
+    def nutshell(self, num, sections, gr_title, gr_rows, gr_note, app, cans):
+        nut = box('ul', 'Useful language', '<div class="nutl">' + ''.join(f'<h4>{h}</h4><p>{p}</p>' for h, p in sections) + '</div>')
+        gr = box('gr', gr_title, table([], gr_rows, 't keycol', ['30%', '70%']) + f'<p class="sm" style="margin-top:2mm">{gr_note}</p>')
+        ap = box('app', 'In the app', f'<p>{app}</p>')
+        rows = ''.join(f'<tr><td>{c}</td><td class="o"><span></span></td><td class="o"><span></span></td><td class="o"><span></span></td></tr>' for c in cans)
+        body = f'''<div class="kick">In a nutshell</div><h1>Useful language and grammar</h1>
+<div class="cols nutc"><div class="col">{nut}</div><div class="col">{gr}{ap}</div></div>
+<div class="subk">How well can you do these things now?</div>
+<table class="t cando" data-ex="u{self.u}can"><tr><th>I can …</th><th style="text-align:center">Not yet</th><th style="text-align:center">With help</th><th style="text-align:center;width:24mm">Confidently</th></tr>{rows}</table>
+<div class="refl"><div>The most useful thing I learned:<div class="lines"><div></div><div></div></div></div><div>Where I will use it this month:<div class="lines"><div></div><div></div></div></div></div>'''
+        return self.P(num, 'in a nutshell', body)
+
+
+CSS = r"""
+@font-face{font-family:"Source Serif 4";src:url(file://FD/source-serif-4-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Source Serif 4";src:url(file://FD/source-serif-4-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url(file://FD/source-serif-4-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal}
+@font-face{font-family:"Source Serif 4";src:url(file://FD/source-serif-4-latin-600-italic.woff2) format("woff2");font-weight:600;font-style:italic}
+@font-face{font-family:"Source Serif 4";src:url(file://FD/source-serif-4-latin-700-normal.woff2) format("woff2");font-weight:700;font-style:normal}
+@font-face{font-family:"Source Serif 4";src:url(file://FD/source-serif-4-latin-700-italic.woff2) format("woff2");font-weight:700;font-style:italic}
+:root{--ink:#14233b;--tx:#1b2535;--mute:#687488;--line:#dbe1e9;--soft:#f3f5f8;--soft2:#e9eef4;
+--teal:#0f8a83;--teal-d:#0a6b66;--amber:#e9a820;--amber-d:#8f6000;--blue:#2c6db5;--blue-d:#215690;--coral:#dc5a37;--coral-d:#b5411f;--green:#4c9547;--green-d:#38742f}
+body{color:var(--tx)}
+.page{--ac:var(--ink);--acd:var(--ink);--acf:#fff}
+.page.s-voc{--ac:var(--teal);--acd:var(--teal-d)}
+.page.s-gra{--ac:var(--amber);--acd:var(--amber-d);--acf:var(--ink)}
+.page.s-rea{--ac:var(--blue);--acd:var(--blue-d)}
+.page.s-spk{--ac:var(--coral);--acd:var(--coral-d)}
+.page.s-wri{--ac:var(--green);--acd:var(--green-d)}
+
+/* ---------- page frame ---------- */
+.hd{height:15mm}
+.hd .nb{width:14mm;height:15mm;background:var(--ink);font:800 19px/15.4mm Inter;letter-spacing:-.02em}
+.hd .lb{top:6.3mm;font:500 10.4px Inter;color:var(--mute)}
+.even .hd .lb{left:18.6mm}.odd .hd .lb{right:18.6mm}
+.etab{position:absolute;width:6.2mm;height:30mm;background:var(--ac);color:var(--acf);display:flex;align-items:center;justify-content:center}
+.even .etab{left:0;border-radius:0 1.3mm 1.3mm 0}.odd .etab{right:0;border-radius:1.3mm 0 0 1.3mm}
+.etab span{writing-mode:vertical-rl;font:800 7.4px Inter;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.even .etab span{transform:rotate(180deg)}
+.bd{top:21.6mm}
+.ft{border-top:1px solid var(--line)}
+.ft .pn{background:none;color:var(--ink);font:800 13px/6mm Inter;min-width:0;padding:0;top:2mm;border-radius:0}
+.ft .pn::before{content:"";position:absolute;top:-2.55mm;width:8mm;height:1.1mm;background:var(--ac)}
+.even .ft .pn::before{left:0}.odd .ft .pn::before{right:0}
+.ft .tx{font-size:9.8px;color:#8a94a4;top:3mm}
+
+/* ---------- section head ---------- */
+.sech{display:flex;align-items:center;gap:2.6mm;margin-bottom:1.5mm}
+.sech .si{flex:0 0 7.2mm;height:7.2mm;border-radius:1.7mm;background:var(--ac);color:var(--acf);display:flex;align-items:center;justify-content:center}
+.sech .si svg{width:4.7mm;height:4.7mm;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sech .sl{font:800 10px/1 Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--acd)}
+h1{font:600 31px/1.1 "Source Serif 4",serif;color:var(--ink);letter-spacing:-.014em;margin:0 0 2.6mm}
+.h1r{height:1px;background:var(--line);position:relative;margin:0 0 4mm}
+.h1r::before{content:"";position:absolute;left:0;top:-.55mm;width:18mm;height:1.2mm;background:var(--ac)}
+.intro{font-size:12.4px;color:#536074;margin:-1.4mm 0 4.4mm}
+.kick,.subk{font:800 10px Inter;letter-spacing:.24em;text-transform:uppercase;color:var(--ink)}
+.subk{margin:5mm 0 2.6mm;display:flex;align-items:center;gap:3mm}
+.subk::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- activities ---------- */
+.ex .n{border-radius:1.4mm;background:var(--ink);font:800 11.4px/6.1mm Inter;letter-spacing:-.02em}
+.ex .n.sm{font-size:10.4px}
+.ex .sub{color:var(--coral);font:800 13px Inter}
+.q{color:var(--ink)}
+.meta{color:var(--mute)}.meta svg{stroke:var(--mute)}
+.ex .q .ach{background:#fff1cc;color:#8a5a00;font:800 9.4px/1.5 Inter}
+.model{font:italic 400 14.4px/1.5 "Source Serif 4",serif;color:var(--blue-d)}
+.model small,.exl{font-family:Inter;color:#7b8796}
+.app{color:var(--mute)}
+.lbox{border-color:#5d6b7e;font-family:Inter}
+.lbox.x,.tf i.on{background:#fff4c9}
+.tf{font-family:Inter!important}
+.hint{font-size:11.2px!important;color:#536074;margin-top:2mm!important;padding-left:2.6mm;border-left:.6mm solid #c5ceda}
+
+/* ---------- tables ---------- */
+table.t{font-size:11.7px}
+table.t th{background:var(--soft2);color:var(--ink);font:800 9.4px Inter;letter-spacing:.14em;border-top:1.4px solid var(--ink);border-bottom:1px solid #c5ceda}
+table.t td{border-bottom:1px solid #e1e6ed}
+table.t tr:nth-child(even) td{background:transparent}
+table.t tr:last-child td{border-bottom:1px solid #c5ceda}
+table.t td.k{color:var(--ink)}
+table.t:not(.wr) td+td,table.t:not(.wr) th+th{border-left:1px solid #dbe1e9}
+table.t:not(.wr) th+th{border-left-color:#c5ceda}
+table.t.wr{border:1px solid #a9b6c6;border-top:1.4px solid var(--ink)}
+table.t.wr th,table.t.wr td{border:1px solid #a9b6c6}
+table.t.wr th{border-color:#a9b6c6;border-top:none}
+table.t.wr td:first-child,table.t.wr tr:nth-child(even) td:first-child{background:#f3f5f8;color:var(--ink)}
+table.t.wr tr.exr td,table.t.wr tr.exr:nth-child(even) td,table.t.wr td.exc{background:#fff5d2!important;font-weight:600}
+table.t.cando th{padding:2.4mm 2mm}
+.cando td.o span{border-color:#7d8a9b}
+
+/* ---------- boxes: one shape per type ---------- */
+.bx{position:relative;margin:0 0 4mm;font-size:12.3px;line-height:1.55;border-radius:1.8mm}
+.bx .bh{display:flex;align-items:center;gap:2.2mm;font:800 9.6px/1.35 Inter;letter-spacing:.2em;text-transform:uppercase}
+.bx .ic{flex:0 0 5.6mm;height:5.6mm;border-radius:1.3mm;display:flex;align-items:center;justify-content:center}
+.bx .ic svg{width:3.9mm;height:3.9mm}
+.bx .sm{font-size:11px;color:#5d6b7e}
+.bx.ul{border:1px solid #cdd5e0;background:#f5f7fa;overflow:hidden}
+.bx.ul .bh{background:var(--ink);color:#fff;padding:1.7mm 3.4mm}
+.bx.ul .ic{flex-basis:4.6mm;height:4.6mm}
+.bx.ul .bb{padding:3mm 3.6mm}
+.bx.ul table.t th{background:transparent;border-top:none;padding-top:.6mm}
+.bx.ul table.t tr:last-child td{border-bottom:none}
+.bx.gr{background:#fff8e2;border:1.3px solid var(--amber);padding:3.4mm 3.6mm 3.2mm}
+.bx.gr .bh{color:var(--amber-d);margin-bottom:2.4mm}
+.bx.gr .ic{background:var(--amber);color:var(--ink);font:800 12.4px Inter;letter-spacing:0}
+.bx.gr hr{border:none;border-top:1.1px dashed #e2b24a;margin:2.4mm 0}
+.bx.gr table.t th{background:transparent}.bx.gr table.t td{border-color:#ecd9a8}.bx.gr table.t tr:last-child td{border-bottom-color:#ecd9a8}
+.bx.gr table.t td+td{border-left-color:#ecd9a8!important}
+.bx.err{background:#edf1f6;padding:3.4mm 3.6mm}
+.bx.err .bh{color:var(--ink);margin-bottom:2.4mm}
+.bx.err .ic{background:#fff;border:1.2px solid #b9c4d2}
+.errs .x{color:#c23a2b}.errs .ok{color:#1d7d48}
+.bx.str{background:#fff4b5;border:1.2px solid var(--coral);border-radius:1.2mm;padding:5.4mm 3.8mm 3mm}
+.bx.str::before{content:"";position:absolute;left:3mm;right:3mm;top:1.5mm;height:2.1mm;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Ccircle cx='12' cy='4' r='2.7' fill='%23fff' stroke='%23c9603f' stroke-width='1'/%3E%3C/svg%3E") center/6.3mm 2.1mm repeat-x}
+.bx.str .bh{color:var(--coral-d);margin-bottom:1.8mm}
+.bx.str .ic{flex-basis:4.6mm;height:4.6mm}
+.bx.note{border:1.3px solid var(--ink);background:#fff;padding:4.6mm 3.8mm 3.4mm;margin-top:2.8mm}
+.bx.note .bh{position:absolute;top:-2.9mm;left:2.6mm;background:#fff;padding:0 2mm;color:var(--ink)}
+.bx.note .ic{background:var(--ink)}
+.bx.cul{background:var(--ink);color:#eef2f6;padding:3.8mm 4mm}
+.bx.cul .bh{color:#f3c253;margin-bottom:2.2mm}
+.bx.cul .ic{background:var(--amber)}
+.bx.next,.bx.inapp{background:#f3f5f8;padding:3.2mm 3.6mm;border-left:1.2mm solid var(--ink);border-radius:0 1.8mm 1.8mm 0}
+.bx.next .bh,.bx.inapp .bh{color:var(--ink);margin-bottom:1.6mm}
+.bx.next .ic,.bx.inapp .ic{background:var(--ink);flex-basis:5mm;height:5mm}
+.nutl h4{font:700 12.6px Inter;color:var(--ink);margin:0 0 .6mm}
+.nutl p{font-size:12px;margin:0 0 2.8mm;line-height:1.55}
+.nutl p:last-child{margin-bottom:0}
+
+/* ---------- reading text: an article on paper ---------- */
+.text{background:#f5f7fa;border-left:1.2mm solid var(--ac)}
+.text .tk{font:800 9.4px Inter;letter-spacing:.22em;color:var(--acd)}
+.text.art{background:#fbf8f1;border:1px solid #e8e0cf;border-radius:1mm;padding:4.6mm 5.4mm 2.6mm;font:400 12.5px/1.5 "Source Serif 4",serif;box-shadow:0 .5mm 1.6mm rgba(20,35,59,.07)}
+.text.art h3{font:600 20.5px/1.18 "Source Serif 4",serif;letter-spacing:-.01em;color:var(--ink);margin:1.4mm 0 2.8mm;padding-bottom:2.6mm;border-bottom:1px solid #e3dac6}
+.text.art p{margin-bottom:2.2mm!important}
+.text.art p:first-of-type::first-letter{float:left;font:600 40px/.84 "Source Serif 4",serif;color:var(--blue);padding:1.3mm .9mm 0 0}
+.doc{border-color:#cdd5e0}.doc .dh{background:var(--soft2)}
+
+/* ---------- photos, cards ---------- */
+.ph.round{border-radius:1.6mm}
+.card{border:1px solid #cdd5e0;border-top:1.5mm solid var(--ink);border-radius:1.6mm}
+.chip{border-color:#cdd5e0}
+.lines div{border-bottom:1px solid #b9c4d2}
+.cb{border-color:#5d6b7e}
+
+/* ---------- real-world task ---------- */
+.scen{background:#f3f5f8;border-left:1.2mm solid var(--ink);border-radius:0 1.8mm 1.8mm 0}
+.steps{gap:0}
+.steps div,.steps div:nth-child(n){border-top:1.3px solid var(--ink);padding-top:3mm;position:relative;font:700 13.6px Inter;color:var(--ink)}
+.steps div::before{content:"";position:absolute;left:0;top:-1.75mm;width:3.2mm;height:3.2mm;border-radius:50%;background:#fff;border:1.3px solid var(--ink);box-sizing:border-box}
+.steps div:first-child::before{background:var(--ink)}
+.steps small{font:400 10.6px Inter;color:var(--mute)}
+.refl div{font:700 13px Inter;color:var(--ink)}
+
+/* ---------- unit opener (white page, soft band, no dark panel) ---------- */
+.opband{position:absolute;left:0;right:0;top:57mm;height:119mm;background:#eef2f6}
+.opband::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:#d9e0e8}
+.opband::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:#d9e0e8}
+.opu{position:absolute;left:15mm;top:11.5mm;font:800 9.6px Inter;letter-spacing:.34em;color:var(--ink)}
+.opn{position:absolute;left:13.4mm;top:13.4mm;font:700 128px/1 "Source Serif 4",serif;color:var(--amber);letter-spacing:-.03em}
+.opv{position:absolute;left:41.5mm;top:17mm;height:30mm;border-left:1px solid #cdd5e0}
+.opk2{position:absolute;left:47mm;top:17.4mm;font:800 9.6px Inter;letter-spacing:.24em;color:var(--teal-d);text-transform:uppercase}
+.opt2{position:absolute;left:46.4mm;top:22.6mm;font:600 58px/1.05 "Source Serif 4",serif;color:var(--ink);letter-spacing:-.02em;white-space:nowrap}
+.goals{position:absolute;left:15mm;right:15mm;top:17.4mm}
+.goals .gk{font:800 9.6px Inter;letter-spacing:.24em;color:var(--ink);text-transform:uppercase;display:flex;align-items:center;gap:3mm;margin-bottom:3.4mm}
+.goals .gk::after{content:"";flex:1;height:1px;background:var(--line)}
+.goals ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2.2mm 8mm;font:500 13px Inter;color:var(--tx)}
+.goals li{display:flex;align-items:center;gap:2.6mm}
+.goals li i{flex:0 0 2.6mm;height:2.6mm;border-radius:.7mm}
+.frame{box-shadow:0 1.2mm 4.6mm rgba(20,35,59,.2)}
+.tag{background:var(--amber);color:var(--ink);font:800 11px/6.2mm Inter;box-shadow:0 .8mm 1.6mm rgba(20,35,59,.18)}
+.pnote{position:absolute;background:#fff;padding:2.6mm 3.4mm;font-size:11.8px;line-height:1.45;color:var(--tx);box-shadow:0 1.2mm 4.2mm rgba(20,35,59,.2);z-index:2;border-top:1.1mm solid var(--ink)}
+.pnote b{font-family:Inter;color:var(--ink)}
+.lower{top:184mm}
+.model.bubble{display:inline-block;margin-top:3mm;background:#e8f0fa;border-radius:3mm;padding:1.5mm 4.4mm;position:relative}
+.bubble::before{content:"";position:absolute;left:8mm;top:-1.9mm;width:4mm;height:2mm;background:#e8f0fa;clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+/* ---------- connected ---------- */
+.epwrap{position:relative;margin-bottom:3.4mm}
+.epb{position:absolute;left:3mm;top:3mm;display:flex;align-items:center;gap:1.8mm;background:var(--ink);color:#fff;border-radius:5mm;padding:1.1mm 3.6mm 1.1mm 1.2mm;font:800 9.4px Inter;letter-spacing:.18em;text-transform:uppercase}
+.epb i{width:5mm;height:5mm;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center}
+.epb svg{width:2.6mm;height:2.6mm}
+.cast{display:flex;margin-bottom:4.6mm;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cast>div{flex:1;display:flex;align-items:center;gap:3.2mm;padding:2mm 0 2mm 3.4mm}
+.cast>div+div{border-left:1px solid var(--line)}
+.cast>div:first-child{padding-left:1.2mm}
+.cast .av{width:13.6mm;height:13.6mm;border-radius:50%;overflow:hidden;flex:0 0 13.6mm;box-shadow:0 0 0 .5mm #fff,0 0 0 .9mm var(--ink)}
+.cast .nm{font:700 13px Inter;color:var(--ink)}.cast .ct{font-size:11px;color:var(--mute)}
+""".replace('FD', FD)
+
+CSS += """
+.hl1{background:#d6e6fb}.hl2{background:#c9ece8}.hl3{background:#fde5a2}.hl4{background:#dcefc6}.hl5{background:#f9cba6}.hl6{background:#e3e7ed}
+"""
+
+CSS += """
+/* ---------- page-level fitting (same rules, tighter rhythm on the dense pages) ---------- */
+.p-rea .col:last-child .ex{margin-bottom:3.1mm}
+.p-rea .bx.cul{padding:3.2mm 3.8mm 3mm;font-size:12px;line-height:1.5;margin-bottom:0}
+.p-rea .bx.cul .bh{margin-bottom:1.6mm}
+.p-gra .bx{margin-bottom:3.2mm}.p-gra .bx.gr hr{margin:2mm 0}.p-gra .bx:last-child{margin-bottom:0}
+.p-spk .bx.ul .bb{padding:2mm 3.6mm 1mm}.p-spk .bx.ul{margin-bottom:3.6mm}
+.p-wri .ex{margin-bottom:3.2mm}
+.p-wri .lines div{height:7.2mm}
+.p-wri .bx.err{margin-bottom:0;padding:3mm 3.6mm}
+.p-tsk .bx.note{margin-top:1.6mm;margin-bottom:0}
+.p-nut table.cando td{padding:2.8mm 2mm}
+.p-nut .subk{margin:7mm 0 3mm}
+.p-nut .refl{margin-top:8mm}
+.p-nut .lines div{height:9mm}
+.p-nut .nutl p{margin-bottom:3.2mm}
+"""
+
+# ---------- v2: more colour. Every page takes the colour of its section (number squares, table heads, unit block,
+# page number); every box type has its own tint. Still one accent per page, no purple, no pink, no dark pages.
+CSS += """
+.page{--ac:var(--blue);--acd:var(--blue-d);--acf:#fff;--acl:#e4eefa;--acm:#bcd4ef}
+.page.s-voc{--ac:var(--teal);--acd:var(--teal-d);--acl:#e0f3f0;--acm:#b3dcd7}
+.page.s-gra{--ac:var(--amber);--acd:var(--amber-d);--acf:var(--ink);--acl:#fff2d2;--acm:#f3d892}
+.page.s-rea{--ac:var(--blue);--acd:var(--blue-d);--acl:#e4eefa;--acm:#bcd4ef}
+.page.s-spk{--ac:var(--coral);--acd:var(--coral-d);--acl:#feeddf;--acm:#f6c9aa}
+.page.s-wri{--ac:var(--green);--acd:var(--green-d);--acl:#e7f4e3;--acm:#bfdeb7}
+.hd .nb{background:var(--ac);color:var(--acf)}
+.ex .n{background:var(--ac);color:var(--acf)}
+.h1r::before{height:1.5mm;top:-.7mm;width:20mm}
+.ft .pn{background:var(--ac);color:var(--acf);min-width:9.2mm;padding:0 2mm;height:6mm;border-radius:1.2mm;font:800 12.5px/6mm Inter;top:1.8mm}
+.ft .pn::before{display:none}
+table.t th{background:var(--acm);color:var(--ink);border-top:1.6px solid var(--ac);border-bottom:none}
+table.t:not(.wr) th+th{border-left-color:rgba(255,255,255,.7)}
+table.t.vt td.k,table.t.keycol:not(.wr) td.k{background:var(--acl)}
+table.t.wr{border-top:1.6px solid var(--ac)}
+table.t.wr th{border-color:rgba(255,255,255,.7);border-top:none;border-left:none}
+table.t.wr th+th{border-left:1px solid rgba(255,255,255,.7)}
+table.t.wr td:first-child,table.t.wr tr:nth-child(even) td:first-child{background:var(--acl)}
+table.t.wr.free td:first-child,table.t.wr.free tr:nth-child(even) td:first-child{background:#fff}
+.cando td.o span{border-color:var(--ac);border-width:1.3px}
+.subk{color:var(--acd)}.subk::after{background:var(--acm)}
+.hint{border-left-color:var(--ac)}
+.text{background:var(--acl)}
+.text.art{background:#fbf8f1}
+.card{border-top-color:var(--ac)}
+.steps div,.steps div:nth-child(n){border-top:1.6px solid var(--ac)}
+.steps div::before{border-color:var(--ac);border-width:1.6px;top:-1.9mm}
+.steps div:first-child::before{background:var(--ac)}
+.scen{background:#fff2d2;border-left-color:var(--amber)}
+.cast .av{box-shadow:0 0 0 .5mm #fff,0 0 0 1mm var(--ac)}
+.cast,.cast>div+div{border-color:var(--acm)}
+.pnote{border-top-color:var(--ac)}
+.opband{background:#e1ecf8}.opband::before,.opband::after{background:#c6d8ee}
+.goals .gk::after{background:var(--acm)}
+.nutl h4{color:var(--blue-d)}
+/* boxes: each type its own tint */
+.bx.ul{background:#e8f1fb;border-color:#bdd2ea}
+.bx.ul table.t td{border-bottom-color:#c9dbef}.bx.ul table.t td+td,.bx.ul table.t th+th{border-left-color:#c9dbef!important}
+.bx.ul table.t th{color:var(--blue-d)}
+.bx.ul table.t td.k{background:transparent}
+.bx.gr table.t td.k{background:transparent}
+.bx.err{background:#e9f0f8}
+.bx.err .ic{background:#c23a2b;border:none}
+.bx.next{background:#e0f3f0;border-left-color:var(--teal)}
+.bx.next .bh{color:var(--teal-d)}.bx.next .ic{background:var(--teal)}
+.bx.inapp{background:#e4eefa;border-left-color:var(--blue)}
+.bx.inapp .bh{color:var(--blue-d)}.bx.inapp .ic{background:var(--blue)}
+.bx.note{border:1.3px solid var(--green);background:#edf7ea}
+.bx.note .bh{background:var(--green);color:#fff;padding:.9mm 3mm .9mm 1.6mm;border-radius:1.2mm;top:-3.4mm;left:3mm}
+.bx.note .ic{background:transparent;flex-basis:4.2mm;height:4.2mm}
+.bx.note{padding-top:5.2mm}
+"""
+
+# ---------- v3: a deeper, more "senior" range (petrol instead of turquoise, richer gold, royal blue, terracotta, forest green)
+# and a little more colour overall: solid table heads, stronger box tints.
+CSS += """
+:root{--teal:#0b6570;--teal-d:#084c55;--amber:#e0a019;--amber-d:#815500;--blue:#1e5cab;--blue-d:#164687;--coral:#cc4c28;--coral-d:#a53a1a;--green:#2f7b3b;--green-d:#245f2d}
+.page{--acl:#dbe8f8;--acm:#a9c6ec}
+.page.s-voc{--acl:#d8edef;--acm:#a3d1d6}
+.page.s-gra{--acl:#ffedbd;--acm:#f1cf76}
+.page.s-rea{--acl:#dbe8f8;--acm:#a9c6ec}
+.page.s-spk{--acl:#fde3d2;--acm:#f1b99a}
+.page.s-wri{--acl:#dcefd8;--acm:#a9d3a4}
+table.t th{background:var(--ac);color:var(--acf);border-top:none}
+table.t.wr{border-top:1px solid #a9b6c6}
+.bx.ul table.t th,.bx.gr table.t th{background:transparent}
+.bx.ul table.t th{color:var(--blue-d)}.bx.gr table.t th{color:var(--amber-d)}
+.sech .si{flex-basis:7.6mm;height:7.6mm}
+.h1r{background:var(--acm)}
+.intro{color:#48566b}
+.opband{background:#d6e4f6}.opband::before,.opband::after{background:#b4cdec}
+.opk2{color:var(--teal)}
+.model.bubble{background:var(--acl)}.bubble::before{background:var(--acl)}
+.bx.ul{background:#e0ebf9;border-color:#a9c6ec}
+.bx.ul table.t td{border-bottom-color:#b9d0ee}.bx.ul table.t td+td,.bx.ul table.t th+th{border-left-color:#b9d0ee!important}
+.bx.gr{background:#fff3cf;border-color:var(--amber)}
+.bx.err{background:#e2ebf6}
+.bx.str{background:#ffee9c}
+.bx.next{background:#d8edef}
+.bx.inapp{background:#dbe8f8}
+.bx.note{background:#e2f2de}
+.scen{background:#ffedbd}
+.text.art{background:#fbf6ea;border-color:#e6dabd}
+.hl1{background:#cfe0fa}.hl2{background:#bfe6e6}.hl3{background:#fddf8e}.hl4{background:#d3ecb9}.hl5{background:#f8c198}.hl6{background:#dde2e9}
+.lbox.x,.tf i.on{background:#ffec9c}
+table.t.wr tr.exr td,table.t.wr tr.exr:nth-child(even) td,table.t.wr td.exc{background:#fff0b8!important}
+.ex .q .ach{background:#ffe9b0}
+.cb,.cbx{border-color:var(--acd)}
+.nutl h4{color:var(--blue-d)}
+"""
