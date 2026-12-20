@@ -65,6 +65,7 @@ def page(num, unit_no, unit_title, label, body, sec, opener=False):
     hd = '' if opener else f'<div class="hd"><div class="nb">{unit_no}</div><div class="lb">{label}</div></div>'
     bd = body if opener else f'<div class="bd">{body}</div>'
     import wm
+    bd = bd.replace('<div class="opband"></div>', f'<div class="opband">{wm.dark(num)}</div>', 1)
     return (f'<div class="page {side} {cls} p-{sec}">{wm.html(num)}{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
 
 SECOF = {}   # page number -> section, filled by the unit file
@@ -634,4 +635,10 @@ CSS += """
 .page{isolation:isolate}
 .wm{position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:-1;pointer-events:none}
 .wm path{vector-effect:non-scaling-stroke}
+"""
+
+CSS += """
+.p-open .opband{overflow:hidden}
+.wmd{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wmd path{vector-effect:non-scaling-stroke}
 """

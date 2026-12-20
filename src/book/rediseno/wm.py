@@ -230,3 +230,22 @@ def html(num, stroke='#14233b', op=.12):
     return (f'<div class="wm"><svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" '
             f'fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="{op}" '
             f'style="vector-effect:non-scaling-stroke">{"".join(g)}</svg></div>')
+
+# navy areas (unit opener): light lines inside the navy panel / band; coords are local to the band (mm)
+DARK = {
+    8: (176, [('galleria', -16, 177, 50), ('hancock', 188, 96, 92), ('bean', 82, 178, 18)]),
+    9: (119, [('frankfurt', -26, 121, 74), ('accra', 176, 121, 62)]),
+}
+
+def dark(num, stroke='#ffffff', op=.13):
+    d = DARK.get(num)
+    if not d:
+        return ''
+    H, items = d
+    g = []
+    for name, x, ybase, hmm in items:
+        w, h, paths = LAND[name]()
+        s = hmm / h
+        g.append(f'<g transform="translate({x} {ybase - hmm}) scale({s:.4f})"><path d="{" ".join(paths)}"/></g>')
+    return (f'<svg class="wmd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 {H}" preserveAspectRatio="none" '
+            f'fill="none" stroke="{stroke}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="{op}">{"".join(g)}</svg>')
