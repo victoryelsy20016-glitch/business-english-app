@@ -1,7 +1,7 @@
 # Rediseño de la Unidad 1 (prueba, sin publicar)
 
-Estado: **versión 8 (prueba)** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
-Las 10 páginas de la versión 8 están en `muestras/`.
+Estado: **versión 9** (19 dic. 2026). No toca el libro publicado: `unit1.py`, `kit.py`, `book.js` y las páginas siguen igual.
+Las 10 páginas de la versión 9 están en `muestras/`.
 
 ## Cómo seguir en un chat nuevo
 
@@ -42,3 +42,5 @@ Las 10 páginas de la versión 8 están en `muestras/`.
 ## Para aplicarlo al libro (cuando lo apruebe)
 
 Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada página en cada `unitN.py` (como `SECOF` en `unit1r.py`), regenerar las páginas e integrarlas como siempre (ver modelo de corrección), y extenderlo a U2–U12, Reviews y extras.
+
+- v9: marcas de agua sutiles (idea del usuario, 20 dic. 2026: dibujos de línea del mundo/ciudades, 2 por página, cortados por el borde, elegantes y discretos). `wm.py` dibuja monumentos de las ciudades de cada página (Milán: Duomo; Chicago: Willis Tower y The Bean; Fráncfort; Accra; Hamburgo; Róterdam; Lisboa; Madrid; Seúl; São Paulo; El Cairo; Casablanca; Bangalore) en navy al 12 %; la tabla `PLACE` da página, posición y tamaño; se inserta desde `page()` en `r1kit.py` (capa v9: `.wm` detrás del contenido, z-index -1).

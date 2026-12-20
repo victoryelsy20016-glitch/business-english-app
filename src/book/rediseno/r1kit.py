@@ -64,7 +64,8 @@ def page(num, unit_no, unit_title, label, body, sec, opener=False):
     et = f'<div class="etab" style="top:{pos}mm"><span>{tab}</span></div>' if pos else ''
     hd = '' if opener else f'<div class="hd"><div class="nb">{unit_no}</div><div class="lb">{label}</div></div>'
     bd = body if opener else f'<div class="bd">{body}</div>'
-    return (f'<div class="page {side} {cls} p-{sec}">{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
+    import wm
+    return (f'<div class="page {side} {cls} p-{sec}">{wm.html(num)}{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
 
 SECOF = {}   # page number -> section, filled by the unit file
 
@@ -626,4 +627,11 @@ CSS += """
 .bx.next{background:linear-gradient(180deg,#eef2f8,#dde5f0);box-shadow:1.6mm 1.6mm 0 #b8c5d9,0 3mm 6mm rgba(20,35,59,.12)}
 .bx.next::after{background:linear-gradient(90deg,var(--teal) 0 34%,rgba(26,45,77,.18) 34%)}
 .p-open .opband::after{background:linear-gradient(90deg,#7d9fd0 0 33%,#e0a019 33% 66%,#1e5cab 66%)}
+"""
+
+# ---------- v9: watermarks (wm.py): line-art landmarks of the cities on each page, navy at ~8 %, cut by the page edge
+CSS += """
+.page{isolation:isolate}
+.wm{position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:-1;pointer-events:none}
+.wm path{vector-effect:non-scaling-stroke}
 """
