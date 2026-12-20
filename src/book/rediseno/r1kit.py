@@ -651,3 +651,45 @@ CSS += """
 .bx.note .bb{background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(123,30,52,.16) 18px 19px)}
 .bx.err .ok,.bx.err .r{color:#2f7b3b}
 """
+
+# ---------- v11 (20 dic. 2026): calmer. One effect only: outline + hard shadow for BOXES; everything else flat.
+# Sections pulled apart (Reading = lighter cerulean, Speaking = warmer orange). Wide notes straight, small ones tilted.
+CSS += """
+:root{--blue:#1f86c9;--blue-d:#176a9f;--coral:#dd6a2a;--coral-d:#b4511c}
+.page.s-rea{--acl:#e3f1fb;--acm:#b3d7ef}
+.page.s-spk{--acl:#fdeadb;--acm:#f4c39d}
+/* flat solids: no gradients, no shadows */
+.hd .nb,.ex .n,.sech .si,.etab,.ft .pn,.tag{background:var(--ac);box-shadow:none}
+.ex .n,.sech .si,.ft .pn{border:none;line-height:6.1mm}
+.ft .pn{line-height:6mm}
+.hd .nb,.odd .hd .nb{border:none;box-shadow:none}
+.etab{border:none}
+.tag{background:var(--ink);border:none}
+table.t th{background:var(--ac)}
+/* tables: framed but not lifted */
+.bd>table.t,.col>table.t,.ex table.t.wr{box-shadow:none}
+/* boxes: flat tint + outline + hard shadow, no soft shadow / gradient */
+.bx.ul{background:#d9e6f7;box-shadow:1.4mm 1.4mm 0 #9fbce4}
+.bx.ul .bh{background:var(--ink)}
+.bx.ul::after{background:#d9e6f7}
+.bx.gr{background:#ffefc4;box-shadow:1.4mm 1.4mm 0 var(--ink)}
+.bx.gr .bh{background:#ffefc4}
+.bx.gr .ic{box-shadow:none}
+.bx.err{box-shadow:1.4mm 1.4mm 0 #b5c4d8}
+.bx.cul{background:url("GLB") right -5mm bottom -7mm/27mm 27mm no-repeat,var(--ink);box-shadow:1.4mm 1.4mm 0 #7d9fd0}
+.bx.next{background:#e6ecf5;box-shadow:1.4mm 1.4mm 0 #b8c5d9}
+.bx.inapp{background:url("PHN") right 3mm center/11mm 11mm no-repeat,#dbe8f8;box-shadow:1.4mm 1.4mm 0 #a9c6ec}
+.scen{background:#ffefc4}
+.card{box-shadow:1.2mm 1.2mm 0 var(--k)}
+/* reading text and photos: outline only */
+.text.art{box-shadow:none}
+.frame{box-shadow:none}
+.p-open .frame{box-shadow:1.6mm 1.6mm 0 #5f86c2}
+/* torn sheets: lighter shadow; wide ones straight */
+.bx.str,.bx.note{box-shadow:0 .3mm .5mm rgba(20,35,59,.16),0 2mm 4mm rgba(20,35,59,.14)}
+.p-spk .f-str,.p-tsk .f-note{transform:none}
+.f-str{transform:rotate(-.6deg)}
+""".replace('GLB', _GLOBE).replace('PHN', _PHONE)
+CSS += """
+.bx.cul{background:url("GLB") right -9mm bottom -11mm/25mm 25mm no-repeat,var(--ink)}
+""".replace('GLB', _GLOBE)

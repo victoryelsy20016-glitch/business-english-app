@@ -208,13 +208,6 @@ LAND = dict(duomo=duomo, galleria=galleria, willis=willis, hancock=hancock, bean
 PLACE = {
     8:  [('duomo', -8, 299, 70), ('bean', 128, 298, 22), ('willis', 168, 298, 66)],
     9:  [('frankfurt', 172, 92, 80), ('accra', 150, 300, 56)],
-    10: [('hamburg', 104, 301, 44)],
-    11: [('erasmus', 82, 301, 46), ('cubes', -8, 140, 40)],
-    12: [('tram', -18, 299, 32), ('belem', 170, 301, 74)],
-    13: [('madrid', -14, 299, 38), ('kio', 178, 299, 76)],
-    14: [('seoul', 180, 118, 100), ('copan', 6, 297, 52), ('octavio', 40, 297, 40)],
-    15: [('pyramids', 96, 301, 42), ('minaret', -4, 299, 70)],
-    16: [('hassan', 106, 303, 58)],
     17: [('vidhana', -14, 299, 46), ('glass', 106, 300, 32)],
 }
 
