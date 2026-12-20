@@ -642,3 +642,12 @@ CSS += """
 .wmd{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
 .wmd path{vector-effect:non-scaling-stroke}
 """
+
+# ---------- v10 (20 dic. 2026): "verde no": Writing (and the tips label) in wine red instead of forest green
+CSS += """
+:root{--green:#7b1e34;--green-d:#5c1426}
+.page.s-wri{--acl:#f6eee6;--acm:#e5d0c2}
+.bx.note{background:linear-gradient(180deg,#ffffff,#fbf6f3)}
+.bx.note .bb{background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(123,30,52,.16) 18px 19px)}
+.bx.err .ok,.bx.err .r{color:#2f7b3b}
+"""
