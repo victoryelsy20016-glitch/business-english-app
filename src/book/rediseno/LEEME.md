@@ -53,3 +53,7 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Páginas con foto (10, 12, 14, 16): foto limpia arriba, de borde a borde, y título debajo sobre blanco (tabla HERO en r1kit.py). Sin difuminado azul, sin cuadros al lado de la foto, sin línea de color debajo. Las páginas de la derecha van sin foto.
   - Probado y descartado: dibujos de línea (il.py), objetos recortados en las cabeceras (ob.py, obj/), degradado navy sobre las fotos, panel de color con curva. il.py y ob.py se conservan pero no se usan.
   - Fotos hechas gratis por Víctor en Gemini (unos 1120-1400 px): faltan en alta resolución para imprenta; la de la p. 14 es la más floja.
+- Prueba B (22 dic. 2026, noche; se activa al renderizar): `SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - SIMPLE=1 (simple.css): solo tres familias de cuadro: fondo claro liso (consulta), blanco con línea gris fina, y hoja de libreta amarilla solo para Strategy. Pendiente de que Víctor la confirme.
+  - PANO=terraza-azul: una sola foto panorámica en las pp. 14-15 (terraza, río y puente 25 de Abril a la hora azul). Le gustó mucho ("genial"). Regla suya: UNA doble página panorámica por unidad, sin personas cerca ni nada importante en el pliegue. Otras opciones: terraza, salon, copas.
+  - Pendiente: la p. 15 tiene 7 líneas para escribir en lugar de 11; ampliar la foto (1493 px) para imprenta.

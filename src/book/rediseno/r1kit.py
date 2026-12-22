@@ -63,11 +63,16 @@ HERO = {10: dict(img='foto/mesa.jpg', h=42, y=-53, gap=22.5),
         12: dict(img='foto/conversacion.jpg', h=57, y=-18.5, gap=17.5),
         14: dict(img='../img/u1-connected.jpg', h=50.2, y=0, gap=24),
         16: dict(img='foto/llegada.jpg', h=61, y=-30.5, gap=17)}
+if os.environ.get('PANO'):   # prueba: one panoramic photo across the open spread 14-15 (the fold falls between Leo and Hana)
+    _y = {'salon': -70.5, 'terraza': -58, 'terraza-azul': -58, 'copas': -74}.get(os.environ['PANO'])   # mm the 21:9 photo is moved up: which strip is seen
+    _P = dict(img=f"foto/pano-{os.environ['PANO']}.jpg", h=57, y=_y, w=420.6) if _y else dict(img='../img/u1-connected.jpg', h=52, y=-20.5, w=468)
+    _x = -.3 if _y else -5
+    HERO[14] = dict(_P, x=_x, gap=23.4); HERO[15] = dict(_P, x=_x - 210, gap=23.4)
 def hero_head(num):
     """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
     if num not in HERO: return ''
     d = HERO[num]
-    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:0;top:{d["y"]}mm;width:210mm"></div>'
+    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm"></div>'
 _INTRO = re.compile(r'\s*<div class="intro">.*?</div>', re.S)
 
 def page(num, unit_no, unit_title, label, body, sec, opener=False):
@@ -826,3 +831,13 @@ CSS += """
 CSS += ".p-rea.hashero .text.art{line-height:1.455!important}.p-rea.hashero .bx.cul{background-size:13mm 13mm;background-position:right -5mm bottom -7mm,0 0}"
 CSS += ".hashero .hh{border-bottom:none}"   # v17: no coloured line under the photos; wine red -> blue everywhere (22 dic. 2026)
 CSS += ".bx.note::before{background:rgba(43,76,126,.45)}"
+if os.environ.get('SIMPLE'): CSS += open(os.path.join(HERE, 'simple.css'), encoding='utf8').read()   # prueba B: tres familias de cuadro
+if os.environ.get('PANO'): CSS += """
+#p15 .cols>.col:first-child{flex-basis:56.5%!important}
+#p15 .cols{gap:6mm}
+#p15 .ex{margin-bottom:2.4mm}
+#p15 table.t.wr td:first-child{white-space:nowrap}#p15 table.t.wr th:first-child{width:49%!important}
+#p15 table.t.wr td{padding-top:1.7mm;padding-bottom:1.7mm}#p15 .bx.ul{margin-bottom:4mm}
+#p15 .lines div:nth-child(n+8){display:none}
+#p15 .ex .abc{grid-template-columns:1.2fr 1fr!important}#p15 .cols>.col:first-child>.ex{margin-bottom:4mm}
+"""
