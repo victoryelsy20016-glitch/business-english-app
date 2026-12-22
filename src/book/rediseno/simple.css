@@ -40,3 +40,8 @@ table.t.wr{border:1px solid #c3cedc!important}
 .p-rea.hashero .bx.cul{padding:3mm 3.6mm 2.6mm!important;font-size:11.8px!important}.p-rea.hashero .col:last-child .ex{margin-bottom:2.7mm}
 .p-spk .bx.ul .bb{padding-top:1.6mm!important;padding-bottom:2mm!important}.p-spk .bx.ul .bh{padding-top:3.2mm}.p-spk .bx.ul{margin-bottom:3.6mm}
 .p-spk table.t td.k{white-space:normal}
+
+/* los cuadros de contorno van rectos (solo se inclina la nota de Strategy) */
+.f-note{transform:none!important}
+/* U2 p. 22: Business culture a todo el ancho, al pie */
+.culf{position:absolute;left:15mm;right:15mm;bottom:18mm}.culf .bx{margin:0!important}

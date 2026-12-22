@@ -1,4 +1,4 @@
-"""REDISEÑO (prueba, sin publicar; de momento solo pp. 24-25) · copia de unit2.py con el aspecto de r1kit.py.
+"""REDISEÑO (prueba, sin publicar; pp. 18-27) · copia de unit2.py con el aspecto de r1kit.py.
 Unit 2 · Workplace Communication (pp. 18–27), rebuilt in HTML so the pages stay sharp at any zoom.
 Photos: src/book/img/u2-*.jpg (cut from the original pages with crops13.py)."""
 import sys, os
@@ -133,55 +133,52 @@ def icon(k, size='6mm'):
     return (f'<span style="flex:0 0 {size};height:{size};border-radius:1.4mm;background:#13223a;display:inline-flex;align-items:center;justify-content:center">'
             f'<svg viewBox="0 0 24 24" style="width:64%;height:64%" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">{IC[k]}</svg></span>')
 
+FOTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foto')
+def hero(name, y=0):
+    return f'<div class="hero"><img src="file://{FOTO}/{name}.jpg" style="top:{y}mm"><i></i></div>'
+def mcard(tag, x, y, h, head, body):
+    """Message card (A-D) over the lower edge of the city photo; same look as the person cards of Unit 1."""
+    return (f'<div class="pcard mc" style="left:{x}mm;top:{y}mm;height:{h}mm"><div class="mh">{head}</div><div class="mb">{body}</div><span class="tg">{tag}</span></div>')
+MC = """<style>.pcard.mc{display:block}.mc .mh{background:#eef3fa;border-bottom:1px solid #d5dde7;border-radius:1.4mm 1.4mm 0 0;padding:1.7mm 3.4mm 1.5mm 6.6mm;font-size:10.8px;line-height:1.45;color:#5d6b7e}
+.mc .mh b{color:#16202e}.mc .mb{padding:2mm 3.4mm;font-size:11.8px;line-height:1.46}.mc .rp{background:#e8f0fa;border-radius:1.4mm;padding:.9mm 2.4mm;margin:1mm 0 1mm 5mm}.mc small{color:#7b8796;font-size:10px}
+.mc .bub{display:inline-block;background:#e8f0fa;border-radius:2.4mm 2.4mm 2.4mm .4mm;padding:1.8mm 3mm}</style>"""
+
 def p18():
-    body = f'''<div class="dark"></div><div class="cbar"></div>
-<div class="optags"><span>choosing the right channel</span> <b>|</b> <span>making polite requests</span> <b>|</b> <span>asking for information</span><br><span>writing a clear email</span> <b>|</b> <span>leaving and answering voicemails</span></div>
-<div class="opbig">2</div>
-<div class="opk">UNIT 2 · WORKPLACE COMMUNICATION</div>
-<div class="opt">Can you send<br>me that?</div>
-<div class="frame" style="left:112mm;top:46mm;width:83mm;height:46mm">{photo('u2-office', 'An open-plan office seen from above', '', pos='center 45%')}</div>
-<div class="tag" style="left:12.8mm;top:58.2mm;z-index:3">A</div>
-<div class="wcard" style="left:15mm;top:62mm;width:83mm;padding:0;overflow:hidden">
- <div style="background:#eef1f5;padding:1.8mm 3.4mm;font-size:10.6px;color:#5d6b7e;line-height:1.5"><b style="color:#16202e">From:</b> Leo Martins &nbsp; <b style="color:#16202e">To:</b> Hana Kim<br><b style="color:#16202e">Subject:</b> Recruiting in Seoul – quick question</div>
- <div style="padding:2.6mm 3.4mm;font-size:11.8px;line-height:1.55">Hi Hana,<br>Great to meet you at the summit! Could you tell me how long it usually takes to hire a marketing assistant in Seoul?<br>Thanks,<br>Leo</div></div>
-<div class="tag" style="left:12.8mm;top:117.2mm;z-index:3">B</div>
-<div class="wcard" style="left:15mm;top:121mm;width:83mm;padding:2.6mm 3.2mm;font-size:11.6px">
- <div style="font:700 11px Montserrat;color:#1ea898;margin-bottom:1.6mm"># launch-asia · Verdeo Snacks</div>
- <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:14</span><br>Has anyone got the new price list?</div>
- <div style="background:#eef3fb;border-radius:1.4mm;padding:1.2mm 2.4mm;margin:1.4mm 0 1.4mm 4mm"><b>Leo</b> <span style="color:#7b8796;font-size:10px">09:16</span><br>I'll share it after lunch.</div>
- <div><b>Ana</b> <span style="color:#7b8796;font-size:10px">09:17</span><br>Thanks! Could you also add the Korean version?</div></div>
-<div class="tag" style="left:109.8mm;top:96.2mm;z-index:3">C</div>
-<div class="wcard" style="left:112mm;top:100mm;width:83mm;padding:0;overflow:hidden">
- <div style="background:#eef1f5;padding:1.8mm 3.4mm;font-size:10.6px;color:#5d6b7e;line-height:1.5"><b style="color:#16202e">From:</b> Emma Visser &nbsp; <b style="color:#16202e">To:</b> Leo Martins<br><b style="color:#16202e">Subject:</b> Quote for Busan – please call</div>
- <div style="padding:2.4mm 3.4mm;font-size:11.8px;line-height:1.55">Dear Mr Martins,<br>I tried to call you this morning. Could you please call me back when you have a moment?<br>Kind regards,<br>Emma Visser</div></div>
-<div class="tag" style="left:109.8mm;top:141.2mm;z-index:3">D</div>
-<div class="wcard" style="left:112mm;top:145mm;width:83mm;padding:2.6mm 3.2mm;font-size:11.6px">
- <div style="font:700 11px Montserrat;color:#1ea898;margin-bottom:1.4mm">Text message · Pedro</div>
- <div style="background:#eef3fb;border-radius:1.4mm;padding:1.4mm 2.6mm">hey! reminder – team meeting tmrw 10am, room&nbsp;3. bring the sales figures!</div></div>
-<div class="lower l18">
+    fr = lambda a, b, c: f'<b>From:</b> {a} &nbsp; <b>To:</b> {b}<br><b>Subject:</b> {c}'
+    body = f"""{MC}{hero('u2-paulista')}
+<div class="opu">UNIT</div><div class="opn">2</div><div class="opv"></div>
+<div class="opk2">Workplace Communication</div>
+<div class="opt2" style="font-size:53px;top:23.6mm">Can you send me that?</div>
+{mcard('A', 15, 117.5, 48, fr('Leo Martins', 'Hana Kim', 'Recruiting in Seoul – quick question'), 'Hi Hana,<br>Great to meet you at the summit! Could you tell me how long it usually takes to hire a marketing assistant in&nbsp;Seoul?<br>Thanks,<br>Leo')}
+{mcard('B', 108, 117.5, 48, '<b># launch-asia</b><br>Verdeo Snacks', '<b>Ana</b> <small>09:14</small><br>Has anyone got the new price list?<div class="rp"><b>Leo</b> <small>09:16</small><br>I&#39;ll share it after lunch.</div><b>Ana</b> <small>09:17</small><br>Thanks! Could you also add the Korean version?')}
+{mcard('C', 15, 171, 41.5, fr('Emma Visser', 'Leo Martins', 'Quote for Busan – please call'), 'Dear Mr Martins,<br>I tried to call you this morning. Could you please call me back when you have a moment?<br>Kind regards,<br>Emma Visser')}
+{mcard('D', 108, 171, 27, '<b>Text message</b> · Pedro', '<span class="bub">hey! reminder – team meeting tmrw 10am, room&nbsp;3. bring the sales figures!</span>')}
+<div class="lower l18" style="top:218.5mm">
 {ex(1, 'Look at messages A–D. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
 {ex(1, 'What does each message ask for? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['information about recruitment', 'a call back', 'a document', 'a reminder about a meeting'], 2, ['1.', '3.', '2.', '4.'])
     + '<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class="rl">{c}</span><span class="rk s"></span>' for c in 'ABCD') + '</div>')}
 {ex(1, 'Which channel would you use to …', 'p', 3, sub='c', body=abc(['ask a quick question?', 'send a contract?', 'apologise to a client?'], 3, ['1.', '2.', '3.']))}
-</div>'''
+</div>"""
     return UN.P(18, '', body, dark=True)
 
 def p19():
-    wave = ''.join(f'<span style="display:inline-block;width:.55mm;height:{h}mm;background:#1ea898;margin-right:.45mm;vertical-align:middle;border-radius:.3mm"></span>'
+    wave = ''.join(f'<span style="display:inline-block;width:.55mm;height:{h}mm;background:#1f86c9;margin-right:.45mm;vertical-align:middle;border-radius:.3mm"></span>'
                    for h in [2, 3.5, 2.5, 4, 3, 4.5, 2, 3, 4, 2.5, 3.5, 4.5, 3, 2, 4, 3, 2.5, 4, 3.5, 2, 3, 4.5, 2.5, 3, 4, 2, 3.5, 3, 4, 2.5, 2, 3.5, 4, 3, 2.5, 4.5, 3, 2, 3.5, 2.5, 4, 3, 2, 3.5, 2.5, 3])
-    body = f'''<div class="dark"></div><div class="cbar"></div>
-<div class="frame" style="left:15.7mm;top:26mm;width:95.5mm;height:81.5mm">{photo('u2-team', 'Two colleagues laughing at a laptop', '')}</div>
-<div class="frame" style="left:120mm;top:40mm;width:70mm;height:71.5mm">{photo('u2-phone', 'A hand holding a phone with a voicemail notification', '')}</div>
-<div class="wcard" style="left:15.4mm;top:115.7mm;width:85.6mm;height:21mm;padding:2.6mm 3.4mm;display:flex;gap:3mm;align-items:center">
- <div style="flex:0 0 11mm;height:11mm;border-radius:50%;background:#e8a038;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:5mm;height:5mm"><path d="M8 5v14l11-7z" fill="#13223a"/></svg></div>
- <div style="min-width:0"><div style="font:700 12.4px Montserrat">New voicemail · Tom Clarke</div><div style="font-size:10.4px;color:#7b8796">Nordhaven Shipping · 0:42 · Tuesday 10:42</div><div style="white-space:nowrap;overflow:hidden;margin-top:.8mm">{wave}</div></div></div>
-<div class="sticky" style="left:127mm;top:119mm;width:62mm;font-size:14px;transform:rotate(2deg)">Video call with Hana<br><b>Fri</b> · 8 a.m. São Paulo<br>= 8 p.m. Seoul!<br>→ send job description first</div>
-<div class="lower">
+    body = f"""{hero('u2-oficina', -9)}
+<div class="goals"><div class="gk">In this unit</div><ul>
+<li><i style="background:#2b4c7e"></i>choosing the right channel</li><li><i style="background:#dd6a2a"></i>making polite requests</li>
+<li><i style="background:#1e5cab"></i>asking for information</li><li><i style="background:#1f86c9"></i>writing a clear email</li>
+<li><i style="background:#8fb0de"></i>leaving and answering voicemails</li></ul></div>
+<div class="pcard" style="left:15mm;top:134mm;width:92mm;height:23mm;padding:2.6mm 4mm;gap:3.6mm;align-items:center">
+ <div style="flex:0 0 12mm;height:12mm;border-radius:50%;background:#14233b;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:5.4mm;height:5.4mm"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
+ <div style="min-width:0"><div style="font:700 13px Inter">New voicemail · Tom Clarke</div><div style="font-size:10.8px;color:#5d6b7e">Nordhaven Shipping · 0:42 · Tuesday 10:42</div><div style="white-space:nowrap;overflow:hidden;margin-top:1mm">{wave}</div></div></div>
+<div class="sticky" style="left:130mm;top:127mm;width:63mm;font-size:14.4px;transform:rotate(1.6deg);z-index:2">Video call with Hana<br><b>Fri</b> · 8 a.m. São Paulo<br>= 8 p.m. Seoul!<br>→ send job description first</div>
+<div class="lower" style="top:175mm">
 {lex(ex(2, "Listen to Tom's voicemail. Complete the notes.", 'i', 5, sub='a', audio='2.1', body=table(['Message for Leo', ''], [
     ['Caller', 'Tom Clarke, Nordhaven Shipping'], ['About', ''], ['Tom needs to know', ''], ['Deadline', ''], ['Phone number', '+31 10 555 0147']], 't mt wr', ['36%', '64%'])), 'u2L2a')}
 {ex(2, 'How do you communicate at work or at university? Put the channels in order (1&nbsp;=&nbsp;most used, 5&nbsp;=&nbsp;least used). Compare with a partner.', 'ip', 4, sub='b',
     body='<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class=rk></span>{c}' for c in ['email', 'chat', 'phone', 'video call', 'face to face']) + '</div>')}
-</div>'''
+</div>"""
     return UN.P(19, '', body, dark=True)
 
 def p20():
@@ -199,10 +196,10 @@ def p20():
                                                                   'Who do you copy in on your emails? And why?', 'Do you prefer to call or write when there is a problem?'])),
              box('str', 'Strategy · Neutral or informal?', '<p>Some expressions are fine with colleagues but too informal for clients. <i>Chase someone up</i> (informal) → <i>follow up with someone</i> (neutral). Mark informal expressions in your notebook with (inf).</p>'),
              box('cul', 'Business culture · Response times', '<p>In some companies, people expect an answer to an email within a few hours; in others, two days is normal. What is a polite response time in your workplace – for emails, for chat messages and for voicemails?</p>')]
-    body = f'''<style>table.t.vt td{{padding:.95mm 2mm}}table.t.vt th{{padding:1.5mm 2mm}}</style>
+    body = f'''<style>table.t.vt td{{padding:.5mm 2mm}}table.t.vt th{{padding:1.2mm 2mm}}.p-voc .ex{{margin-bottom:3.4mm}}.p-voc .bx.cul{{padding:3mm 3.6mm 2.4mm!important;font-size:11.8px!important}}.p-voc .wl{{height:5.7mm}}.p-voc .ex:last-child{{margin-bottom:0}}.p-voc .fly{{margin-bottom:3mm!important}}</style>
 <div class="kick">Vocabulary</div><h1>Emails, chats and calls</h1>
 <div class="intro">Twelve everyday expressions for working with colleagues, clients and partners.</div>
-<table class="t vt" style="margin-bottom:4mm"><colgroup><col style="width:36%"><col></colgroup><tr><th>Expression</th><th>Example</th></tr>{tr}</table>
+<table class="t vt" style="margin-bottom:3.2mm"><colgroup><col style="width:36%"><col></colgroup><tr><th>Expression</th><th>Example</th></tr>{tr}</table>
 <div class="cols bal"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
     return UN.P(20, 'choosing the right words', body)
 
@@ -224,7 +221,7 @@ def p21():
                  '<span class="x">Do you know is she free?</span><span class="ok">… if she is free?</span></div>'),
              '<div style="height:2mm"></div>',
              ex(8, "Write three polite questions about your partner's workplace or university. Ask and answer.", 'p', 4, body='<div class="model"><small>EX</small>Could you tell me how many people work in your team?</div><div class="lines"><div></div><div></div><div></div></div>')]
-    return '<style>table.t.vt td{padding:1.2mm 2mm}</style>' + UN.two(21, 'asking for information', 'Language focus · Grammar', 'Asking politely', left, right)
+    return '<style>table.t.vt td{padding:1.05mm 2mm}.p-gra .wl{height:6.1mm}.p-gra .bx{margin-bottom:3.6mm!important}.p-gra .bx.gr{padding:3.4mm 4.4mm 3mm}.p-gra .col:last-child .lines>div{height:6.4mm!important}</style>' + UN.two(21, 'asking for information', 'Language focus · Grammar', 'Asking politely', left, right)
 
 def p22():
     text = UN.reading_text('Text 2.1 · From a business blog', 'Email, chat or call? Choosing the right channel', [
@@ -236,8 +233,8 @@ def p22():
         "So before you press 'send', ask yourself three questions: How urgent is it? How complex is it? Do I need a written record? The answers will usually tell you which channel to choose."], letters=False)
     parts = text.split('<p>')
     text = parts[0] + ''.join(f'<p><span class="pl">{n}</span>{p}' for n, p in enumerate(parts[1:], 1))
-    left = [text.replace('<div class="text">', '<div class="text" style="font-size:12.2px;line-height:1.56;margin-bottom:4mm">'),
-            box('cul', 'Business culture · Direct or indirect?', "<p>In some cultures, people say exactly what they mean: <i>'Send me the report by Friday.'</i> In others, requests are softer: <i>'I was wondering if the report might be ready by Friday?'</i> Both are polite – in their own culture. Which style is more common in your country? How could this cause problems in an international team?</p>")]
+    left = [text.replace('<div class="text">', '<div class="text" style="font-size:12.2px;line-height:1.56;margin-bottom:4mm">')]
+    cul = box('cul', 'Business culture · Direct or indirect?', "<p>In some cultures, people say exactly what they mean: <i>'Send me the report by Friday.'</i> In others, requests are softer: <i>'I was wondering if the report might be ready by Friday?'</i> Both are polite – in their own culture. Which style is more common in your country? How could this cause problems in an international team?</p>")
     right = [ex(9, 'Which paragraph (1–6) …? Write the number.', 'i', 4, hs='u2a9', body=lbox_list([
                 ('… lists three questions to ask yourself?', '6'), ('… compares one call with a lot of emails?', ''), ('… mentions messages late in the evening?', ''),
                 ('… gives the number of messages per day?', ''), ('… says when to stop writing emails?', ''), ('… mentions celebrating success?', '')], '1mm')),
@@ -247,7 +244,8 @@ def p22():
                  'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']],
                  labels=[EXL, '1.', '2.', '3.'])),
              ]
-    return UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right)
+    h = UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right, top='<style>.trows{grid-auto-rows:minmax(8.6mm,auto)!important;row-gap:1mm}.p-rea .ex{margin-bottom:2.4mm}.p-rea .trows{font-size:12.3px!important;line-height:1.36!important}.p-rea .trow .tx{padding-right:1mm!important}.p-rea .tf{gap:1mm}.p-rea .abc{font-size:12.3px;line-height:1.36}</style>', lw='52.6%')
+    return h.replace('<div class="ft">', '<div class="culf">' + cul + '</div><div class="ft">', 1)
 
 def p23():
     ul = table(['', 'Neutral', 'More polite'], [
@@ -328,7 +326,7 @@ def p26():
             ('chat', '5 · Chat · Lina, new colleague', 'Hi! Do you know where I can find the holiday request form?')]
     def reply(n):
         return wgrp(f'Reply to message&nbsp;{n}', 3)
-    inbox = ''.join(f'<div style="display:flex;gap:2.6mm;border:1.2px solid #dde3ea;border-radius:2mm;padding:2mm 2.6mm;margin-bottom:2.4mm;font-size:11.6px;line-height:1.45">{icon(k)}'
+    inbox = ''.join(f'<div style="display:flex;gap:2.6mm;border:1.2px solid #dde3ea;border-radius:2mm;padding:1.6mm 2.6mm;margin-bottom:2mm;font-size:11.6px;line-height:1.45">{icon(k)}'
                     f'<div><div style="font:700 11.6px Montserrat">{h}</div>{t}</div></div>' for k, h, t in msgs)
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prioritise', '5 min'), ('Choose the channel', '3 min'), ('Respond', '15 min'), ('Compare', '5 min')]))
     right = [ex(24, 'Prioritise the messages. Complete the table below.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[EXL, '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(1, 5)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>' + EXL + '</td>', '<tr class="exr"><td>' + EXL + '</td>', 1)),
@@ -338,11 +336,10 @@ def p26():
     chk = ['I answered the most urgent message first.', 'My emails have clear subject lines.', 'I chose the right channel for each message.', 'I said no politely when necessary.',
            'I used polite requests (Could you …? Would you mind …?).', 'I gave a deadline or a next step.']
     body = f'''<div class="kick amber">Real-world task</div><h1>Back to work: clear your inbox</h1>
-{photo('u2-task', 'A woman looking at a full inbox on her screen', '', 'round', 'height:18mm')}
-<div class="scen" style="margin-top:3mm;padding:2.4mm 4mm"><b>Scenario:</b> It's Monday, 9 a.m. You work in the sales team of a food company and you're back after three days off. Five new messages are waiting for you. <b>Your mission:</b> decide what to do first, choose the right channel and answer every message politely.</div>
+<div class="scen" style="margin-top:0;padding:2.4mm 4mm"><b>Scenario:</b> It's Monday, 9 a.m. You work in the sales team of a food company and you're back after three days off. Five new messages are waiting for you. <b>Your mission:</b> decide what to do first, choose the right channel and answer every message politely.</div>
 <div class="steps" style="margin:3mm 0 3.6mm">{st}</div>
 <div class="cols"><div class="col" style="flex:0 0 46%">{inbox}{reply(1)}{reply(5)}</div><div class="col">{''.join(right)}</div></div>
-{box('tip', 'Checklist', '<div style="display:grid;grid-template-columns:1.22fr 1fr;gap:.6mm 5mm;font-size:12px">' + ''.join(f'<div class="chk"><span class="cb"></span><span>{c}</span></div>' for c in chk) + '</div>')}'''
+{box('tip', 'Checklist', '<div style="display:grid;grid-template-columns:1.42fr 1fr;gap:.6mm 5mm;font-size:12px">' + ''.join(f'<div class="chk"><span class="cb"></span><span>{c}</span></div>' for c in chk) + '</div>')}'''
     return UN.P(26, 'real-world task', body)
 
 def p27():
@@ -358,9 +355,9 @@ def p27():
         'Interactive exercises for this unit: vocabulary, indirect questions, the voicemail and Episode 2.',
         ['choose the right channel for different messages.', 'make polite requests and answer them.', 'ask for information with indirect questions.',
          'leave and understand a voicemail.', 'write a clear, polite request email.', 'say no or ask for more time without sounding rude.'])
-    h = h.replace('margin:1mm 0 2mm">How well', 'margin:6mm 0 2mm">How well')
+    h = h.replace('margin:1mm 0 2mm">How well', 'margin:4mm 0 2mm">How well')
+    h = h.replace('<table class="t cando"', '<style>table.t.cando td{padding-top:1.95mm!important;padding-bottom:1.95mm!important}</style><table class="t cando"', 1)
     h = h.replace('<col style="width:30%"><col style="width:70%">', '<col style="width:38%"><col style="width:62%">')
-    h = h.replace('<div class="lines"><div></div><div></div></div>', '<div class="lines"><div></div><div></div><div></div></div>')
     return h
 
 PAGES = [(18, pg(p18), 'Opener'), (19, pg(p19), 'Opener'), (20, pg(p20), 'Vocabulary'), (21, pg(p21), 'Grammar'), (22, pg(p22), 'Reading'), (23, pg(p23), 'Conversations & pronunciation'),
