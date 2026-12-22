@@ -68,7 +68,7 @@ if os.environ.get('PANO'):   # prueba: one panoramic photo across the open sprea
     _P = dict(img=f"foto/pano-{os.environ['PANO']}.jpg", h=57, y=_y, w=420.6) if _y else dict(img='../img/u1-connected.jpg', h=52, y=-20.5, w=468)
     _x = -.3 if _y else -5
     HERO[14] = dict(_P, x=_x, gap=23.4); HERO[15] = dict(_P, x=_x - 210, gap=23.4)
-    _Q = dict(img='foto/pano-u2-dia-noche.jpg', h=55, y=-75.5, w=420.6)   # Unit 2: Leo (morning, São Paulo) and Hana (night, Seoul)
+    _Q = dict(img='foto/pano-u2-saopaulo.jpg', h=55, y=-72, w=420.6)   # Unit 2: Leo (morning, São Paulo) and Hana (night, Seoul)
     HERO[24] = dict(_Q, x=-.3, gap=23.4); HERO[25] = dict(_Q, x=-210.3, gap=23.4)
 def sunmoon(num):
     """Unit 2 watermark: a sun on Leo's page (24), a moon on Hana's (25). Fine lines, cut by the outer edge."""
