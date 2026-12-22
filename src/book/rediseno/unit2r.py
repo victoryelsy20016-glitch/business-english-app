@@ -139,21 +139,21 @@ def hero(name, y=0):
 def mcard(tag, x, y, h, head, body):
     """Message card (A-D) over the lower edge of the city photo; same look as the person cards of Unit 1."""
     return (f'<div class="pcard mc" style="left:{x}mm;top:{y}mm;height:{h}mm"><div class="mh">{head}</div><div class="mb">{body}</div><span class="tg">{tag}</span></div>')
-MC = """<style>.pcard.mc{display:block}.mc .mh{background:#eef3fa;border-bottom:1px solid #d5dde7;border-radius:1.4mm 1.4mm 0 0;padding:1.7mm 3.4mm 1.5mm 6.6mm;font-size:10.8px;line-height:1.45;color:#5d6b7e}
-.mc .mh b{color:#16202e}.mc .mb{padding:2mm 3.4mm;font-size:11.8px;line-height:1.46}.mc .rp{background:#e8f0fa;border-radius:1.4mm;padding:.9mm 2.4mm;margin:1mm 0 1mm 5mm}.mc small{color:#7b8796;font-size:10px}
+MC = """<style>.hero{height:126mm!important}.pcard.mc,.pcard.vm{border:1px solid #c3cedc;box-shadow:none;border-radius:2mm}.pcard.mc{display:block}.mc .mh{background:#eef3fa;border-bottom:1px solid #d5dde7;border-radius:1.4mm 1.4mm 0 0;padding:1.7mm 3.4mm 1.5mm 6.6mm;font-size:10.8px;line-height:1.45;color:#5d6b7e}
+.mc .mh b{color:#16202e}.mc .mb{padding:1.7mm 3.4mm;font-size:11.6px;line-height:1.43}.mc .rp{background:#e8f0fa;border-radius:1.4mm;padding:.9mm 2.4mm;margin:1mm 0 1mm 5mm}.mc small{color:#7b8796;font-size:10px}
 .mc .bub{display:inline-block;background:#e8f0fa;border-radius:2.4mm 2.4mm 2.4mm .4mm;padding:1.8mm 3mm}</style>"""
 
 def p18():
     fr = lambda a, b, c: f'<b>From:</b> {a} &nbsp; <b>To:</b> {b}<br><b>Subject:</b> {c}'
-    body = f"""{MC}{hero('u2-paulista')}
+    body = f"""{MC}{hero('u2-paulista', -10)}
 <div class="opu">UNIT</div><div class="opn">2</div><div class="opv"></div>
 <div class="opk2">Workplace Communication</div>
 <div class="opt2" style="font-size:53px;top:23.6mm">Can you send me that?</div>
-{mcard('A', 15, 117.5, 48, fr('Leo Martins', 'Hana Kim', 'Recruiting in Seoul – quick question'), 'Hi Hana,<br>Great to meet you at the summit! Could you tell me how long it usually takes to hire a marketing assistant in&nbsp;Seoul?<br>Thanks,<br>Leo')}
-{mcard('B', 108, 117.5, 48, '<b># launch-asia</b><br>Verdeo Snacks', '<b>Ana</b> <small>09:14</small><br>Has anyone got the new price list?<div class="rp"><b>Leo</b> <small>09:16</small><br>I&#39;ll share it after lunch.</div><b>Ana</b> <small>09:17</small><br>Thanks! Could you also add the Korean version?')}
-{mcard('C', 15, 171, 41.5, fr('Emma Visser', 'Leo Martins', 'Quote for Busan – please call'), 'Dear Mr Martins,<br>I tried to call you this morning. Could you please call me back when you have a moment?<br>Kind regards,<br>Emma Visser')}
-{mcard('D', 108, 171, 27, '<b>Text message</b> · Pedro', '<span class="bub">hey! reminder – team meeting tmrw 10am, room&nbsp;3. bring the sales figures!</span>')}
-<div class="lower l18" style="top:218.5mm">
+{mcard('A', 15, 132.5, 45.5, fr('Leo Martins', 'Hana Kim', 'Recruiting in Seoul – quick question'), 'Hi Hana,<br>Great to meet you at the summit! Could you tell me how long it usually takes to hire a marketing assistant in&nbsp;Seoul?<br>Thanks,<br>Leo')}
+{mcard('B', 108, 132.5, 45.5, '<b># launch-asia</b><br>Verdeo Snacks', '<b>Ana</b> <small>09:14</small><br>Has anyone got the new price list?<div class="rp"><b>Leo</b> <small>09:16</small><br>I&#39;ll share it after lunch.</div><b>Ana</b> <small>09:17</small><br>Thanks! Could you also add the Korean version?')}
+{mcard('C', 15, 182.5, 39, fr('Emma Visser', 'Leo Martins', 'Quote for Busan – please call'), 'Dear Mr Martins,<br>I tried to call you this morning. Could you please call me back when you have a moment?<br>Kind regards,<br>Emma Visser')}
+{mcard('D', 108, 182.5, 25.5, '<b>Text message</b> · Pedro', '<span class="bub">hey! reminder – team meeting tmrw 10am, room&nbsp;3. bring the sales figures!</span>')}
+<div class="lower l18" style="top:226mm">
 {ex(1, 'Look at messages A–D. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
 {ex(1, 'What does each message ask for? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['information about recruitment', 'a call back', 'a document', 'a reminder about a meeting'], 2, ['1.', '3.', '2.', '4.'])
     + '<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class="rl">{c}</span><span class="rk s"></span>' for c in 'ABCD') + '</div>')}
@@ -164,16 +164,16 @@ def p18():
 def p19():
     wave = ''.join(f'<span style="display:inline-block;width:.55mm;height:{h}mm;background:#1f86c9;margin-right:.45mm;vertical-align:middle;border-radius:.3mm"></span>'
                    for h in [2, 3.5, 2.5, 4, 3, 4.5, 2, 3, 4, 2.5, 3.5, 4.5, 3, 2, 4, 3, 2.5, 4, 3.5, 2, 3, 4.5, 2.5, 3, 4, 2, 3.5, 3, 4, 2.5, 2, 3.5, 4, 3, 2.5, 4.5, 3, 2, 3.5, 2.5, 4, 3, 2, 3.5, 2.5, 3])
-    body = f"""{hero('u2-oficina', -9)}
+    body = f"""{MC}{hero('u2-oficina', -24)}
 <div class="goals"><div class="gk">In this unit</div><ul>
 <li><i style="background:#2b4c7e"></i>choosing the right channel</li><li><i style="background:#dd6a2a"></i>making polite requests</li>
 <li><i style="background:#1e5cab"></i>asking for information</li><li><i style="background:#1f86c9"></i>writing a clear email</li>
 <li><i style="background:#8fb0de"></i>leaving and answering voicemails</li></ul></div>
-<div class="pcard" style="left:15mm;top:134mm;width:92mm;height:23mm;padding:2.6mm 4mm;gap:3.6mm;align-items:center">
+<div class="pcard vm" style="left:15mm;top:135mm;width:92mm;height:23mm;padding:2.6mm 4mm;gap:3.6mm;align-items:center">
  <div style="flex:0 0 12mm;height:12mm;border-radius:50%;background:#14233b;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:5.4mm;height:5.4mm"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
  <div style="min-width:0"><div style="font:700 13px Inter">New voicemail · Tom Clarke</div><div style="font-size:10.8px;color:#5d6b7e">Nordhaven Shipping · 0:42 · Tuesday 10:42</div><div style="white-space:nowrap;overflow:hidden;margin-top:1mm">{wave}</div></div></div>
-<div class="sticky" style="left:130mm;top:127mm;width:63mm;font-size:14.4px;transform:rotate(1.6deg);z-index:2">Video call with Hana<br><b>Fri</b> · 8 a.m. São Paulo<br>= 8 p.m. Seoul!<br>→ send job description first</div>
-<div class="lower" style="top:175mm">
+<div class="sticky" style="left:130mm;top:132.5mm;width:63mm;font-size:14.4px;transform:rotate(1.6deg);z-index:2">Video call with Hana<br><b>Fri</b> · 8 a.m. São Paulo<br>= 8 p.m. Seoul!<br>→ send job description first</div>
+<div class="lower" style="top:178mm">
 {lex(ex(2, "Listen to Tom's voicemail. Complete the notes.", 'i', 5, sub='a', audio='2.1', body=table(['Message for Leo', ''], [
     ['Caller', 'Tom Clarke, Nordhaven Shipping'], ['About', ''], ['Tom needs to know', ''], ['Deadline', ''], ['Phone number', '+31 10 555 0147']], 't mt wr', ['36%', '64%'])), 'u2L2a')}
 {ex(2, 'How do you communicate at work or at university? Put the channels in order (1&nbsp;=&nbsp;most used, 5&nbsp;=&nbsp;least used). Compare with a partner.', 'ip', 4, sub='b',

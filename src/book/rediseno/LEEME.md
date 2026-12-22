@@ -70,3 +70,4 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 22: Business culture pasa al pie, a todo el ancho. Textos y ejercicios sin cambios.
   - Decisiones de Víctor: el mismo sistema en todas las unidades (cambian la ciudad y las fotos); las páginas 11, 13 y 17 se quedan limpias ("lo simple también decora"); no llenar el libro de fotos. Las fotos definitivas para imprenta se harán al final con una IA de pago.
   - Pendiente: foto nocturna de Hana en la videollamada de la p. 24.
+- U2, apertura (22 dic. 2026, noche): a Víctor los cuadros A-D sobre la foto le parecían intrusivos. Ahora la foto va limpia (126 mm) y los mensajes van debajo, sobre blanco, con línea gris fina y sin sombra. Regla para las aperturas siguientes: no tapar la foto con cuadros grandes. La apertura de la U1 no se toca.
