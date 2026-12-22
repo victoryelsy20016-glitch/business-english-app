@@ -70,6 +70,16 @@ if os.environ.get('PANO'):   # prueba: one panoramic photo across the open sprea
     HERO[14] = dict(_P, x=_x, gap=23.4); HERO[15] = dict(_P, x=_x - 210, gap=23.4)
     _Q = dict(img='foto/pano-u2-saopaulo.jpg', h=55, y=-72, w=420.6)   # Unit 2: Leo (morning, São Paulo) and Hana (night, Seoul)
     HERO[24] = dict(_Q, x=-.3, gap=23.4); HERO[25] = dict(_Q, x=-210.3, gap=23.4)
+if os.environ.get('READ') == 'mapa':   # prueba: p. 12, lights from the characters' cities meet in Lisbon (px on the 1493 px photo, label side)
+    HERO[12] = dict(img='foto/mapa-conexiones.jpg', h=63, y=-20.4, x=-.3, w=210.6, gap=17.5, cities=[
+        ('Lisbon', 294, 374, 'l'), ('Hamburg', 554, 228, 'b'), ('Casablanca', 295, 437, 'l'), ('Bangalore', 1400, 559, 'l')])
+def citylabels(d):
+    k = d.get('w', 210) / 1493; o = ''
+    for n, x, y, side in d.get('cities', ()):
+        X, Y = d.get('x', 0) + x * k, d['y'] + y * k
+        pos = f'right:{210 - X + 2.2:.2f}mm;top:{Y - 2.1:.2f}mm' if side == 'l' else f'left:{X:.2f}mm;top:{Y + .55:.2f}mm;transform:translateX(-46%)'
+        o += f'<span style="position:absolute;{pos};font:600 10.6px/4.2mm Inter,sans-serif;color:#fff;text-shadow:0 0 1mm rgba(6,14,28,.9),0 0 .4mm rgba(6,14,28,.9);white-space:nowrap">{n}</span>'
+    return o
 def sunmoon(num):
     """Unit 2 hidden detail: a tiny sun beside page number 24 (Leo's morning), a tiny moon beside 25 (Hana's night)."""
     if num not in (24, 25) or not os.environ.get('PANO'): return ''
@@ -89,7 +99,7 @@ def hero_head(num):
     """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
     if num not in HERO: return ''
     d = HERO[num]
-    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm"></div>'
+    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm">{citylabels(d)}</div>'
 _INTRO = re.compile(r'\s*<div class="intro">.*?</div>', re.S)
 
 def page(num, unit_no, unit_title, label, body, sec, opener=False):
