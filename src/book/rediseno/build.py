@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 import kit, r1kit
 from playwright.sync_api import sync_playwright
-mod = importlib.import_module('unit1r')
+mod = importlib.import_module(os.environ.get('UNIT', 'unit1r'))   # UNIT=unit2r: Unidad 2
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/tmp/rediseno_out'
 only = set(int(x) for x in sys.argv[2].split(',')) if len(sys.argv) > 2 else None
 DPI = int(os.environ.get('DPI', '155'))

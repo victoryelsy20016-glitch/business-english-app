@@ -68,6 +68,25 @@ if os.environ.get('PANO'):   # prueba: one panoramic photo across the open sprea
     _P = dict(img=f"foto/pano-{os.environ['PANO']}.jpg", h=57, y=_y, w=420.6) if _y else dict(img='../img/u1-connected.jpg', h=52, y=-20.5, w=468)
     _x = -.3 if _y else -5
     HERO[14] = dict(_P, x=_x, gap=23.4); HERO[15] = dict(_P, x=_x - 210, gap=23.4)
+    _Q = dict(img='foto/pano-u2-dia-noche.jpg', h=55, y=-75.5, w=420.6)   # Unit 2: Leo (morning, São Paulo) and Hana (night, Seoul)
+    HERO[24] = dict(_Q, x=-.3, gap=23.4); HERO[25] = dict(_Q, x=-210.3, gap=23.4)
+def sunmoon(num):
+    """Unit 2 watermark: a sun on Leo's page (24), a moon on Hana's (25). Fine lines, cut by the outer edge."""
+    if num not in (24, 25) or not os.environ.get('PANO'): return ''
+    import math
+    if num == 24:
+        cx, cy, r = 174, 257.5, 13
+        p = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff9e8"/><circle cx="{cx}" cy="{cy}" r="{r-2.6}"/>'
+        for i in range(24):
+            a = math.radians(i * 15); r0, r1 = r + 3.4, r + (11 if i % 2 == 0 else 7)
+            p += f'<path d="M{cx+r0*math.cos(a):.2f} {cy+r0*math.sin(a):.2f}L{cx+r1*math.cos(a):.2f} {cy+r1*math.sin(a):.2f}"/>'
+        col = '#f0e2bb'
+    else:
+        p = ('<path d="M196 233A26 26 0 1 0 214 274A21.5 21.5 0 0 1 196 233Z" fill="#f3f7fd"/>'
+             '<path d="M190.6 237.6A22.6 22.6 0 0 0 200.6 277.4"/>'
+             + ''.join(f'<path d="M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z" fill="#f3f7fd"/>' for x, y, s in ((202, 243, 3), (206, 257, 1.8), (164, 238, 2), (160, 268, 1.4))))
+        col = '#d6e2f1'
+    return f'<svg viewBox="0 0 210 297" style="position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:0" fill="none" stroke="{col}" stroke-width=".35" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 def hero_head(num):
     """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
     if num not in HERO: return ''
@@ -92,7 +111,7 @@ def page(num, unit_no, unit_title, label, body, sec, opener=False):
     bd = body if opener else f'<div class="bd">{body}</div>'
     import wm
     bd = bd.replace('<div class="opband"></div>', f'<div class="opband">{wm.dark(num)}</div>', 1)
-    return (f'<div class="page {side} {cls} p-{sec}{" hashero" if num in HERO else ""}" id="p{num}">{wm.html(num)}{hero_head(num)}{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
+    return (f'<div class="page {side} {cls} p-{sec}{" hashero" if num in HERO else ""}" id="p{num}">{wm.html(num)}{sunmoon(num)}{hero_head(num)}{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
 
 SECOF = {}   # page number -> section, filled by the unit file
 
@@ -840,4 +859,22 @@ if os.environ.get('PANO'): CSS += """
 #p15 table.t.wr td{padding-top:1.7mm;padding-bottom:1.7mm}#p15 .bx.ul{margin-bottom:4mm}
 #p15 .lines div:nth-child(n+8){display:none}
 #p15 .ex .abc{grid-template-columns:1.2fr 1fr!important}#p15 .cols>.col:first-child>.ex{margin-bottom:4mm}
+"""
+if os.environ.get('PANO'): CSS += """
+#p25 .cols>.col:first-child{flex-basis:56.5%!important}
+#p25 .cols{gap:6mm}
+#p25 .ex{margin-bottom:2.4mm}
+#p25 table.t.wr td:first-child{white-space:nowrap}#p25 table.t.wr th:first-child{width:49%!important}
+#p25 table.t.wr td{padding-top:1.7mm;padding-bottom:1.7mm}#p25 .bx.ul{margin-bottom:4mm}
+#p25 .lines div:nth-child(n+8){display:none}
+#p25 .ex .abc{grid-template-columns:1.2fr 1fr!important}#p25 .cols>.col:first-child>.ex{margin-bottom:4mm}
+"""
+
+if os.environ.get('PANO'): CSS += """
+#p24 .cols>.col .abc{row-gap:1.5mm!important;margin-top:1.2mm!important}
+#p24 .cols>.col .ex{margin-bottom:4.8mm}
+#p24 .doc .db{padding:2mm 3.6mm!important;line-height:1.5!important}#p24 .doc .dh{padding-top:1.4mm;padding-bottom:1.4mm}
+#p24 .cols>.col:first-child{flex:0 0 51.5%}
+#p24 .cols>.col:last-child .bx.next{margin-top:2mm!important}
+#p24 .doc,#p25 .doc{background:#fff;position:relative}
 """

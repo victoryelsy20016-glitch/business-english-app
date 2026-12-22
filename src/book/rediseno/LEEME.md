@@ -57,3 +57,7 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - SIMPLE=1 (simple.css): solo tres familias de cuadro: fondo claro liso (consulta), blanco con línea gris fina, y hoja de libreta amarilla solo para Strategy. Pendiente de que Víctor la confirme.
   - PANO=terraza-azul: una sola foto panorámica en las pp. 14-15 (terraza, río y puente 25 de Abril a la hora azul). Le gustó mucho ("genial"). Regla suya: UNA doble página panorámica por unidad, sin personas cerca ni nada importante en el pliegue. Otras opciones: terraza, salon, copas.
   - Pendiente: la p. 15 tiene 7 líneas para escribir en lugar de 11; ampliar la foto (1493 px) para imprenta.
+- Unidad 2, pp. 24-25 (22 dic. 2026, prueba; idea de Víctor): Leo de mañana en São Paulo (izquierda) y Hana de noche en Seúl (derecha), frente a frente, en una sola foto con la luz pasando del día a la noche (foto/pano-u2-dia-noche.jpg). Marca de agua: sol en la 24, luna en la 25 (sunmoon en r1kit.py).
+  `UNIT=unit2r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x 24` (de momento solo están revisadas la 24 y la 25; el resto de unit2r.py es copia sin adaptar).
+  - Pendiente: la foto de Hana en la videollamada (u2-call-hana) tiene ventana de día y son las 8 de la noche en Seúl; en la p. 25 hay 7 líneas para escribir en lugar de 11.
+  - Panorámica siempre en Connected + Writing, una por unidad.
