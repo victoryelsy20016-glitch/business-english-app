@@ -240,11 +240,11 @@ def p22():
                 ('… gives the number of messages per day?', ''), ('… says when to stop writing emails?', ''), ('… mentions celebrating success?', '')], '1mm')),
              ex(10, 'True or false?', 'i', 5, hs='u2a10', body=lrows_ex(('Most communication problems are caused by grammar mistakes.', False), ['Email is good for people in other time zones.',
                  'Chat messages are easy to find later.', 'The writer thinks difficult feedback should be given by email.', 'After a call, it is a good idea to send a summary.'])),
-             ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc(['a series of emails on one topic (paragraph&nbsp;2) → <b>thread</b>'] + [gl(t, 22) for t in [
+             ex(11, 'Find words in the text that mean …', 'i', 3, hs='u2a11', body=abc(['a series of emails on one topic (paragraph&nbsp;2) → <b>thread</b>'] + [gl(t, 17) for t in [
                  'at once, without waiting (paragraph&nbsp;3)', 'when people understand something wrongly (paragraph&nbsp;4)', 'a written document you can check later (paragraph&nbsp;6)']],
                  labels=[EXL, '1.', '2.', '3.'])),
              ]
-    h = UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right, top='<style>.trows{grid-auto-rows:minmax(8.6mm,auto)!important;row-gap:1mm}.p-rea .ex{margin-bottom:2.4mm}.p-rea .trows{font-size:12.3px!important;line-height:1.36!important}.p-rea .trow .tx{padding-right:1mm!important}.p-rea .tf{gap:1mm}.p-rea .abc{font-size:12.3px;line-height:1.36}</style>', lw='52.6%')
+    h = UN.two(22, 'choosing the right channel', 'Reading', 'The right channel', left, right, top='<style>.trows{grid-auto-rows:minmax(8.6mm,auto)!important;row-gap:.7mm}.p-rea .ex{margin-bottom:2.4mm}.p-rea .trows{font-size:12.3px!important;line-height:1.36!important}.p-rea .trow .tx{padding-right:1mm!important}.p-rea .tf{gap:1mm}.p-rea .abc{font-size:12.3px;line-height:1.36}</style>', lw='52.6%')
     return h.replace('<div class="ft">', '<div class="culf">' + cul + '</div><div class="ft">', 1)
 
 def p23():
