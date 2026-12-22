@@ -71,22 +71,20 @@ if os.environ.get('PANO'):   # prueba: one panoramic photo across the open sprea
     _Q = dict(img='foto/pano-u2-saopaulo.jpg', h=55, y=-72, w=420.6)   # Unit 2: Leo (morning, São Paulo) and Hana (night, Seoul)
     HERO[24] = dict(_Q, x=-.3, gap=23.4); HERO[25] = dict(_Q, x=-210.3, gap=23.4)
 def sunmoon(num):
-    """Unit 2 watermark: a sun on Leo's page (24), a moon on Hana's (25). Fine lines, cut by the outer edge."""
+    """Unit 2 hidden detail: a tiny sun beside page number 24 (Leo's morning), a tiny moon beside 25 (Hana's night)."""
     if num not in (24, 25) or not os.environ.get('PANO'): return ''
     import math
     if num == 24:
-        cx, cy, r = 174, 257.5, 13
-        p = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff9e8"/><circle cx="{cx}" cy="{cy}" r="{r-2.6}"/>'
-        for i in range(24):
-            a = math.radians(i * 15); r0, r1 = r + 3.4, r + (11 if i % 2 == 0 else 7)
-            p += f'<path d="M{cx+r0*math.cos(a):.2f} {cy+r0*math.sin(a):.2f}L{cx+r1*math.cos(a):.2f} {cy+r1*math.sin(a):.2f}"/>'
-        col = '#f0e2bb'
+        cx, cy = 28.6, 287.4
+        p = f'<circle cx="{cx}" cy="{cy}" r="1"/>'
+        for i in range(8):
+            a = math.radians(i * 45)
+            p += f'<path d="M{cx+1.6*math.cos(a):.2f} {cy+1.6*math.sin(a):.2f}L{cx+2.2*math.cos(a):.2f} {cy+2.2*math.sin(a):.2f}"/>'
+        col = '#dcc48a'
     else:
-        p = ('<path d="M196 233A26 26 0 1 0 214 274A21.5 21.5 0 0 1 196 233Z" fill="#f3f7fd"/>'
-             '<path d="M190.6 237.6A22.6 22.6 0 0 0 200.6 277.4"/>'
-             + ''.join(f'<path d="M{x} {y-s}Q{x} {y} {x+s} {y}Q{x} {y} {x} {y+s}Q{x} {y} {x-s} {y}Q{x} {y} {x} {y-s}Z" fill="#f3f7fd"/>' for x, y, s in ((202, 243, 3), (206, 257, 1.8), (164, 238, 2), (160, 268, 1.4))))
-        col = '#d6e2f1'
-    return f'<svg viewBox="0 0 210 297" style="position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:0" fill="none" stroke="{col}" stroke-width=".35" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
+        p = '<path d="M181.7 285.6A1.9 1.9 0 1 0 183.3 288.3A1.6 1.6 0 0 1 181.7 285.6Z"/>'
+        col = '#a9bdd6'
+    return f'<svg viewBox="0 0 210 297" style="position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:0" fill="none" stroke="{col}" stroke-width=".22" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
 def hero_head(num):
     """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
     if num not in HERO: return ''
