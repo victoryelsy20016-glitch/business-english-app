@@ -56,17 +56,38 @@ def sechead(sec, label, h1):
 
 _KICK = re.compile(r'<div class="kick[^"]*">(.*?)</div>\s*<h1[^>]*>(.*?)</h1>', re.S)
 
+STEP = 24.75
+# v14: hero header on the left-hand pages. page -> photo, header height (mm), photo width / left / top (mm),
+# navy solid until g1 and clear at g2 (mm from the left edge), gap between header and content (negative = the first element overlaps the photo)
+HERO = {10: dict(img='foto/mesa.jpg', h=42, y=-53, gap=22.5),
+        12: dict(img='foto/conversacion.jpg', h=57, y=-18.5, gap=17.5),
+        14: dict(img='../img/u1-connected.jpg', h=50.2, y=0, gap=24),
+        16: dict(img='foto/llegada.jpg', h=61, y=-30.5, gap=17)}
+def hero_head(num):
+    """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
+    if num not in HERO: return ''
+    d = HERO[num]
+    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:0;top:{d["y"]}mm;width:210mm"></div>'
+_INTRO = re.compile(r'\s*<div class="intro">.*?</div>', re.S)
+
 def page(num, unit_no, unit_title, label, body, sec, opener=False):
     side = 'even' if num % 2 == 0 else 'odd'
     cls, tab, pos = SECS[sec]
     ftx = f'Business English in Practice · Unit {unit_no} · {html.escape(unit_title)}'
-    body = _KICK.sub(lambda m: sechead(sec, m.group(1), m.group(2)), body, count=1)
-    et = f'<div class="etab" style="top:{pos}mm"><span>{tab}</span></div>' if pos else ''
-    hd = '' if opener else f'<div class="hd"><div class="nb">{unit_no}</div><div class="lb">{label}</div></div>'
+    if num in HERO:   # v14: label, title and intro sit on the photo header; the content starts at its lower edge
+        m = _KICK.search(body); rest = body[m.end():]; mi = _INTRO.match(rest)
+        intro = mi.group(0) if mi else ''; rest = rest[mi.end():] if mi else rest
+        d = HERO[num]
+        body = body[:m.start()] + f'<div class="hht" style="padding-top:{d["h"] - 21.6 + 4.4:.1f}mm;height:{d["h"] - 21.6 + d["gap"]:.1f}mm;box-sizing:border-box">{sechead(sec, m.group(1), m.group(2))}{intro}</div>' + rest
+    else:
+        body = _KICK.sub(lambda m: sechead(sec, m.group(1), m.group(2)), body, count=1)
+    # v12: escalera. Color = section, height = unit (12 steps of 24.75 mm down the outer edge)
+    et = f'<div class="stp" style="top:{(unit_no - 1) * STEP:.2f}mm;height:{STEP}mm"><b>{unit_no}</b><span>{tab or "Opener"}</span></div>'
+    hd = '' if opener else f'<div class="hd"><div class="lb">{label}</div></div>'
     bd = body if opener else f'<div class="bd">{body}</div>'
     import wm
     bd = bd.replace('<div class="opband"></div>', f'<div class="opband">{wm.dark(num)}</div>', 1)
-    return (f'<div class="page {side} {cls} p-{sec}">{wm.html(num)}{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
+    return (f'<div class="page {side} {cls} p-{sec}{" hashero" if num in HERO else ""}" id="p{num}">{wm.html(num)}{hero_head(num)}{hd}{et}{bd}<div class="ft"><div class="pn">{num}</div><div class="tx">{ftx}</div></div></div>')
 
 SECOF = {}   # page number -> section, filled by the unit file
 
@@ -391,8 +412,8 @@ _TEAR = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='65
          "%3Cpath fill-rule='evenodd' d='M0 11 L6 7 L11 12 L17 8 L22 11 L28 6 L33 10 L39 7 L44 12 L50 8 L55 11 L60 7 L65 11 V50 H0 Z "
          "M32.5 20 a10 10 0 1 0 0.01 0 Z'/%3E%3C/svg%3E")
 CSS += """
-:root{--teal:#7b1e34;--teal-d:#5c1426}
-.page.s-voc{--acl:#f6eee6;--acm:#e5d0c2}
+:root{--teal:#2b4c7e;--teal-d:#1f3a63}
+.page.s-voc{--acl:#e6edf6;--acm:#b9cbe2}
 /* small solid shapes get a little relief */
 .hd .nb,.ex .n,.sech .si,.etab,.ft .pn{background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 78%,#fff) 0%,var(--ac) 55%,color-mix(in srgb,var(--ac) 88%,#000) 100%)}
 .ex .n,.sech .si,.ft .pn{box-shadow:0 .45mm .9mm rgba(20,35,59,.22),inset 0 1px 0 rgba(255,255,255,.28)}
@@ -645,10 +666,10 @@ CSS += """
 
 # ---------- v10 (20 dic. 2026): "verde no": Writing (and the tips label) in wine red instead of forest green
 CSS += """
-:root{--green:#7b1e34;--green-d:#5c1426}
-.page.s-wri{--acl:#f6eee6;--acm:#e5d0c2}
-.bx.note{background:linear-gradient(180deg,#ffffff,#fbf6f3)}
-.bx.note .bb{background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(123,30,52,.16) 18px 19px)}
+:root{--green:#2b4c7e;--green-d:#1f3a63}
+.page.s-wri{--acl:#e6edf6;--acm:#b9cbe2}
+.bx.note{background:linear-gradient(180deg,#ffffff,#f4f7fb)}
+.bx.note .bb{background:repeating-linear-gradient(180deg,transparent 0 18px,rgba(43,76,126,.18) 18px 19px)}
 .bx.err .ok,.bx.err .r{color:#2f7b3b}
 """
 
@@ -693,3 +714,115 @@ table.t th{background:var(--ac)}
 CSS += """
 .bx.cul{background:url("GLB") right -9mm bottom -11mm/25mm 25mm no-repeat,var(--ink)}
 """.replace('GLB', _GLOBE)
+
+# ---------- v12 (22 dic. 2026, prueba): outer-edge staircase; one colour per section (no green, purple or pink)
+def _sec(c, d, l, m, f='#fff'): return f'{{--ac:{c};--acd:{d};--acl:{l};--acm:{m};--acf:{f};--tab:{c}}}'
+CSS += ('.page.p-open{--tab:#8fb0de}'
+  + '.page.p-voc' + _sec('#2b4c7e', '#1f3a63', '#e6edf6', '#b9cbe2')
+  + '.page.p-gra' + _sec('#1e5cab', '#174883', '#dfe9f7', '#adc6e8')
+  + '.page.p-rea' + _sec('#e0a019', '#946506', '#fff1cf', '#f0d48c', '#14233b')
+  + '.page.p-spk' + _sec('#dd6a2a', '#b4511c', '#fdeadb', '#f4c39d')
+  + '.page.p-con' + _sec('#14233b', '#14233b', '#e4eaf3', '#b8c5d9')
+  + '.page.p-wri' + _sec('#1f86c9', '#176a9f', '#e3f1fb', '#b3d7ef')
+  + '.page.p-tsk' + _sec('#b5332e', '#8f2521', '#fbeae4', '#ecc3b6')
+  + '.page.p-nut' + _sec('#5f6f86', '#46546a', '#e9edf2', '#c3ccd8')
+  + """
+.stp{position:absolute;width:8mm;background:var(--tab);color:var(--acf);z-index:3;overflow:hidden}
+.p-open .stp{color:#14233b}
+.even .stp{left:0;border-bottom-right-radius:1.6mm}.odd .stp{right:0;border-bottom-left-radius:1.6mm}
+.stp b{position:absolute;left:0;right:0;top:1.7mm;text-align:center;font:800 15px/1 Inter}
+.stp span{position:absolute;left:0;right:0;top:7mm;bottom:1.4mm;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;font:800 7.4px/1 Inter;letter-spacing:.1em;text-transform:uppercase}
+.even .stp span{transform:rotate(180deg)}
+.even .hd .lb{left:15mm}.odd .hd .lb{right:15mm}
+""")
+CSS += ".p-nut .bx.gr .bh{font-size:8.6px;letter-spacing:.08em;white-space:nowrap}"
+
+# ---------- v13 (22 dic. 2026, prueba): big photos of the city of the unit (Lisbon) in the opener; Priya and Daniel in Reading
+CSS += """
+.hero{position:absolute;left:0;top:0;width:210mm;height:145mm;overflow:hidden;background:#14233b;border-bottom:1.6mm solid #14233b}
+.hero img{position:absolute;left:0;width:210mm;display:block}
+.hero i{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,27,46,.93) 0,rgba(15,27,46,.8) 26mm,rgba(15,27,46,.42) 44mm,rgba(15,27,46,0) 62mm)}
+.pcard{position:absolute;top:129mm;width:87mm;height:49mm;background:#fff;border:1.2px solid var(--k);border-radius:1.6mm;box-shadow:1.4mm 1.4mm 0 #7d9fd0;display:flex;z-index:2}
+.pcard .pp{overflow:hidden;border-radius:1.4mm 0 0 1.4mm;border-right:1.2px solid var(--k)}
+.pcard .ph,.pcard .ph img{width:100%;height:100%;border-radius:0;outline:none;object-fit:cover;display:block}
+.pcard .pt2{flex:1;padding:3.4mm 3.2mm 2mm 3.6mm;font-size:12px;line-height:1.46}
+.pcard .pt2 b{font-weight:800}.pcard .pt2 p{margin:1mm 0 0}
+.pcard .tg{position:absolute;left:-2mm;top:-2.4mm;width:7mm;height:7mm;border-radius:1.6mm;background:var(--ink);color:#fff;font:800 13px/7mm Inter;text-align:center}
+.p-open .goals .gk,.p-open .goals li{color:#fff}
+.p-open .goals li i{outline:1px solid rgba(255,255,255,.85)}
+.p-open .goals .gk::after{background:rgba(255,255,255,.35)}
+.rphoto{position:absolute;left:118.3mm;top:0;width:76.7mm;height:81.4mm;overflow:hidden;border:1.2px solid var(--k);border-top:none;border-radius:0 0 1.6mm 1.6mm;z-index:2}
+.rphoto img{position:absolute;height:81.4mm;left:-17mm;top:0;max-width:none}
+.cphoto{position:absolute;right:0;top:0;width:59mm;height:41.7mm;overflow:hidden;border-left:1.2px solid var(--k);border-bottom:1.2px solid var(--k);border-radius:0 0 0 1.6mm;z-index:2}
+.cphoto img{position:absolute;width:62mm;left:-2mm;top:-3mm}
+#p13 .hd .lb{right:64mm}
+"""
+
+# ---------- v14 (22 dic. 2026, prueba): photos integrated like the opener. One photo per spread, as a full-bleed header on the
+# left-hand page (10, 12, 14, 16): navy on the left under the label and the white title, the subject on the right, a line in the
+# section colour closing it, and one element of the page overlapping its lower edge. No loose objects, no corner photos.
+CSS += """
+#p13 .hd .lb{right:15mm}
+.hh{position:absolute;left:0;top:0;width:210mm;box-sizing:border-box;overflow:hidden;background:#14233b;border-bottom:1.4mm solid var(--ac)}
+.hh img{position:absolute;display:block;max-width:none}
+/* navy veil: solid under the title, clear over the subject; a little shade along the top edge */
+.hh i{position:absolute;inset:0;background:linear-gradient(90deg,#14233b 0,#14233b var(--g1),rgba(20,35,59,.72) calc(var(--g1)*.62 + var(--g2)*.38),rgba(20,35,59,0) var(--g2)),
+  linear-gradient(180deg,#14233b 0,#14233b var(--t1),rgba(20,35,59,0) var(--t2)),linear-gradient(180deg,rgba(15,27,46,.5) 0,rgba(15,27,46,0) 14mm)}
+.hashero .hd .lb{color:rgba(255,255,255,.78);z-index:1}
+.hht{position:relative}
+.hht .sech .sl{color:#fff}
+.hht .sech .si{box-shadow:0 0 0 1px rgba(255,255,255,.9)}
+.hht h1{color:#fff}
+.hht .h1r{display:none}
+.hht .intro{color:rgba(255,255,255,.9);margin:0;max-width:98mm}
+"""
+CSS += """
+/* p. 12: the article sheet overlaps the photo (paper on navy); the activities start under it */
+.p-rea.hashero .text.art{position:relative;z-index:1}
+.p-rea.hashero .cols>.col:last-child{padding-top:14mm}
+/* p. 14: the three name badges become one card over the lower edge, like the cards of the opener */
+.p-con.hashero .cast{position:relative;z-index:1;background:#fff;border:1.2px solid var(--k);border-radius:1.6mm;box-shadow:1.4mm 1.4mm 0 #7d9fd0;margin-bottom:6.4mm}
+.p-con.hashero .cast>div{padding:3mm 0 3mm 4.4mm;gap:4mm}.p-con.hashero .cast>div:first-child{padding-left:4.4mm}
+.p-con.hashero .cast .av{width:18mm;height:18mm;flex-basis:18mm}.p-con.hashero .cast .nm{font-size:15px}.p-con.hashero .cast .ct{font-size:12px;margin-top:.6mm}
+.p-con.hashero .cast>div+div{border-left:1.2px solid var(--k)}
+.p-con.hashero .epb{left:auto;right:0;top:.9mm;z-index:1;border-color:rgba(255,255,255,.85);box-shadow:none}
+/* p. 14 has room: more air between activities, taller writing rows, the teaser closes the left column */
+.p-con.hashero .cols{align-items:stretch}.p-con.hashero .col{display:flex;flex-direction:column}
+.p-con.hashero .ex{margin-bottom:7mm}
+.p-con.hashero .col:first-child .bx.next{margin-top:auto!important;margin-bottom:0}
+.p-con.hashero .col:last-child .ex:last-child{margin-bottom:0}
+.p-con.hashero table.t.wr td{height:12mm}
+.p-con.hashero .chk{min-height:5.8mm}
+.p-con.hashero .qo{font-size:0}.p-con.hashero .qo>span{display:block;font-size:12.9px}
+.p-con.hashero .col:first-child .abc{row-gap:4.4mm!important}.p-con.hashero .qo{line-height:1.55}
+/* p. 16: the Scenario ticket sits on the lower edge of the photo */
+.p-tsk.hashero .scen{margin-top:0!important;z-index:1}
+"""
+CSS += ".p-nut .refl{margin-top:6mm}"   # v14: p. 17 back inside the 278 mm limit
+CSS += ".p-rea.hashero .bx.cul{padding-bottom:7mm;background-size:19mm 19mm;background-position:right -7mm bottom -9mm,0 0}"   # v14: the globe no longer runs under the last line
+
+# ---------- v16 (22 dic. 2026, prueba): photo on top, title under it on white. No navy, no fade, no panels beside the photo
+CSS += """
+.hashero .hd .lb{display:none}
+.hh{background:none}
+.hht h1{color:var(--ink);margin:0;line-height:1.12}
+.hht .sech{position:absolute;right:0;bottom:auto;margin:1mm 0 0}
+.hht .sech .sl{color:var(--acd)}.hht .sech .si{box-shadow:none}
+.hht .intro{color:#48566b;max-width:none;margin:1.4mm 0 0}
+.p-con.hashero .epb{display:none}
+#p10 .bd>table.t td,#p10 .bd>table.t th{padding-top:.82mm;padding-bottom:.82mm}
+.p-rea.hashero .text.art{line-height:1.44!important}.p-rea.hashero .text.art p{margin-bottom:2mm!important}
+.p-rea.hashero .cols>.col:last-child{padding-top:0}
+.p-rea.hashero .bx.cul{padding-bottom:4mm}
+"""
+CSS += """
+.p-rea.hashero .cols>.col:first-child{flex-basis:56.6%!important}
+.p-rea.hashero .text.art{font-size:12.25px!important;line-height:1.41!important;padding-top:3.8mm!important}
+.p-rea.hashero .text.art h3{margin-bottom:2.2mm!important;padding-bottom:2mm!important}
+#p16 .card{padding-top:1.6mm!important;padding-bottom:1.4mm!important}
+#p16 .scen{padding-top:1.8mm!important;padding-bottom:1.8mm!important}#p16 .steps{margin:2.6mm 0 2.4mm!important}
+#p16 .ex{margin-bottom:2.8mm}
+"""
+CSS += ".p-rea.hashero .text.art{line-height:1.455!important}.p-rea.hashero .bx.cul{background-size:13mm 13mm;background-position:right -5mm bottom -7mm,0 0}"
+CSS += ".hashero .hh{border-bottom:none}"   # v17: no coloured line under the photos; wine red -> blue everywhere (22 dic. 2026)
+CSS += ".bx.note::before{background:rgba(43,76,126,.45)}"

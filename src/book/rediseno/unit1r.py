@@ -184,15 +184,21 @@ def person(tag, fx_, fy, fw, fh, slot, desc, side, name, city, text, pos='center
             f'<div class="pfly" style="left:{g(nl)}mm;top:{g(nt)}mm;width:{g(nw)}mm;transform:rotate({"-1.4" if side == "L" else "1.2"}deg)">'
             f'<div class="pnote paper"><b>{name}</b> · {city}<br>{text}</div></div>')
 
+FOTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foto')
+def hero(name, y=0):
+    return f'<div class="hero"><img src="file://{FOTO}/{name}.jpg" style="top:{y}mm"><i></i></div>'
+def pcard(tag, x, pw, slot, desc, name, city, text, pos='center'):
+    """Compact person card (photo left, text right) over the lower edge of the city photo."""
+    return (f'<div class="pcard" style="left:{x}mm"><div class="pp" style="flex:0 0 {pw}mm">{photo(slot, desc, desc, pos=pos)}</div>'
+            f'<div class="pt2"><b>{name}</b> · {city}<p>{text}</p></div><span class="tg">{tag}</span></div>')
+
 def p8():
-    body = f'''<div class="opband"></div>
+    body = f'''{hero("tranvia")}
 <div class="opu">UNIT</div><div class="opn">1</div><div class="opv"></div>
 <div class="opk2">Professional Introductions &amp; Networking</div>
 <div class="opt2">Nice to meet you!</div>
-{person('A', 15.2, 66, 69.8, 82, 'u1-sofia', 'A businesswoman with a tablet in a hotel lobby', 'L',
-        'Sofia', 'Milan', "I'm a sales manager for a furniture company. I travel a lot, so I meet new people almost every week. My tip? Don't talk about yourself first – ask a question.")}
-{person('B', 112, 62, 80, 86, 'u1-james', 'A smiling consultant in a suit by an office window', 'R',
-        'James', 'Chicago', "I've worked as a management consultant for ten years. Before that, I was an engineer. I go to three or four conferences a year – that's where I find most of my clients.")}
+{pcard('A', 15, 35, 'u1-sofia', 'A businesswoman with a tablet in a hotel lobby', 'Sofia', 'Milan', "I'm a sales manager for a furniture company. I travel a lot, so I meet new people almost every week. My tip? Don't talk about yourself first – ask a question.", '50% 20%')}
+{pcard('B', 108, 35, 'u1-james', 'A smiling consultant in a suit by an office window', 'James', 'Chicago', "I've worked as a management consultant for ten years. Before that, I was an engineer. I go to three or four conferences a year – that's where I find most of my clients.", '50% 15%')}
 <div class="lower">
 {ex(1, 'Look at the photos. Where are the people? What are they doing?', 'p', 3, sub='a')}
 {ex(1, 'Read texts A–D on pages 8 and 9. Who …', 'i', 4, sub='b', hs='u1a1b', body=abc([f'has changed careers?&nbsp;{fb("James", 22)}', f'is new to the job?&nbsp;{bl(22)}', f"repeats people's names?&nbsp;{bl(22)}",
@@ -207,15 +213,13 @@ MIND = '''<svg viewBox="0 0 700 140" style="width:172mm;height:34.4mm;margin-top
 <g fill="#215690" stroke="none" font-size="21" font-style="italic"><text x="350" y="77" text-anchor="middle">networking</text><text x="190" y="41" text-anchor="end">conferences</text><text x="190" y="113" text-anchor="end">LinkedIn</text></g></svg>'''
 
 def p9():
-    body = f'''<div class="opband"></div>
+    body = f'''{hero("terraza")}
 <div class="goals"><div class="gk">In this unit</div><ul>
-<li><i style="background:var(--ink)"></i>introducing yourself</li><li><i style="background:var(--coral)"></i>starting and ending conversations</li>
-<li><i style="background:var(--teal)"></i>talking about your job</li><li><i style="background:var(--green)"></i>writing a professional profile</li>
-<li><i style="background:var(--amber)"></i>describing your experience</li></ul></div>
-{person('C', 15.2, 64, 85.8, 80, 'u1-mark', 'Two businessmen shaking hands in an office', 'L',
-        'Mark', 'Frankfurt', 'Today I\'m meeting a new client from Nairobi. The first five minutes are the most important: a smile, a handshake and a good question.')}
-{person('D', 112, 76, 76, 75, 'u1-kofi', 'A young IT support worker with a colleague at a laptop', 'R',
-        'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learned forty names so far. My strategy: I repeat the name when I say hello.")}
+<li><i style="background:#8fb0de"></i>introducing yourself</li><li><i style="background:#dd6a2a"></i>starting and ending conversations</li>
+<li><i style="background:#2b4c7e"></i>talking about your job</li><li><i style="background:#1f86c9"></i>writing a professional profile</li>
+<li><i style="background:#1e5cab"></i>describing your experience</li></ul></div>
+{pcard('C', 15, 42, 'u1-mark', 'Two businessmen shaking hands in an office', 'Mark', 'Frankfurt', 'Today I\'m meeting a new client from Nairobi. The first five minutes are the most important: a smile, a handshake and a good question.', '50% 30%')}
+{pcard('D', 108, 40, 'u1-kofi', 'A young IT support worker with a colleague at a laptop', 'Kofi', 'Accra', "I started my job in IT support last month, so everybody is new to me! I've learned forty names so far. My strategy: I repeat the name when I say hello.", '45% 30%')}
 <div class="lower">
 {lex(ex(2, 'Listen. Four people introduce themselves at the welcome session of a conference. Complete the table below.', 'i', 5, sub='a', audio='1.1',
         body=table(['Name', 'Job', 'Company / industry', 'City'], [[EXL + '&nbsp; Rania', 'accountant', 'engineering company', 'Cairo'], ['Mei', '', '', ''], ['David', '', '', ''], ['Lucas', '', '', '']], 't mt wr keycol', ['20%', '30%', '32%', '18%']).replace('<tr><td class=k>' + EXL, '<tr class="exr"><td class=k>' + EXL, 1)), 'u1L2a')}
@@ -271,19 +275,18 @@ def p11():
 
 def p12():
     text = UN.reading_text('Text 1.1 · A story from a forum', 'Ten minutes before the keynote', [
-        'It was 8.45 a.m. at an international technology forum in Lisbon, and the conference hall was filling up fast. Priya Nair, a software engineer from Bangalore, was standing near the coffee station with her name badge and a slightly nervous smile. It was her first international event.',
+        'It was 8.45 a.m. at an international technology forum in Lisbon, and the conference hall was filling up fast. Priya Nair, a software engineer from Bangalore, was standing near the coffee station with her name badge and a slightly nervous smile. It was her first&nbsp;international&nbsp;event.',
         "A tall man in a grey suit joined the queue. 'Good morning. Is this the queue for coffee, or just for the pastries?' Priya laughed. 'Both, I hope!' He held out his hand. 'I'm Daniel Weber. I'm a project manager for a solar energy company in Hamburg.'",
         "'Nice to meet you, Daniel. I'm Priya. I develop apps for the healthcare industry.' 'Healthcare? That sounds fascinating. What kind of apps?'",
         'Priya explained that her team had built a tool that helps nurses plan their shifts. Daniel listened carefully and asked how hospitals had reacted to it. Soon they were comparing the challenges of introducing new technology into traditional organisations.',
-        "A few minutes later, a woman approached them. 'Excuse me, I couldn't help overhearing. Did you say shift planning? I'm Fatima Hassan, operations director at a hospital group in Casablanca. We've been looking for exactly that kind of solution.' Priya tried to stay calm. 'It would be a pleasure to tell you more about it, Ms Hassan.' 'Please, call me Fatima,' she replied with a smile.",
+        "A few minutes later, a woman approached them. 'Excuse me, I couldn't help overhearing. Did you say shift planning? I'm Fatima Hassan, operations director at a hospital group in Casablanca. We've been looking for exactly that kind of solution.' Priya tried to stay calm. 'It would be a pleasure to tell you more about it, Ms Hassan.' 'Please, call me Fatima,' she replied with&nbsp;a&nbsp;smile.",
         'When the bell rang for the keynote, the three of them exchanged business cards. Daniel promised to send Priya an article about digital tools in the energy sector, and Fatima suggested a video call the following week.',
-        "Two months later, Priya's company signed its first contract outside India. When colleagues asked her how it had happened, Priya always gave the same answer: 'I didn't try to sell anything. I just asked questions and listened.'"], letters=False)
-    right = [photo('u1-reading', 'Two professionals chatting with coffee at a conference', '', 'round', 'height:35mm;margin-bottom:3.4mm', pos='center 35%'),
-             ex(9, 'Read the text quickly. Choose the best summary.', 'i', 2, hs='u1a9', body=alpha(['Priya gives a talk at a conference and sells her app to a hospital.', 'A friendly chat in a coffee queue leads to a new business contract.', 'Three people discuss the problems of hospital technology at the keynote.'])),
+        "Two months later, Priya's company signed its first contract outside India. When colleagues asked her how it had happened, Priya always gave the same answer: 'I didn't try to sell anything. I just asked questions&nbsp;and&nbsp;listened.'"], letters=False)
+    right = [ex(9, 'Read the text quickly. Choose the best summary.', 'i', 2, hs='u1a9', body=alpha(['Priya gives a talk at a conference and sells her app to a hospital.', 'A friendly chat in a coffee queue leads to a new business contract.', 'Three people discuss the problems of hospital technology at&nbsp;the&nbsp;keynote.'])),
              ex(10, 'Read again and answer the questions.', 'i', 5, hs='u1a10', body=abc(["Where is Daniel's company based? <b>In Hamburg.</b>", "What does Priya's app help nurses do? Write three&nbsp;words.", "What is Fatima's job? Answer in a few&nbsp;words.", 'What did Daniel promise to send Priya? Answer in one&nbsp;sentence.', 'What happened two months after the forum? Answer in one&nbsp;sentence.'], 1, nums(5))),
              ex(11, 'Find words or phrases in the text that mean …', 'i', 3, hs='u1a11', body=abc(['becoming full of people <b>filling up</b>', 'hearing something by accident', 'the main talk at a conference', 'a formal business agreement'], 1, nums(4))),
              box('cul', 'Business culture · First names or surnames?', "<p>Fatima says <i>'Please, call me Fatima'</i>. In many international settings, people start with <i>Mr&nbsp;/&nbsp;Ms&nbsp;+&nbsp;surname</i> and move to first names when the other person invites them. What happens in your country? Is it different with older colleagues or clients?</p>")]
-    return UN.two(12, 'reading about networking', 'Reading', 'Making connections', [text], right, top='<style>.text{line-height:1.55}.text p{margin-bottom:2.4mm}</style>')
+    return UN.two(12, 'reading about networking', 'Reading', 'Making connections', [text], right, top='<style>.text{line-height:1.55}.text p{margin-bottom:2.4mm}</style>', lw='55.5%')
 
 def p13():
     ul = table(['Function', 'Semi-formal', 'More formal'], [
@@ -325,7 +328,7 @@ def p14():
              ex(20, 'What do you think happens next? Will Leo and Hana work together? Tell your partner.', 'p', 3)]
     body = f'''<div class="kick">Connected · Episode 1</div><h1>Do you mind if I join you?</h1>
 <div class="intro">Evening reception at an international trade summit. Leo doesn't know anyone in the room …</div>
-<div class="epwrap">{photo('u1-connected', 'Leo, Hana and Tom talking at an evening reception', '', 'round', 'height:44mm')}<div class="epb"><i>{r1kit.BI['next'].replace('#fff', '#14233b')}</i>Episode 1</div></div>
+<div class="epb"><i>{r1kit.BI['next'].replace('#fff', '#14233b')}</i>Episode 1</div>
 <div class="cast">{avatars}</div>
 <div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
     return UN.P(14, 'Connected · Episode 1', body)
@@ -368,8 +371,7 @@ def p16():
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prepare', '5 min'), ('Mingle', '15 min'), ('Report back', '5 min'), ('Feedback', '5 min')]))
     perf = ['I introduced myself clearly.', 'I found help with my goal.', 'I asked follow-up questions.', 'I exchanged contact details.', 'I showed interest.', 'I ended politely.']
     body = f'''<div class="kick">Real-world task</div><h1>The Networking Challenge</h1>
-{photo('u1-task', 'A busy networking reception', '', 'round', 'height:28mm')}
-<div class="scen" style="margin-top:3mm;padding:2.4mm 4mm"><b>Scenario</b> You are at the evening reception of an international business conference. Professionals from more than twenty countries are here. <b>Your mission:</b> in 15 minutes, make at least three professional connections and arrange one follow-up with someone who can help you.</div>
+<div class="scen" style="padding:2.4mm 4mm"><b>Scenario</b> You are at the evening reception of an international business conference. Professionals from more than twenty countries are here. <b>Your mission:</b> in 15 minutes, make at least three professional connections and arrange one follow-up with someone who can help you.</div>
 <div class="steps" style="margin:3mm 0 3.6mm">{st}</div>
 {ex(25, 'Prepare your role. Your teacher gives you a card. Make notes – not full sentences – and think of three questions to ask. Or play yourself and choose your own goal.', 'i', 5, body=cg)}
 <div class="cols"><div class="col">{ex(26, 'Mingle and connect. When your teacher rings a bell, end your conversation politely and find a new person.', 'c', 15,
