@@ -61,4 +61,4 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   `UNIT=unit2r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x 24` (de momento solo están revisadas la 24 y la 25; el resto de unit2r.py es copia sin adaptar).
   - Pendiente: la foto de Hana en la videollamada (u2-call-hana) tiene ventana de día y son las 8 de la noche en Seúl; en la p. 25 hay 7 líneas para escribir en lugar de 11.
   - Panorámica siempre en Connected + Writing, una por unidad.
-- U2, pp. 24-25 (22 dic. 2026): panorámica nueva de Víctor con edificios reconocibles de São Paulo (foto/pano-u2-saopaulo.jpg, y=-72). La anterior sigue en foto/pano-u2-dia-noche.jpg. Pendiente: Hana sale con media melena y flequillo; en su retrato y en la videollamada tiene el pelo largo, liso y sin flequillo.
+- U2, pp. 24-25 (22 dic. 2026): panorámica nueva de Víctor con edificios reconocibles de São Paulo (foto/pano-u2-saopaulo.jpg, y=-72). La anterior sigue en foto/pano-u2-dia-noche.jpg. Hana ya con el pelo largo, liso y sin flequillo, como en su retrato (corregido por Víctor en Gemini). Víctor: "quedó fenomenal". Falta la foto nocturna de Hana en la videollamada.
