@@ -88,4 +88,4 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 - Review 1 (23 dic. 2026): pp. 38-41, SIN fotos (decisión de Víctor). `UNIT=review1r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
   - review1r.py toma el contenido de ../review1.py y ../reviews.py y solo cambia el aspecto; sirve de base para las Reviews 2-4. Todo en navy, pestaña "R1" a la altura de la última unidad que repasa.
   - Se quita la foto de la p. 41 (r1-culture): ningún ejercicio la nombra.
-- U3, p. 35, ej. 21 (23 dic. 2026): Víctor aprueba cambiar "purple" por "orange". Al integrar el rediseño hay que cambiarlo también en la app y en las notas del profesor.
+- U3, p. 35, ej. 21 (23 dic. 2026): Víctor aprueba cambiar "purple" por "brown" (marrón claro #d9bfa3; el naranja se confundía con el ámbar y el rojo). Al integrar el rediseño hay que cambiarlo también en la app y en las notas del profesor.
