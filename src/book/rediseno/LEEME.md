@@ -130,3 +130,4 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - u8-mochila y u8-taladro: la pared lisa está ensanchada para que el objeto entre entero en la franja.
   - Textos y ejercicios sin cambios, salvo "Write in your notebook" (p. 93). Los cuadros Strategy pasan de columna en la 91 (derecha) y la 93 (izquierda), porque no cabían.
   - Sin usar: extra-negociacion.jpg (tres personas en una mesa), por si sirve en la Unidad 10.
+- U5, pp. 58-59 (23 dic. 2026; idea de Víctor): la pared lisa detrás de Leo es ahora más ventanal con la ciudad (foto/pano-u5-ventanal.jpg, hecha con ventanal_u5.py a partir de pano-u5-wifi-ancha.jpg). En las fotos definitivas, pedirlo así: ventana de lado a lado detrás de Leo.

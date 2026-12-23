@@ -75,7 +75,7 @@ _W = dict(img='foto/pano-u4-lluvia.jpg', h=57, y=-64.5, w=420.6)   # Unit 4: Leo
 HERO[48] = dict(_W, x=-.3, gap=28); HERO[49] = dict(_W, x=-210.3, gap=28)
 HERO.update({54: dict(img='foto/u5-calendario.jpg', h=42, y=-22, gap=17), 56: dict(img='foto/u5-singapur.jpg', h=54, y=-19, gap=17.5),
              60: dict(img='foto/u5-relojes.jpg', h=65, y=-5.5, gap=17)})   # Unit 5
-_X = dict(img='foto/pano-u5-wifi-ancha.jpg', h=62, y=-54.6, w=420.6)   # Unit 5: Leo looks for a better Wi-Fi signal, the suitcase waits on the bed (pp. 58-59)
+_X = dict(img='foto/pano-u5-ventanal.jpg', h=62, y=-54.6, w=420.6)   # Unit 5: Leo looks for a better Wi-Fi signal, the suitcase waits on the bed (pp. 58-59)
 HERO[58] = dict(_X, x=-.3, gap=28); HERO[59] = dict(_X, x=-210.3, gap=23.4)
 HERO.update({64: dict(img='foto/u6-maleta.jpg', h=36, y=-34, gap=17), 66: dict(img='foto/u6-terraza.jpg', h=54, y=-25, gap=17.5),
              70: dict(img='foto/u6-plano.jpg', h=76, y=-7, gap=17)})   # Unit 6
