@@ -3570,6 +3570,9 @@ updateAppBadge();
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; updateAppBadge();
     if (dayKey() !== lastDay && !STUDY){ lastDay = dayKey(); renderAll(); if ($('v-words').classList.contains('on')) renderWords(); } }); }
 if (current >= 0) load(current, false);
+/* installed app: let it turn with the phone even if it was installed when the app was fixed upright (the phone keeps that setting from the day of the install) */
+const freeTurn = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('any').catch(() => {}); } catch {} };
+freeTurn(); document.addEventListener('visibilitychange', () => { if (!document.hidden) freeTurn(); }); document.addEventListener('pointerdown', freeTurn, {once: true});
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   try {
     const hadCtl = !!navigator.serviceWorker.controller; let updPending = false;
