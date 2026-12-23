@@ -84,3 +84,8 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - u4-reunion: la compañera de espaldas llevaba blazer mostaza y parecía Hana, que está en la pantalla; se ha pasado a gris azulado.
   - CARA DE LEO: la buena es la de la p. 4 y la de img/u4-connected.jpg (cara ancha, pelo muy corto, barba corta y cerrada). No usar como referencia la panorámica de la U3: ahí Leo sale distinto y hay que rehacerla.
   - Review 1 (pp. 38-41): pendiente de rediseñar.
+
+- Review 1 (23 dic. 2026): pp. 38-41, SIN fotos (decisión de Víctor). `UNIT=review1r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - review1r.py toma el contenido de ../review1.py y ../reviews.py y solo cambia el aspecto; sirve de base para las Reviews 2-4. Todo en navy, pestaña "R1" a la altura de la última unidad que repasa.
+  - Se quita la foto de la p. 41 (r1-culture): ningún ejercicio la nombra.
+- U3, p. 35, ej. 21 (23 dic. 2026): Víctor aprueba cambiar "purple" por "orange". Al integrar el rediseño hay que cambiarlo también en la app y en las notas del profesor.
