@@ -176,3 +176,5 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Audioscripts (156-167): una unidad por página, con ficha de audio, título y página en cada pista. Mismo tamaño de letra en las 12.
   - Al integrar: integrate_back.py usa los módulos antiguos; hay que apuntarlo a backr.PAGES.
 - Falta: páginas del principio (1-7), portada, integrar en main cuando Víctor lo diga y las fotos definitivas.
+
+- U8, pp. 92-93 (23 dic. 2026; idea de Víctor): mesa más corta y las dos parejas más cerca (foto/pano-u8-cata-cerca.jpg, hecha con cata_u8.py a partir de pano-u8-cata.jpg). El pliegue cae en el centro vacío de la mesa. En las fotos definitivas, pedirlo así.

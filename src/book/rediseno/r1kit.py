@@ -87,8 +87,8 @@ _Z = dict(img='foto/pano-u7-almacen-pliegue.jpg', h=72, y=-51, w=420.6)   # Unit
 HERO[82] = dict(_Z, x=-.3, gap=28); HERO[83] = dict(_Z, x=-210.3, gap=28)
 HERO.update({88: dict(img='foto/pano-u8-banco-ancha.jpg', h=52, y=-41.2, w=420.6, x=-.3, gap=17), 89: dict(img='foto/pano-u8-banco-ancha.jpg', h=52, y=-41.2, w=420.6, x=-210.3, gap=17), 90: dict(img='foto/u8-taladro.jpg', h=54, y=-7.5, gap=17.5),
              94: dict(img='foto/u8-demo.jpg', h=74, y=-13, gap=17)})   # Unit 8
-_A8 = dict(img='foto/pano-u8-cata.jpg', h=74, y=-62.8, w=420.6)   # Unit 8: Mr Park tastes the bar; Ji-woo and Leo wait (pp. 92-93)
-HERO[92] = dict(_A8, x=-.3, gap=32); HERO[93] = dict(_A8, x=-210.3, gap=28)
+_A8 = dict(img='foto/pano-u8-cata-cerca.jpg', h=79, y=-69.2, w=420.6)   # Unit 8: Mr Park tastes the bar; Ji-woo and Leo wait (pp. 92-93)
+HERO[92] = dict(_A8, x=-.3, gap=32); HERO[93] = dict(_A8, x=-210.3, gap=23)
 HERO.update({98: dict(img='foto/u9-paraguas.jpg', h=48, y=-19, gap=17), 100: dict(img='foto/u9-te.jpg', h=56, y=-19.5, gap=17.5),
              104: dict(img='foto/u9-ascensor.jpg', h=66, y=-15, gap=17)})   # Unit 9
 _A9 = dict(img='foto/pano-u9-oficina-ancha.jpg', h=76, y=-21.5, w=420.6)   # Unit 9: Ji-woo shows Leo the viral video (pp. 102-103)
