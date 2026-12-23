@@ -240,9 +240,9 @@ def p59():
 
 def p60():
     cards = '''<div class="cards" style="margin-top:2.4mm;font-size:11px;white-space:nowrap">
-<div class="card" style="font-size:11.2px;padding:2.4mm 2.4mm"><b style="color:#1e5cab">A · Leo</b><br><span class="meta" style="margin:0">São Paulo · UTC−3</span><br>Mon 7.00–10.00<br>Tue 7.00–8.30<br>Thu 14.00–16.00</div>
-<div class="card" style="font-size:11.2px;padding:2.4mm 2.4mm"><b style="color:#1e5cab">B · Tom</b><br><span class="meta" style="margin:0">Rotterdam · UTC+2</span><br>Mon 9.00–11.00<br>Tue 11.30–14.00<br>Thu 13.00–15.00</div>
-<div class="card" style="font-size:11.2px;padding:2.4mm 2.4mm"><b style="color:#1e5cab">C · Hana</b><br><span class="meta" style="margin:0">Seoul · UTC+9</span><br>Mon 21.00–23.00<br>Tue 18.30–20.30<br>Thu 22.00–24.00</div></div>'''
+<div class="card" style="font-size:10.6px;padding:2.2mm 1.9mm;white-space:nowrap;min-width:0;letter-spacing:-.012em"><b style="color:#1e5cab">A · Leo</b><br><span class="meta" style="margin:0">São Paulo · UTC−3</span><br>Mon 7.00–10.00<br>Tue 7.00–8.30<br>Thu 14.00–16.00</div>
+<div class="card" style="font-size:10.6px;padding:2.2mm 1.9mm;white-space:nowrap;min-width:0;letter-spacing:-.012em"><b style="color:#1e5cab">B · Tom</b><br><span class="meta" style="margin:0">Rotterdam · UTC+2</span><br>Mon 9.00–11.00<br>Tue 11.30–14.00<br>Thu 13.00–15.00</div>
+<div class="card" style="font-size:10.6px;padding:2.2mm 1.9mm;white-space:nowrap;min-width:0;letter-spacing:-.012em"><b style="color:#1e5cab">C · Hana</b><br><span class="meta" style="margin:0">Seoul · UTC+9</span><br>Mon 21.00–23.00<br>Tue 18.30–20.30<br>Thu 22.00–24.00</div></div>'''
     left = f'''{ex(24, 'Work in groups of three. Choose a role. Look only at your own free times (in your local time).', 'g', 3, body=cards)}
 {ex(25, 'Call your colleagues and find a slot for a 45-minute call next week. Ask, suggest and check the times.', 'g', 10, body=model('Are you free on Monday morning, my time? – I\'m afraid I\'m meeting a client then. How about&nbsp;…?'))}
 {ex(26, 'Problem! Student C: you now have a meeting on Tuesday until 19.30 (Seoul time). Call the others and move the call.', 'g', 5)}'''

@@ -74,7 +74,7 @@ HERO.update({44: dict(img='foto/u4-mesa.jpg', h=37, y=-13.5, gap=17), 46: dict(i
 _W = dict(img='foto/pano-u4-lluvia.jpg', h=57, y=-64.5, w=420.6)   # Unit 4: Leo at one end of the table, the CEO at the other (pp. 48-49)
 HERO[48] = dict(_W, x=-.3, gap=28); HERO[49] = dict(_W, x=-210.3, gap=28)
 HERO.update({54: dict(img='foto/u5-calendario.jpg', h=42, y=-22, gap=17), 56: dict(img='foto/u5-singapur.jpg', h=54, y=-19, gap=17.5),
-             60: dict(img='foto/u5-tres.jpg', h=52, y=-29, gap=17)})   # Unit 5
+             60: dict(img='foto/u5-relojes.jpg', h=65, y=-5.5, gap=17)})   # Unit 5
 _X = dict(img='foto/pano-u5-wifi-ancha.jpg', h=62, y=-54.6, w=420.6)   # Unit 5: Leo looks for a better Wi-Fi signal, the suitcase waits on the bed (pp. 58-59)
 HERO[58] = dict(_X, x=-.3, gap=28); HERO[59] = dict(_X, x=-210.3, gap=23.4)
 HERO.update({64: dict(img='foto/u6-maleta.jpg', h=36, y=-34, gap=17), 66: dict(img='foto/u6-terraza.jpg', h=54, y=-25, gap=17.5),
@@ -113,6 +113,11 @@ def sunmoon(num):
         p = '<path d="M181.7 285.6A1.9 1.9 0 1 0 183.3 288.3A1.6 1.6 0 0 1 181.7 285.6Z"/>'
         col = '#a9bdd6'
     return f'<svg viewBox="0 0 210 297" style="position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:0" fill="none" stroke="{col}" stroke-width=".22" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
+CLOCKS = [(321, 'São Paulo', '10:10 a.m.'), (958, 'Rotterdam', '3:10 p.m.'), (1593.5, 'Seoul', '10:10 p.m.')]   # x on the original 1915 px photo
+def clocks(num):
+    """Unit 5, p. 60 (idea de Víctor): city names under the three wall clocks; relojes.py draws the hands."""
+    if num != 60: return ''
+    return ''.join(f'<div style="position:absolute;left:{x / 1915 * 210 - 25:.2f}mm;top:51.4mm;width:50mm;text-align:center;color:#2a2c30;font:600 12px/1.3 Inter">{c}<br><span style="font-weight:400;font-size:10.6px;color:#5a5a58">{t}</span></div>' for x, c, t in CLOCKS)
 def mics(num):
     """Unit 2, pp. 24-25 (idea de Víctor): two small microphones on the panorama, Leo's muted (red), Hana's on. They replace the video-call screen."""
     if num not in (24, 25) or not os.environ.get('PANO'): return ''
@@ -123,7 +128,7 @@ def hero_head(num):
     """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
     if num not in HERO: return ''
     d = HERO[num]
-    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm">{citylabels(d)}{mics(num)}</div>'
+    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm">{citylabels(d)}{mics(num)}{clocks(num)}</div>'
 _INTRO = re.compile(r'\s*<div class="intro">.*?</div>', re.S)
 
 def page(num, unit_no, unit_title, label, body, sec, opener=False):
