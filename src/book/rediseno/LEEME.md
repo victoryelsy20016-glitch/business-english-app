@@ -167,3 +167,12 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 135: la nota Strategy pasa a la columna izquierda. Textos sin cambios, salvo "Write in your notebook" (p. 137) y "purple" → "brown" (p. 137, ej. 21): cambiar los dos también en la app y en las notas del profesor.
 - Review 4 (23 dic. 2026): pp. 140-143, SIN fotos. `UNIT=review4r ...`. Fuera la foto de la p. 143 (r4-culture); la línea del gráfico de la p. 142, en azul.
 - Con esto están rediseñadas todas las unidades y Reviews (pp. 8-143). Falta: páginas del principio y del final (gramática, wordlist, audioscripts), portada, integrar en main cuando Víctor lo diga y las fotos definitivas.
+
+- Páginas finales (23 dic. 2026): pp. 144-167, SIN fotos. `UNIT=backr SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - backr.py toma el contenido de ../back13.py, ../extras.py y ../extras2.py y lo recoloca; los textos no cambian. No se mueve ninguna página (las unidades remiten a "audioscript on page N").
+  - Pestaña del borde a la altura de su unidad, como en las unidades: Grammar azul, Wordlist azul oscuro, Audio navy.
+  - Gramática (144-150): una franja por unidad con su número y título; donde sobra sitio, líneas "My own examples" (nuevo).
+  - Wordlist (151-154): una unidad por columna, tres por página. La p. 155 queda libre y pasa a ser "My own words" (nuevo): tabla para apuntar palabras propias, con EX.
+  - Audioscripts (156-167): una unidad por página, con ficha de audio, título y página en cada pista. Mismo tamaño de letra en las 12.
+  - Al integrar: integrate_back.py usa los módulos antiguos; hay que apuntarlo a backr.PAGES.
+- Falta: páginas del principio (1-7), portada, integrar en main cuando Víctor lo diga y las fotos definitivas.
