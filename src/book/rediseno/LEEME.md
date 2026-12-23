@@ -122,3 +122,4 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 
 - Portada nueva, PROPUESTA sin aprobar (23 dic. 2026): `python3 portada.py /tmp/portada` (necesita s1.jpg y s2.jpg, dos dobles páginas del interior, en esa carpeta). Misma foto de siempre (foto/portada.jpg), título en Source Serif 4, nivel B1+ grande; fuera el subtítulo de la U1, el turquesa, el ocre y las tres fotitos.
   - Serie: misma composición; cambia el color (B1+ navy, B2 teja, C1 azul claro). Lomo de 10 mm calculado para 168 páginas en papel blanco a color de KDP: recalcular al final.
+  - Idea "escena de la historia" (23 dic. 2026, sin decidir): una persona con maleta ante una ciudad. `FOTO=portada-busan` o `FOTO=portada-lisboa python3 portada.py /tmp/portada`. Son recortes de u6-gamcheon y tranvia, solo para probar: tienen poca resolución. Si se elige, hace falta foto nueva en alta calidad y con la persona más grande.

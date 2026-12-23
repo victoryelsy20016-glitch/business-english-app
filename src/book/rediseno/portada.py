@@ -20,15 +20,16 @@ CSS = f"""@font-face{{font-family:SS;src:url(file://{FD}/source-serif-4-latin-60
 .sp{{width:126mm;box-shadow:0 2mm 7mm rgba(0,0,0,.42)}}.b .u{{left:19mm;top:211mm;width:112mm}}.u b{{position:static!important;color:var(--a);display:inline-block;width:7mm;font-weight:700}}.u span{{position:static!important;display:block;font:400 12.6px/1.62 Inter;white-space:nowrap}}
 .bc{{right:19mm;bottom:19mm;width:50.8mm;height:30.5mm;background:#fff;color:#5d6b7e;font:500 11px/30.5mm Inter;text-align:center}}.lb{{right:19mm;top:213mm;width:50.8mm;font:400 13px/1.5 Inter}}.lb strong{{position:static!important;display:block;font:600 21px/1.2 SS;color:var(--a);margin-bottom:1mm}}
 .s div{{position:absolute;white-space:nowrap;transform-origin:0 0;transform:rotate(90deg);line-height:{LOMO}mm;left:{LOMO}mm}}.s1{{top:19mm;font-family:SS;font-weight:600;font-size:20px}}.s2{{top:141mm;font-weight:500;font-size:12.5px}}.s3{{position:absolute;left:0;width:100%;text-align:center;bottom:19mm;font:600 15px/1 SS}}"""
-def html(k):
+def html(k, foto=os.environ.get("FOTO", "portada")):   # FOTO=portada-busan o portada-lisboa: idea de la escena de la historia
     n, c, a = NIVELES[k]
+    sh = "" if foto == "portada" else "<style>.sh{height:120mm;background:linear-gradient(rgba(12,24,46,.86),rgba(12,24,46,.62) 45%,rgba(12,24,46,0))}</style>"
     lu = ''.join(f'<span><b>{i + 1}</b>{u.replace("&", "&amp;")}</span>' for i, u in enumerate(UN))
     return f"""<!doctype html><meta charset=utf-8><style>{CSS}</style><div class="w" style="--c:{c};--a:{a}"><div class="b">
 <h2>English for the working day you actually have</h2><div class="p">Meetings that run over. A supplier who sends the wrong boxes. A call that freezes just as you start to speak. <i style="position:static">Business English in Practice</i> takes you through real situations at work, with one story that connects São Paulo, Rotterdam and Seoul.</div>
 <img class="sp" style="left:19mm;top:101mm" src="file://{OUT}/s1.jpg"><img class="sp" style="left:68mm;top:117mm" src="file://{OUT}/s2.jpg">
 <div class="u">{lu}</div><div class="lb"><strong>{k} {n}</strong>12 units, 4 reviews and interactive practice in the app</div><div class="bc">ISBN</div></div>
 <div class="s"><div class="s1">Business English in Practice</div><div class="s2">Victor Boada</div><span class="s3" style="color:{a}">{k}</span></div>
-<div class="f"><img class="ph" src="file://{H}/foto/portada.jpg"><div class="sh"></div><div class="t">Business English<br>in Practice</div><div class="lv">{k}</div>
+<div class="f"><img class="ph" src="file://{H}/foto/{foto}.jpg">{sh}<div class="sh"></div><div class="t">Business English<br>in Practice</div><div class="lv">{k}</div>
 <div class="r r1">{n}</div><div class="r r2">Student’s Book</div><div class="r r3">Victor Boada</div></div></div>"""
 if __name__ == '__main__':
     with sync_playwright() as p:
