@@ -97,3 +97,9 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 55: en Check the rules la estructura va en negrita (el original tenía cursivas anidadas por error; el texto no cambia).
   - p. 59, ej. 21: los colores del correo y los de la clave no coincidían en este diseño; ahora son los mismos. "purple" pasa a "brown", como en la p. 35: cambiarlo también en la app (u5a16) y en las notas del profesor.
 - Víctor (23 dic. 2026): no insistir ahora en que la cara de Leo sea exacta; todas las fotos se rehacen al final con la IA de pago. La panorámica de la U3 se queda como está.
+
+- Unidad 6 completa (23 dic. 2026): pp. 62-71. `UNIT=unit6r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Busan (mar, cristal, sin ladrillo).
+  - Fotos de Víctor (Gemini): u6-gamcheon (63), u6-maleta (64), u6-terraza (66), pano-u6-lluvia (68-69: Leo sin maleta y con el móvil muerto, el taxi que lo recoge), u6-plano (70). Sin foto: 65, 67 y 71.
+  - PENDIENTE: la foto de la p. 62 es provisional (img/u6-hero.jpg, la del libro). Cuando llegue la feria nueva: guardarla como foto/u6-feria.jpg y cambiar FERIA en unit6r.py. Tiene que ser una feria: el ej. 1a pregunta dónde está la gente.
+  - Textos y ejercicios sin cambios. p. 69: 6 líneas para escribir (antes 5).
