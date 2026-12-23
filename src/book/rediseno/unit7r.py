@@ -295,7 +295,7 @@ def p82():
             ex(22, "Leo's first draft was too informal. Find the phrase in his email that he used instead.", 'i', 4, hs='u7w22', body=B22)]
     right = [box('ul', 'Useful phrases', "<p><b>Thanks</b> Thank you for your email. · Thank you for contacting us.<br><b>Apology</b> Please accept our apologies for … · We apologise for the delay.<br><b>Explanation</b> While we were …, … · Unfortunately, …<br><b>Solution</b> We will … by … · We have already …<br><b>Closing</b> If you have any questions, please let me know. · We look forward to working with you again.</p>"),
              box('str', 'Strategy · Reply fast, promise carefully', '<p>Answer within 24 hours, even if you don\'t have the full solution yet. Never promise a date you can\'t keep – a second disappointment is worse than the first.</p>'),
-             ex(23, 'Read the notes. Write a reply to the customer (120–150 words). Use the five parts of the model.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+             ex(23, 'Read the notes. Write a reply to the customer (120–150 words). Use the five parts of the model. Write in your notebook.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(83, 'replying to a complaint', 'Writing', 'A reply to a complaint', left, right, intro='A good reply turns a problem into trust: thank, apologise, explain briefly, solve – and close warmly.')
 
 # ex 17 · events in the order you hear them (EX = event 2)

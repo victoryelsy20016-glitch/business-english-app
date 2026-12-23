@@ -102,7 +102,7 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Ciudad: Busan (mar, cristal, sin ladrillo).
   - Fotos de Víctor (Gemini): u6-gamcheon (63), u6-maleta (64), u6-terraza (66), pano-u6-lluvia (68-69: Leo sin maleta y con el móvil muerto, el taxi que lo recoge), u6-plano (70). Sin foto: 65, 67 y 71.
   - PENDIENTE: la foto de la p. 62 es provisional (img/u6-hero.jpg, la del libro). Cuando llegue la feria nueva: guardarla como foto/u6-feria.jpg y cambiar FERIA en unit6r.py. Tiene que ser una feria: el ej. 1a pregunta dónde está la gente.
-  - Textos y ejercicios sin cambios. p. 69: 6 líneas para escribir (antes 5).
+  - Textos y ejercicios sin cambios. p. 69: 5 líneas para escribir.
 - U2, pp. 24-25 (23 dic. 2026; idea de Víctor): fuera la pantalla de la videollamada (era redundante con la panorámica). En su lugar, dos micrófonos pequeños en las esquinas de la foto: el de Leo silenciado (rojo), el de Hana encendido (`mics` en r1kit.py). El ej. 16 dice "Look at the photo" en vez de "Look at the screen": al integrar, cambiarlo también en la app y en las notas del profesor. Ya no hace falta la foto nocturna de Hana.
 - U5, p. 60 (23 dic. 2026; idea de Víctor): tres relojes de pared analógicos en lugar de los tres portátiles. Foto de Víctor (ChatGPT) sin agujas; relojes.py dibuja las horas (10:10, 15:10, 22:10) y r1kit.py (`clocks`) escribe los nombres. São Paulo y Seúl se llevan 12 h, por eso llevan a.m. / p.m.
 
@@ -117,3 +117,4 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - pano-u7-almacen-pliegue.jpg: la misma foto, recortada por la izquierda y con la mitad derecha un 12 % más ancha, para que el pliegue caiga entre dos cajas.
   - Textos y ejercicios sin cambios. p. 83: 4 líneas para escribir, como en el original.
 - U6, p. 62 (23 dic. 2026): ya lleva la feria de Busan definitiva (foto/u6-feria.jpg). La Unidad 6 no tiene nada pendiente.
+- Writing, norma para las 12 unidades (23 dic. 2026, aprobada por Víctor): la instrucción del texto largo termina en "Write in your notebook." y las líneas de la página (4-7) quedan para apuntar ideas. Hecho en U1-U7 (pp. 15, 25, 35, 49, 59, 69, 83; en la U1 va dentro de la frase: "Write your profile (100–130 words) in your notebook. Then …"). Hacerlo igual en U8-U12. Al integrar el rediseño, cambiarlo también en la app y en las notas del profesor.

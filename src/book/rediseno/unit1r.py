@@ -351,7 +351,7 @@ def p15():
             ex(22, 'Find three linking expressions in the model. Which tense does Marta use in each part? And why?', 'p', 3)]
     right = [box('ul', 'Useful linking', '<p><b>Time</b> currently · before that · since then · in the future<br><b>Addition</b> as well as · in addition<br><b>Result</b> so · which means that</p>'),
              ex(23, 'Plan your profile. Make notes for each part.', 'i', 6, body=table(['Part', 'My notes'], [[EXL + '&nbsp; Who I am', 'name, job, city'], ['What I do now', ''], ['My background', ''], ['An achievement', ''], ['Interests / goals', ''], ['Invitation', '']], 't mt wr keycol', ['42%', '58%']).replace('<tr><td class=k>' + EXL, '<tr class="exr"><td class=k>' + EXL, 1)),
-             ex(24, 'Write your profile (100–130 words). Then swap profiles with a partner and check: Does it end with an invitation? Are the tenses correct?', 'ip', 15, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
+             ex(24, 'Write your profile (100–130 words) in your notebook. Then swap profiles with a partner and check: Does it end with an invitation? Are the tenses correct?', 'ip', 15, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
 
     doav = box('tip', 'Do · Avoid', '<div class="errs" style="grid-template-columns:1fr 1fr"><span style="color:#1d7d48">✓ first person, full sentences</span><span style="color:#c0392b">× slang, emojis, abbreviations</span>'
                  "<span style=\"color:#1d7d48\">✓ specific and modest</span><span style=\"color:#c0392b\">× vague claims ('I'm the best')</span><span style=\"color:#1d7d48\">✓ end with an invitation</span><span style=\"color:#c0392b\">× every job you've ever had</span></div>")

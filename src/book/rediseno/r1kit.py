@@ -907,7 +907,7 @@ if os.environ.get('PANO'): CSS += """
 #p25 .ex{margin-bottom:2.4mm}
 #p25 table.t.wr td:first-child{white-space:nowrap}#p25 table.t.wr th:first-child{width:49%!important}
 #p25 table.t.wr td{padding-top:1.7mm;padding-bottom:1.7mm}#p25 .bx.ul{margin-bottom:4mm}
-#p25 .lines div:nth-child(n+8){display:none}
+#p25 .lines div:nth-child(n+7){display:none}
 #p25 .ex .abc{grid-template-columns:1.2fr 1fr!important}#p25 .cols>.col:first-child>.ex{margin-bottom:4mm}
 """
 

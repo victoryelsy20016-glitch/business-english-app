@@ -306,7 +306,7 @@ def p25():
                  '<div class="pg"><b>Opening</b><span>Thank you for … · Following our call, … · As we discussed, …</span></div>'
                  '<div class="pg"><b>Closing</b><span>If you need any more information, please let me know. · I look forward to hearing from you.</span></div>'),
              box('str', 'Strategy · Write a subject line that works', '<p>Put the topic and the action in the subject line: <i>Q3 report – comments by Monday?</i> is better than <i>Report</i>.</p>'),
-             ex(23, "Write a request email (80–120 words) to a supplier, a colleague or a university office. Use Leo's email as a model.", 'i', 12, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
+             ex(23, "Write a request email (80–120 words) to a supplier, a colleague or a university office. Use Leo's email as a model. Write in your notebook.", 'i', 12, body='<div class="lines">' + '<div></div>' * 11 + '</div>')]
     return UN.two(25, 'writing a clear email', 'Writing', 'A clear request email', left, right,
                   intro='A good request email is short, polite and easy to answer. The reader knows what you need and by when.')
 
