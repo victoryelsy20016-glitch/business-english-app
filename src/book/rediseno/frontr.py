@@ -1,5 +1,5 @@
 """REDISEÑO (prueba, sin publicar) · Páginas del principio (1-7): portada interior, créditos, cómo funciona el libro, el equipo y el índice.
-Los textos salen de ../frontmatter.py. La p. 1 usa la propuesta de portada (portada.py): es PROVISIONAL hasta que Víctor decida la portada."""
+Los textos salen de ../frontmatter.py. La p. 1 es la portada original, sin cambios."""
 import os, re, html
 import r1kit, kit, frontmatter as fm
 from r1kit import SI, HERE
@@ -15,11 +15,8 @@ def fpage(num, sec, label, h1, body, intro='', top=''):
 
 def sub(t): return f'<div class="fsub">{t}</div>'
 
-def p1():   # opción A de portadas3.py (Lisboa), PROVISIONAL
-    import portadas3 as pt
-    css = pt.CSS.split('*{box-sizing', 1)[1].split('.c{', 1)[1]
-    return ('<div class="page odd p-front" id="p1"><style>@media all{.c{' + css.replace('font-family:SS', 'font-family:"Source Serif 4"').replace(' SS;', ' "Source Serif 4";').replace(' SS}', ' "Source Serif 4"}')
-            + '}</style>' + pt.A + '<div class="bd"></div><div class="ft" style="display:none"></div></div>')
+def p1():   # la portada ORIGINAL, sin cambios (decisión de Víctor, 23 dic. 2026). En mayúsculas para que build.py no cambie la letra a Inter
+    return fm.p1().replace('Montserrat', 'MONTSERRAT')[:-6] + '<div class="bd"></div><div class="ft" style="display:none"></div></div>'
 
 # ---------- p. 2
 def p2():
