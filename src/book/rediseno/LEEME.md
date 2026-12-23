@@ -123,3 +123,10 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 - Portada nueva, PROPUESTA sin aprobar (23 dic. 2026): `python3 portada.py /tmp/portada` (necesita s1.jpg y s2.jpg, dos dobles páginas del interior, en esa carpeta). Misma foto de siempre (foto/portada.jpg), título en Source Serif 4, nivel B1+ grande; fuera el subtítulo de la U1, el turquesa, el ocre y las tres fotitos.
   - Serie: misma composición; cambia el color (B1+ navy, B2 teja, C1 azul claro). Lomo de 10 mm calculado para 168 páginas en papel blanco a color de KDP: recalcular al final.
   - Idea "escena de la historia" (23 dic. 2026, sin decidir): una persona con maleta ante una ciudad. `FOTO=portada-busan` o `FOTO=portada-lisboa python3 portada.py /tmp/portada`. Son recortes de u6-gamcheon y tranvia, solo para probar: tienen poca resolución. Si se elige, hace falta foto nueva en alta calidad y con la persona más grande.
+
+- Unidad 8 completa (23 dic. 2026): pp. 86-95. `UNIT=unit8r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Seúl de día y con nieve.
+  - Fotos de Víctor: u8-tienda (86), u8-seul-nieve (87), u8-mochila (88), u8-taladro (90), pano-u8-cata (92-93), u8-demo (94). Sin foto: 89, 91 y 95. En la 87 siguen las fotos antiguas de la silla y los auriculares.
+  - u8-mochila y u8-taladro: la pared lisa está ensanchada para que el objeto entre entero en la franja.
+  - Textos y ejercicios sin cambios, salvo "Write in your notebook" (p. 93). Los cuadros Strategy pasan de columna en la 91 (derecha) y la 93 (izquierda), porque no cabían.
+  - Sin usar: extra-negociacion.jpg (tres personas en una mesa), por si sirve en la Unidad 10.
