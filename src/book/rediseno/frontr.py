@@ -15,9 +15,11 @@ def fpage(num, sec, label, h1, body, intro='', top=''):
 
 def sub(t): return f'<div class="fsub">{t}</div>'
 
-def p1():
-    return (f'<div class="page odd p-front" id="p1"><div class="cv"><img src="{F("portada")}"><div class="sh"></div><div class="ct">Business English<br>in Practice</div>'
-            '<div class="lv">B1+</div><div class="r r1">Intermediate</div><div class="r r2">Student’s Book</div><div class="r r3">Victor Boada</div></div><div class="bd"></div><div class="ft" style="display:none"></div></div>')
+def p1():   # opción A de portadas3.py (Lisboa), PROVISIONAL
+    import portadas3 as pt
+    css = pt.CSS.split('*{box-sizing', 1)[1].split('.c{', 1)[1]
+    return ('<div class="page odd p-front" id="p1"><style>@media all{.c{' + css.replace('font-family:SS', 'font-family:"Source Serif 4"').replace(' SS;', ' "Source Serif 4";').replace(' SS}', ' "Source Serif 4"}')
+            + '}</style>' + pt.A + '<div class="bd"></div><div class="ft" style="display:none"></div></div>')
 
 # ---------- p. 2
 def p2():

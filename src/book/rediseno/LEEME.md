@@ -184,3 +184,5 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 3: se quita "Classroom language" de "At the back of the book": esa sección no existe en el libro. Al integrar, corregirlo también en ../frontmatter.py.
   - Pendiente: retratos de la p. 4 (fm-*.jpg) a 146 px; rehacerlos con las fotos definitivas.
 - Con esto está rediseñado el libro entero (pp. 1-167). Falta: decidir la portada, repaso de Víctor, fotos definitivas e integrar en main cuando lo diga.
+
+- Portada (23 dic. 2026, noche): a Víctor la propuesta con la foto de la pareja le seguía pareciendo "el antiguo diseño". portadas3.py hace dos opciones con el sistema del interior: A = Lisboa con el tranvía (puesta como p. 1, provisional; recomendada) y B = nueve escenas del libro sobre navy. Falta que elija. Para imprenta hace falta la foto de Lisboa en alta (ahora 1120 px).
