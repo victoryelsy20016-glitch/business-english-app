@@ -149,5 +149,5 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 
 - Fotos cambiadas a petición de Víctor (23 dic. 2026). Criterio para TODAS las panorámicas: las personas de la escena van juntas y cerca, en una mesa corta, enteras en la página IZQUIERDA (ahí está el ej. 16, "Look at the photo"); la derecha se completa con oficina o ventana. Nunca separadas en los extremos de una mesa larga ni pantallas mirando a la cámara sin motivo.
   - pp. 48-49 (U4): pano-u4-equipo-ancha. pp. 102-103 (U9): pano-u9-oficina-ancha. pp. 116-117 (U10): pano-u10-cara-ancha. `encuadres.py` las hace a partir de las originales: ensancha la zona sin personas para que el pliegue no corte a nadie.
-  - p. 88 (U8): u8-comparar (teléfono antiguo y móvil, maleta grande y pequeña) en lugar de la mochila.
+  - pp. 88-89 (U8; idea de Víctor): una sola foto, pano-u8-banco-ancha: teléfono antiguo y móvil a la izquierda, maleta grande y pequeña a la derecha, el centro vacío. Sustituye a la mochila. La p. 89 (Grammar) pasa a llevar foto; textos sin cambios. Así la U8 tiene dos panorámicas (88-89 y 92-93).
   - p. 90: el taladro se queda.

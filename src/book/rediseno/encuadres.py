@@ -1,5 +1,5 @@
 """Encuadre de las panorámicas nuevas (23 dic. 2026): el grupo entero en la página izquierda, ensanchando solo la zona sin personas de la derecha.
-También une los dos teléfonos y las dos maletas de la p. 88 en una sola franja."""
+También la foto de los teléfonos y las maletas (pp. 88-89)."""
 import cv2, numpy as np
 def warp(src, out, crop_l, a, b, s, wall=0):
     """crop_l px fuera por la izquierda; la zona a-b se ensancha s veces (transición suave); wall px de pared lisa a la derecha."""
@@ -18,5 +18,13 @@ def warp(src, out, crop_l, a, b, s, wall=0):
 warp('pano-u10-cara', 'pano-u10-cara-ancha', 72, 830, 1494, 1.112)
 warp('pano-u4-equipo', 'pano-u4-equipo-ancha', 0, 830, 1494, 1.28)
 warp('pano-u9-oficina', 'pano-u9-oficina-ancha', 0, 715, 1085, 1.27, 200)
-def cut(n, x, y, w, h): return cv2.resize(cv2.imread(f'foto/{n}.jpg')[y:y + h, x:x + w], (1251, 624), interpolation=cv2.INTER_CUBIC)
-cv2.imwrite('foto/u8-comparar.jpg', np.concatenate([cut('u8-telefonos', 350, 200, 690, 344), np.full((624, 18, 3), 255, np.uint8), cut('u8-maletas', 330, 170, 840, 419)], axis=1), [cv2.IMWRITE_JPEG_QUALITY, 95])
+def warpz(src, out, zonas):
+    """Ensancha varias zonas vacías: (a, b, px que se añaden)."""
+    im = cv2.imread(f'foto/{src}.jpg'); H, W = im.shape[:2]; f = np.ones(W)
+    for a, b, add in zonas:
+        t = np.sin(np.linspace(0, np.pi, b - a)) ** .5; f[a:b] += t * add / t.sum()
+    X = np.concatenate([[0], np.cumsum(f)]); n = int(round(X[-1]))
+    mx = np.interp(np.arange(n), X, np.arange(W + 1)).astype(np.float32)
+    o = cv2.remap(im, np.tile(mx, (H, 1)), np.tile(np.arange(H, dtype=np.float32)[:, None], (1, n)), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    cv2.imwrite(f'foto/{out}.jpg', o, [cv2.IMWRITE_JPEG_QUALITY, 95]); print(out, o.shape)
+warpz('pano-u8-banco', 'pano-u8-banco-ancha', [(45, 138, 262), (505, 945, 345), (1385, 1470, 240)])   # pp. 88-89
