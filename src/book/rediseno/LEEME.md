@@ -89,3 +89,11 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - review1r.py toma el contenido de ../review1.py y ../reviews.py y solo cambia el aspecto; sirve de base para las Reviews 2-4. Todo en navy, pestaña "R1" a la altura de la última unidad que repasa.
   - Se quita la foto de la p. 41 (r1-culture): ningún ejercicio la nombra.
 - U3, p. 35, ej. 21 (23 dic. 2026): Víctor aprueba cambiar "purple" por "brown" (marrón claro #d9bfa3; el naranja se confundía con el ámbar y el rojo). Al integrar el rediseño hay que cambiarlo también en la app y en las notas del profesor.
+
+- Unidad 5 completa (23 dic. 2026): pp. 52-61. `UNIT=unit5r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Róterdam (agua, viento, cristal, amarillo; sin ladrillo rojo).
+  - Fotos de Víctor (Gemini): u5-rotterdam (52), u5-cubos (53), u5-calendario (54), u5-singapur (56), pano-u5-wifi (58-59), u5-tres (60). Sin foto: 55, 57 y 61.
+  - pano-u5-wifi-ancha.jpg: la misma foto con la pared izquierda ensanchada, sin la sombra de la pared y con la cama y la maleta 45 px más arriba, para que la maleta entre en la franja.
+  - p. 55: en Check the rules la estructura va en negrita (el original tenía cursivas anidadas por error; el texto no cambia).
+  - p. 59, ej. 21: los colores del correo y los de la clave no coincidían en este diseño; ahora son los mismos. "purple" pasa a "brown", como en la p. 35: cambiarlo también en la app (u5a16) y en las notas del profesor.
+- Víctor (23 dic. 2026): no insistir ahora en que la cara de Leo sea exacta; todas las fotos se rehacen al final con la IA de pago. La panorámica de la U3 se queda como está.
