@@ -178,3 +178,9 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 - Falta: páginas del principio (1-7), portada, integrar en main cuando Víctor lo diga y las fotos definitivas.
 
 - U8, pp. 92-93 (23 dic. 2026; idea de Víctor): mesa más corta y las dos parejas más cerca (foto/pano-u8-cata-cerca.jpg, hecha con cata_u8.py a partir de pano-u8-cata.jpg). El pliegue cae en el centro vacío de la mesa. En las fotos definitivas, pedirlo así.
+
+- Páginas del principio (23 dic. 2026): pp. 1-7. `UNIT=frontr SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - frontr.py: textos de ../frontmatter.py. p. 1: propuesta de portada, PROVISIONAL (falta que Víctor decida). p. 3: las diez páginas de una unidad con el color y el icono de cada sección, y una frase nueva sobre los colores y la pestaña. p. 4: tres fotos de las ciudades de la serie. pp. 5-7: índice con la foto de la ciudad o escena de cada unidad.
+  - p. 3: se quita "Classroom language" de "At the back of the book": esa sección no existe en el libro. Al integrar, corregirlo también en ../frontmatter.py.
+  - Pendiente: retratos de la p. 4 (fm-*.jpg) a 146 px; rehacerlos con las fotos definitivas.
+- Con esto está rediseñado el libro entero (pp. 1-167). Falta: decidir la portada, repaso de Víctor, fotos definitivas e integrar en main cuando lo diga.
