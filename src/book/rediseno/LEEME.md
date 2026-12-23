@@ -151,3 +151,10 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - pp. 48-49 (U4): pano-u4-equipo-ancha. pp. 102-103 (U9): pano-u9-oficina-ancha. pp. 116-117 (U10): pano-u10-cara-ancha. `encuadres.py` las hace a partir de las originales: ensancha la zona sin personas para que el pliegue no corte a nadie.
   - pp. 88-89 (U8; idea de Víctor): una sola foto, pano-u8-banco-ancha: teléfono antiguo y móvil a la izquierda, maleta grande y pequeña a la derecha, el centro vacío. Sustituye a la mochila. La p. 89 (Grammar) pasa a llevar foto; textos sin cambios. Así la U8 tiene dos panorámicas (88-89 y 92-93).
   - p. 90: el taladro se queda.
+
+- Unidad 11 completa (23 dic. 2026): pp. 120-129. `UNIT=unit11r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: São Paulo en junio (puente Octávio Frias); la panorámica pasa en Seúl de noche.
+  - Fotos de Víctor (Gemini y ChatGPT): u11-auditorio (120), u11-saopaulo (121), u11-escalera (122), u11-aburridos (124), pano-u11-pitch (126-127), u11-resultados (128). Sin foto: 123, 125 y 129.
+  - p. 121: los cuatro gráficos A-D van en fila debajo de la foto (función `mini`), con los mismos datos.
+  - p. 127: la tabla del ej. 23 pasa a todo el ancho, al pie. Textos sin cambios, salvo "Write in your notebook" (ej. 23) y "purple" → "brown" (ej. de colores B21, que no está puesto en ninguna página).
+  - Siguiente: Unidad 12 y Review 4.
