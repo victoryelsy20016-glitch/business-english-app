@@ -88,7 +88,7 @@ def p3():
     tick = wsvg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'); book = wsvg('<path d="M3 5h7a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h7z"/>')
     left = (f'<div class="kick" style="color:#2a6fd6;margin-bottom:2.4mm">Icons</div>{il}'
             + box('tip', 'Every three units', '<p>A four-page <b>Review</b> with a board game, extra skills practice, mediation tasks and Business culture.</p>', icon=tick).replace('<span class="ic">', '<span class="ic" style="background:#13223a">')
-            + box('tip', 'At the back of the book', '<p>Grammar overview · Audioscripts · Wordlist by unit · Classroom language</p>', icon=book).replace('<span class="ic">', '<span class="ic" style="background:#13223a">'))
+            + box('tip', 'At the back of the book', '<p>Grammar overview · Audioscripts · Wordlist by unit</p>', icon=book).replace('<span class="ic">', '<span class="ic" style="background:#13223a">'))
     act = (f'<div style="background:#f4f6f9;border-radius:2.4mm;padding:3mm 3.6mm;font-size:11.6px"><div style="font:700 12px Montserrat;margin-bottom:2mm">Activities</div>'
            f'<div style="display:flex;align-items:center;gap:2.4mm;margin-bottom:1.6mm"><span style="width:6.1mm;height:6.1mm;border-radius:50%;background:#2a6fd6;color:#fff;font:800 12px/6.1mm Montserrat;text-align:center">4</span>'
            f'<b style="font:800 13px Montserrat;color:#2a6fd6">b</b><span style="margin-left:2mm">Activity number and step</span></div>'
