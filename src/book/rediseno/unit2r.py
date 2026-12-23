@@ -271,28 +271,20 @@ def p23():
     return UN.P(23, 'making polite requests', body)
 
 def p24():
-    def tile(slot, label, extra=''):
-        return (f'<div style="flex:1;position:relative;border-radius:2mm;overflow:hidden;height:36.5mm">{photo(slot, label, "", style="width:100%;height:100%")}'
-                f'<div style="position:absolute;left:2mm;bottom:2mm;background:rgba(19,34,58,.82);color:#fff;font:700 10.4px Montserrat;padding:.8mm 2.2mm;border-radius:1mm">{label}</div>{extra}</div>')
-    mute = ('<div style="position:absolute;right:2.4mm;top:2.4mm;width:7mm;height:7mm;border-radius:50%;background:#d9443a;display:flex;align-items:center;justify-content:center">'
-            '<svg viewBox="0 0 24 24" style="width:4.2mm;height:4.2mm" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg></div>')
-    join = '<div style="position:absolute;right:2mm;bottom:2mm;background:#e8a038;color:#13223a;font:700 10.4px Montserrat;padding:1mm 2.6mm;border-radius:3mm">Tom wants to join</div>'
-    screen = (f'<div style="background:#13223a;border-radius:2mm;padding:2mm;display:flex;gap:2mm;margin-bottom:4.6mm">'
-              f'{tile("u2-call-leo", "Leo · São Paulo · 8:02 a.m.", mute)}{tile("u2-call-hana", "Hana · Seoul · 8:02 p.m.", join)}</div>')
-    left = [ex(16, 'Look at the screen. How do you think Leo feels? What will they talk about?', 'p', 3),
+    left = [ex(16, 'Look at the photo. How do you think Leo feels? What will they talk about?', 'p', 3),
             ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='2.4', hs='u2a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(
                 f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm">{CBX.format("✓" if n == EXL else "")}<span>{t}</span></span></div>' for n, t in zip(nums(6), [
                 'It is evening in Seoul.', "Hana hasn't read Leo's email yet.", "Verdeo's launch is in September.", 'Hana wants a long, detailed job description.',
                 'Tom apologises for interrupting.', 'Tom has a question for Leo too.'])) + '</div>'),
             ex(18, 'Listen again. The summary below has five mistakes. Find them and correct them. Then do activity 19.', 'i', 5, audio='2.4b', hs='u2L21',
-               body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Summary</b> · Episode 2</div><div class="db" style="line-height:1.6;font-size:12.4px">Hana asks Leo to send a job description, and Leo says he can send it on {EXL}&nbsp;<s>Friday</s>&nbsp;<b>Wednesday</b>. The new marketing assistant will probably work two days a week in the office. The recruitment process usually lasts about four weeks. Then Tom joins the call: he would like Hana to send him a report. Leo promises to email Tom the prices tomorrow. At the end, Hana tells Leo to check his camera next&nbsp;time.</div></div>')]
+               body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Summary</b> · Episode 2</div><div class="db" style="line-height:2.2!important;font-size:12.4px">Hana asks Leo to send a job description, and Leo says he can send it on {EXL}&nbsp;<s>Friday</s>&nbsp;<b>Wednesday</b>. The new marketing assistant will probably work two days a week in the office. The recruitment process usually lasts about four weeks. Then Tom joins the call: he would like Hana to send him a report. Leo promises to email Tom the prices tomorrow. At the end, Hana tells Leo to check his camera next&nbsp;time.</div></div>')]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 157.', 'i', 4, hs='u2a22', body=abc(['Thanks for <b>staying</b> late, Hana.', f"You'd&nbsp;{bl(16)} a marketing assistant, right?",
                 f'Could you tell me how long the process usually&nbsp;{bl(16)}?', f'Would Wednesday&nbsp;{bl(12)} OK?', f'Can I get&nbsp;{bl(14)} to you on that?', f"Let's touch&nbsp;{bl(14)} again next Friday?"], 1, nums(6))),
              ex(20, "Discuss. What are the 'rules' for video calls in your company or country? Camera on or off? Who speaks first? Is it OK to eat?", 'g', 5),
              box('tip', 'Next in Connected', "<p>Episode 3: <i>Welcome to Verdeo</i> – Hana visits Verdeo's office in São Paulo.</p>")]
     body = f'''<div class="kick">Connected · Episode 2</div><h1>You're on mute!</h1>
 <div class="intro">Three weeks after the summit. Leo and Hana have their first video call – 8 a.m. in São Paulo, 8 p.m. in Seoul.</div>
-{screen}
+<style>.p-con .hht+.cols,.p-con .cols{{margin-top:1mm}}.p-con .ex{{margin-bottom:6.4mm!important}}.p-con .abc{{gap:1.9mm 5mm!important}}.page.p-con .cols .col .ex .doc .db{{line-height:2.25!important}}</style>
 <div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
     return UN.P(24, 'Connected · Episode 2', body)
 

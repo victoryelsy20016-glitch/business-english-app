@@ -113,11 +113,17 @@ def sunmoon(num):
         p = '<path d="M181.7 285.6A1.9 1.9 0 1 0 183.3 288.3A1.6 1.6 0 0 1 181.7 285.6Z"/>'
         col = '#a9bdd6'
     return f'<svg viewBox="0 0 210 297" style="position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:0" fill="none" stroke="{col}" stroke-width=".22" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
+def mics(num):
+    """Unit 2, pp. 24-25 (idea de Víctor): two small microphones on the panorama, Leo's muted (red), Hana's on. They replace the video-call screen."""
+    if num not in (24, 25) or not os.environ.get('PANO'): return ''
+    off = num == 24
+    return (f'<div style="position:absolute;{"left" if off else "right"}:15mm;bottom:3.6mm;width:6.4mm;height:6.4mm;border-radius:50%;background:{"#d9443a" if off else "rgba(255,255,255,.26)"};display:flex;align-items:center;justify-content:center">'
+            '<svg viewBox="0 0 24 24" style="width:3.9mm;height:3.9mm" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3' + ('M3 3l18 18' if off else '') + '"/></svg></div>')
 def hero_head(num):
     """v16: clean photo across the top of the page (left, top and right edges); the title goes under it, on the white page. No panels."""
     if num not in HERO: return ''
     d = HERO[num]
-    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm">{citylabels(d)}</div>'
+    return f'<div class="hh" style="height:{d["h"]}mm"><img src="file://{os.path.normpath(os.path.join(HERE, d["img"]))}" style="left:{d.get("x", 0)}mm;top:{d["y"]}mm;width:{d.get("w", 210)}mm">{citylabels(d)}{mics(num)}</div>'
 _INTRO = re.compile(r'\s*<div class="intro">.*?</div>', re.S)
 
 def page(num, unit_no, unit_title, label, body, sec, opener=False):
