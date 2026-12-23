@@ -108,3 +108,5 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 
 - Review 2 (23 dic. 2026): pp. 72-75, SIN fotos. `UNIT=review2r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
   - Textos sin cambios. Se quita la foto de la p. 75 (r2-culture; ningún ejercicio la nombra), "My progress" pasa debajo del texto, y se añaden líneas para escribir: preguntas de los ej. 2 y 9, 7 líneas en el ej. 6 (antes 2) y 4 en el ej. 7.
+
+- Vercel (23 dic. 2026): vercel.json hace que solo `main` cree copias (el plan gratis tiene 10 GB y cada copia pesa unos 420 MB). Toda rama nueva tiene que llevar ese archivo; si sale de `main`, ya lo lleva.
