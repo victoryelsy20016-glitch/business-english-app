@@ -105,3 +105,6 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Textos y ejercicios sin cambios. p. 69: 6 líneas para escribir (antes 5).
 - U2, pp. 24-25 (23 dic. 2026; idea de Víctor): fuera la pantalla de la videollamada (era redundante con la panorámica). En su lugar, dos micrófonos pequeños en las esquinas de la foto: el de Leo silenciado (rojo), el de Hana encendido (`mics` en r1kit.py). El ej. 16 dice "Look at the photo" en vez de "Look at the screen": al integrar, cambiarlo también en la app y en las notas del profesor. Ya no hace falta la foto nocturna de Hana.
 - U5, p. 60 (23 dic. 2026; idea de Víctor): tres relojes de pared analógicos en lugar de los tres portátiles. Foto de Víctor (ChatGPT) sin agujas; relojes.py dibuja las horas (10:10, 15:10, 22:10) y r1kit.py (`clocks`) escribe los nombres. São Paulo y Seúl se llevan 12 h, por eso llevan a.m. / p.m.
+
+- Review 2 (23 dic. 2026): pp. 72-75, SIN fotos. `UNIT=review2r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Textos sin cambios. Se quita la foto de la p. 75 (r2-culture; ningún ejercicio la nombra), "My progress" pasa debajo del texto, y se añaden líneas para escribir: preguntas de los ej. 2 y 9, 7 líneas en el ej. 6 (antes 2) y 4 en el ej. 7.
