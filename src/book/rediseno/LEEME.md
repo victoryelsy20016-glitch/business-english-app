@@ -158,3 +158,12 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 121: los cuatro gráficos A-D van en fila debajo de la foto (función `mini`), con los mismos datos.
   - p. 127: la tabla del ej. 23 pasa a todo el ancho, al pie. Textos sin cambios, salvo "Write in your notebook" (ej. 23) y "purple" → "brown" (ej. de colores B21, que no está puesto en ninguna página).
   - Siguiente: Unidad 12 y Review 4.
+
+- Unidad 12 completa (23 dic. 2026): pp. 130-139. `UNIT=unit12r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Seúl a principios de verano.
+  - Fotos de Víctor: u12-terraza (130), u12-seul (131), u12-cima (132), u12-escuchar (134), pano-u12-brindis (136-137), u12-entrevista (138). Sin foto: 133, 135 y 139. En la 131 siguen los tres retratos antiguos de los jefes (el ej. 2 los usa).
+  - u12-seul y u12-cima son de una tanda anterior de Gemini que no se usó en la U11.
+  - pano-u12-brindis-ancha.jpg (encuadres.py): la parte derecha ensanchada para que el pliegue no corte a Marina. Leo lleva la camisa blanca ("lucky shirt", ep. 6 y 12).
+  - p. 135: la nota Strategy pasa a la columna izquierda. Textos sin cambios, salvo "Write in your notebook" (p. 137) y "purple" → "brown" (p. 137, ej. 21): cambiar los dos también en la app y en las notas del profesor.
+- Review 4 (23 dic. 2026): pp. 140-143, SIN fotos. `UNIT=review4r ...`. Fuera la foto de la p. 143 (r4-culture); la línea del gráfico de la p. 142, en azul.
+- Con esto están rediseñadas todas las unidades y Reviews (pp. 8-143). Falta: páginas del principio y del final (gramática, wordlist, audioscripts), portada, integrar en main cuando Víctor lo diga y las fotos definitivas.

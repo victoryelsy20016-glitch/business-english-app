@@ -28,3 +28,4 @@ def warpz(src, out, zonas):
     o = cv2.remap(im, np.tile(mx, (H, 1)), np.tile(np.arange(H, dtype=np.float32)[:, None], (1, n)), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     cv2.imwrite(f'foto/{out}.jpg', o, [cv2.IMWRITE_JPEG_QUALITY, 95]); print(out, o.shape)
 warpz('pano-u8-banco', 'pano-u8-banco-ancha', [(45, 138, 262), (505, 945, 345), (1385, 1470, 240)])   # pp. 88-89
+warpz('pano-u12-brindis', 'pano-u12-brindis-ancha', [(1050, 1180, 120), (1285, 1400, 70), (1510, 1650, 100)])   # pp. 136-137
