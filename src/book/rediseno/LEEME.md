@@ -77,3 +77,10 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Fotos de Víctor (Gemini): u3-patio (28), u3-mercado (29, Mercado Municipal), u3-ventanas (30, un departamento por ventana), u3-avena (32), pano-u3-verdeo (34-35), u3-acreditaciones (36). Sin foto: 31, 33 y 37. En la 29 siguen los retratos A-D antiguos.
   - pano-u3-verdeo-alta.jpg: la misma foto con la mitad derecha subida poco a poco (82 px) para que en la franja se vean las operarias y las barritas. Si llega una foto con la cámara más lejos, usar esa sin retocar.
   - p. 35, ej. 21: el texto nombra "purple", "teal" y "red"; se han dejado esos colores porque los textos no se cambian. Pendiente de que Víctor diga si se cambian (también en la app).
+
+- Unidad 4 completa (23 dic. 2026): pp. 42-51. `UNIT=unit4r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ambiente: São Paulo una mañana de lluvia, luz azulada fuera y lámparas cálidas dentro; en la 43, Seúl (Bukchon), la ciudad de la que hablan en la reunión.
+  - Fotos de Víctor (Gemini): u4-reunion (42), u4-seul (43), u4-mesa (44), u4-corta (46), pano-u4-lluvia (48-49), u4-votar (50). Sin foto: 45, 47 y 51.
+  - u4-reunion: la compañera de espaldas llevaba blazer mostaza y parecía Hana, que está en la pantalla; se ha pasado a gris azulado.
+  - CARA DE LEO: la buena es la de la p. 4 y la de img/u4-connected.jpg (cara ancha, pelo muy corto, barba corta y cerrada). No usar como referencia la panorámica de la U3: ahí Leo sale distinto y hay que rehacerla.
+  - Review 1 (pp. 38-41): pendiente de rediseñar.
