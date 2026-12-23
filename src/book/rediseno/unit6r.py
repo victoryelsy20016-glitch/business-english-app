@@ -107,7 +107,7 @@ def mrows(rows, defs):
 def dlgs(lines, w='11mm', fs='12.2px'):
     return f'<div class="dlg" style="grid-template-columns:{w} 1fr;font-size:{fs};line-height:1.45;row-gap:.5mm">' + ''.join(f'<b>{s}</b><span>{t}</span>' for s, t in lines) + '</div>'
 
-FERIA = ('../../img/u6-hero', -1)   # provisional: la foto del libro, hasta que llegue la feria nueva de Busan (foto/u6-feria.jpg)
+FERIA = ('u6-feria', -18)   # feria de Busan (foto de Víctor, 23 dic. 2026)
 FOTO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foto')
 def hero(name, y=0, h=138):
     return f'<div class="hero" style="height:{h}mm!important"><img src="file://{FOTO}/{name}.jpg" style="top:{y}mm"><i></i></div>'

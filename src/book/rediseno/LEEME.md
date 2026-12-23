@@ -110,3 +110,10 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Textos sin cambios. Se quita la foto de la p. 75 (r2-culture; ningún ejercicio la nombra), "My progress" pasa debajo del texto, y se añaden líneas para escribir: preguntas de los ej. 2 y 9, 7 líneas en el ej. 6 (antes 2) y 4 en el ej. 7.
 
 - Vercel (23 dic. 2026): vercel.json hace que solo `main` cree copias (el plan gratis tiene 10 GB y cada copia pesa unos 420 MB). Toda rama nueva tiene que llevar ese archivo; si sale de `main`, ya lo lleva.
+
+- Unidad 7 completa (23 dic. 2026): pp. 76-85. `UNIT=unit7r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Santos (puerto, grúas, luz de día); la panorámica pasa en Seúl de noche.
+  - Fotos de Víctor (ChatGPT): u7-atencion (76), u7-santos (77), u7-paquete (78), u7-entrega (80), pano-u7-almacen (82-83), u7-cascos (84). Sin foto: 79, 81 y 85.
+  - pano-u7-almacen-pliegue.jpg: la misma foto, recortada por la izquierda y con la mitad derecha un 12 % más ancha, para que el pliegue caiga entre dos cajas.
+  - Textos y ejercicios sin cambios. p. 83: 4 líneas para escribir, como en el original.
+- U6, p. 62 (23 dic. 2026): ya lleva la feria de Busan definitiva (foto/u6-feria.jpg). La Unidad 6 no tiene nada pendiente.
