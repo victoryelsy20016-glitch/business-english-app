@@ -139,3 +139,10 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 97: fuera la foto antigua de la tienda (ningún ejercicio la nombra); los comentarios de los clientes van en una ficha.
   - Textos sin cambios, salvo "Write in your notebook" (p. 103).
 - Review 3 (23 dic. 2026): pp. 106-109, SIN fotos. `UNIT=review3r ...`. Fuera la foto de la p. 109 (r3-culture). p. 108: barras del gráfico corregidas (la longitud no correspondía al porcentaje); al integrar, corregirlo también en ../reviews.py.
+
+- Unidad 10 completa (23 dic. 2026): pp. 110-119. `UNIT=unit10r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Seúl a principios de marzo (luz dorada, una escena de noche; el correo de la p. 117 habla del 6 de marzo).
+  - Fotos de Víctor (Gemini): u10-mesa (110), u10-noche (111), u10-mercado (112), u10-naranja (114), pano-u10-final (116-117), u10-cafe (118). Sin foto: 113, 115 y 119.
+  - p. 111: las notas de la pizarra van en una ficha y la regla de Rafael en una hoja amarilla; el pie de foto "the night before" pasa a la ficha.
+  - Textos sin cambios, salvo "Write in your notebook" (p. 117) y "purple" → "brown" (p. 117, ej. 21): cambiar los dos también en la app (u10a16) y en las notas del profesor.
+  - Leo sale casi rapado: en los próximos prompts, "short dark hair with natural volume on top and a full hairline" en lugar de "very short".
