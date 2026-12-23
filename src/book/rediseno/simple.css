@@ -1,0 +1,47 @@
+/* Prueba B (22 dic. 2026): solo tres familias de cuadro. Se activa con SIMPLE=1 python3 build.py ...
+   1 consulta: fondo claro liso, sin borde ni sombra (Useful language, Check the rules, Scenario, lectura)
+   2 contorno: blanco con linea fina gris (errores, cultura, app, Next in Connected, fichas)
+   3 nota: la hoja de libreta amarilla, reservada a Strategy */
+.bx.ul,.bx.gr,.bx.err,.bx.cul,.bx.next,.bx.inapp,.scen,.card,.text.art{box-shadow:none!important;border-radius:2mm!important}
+/* 1 */
+.bx.ul{background:#e8f0fa;border:none;overflow:hidden;margin-bottom:4.6mm}
+.bx.ul::after{display:none}
+.bx.ul .bh{background:none;border:none;color:var(--ink);padding:4mm 4.4mm 0}
+.bx.ul .bb{padding:2.4mm 4.4mm 3.6mm!important}
+.bx.gr{background:#fff5da;border:none;margin-top:0;padding:4mm 4.4mm 3.8mm}
+.bx.gr .bh{position:static;height:auto;background:none;border:none;border-radius:0;padding:0;margin:0 0 2.6mm;color:var(--ink)}
+.bx.gr hr{border-top:1px solid #ecd9a4}
+.bx.gr .ic,.bx.ul .bh .ic{border:none;box-shadow:none;flex-basis:5mm;height:5mm}
+.scen{background:#fff5da!important;border:none!important;padding:3mm 4.4mm!important}
+.scen::before,.scen::after{display:none}
+.text.art{background:#fbf7ec!important;border:none!important}
+/* 2 */
+.bx.err,.bx.cul,.bx.next,.bx.inapp{background:#fff!important;border:1px solid #c3cedc!important;color:var(--tx);padding:3.6mm 4.2mm 3.4mm!important}
+.bx.err::after,.bx.err::before,.bx.next::after,.bx.next::before{display:none}
+.bx.err .bh,.bx.cul .bh,.bx.next .bh,.bx.inapp .bh{color:var(--ink);margin-bottom:2.2mm}
+.bx.err .ic,.bx.next .ic,.bx.inapp .ic,.bx.cul .ic{border:none;box-shadow:none;flex-basis:5mm;height:5mm}
+.card{border:1px solid #c3cedc!important;border-top:1px solid #c3cedc!important}
+.card::before{display:none}
+.p-con.hashero .cast{border:1px solid #c3cedc;box-shadow:none;border-radius:2mm}.p-con.hashero .cast>div+div{border-left:1px solid #dbe2ea}
+.cast .av{box-shadow:none!important}
+/* autoevaluacion: contorno, no libreta */
+.f-note .paper::after,.bx.note::before{display:none!important}
+.f-note::before,.f-note::after{display:none!important}
+.f-note .bx.note{background:#fff!important;border:1px solid #c3cedc;border-radius:2mm;box-shadow:none;padding:3.4mm 4.2mm 3.2mm!important}
+.f-note .bx.note .bb{background:none!important}
+.f-note .bx.note .bh{background:none;color:var(--ink);padding:0;margin-bottom:2mm;box-shadow:none}
+.f-note .bx.note .ic{background:var(--ac)}
+/* tablas: sin marco negro */
+table.t{border-color:#c3cedc!important}
+table.t td,table.t.wr td{border-color:#d5dde7!important}
+table.t.wr{border:1px solid #c3cedc!important}
+.bx table.t{border:none!important}
+/* encaje fino */
+.p-rea.hashero .bx.cul{padding:3mm 3.6mm 2.6mm!important;font-size:11.8px!important}.p-rea.hashero .col:last-child .ex{margin-bottom:2.7mm}
+.p-spk .bx.ul .bb{padding-top:1.6mm!important;padding-bottom:2mm!important}.p-spk .bx.ul .bh{padding-top:3.2mm}.p-spk .bx.ul{margin-bottom:3.6mm}
+.p-spk table.t td.k{white-space:normal}
+
+/* los cuadros de contorno van rectos (solo se inclina la nota de Strategy) */
+.f-note{transform:none!important}
+/* U2 p. 22: Business culture a todo el ancho, al pie */
+.culf{position:absolute;left:15mm;right:15mm;bottom:18mm}.culf .bx{margin:0!important}

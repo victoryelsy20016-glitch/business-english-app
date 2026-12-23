@@ -1,0 +1,6 @@
+{
+  "name": "rediseno-fuentes",
+  "private": true,
+  "description": "Fuente de los títulos del rediseño (Source Serif 4). Instalar con: npm install  (dentro de src/book/rediseno/fonts)",
+  "dependencies": { "@fontsource/source-serif-4": "^5.0.0" }
+}
