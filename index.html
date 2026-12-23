@@ -151,7 +151,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 /* digital book viewer */
 #v-unit.on{margin:-16px -16px 0}
 .vbar{position:sticky;top:calc(env(safe-area-inset-top) + 64px);z-index:4;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:4px;padding:6px 8px}
-.vbar .vb.vmode{display:none}
+.vbar .vb.vmode{display:grid}
 .vbar .vb{background:none;border:none;color:var(--ink);width:44px;height:44px;border-radius:10px;cursor:pointer;display:grid;place-items:center}
 .vbar .vb svg{width:24px;height:24px}
 .vbar .vb:disabled{opacity:.3}
@@ -243,6 +243,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .page{min-height:0}
 .hs{position:absolute;transform:translate(-50%,-50%);width:calc(34px / var(--s,1) / var(--z,1));height:calc(34px / var(--s,1) / var(--z,1));border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .hs svg{width:58%;height:58%}
+.pagewrap.smallbook .hs{width:calc(21px / var(--s,1) / var(--z,1));height:calc(21px / var(--s,1) / var(--z,1));box-shadow:0 1px 4px rgba(0,0,0,.3)}   /* open book on a phone: smaller buttons, so they don't cover the small pages */
 .hs.aud{background:#e8a038;color:var(--brand)}
 .hs.aud.playing{background:#1ea898;color:#fff;animation:pulse 1.2s infinite}
 .hs.exb{background:#1ea898;color:#fff}
@@ -2077,11 +2078,13 @@ function sharpen(){
   });
 }
 const canSpread = () => window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
-const onePage = () => store.get('viewMode', 'two') === 'one';
-const wantSpread = () => canSpread() && !onePage();
+/* open book (two pages) or one page: the reader chooses with the button in the bar. Wide screens start as an open book, phones as one page; each remembers its own choice */
+const viewKey = () => canSpread() ? 'viewMode' : 'viewModeSmall';
+const onePage = () => store.get(viewKey(), canSpread() ? 'two' : 'one') === 'one';
+const wantSpread = () => !onePage();
 const wideOne = () => canSpread() && onePage() && !document.body.classList.contains('fs');   /* one big page, fitted to the width: the reader scrolls down */
 const VM1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>', VM2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="9.5" height="16" rx="1.2"/><rect x="12" y="4" width="9.5" height="16" rx="1.2"/></svg>';
-function viewSync(){ const b = $('viewBtn'); if (!b) return; const one = onePage(); b.innerHTML = one ? VM2 : VM1; b.setAttribute('aria-label', one ? 'Show two pages' : 'Show one large page'); b.title = one ? 'Two pages' : 'One large page'; }
+function viewSync(){ const b = $('viewBtn'); if (!b) return; const one = onePage(); b.innerHTML = one ? VM2 : VM1; b.setAttribute('aria-label', one ? 'Show two pages, like an open book' : 'Show one page'); b.title = one ? 'Open book · two pages' : 'One page'; }
 function spreadOf(i){
   const P = BOOK.units[V.k].pages, n = pnum(P[i]);
   if (n % 2 === 0) return [i, P[i+1] && pnum(P[i+1]) === n + 1 ? i + 1 : null];
@@ -2283,6 +2286,7 @@ function fit(){
     pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
   wrap.style.width = (PW * base * n) + 'px'; wrap.style.height = (PH * base) + 'px';
   wrap.classList.toggle('spread', V.spread);
+  wrap.classList.toggle('smallbook', V.spread && !canSpread());
   wrap.querySelectorAll('canvas.ink').forEach(cv => { sizeInk(cv); cv.classList.toggle('live', !!V.tool); });
   if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = clampv(V.tx, b.ax); V.ty = clampv(V.ty, b.ay); } else { V.zoom = 1; V.tx = V.ty = 0; }
   applyT(); redraw(); renderNotes();
@@ -2456,7 +2460,7 @@ function syncInline(){
 function bindViewer(){
   $('pgPrev').onclick = () => turn(-1);
   $('pgNext').onclick = () => turn(1);
-  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set('viewMode', one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? 'One large page · scroll down to read' : 'Two pages'); };
+  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set(viewKey(), one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? (canSpread() ? 'One large page · scroll down to read' : 'One page') : (canSpread() ? 'Open book · two pages' : 'Open book · two pages · pinch or turn the phone to read')); };
   $('zoomBtn').onclick = () => { const z = V.zoom < 1.5 ? 2 : V.zoom < 2.7 ? 3 : 1; setZoom(z); if (z === 2) toast('Pinch, drag and double-tap to read'); };
   $('tocBtn').onclick = () => {
     const vis = visible();
@@ -3530,7 +3534,7 @@ function setFS(on){
     if (on && !document.fullscreenElement && de.requestFullscreen) de.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
     if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
   } catch {}
-  requestAnimationFrame(() => { if ($('pagewrap')) { if (wantSpread() !== V.spread) showPage(V.page); else fit(); } placeBars(); });
+  requestAnimationFrame(() => { if ($('pagewrap')) { viewSync(); if (wantSpread() !== V.spread) showPage(V.page); else fit(); } placeBars(); });
 }
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('fs')) setFS(false); });
 document.addEventListener('click', e => {
