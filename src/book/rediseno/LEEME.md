@@ -131,3 +131,11 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Textos y ejercicios sin cambios, salvo "Write in your notebook" (p. 93). Los cuadros Strategy pasan de columna en la 91 (derecha) y la 93 (izquierda), porque no cabían.
   - Sin usar: extra-negociacion.jpg (tres personas en una mesa), por si sirve en la Unidad 10.
 - U5, pp. 58-59 (23 dic. 2026; idea de Víctor): la pared lisa detrás de Leo es ahora más ventanal con la ciudad (foto/pano-u5-ventanal.jpg, hecha con ventanal_u5.py a partir de pano-u5-wifi-ancha.jpg). En las fotos definitivas, pedirlo así: ventana de lado a lado detrás de Leo.
+
+- Unidad 9 completa (23 dic. 2026): pp. 96-105. `UNIT=unit9r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: Seúl en verano (río Han, verde, sol).
+  - Fotos de Víctor (Gemini): u9-influencer (96), u9-han (97), u9-paraguas (98), u9-te (100), pano-u9-viral (102-103), u9-ascensor (104). Sin foto: 99, 101 y 105.
+  - pano-u9-viral-ancha.jpg (ventanal_u9.py): una hoja de ventana más en el centro, para que quepan las personas y el portátil en la franja.
+  - p. 97: fuera la foto antigua de la tienda (ningún ejercicio la nombra); los comentarios de los clientes van en una ficha.
+  - Textos sin cambios, salvo "Write in your notebook" (p. 103).
+- Review 3 (23 dic. 2026): pp. 106-109, SIN fotos. `UNIT=review3r ...`. Fuera la foto de la p. 109 (r3-culture). p. 108: barras del gráfico corregidas (la longitud no correspondía al porcentaje); al integrar, corregirlo también en ../reviews.py.
