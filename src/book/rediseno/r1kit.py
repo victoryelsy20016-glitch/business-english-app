@@ -65,6 +65,10 @@ HERO = {10: dict(img='foto/mesa.jpg', h=42, y=-53, gap=22.5),
         16: dict(img='foto/llegada.jpg', h=61, y=-30.5, gap=17)}
 HERO.update({20: dict(img='foto/u2-manos.jpg', h=37, y=-35, gap=22.5), 22: dict(img='foto/u2-caminos.jpg', h=42, y=-20, gap=17.5),
              26: dict(img='foto/u2-lunes.jpg', h=44, y=-6.2, gap=17)})   # Unit 2
+HERO.update({30: dict(img='foto/u3-ventanas.jpg', h=37, y=-31, gap=17), 32: dict(img='foto/u3-avena.jpg', h=68, y=-4, gap=17.5),
+             36: dict(img='foto/u3-acreditaciones.jpg', h=60, y=-17, gap=17)})   # Unit 3
+_V = dict(img='foto/pano-u3-verdeo-alta.jpg', h=62, y=-47.8, w=420.6)   # Unit 3: Leo, Hana and Tom look down on the Verdeo production hall (pp. 34-35)
+HERO[34] = dict(_V, x=-.3, gap=28); HERO[35] = dict(_V, x=-210.3, gap=28)
 if os.environ.get('PANO'):   # prueba: one panoramic photo across the open spread 14-15 (the fold falls between Leo and Hana)
     _y = {'salon': -70.5, 'terraza': -58, 'terraza-azul': -58, 'copas': -74}.get(os.environ['PANO'])   # mm the 21:9 photo is moved up: which strip is seen
     _P = dict(img=f"foto/pano-{os.environ['PANO']}.jpg", h=57, y=_y, w=420.6) if _y else dict(img='../img/u1-connected.jpg', h=52, y=-20.5, w=468)

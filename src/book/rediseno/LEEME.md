@@ -71,3 +71,9 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - Decisiones de Víctor: el mismo sistema en todas las unidades (cambian la ciudad y las fotos); las páginas 11, 13 y 17 se quedan limpias ("lo simple también decora"); no llenar el libro de fotos. Las fotos definitivas para imprenta se harán al final con una IA de pago.
   - Pendiente: foto nocturna de Hana en la videollamada de la p. 24.
 - U2, apertura (22 dic. 2026, noche): a Víctor los cuadros A-D sobre la foto le parecían intrusivos. Ahora la foto va limpia (126 mm) y los mensajes van debajo, sobre blanco, con línea gris fina y sin sombra. Regla para las aperturas siguientes: no tapar la foto con cuadros grandes. La apertura de la U1 no se toca.
+
+- Unidad 3 completa (23 dic. 2026): pp. 28-37 con el mismo sistema. `UNIT=unit3r SIMPLE=1 PANO=terraza-azul DPI=300 python3 build.py /tmp/x`
+  - Ciudad: São Paulo, pero otra cara que en la U2 (ladrillo, luz cálida, comida). Verdeo está en una antigua fábrica restaurada.
+  - Fotos de Víctor (Gemini): u3-patio (28), u3-mercado (29, Mercado Municipal), u3-ventanas (30, un departamento por ventana), u3-avena (32), pano-u3-verdeo (34-35), u3-acreditaciones (36). Sin foto: 31, 33 y 37. En la 29 siguen los retratos A-D antiguos.
+  - pano-u3-verdeo-alta.jpg: la misma foto con la mitad derecha subida poco a poco (82 px) para que en la franja se vean las operarias y las barritas. Si llega una foto con la cámara más lejos, usar esa sin retocar.
+  - p. 35, ej. 21: el texto nombra "purple", "teal" y "red"; se han dejado esos colores porque los textos no se cambian. Pendiente de que Víctor diga si se cambian (también en la app).
