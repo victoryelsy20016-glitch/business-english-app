@@ -146,3 +146,8 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
   - p. 111: las notas de la pizarra van en una ficha y la regla de Rafael en una hoja amarilla; el pie de foto "the night before" pasa a la ficha.
   - Textos sin cambios, salvo "Write in your notebook" (p. 117) y "purple" → "brown" (p. 117, ej. 21): cambiar los dos también en la app (u10a16) y en las notas del profesor.
   - Leo sale casi rapado: en los próximos prompts, "short dark hair with natural volume on top and a full hairline" en lugar de "very short".
+
+- Fotos cambiadas a petición de Víctor (23 dic. 2026). Criterio para TODAS las panorámicas: las personas de la escena van juntas y cerca, en una mesa corta, enteras en la página IZQUIERDA (ahí está el ej. 16, "Look at the photo"); la derecha se completa con oficina o ventana. Nunca separadas en los extremos de una mesa larga ni pantallas mirando a la cámara sin motivo.
+  - pp. 48-49 (U4): pano-u4-equipo-ancha. pp. 102-103 (U9): pano-u9-oficina-ancha. pp. 116-117 (U10): pano-u10-cara-ancha. `encuadres.py` las hace a partir de las originales: ensancha la zona sin personas para que el pliegue no corte a nadie.
+  - p. 88 (U8): u8-comparar (teléfono antiguo y móvil, maleta grande y pequeña) en lugar de la mochila.
+  - p. 90: el taladro se queda.

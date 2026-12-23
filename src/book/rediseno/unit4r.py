@@ -298,4 +298,4 @@ def p51():
     return h.replace('margin:1mm 0 2mm">How well', 'margin:4mm 0 2mm">How well')
 
 PAGES = [(42, pg(p42), 'Opener'), (43, pg(p43), 'Opener'), (44, pg(p44), 'Vocabulary'), (45, pg(p45), 'Grammar'), (46, pg(p46), 'Reading'),
-         (47, pg(p47), 'Functional language & pronunciation'), (48, pg(p49), 'Connected · Ep. 4'), (49, pg(p48), 'Writing'), (50, pg(p50), 'Real-world task'), (51, pg(p51), 'In a nutshell')]
+         (47, pg(p47), 'Functional language & pronunciation'), (48, pg(p49), 'Connected · Ep. 4'), (49, lambda: pg(p48)() + '<style>.p-wri .lines>div:last-child{display:none}.p-wri .lines>div{height:6.6mm!important}</style>', 'Writing'), (50, pg(p50), 'Real-world task'), (51, pg(p51), 'In a nutshell')]
