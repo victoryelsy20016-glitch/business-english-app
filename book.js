@@ -1414,7 +1414,8 @@ const BOOK = {
      "eg": "Could you send me the file? → <b>b</b>"
     }
    },
-   "card": "pages/card-u1.jpg"
+   "card": "pages/card-u1.jpg?v=2972dd98",
+   "card2": "pages/hd/card-u1.webp?v=f24239e3"
   },
   {
    "short": "Unit 2",
@@ -2340,7 +2341,8 @@ const BOOK = {
      "eg": "Verdeo moved into this building two years ago. → <b>True</b>"
     }
    },
-   "card": "pages/card-u2.jpg"
+   "card": "pages/card-u2.jpg?v=db082ab0",
+   "card2": "pages/hd/card-u2.webp?v=3cfb82eb"
   },
   {
    "short": "Unit 3",
@@ -3871,7 +3873,8 @@ const BOOK = {
      "eg": "Could you send me the file? → <b>b</b>"
     }
    },
-   "card": "pages/card-u3.jpg"
+   "card": "pages/card-u3.jpg?v=c6ce4e83",
+   "card2": "pages/hd/card-u3.webp?v=2cfe2cc5"
   },
   {
    "short": "Unit 4",
@@ -4862,8 +4865,8 @@ const BOOK = {
      "eg": "instead of the whole country → <b>rather than across the whole country</b>"
     }
    },
-   "card": "pages/card-u4.jpg?v=8e61ed29",
-   "card2": "pages/hd/card-u4.webp?v=a697a6f6"
+   "card": "pages/card-u4.jpg?v=f8a8fdc8",
+   "card2": "pages/hd/card-u4.webp?v=ecf9425a"
   },
   {
    "short": "Unit 5",
@@ -5946,8 +5949,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u5.jpg?v=9d320a5f",
-   "card2": "pages/hd/card-u5.webp?v=acede452"
+   "card": "pages/card-u5.jpg?v=34a6baa8",
+   "card2": "pages/hd/card-u5.webp?v=6f89d3e2"
   },
   {
    "short": "Unit 6",
@@ -7018,8 +7021,8 @@ const BOOK = {
      "eg": "We didn't <b>reach</b> a decision – let's meet again on Monday."
     }
    },
-   "card": "pages/card-u6.jpg?v=553f1c52",
-   "card2": "pages/hd/card-u6.webp?v=6b79f104"
+   "card": "pages/card-u6.jpg?v=e9b2ff86",
+   "card2": "pages/hd/card-u6.webp?v=8d3e5202"
   },
   {
    "short": "Unit 7",
@@ -7926,8 +7929,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u7.jpg?v=893aa054",
-   "card2": "pages/hd/card-u7.webp?v=575be3b1"
+   "card": "pages/card-u7.jpg?v=66a1d441",
+   "card2": "pages/hd/card-u7.webp?v=83a651d5"
   },
   {
    "short": "Unit 8",
@@ -8864,8 +8867,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u8.jpg?v=44867c2b",
-   "card2": "pages/hd/card-u8.webp?v=ae2fd4f0"
+   "card": "pages/card-u8.jpg?v=3f36d562",
+   "card2": "pages/hd/card-u8.webp?v=05626ec4"
   },
   {
    "short": "Unit 9",
@@ -9882,8 +9885,8 @@ const BOOK = {
      "eg": "I'm afraid there <b>seems</b> to be a problem with your order."
     }
    },
-   "card": "pages/card-u9.jpg?v=7b7d1644",
-   "card2": "pages/hd/card-u9.webp?v=69b561dd"
+   "card": "pages/card-u9.jpg?v=516d37bf",
+   "card2": "pages/hd/card-u9.webp?v=aedf0ff5"
   },
   {
    "short": "Unit 10",
@@ -10790,8 +10793,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u10.jpg?v=d62e4c7a",
-   "card2": "pages/hd/card-u10.webp?v=8cbb466c"
+   "card": "pages/card-u10.jpg?v=a4d1c224",
+   "card2": "pages/hd/card-u10.webp?v=1d691961"
   },
   {
    "short": "Unit 11",
@@ -11662,8 +11665,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u11.jpg?v=c34f34f9",
-   "card2": "pages/hd/card-u11.webp?v=ee057e6d"
+   "card": "pages/card-u11.jpg?v=2f70af1e",
+   "card2": "pages/hd/card-u11.webp?v=be68bd8e"
   },
   {
    "short": "Unit 12",
@@ -12688,8 +12691,8 @@ const BOOK = {
      "eg": "If you order 20,000 bars, we'll <b>give</b> you a discount."
     }
    },
-   "card": "pages/card-u12.jpg?v=2a1dea92",
-   "card2": "pages/hd/card-u12.webp?v=1ec5de3f"
+   "card": "pages/card-u12.jpg?v=0f2aa22e",
+   "card2": "pages/hd/card-u12.webp?v=01d3a59a"
   },
   {
    "short": "Start here",
