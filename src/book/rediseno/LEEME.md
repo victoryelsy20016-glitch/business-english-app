@@ -12,7 +12,8 @@ Para cambiar una página y publicarla:
 6. Subir VERSION en `sw.js`, PR y merge.
 
 Hecho al publicar: "purple" → "brown" (U3, U5, U10, U12) y "purple/red" → "green/orange" (U1) en app y notas del profesor; "Look at the photo" (U2, ej. 16) y "A change of plan" (p. 59) en las notas; vuelven los botones de la p. 39 (Review 1), que se habían perdido.
-Pendiente: 15 botones de la app caen encima de la pestaña del borde (pp. 39, 58, 67, 68, 73, 86, 90, 91, 96, 100, 102, 116); las tarjetas de unidad de la app siguen con las fotos antiguas; fotos definitivas.
+Pendiente: 15 botones de la app caen encima de la pestaña del borde (pp. 39, 58, 67, 68, 73, 86, 90, 91, 96, 100, 102, 116); fotos definitivas.
+Tarjetas de unidad (bep-v311): pages/card-uN.jpg (640x480) y pages/hd/card-uN.webp (1280x960) salen de la foto de apertura de cada unidad (foto/tranvia, u2-paulista, u3-patio, u4-reunion, u5-rotterdam, u6-feria, u7-atencion, u8-tienda, u9-influencer, u10-mesa, u11-auditorio, u12-terraza), recortadas al centro; no usar cards_hd.py (pone las fotos antiguas). Las mismas tarjetas se ven en vocabulario y en Mi progreso.
 
 ---
 
