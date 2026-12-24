@@ -15,6 +15,8 @@ Hecho al publicar: "purple" → "brown" (U3, U5, U10, U12) y "purple/red" → "g
 Pendiente: 15 botones de la app caen encima de la pestaña del borde (pp. 39, 58, 67, 68, 73, 86, 90, 91, 96, 100, 102, 116); fotos definitivas.
 Tarjetas de unidad (bep-v311): pages/card-uN.jpg (640x480) y pages/hd/card-uN.webp (1280x960) salen de la foto de apertura de cada unidad (foto/tranvia, u2-paulista, u3-patio, u4-reunion, u5-rotterdam, u6-feria, u7-atencion, u8-tienda, u9-influencer, u10-mesa, u11-auditorio, u12-terraza), recortadas al centro; no usar cards_hd.py (pone las fotos antiguas). Las mismas tarjetas se ven en vocabulario y en Mi progreso.
 
+Language Analytics (bep-v314): `skills.js` dice qué practica cada pregunta (etiquetadas las Unidades 1-3 y Review 1; para añadir una unidad, etiquetar ahí sus ejercicios). La app guarda cada respuesta en el teléfono (`lalog`) y la pantalla `#analytics` la analiza. Si se cambia el orden o el número de preguntas de un ejercicio en book.js, revisar su línea en `skills.js`.
+
 ---
 
 # Rediseño de la Unidad 1 (prueba, sin publicar)
