@@ -1844,10 +1844,12 @@ function renderSpeak(){
         <span class="pum">${q.good} / ${q.total} clear${q.bad ? ` · ${q.bad} to try again` : ''}</span><span class="pbar"><i style="width:${pc}%"></i></span></span></div>
         <div class="wdb"><button data-speak="${d.unit}">Practise</button><button class="ghost" data-sp="list" data-u="${d.unit}" aria-expanded="false">Word list</button></div>
         <div class="wlist" id="pl${d.unit}" hidden>${W.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
-          <span><b>${esc(c.w)}</b><small>${sylHTML(c)} · /${esc(c.ipa)}/</small></span><button class="spk" data-speak="${d.unit}" data-one="${esc(c.id)}" aria-label="Practise: ${esc(c.w)}">${IC_MIC}</button></div>`).join('')}</div></div>`; }).join('')}
+          <span><b>${esc(c.w)}</b><small>${sylHTML(c)} · /${esc(inAcc(c).ipa)}/</small></span><button class="spk" data-speak="${d.unit}" data-one="${esc(c.id)}" aria-label="Practise: ${esc(c.w)}">${IC_MIC}</button></div>`).join('')}</div></div>`; }).join('')}
     <p class="wtip">When you use the microphone, your device's speech service (for example, Google or Apple) processes your voice. This app does not keep your recordings.</p>`;
 }
-const sylHTML = c => c.syl.split('-').map(p => p === p.toUpperCase() ? `<em>${esc(p)}</em>` : esc(p)).join('·');
+/* what the card shows for the chosen accent (American only where it differs: PRON_US in pron.js) */
+const inAcc = (c, a = pAcc()) => a === 'us' && c.us ? { ipa: c.us.ipa, syl: c.us.syl || c.syl, tip: c.us.tip || c.tip } : c;
+const sylHTML = c => inAcc(c).syl.split('-').map(p => p === p.toUpperCase() ? `<em>${esc(p)}</em>` : esc(p)).join('·');
 function speakQueue(unit){
   const W = unit ? PWORDS.filter(c => c.unit === unit) : PWORDS, bad = W.filter(pBad).sort((a, b) => PRS[a.id].t - PRS[b.id].t), fresh = W.filter(c => !PRS[c.id]), good = W.filter(pGood).sort((a, b) => PRS[a.id].t - PRS[b.id].t);
   const b = bad.slice(0, 5), q = b.concat(fresh.slice(0, PSESSION - b.length)); return q.concat(bad.slice(5), good).slice(0, PSESSION);
@@ -1886,10 +1888,10 @@ function drawSpeak(){
   const abtn = (k, t, d) => `<button class="acc${a === k ? ' sel' : ''}" data-acc="${k}" data-w="${esc(c.w)}" aria-label="${d} pronunciation">${SPK}${t} <small>${d}</small></button>`;
   const lab = S.st === 'listen' ? 'Listening … say the word' : S.st === 'rec' ? 'Recording … tap to stop' : S.st === 'wait' ? 'One moment …' : rec ? (canRec() ? 'Tap and record the word' : 'The microphone is not available here') : R && R.k !== 'info' ? 'Tap to say it again' : 'Tap and say the word';
   box.innerHTML = head + `<div class="spw"><div class="spc"><small>Unit ${c.unit}${PRS[c.id] ? '' : ' · New'}</small><b>${esc(c.w)}</b>
-      <span class="spsy">${sylHTML(c)}</span><span class="spip">/${esc(c.ipa)}/</span>
+      <span class="spsy">${sylHTML(c)}</span><span class="spip">/${esc(inAcc(c).ipa)}/</span>
       <div class="accs">${abtn('uk', 'UK', 'British')}${abtn('us', 'US', 'American')}</div>
       <div aria-live="polite">${R ? `<div class="spres ${R.k}"><b>${esc(R.h)}</b>${R.t ? esc(R.t) : ''}</div>` : ''}</div>
-      <p class="sptip">${esc(c.tip)}</p></div></div>
+      <p class="sptip">${esc(inAcc(c).tip)}</p></div></div>
     <div class="spmicw"><button class="spmic${S.st === 'listen' || S.st === 'rec' ? ' on' : ''}" data-sp="mic" aria-label="${on ? 'Stop' : 'Say the word'}"${rec && !canRec() ? ' disabled' : ''}>${IC_MIC}</button><span>${lab}</span></div>
     ${S.url ? `<div class="spbar"><button data-sp="model">▶ Model</button><button data-sp="me">▶ Me</button></div>` : ''}
     ${S.url && rec ? `<div class="spbar"><button data-sp="self0">Not yet</button><button class="main" data-sp="self1">Sounds the same</button></div>` : ''}
@@ -1957,7 +1959,8 @@ function speakAct(a, b){
 }
 function speakNext(){ const S = SPEAK; speakHush(); dropRec(); S.i++; S.st = 'idle'; S.res = null; drawSpeak(); if (S.q[S.i]) speakModel(); }
 /* the accent you listen to is the accent the app checks */
-document.addEventListener('click', e => { const b = e.target.closest('#spIn .acc'); if (!b || !SPEAK) return; store.set('pronacc', b.dataset.acc); $('spIn').querySelectorAll('.acc').forEach(x => x.classList.toggle('sel', x === b)); }, true);
+document.addEventListener('click', e => { const b = e.target.closest('#spIn .acc'); if (!b || !SPEAK) return; store.set('pronacc', b.dataset.acc); $('spIn').querySelectorAll('.acc').forEach(x => x.classList.toggle('sel', x === b));
+  const c = SPEAK.q[SPEAK.i], o = inAcc(c), box = $('spIn'); if (!c) return; box.querySelector('.spsy').innerHTML = sylHTML(c); box.querySelector('.spip').textContent = '/' + o.ipa + '/'; box.querySelector('.sptip').textContent = o.tip; }, true);
 document.addEventListener('keydown', e => { if (SPEAK && e.key === 'Escape') closeSpeak(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden && SPEAK && SPEAK.st !== 'idle'){ speakHush(); SPEAK.st = 'idle'; drawSpeak(); } });
 

@@ -316,6 +316,133 @@ challenge|ˈtʃælɪndʒ|CHAL-lenge|k|sound|Start with "ch" as in "chair", not "
 efficient|ɪˈfɪʃənt|e-FFI-cient|n|sound|"ci" sounds like "sh".|
 excellent|ˈeksələnt|EX-cel-lent|k|stress|The stress is at the beginning.|`
 };
+/* Americano: palabra | transcripción | sílabas (solo si cambia el acento) | consejo (solo si cambia). Si una palabra no está aquí, se escribe igual que en británico. */
+const PRON_US = Object.fromEntries(`
+colleague|ˈkɑːliːɡ
+rapport|ræˈpɔːr
+career|kəˈrɪr
+expertise|ˌekspərˈtiːz
+engineer|ˌendʒɪˈnɪr
+hospitality|ˌhɑːspɪˈtæləti
+responsibilities|rɪˌspɑːnsəˈbɪlətiz
+currently|ˈkɜːrəntli||In American English the first vowel is the one in "her".
+conference|ˈkɑːnfərəns
+experience|ɪkˈspɪriəns
+revenue|ˈrevənuː
+furniture|ˈfɜːrnɪtʃər
+contract|ˈkɑːntrækt
+medicine|ˈmedɪsən||Americans say three syllables: MED-uh-sin. The stress is at the beginning.
+university|ˌjuːnɪˈvɜːrsəti
+schedule|ˈskedʒuːl||American: SKED-jool, with "sk". British: SHED-yool.
+quote|kwoʊt
+misunderstanding|ˌmɪsʌndərˈstændɪŋ
+necessary|ˈnesəseri
+atmosphere|ˈætməsfɪr
+unfortunately|ʌnˈfɔːrtʃənətli
+container|kənˈteɪnər
+department|dɪˈpɑːrtmənt
+warehouse|ˈwerhaʊs
+supplier|səˈplaɪər
+flavour|ˈfleɪvər
+hierarchy|ˈhaɪərɑːrki
+protein|ˈproʊtiːn
+temperature|ˈtemprətʃər
+quality|ˈkwɑːləti
+supervisor|ˈsuːpərvaɪzər
+culture|ˈkʌltʃər
+criteria|kraɪˈtɪriə
+postpone|poʊstˈpoʊn
+distributors|dɪˈstrɪbjətərz
+enthusiast|ɪnˈθuːziæst
+circulate|ˈsɜːrkjəleɪt
+dietary|ˈdaɪəteri
+proposal|prəˈpoʊzəl
+calendar|ˈkæləndər
+clarify|ˈklerəfaɪ
+recorded|rɪˈkɔːrdɪd
+apologising|əˈpɑːlədʒaɪzɪŋ
+confirmation|ˌkɑːnfərˈmeɪʃən
+newsletter|ˈnuːzletər
+possibly|ˈpɑːsəbli
+answering|ˈænsərɪŋ
+alternatively|ɔːlˈtɜːrnətɪvli
+itinerary|aɪˈtɪnəreri
+departures|dɪˈpɑːrtʃərz
+journalists|ˈdʒɜːrnəlɪsts
+uncomfortable|ʌnˈkʌmftərbəl
+restaurant|ˈrestərɑːnt|RES-tau-rant|Americans usually say three syllables: RES-tuh-rahnt.
+recommendation|ˌrekəmənˈdeɪʃən
+either|ˈiːðər||Americans usually say EE-ther. "th" is soft, as in "this".
+compensation|ˌkɑːmpənˈseɪʃən
+gesture|ˈdʒestʃər
+apologise|əˈpɑːlədʒaɪz
+frustrating|ˈfrʌstreɪtɪŋ|FRUS-tra-ting|American: the stress is at the beginning. British: frus-TRA-ting.
+vegetarian|ˌvedʒəˈteriən
+sincerely|sɪnˈsɪrli
+charged|tʃɑːrdʒd
+swap|swɑːp
+honestly|ˈɑːnɪstli
+paradox|ˈperədɑːks
+responsible|rɪˈspɑːnsəbəl
+feature|ˈfiːtʃər
+durable|ˈdʊrəbəl
+competitor|kəmˈpetɪtər
+comfortable|ˈkʌmftərbəl
+chocolate|ˈtʃɔːklət
+ergonomic|ˌɜːrɡəˈnɑːmɪk
+guarantee|ˌɡerənˈtiː
+waterproof|ˈwɔːtərpruːf
+category|ˈkætəɡɔːri
+popular|ˈpɑːpjələr
+comparison|kəmˈperɪsən
+healthier|ˈhelθiər
+irregular|ɪˈreɡjələr
+awareness|əˈwernəs
+influencer|ˈɪnfluənsər
+conversion|kənˈvɜːrʒən||The end has the soft sound in "television", not "sh".
+advertisement|ˌædvərˈtaɪzmənt|ad-ver-TISE-ment|American: the stress is on "tise", which sounds like "ties". British: ad-VER-tise-ment.
+survey|ˈsɜːrveɪ
+consumer|kənˈsuːmər
+percentage|pərˈsentɪdʒ
+embarrassing|ɪmˈberəsɪŋ
+promote|prəˈmoʊt
+figures|ˈfɪɡjərz||The end sounds like "yurz": FIG-yurz. British: FIG-uz.
+discovered|dɪˈskʌvərd
+stock|stɑːk
+targeted|ˈtɑːrɡɪtɪd
+magazine|ˈmæɡəziːn|MAG-a-zine|Americans often put the stress at the beginning; British speakers put it at the end.
+negotiate|nɪˈɡoʊʃieɪt
+volume|ˈvɑːljuːm
+deadlock|ˈdedlɑːk
+compromise|ˈkɑːmprəmaɪz
+alternative|ɔːlˈtɜːrnətɪv
+neither|ˈniːðər||Americans usually say NEE-ther. "th" is soft, as in "this".
+confident|ˈkɑːnfɪdənt
+bargaining|ˈbɑːrɡənɪŋ
+emotional|ɪˈmoʊʃənəl
+terms|tɜːrmz
+paperwork|ˈpeɪpərwɜːrk
+quarter|ˈkwɔːrtər
+forecast|ˈfɔːrkæst
+sharply|ˈʃɑːrpli
+profitable|ˈprɑːfɪtəbəl
+structure|ˈstrʌktʃər
+January|ˈdʒænjueri
+regularly|ˈreɡjələrli
+leadership|ˈliːdərʃɪp
+empower|ɪmˈpaʊər
+motivate|ˈmoʊtɪveɪt
+promotion|prəˈmoʊʃən
+relocate|ˌriːˈloʊkeɪt|re-LO-cate|American: the stress is usually on "lo". British: re-lo-CATE.
+mentor|ˈmentɔːr
+encourage|ɪnˈkɜːrɪdʒ||In American English "cour" has the vowel in "her". The end is "idge".
+interviewer|ˈɪntərvjuːər
+psychological|ˌsaɪkəˈlɑːdʒɪkəl
+opportunity|ˌɑːpərˈtuːnəti
+character|ˈkerəktər
+coordinator|koʊˈɔːrdɪneɪtər
+adviser|ədˈvaɪzər
+employer|ɪmˈplɔɪər`.trim().split('\n').map(l => { const [w, ipa, syl, tip] = l.split('|'); return [w, { ipa, syl, tip }]; }));
 const PRON = Object.entries(PRON_RAW).map(([u, t]) => ({ unit: +u, words: t.trim().split('\n').map(l => {
   const [w, ipa, syl, k, tag, tip, alt] = l.split('|');
-  return { w: w === 'january' ? 'January' : w, ipa, syl, known: k === 'k', tag, tip, alt: alt ? alt.split(',') : [] }; }) }));
+  const W = w === 'january' ? 'January' : w; return { w: W, us: PRON_US[W], ipa, syl, known: k === 'k', tag, tip, alt: alt ? alt.split(',') : [] }; }) }));
