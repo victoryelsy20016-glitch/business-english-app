@@ -27,6 +27,11 @@ Informe editorial ELT (24 dic. 2026, bep-v318): aplicados los fallos del informe
 - Historia: el primer envío son dos contenedores para Busan (3 de octubre); el tercero, de un cliente de Recife, es el que se cruzó (Unidad 7). Rafael pasa a "finance manager" en la Unidad 10.
 - Pendiente con los audios: regrabar 1.4 si se cambia "food-tech start-up"; el presentador de 2.3 dice "request".
 
+Fotocopiables y tests del profesor (24 dic. 2026, bep-v319): revisados y corregidos en las 12 unidades.
+- Fuente: `../content13tb.py` (Unidades 1–3, antes no tenían fuente) y `PHOTOCOPIABLES` / `TEST` en `../content4.py` … `../content12.py`.
+- `python3 src/book/build_tb_extras.py [--dry] [unidades]` rehace las tres últimas páginas T de cada unidad (fotocopiables, test, clave) y las mete en todos los PDF de `teacher/`. Avisa si una página se llena. Las notas siguen saliendo de `teacher.js` con `tb_paginas.py` (acepta números de página: `tb_paginas.py 51`).
+- Criterios: en el ejercicio B la opción correcta va primera en 5 de 10 frases, sin patrón; ningún T/F alterna T F T F; "Underline the correct option in each sentence."; el modelo de Writing tiene las palabras que pide la tarea (el número lo cuenta `tb.words`); las claves de los fotocopiables con una sola solución van en la página de la clave del test.
+
 ---
 
 # Rediseño de la Unidad 1 (prueba, sin publicar)
