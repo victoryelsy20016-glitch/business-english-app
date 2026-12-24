@@ -1854,13 +1854,15 @@ function laLog(id, i, ok, given){
   store.set('lalog', LALOG);
 }
 /* first time: answers saved before Language Analytics existed are counted too */
-if (LA_ON && !store.get('laseed', false)){
-  Object.keys(SK).forEach(id => { const a = store.get('ans-' + id, null), k = EXK[id]; if (!a || k == null) return;
+/* laseed: true = Units 1–3 were counted (bep-v314); 2 = all 12 units */
+const LA_SEEDED = store.get('laseed', false);
+if (LA_ON && LA_SEEDED !== 2){
+  Object.keys(SK).forEach(id => { const a = store.get('ans-' + id, null), k = EXK[id]; if (!a || k == null || (LA_SEEDED && k < 3)) return;
     const ex = BOOK.units[k].exercises[id], t = Math.round((a.t || Date.now()) / 1000);
     laItems(ex).forEach((it, i) => {
       if (ex.type === 'quiz'){ const p = a.q && a.q[i]; if (p != null) LALOG.push([t, id, i, p === it.answer ? 1 : 0, String(p)]); }
       else if (a.c){ const v = a.g && a.g[i]; if (v && norm(v)) LALOG.push([t, id, i, it.answer.some(x => norm(x) === norm(v)) ? 1 : 0, String(v).slice(0, 80)]); } }); });
-  LALOG.sort((x, y) => x[0] - y[0]); store.set('lalog', LALOG); store.set('laseed', true);
+  LALOG.sort((x, y) => x[0] - y[0]); store.set('lalog', LALOG); store.set('laseed', 2);
 }
 function laStats(){
   const per = {}, add = (key, t, ok, g, tag, id, i) => { const d = dayKey(new Date(t * 1000)), o = per[key] = per[key] || { tag, id, i, d: {}, days: [] };
@@ -1938,10 +1940,10 @@ function renderAnalytics(){
     <p class="wexp">Each answer you check is linked to what it practises. This page shows what you already do well and what to practise next.</p>
     ${top.length ? `<div class="gsec">To work on</div>${top.map(s => laRow(s.id, s, true)).join('')}` : ''}
     ${A.good.length ? `<div class="gsec">Your strengths</div><div class="punit">${A.good.map(s => `<div class="pbtag"><b>${esc(skName(s.id))}</b><span>${s.pct}% · ${esc(skArea(s.id))}</span></div>`).join('')}</div>` : ''}
-    ${!top.length && !A.good.length ? `<div class="wdone">${IC_CHART}<span><b>${A.answers ? 'Keep going' : 'Nothing to show yet'}</b><small>Do the exercises in Units 1–3 and check your answers. A point needs at least ${LA_MIN} answers before it appears here.</small></span></div>` : ''}
+    ${!top.length && !A.good.length ? `<div class="wdone">${IC_CHART}<span><b>${A.answers ? 'Keep going' : 'Nothing to show yet'}</b><small>Do the exercises in the units and check your answers. A point needs at least ${LA_MIN} answers before it appears here.</small></span></div>` : ''}
     <div class="gsec" style="margin-top:18px">All skills</div><p class="wexp" style="margin-top:0">Tap a skill to see the exercises that practise it.</p>${areas}
     <button class="lanbtn" data-la="send">Send my report</button>
-    <p class="lannote wexp">Results use your first try of each day for each question, so repeating an exercise straight after seeing the answers does not change them. Language Analytics covers Units 1–3 and Review 1 for now. Everything is saved only on this device.</p>`;
+    <p class="lannote wexp">Results use your first try of each day for each question, so repeating an exercise straight after seeing the answers does not change them. Language Analytics covers all 12 units and the four Reviews. Everything is saved only on this device.</p>`;
 }
 function laReport(){
   const A = laStats(), line = s => `• ${skName(s.id)} (${skArea(s.id)}): ${s.pct}% – ${s.ok} of ${s.n}`;
@@ -2191,7 +2193,7 @@ function appGuideHTML(){
   <p><b>${PWORDS.length} single words</b>, 25 per unit: words that are new at B1+ and words students know but often say wrongly (<i>colleague, interesting, schedule</i>). Students listen, tap the microphone and say the word. The app says if it understood it, what it heard, and what to watch in that word. It checks if the word was <b>understood</b>; it does not score each sound.</p>
   <p>It needs a microphone and an internet connection. If the device has no speech recognition, students record themselves and compare with the model. The app does not keep any recording.</p>
   <div class="kicker">Language Analytics</div>
-  <p>Every answer in the interactive exercises of Units 1–3 and Review 1 is linked to what it practises: a grammar point, the unit vocabulary, useful expressions, listening, reading, writing or pronunciation. <b>Language Analytics</b> (Home screen) shows each student their strengths, the three points to work on with one of their own mistakes, and the exercises to repeat.</p>
+  <p>Every answer in the interactive exercises of the 12 units and the four Reviews is linked to what it practises: a grammar point, the unit vocabulary, useful expressions, listening, reading, writing or pronunciation. <b>Language Analytics</b> (Home screen) shows each student their strengths, the three points to work on with one of their own mistakes, and the exercises to repeat.</p>
   <p>It counts the <b>first try of each day</b> for each question, so repeating an exercise straight after seeing the answers does not change the result. A point needs at least ${LA_MIN} answers before the app calls it a strength or a weakness. Students can send you their report with <i>Send my report</i>. Everything stays on the student's device.</p>
   <div class="kicker">2 · My progress</div>
   <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
