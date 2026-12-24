@@ -955,6 +955,17 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 :root[data-theme=dark] .dropt.yes{border-color:#7fd6a4;background:#17382a;color:#9fe0b8}:root[data-theme=dark] .dropt.no{border-color:#ff8a7a;background:#43211d;color:#ffb0a5}
 .land .pleft.main{background:var(--accent);color:var(--brand);font-weight:700}.land .pleft.main i,.land .pleft.main em{color:inherit}
 /* ===== Language Analytics ===== */
+.lanunit{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.lanunit>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:center;padding:12px 14px}
+.lanunit>summary::-webkit-details-marker{display:none}
+.lanunit>summary img,.lanuk{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none}
+.lanuk{display:grid;place-items:center;background:var(--soft);color:var(--ink);font-weight:800;font-size:16px}
+.lanu b{display:block;font-size:16px;line-height:1.25}.lanu small{display:block;font-size:13px;color:var(--muted)}
+.lanunit>summary .lanbar{grid-column:1/-1;margin-top:4px}
+.lanunit.good>summary .lanp{color:#2e8b57}.lanunit.weak>summary .lanp{color:#c0392b}.lanunit.mid>summary .lanp{color:var(--accent-ink)}
+.lanunit.good>summary .lanbar i{background:#2e8b57}.lanunit.weak>summary .lanbar i{background:#c0392b}
+:root[data-theme=dark] .lanunit.good>summary .lanp{color:#7fd6a4}:root[data-theme=dark] .lanunit.weak>summary .lanp{color:#ff8a7a}
+.lanub{padding:0 10px 6px}.lanub>.lansec{margin:12px 4px 6px}.lanub .lanrow{background:var(--bg)}
 .lanrow{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
 .lanrow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 14px}
 .lanrow summary::-webkit-details-marker{display:none}
@@ -1912,23 +1923,30 @@ if (LA_ON && LA_SEEDED !== 2){
       else if (a.c){ const v = a.g && a.g[i]; if (v && norm(v)) LALOG.push([t, id, i, it.answer.some(x => norm(x) === norm(v)) ? 1 : 0, String(v).slice(0, 80)]); } }); });
   LALOG.sort((x, y) => x[0] - y[0]); store.set('lalog', LALOG); store.set('laseed', 2);
 }
+/* where a point "lives": the first unit that teaches it (extra-practice answers count there) · the card an exercise belongs to */
+const SKHOME = {}; Object.keys(SK).forEach(x => { const k = EXK[x]; if (k == null || /^r\d/.test(x)) return; SK[x].split(' ').forEach(t => { t = t.replace('*', ''); if (!(t in SKHOME) || k < SKHOME[t]) SKHOME[t] = k; }); });
+const laKey = id => { const r = /^r(\d)/.exec(id); return r ? 'r' + r[1] : EXK[id]; };      // 0–11 = unit · 'r1'–'r4' = Review
+const laOrd = k => typeof k === 'number' ? k * 10 : +k.slice(1) * 30 - 5;                    // Review 1 goes after Unit 3 …
+const LA_UMIN = 3;                                                                            // questions a point needs inside one unit to get a colour
 function laStats(){
-  const per = {}, add = (key, t, ok, g, tag, id, i) => { const d = dayKey(new Date(t * 1000)), o = per[key] = per[key] || { tag, id, i, d: {}, days: [] };
+  const per = {}, add = (key, t, ok, g, tag, id, i, uk) => { const d = dayKey(new Date(t * 1000)), o = per[key] = per[key] || { tag, id, i, uk, d: {}, days: [] };
     if (!o.d[d]){ o.d[d] = { ok, g, t }; o.days.push(d); } };
-  LALOG.forEach(([t, id, i, ok, g]) => { const bk = id.startsWith('B:'), tag = bk ? { s: id.slice(2) } : skillAt(id, i); if (tag && (bk ? bankOf(tag.s)[i] : EXK[id] != null)) add(id + '|' + i, t, ok, g, tag, id, i); });
-  store.get('pronlog', []).forEach(o => add('P|' + o.id, Math.round(o.t / 1000), o.r === 'ok' ? 1 : 0, o.h, { s: 'p-say-' + o.tag }, null, o.id));
-  const S = {}; let answers = 0;
-  Object.values(per).forEach(o => {
-    const s = S[o.tag.s] = S[o.tag.s] || { id: o.tag.s, n: 0, ok: 0, ev: 0, up: 0, down: 0, rule: [0, 0], use: [0, 0], wrong: [], bad: {} };
-    const first = o.d[o.days[0]], cur = o.d[o.days[o.days.length - 1]];
-    s.n++; s.ok += cur.ok; s.ev += o.days.length; answers += o.days.length;
+  LALOG.forEach(([t, id, i, ok, g]) => { const bk = id.startsWith('B:'), tag = bk ? { s: id.slice(2) } : skillAt(id, i); if (tag && (bk ? bankOf(tag.s)[i] : EXK[id] != null)) add(id + '|' + i, t, ok, g, tag, id, i, bk ? SKHOME[tag.s] : laKey(id)); });
+  store.get('pronlog', []).forEach(o => add('P|' + o.id, Math.round(o.t / 1000), o.r === 'ok' ? 1 : 0, o.h, { s: 'p-say-' + o.tag }, null, o.id, o.u ? o.u - 1 : null));
+  const mk = id => ({ id, n: 0, ok: 0, ev: 0, up: 0, down: 0, rule: [0, 0], use: [0, 0], wrong: [], bad: {}, last: 0 });
+  const acc = (s, o) => { const first = o.d[o.days[0]], cur = o.d[o.days[o.days.length - 1]];
+    s.n++; s.ok += cur.ok; s.ev += o.days.length; if (cur.t > s.last) s.last = cur.t;
     if (o.days.length > 1){ if (cur.ok > first.ok) s.up++; else if (cur.ok < first.ok) s.down++; }
     const part = o.tag.rule ? s.rule : s.use; part[0]++; part[1] += cur.ok;
-    if (!cur.ok){ s.wrong.push({ id: o.id, i: o.i, g: cur.g, t: cur.t }); if (o.id) s.bad[o.id] = (s.bad[o.id] || 0) + 1; }
-  });
-  Object.values(S).forEach(s => { s.pct = Math.round(s.ok / s.n * 100); s.lv = s.ev < LA_MIN ? 'few' : s.pct >= 80 ? 'good' : s.pct < 60 ? 'weak' : 'mid'; s.wrong.sort((a, b) => b.t - a.t); });
+    if (!cur.ok){ s.wrong.push({ id: o.id, i: o.i, g: cur.g, t: cur.t }); if (o.id) s.bad[o.id] = (s.bad[o.id] || 0) + 1; } };
+  const S = {}, U = {}; let answers = 0;
+  Object.values(per).forEach(o => { acc(S[o.tag.s] = S[o.tag.s] || mk(o.tag.s), o); answers += o.days.length;
+    if (o.uk == null) return; const u = U[o.uk] = U[o.uk] || {}, sid = o.id == null ? 'p-say' : o.tag.s; acc(u[sid] = u[sid] || mk(sid), o); });
+  const lev = (s, few) => { s.pct = Math.round(s.ok / s.n * 100); s.lv = few ? 'few' : s.pct >= 80 ? 'good' : s.pct < 60 ? 'weak' : 'mid'; s.wrong.sort((a, b) => b.t - a.t); };
+  Object.values(S).forEach(s => lev(s, s.ev < LA_MIN));
+  Object.values(U).forEach(u => Object.values(u).forEach(s => lev(s, s.n < LA_UMIN)));
   const L = Object.values(S).filter(s => s.lv !== 'few');
-  return { S, answers, good: L.filter(s => s.lv === 'good').sort((a, b) => b.pct - a.pct || b.n - a.n), todo: L.filter(s => s.lv !== 'good').sort((a, b) => a.pct - b.pct || b.n - a.n) };
+  return { S, U, answers, good: L.filter(s => s.lv === 'good').sort((a, b) => b.pct - a.pct || b.n - a.n), todo: L.filter(s => s.lv !== 'good').sort((a, b) => a.pct - b.pct || b.n - a.n) };
 }
 const skName = id => (typeof SKILL_LIST !== 'undefined' && SKILL_LIST[id]) || id;
 const skArea = id => SKILL_AREAS[id.split('-')[0]] || '';
@@ -1959,50 +1977,67 @@ function laExample(s){
   return `<div class="lanex"><small>One of your answers</small><q>${esc(it.q.replace(/^\d+\.\s*/, ''))}</q>
     <span>You ${quiz ? 'chose' : 'wrote'}: <b class="no">${esc(gave)}</b>${tense && tense !== skName(s.id) ? ` (${tense === 'will' ? 'a future form' : 'the ' + tense})` : ''}</span><span>Correct: <b class="yes">${esc(right)}</b></span></div>`;
 }
-function laPractice(id, s){
-  if (id.startsWith('p-say-')) return `<a class="pleft" href="#speak"><span>Practise in Pronunciation</span><i>›</i></a>`;
-  const bad = (s && s.bad) || {}, done = new Set(LALOG.map(e => e[1])), nb = bankOf(id).length;
+/* ----- the page goes unit by unit: how you did on each point of the unit, one of your mistakes, and what to practise ----- */
+const LA_OPEN = { u: null, r: '' };                 // the unit card and the point that are open (kept when the page is drawn again)
+function laPractice(id, s, key){
+  if (id === 'p-say') return `<button class="pleft" data-speak="${key + 1}"><span>Practise the words of this unit</span><i>›</i></button>`;
+  const bad = s.bad, done = new Set(LALOG.map(e => e[1])), nb = bankOf(id).length;
   const extra = nb ? `<button class="pleft main" data-drill="${esc(id)}"><span>Extra practice · new questions</span><em>${Math.min(DRILL_N, nb)} questions</em><i>›</i></button>` : '';
-  const L = Object.keys(SK).filter(x => EXK[x] != null && SK[x].split(' ').some(t => t.replace('*', '') === id))
-    .sort((a, b) => (bad[b] || 0) - (bad[a] || 0) || (done.has(a) ? 1 : 0) - (done.has(b) ? 1 : 0) || EXK[a] - EXK[b]);
+  const L = Object.keys(SK).filter(x => laKey(x) === key && SK[x].split(' ').some(t => t.replace('*', '') === id)).sort((a, b) => (bad[b] || 0) - (bad[a] || 0));
   const m = /^v-u(\d+)$/.exec(id), cards = m && ALLW.some(c => c.unit === +m[1]) ? `<button class="pleft" data-study="${m[1]}"><span>Vocabulary cards · Unit ${m[1]}</span><em>${deckStats(ALLW.filter(c => c.unit === +m[1])).learned} / 25 learned</em><i>›</i></button>` : '';
-  return extra + L.slice(0, 5).map(x => { const k = EXK[x], u = BOOK.units[k];
-    return `<button class="pleft" data-goex="${k}|${esc(x)}"><span>${x[0] === 'r' ? '' : esc(u.short) + ' · '}${esc(u.exercises[x].title)}</span>${bad[x] ? `<em class="lo">${bad[x]} to fix</em>` : done.has(x) ? '' : '<em>new</em>'}<i>›</i></button>`; }).join('') + cards;
+  return extra + L.map(x => { const k = EXK[x], u = BOOK.units[k];
+    return `<button class="pleft" data-goex="${k}|${esc(x)}"><span>${esc(u.exercises[x].title)}</span>${bad[x] ? `<em class="lo">${bad[x]} to fix</em>` : done.has(x) ? '' : '<em>new</em>'}<i>›</i></button>`; }).join('') + cards;
 }
-function laRow(id, s, open){
-  const lv = s ? s.lv : 'none', g = id.startsWith('g-'), say = id.startsWith('p-say-');
-  let note = '';
-  if (s && g && s.rule[0] >= 2 && s.use[0] >= 3){ const k = s.rule[1] / s.rule[0], u = s.use[1] / s.use[0];
+function laRow(key, s){
+  const id = s.id, lv = s.lv, say = id === 'p-say', rk = key + '|' + id; let note = '';
+  if (id.startsWith('g-') && s.rule[0] >= 2 && s.use[0] >= 3){ const k = s.rule[1] / s.rule[0], u = s.use[1] / s.use[0];
     if (k >= .75 && u < .6) note = 'You know the rule, but you still make mistakes when you use it. Practise it in sentences.';
     else if (u >= .75 && k < .6) note = 'You often use it correctly, but the rule is not clear yet. Read “Check the rules” again.'; }
-  const sub = !s ? 'No answers yet' : lv === 'few' ? `Not enough answers yet · ${s.ev} of ${LA_MIN}` : `${s.ok} of ${s.n} ${say ? 'words clear' : 'right'}`;
-  return `<details class="lanrow ${lv}"${open ? ' open' : ''}><summary><span class="lann"><b>${esc(skName(id))}</b><small>${open ? esc(skArea(id)) + ' · ' : ''}${sub}</small></span>
-      <span class="lanp">${s && lv !== 'few' ? s.pct + '%' : ''}</span><span class="lanbar"><i style="width:${!s ? 0 : lv === 'few' ? Math.round(s.ev / LA_MIN * 100) : s.pct}%"></i></span></summary>
-    <div class="land">${s && s.up > s.down ? '<span class="lanchip up">↑ Improving</span>' : s && s.down > s.up ? '<span class="lanchip down">↓ Needs another look</span>' : ''}
-      ${note ? `<p>${note}</p>` : ''}${s && lv !== 'good' ? laExample(s) : ''}
-      <div class="lansec">${s && lv === 'good' ? 'Keep it up' : 'Practise'}</div>${laPractice(id, s)}</div></details>`;
+  return `<details class="lanrow ${lv}" data-lar="${esc(rk)}"${LA_OPEN.r === rk ? ' open' : ''}><summary><span class="lann"><b>${esc(say ? 'Saying the words of the unit' : skName(id))}</b><small>${s.ok} of ${s.n} ${say ? 'words clear' : 'right'}</small></span>
+      <span class="lanp">${lv !== 'few' ? s.pct + '%' : ''}</span><span class="lanbar"><i style="width:${s.pct}%"></i></span></summary>
+    <div class="land">${s.up > s.down ? '<span class="lanchip up">↑ Improving</span>' : s.down > s.up ? '<span class="lanchip down">↓ Needs another look</span>' : ''}
+      ${note ? `<p>${note}</p>` : ''}${s.ok < s.n ? laExample(s) : ''}
+      <div class="lansec">${s.ok === s.n ? 'Keep it up' : 'Practise'}</div>${laPractice(id, s, key)}</div></details>`;
 }
+function laUnit(key, u, open){
+  const rev = typeof key !== 'number', rn = rev ? +key.slice(1) : 0, bu = rev ? null : BOOK.units[key], L = Object.values(u), order = Object.keys(SKILL_LIST);
+  const n = L.reduce((a, s) => a + s.n, 0), ok = L.reduce((a, s) => a + s.ok, 0), pct = Math.round(ok / n * 100), todo = L.filter(s => s.lv === 'weak' || s.lv === 'mid').length;
+  const groups = Object.keys(SKILL_AREAS).map(a => { const R = L.filter(s => s.id.split('-')[0] === a).sort((x, y) => order.indexOf(x.id) - order.indexOf(y.id));
+    return R.length ? `<div class="lansec">${SKILL_AREAS[a]}</div>${R.map(s => laRow(key, s)).join('')}` : ''; }).join('');
+  return `<details class="lanunit ${pct >= 80 ? 'good' : pct < 60 ? 'weak' : 'mid'}" data-lau="${key}"${open ? ' open' : ''}><summary>
+      ${bu && bu.card ? `<img src="${esc(bu.card)}"${HD2(bu.card)} alt="" loading="lazy">` : `<span class="lanuk">R${rn}</span>`}
+      <span class="lanu"><small>${rev ? `Units ${rn * 3 - 2}–${rn * 3}` : 'Unit ' + (key + 1)}</small><b>${esc(rev ? 'Review ' + rn : bu.title)}</b><small>${ok} of ${n} right${todo ? ` · ${todo} point${todo > 1 ? 's' : ''} to work on` : ''}</small></span>
+      <span class="lanp">${pct}%</span><span class="lanbar"><i style="width:${pct}%"></i></span></summary>
+    <div class="lanub">${groups}</div></details>`;
+}
+const laKeys = A => Object.keys(A.U).map(k => /^\d+$/.test(k) ? +k : k).sort((a, b) => laOrd(a) - laOrd(b));
 function renderAnalytics(){
-  const A = laStats(), S = A.S, top = A.todo.slice(0, 3);
-  const areas = Object.keys(SKILL_AREAS).map(a => { const ids = Object.keys(SKILL_LIST).filter(id => id.split('-')[0] === a && (!id.startsWith('p-say-') || S[id]));
-    return ids.length ? `<div class="gsec">${SKILL_AREAS[a]}</div>${ids.map(id => laRow(id, S[id], false)).join('')}` : ''; }).join('');
+  const A = laStats(), keys = laKeys(A), lastOf = k => Math.max(...Object.values(A.U[k]).map(s => s.last));
+  const open = LA_OPEN.u != null ? LA_OPEN.u : keys.length ? String(keys.slice().sort((a, b) => lastOf(b) - lastOf(a))[0]) : '';
+  const nu = keys.filter(k => typeof k === 'number').length;
+  const todo = new Set(); keys.forEach(k => Object.values(A.U[k]).forEach(x => { if (x.lv === 'weak' || x.lv === 'mid') todo.add(x.id); }));
   $('laBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Language Analytics</h1>
-    <div class="pstats"><div><b>${A.answers}</b><span>answers analysed</span></div><div><b>${A.good.length}</b><span>strength${A.good.length === 1 ? '' : 's'}</span></div><div><b>${A.todo.length}</b><span>to work on</span></div></div>
-    <p class="wexp">Each answer you check is linked to what it practises. This page shows what you already do well and what to practise next.</p>
+    <div class="pstats"><div><b>${A.answers}</b><span>answers analysed</span></div><div><b>${nu}</b><span>unit${nu === 1 ? '' : 's'} started</span></div><div><b>${todo.size}</b><span>point${todo.size === 1 ? '' : 's'} to work on</span></div></div>
+    <p class="wexp">Check your answers in a unit. This page then shows how you did on each point of that unit and what to practise next.</p>
     ${laReviewCard()}
-    ${top.length ? `<div class="gsec">To work on</div>${top.map(s => laRow(s.id, s, true)).join('')}` : ''}
-    ${A.good.length ? `<div class="gsec">Your strengths</div><div class="punit">${A.good.map(s => `<div class="pbtag"><b>${esc(skName(s.id))}</b><span>${s.pct}% · ${esc(skArea(s.id))}</span></div>`).join('')}</div>` : ''}
-    ${!top.length && !A.good.length ? `<div class="wdone">${IC_CHART}<span><b>${A.answers ? 'Keep going' : 'Nothing to show yet'}</b><small>Do the exercises in the units and check your answers. A point needs at least ${LA_MIN} answers before it appears here.</small></span></div>` : ''}
-    <div class="gsec" style="margin-top:18px">All skills</div><p class="wexp" style="margin-top:0">Tap a skill to see the exercises that practise it and to do extra practice.</p>${areas}
+    ${keys.length ? `<div class="gsec">Your results by unit</div>${keys.map(k => laUnit(k, A.U[k], String(k) === open)).join('')}<p class="wexp" style="margin:4px 2px 0">Only the units you have worked on are shown. Tap a unit, then a point.</p>`
+      : `<div class="wdone">${IC_CHART}<span><b>Nothing to show yet</b><small>Do the exercises in a unit and check your answers. Your results for that unit will appear here.</small></span></div>`}
     <button class="lanbtn" data-la="send">Send my report</button>
     <p class="lannote wexp">Results use your first try of each day for each question, so repeating an exercise straight after seeing the answers does not change them. Language Analytics covers all 12 units and the four Reviews. Everything is saved only on this device.</p>`;
 }
+/* remembers what the learner opened; goes by the tap, not by "toggle" (the app draws the page more than once when it changes screen) */
+document.addEventListener('click', e => { const sm = e.target.closest && e.target.closest('.lanunit > summary, .lanrow[data-lar] > summary'); if (!sm) return; const d = sm.parentElement;
+  if (d.classList.contains('lanunit')){ const will = !d.open; LA_OPEN.u = will ? d.dataset.lau : '';
+    if (will) d.parentElement.querySelectorAll(':scope > .lanunit[open]').forEach(x => { if (x !== d) x.open = false; }); }
+  else LA_OPEN.r = d.open ? '' : d.dataset.lar; });
 function laReport(){
   const A = laStats(), line = s => `• ${skName(s.id)} (${skArea(s.id)}): ${s.pct}% – ${s.ok} of ${s.n}`;
   const rest = Object.values(A.S).filter(s => s.lv === 'few');
   return ['Business English in Practice · Language Analytics', new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + A.answers + ' answers analysed (first try of each day)', '',
     'STRENGTHS', ...(A.good.length ? A.good.map(line) : ['–']), '', 'TO WORK ON', ...(A.todo.length ? A.todo.map(line) : ['–']),
-    ...(rest.length ? ['', 'NOT ENOUGH ANSWERS YET', ...rest.map(s => `• ${skName(s.id)}: ${s.ok} of ${s.n}`)] : [])].join('\n');
+    ...(rest.length ? ['', 'NOT ENOUGH ANSWERS YET', ...rest.map(s => `• ${skName(s.id)}: ${s.ok} of ${s.n}`)] : []),
+    '', 'BY UNIT', ...laKeys(A).map(k => { const L = Object.values(A.U[k]), n = L.reduce((a, s) => a + s.n, 0), ok = L.reduce((a, s) => a + s.ok, 0);
+      return `• ${typeof k === 'number' ? 'Unit ' + (k + 1) + ' · ' + BOOK.units[k].title : 'Review ' + k.slice(1)}: ${Math.round(ok / n * 100)}% – ${ok} of ${n}`; })].join('\n');
 }
 async function laSend(){
   const text = laReport();
@@ -2316,7 +2351,7 @@ function appGuideHTML(){
   <p><b>${PWORDS.length} single words</b>, 25 per unit: words that are new at B1+ and words students know but often say wrongly (<i>colleague, interesting, schedule</i>). Students listen, tap the microphone and say the word. The app says if it understood it, what it heard, and what to watch in that word. It checks if the word was <b>understood</b>; it does not score each sound.</p>
   <p>It needs a microphone and an internet connection. If the device has no speech recognition, students record themselves and compare with the model. The app does not keep any recording.</p>
   <div class="kicker">Language Analytics</div>
-  <p>Every answer in the interactive exercises of the 12 units and the four Reviews is linked to what it practises: a grammar point, the unit vocabulary, useful expressions, listening, reading, writing or pronunciation. <b>Language Analytics</b> (Home screen) shows each student their strengths, the three points to work on with one of their own mistakes, and the exercises to repeat. Each point also has <b>Extra practice</b>: new questions that are not in the book. In <b>Review your mistakes</b>, a question on each point a student gets wrong comes back the next day, then after 3 and 7 days.</p>
+  <p>Every answer in the interactive exercises of the 12 units and the four Reviews is linked to what it practises: a grammar point, the unit vocabulary, useful expressions, listening, reading, writing or pronunciation. <b>Language Analytics</b> (Home screen) goes unit by unit: for each unit a student has worked on, it shows how they did on each grammar, vocabulary and expressions point (and on listening, reading, writing and pronunciation), with one of their own mistakes and the exercises to repeat. Each point also has <b>Extra practice</b>: new questions that are not in the book. In <b>Review your mistakes</b>, a question on each point a student gets wrong comes back the next day, then after 3 and 7 days.</p>
   <p>It counts the <b>first try of each day</b> for each question, so repeating an exercise straight after seeing the answers does not change the result. A point needs at least ${LA_MIN} answers before the app calls it a strength or a weakness. Students can send you their report with <i>Send my report</i>. Everything stays on the student's device.</p>
   <div class="kicker">2 · My progress</div>
   <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
