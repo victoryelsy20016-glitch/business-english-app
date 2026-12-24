@@ -702,7 +702,7 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
   .top .iconbtn{width:48px;min-width:48px}.top .iconbtn svg{width:28px;height:28px}
   .tabs a{width:104px;font-size:13px}.tabs a svg{width:28px;height:28px}
   #v-audio,#v-search,#v-saved{max-width:640px;margin-left:auto;margin-right:auto}
-  #v-words,#v-progress{max-width:720px;margin-left:auto;margin-right:auto}
+  #v-words,#v-speak,#v-progress{max-width:720px;margin-left:auto;margin-right:auto}
   .vbar .vb svg{width:26px;height:26px}
   .side .tb{width:52px !important;height:50px !important}.side .tb svg{width:26px;height:26px}
 }
@@ -911,6 +911,32 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .stend .stk{display:inline-flex;align-items:center;gap:6px;background:#fdebd3;color:#a65a10;font-weight:800;border-radius:999px;padding:6px 14px;margin:8px 0}
 .stend .stk svg{width:20px;height:20px}
 .stend .bigbtn{max-width:320px;margin-top:16px}
+/* ===== Pronunciation practice ===== */
+.ptile.wide{grid-column:1/-1}
+.spw{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:14px 0}
+.spc{position:relative;background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 1px 2px rgba(10,14,28,.10),0 22px 44px rgba(10,14,28,.18);padding:44px 20px 22px;text-align:center}
+.spc>small{position:absolute;top:16px;left:0;right:0;font-size:12px;font-weight:700;color:var(--accent-ink);text-transform:uppercase;letter-spacing:.05em}
+.spc>b{display:block;font-size:clamp(26px,8vw,38px);line-height:1.15;overflow-wrap:anywhere}
+.spsy{display:block;margin-top:10px;font-size:18px;color:var(--muted);letter-spacing:.02em}.spsy em{font-style:normal;font-weight:800;color:var(--accent-ink)}
+.spip{display:block;margin-top:4px;font-size:16px;color:var(--muted);font-family:"Segoe UI","Noto Sans","Lucida Sans Unicode",Arial,sans-serif}
+.spc .accs{margin-top:18px}.acc.sel{border-color:var(--brand2);box-shadow:inset 0 0 0 1px var(--brand2)}
+.sptip{margin:18px 0 0;text-align:left;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+.spres{margin:14px 0 0;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.4}
+.spres b{display:block;font-size:17px}
+.spres.ok{background:#e3f4e8;color:#1f6b40}.spres.almost{background:#fdebd3;color:#8a4d0c}.spres.miss{background:#fbe4e1;color:#96281b}.spres.info{background:var(--soft);color:var(--ink)}
+:root[data-theme=dark] .spres.ok{background:#17382a;color:#9fe0b8}:root[data-theme=dark] .spres.almost{background:#3a2a17;color:#f3c27a}:root[data-theme=dark] .spres.miss{background:#43211d;color:#ffb0a5}
+.spmicw,.spbar{flex:none}
+.spmicw{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:128px;color:#fff;font-size:14px;font-weight:600;text-align:center}
+.spmic{width:84px;height:84px;border-radius:50%;border:none;background:var(--accent);color:var(--brand);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 26px rgba(10,14,28,.35);transition:transform .12s}
+.spmic svg{width:38px;height:38px}.spmic:active{transform:scale(.95)}
+.spmic.on{background:#c0392b;color:#fff;animation:spp 1.2s ease-out infinite}
+@keyframes spp{0%{box-shadow:0 0 0 0 rgba(255,120,100,.6)}100%{box-shadow:0 0 0 26px rgba(255,120,100,0)}}
+@media (prefers-reduced-motion:reduce){.spmic.on{animation:none}}
+.spbar{display:flex;gap:8px;margin-top:10px}
+.spbar button{flex:1;min-height:48px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;padding:0 8px}
+.spbar button.main{background:#fff;border-color:#fff;color:#13223a}
+.speakend .stend,.speakend .stend>span:not(.ic){color:#fff}
+.pbtag{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pbtag b{font-weight:700}.pbtag span{color:var(--muted);text-align:right}
 /* My progress */
 .phero{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:16px;margin:6px 0 12px}
 .pfl{position:relative;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:rgba(255,255,255,.6)}
@@ -1197,23 +1223,23 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pstats .rv{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.pstats .rv:active{transform:scale(.97)}
 .pstats .rv.hot{border-color:#c0392b}.pstats .rv.hot b,.pstats .rv.hot span{color:#c0392b;font-weight:700}
 .phero>.pbar{grid-column:1/-1;margin-top:10px;background:rgba(255,255,255,.18)}.phero>.pbar i{background:var(--accent)}
-#wordsBody .puh small{color:var(--muted)}#wordsBody .pum .rvw{font-style:normal;font-weight:700;color:#c0392b}
-#wordsBody .wexp,#wordsBody .wcome{font-size:13px;line-height:1.4;margin:10px 2px 0}
-#wordsBody .bigbtn{margin:0 0 2px}
+#wordsBody .puh small,#speakBody .puh small{color:var(--muted)}#wordsBody .pum .rvw,#speakBody .pum .rvw{font-style:normal;font-weight:700;color:#c0392b}
+#wordsBody .wexp,#wordsBody .wcome,#speakBody .wexp,#speakBody .wcome{font-size:13px;line-height:1.4;margin:10px 2px 0}
+#wordsBody .bigbtn,#speakBody .bigbtn{margin:0 0 2px}
 :root:not([data-theme=dark]) .wsum b,:root:not([data-theme=dark]) .wsum .lg b,:root:not([data-theme=dark]) .wsum .ld b{color:var(--brand)!important}
 :root:not([data-theme=dark]) .wsum .rv.hot{border-color:#1f5fa8!important;background:#eef4fb!important;animation:none}
 :root:not([data-theme=dark]) .wsum .rv.hot b,:root:not([data-theme=dark]) .wsum .rv.hot span{color:#1f5fa8!important}
 :root:not([data-theme=dark]) .wsum .rv .rvdot{background:#1f5fa8}
 :root:not([data-theme=dark]) .wcome,:root:not([data-theme=dark]) .wcome b,:root:not([data-theme=dark]) .wtip{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
-:root:not([data-theme=dark]) #wordsBody .bigbtn{background:var(--accent);color:var(--brand)}
+:root:not([data-theme=dark]) #wordsBody .bigbtn,:root:not([data-theme=dark]) #speakBody .bigbtn{background:var(--accent);color:var(--brand)}
 :root:not([data-theme=dark]) .wdh small{color:var(--muted)}:root:not([data-theme=dark]) .wdh em{color:#1f5fa8}
-:root:not([data-theme=dark]) #wordsBody .pbar.two i.st{background:#c9d6e6}
+:root:not([data-theme=dark]) #wordsBody .pbar.two i.st,:root:not([data-theme=dark]) #speakBody .pbar.two i.st{background:#c9d6e6}
 :root:not([data-theme=dark]) .wgoal.on .gfl{background:#eef4fb;color:#1f5fa8}
 :root:not([data-theme=dark]) .wdb button:disabled{background:var(--soft);color:var(--muted)}
 :root:not([data-theme=dark]) .wdone{background:#eef4fb;color:var(--brand)}
 :root:not([data-theme=dark]) .lv.l0,:root:not([data-theme=dark]) .lv.l1,:root:not([data-theme=dark]) .lv.l2{background:var(--soft);color:var(--muted)}:root:not([data-theme=dark]) .lv.l3{background:var(--brand);color:#fff}
 :root:not([data-theme=dark]) .vproxy,:root:not([data-theme=dark]) .view.vtop,:root:not([data-theme=dark]) .view.vghost{background:linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
-:root:not([data-theme=dark]) .gsec,:root:not([data-theme=dark]) #tracks>.unit-title,:root:not([data-theme=dark]) #v-audio>h1,:root:not([data-theme=dark]) #v-saved>h1,:root:not([data-theme=dark]) #v-audio>.lead,:root:not([data-theme=dark]) #v-saved>.lead,:root:not([data-theme=dark]) #saved>.empty,:root:not([data-theme=dark]) #wordsBody>.back,:root:not([data-theme=dark]) #wordsBody>h1,:root:not([data-theme=dark]) #wordsBody>.lead,:root:not([data-theme=dark]) #wordsBody>.wexp,:root:not([data-theme=dark]) #progBody>.back,:root:not([data-theme=dark]) #progBody>h1,:root:not([data-theme=dark]) #progBody>.lead{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
+:root:not([data-theme=dark]) .gsec,:root:not([data-theme=dark]) #tracks>.unit-title,:root:not([data-theme=dark]) #v-audio>h1,:root:not([data-theme=dark]) #v-saved>h1,:root:not([data-theme=dark]) #v-audio>.lead,:root:not([data-theme=dark]) #v-saved>.lead,:root:not([data-theme=dark]) #saved>.empty,:root:not([data-theme=dark]) #wordsBody>.back,:root:not([data-theme=dark]) #wordsBody>h1,:root:not([data-theme=dark]) #wordsBody>.lead,:root:not([data-theme=dark]) #wordsBody>.wexp,:root:not([data-theme=dark]) #progBody>.back,:root:not([data-theme=dark]) #progBody>h1,:root:not([data-theme=dark]) #progBody>.lead,:root:not([data-theme=dark]) #speakBody>.back,:root:not([data-theme=dark]) #speakBody>h1,:root:not([data-theme=dark]) #speakBody>.lead,:root:not([data-theme=dark]) #speakBody>.wexp{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
 :root[data-theme=dark] body::before{background:
  radial-gradient(65% 40% at 10% 6%,color-mix(in srgb,var(--brand2) 70%,transparent),transparent 72%),
  radial-gradient(55% 40% at 96% 32%,rgba(30,168,152,.18),transparent 72%),
@@ -1312,6 +1338,7 @@ input[type=range]{accent-color:#555a61}
 
   <section class="view" id="v-words"><div id="wordsBody"></div></section>
 
+  <section class="view" id="v-speak"><div id="speakBody"></div></section>
   <section class="view" id="v-progress"><div id="progBody"></div></section>
 
   <section class="view" id="v-audio">
@@ -1414,6 +1441,7 @@ input[type=range]{accent-color:#555a61}
   <p class="setnote">Clears completed exercises, scores, vocabulary cards, the last page you read and the self-assessment for that unit. Notes and drawings on the pages stay.</p>
   <div id="setList"></div>
 </div></div>
+<div class="study" id="speak" role="dialog" aria-label="Pronunciation practice"><div class="stin" id="spIn"></div></div>
 <div class="study" id="study" role="dialog" aria-label="Vocabulary cards"><div class="stin" id="stIn"></div></div>
 <div class="exsheet" id="exSheet" role="dialog" aria-label="Interactive exercise"><div class="exin">
   <button class="iconbtn" id="sfxBtn" aria-label="Sounds on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -1447,6 +1475,7 @@ input[type=range]{accent-color:#555a61}
 
 <script src="book.js"></script>
 <script src="words.js"></script>
+<script src="pron.js"></script>
 <script src="teacher.js"></script>
 <script>
 (function(){   /* one function scope for the whole app (a bare { } block confused older Safari: "Can't find variable: $") */
@@ -1682,7 +1711,8 @@ function practiceHTML(){
   const psub = s.cur ? `${s.cur}-day streak${s.today ? ' ✓' : ' · study today!'}` : 'Start your streak today';
   return `<div class="gsec">Practice</div><div class="ptiles">
     <a class="ptile tap" href="#words"><span class="pti">${IC_CARDS}</span><span class="ptt"><b>Vocabulary cards</b><small class="${st.due ? 'alert' : allDone ? 'ok' : ''}">${esc(wsub)}</small></span>${st.due ? `<em class="pbadge hot">${st.due}</em>` : ''}</a>
-    <a class="ptile tap" href="#progress"><span class="pti fl${s.today ? ' lit' : ''}">${IC_FLAME}</span><span class="ptt"><b>My progress</b><small>${esc(psub)}</small></span></a></div>`;
+    <a class="ptile tap" href="#progress"><span class="pti fl${s.today ? ' lit' : ''}">${IC_FLAME}</span><span class="ptt"><b>My progress</b><small>${esc(psub)}</small></span></a>
+    ${PWORDS.length ? `<a class="ptile tap wide" href="#speak"><span class="pti">${IC_MIC}</span><span class="ptt"><b>Pronunciation</b><small>${esc(speakSub())}</small></span></a>` : ''}</div>`;
 }
 /* Vocabulary view */
 function renderWords(){
@@ -1774,6 +1804,163 @@ document.addEventListener('keydown', e => {
   else if (STUDY.seen && ['1', '2', '3'].includes(e.key)) rateCard(+e.key - 1);
 });
 
+/* ===== Pronunciation practice (pron.js) =====
+   The device's own speech recognition says which word it understood; the tip explains what usually goes wrong in that word.
+   PRS = result per word · pronlog = every try (time, word, unit, kind of problem, result, what was heard): the data for Language Analytics.
+   To plug in a scoring service later (e.g. Azure), only listenWord() has to change. */
+const IC_MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const PWORDS = (typeof PRON !== 'undefined' ? PRON : []).flatMap(d => d.words.map(c => Object.assign({ id: d.unit + ':' + c.w.toLowerCase(), unit: d.unit }, c)));
+const PTAGS = { stress: 'Word stress', silent: 'Silent letters', drop: 'Syllables that disappear', vowel: 'Vowel sounds', sound: 'Consonant sounds', ending: 'Word endings' };
+const PSESSION = 10;
+let PRS = store.get('pron', {}), SPEAK = null;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let SRBAD = !SR;                                  // no speech recognition here: record and compare instead
+const canRec = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const pGood = c => !!PRS[c.id] && PRS[c.id].l === 'ok';
+const pBad = c => !!PRS[c.id] && PRS[c.id].l !== 'ok';
+function speakStats(cards){ return { good: cards.filter(pGood).length, bad: cards.filter(pBad).length, total: cards.length }; }
+function speakSub(){ const s = speakStats(PWORDS); return s.good || s.bad ? `${s.good} / ${s.total} words clear${s.bad ? ` · ${s.bad} to try again` : ''}` : 'Say the word and check it'; }
+/* where the student has most trouble: share of tries not understood, by kind of problem */
+function speakTags(){
+  const m = {}, W = Object.fromEntries(PWORDS.map(c => [c.id, c]));
+  store.get('pronlog', []).forEach(o => { const c = W[o.id]; if (!c) return; const t = m[c.tag] = m[c.tag] || { n: 0, bad: 0 }; t.n++; if (o.r !== 'ok') t.bad++; });
+  return Object.keys(m).map(k => ({ k, n: m[k].n, bad: m[k].bad })).filter(o => o.n >= 3 && o.bad).sort((a, b) => b.bad / b.n - a.bad / a.n);
+}
+const tagRows = L => L.slice(0, 3).map(o => `<div class="pbtag"><b>${PTAGS[o.k]}</b><span>${o.bad} of ${o.n} tries to improve</span></div>`).join('');
+function speakProgress(){
+  const s = speakStats(PWORDS); if (!s.good && !s.bad) return ''; const L = speakTags();
+  return `<div class="gsec">Pronunciation</div><a class="ptile tap" href="#speak" style="margin-bottom:12px"><span class="pti">${IC_MIC}</span><span class="ptt"><b>${s.good} / ${s.total} words clear</b><small>${esc(L.length ? 'To work on: ' + PTAGS[L[0].k].toLowerCase() : s.bad ? s.bad + ' to try again' : 'Keep going!')}</small></span></a>`;
+}
+function renderSpeak(){
+  const s = speakStats(PWORDS), L = speakTags();
+  $('speakBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Pronunciation</h1>
+    <div class="pstats"><div><b>${s.good}</b><span>clear</span></div><div><b>${s.bad}</b><span>to try again</span></div><div><b>${s.total - s.good - s.bad}</b><span>new</span></div></div>
+    <button class="bigbtn" data-speak="0">Practise ${PSESSION} words</button>
+    <p class="wexp">Listen to the word, tap the microphone and say it. The app tells you which word it understood and what to watch.</p>
+    ${L.length ? `<div class="gsec">What to work on</div><div class="punit">${tagRows(L)}</div>` : ''}
+    <div class="gsec">By unit</div>
+    ${PRON.map(d => { const u = BOOK.units[d.unit - 1], W = PWORDS.filter(c => c.unit === d.unit), q = speakStats(W), pc = Math.round(q.good / q.total * 100);
+      return `<div class="punit"><div class="puh">${u && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">` : ''}<span><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
+        <span class="pum">${q.good} / ${q.total} clear${q.bad ? ` · ${q.bad} to try again` : ''}</span><span class="pbar"><i style="width:${pc}%"></i></span></span></div>
+        <div class="wdb"><button data-speak="${d.unit}">Practise</button><button class="ghost" data-sp="list" data-u="${d.unit}" aria-expanded="false">Word list</button></div>
+        <div class="wlist" id="pl${d.unit}" hidden>${W.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
+          <span><b>${esc(c.w)}</b><small>${sylHTML(c)} · /${esc(c.ipa)}/</small></span><button class="spk" data-speak="${d.unit}" data-one="${esc(c.id)}" aria-label="Practise: ${esc(c.w)}">${IC_MIC}</button></div>`).join('')}</div></div>`; }).join('')}
+    <p class="wtip">When you use the microphone, your device's speech service (for example, Google or Apple) processes your voice. This app does not keep your recordings.</p>`;
+}
+const sylHTML = c => c.syl.split('-').map(p => p === p.toUpperCase() ? `<em>${esc(p)}</em>` : esc(p)).join('·');
+function speakQueue(unit){
+  const W = unit ? PWORDS.filter(c => c.unit === unit) : PWORDS, bad = W.filter(pBad).sort((a, b) => PRS[a.id].t - PRS[b.id].t), fresh = W.filter(c => !PRS[c.id]), good = W.filter(pGood).sort((a, b) => PRS[a.id].t - PRS[b.id].t);
+  const b = bad.slice(0, 5), q = b.concat(fresh.slice(0, PSESSION - b.length)); return q.concat(bad.slice(5), good).slice(0, PSESSION);
+}
+function startSpeak(unit, one){
+  const q = one ? PWORDS.filter(c => c.id === one) : speakQueue(unit); if (!q.length) return;
+  SPEAK = { q, i: 0, st: 'idle', res: null, first: {}, run: 0, rec: null, url: null }; $('speak').classList.add('on'); document.body.style.overflow = 'hidden'; drawSpeak(); speakModel();
+}
+function speakHush(){                               // stop the microphone, the recording and any sound
+  const S = SPEAK; if (!S) return; S.run++; clearTimeout(S.to);
+  if (S.sr){ try { S.sr.abort(); } catch {} S.sr = null; }
+  if (S.mr){ try { if (S.mr.state !== 'inactive') S.mr.stop(); } catch {} S.mr = null; }
+  if (S.ms){ S.ms.getTracks().forEach(t => t.stop()); S.ms = null; }
+  if (S.me){ S.me.pause(); S.me = null; }
+  caStop(); try { speechSynthesis.cancel(); } catch {}
+}
+function dropRec(){ const S = SPEAK; if (S && S.url){ URL.revokeObjectURL(S.url); S.url = null; } }
+function closeSpeak(){
+  speakHush(); dropRec(); SPEAK = null; $('speak').classList.remove('on'); document.body.style.overflow = '';
+  if ($('v-speak').classList.contains('on')) renderSpeak(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
+}
+const pAcc = () => store.get('pronacc', 'uk');
+function speakModel(){ const b = $('spIn').querySelector(`.acc[data-acc="${pAcc()}"]`); if (b) playCard(b); }
+function drawSpeak(){
+  const S = SPEAK, c = S.q[S.i], n = S.q.length, box = $('spIn'); box.classList.toggle('speakend', !c);
+  const head = `<span class="dgrab"></span><div class="sthd"><button class="iconbtn" data-sp="close" aria-label="Close">${IC_X}</button>
+    <div class="stbar"><i style="width:${Math.min(100, S.i / n * 100)}%"></i></div><span>${Math.min(S.i + 1, n)} / ${n}</span></div>`;
+  if (!c){
+    const ok = Object.values(S.first).filter(x => x === 'ok').length, done = Object.keys(S.first).length, again = S.q.filter(x => S.first[x.id] && pBad(x));
+    if (done) sfx('win');
+    box.innerHTML = head + `<div class="stend"><span class="ic">${CHECK}</span><b>${done ? 'Session complete!' : 'No words checked'}</b>
+      <span>${done ? `${ok} of ${done} clear at the first try` : 'Tap the microphone and say each word to check it.'}</span>${again.length ? `<span>To try again: ${again.map(x => esc(x.w)).join(', ')}</span>` : ''}
+      <button class="bigbtn" data-sp="close">Finish</button></div>`; return;
+  }
+  const a = pAcc(), R = S.res, on = S.st !== 'idle', rec = SRBAD;
+  const abtn = (k, t, d) => `<button class="acc${a === k ? ' sel' : ''}" data-acc="${k}" data-w="${esc(c.w)}" aria-label="${d} pronunciation">${SPK}${t} <small>${d}</small></button>`;
+  const lab = S.st === 'listen' ? 'Listening … say the word' : S.st === 'rec' ? 'Recording … tap to stop' : S.st === 'wait' ? 'One moment …' : rec ? (canRec() ? 'Tap and record the word' : 'The microphone is not available here') : R && R.k !== 'info' ? 'Tap to say it again' : 'Tap and say the word';
+  box.innerHTML = head + `<div class="spw"><div class="spc"><small>Unit ${c.unit}${PRS[c.id] ? '' : ' · New'}</small><b>${esc(c.w)}</b>
+      <span class="spsy">${sylHTML(c)}</span><span class="spip">/${esc(c.ipa)}/</span>
+      <div class="accs">${abtn('uk', 'UK', 'British')}${abtn('us', 'US', 'American')}</div>
+      <div aria-live="polite">${R ? `<div class="spres ${R.k}"><b>${esc(R.h)}</b>${R.t ? esc(R.t) : ''}</div>` : ''}</div>
+      <p class="sptip">${esc(c.tip)}</p></div></div>
+    <div class="spmicw"><button class="spmic${S.st === 'listen' || S.st === 'rec' ? ' on' : ''}" data-sp="mic" aria-label="${on ? 'Stop' : 'Say the word'}"${rec && !canRec() ? ' disabled' : ''}>${IC_MIC}</button><span>${lab}</span></div>
+    ${S.url ? `<div class="spbar"><button data-sp="model">▶ Model</button><button data-sp="me">▶ Me</button></div>` : ''}
+    ${S.url && rec ? `<div class="spbar"><button data-sp="self0">Not yet</button><button class="main" data-sp="self1">Sounds the same</button></div>` : ''}
+    <div class="spbar">${!rec && canRec() ? `<button data-sp="rec">Record and compare</button>` : ''}<button class="${R && R.k === 'ok' ? 'main' : ''}" data-sp="next">${S.i < n - 1 ? 'Next word' : 'Finish'}</button></div>`;
+}
+const pNorm = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim();
+/* did the device understand the word? first guess = clear · another guess = almost · none = try again */
+function judge(c, alts){
+  const ok = [c.w, ...c.alt].map(x => pNorm(x).replace(/ /g, '')), hit = t => { const n = pNorm(t), p = n.split(' '); return ok.includes(n.replace(/ /g, '')) || (p.length <= 3 && p.some(x => ok.includes(x))); };
+  const i = alts.findIndex(hit); return i === 0 ? 'ok' : i > 0 ? 'almost' : 'miss';
+}
+function logPron(c, r, heard, via){
+  const o = PRS[c.id] || { n: 0, g: 0 }; o.n++; if (r === 'ok') o.g++; o.l = r; o.t = Date.now(); PRS[c.id] = o; store.set('pron', PRS);
+  const L = store.get('pronlog', []); L.push({ t: o.t, id: c.id, u: c.unit, tag: c.tag, r, h: heard || '', a: pAcc(), via }); store.set('pronlog', L.slice(-1000));
+  if (!SPEAK.first[c.id]) SPEAK.first[c.id] = r; logDay(); sfx(r === 'miss' ? 'bad' : 'ok');
+}
+function listenWord(){
+  const S = SPEAK, c = S.q[S.i]; speakHush(); S.res = null; S.st = 'wait'; drawSpeak();
+  const run = S.run, live = () => SPEAK === S && S.run === run, info = (h, t) => { if (!live()) return; S.run++; clearTimeout(S.to); S.sr = null; S.st = 'idle'; S.res = { k: 'info', h, t }; drawSpeak(); };
+  const sr = new SR(); S.sr = sr; sr.lang = pAcc() === 'us' ? 'en-US' : 'en-GB'; sr.maxAlternatives = 5; sr.interimResults = false; sr.continuous = false;
+  sr.onstart = () => { if (live()){ S.st = 'listen'; drawSpeak(); } };
+  sr.onresult = e => { if (!live()) return; const L = [...(e.results[0] || [])].map(x => x.transcript); if (!L.length || !pNorm(L[0])) return;
+    S.run++; clearTimeout(S.to); S.sr = null; try { sr.stop(); } catch {} const r = judge(c, L), h = pNorm(L[0]).slice(0, 40); S.st = 'idle'; logPron(c, r, h, 'sr');
+    S.res = r === 'ok' ? { k: 'ok', h: 'Clear! I understood “' + c.w + '”.' } : r === 'almost' ? { k: 'almost', h: 'Almost there', t: `At first I heard “${h}”. Say it once more, a little more clearly.` } : { k: 'miss', h: `I heard “${h}”`, t: 'Listen to the word again, read the tip and try once more.' };
+    drawSpeak(); };
+  sr.onerror = e => { const x = e.error; if (x === 'aborted') return info('The microphone stopped', 'Tap it and try again.');
+    if (x === 'service-not-allowed' || x === 'language-not-supported'){ SRBAD = true; return info('This device cannot check the word here', canRec() ? 'You can record yourself and compare with the model.' : ''); }
+    if (x === 'not-allowed') return info('The microphone is blocked', 'Allow the microphone for this app in your browser or phone settings.');
+    if (x === 'audio-capture') return info('No microphone found', '');
+    if (x === 'network') return info('No connection', 'Checking your pronunciation needs the internet.');
+    info('I didn\'t hear anything', 'Tap the microphone and speak close to your device.'); };
+  sr.onend = () => info('I didn\'t catch that', 'Tap the microphone and say only the word.');
+  S.to = setTimeout(() => { if (!live()) return; info('I didn\'t hear anything', 'Tap the microphone and try again.'); try { sr.abort(); } catch {} }, 9000);
+  try { sr.start(); } catch { info('The microphone is not ready', 'Wait a moment and try again.'); }
+}
+/* record and compare: the recording stays in memory and disappears with the next word */
+async function recordWord(){
+  const S = SPEAK; speakHush(); dropRec(); S.res = null; S.st = 'wait'; drawSpeak(); const run = S.run, live = () => SPEAK === S && S.run === run;
+  let ms; try { ms = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { if (live()){ S.st = 'idle'; S.res = { k: 'info', h: 'The microphone is blocked', t: 'Allow the microphone for this app in your browser or phone settings.' }; drawSpeak(); } return; }
+  if (!live()){ ms.getTracks().forEach(t => t.stop()); return; }
+  const bits = [], mr = new MediaRecorder(ms); S.ms = ms; S.mr = mr;
+  mr.ondataavailable = e => { if (e.data.size) bits.push(e.data); };
+  mr.onstop = () => { ms.getTracks().forEach(t => t.stop()); if (!live()) return; clearTimeout(S.to); S.mr = S.ms = null; S.st = 'idle';
+    if (bits.length) S.url = URL.createObjectURL(new Blob(bits, { type: mr.mimeType })); logDay(); drawSpeak(); if (S.url) playMe(); };
+  mr.start(); S.st = 'rec'; drawSpeak(); S.to = setTimeout(() => { if (live() && mr.state !== 'inactive') mr.stop(); }, 4000);
+}
+function playMe(){ const S = SPEAK; if (!S || !S.url) return; caStop(); if (S.me) S.me.pause(); S.me = new Audio(S.url); S.me.play().catch(() => {}); }
+function speakMic(kind){
+  const S = SPEAK;
+  if (S.st === 'rec'){ if (S.mr && S.mr.state !== 'inactive') S.mr.stop(); return; }
+  if (S.st !== 'idle'){ speakHush(); S.st = 'idle'; drawSpeak(); return; }
+  if (!store.get('pronok', false)){                // first time: say where the voice goes before the microphone opens
+    store.set('pronok', true); S.res = { k: 'info', h: 'Before you start', t: 'To check a word, your device\'s speech service (for example, Google or Apple) processes your voice. This app does not keep your recordings. Tap the microphone again to continue.' }; drawSpeak(); return; }
+  if (kind === 'rec' || SRBAD) recordWord(); else listenWord();
+}
+function speakAct(a, b){
+  if (a === 'list'){ const el = $('pl' + b.dataset.u); el.hidden = !el.hidden; b.textContent = el.hidden ? 'Word list' : 'Hide list'; b.setAttribute('aria-expanded', !el.hidden); return; }
+  const S = SPEAK; if (!S) return;
+  if (a === 'close') closeSpeak();
+  else if (a === 'mic' || a === 'rec') speakMic(a);
+  else if (a === 'model'){ if (S.me) S.me.pause(); speakModel(); }
+  else if (a === 'me') playMe();
+  else if (a === 'self1' || a === 'self0'){ const c = S.q[S.i]; logPron(c, a === 'self1' ? 'ok' : 'miss', '', 'self'); if (a === 'self1') speakNext(); else { dropRec(); S.res = { k: 'info', h: 'Good ear!', t: 'Listen again, read the tip and record it once more.' }; drawSpeak(); speakModel(); } }
+  else if (a === 'next') speakNext();
+}
+function speakNext(){ const S = SPEAK; speakHush(); dropRec(); S.i++; S.st = 'idle'; S.res = null; drawSpeak(); if (S.q[S.i]) speakModel(); }
+/* the accent you listen to is the accent the app checks */
+document.addEventListener('click', e => { const b = e.target.closest('#spIn .acc'); if (!b || !SPEAK) return; store.set('pronacc', b.dataset.acc); $('spIn').querySelectorAll('.acc').forEach(x => x.classList.toggle('sel', x === b)); }, true);
+document.addEventListener('keydown', e => { if (SPEAK && e.key === 'Escape') closeSpeak(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden && SPEAK && SPEAK.st !== 'idle'){ speakHush(); SPEAK.st = 'idle'; drawSpeak(); } });
+
 /* ===== My progress ===== */
 function openExFrom(k, id){
   const go = () => { const ex = BOOK.units[k].exercises[id]; if (!ex) return;
@@ -1799,6 +1986,7 @@ function renderProgress(){
     <div class="pstats"><div><b>${done}<small> / ${total}</small></b><span>exercises done</span></div>
       <div><b>${avg == null ? '–' : avg + '<small>%</small>'}</b><span>${W ? `right answers<em class="psub">${W.g} of ${W.n}</em>` : 'right answers'}</span></div>
       <a href="#words"><b>${ws.studied}<small> / ${ws.total}</small></b><span>words studied<em class="psub">${ws.learned} learned</em></span></a></div>
+    ${speakProgress()}
     <div class="pblock${bd ? ' done' : ''}"><div class="pbh"><span class="pbi">${IC_AWARD}</span><span><small>Block 1 · Units 1–3</small><b>${bd ? 'Completed!' : bp + '% complete'}</b></span></div>
       <span class="pbar"><i style="width:${bp}%"></i></span>
       ${bd ? certHTML() : `<p>Finish every exercise in Units 1, 2 and 3 to get your certificate.</p>
@@ -1842,6 +2030,9 @@ function appGuideHTML(){
   <ul><li><b>Warm-up (5 min):</b> open <i>Word list</i> for the unit, play a word and ask students for the meaning and an example of their own.</li>
     <li><b>Homework:</b> one short session every day is better than one long session a week. Ask students to show their <i>learned</i> number at the start of the lesson.</li>
     <li><b>Pronunciation:</b> students repeat each word after the voice. If the voice is not English: <i>iPhone/iPad Settings → Accessibility → Spoken Content → Voices → English</i>; Android: <i>Settings → Text-to-speech</i>.</li></ul>
+  <div class="kicker">Pronunciation practice</div>
+  <p><b>${PWORDS.length} single words</b>, 25 per unit: words that are new at B1+ and words students know but often say wrongly (<i>colleague, interesting, schedule</i>). Students listen, tap the microphone and say the word. The app says if it understood it, what it heard, and what to watch in that word. It checks if the word was <b>understood</b>; it does not score each sound.</p>
+  <p>It needs a microphone and an internet connection. If the device has no speech recognition, students record themselves and compare with the model. The app does not keep any recording.</p>
   <div class="kicker">2 · My progress</div>
   <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
     <li><b>Reading on a phone:</b> the <b>full screen</b> button (four corners) hides everything except the tools and the page. Pinch and double tap zoom as usual.</li>
@@ -1940,6 +2131,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-review]')){ startStudy(0, true); return; }
   const st = e.target.closest('[data-study]'); if (st){ startStudy(+st.dataset.study); return; }
   if (e.target.closest('[data-stclose]')){ closeStudy(); return; }
+  const sp = e.target.closest('[data-speak]'); if (sp){ startSpeak(+sp.dataset.speak, sp.dataset.one); return; }
+  const sa = e.target.closest('[data-sp]'); if (sa){ speakAct(sa.dataset.sp, sa); return; }
   const nv = e.target.closest('[data-stnav]'); if (nv){ goCard(+nv.dataset.stnav); return; }
   const rt = e.target.closest('[data-rate]'); if (rt){ rateCard(+rt.dataset.rate); return; }
   if (e.target.closest('[data-flip]')){ flipCard(); return; }
@@ -2958,6 +3151,7 @@ function resetUnit(k){
   Object.keys(BOOK.units[k].exercises || {}).forEach(id => { try { ['cando-', 'ans-', 'report-'].forEach(p => localStorage.removeItem(p + id)); } catch {} delete SCORES[id]; });
   store.set('scores', SCORES);
   ALLW.filter(c => c.unit === k + 1).forEach(c => delete SRS[c.id]); store.set('srs', SRS);
+  PWORDS.filter(c => c.unit === k + 1).forEach(c => delete PRS[c.id]); store.set('pron', PRS); store.set('pronlog', store.get('pronlog', []).filter(o => o.u !== k + 1));
   if (BLOCK1.includes(k)){ try { localStorage.removeItem('certDate'); } catch {} }
 }
 /* every way of opening a track shows the same sheet: track + its interactive exercise(s) */
@@ -3229,7 +3423,7 @@ if ('mediaSession' in navigator){
 }
 function route(){
   const v = (location.hash.slice(1) || 'home');
-  let ok = ['home','book','audio','search','saved','words','progress'].includes(v) ? v : 'home';
+  let ok = ['home','book','audio','search','saved','words','speak','progress'].includes(v) ? v : 'home';
   const m = v.match(/^unit-(\d+)$/);
   if (m && BOOK.units[m[1]-1]) ok = 'unit';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + ok));
@@ -3239,8 +3433,9 @@ function route(){
   else if (ok === 'unit') $('unitBody').innerHTML = '<a class="back" href="#book" style="padding:16px">‹ All units</a><p class="empty">This unit is coming soon.</p>';
   if (ok === 'home' || ok === 'book') renderGrid();
   if (ok === 'words') renderWords();
+  if (ok === 'speak') renderSpeak();
   if (ok === 'progress') renderProgress();
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok === 'words' || ok === 'progress' ? 'home' : ok)));
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok === 'words' || ok === 'speak' || ok === 'progress' ? 'home' : ok)));
   window.scrollTo(0,0);
   unitsMenu(false, true); requestAnimationFrame(placeBars);
 }
@@ -3565,7 +3760,7 @@ applyTeacher(); renderAll(); route();
 updateAppBadge();
 { let lastDay = dayKey();     // new day while the app was left open → refresh "to review" and the badge
   document.addEventListener('visibilitychange', () => { if (document.hidden) return; updateAppBadge();
-    if (dayKey() !== lastDay && !STUDY){ lastDay = dayKey(); renderAll(); if ($('v-words').classList.contains('on')) renderWords(); } }); }
+    if (dayKey() !== lastDay && !STUDY && !SPEAK){ lastDay = dayKey(); renderAll(); if ($('v-words').classList.contains('on')) renderWords(); } }); }
 if (current >= 0) load(current, false);
 /* installed app: let it turn with the phone even if it was installed when the app was fixed upright (the phone keeps that setting from the day of the install) */
 const freeTurn = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('any').catch(() => {}); } catch {} };
@@ -3574,7 +3769,7 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
   try {
     const hadCtl = !!navigator.serviceWorker.controller; let updPending = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {      // a new version of the app has taken over → load it
-      if (!hadCtl) return; if ((typeof STUDY !== 'undefined' && STUDY) || !audio.paused){ updPending = true; return; } location.reload(); });
+      if (!hadCtl) return; if ((typeof STUDY !== 'undefined' && (STUDY || SPEAK)) || !audio.paused){ updPending = true; return; } location.reload(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden && updPending) location.reload(); });
     navigator.serviceWorker.register('sw.js').then(reg => { document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); }); }).catch(()=>{});
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
@@ -3909,6 +4104,7 @@ swipeClose($('repIn'), () => $('rep').classList.remove('on'));
   down($('unitDone'), () => $('unitDone').firstElementChild, () => $('unitDone').classList.remove('on'));
   down($('tWelcome'), () => $('tWelcome').querySelector('.twin'), () => $('tWelcome').classList.remove('on'));
   down($('study'), () => $('stIn'), () => closeStudy(), true);
+  down($('speak'), () => $('spIn'), () => closeSpeak(), true);
   const tw = $('tWelcome').querySelector('.twin'); if (tw && !tw.querySelector('.dgrab')) tw.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>');
   new MutationObserver(() => { const st = $('stIn'); if ($('study').classList.contains('on') && !st.querySelector(':scope > .dgrab')) st.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>'); })
     .observe($('stIn'), { childList: true });
@@ -3922,7 +4118,7 @@ const SPRING = (() => {   // a real spring curve (critically damped with a hint 
     pts[pts.length - 1] = 1; return `linear(${pts.join(',')})`;
   } catch { return 'cubic-bezier(.2,.9,.25,1)'; }
 })();
-const viewOf = h => { h = (h || '#home').replace(/^#/, '') || 'home'; if (/^unit-\d+$/.test(h)) return 'unit'; return ['home', 'book', 'audio', 'search', 'saved', 'words', 'progress'].includes(h) ? h : 'home'; };
+const viewOf = h => { h = (h || '#home').replace(/^#/, '') || 'home'; if (/^unit-\d+$/.test(h)) return 'unit'; return ['home', 'book', 'audio', 'search', 'saved', 'words', 'speak', 'progress'].includes(h) ? h : 'home'; };
 const isRoot = h => ['home', 'book', 'audio', 'search', 'saved'].includes(viewOf(h));
 let NAV = [location.hash || '#home'], NAVPOP = false, lastDown = null, lastScroll = 0;
 const ORIGIN = {};
@@ -4037,7 +4233,7 @@ function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; loc
 /* back like on iPhone: swipe from the left edge; the screen follows the finger and the previous one slides in underneath */
 (() => {
   const strip = $('edgeBack'), dim = $('pdim'); let ps = null;
-  const prep = h => { const v = viewOf(h); try { if (v === 'home' || v === 'book') renderGrid(); if (v === 'progress') renderProgress(); if (v === 'words') renderWords(); } catch {} };
+  const prep = h => { const v = viewOf(h); try { if (v === 'home' || v === 'book') renderGrid(); if (v === 'progress') renderProgress(); if (v === 'words') renderWords(); if (v === 'speak') renderSpeak(); } catch {} };
   function start(){
     const cur = document.querySelector('.view.on'), hash = location.hash || '#home', target = NAV.length > 1 ? NAV[NAV.length - 2] : '#home', tv = $('v-' + viewOf(target));
     if (!cur || !tv || tv === cur) return false;
