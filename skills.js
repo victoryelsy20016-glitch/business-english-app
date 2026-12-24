@@ -8,7 +8,7 @@
 const SKILL_AREAS = { g: 'Grammar', v: 'Vocabulary', f: 'Useful expressions', l: 'Listening', r: 'Reading', w: 'Writing', p: 'Pronunciation' };
 const SKILL_LIST = {
   'g-prs': 'Present Simple', 'g-prc': 'Present Continuous', 'g-ps': 'Past Simple', 'g-pp': 'Present Perfect',
-  'g-indq': 'Indirect questions', 'g-polite': 'Polite requests', 'g-passive': 'The passive',
+  'g-indq': 'Indirect questions', 'g-polite': 'Polite requests', 'g-passive': 'The passive (present)', 'g-passp': 'The passive (past)',
   'g-modal': 'Modals for opinions and suggestions', 'g-fut': 'Future forms', 'g-c1': 'First conditional', 'g-phr': 'Phrasal verbs',
   'g-pc': 'Past Continuous', 'g-comp': 'Comparatives and superlatives', 'g-rep': 'Reported speech', 'g-c2': 'Second conditional',
   'g-trend': 'Describing trends', 'g-ppc': 'Present Perfect Continuous', 'g-c3': 'Third conditional',
@@ -16,7 +16,7 @@ const SKILL_LIST = {
   'v-u4': 'Meetings', 'v-u5': 'Phone and video calls', 'v-u6': 'Travel and events',
   'v-u7': 'Customer service', 'v-u8': 'Products and services', 'v-u9': 'Marketing and sales',
   'v-u10': 'Negotiating', 'v-u11': 'Trends and graphs', 'v-u12': 'Leadership and careers',
-  'f-u1': 'Starting and ending conversations', 'f-u2': 'Polite language on calls', 'f-u3': 'Showing a visitor around',
+  'f-u1': 'Starting and ending conversations', 'f-u2': 'Making and answering requests', 'f-u3': 'Showing a visitor around',
   'f-u4': 'Taking part in meetings', 'f-u5': 'Arranging and changing calls', 'f-u6': 'Small talk and travel situations',
   'f-u7': 'Dealing with complaints', 'f-u8': 'Presenting a product', 'f-u9': 'Reporting results',
   'f-u10': 'Making proposals', 'f-u11': 'Signposting a presentation', 'f-u12': 'Giving feedback',
@@ -39,7 +39,7 @@ const SKILL_MAP = {
   /* Unit 2 */
   u2a1b: 'r-gist', u2L2a: 'l-detail', u2a3: 'v-u2',
   u2a6: 'g-indq* g-indq* g-indq* g-polite*',
-  u2a7: 'g-indq g-indq g-indq g-polite g-polite g-polite',
+  u2a7: 'g-indq g-indq g-polite g-polite g-polite',
   u2a9: 'r-gist', u2a10: 'r-detail', u2a11: 'v-u2',
   u2a12: 'g-polite g-indq g-indq f-u2 f-u2 f-u2 g-polite f-u2',
   u2L13: 'p-inton', u2a16: 'w-org', u2a20: 'l-detail', u2L21: 'l-detail', u2a22: 'f-u2',
@@ -74,7 +74,7 @@ const SKILL_MAP = {
   u7a6: 'g-polite* g-polite* g-pc* g-ps* g-pc*',
   u7a7: 'g-pc g-polite g-ps g-pc g-polite g-polite',
   u7a9: 'r-gist', u7a10: 'r-detail', u7a11: 'v-u7', u7a12: 'g-pc f-u7 g-polite f-u7 g-polite',
-  u7L13: 'p-inton p-inton p-inton p-inton p-stress', u7a16: 'w-org', u7w22: 'w-formal',
+  u7L13: 'p-inton', u7a16: 'w-org', u7w22: 'w-formal',
   u7a20: 'l-gist', u7a21: 'l-detail', u7a22: 'f-u7',
   /* Unit 8 */
   u8a1b: 'r-detail', u8L2a: 'l-detail', u8a3: 'v-u8', u8a4: 'v-u8',
@@ -83,12 +83,12 @@ const SKILL_MAP = {
   u8a20: 'l-detail', u8a21: 'l-detail', u8a22: 'f-u8 g-comp g-comp f-u8 f-u8',
   /* Unit 9 */
   u9a1b: 'r-detail', u9L2a: 'l-detail', u9a3: 'v-u9', u9a4: 'v-u9',
-  u9a6: 'g-passive* g-rep* g-rep* g-rep* g-rep*',
-  u9a7: 'g-rep g-passive g-rep g-passive g-rep g-passive',
+  u9a6: 'g-passp* g-rep* g-rep* g-rep* g-rep*',
+  u9a7: 'g-rep g-passp g-rep g-passp g-rep g-passp',
   u9a9: 'r-detail', u9a10: 'r-detail', u9a11: 'v-u9', u9a12: 'f-u9', u9L13: 'p-num', u9a16: 'w-formal',
-  u9a20: 'l-detail', u9a21: 'l-detail', u9a22: 'g-rep g-rep g-rep g-passive f-u9',
+  u9a20: 'l-detail', u9a21: 'l-detail', u9a22: 'g-rep g-rep g-rep g-passp f-u9',
   /* Review 3 */
-  r3a2: 'r-detail', r3a4: 'l-detail', r3a5: 'g-polite g-comp g-comp g-passive g-rep',
+  r3a2: 'r-detail', r3a4: 'l-detail', r3a5: 'g-polite g-comp g-comp g-passp g-rep',
   /* Unit 10 */
   u10a1b: 'r-detail', u10L2a: 'l-detail', u10a3: 'v-u10', u10a4: 'v-u10',
   u10a6: 'g-c2* g-c2* g-c2* g-c2* g-c1*',

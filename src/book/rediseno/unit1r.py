@@ -235,9 +235,9 @@ def p10():
             ('career goal', 'My long-term career goal is to move into project management.'), ('make / build connections', 'Conferences are a great place to make connections.'),
             ('build rapport', "Asking about someone's work helps you build rapport."), ('follow up (with / on)', "I'll follow up with you by email. / Let's follow up on our call."),
             ('exchange contact details', 'Before we left, we exchanged contact details.'), ('networking event', 'I met my manager at a networking event.')]
-    left = [ex(3, 'Match the verbs 1–7 with the words a–h to make collocations.', 'i', 4, hs='u1a3',
+    left = [ex(3, 'Match the verbs 1–7 with the phrases a–h to make collocations.', 'i', 4, hs='u1a3',
                body=mrows([('exchange', 'g'), ('build', ''), ('follow up', ''), ('make', ''), ('gain', ''), ('take on', ''), ('achieve', ''), ('attend', '')],
-                          ['a networking event', 'useful connections', 'rapport with clients', 'your career goals', 'on a conversation', 'new responsibilities', 'contact details', 'relevant work experience'])),
+                          ['a networking event', 'a good first impression', 'rapport with clients', 'your career goals', 'on a conversation', 'new responsibilities', 'contact details', 'relevant work experience'])),
             box('str', 'Strategy · Learn word groups', "<p>Don't learn single words – learn the words that go with them. Write collocations in your notebook: <i>build rapport, follow up on a conversation, have a background in law</i>.</p>")]
     right = [ex(4, 'Complete the sentences with expressions from the table above.', 'i', 4, hs='u1a4', body=abc([f"I've worked in retail for ten years, but I'd like to change my&nbsp;{fb('career path', 26)} and become a nurse.", f"I know a lot about data analysis – it's my main&nbsp;{bl(30)}.",
                 f"Thanks for the meeting. I'll&nbsp;{bl(24)} on our discussion with a short email on Monday.", f'Small talk about hobbies helps you&nbsp;{bl(26)} with a new client.', f'Her&nbsp;{bl(28)} include planning events and managing the budget.'], 1, nums(5))),
@@ -261,7 +261,7 @@ def p11():
             ex(7, "Daniel's profile. Complete with the Present Simple, Present Perfect or Past Simple.", 'i', 6, hs='u1a7', body=abc([
                 f'Daniel&nbsp;{fb("works", 24)} (work) as a project manager for a solar energy company.', f'He {B("l")} (study) engineering in Munich from 2009 to 2014.', f'He {B("l")} (manage) projects in four countries so far.',
                 f'He {B("l")} (join) his current company in 2019.', f'He {B("l")} (live) in Hamburg since 2017.', f'Every month, he {B("l")} (visit) construction sites.',
-                f'In 2015, he {B("l")} (spend) six months in Chile.', f'{B("s")} you ever {B("l")} (give) a presentation in English?'], 1, nums(8)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
+                f'In 2015, he {B("l")} (spend) six months in Chile.', f'{B("s")} he ever {B("l")} (give) a presentation in Spanish?'], 1, nums(8)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
             ex(8, 'Write one true sentence about yourself in each tense. Read them to a partner, who asks a follow-up question.', 'ip', 4)]
     right = [box('gr', 'Check the rules', '<p><b>Present Simple</b> – your current job, routines and responsibilities.<br><i>I work … · She manages …</i> · currently, usually, every week</p><hr>'
                  '<p><b>Present Perfect</b> – experience up to now; situations that started in the past and continue.<br><i>have / has + past participle</i> · for, since, so far, ever, never</p><hr>'
@@ -318,23 +318,23 @@ def p14():
 <div><div class="nm">{n}</div><div class="ct">{c}</div></div></div>''' for s, n, c in (('leo', 'Leo Martins', 'São Paulo'), ('hana', 'Hana Kim', 'Seoul'), ('tom', 'Tom Clarke', 'Rotterdam')))
     left = [ex(16, 'Look at the name badges. Predict: what jobs might the three people have? What will they ask each other?', 'p', 3),
             ex(17, 'Listen to the episode. Choose the correct answer: a, b or c.', 'i', 3, audio='1.4', hs='u1a21', body=abc([
-                qopts('Where did Hana and Tom meet?', ['in London', '<b>at the summit</b>', 'in Seoul']),
-                qopts('How well do Hana and Tom know each other?', ['they met a few minutes ago', 'old colleagues', 'they are friends']),
-                qopts('Why does the conversation end?', ['Hana has to make a call', 'Leo needs to leave', 'a session is starting'])], 1, nums(3))),
+                qopts('Where does Tom work?', ['in London', '<b>in Rotterdam</b>', 'in Seoul']),
+                qopts('How well do Hana and Tom know each other?', ['They have just met.', 'They are old colleagues.', 'They are friends.']),
+                qopts('Why does the conversation end?', ['Hana has to make a call.', 'Leo needs to leave.', 'A session is starting.'])], 1, nums(3))),
             box('tip', 'Next in Connected', '<p>Episode 2: <i>You\'re on mute!</i> – Leo and Hana have their first video call.</p>', style='margin-top:4mm')]
     tk = ["Do you mind if I join you?", "May I introduce myself?", "What brings you to …?", "That must be challenging.", "I'd love to hear more about …", "Let's keep in touch.", "Sorry to interrupt, but …", "It's been really nice talking to you."]
     right = [lex(ex(18, 'Listen again and complete the table below. Then do activity 19.', 'i', 5, audio='1.4b', body=table(['Name', 'Job', 'Industry', 'Extra detail'], [[EXL + '&nbsp;Leo', 'marketing manager', 'food tech', 'launching in Asia'], ['Hana', '', '', ''], ['Tom', '', '', '']], 't mt wr keycol', ['20%', '27%', '23%', '30%']).replace('<tr><td class=k>' + EXL, '<tr class="exr"><td class=k>' + EXL, 1)), 'u1L22'),
              ex(19, 'Which expressions do the speakers use? Tick (✓) them. Then check your answers in the audioscript on page 156.', 'i', 3, hs='u1a23', body=cbs(tk, eg=True)),
              ex(20, 'What do you think happens next? Will Leo and Hana work together? Tell your partner.', 'p', 3)]
     body = f'''<div class="kick">Connected · Episode 1</div><h1>Do you mind if I join you?</h1>
-<div class="intro">Evening reception at an international trade summit. Leo doesn't know anyone in the room …</div>
+<div class="intro">Late afternoon at an international trade summit: a networking break before the last session. Leo doesn't know anyone there …</div>
 <div class="epb"><i>{r1kit.BI['next'].replace('#fff', '#14233b')}</i>Episode 1</div>
 <div class="cast">{avatars}</div>
 <div class="cols"><div class="col">{''.join(left)}</div><div class="col">{''.join(right)}</div></div>'''
     return UN.P(14, 'Connected · Episode 1', body)
 
-_c1 = [('#cfe0fa', 'blue', 'c'), ('#d3ecb9', 'green', 'f'), ('#bfe6e6', 'teal', 'e'), ('#dde2e9', 'grey', 'b'), ('#fddf8e', 'amber', 'a'), ('#f8c198', 'orange', 'd')]
-B21 = ('<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span><span class="sw" style="background:{c}"></span><span>{n}</span></div>' for i, (c, n, l) in enumerate(_c1)) + '</div>'
+_c1 = [('#cfe0fa', 'blue', 'c'), ('#bfe6e6', 'teal', 'e'), ('#fddf8e', 'amber', 'a'), ('#d3ecb9', 'green', 'f'), ('#f8c198', 'orange', 'd'), ('#dde2e9', 'grey', 'b')]
+B21 = ('<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else ""}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span><span class="sw" style="background:{c}">{['blue', 'teal', 'amber', 'green', 'orange', 'grey'].index(n) + 1}</span><span>{n}</span></div>' for i, (c, n, l) in enumerate(_c1)) + '</div>'
        + abc(['past career history', 'invitation to connect', 'name, role and location', 'interests and goals', 'current responsibilities', 'achievements'], 2).replace('repeat(2,1fr)', '1fr 1fr;margin-top:2.6mm', 1))
 
 def p15():
@@ -347,7 +347,7 @@ def p15():
              "<span class=hl6>I'm always happy to connect with people working in HR, training or educational technology, so please feel free to get in touch.</span></p>"
              '<div style="text-align:right;font-size:11px;color:#7b8796">114 words</div></div>')
     left = [model, '<div style="height:4mm"></div>',
-            ex(21, 'The model has six parts (colour-coded). Match each colour to its purpose.', 'i', 4, hs='u1a16', body=B21),
+            ex(21, 'The model has six parts (numbered and colour-coded). Match each part to its purpose.', 'i', 4, hs='u1a16', body=B21),
             ex(22, 'Find three linking expressions in the model. Which tense does Marta use in each part? And why?', 'p', 3)]
     right = [box('ul', 'Useful linking', '<p><b>Time</b> currently · before that · since then · in the future<br><b>Addition</b> as well as · in addition<br><b>Result</b> so · which means that</p>'),
              ex(23, 'Plan your profile. Make notes for each part.', 'i', 6, body=table(['Part', 'My notes'], [[EXL + '&nbsp; Who I am', 'name, job, city'], ['What I do now', ''], ['My background', ''], ['An achievement', ''], ['Interests / goals', ''], ['Invitation', '']], 't mt wr keycol', ['42%', '58%']).replace('<tr><td class=k>' + EXL, '<tr class="exr"><td class=k>' + EXL, 1)),

@@ -101,7 +101,7 @@ def mrows(rows, defs):
         r += f'<div class="mrow"><span class="no">{no}</span><span class="vb">{w}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span></div>'
     d = ''.join(f'<div><span class="ol">{chr(97 + i)})</span><span>{t}</span></div>' for i, t in enumerate(defs))
     return ('<style>.mrow{display:flex;align-items:center;gap:1.4mm;min-height:5.8mm;font-size:12.2px;white-space:nowrap}.mrow .no{flex:0 0 5mm;text-align:right}.mrow .vb{flex:0 0 27mm}'
-            '.mdef{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:.4mm 3mm;margin-top:2mm;font-size:11.4px;line-height:1.35}.mdef>div{display:flex;gap:1.2mm}.mdef .ol{flex:0 0 4mm;text-align:right}</style>'
+            '.mdef{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:.4mm 3mm;margin-top:2mm;font-size:12.2px;line-height:1.35}.mdef>div{display:flex;gap:1.2mm}.mdef .ol{flex:0 0 4mm;text-align:right}</style>'
             f'<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:0 2mm;margin-top:2mm">{r}</div><div class="mdef">{d}</div>')
 
 def dlgs(lines, w='11mm', fs='12.2px'):
@@ -156,9 +156,9 @@ def p63():
 <li><i style="background:#8fb0de"></i>planning an event</li><li><i style="background:#dd6a2a"></i>small talk abroad</li><li><i style="background:#e0a019"></i>giving recommendations</li></ul></div>
 <div class="crd pers" style="left:15mm;width:43mm"><div class="im">{photo('u6-event', 'A conference room being set up for an event', "", style="width:100%;height:100%")}</div><div class="nm"><b>Amara Okafor</b><br>Events, Lagos</div><span class="tg">A</span></div>
 <div class="crd pers" style="left:62mm;width:43mm"><div class="im">{photo('u6-airport', 'A departures board with delays at an airport', "", style="width:100%;height:100%")}</div><div class="nm"><b>Sara Weber</b><br>Sales, Hamburg</div><span class="tg">B</span></div>
-<div class="sticky" style="left:109mm;top:146mm;width:40mm;min-height:44mm;font-size:12.4px;line-height:1.5;padding:4.4mm 2.6mm 3mm 4mm;transform:rotate(-1.2deg);z-index:2">Asia trip – jet lag plan<br>– morning flight ✈<br>– NO sleep before 10&nbsp;p.m.!<br>– coffee, daylight, walk&nbsp;☀</div>
+<div class="sticky" style="left:109mm;top:146mm;width:40mm;min-height:44mm;font-size:12.4px;line-height:1.5;padding:4.4mm 2.6mm 3mm 4mm;transform:rotate(-1.2deg);z-index:2">Long-haul checklist ✈<br>– water, light meals<br>– daylight and a walk&nbsp;☀<br>– coffee!</div>
 <span class="tgx" style="left:107mm;top:143.6mm">C</span>
-<div class="crd gift"><div class="gh">Gift guide · Kenji Mori</div><div class="gb"><div>✓ something small from your city</div><div>✓ nice wrapping</div><div>✗ anything too expensive</div><div>✗ knives or clocks in some countries</div><p>Next trip: Mexico City, 3&nbsp;clients</p></div><b class="tg">D</b></div>
+<div class="crd gift"><div class="gh">Gift shop · Kyoto Station</div><div class="gb"><div>Green tea set</div><div>Hand-painted fan</div><div>Box of local sweets</div><div>Free gift wrapping</div><p>Open every day, 8.00–21.00</p></div><b class="tg">D</b></div>
 <div class="lower" style="top:201mm">{''.join(acts)}</div>"""
     return UN.P(63, '', body, dark=True)
 
@@ -179,14 +179,14 @@ def p64():
     d4b = dlgs([('LEO', f"Excuse me. My suitcase&nbsp;{gx(hnt, 16)} arrived."), ('AGENT', f"I'm sorry. Can I see your baggage&nbsp;{gp(1, 14)}, please?"),
                 ('LEO', "Here you are. It's a big black one."), ('AGENT', f"It's still in Tokyo. Could you&nbsp;{gp(2, 12)} in this form?"),
                 ('LEO', f"Sure. How long will it&nbsp;{gp(3, 12)}?"), ('AGENT', f"If it's on the morning flight, we'll&nbsp;{gp(4, 14)} it to your hotel.")], '13mm', '11.6px')
-    right = [ex(3, 'Match the words 1–8 with the definitions a–h.', 'i', 4, hs='u6a3', body=mrows([('boarding pass', 'd'), ('connecting flight', 'f'), ('jet lag', 'a'), ('itinerary', 'g'), ('venue', 'b'), ('catering', 'h'), ('guest list', 'c'), ('stand', 'e')],
-                ['tiredness after flying', 'where an event happens', 'the names of the guests', 'you show it to get on a plane', 'a space at a trade fair', 'a second flight', 'a detailed plan of a trip', 'food and drink'])),
+    right = [ex(3, 'Match the words 1–7 with the definitions a–h.', 'i', 4, hs='u6a3', body=mrows([('boarding pass', 'd'), ('connecting flight', 'f'), ('jet lag', 'a'), ('itinerary', 'g'), ('venue', 'b'), ('catering', 'h'), ('guest list', 'c'), ('stand', 'e')],
+                ['tiredness after flying', 'where an event is', 'a list of names', 'you show it at the gate', 'a space at a fair', 'a second flight', 'a plan of a trip', 'food and drink'])),
              ex(4, "Underline the correct word or expression in Leo's message to Hana.", 'i', 5, sub='a', hs='u6a4', body=msg),
              ex(4, "Leo's suitcase is not in Busan. Complete the conversation with the words in the box below. Then practise it in pairs.", 'ip', 5, sub='b', hs='u6a4b', body='<div class="wbox" style="margin-bottom:1.6mm">take · deliver · <s>hasn\'t</s> · fill · tag</div>' + d4b),
              ex(5, 'Tell a partner about your last trip. Use at least five words from the vocabulary box.', 'p', 5)]
     return UN.vocab(64, 'travel, hotels and events', 'On the road', rows,
         ('Gifts and hospitality', 'In Korea and Japan, people often give and receive gifts with both hands and may not open them at once. In Brazil or Mexico, people usually open a gift immediately and say thank you. In some countries, business gifts are not allowed at all. What is a good business gift from your country? What would you never give?'), right,
-        extra=box('ul', 'Useful language · Lost luggage', "<p style='font-size:11.4px;line-height:1.5'>My suitcase hasn't arrived. · Can I see your baggage tag? · Could you fill in this form? · How long will it take? · We'll deliver it to your hotel.</p>", style='padding-bottom:2mm'))
+        extra=box('ul', 'Useful language · Lost luggage', "<p style='font-size:11.4px;line-height:1.5'>I'd like to report a missing suitcase. · What does your bag look like? · Here's your reference number. · We'll call you as soon as it arrives.</p>", style='padding-bottom:2mm'))
 
 def p65():
     left = [ex(6, 'Read the sentences. Then answer the questions.', 'ip', 6, hs='u6a6', body=table(['First conditional', 'Phrasal verbs for travel'], [
@@ -194,7 +194,7 @@ def p65():
         ['<b>If</b> the flight <b>is</b> late, we<b>\'ll miss</b> the dinner.', 'The plane <b>took off</b> late. (left the ground)'],
         ['<b>Unless</b> we book today, the hotel <b>will</b> be full.', 'Can you <b>pick me up</b>? (collect by car)'],
         ['<b>When</b> I arrive, I<b>\'ll</b> call you.', 'I\'ll <b>drop</b> the bag <b>off</b>. (leave sth somewhere)']], 't mt') +
-        abc(['Which tense do we use after <i>if</i>? <b>The Present Simple.</b>', 'Which form do we use in the other part of the sentence?', 'What does <i>unless</i> mean?', 'In the last sentence, is the speaker sure that he will arrive?'], 1, nums(4))),
+        abc(['Which tense do we use after <i>if</i>? <b>The Present Simple.</b>', 'Which form do we use in the other part of the sentence?', 'What does <i>unless</i> mean?', 'In the sentence with <i>when</i>, is the speaker sure that he will arrive?'], 1, nums(4))),
         ex(7, 'Underline the correct option in each sentence.', 'i', 5, hs='u6a7', body=abc(["If the flight (<b><u>is</u></b> / will&nbsp;be) late, we'll miss the dinner.", "I'll call you when I (arrive / will&nbsp;arrive) at the hotel.",
             '(If / Unless) you book today, the hotel will be full.', "If you have time, you (love / will&nbsp;love) the fish market.", 'The plane took (out / off) at 23.40.',
             'Can you pick (me&nbsp;up / up&nbsp;me) at the airport?', 'We need to set (on / off) early tomorrow.'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
@@ -216,7 +216,7 @@ def p66():
     b9 = '<div class="abc" style="grid-template-columns:1fr;gap:1.6mm;margin-top:2.4mm">' + ''.join(f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{ans[i] if i == 0 else ""}</span><span>{h}</span></div>' for i, h in enumerate(heads)) + '</div>'
     left = [text, ex(9, 'Read the text. Write the paragraph (A–E) for each heading.', 'i', 4, hs='u6a9', body=b9)]
     right = [ex(10, 'Answer the questions.', 'i', 5, hs='u6a10', body=abc(["Why do you need one clear goal? <b>If you don't know why, your guests won't know either.</b>", 'What happens if you book the venue early?', 'What should you send to guests from abroad?', 'How long should speeches be?', 'What should you do within 48 hours?'], 1, nums(5))),
-             ex(11, 'Find words or phrases in the text that mean …', 'i', 4, hs='u6a11', body=abc(['completely reserved (B) <b>booked up</b>', 'food that some people can\'t or don\'t eat (C)', 'travel from place to place in a city (C)', 'contact someone again after an event (E)'], 1, nums(4))),
+             ex(11, 'Find words or phrases in the text that mean …', 'i', 4, hs='u6a11', body=abc(['completely reserved (B) <b>booked up</b>', 'special food that some guests need (C)', 'travel from place to place in a city (C)', 'contact someone again after an event (E)'], 1, nums(4))),
              box('tip', 'Over to you', '<p>Which tip is the most important? Think of an event you went to. Which tips did the organisers follow?</p>')]
     return UN.two(66, 'planning an event', 'Reading', 'Fewer speeches, more memories', left, right)
 
@@ -236,12 +236,12 @@ def p67():
         f'<div style="align-items:flex-start;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right;padding-top:1.2mm">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{l}</span><b style="flex:0 0 11mm;padding-top:.6mm">{w}</b><span style="padding-top:.6mm">{t}</span></div>'
         for i, (w, t, l) in enumerate(q12)) + '</div>'
         + abc([f'<s>{x}</s>' if j == 2 else x for j, x in enumerate(a12)], 1).replace('class="abc"', 'class="abc" style="margin-top:3mm;border-top:1px solid #dde3ea;padding-top:2mm"', 1).replace('style="margin-top:3mm;border-top:1px solid #dde3ea;padding-top:2mm" style="grid-template-columns:repeat(1,1fr)"', 'style="grid-template-columns:1fr;margin-top:3mm;border-top:1px solid #dde3ea;padding-top:2mm"', 1))
-    left = [ex(12, 'Leo meets Yuna Seo at the trade fair. Match the questions 1–4 with the answers a–f. Then listen and check.', 'ip', 6, audio='6.2', hs='u6a12', body=d12),
+    left = [ex(12, 'Leo meets Yuna Seo at the trade fair. Match the lines 1–4 with the replies a–f. Then listen and check.', 'ip', 6, audio='6.2', hs='u6a12', body=d12),
         box('str', 'Strategy · Safe small-talk topics', '<p><b>Safe:</b> the trip, the city, food, the event, sport, weather.<br><b>Risky with new contacts:</b> money and salaries, politics, religion, age, family problems. Ask open questions and listen for something to follow up.</p>')]
     pgs = ''.join(f'<div class="pg"><b>{a}</b><span>{b}</span></div>' for a, b in [('Start', 'a conversation on a safe topic.'), ('Ask for', 'and give one recommendation.'), ('End', 'politely and move on.')])
     b13 = abc(['check in <b>k + i</b>', 'pick it up', 'get on a plane', 'look around'], 1, nums(4)) + '<p style="font-size:11.2px;color:#5d6b7e">A consonant at the end of a word often links to a vowel at the start of the next word: <i>pi-ki-tup</i>.</p>'
     right = [lex(ex(13, 'Linking sounds. Listen. Which sounds link?', 'i', 4, audio='6.3', body=b13), 'u6L13'),
-             ex(14, 'Listen again and repeat the sentences. Then make your own sentences with <i>check in, drop it off, set off early</i>.', 'p', 3, audio='6.3'),
+             ex(14, 'Listen again and repeat the sentences. Then make your own sentences with <i>check in, drop it off, set off early</i>.', 'p', 3, audio='6.3b'),
              ex(15, 'Mingle. You are at a trade fair. Talk to three people for two minutes each.', 'c', 8, body=f'<div class="wbox" style="margin-top:2mm;font-size:12.6px;line-height:1.5">{pgs}</div>')]
     return UN.two(67, 'small talk abroad', 'Functional language · Pronunciation', 'Is this your first time here?', left, right,
                   top=box('ul', 'Useful language · Small talk and recommendations', ul, style='padding-bottom:2mm'), lw='50%')
@@ -268,8 +268,8 @@ def p68():
 def p69():
     left = [ex(16, 'Look at the photo. How does Leo look? What do you think happened to him?', 'p', 3),
             ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='6.4', hs='u6a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(f'<div><span class="ol">{n}</span><span><span class="cbx">{"✓" if n == EX else ""}</span>{t}</span></div>' for n, t in zip(nums(6), ['His phone died on the plane.', 'His suitcase went to Tokyo.', 'A taxi driver who spoke Portuguese helped him.', 'He took the metro to the hotel.', 'He bought a suit at the fair.', 'His suitcase arrives at the end.'])) + '</div>'),
-            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='6.4', hs='u6a21', body=lrows_ex(('Hana called Leo ten times.', True), ['Ji-woo solved a problem at a launch event.', 'It was sunny when Leo arrived.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
-    right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 161.', 'i', 4, hs='u6a22', body=abc(['A taxi driver picked me <b>up</b>.', f"If the airline doesn't find my bag, I'll&nbsp;{bl(22)} to buy a suit.", f"If they find it, they'll drop it&nbsp;{bl(22)} at your hotel.",
+            ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='6.4b', hs='u6a21', body=lrows_ex(('Hana called Leo ten times.', True), ['Ji-woo solved a problem at a launch event.', 'It was sunny when Leo arrived.', 'Min-jun arrived early for his interview.', 'Leo wants to hire Ji-woo.']))]
+    right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 161.', 'i', 4, hs='u6a22', body=abc(['A taxi driver picked me <b>up</b>.', f"If the airline doesn't find my bag today, I'll&nbsp;{bl(22)} to buy a suit too.", f"If they find it, they'll drop it&nbsp;{bl(22)} at your hotel.",
                 f'What will you do if a big event&nbsp;{bl(22)} wrong?', f'If you join Verdeo, what&nbsp;{bl(22)} you do in your first month?', f'Your suitcase has&nbsp;{bl(22)} from Tokyo!'], 1, nums(6))),
              ex(20, 'Discuss. Who would you hire, Ji-woo or Min-jun? And why? What question would you ask in a job interview?', 'g', 5)]
     return connected(68, 6, 'Lost in Busan', 'Leo has arrived in Busan for the food trade fair. He is meeting Hana at the Verdeo stand before the interviews for the marketing assistant job. But his journey was … interesting.',
@@ -311,7 +311,7 @@ def css(fn, extra, sub=()):
         return h[:i] + '<style>' + extra + '</style>' + h[i:]
     return f
 p64 = css(p64, """.p-voc table.t td{padding-top:1.4mm!important;padding-bottom:1.4mm!important;font-size:11.3px!important;line-height:1.32!important}.p-voc table.t col:first-child{width:41%!important}
-.p-voc div:has(>.mrow){grid-template-columns:43mm 1fr!important}.p-voc .mrow .vb{flex:1 1 auto!important}.p-voc .mrow{min-height:5.6mm!important}.p-voc .mrow .lbox{height:5.2mm}.p-voc .mdef{font-size:10.7px!important;grid-template-columns:auto auto!important;gap:.3mm 2mm!important;letter-spacing:-.01em;white-space:nowrap;margin-left:-3mm!important}.p-voc .ex{margin-bottom:2.6mm!important}
+.p-voc div:has(>.mrow){grid-template-columns:43mm 1fr!important}.p-voc .mrow .vb{flex:1 1 auto!important}.p-voc .mrow{min-height:5.6mm!important}.p-voc .mrow .lbox{height:5.2mm}.p-voc .mdef{font-size:12.2px!important;gap:.3mm 3mm!important;margin-left:0!important}.p-voc .ex{margin-bottom:2.6mm!important}
 .p-voc .doc .dh{padding:1.4mm 3mm!important}.p-voc .doc .db{padding:1.8mm 3mm!important;font-size:11.6px!important;line-height:1.5!important}.p-voc .doc .db *{font-size:inherit;line-height:inherit}.p-voc .wbox{padding:1.4mm 3mm!important;margin-top:1.4mm!important;margin-bottom:1.4mm!important}
 .p-voc .bx.cul,.p-voc .bx.ul{margin:0!important}.p-voc .bx .bb{font-size:11.4px!important;line-height:1.44!important}""")
 p66 = css(p66, ".page.p-rea .text.art p:first-of-type::first-letter{float:none;font:inherit;color:inherit;padding:0}.page.p-rea .text.art{margin-bottom:4.4mm!important}")

@@ -1883,7 +1883,14 @@ function bankOf(s){   // every question as { q, opts: [right, wrong …] } or { 
   if (BKC[s]) return BKC[s];
   const m = /^v-u(\d+)$/.exec(s); let L = [];
   if (m){ const d = (typeof WORDS !== 'undefined' ? WORDS : []).find(x => x.unit === +m[1]), C = d ? d.cards : [];
-    if (C.length >= 20) L = C.map((c, i) => ({ q: 'Which word or expression means “' + c.d + '”?', opts: [c.w, C[(i + 7) % C.length].w, C[(i + 13) % C.length].w] })); }
+    if (C.length >= 20){   // wrong options: two other cards of the same kind (word, phrase or sentence), new ones on every try; no definition question when the definition gives the answer away
+      const kind = w => /[.?!…]$/.test(w) || w.split(' ').length >= 4 ? 2 : w.includes(' ') ? 1 : 0, strip = w => w.replace(/\s*\(.*?\)/g, '').trim();
+      const STOP = ' a an the of to in on for and or with that who you your is are it at by be not from this very when what someone something people person one more than ';
+      const share = c => { const d = ' ' + c.d.toLowerCase().replace(/[^a-z]+/g, ' ') + ' '; return strip(c.w).toLowerCase().split(/[^a-z]+/).some(x => x.length > 2 && !STOP.includes(' ' + x + ' ') && d.includes(' ' + x + ' ')); };
+      L = C.map((c, i) => { const w = strip(c.w), at = share(c) ? c.ex.toLowerCase().indexOf(w.toLowerCase()) : -1;
+        const pool = C.filter((x, j) => j !== i && kind(x.w) === kind(c.w)), P = pool.length >= 2 ? pool : C.filter((x, j) => j !== i);
+        return { q: at >= 0 ? 'Which word or expression completes the sentence? “' + c.ex.slice(0, at) + '___' + c.ex.slice(at + w.length) + '”' : 'Which word or expression means “' + c.d + '”?',
+          get opts(){ const s = shuf(P).slice(0, 2); return [c.w, s[0].w, s[1].w]; } }; }); } }
   else L = (BK[s] || []).map(a => Array.isArray(a[1]) ? { q: a[0], ans: a[1] } : { q: a[0], opts: a.slice(1) });
   return BKC[s] = L;
 }
@@ -3340,7 +3347,7 @@ setTimeout(() => offlineSync(), 2500);
 
 /* ===== My books: the book icon in the header switches between books (more books can be added to LIBRARY) ===== */
 const LIBRARY = [
-  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B1+", cover: 'pages/cover-sm.jpg?v=b1p' },
+  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B1+", cover: 'pages/cover-sm.jpg?v=b1r' },
   { id: 'tb', title: 'Business English in Practice', ed: "Teacher's Book · B1+", cover: 'pages/tb-cover-sm.jpg?v=b1p', code: true },
 ];
 const curBook = () => isTeacher() ? 'tb' : 'sb';
@@ -3383,7 +3390,7 @@ function switchBook(id, first){
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
-  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg?v=b1p' : 'pages/cover-sm.jpg?v=b1p', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
+  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg?v=b1p' : 'pages/cover-sm.jpg?v=b1r', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
 const HAS_T = () => typeof TEACH !== 'undefined';

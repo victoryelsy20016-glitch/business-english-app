@@ -56,7 +56,7 @@ def sechead(sec, label, h1):
 
 _KICK = re.compile(r'<div class="kick[^"]*">(.*?)</div>\s*<h1[^>]*>(.*?)</h1>', re.S)
 
-STEP = 24.75
+STEP = 23.4   # 12 tabs end above the footer line (was 24.75: the last tab ran to the bottom edge)
 # v14: hero header on the left-hand pages. page -> photo, header height (mm), photo width / left / top (mm),
 # navy solid until g1 and clear at g2 (mm from the left edge), gap between header and content (negative = the first element overlaps the photo)
 HERO = {10: dict(img='foto/mesa.jpg', h=42, y=-53, gap=22.5),
@@ -137,7 +137,7 @@ def sunmoon(num):
         p = '<path d="M181.7 285.6A1.9 1.9 0 1 0 183.3 288.3A1.6 1.6 0 0 1 181.7 285.6Z"/>'
         col = '#a9bdd6'
     return f'<svg viewBox="0 0 210 297" style="position:absolute;left:0;top:0;width:210mm;height:297mm;z-index:0" fill="none" stroke="{col}" stroke-width=".22" stroke-linecap="round" stroke-linejoin="round">{p}</svg>'
-CLOCKS = [(321, 'São Paulo', '10:10 a.m.'), (958, 'Rotterdam', '3:10 p.m.'), (1593.5, 'Seoul', '10:10 p.m.')]   # x on the original 1915 px photo
+CLOCKS = [(321, 'São Paulo', '10.10 a.m.'), (958, 'Rotterdam', '3.10 p.m.'), (1593.5, 'Seoul', '10.10 p.m.')]   # x on the original 1915 px photo
 def clocks(num):
     """Unit 5, p. 60 (idea de Víctor): city names under the three wall clocks; relojes.py draws the hands."""
     if num != 60: return ''
@@ -939,3 +939,43 @@ if os.environ.get('PANO'): CSS += """
 #p24 .cols>.col:last-child .bx.next{margin-top:2mm!important}
 #p24 .doc,#p25 .doc{background:#fff;position:relative}
 """
+
+# Colour-coded model texts (Writing, ex. 21): every part also carries a number, so the task works in black and white too (24 dic. 2026).
+CSS += """.page{counter-reset:hlc}
+.page span[class^="hl"]::before{counter-increment:hlc;content:counter(hlc);display:inline-block;min-width:3.3mm;height:3.3mm;margin-right:1.1mm;border-radius:50%;background:#14233b;color:#fff;font:700 8px/3.3mm Inter;text-align:center;vertical-align:.4mm;font-style:normal}
+.ckey .sw{font:700 8.4px/4mm Inter;text-align:center;color:#14233b}"""
+
+# ---- Typography for print (24 dic. 2026): typographic apostrophes and quotes; quotations always in double quotes.
+import re as _re, html as _html
+_BLOCK = _re.compile(r'</?(p|div|td|th|li|br|h[1-6]|tr|table|ol|ul|section|small)\b', _re.I)
+def curly(h):
+    out = []; skip = 0; prev = ' '; open1 = False
+    for tok in _re.split(r'(<[^>]+>)', h):
+        if not tok: continue
+        if tok.startswith('<'):
+            m = _re.match(r'<(/?)(style|script|svg)\b', tok, _re.I)
+            if m: skip += -1 if m.group(1) else 1
+            if _BLOCK.match(tok): prev = ' '; open1 = False
+            out.append(tok); continue
+        if skip > 0: out.append(tok); continue
+        t = tok.replace('&#39;', "'").replace('&quot;', '"').replace('&#x27;', "'")
+        t = _re.sub(r'(?<=[A-Za-z0-9])–(?=[A-Za-z0-9])', '\u2060–\u2060', t)   # a–h, 1–7, 14.00–16.00 never break at the dash
+        res = []; i = 0; n = len(t)
+        while i < n:
+            ch = t[i]
+            if ch == '&':
+                j = t.find(';', i)
+                if j != -1 and j - i <= 8:
+                    ent = t[i:j + 1]; res.append(ent); prev = ' ' if ent == '&nbsp;' else 'x'; i = j + 1; continue
+            nxt = t[i + 1] if i + 1 < n else ' '
+            if nxt == '&' and t.startswith('&nbsp;', i + 1): nxt = ' '
+            sp = prev.isspace() or prev in '([{–—-/'
+            if ch == '"': ch = '“' if sp else '”'
+            elif ch == "'":
+                if sp and nxt.isalnum(): ch = '“'; open1 = True
+                elif open1 and not nxt.isalnum(): ch = '”'; open1 = False
+                else: ch = '’'
+            res.append(ch); prev = ch; i += 1
+        out.append(''.join(res))
+    return ''.join(out)
+CSS += ".page p,.page li,.page td,.page .q,.page .intro,.page .abc span,.page .bb,.page .db,.page h1,.page h2,.page h3{text-wrap:pretty}"

@@ -20,10 +20,11 @@ YN = ['Yes, they decide this', 'No']
 
 TRACKS = [
  {'id': '4.1', 'title': 'Meetings at Verdeo', 'src': '', 'script':
+  
   "ANA: I'm Ana, from Production. Every morning at seven we have a stand-up meeting on the factory floor – ten minutes, no chairs. It works well, but the problem is the noise from the machines. Sometimes the people at the back can't hear a thing.\n"
+  "LEO: Hi, Leo here. In Marketing we have a team meeting every Friday morning. Twelve people, one hour. The problem is that the same three people talk all the time – and we never reach a decision!\n"
   "RAFAEL: Rafael, from Finance. Once a month I organise the budget review with all the department heads. It's important, but it always runs over time. Last month it took nearly three hours, because people didn't read the figures before the meeting.\n"
-  "HELENA: I'm Helena, from HR. We have a lot of hybrid meetings now – every week, I'd say – with some people in the room and some people at home. The biggest problem is the sound. The people at home often can't hear the people in the room.\n"
-  "LEO: Hi, Leo here. In Marketing we have a team meeting every Friday morning. Twelve people, one hour. The problem is that the same three people talk all the time – and we never reach a decision!"},
+  "HELENA: I'm Helena, from HR. We have a lot of hybrid meetings now – every week, I'd say – with some people in the room and some people at home. The biggest problem is the sound. The people at home often can't hear the people in the room."},
  {'id': '4.2', 'title': "Leo's team meeting", 'src': '', 'script':
   "LEO: So, the packaging for Korea. What do you think, Bia?\n"
   "BIA: I think we should use green. It's our brand colour and –\n"
@@ -33,10 +34,11 @@ TRACKS = [
   "LEO: That's a good point. Why don't we test two designs with Korean customers?\n"
   "BIA: OK. So, to sum up: two designs, one online test, then we decide."},
  {'id': '4.3', 'title': 'Stress for contrast', 'src': '', 'script':
-  "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n"
-  "2 A: So we need two influencers? B: No, we need THREE.\n"
-  "3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n"
-  "4 A: Should we test it in Seoul? B: No, we should test it ONLINE."},
+  
+  "EX A: Is the launch in September? B: No, it's in NOVEMBER.\n"
+  "1 A: So we need two influencers? B: No, we need THREE.\n"
+  "2 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n"
+  "3 A: Should we test it in Seoul? B: No, we should test it ONLINE."},
  {'id': '4.4', 'title': 'Connected · Ep. 4: Any other business?', 'src': '', 'script':
   "MARINA: Good morning, everyone. Let's get started – we've got a lot to cover. Rafael is taking the minutes, and Hana is joining us from Seoul. Can you hear us, Hana?\n"
   "HANA: Loud and clear. Good evening from Seoul!\n"

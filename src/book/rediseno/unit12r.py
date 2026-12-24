@@ -178,7 +178,7 @@ def task(num, h1, scen, steps, left, right):
 def p130():
     acts = [ex(1, 'Look at the photo. What are they talking about? Who has helped you most in your career or studies?', 'p', 3, sub='a'),
         ex(1, "Read Leo's profile. Then answer the questions.", 'i', 3, sub='b', hs='u12a1b', body=abc(["What is Leo's job now? <b>Head of Asia.</b>", 'Where is he based?', 'How long has he been working for Verdeo?', 'How big is his team?'], 1, nums(4))),
-        ex(1, 'Where would you like to be in five years? What do you need to get there?', 'p', 4, sub='c')]
+        ex(1, 'Where do you see yourself in five years? What do you need to get there?', 'p', 4, sub='c')]
     cells = [('Based in', 'Seoul<br>(since last June)'), ('With Verdeo', 'for 5 years'), ('Team', '22 people · Korea, soon Japan'), ('Reports to', 'Marina Lopes,<br>CEO')]
     body = f"""{OC}<style>.opk2,.opt2{{margin-left:9mm}}.opv{{margin-left:9mm}}.lp .gg{{grid-template-columns:1.1fr .8fr 1.15fr .95fr!important}}.lp .qt{{border-top:1px solid #d5dde7;padding:1.8mm 4.4mm 2.2mm;font:italic 12.6px/1.4 "Source Serif 4";color:#14233b}}</style>{hero('u12-terraza', -10)}
 <div class="opu">UNIT</div><div class="opn">12</div><div class="opv"></div>
@@ -201,7 +201,7 @@ def p131():
 <li><i style="background:#1e5cab"></i>setting goals</li><li><i style="background:#b5463c"></i>job interviews</li>
 <li><i style="background:#1f86c9"></i>planning your career</li></ul></div>
 {bosses}
-<div class="sticky" style="position:absolute;left:143mm;top:149mm;width:52mm;box-sizing:border-box;transform:rotate(1.6deg);font-size:13.4px;line-height:1.45;z-index:4">A good boss …<br>✓ listens<br>✓ trusts<br>✓ gives feedback<br>✓ helps you grow</div>
+<div class="sticky" style="position:absolute;left:143mm;top:149mm;width:52mm;box-sizing:border-box;transform:rotate(1.6deg);font-size:13.4px;line-height:1.45;z-index:4">A good boss …<br>? is always right<br>? knows every answer<br>? works the longest hours<br><b>True or false?</b></div>
 <div class="lower" style="top:200mm">{''.join(acts)}</div>"""
     return UN.P(131, '', body, dark=True)
 
@@ -217,7 +217,7 @@ def p132():
                 "Ruth's (promotion / <b><u>leadership style</u></b>) is very open – she always asks for our ideas.",
                 'Good managers (relocate / empower) their teams, so people can make their own decisions.',
                 'A simple "thank you" can (motivate / delegate) people more than money.',
-                'Every Friday, my manager would (give feedback / set a goal) on our work.',
+                'Every Friday, my manager (gives feedback / sets a goal) on our work.',
                 'At the start of the year, we each (empower / set a goal) and then check it in December.',
                 'Be honest about your (strengths and weaknesses / work-life balance): "I\'m great with numbers, but I need to work on deadlines."']), 1, nums(6))),
              ex(4, "Complete Ji-woo's goals with words from the table on the left.", 'i', 5, hs='u12a4', body=goals),
@@ -252,7 +252,7 @@ def p134():
     left = [text, '<div style="height:3.4mm"></div>' + ex(9, 'Read the text. Write the paragraph (A–D) for each heading.', 'i', 4, hs='u12a9', body=heads([('Old ideas', 'A'), ('Culture', ''), ('Feeling safe', ''), ('Three things good leaders do', '')]))]
     right = [ex(10, 'Answer the questions.', 'i', 5, hs='u12a10', body=abc(['In paragraph A, what did people use to think about leaders? <b>They were born, not made.</b>', 'In paragraph B, what was the most important factor in successful teams? Write two words.',
                  'In paragraph C, what does <i>delegate</i> mean? Answer in one sentence.', 'In paragraph C, how often do good leaders give feedback? Write one word.', 'In paragraph D, what do the best international leaders learn to do? Write one word.'], 1, nums(5))),
-             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u12a11', body=abc(['a reason that helps something happen (B) <b>factor</b>', 'not worried about what others will think (B)', 'develop, become better (C)', 'change to suit a new situation (D)'], 1, nums(4))),
+             ex(11, 'Find words in the text that mean …', 'i', 4, hs='u12a11', body=abc(['a reason that helps something happen (B) <b>factor</b>', 'protected, not in danger (B)', 'develop, become better (C)', 'working well and quickly (D)'], 1, nums(4))),
              box('tip', 'Over to you', '<p>Think of the best leader you know. Which of the three things in paragraph C do they do?</p>')]
     return UN.two(134, 'describing leadership styles', 'Reading', 'Quiet leaders', left, right)
 
@@ -276,13 +276,13 @@ def p135():
         ('LEO', f"Then let's make that your&nbsp;{fl(5, 'g', 4)} for next quarter.")], '15mm', '11.8px')),
             box('str', 'Strategy · STAR answers', '<p>When an interviewer asks <i>Tell me about a time when&nbsp;…</i>, answer in four steps: <b>S</b>ituation, <b>T</b>ask, <b>A</b>ction (what <i>you</i> did), <b>R</b>esult (with a number).</p>')]
     right = [lex(ex(13, 'Sounding confident. Listen. You hear each sentence twice (a and b). Tick (✓) the confident version.', 'i', 4, audio='12.3', body=abrows_ex(("I'm very interested in this position.", 'a'), ["I've been leading a team of twelve people.", 'My greatest strength is solving problems.', "I'm ready to take on a new challenge.", "I'd be happy to relocate."]) + '<p style="font-size:11.2px;color:#5d6b7e">A clear fall sounds confident. A rise can sound unsure.</p>'), 'u12L13'),
-             ex(14, 'Listen again and repeat in a confident voice.', 'p', 3, audio='12.3'),
+             ex(14, 'Listen again and repeat in a confident voice.', 'p', 3, audio='12.3b'),
              ex(15, 'Prepare a STAR answer to one question. Tell it to your partner in one minute.', 'p', 8, body=abc(['Tell me about a problem you solved.', 'Tell me about a team project.', 'Tell me about a mistake you learned from.']))]
     return UN.two(135, 'giving feedback · job interviews', 'Functional language · Pronunciation', 'One thing you could improve is …', left, right,
                   top=box('ul', 'Useful language · Feedback and interviews', ul, style='padding-bottom:2mm'), lw='50%')
 
-_c12 = [('#cfe0fa', 'blue', 'c'), ('#fddf8e', 'amber', 'd'), ('#bfe6e6', 'teal', 'b'), ('#d9bfa3', 'brown', 'a')]
-B21 = '<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span><span class="sw" style="background:{c}"></span><span>{n}</span></div>' for i, (c, n, l) in enumerate(_c12)) + '</div>' + abc(['closing', 'experience', 'reason for writing', 'strengths and fit'], 2).replace('repeat(2,1fr)', '1fr 1fr;margin-top:2.6mm', 1)
+_c12 = [('#cfe0fa', 'blue', 'c'), ('#bfe6e6', 'teal', 'b'), ('#fddf8e', 'amber', 'd'), ('#d9bfa3', 'brown', 'a')]
+B21 = '<div class="ckey" style="grid-template-columns:repeat(2,1fr)">' + ''.join(f'<div style="grid-template-columns:5mm 7mm 4mm auto"><span class="{"exl" if i == 0 else ""}" style="text-align:right">{"EX" if i == 0 else ""}</span><span class="lbox{" x" if i == 0 else ""}">{l if i == 0 else ""}</span><span class="sw" style="background:{c}">{['blue', 'teal', 'amber', 'brown'].index(n) + 1}</span><span>{n}</span></div>' for i, (c, n, l) in enumerate(_c12)) + '</div>' + abc(['closing', 'experience', 'reason for writing', 'strengths and fit'], 2).replace('repeat(2,1fr)', '1fr 1fr;margin-top:2.6mm', 1)
 T24 = table(['STAR', 'My notes'], [[EXL + '&nbsp; Situation', 'Last year, a big order went to the wrong customer.'], ['Task', ''], ['Action', ''], ['Result', '']], 't mt wr keycol', ['30%', '70%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
 
 def p136():
@@ -292,13 +292,13 @@ def p136():
         '<span class="hl3">I am particularly good at solving problems under pressure, and I enjoy working with partners from different cultures. I speak Korean, English and some Japanese, and I would be happy to relocate to Tokyo.</span>',
         '<span class="hl4">I would welcome the opportunity to discuss my application at an interview. Thank you for your time.<br>Yours sincerely,<br>Ji-woo Park</span>'])
     ad = '<div class="sticky" style="position:relative;transform:rotate(-1.2deg);font-size:13.2px;margin:2.4mm 0 4mm;width:96%">JOB · Events Coordinator<br>Global conference company&nbsp;·&nbsp;Lisbon<br>– events for 300+ guests<br>– English + one other language<br>– problem-solver, team player<br>– apply with CV + cover letter</div>'
-    left = [m, '<div style="height:3.4mm"></div>', ex(21, 'Match each colour in the letter to its part.', 'i', 3, hs='u12a16', body=B21),
+    left = [m, '<div style="height:3.4mm"></div>', ex(21, 'Match each part of the letter (1–4) to its content.', 'i', 3, hs='u12a16', body=B21),
             ex(22, "What words does Ji-woo use for these? Find them in the letter above.", 'i', 4, hs='u12a17', body=abc([
                 'the Present Perfect Continuous for her job&nbsp;<b style="white-space:nowrap">have been working</b>', f'the same tense for her campaigns&nbsp;{bl(20)}',
                 f'her best result, with a number&nbsp;{bl(30)}', f'a word for "move to another city for work"&nbsp;{bl(20)}'], 1, nums(4)))]
     right = [box('ul', 'Useful phrases', "<p><b>Reason</b> I am writing to apply for the position of&nbsp;… advertised on / in&nbsp;…<br><b>Experience</b> For the past&nbsp;… years, I have been working as&nbsp;… · In my current role, I&nbsp;…<br><b>Strengths</b> I am particularly good at&nbsp;… · I would bring&nbsp;… to your team.<br><b>Closing</b> I would welcome the opportunity to&nbsp;… · Thank you for your time. · Yours sincerely,</p>"),
              box('str', 'Strategy · Match the advert', '<p>Underline the three most important things in the job advert. Then give one example from your experience for each – with a number if you can. Keep it to one page.</p>'),
-             ex(23, 'Read the job advert. Write a cover letter (150–180 words). Use the four parts of the model. Write in your notebook.', 'i', 15, body=ad + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+             ex(23, 'Read the job advert. Write a cover letter (about 120 words). Use the four parts of the model. Write in your notebook.', 'i', 15, body=ad + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(137, 'planning your career', 'Writing', 'A cover letter', left, right, intro='A cover letter answers one question for the employer: why you, for this job? Keep it short, specific and confident.')
 
 def p137():
@@ -309,7 +309,7 @@ def p137():
                 ('What job does Ji-woo get?', ['Head of People', 'Marketing Manager for Japan', 'Head of Asia'], 1),
                 ('Who offers Ji-woo the job?', ['Leo', 'Hana', 'Marina'], 2),
                 ('Why is Leo still wearing the shirt?', ["It's his lucky shirt.", 'It was a present.', "It's comfortable."], 0)], one=(0, 1, 2, 3, 4)))]
-    right = [ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='12.4', hs='u12a21', body=lrows_ex(("Leo thinks it's the best job he has ever had.", True), ['Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', "Ji-woo's interview was last week."])),
+    right = [ex(18, 'Listen again. True or false? Then do activity 19.', 'i', 5, audio='12.4b', hs='u12a21', body=lrows_ex(("Leo thinks it's the best job he has ever had.", True), ['Hana has been building the team since June.', "Ji-woo's interview answer followed the STAR method.", 'Marina tells Ji-woo to delegate more.', "Ji-woo's interview was last week."])),
              ex(19, 'Complete what they say. Then check your answers in the audioscript on page 167.', 'i', 4, hs='u12a22', body=abc(["We've been working non-<b>stop</b> since the GoMart deal.", f"She's been&nbsp;{bl(22)} all week for the Japan launch.", f"She's been doing half of that job for&nbsp;{bl(18)} already.",
                 f"I won't let you&nbsp;{bl(16)}.", f"If you'd asked for help last year, you&nbsp;{bl(20)} have been so tired.", f"If you hadn't hired Ji-woo, we wouldn't have&nbsp;{bl(18)} our Japan manager."], 1, nums(6))),
              ex(20, 'Discuss. Which character has changed most since Unit 1? And why? Where will they be in five years?', 'g', 5)]
@@ -335,7 +335,7 @@ def p139():
         ('Receiving feedback', "Thanks, that's useful. · Could you give me an example?"),
         ('Interviews', "I've been working as&nbsp;… for&nbsp;… · My greatest strength is&nbsp;… · STAR: Situation, Task, Action, Result"),
         ('Cover letters', 'I am writing to apply for&nbsp;… · I would welcome the opportunity to&nbsp;…')],
-        'Present Perfect Continuous · third conditional', [['PPC', "I<b>'ve been working</b> here for a year."], ['simple for results', "I<b>'ve written</b> three reports."],
+        'Present Perfect Continuous · third conditional', [['Present Perfect Continuous', "I<b>'ve been working</b> here for a year."], ['simple for results', "I<b>'ve written</b> three reports."],
         ['third conditional', "If I <b>hadn't moved</b>, I <b>wouldn't have learned</b> Korean."], ['short forms', "If I<b>'d known</b>, I<b>'d have called</b>."]],
         'for · since · How long&nbsp;…? · all day · lately',
         'Interactive exercises for this unit: career words, the Present Perfect Continuous, the third conditional and the final episode.',

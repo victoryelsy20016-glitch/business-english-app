@@ -31,7 +31,7 @@ def p39():
             + ex(3, 'You are Tom. Write a reply to Diego (80–100 words). Answer his questions and ask one of your own.', 'i', 12,
                  body='<p style="font-size:11.2px;color:#5d6b7e;margin-top:1.6mm">Journey: about 35 days · No refrigeration needed below 25&nbsp;°C · List of documents: attached</p><div class="lines">' + '<div></div>' * 7 + '</div>'))
     checks = ["I work here since 2019. → <b>I've worked here since 2019.</b>", 'Could you tell me where is the lab?', 'She is working in Finance for six years.', 'Would you mind to call me back?', 'The bars are pack by machines.',
-              'We are needing a new assistant.', 'Do you know does Tom speak Portuguese?', 'Diego is responsible of logistics.', 'What do you do at the moment? – I write a report.',
+              'We are needing a new assistant.', 'Do you know does Tom speak Portuguese?', 'Diego is responsible of logistics.', 'What do you do at the moment? – I\'m writing a report.',
               'Nice to meet you. – Nice to meet you, too. What is your work?']
     rows = [[EXL + '&nbsp; Date', 'Monday 2 June']] + [[a, ''] for a in ['Start time', 'Go to', 'Bring', 'First meeting with']]
     tb = table(['Induction day', 'Notes'], rows, 't wr mt keycol', ['42%', '58%']).replace('<tr><td class=k>' + EXL, '<tr class="exr"><td class=k>' + EXL, 1)

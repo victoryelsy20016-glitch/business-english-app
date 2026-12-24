@@ -12,6 +12,7 @@ UN = RUnit(2, 'Workplace Communication', 18)
 SH = 'box-shadow:0 2mm 6mm rgba(0,0,0,.28)'
 import re
 EXL = '<span class="exl">EX</span>'
+RKX = ' style="text-align:center;font-weight:700;line-height:5.6mm;background:#fff7dc"'
 LOCAL_CSS = """<style>
 .ex.au{margin-left:0}
 .ex .q .ach{display:inline-flex;align-items:center;gap:.8mm;vertical-align:.2mm;margin-right:1.8mm;padding:.1mm 1.6mm .1mm 1mm;border-radius:1.2mm;background:#fdf1dc;color:#c0812a;font:800 9.4px/1.5 Montserrat}
@@ -92,8 +93,9 @@ def lrows(items, box=LB, cls=''):
 def qi(q, opts):
     """Question with its options a) b) c) on one line (saves space and keeps the options together)."""
     return f'{q}<div style="padding-left:1mm">' + ' &nbsp; '.join(f'<span style="white-space:nowrap">{chr(97 + i)}) {o}</span>' for i, o in enumerate(opts)) + '</div>'
-def nlines(items):
-    return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="nl"><span class="no">{i + 1}.</span><div>{t}<div class="wl"></div></div></div>' for i, t in enumerate(items)) + '</div>'
+def nlines(items, eg=None):
+    first = f'<div class="nl"><span class="no exl" style="padding-top:1mm">EX</span><div>{eg[0]}<div class="wl" style="font-weight:700;color:#16202e;line-height:6mm;white-space:nowrap;font-size:12.2px">{eg[1]}</div></div></div>' if eg else ''
+    return '<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + first + ''.join(f'<div class="nl"><span class="no">{i + 1}.</span><div>{t}<div class="wl"></div></div></div>' for i, t in enumerate(items)) + '</div>'
 def dlg2(lines, size='12.4px'):
     return f'<div class="dlg" style="font-size:{size}">' + ''.join(f'<b>{a}</b><span>{b}</span>' for a, b in lines) + '</div>'
 def wgrp(label, n=2):
@@ -155,8 +157,8 @@ def p18():
 {mcard('D', 108, 182.5, 25.5, '<b>Text message</b> · Pedro', '<span class="bub">hey! reminder – team meeting tmrw 10am, room&nbsp;3. bring the sales figures!</span>')}
 <div class="lower l18" style="top:226mm">
 {ex(1, 'Look at messages A–D. Which are formal? Which are informal? How do you know?', 'p', 4, sub='a')}
-{ex(1, 'What does each message ask for? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['information about recruitment', 'a call back', 'a document', 'a reminder about a meeting'], 2, ['1.', '3.', '2.', '4.'])
-    + '<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'<span class="rl">{c}</span><span class="rk s"></span>' for c in 'ABCD') + '</div>')}
+{ex(1, 'What is each message about? Match.', 'i', 3, sub='b', hs='u2a1b', body=abc(['a document', 'information about recruitment', 'a meeting', 'a call back'], 2, ['1.', '3.', '2.', '4.'])
+    + '<div style="font-size:12.8px;margin-top:2.4mm">' + ' &nbsp; &nbsp; '.join(f'{EXL + "&nbsp;" if c == "A" else ""}<span class="rl">{c}</span><span class="rk s"{RKX if c == "A" else ""}>{"3" if c == "A" else ""}</span>' for c in 'ABCD') + '</div>')}
 {ex(1, 'Which channel would you use to …', 'p', 3, sub='c', body=abc(['ask a quick question?', 'send a contract?', 'apologise to a client?'], 3, ['1.', '2.', '3.']))}
 </div>"""
     return UN.P(18, '', body, dark=True)
@@ -187,10 +189,10 @@ def p20():
             ('get back to someone', 'Can I get back to you on that tomorrow?'), ('keep someone in the loop', 'Please keep me in the loop about the launch.'), ('touch base', "Let's touch base again next Friday."),
             ('schedule a call', 'Could we schedule a call for Monday?'), ('flag an issue', "I'd like to flag an issue with the delivery date."), ('chase someone up (informal)', 'I need to chase up the designer – no logo yet!')]
     tr = ''.join(f'<tr><td class="k">{a}</td><td>{b}</td></tr>' for a, b in rows)
-    left = [ex(3, 'Complete the messages with the correct form of expressions from the table above.', 'i', 5, hs='u2a3', body=ol([
-                f"Hi Ana, {gb(chr(73) + chr(39) + 've', 22)} the new price list. Let me know if anything is missing.", f"Sorry for the delay – {gb(chr(73) + chr(39) + 'll', 24)} to you by Thursday.",
+    left = [ex(3, 'Complete the messages with the correct form of expressions from the table above.', 'i', 5, hs='u2a3', body=abc([
+                f"Hi Ana, I've&nbsp;<span class=\"blank f\" style=\"width:20mm\">attached</span> the new price list to this email. Let me know if anything is missing.", f"Sorry for the delay – {gb(chr(73) + chr(39) + 'll', 24)} to you by Thursday.",
                 f"Could you {bl(20)} me in the loop? I'd like to know how the launch is going.", f"Emma hasn't sent the quote yet. {gb(chr(73) + chr(39) + 'll', 20)} her {bl(11)} this afternoon.",
-                f"The meeting is on Monday. {gb(chr(73) + chr(39) + 'll', 38)} on Sunday evening so nobody forgets."])),
+                f"The meeting is on Monday. {gb(chr(73) + chr(39) + 'll', 38)} on Sunday evening so nobody forgets."], 1, nums(5))),
             ex(4, 'Which expressions are about … <b>a)</b> emails? <b>b)</b> meetings and calls? <b>c)</b> both? Make three lists.', 'p', 4, body=wgrp('a) emails') + wgrp('b) meetings and calls') + wgrp('c) both'))]
     right = [ex(5, 'Ask and answer with a partner.', 'p', 5, body=ol(['How many emails and chat messages do you get on a normal day?', 'Do you often reply to all? When is it a good idea?',
                                                                   'Who do you copy in on your emails? And why?', 'Do you prefer to call or write when there is a problem?'])),
@@ -210,8 +212,8 @@ def p21():
                 ['Wait a moment.', '<b>Would you mind</b> wait<b>ing</b> a moment, please?'], ['Help me with the slides.', '<b>I was wondering if you could</b> help me with the slides.']], 't mt vt', ['40%', '60%'])
                 + ol(['What happens to the word order in the polite questions?', 'Where is <i>does</i> in the direct question? What happens to it in the polite version?', 'When do we use <i>if</i>?', 'Which form comes after <i>Would you mind …</i>?'], 'li tight')),
             ex(7, 'Make the questions and requests more polite. Use the words in brackets. Add <i>please</i> where it fits.', 'i', 6, hs='u2a7', body=nlines([
-                'Where is the meeting room? (Could you tell me …)', 'Has Tom sent the quote? (Do you know if …)', 'When does the delivery arrive? (Do you know …)',
-                'Call me back. (Could you …)', 'Check the figures. (Would you mind …)', 'Can you help me? (I was wondering if …)']) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
+                'Has Tom sent the quote? (Do you know if …)', 'When does the delivery arrive? (Do you know …)',
+                'Call me back. (Could you …)', 'Check the figures. (Would you mind …)', 'Can you help me? (I was wondering if …)'], eg=('Where is the meeting room? (Could you tell me …)', 'Could you tell me where the meeting room is?')) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', '<p><b>Indirect questions</b><br>After <i>Could you tell me … / Do you know …</i>, use statement word order (subject + verb). No <i>do / does / did</i>.<br><i>Could you tell me where the office <b>is</b>?<br>Do you know when the train <b>leaves</b>?</i></p>'
                  '<p>For yes/no questions, use <b>if</b> or <b>whether</b>.<br><i>Do you know <b>if</b> Hana is free?</i></p><hr>'
                  '<p><b>Polite requests</b> – from less to more polite:<br>Can you …? → Could you …? → Would you mind + <b>-ing</b>? → I was wondering if you could …</p>'),
@@ -259,7 +261,7 @@ def p23():
                ('E', f"{ch(6, 'No problem', 'No worry')}. Would you mind {ch(7, 'sending', 'to send')} me an email when you&nbsp;know?"), ('L', f"{ch(8, 'Yes, I mind', 'Not at all')}. I'll do it by Friday."), ('E', 'Perfect. Thanks, Leo.')], '12.2px')
     left = [ex(12, 'Emma Visser from Nordhaven Shipping calls Leo. Underline the correct expression in each line. Then listen and check.', 'ip', 6, audio='2.2', hs='u2a12',
                body=dl)]
-    right = [lex(ex(13, 'Polite intonation. Listen to each request twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body='<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="arow"><span class="no{" exl" if i == 0 else ""}">{"EX" if i == 0 else f"{i}."}</span><span class="tx">{t}</span>{AB.replace("<i></i>b", "<i class=\"on\"></i>b") if i == 0 else AB}</div>' for i, t in enumerate(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'])) + '</div>'
+    right = [lex(ex(13, 'Polite intonation. Listen to each sentence twice. Which version sounds friendly – <b>a</b> or <b>b</b>?', 'i', 4, audio='2.3', body='<div style="margin-top:2mm;font-size:12.9px;line-height:1.4">' + ''.join(f'<div class="arow"><span class="no{" exl" if i == 0 else ""}">{"EX" if i == 0 else f"{i}."}</span><span class="tx">{t}</span>{AB.replace("<i></i>b", "<i class=\"on\"></i>b") if i == 0 else AB}</div>' for i, t in enumerate(['Could you send me the file?', 'Would you mind waiting a moment?', 'Sorry, could you repeat that?', 'Thanks so much!'])) + '</div>'
                  + '<p style="font-size:11.2px;color:#5d6b7e">A friendly voice goes up and down more. A flat voice can sound bored or even rude – even when the words are polite.</p>'), 'u2L13'),
              ex(14, 'Listen again and repeat the friendly versions.', 'p', 3, audio='2.3b'),
              ex(15, 'Role-play. Student A makes a request; Student B says yes, says no politely or asks for more time. Then swap.', 'p', 6,
@@ -274,9 +276,9 @@ def p24():
     left = [ex(16, 'Look at the photo. How do you think Leo feels? What will they talk about?', 'p', 3),
             ex(17, 'Listen to the episode and tick (✓) the true sentences.', 'i', 4, audio='2.4', hs='u2a20', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(
                 f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm">{CBX.format("✓" if n == EXL else "")}<span>{t}</span></span></div>' for n, t in zip(nums(6), [
-                'It is evening in Seoul.', "Hana hasn't read Leo's email yet.", "Verdeo's launch is in September.", 'Hana wants a long, detailed job description.',
-                'Tom apologises for interrupting.', 'Tom has a question for Leo too.'])) + '</div>'),
-            ex(18, 'Listen again. The summary below has five mistakes. Find them and correct them. Then do activity 19.', 'i', 5, audio='2.4b', hs='u2L21',
+                'It is evening in Seoul.', "Hana has already read Leo's email.", "Verdeo's launch is in September.", 'Hana wants a long, detailed job description.',
+                'Tom apologises for being late.', 'Tom has a question for Leo too.'])) + '</div>'),
+            ex(18, 'Listen again. The summary below has five more mistakes. Find them and correct them. Then do activity 19.', 'i', 5, audio='2.4b', hs='u2L21',
                body=f'<div class="doc" style="margin-top:2.4mm"><div class="dh"><b>Summary</b> · Episode 2</div><div class="db" style="line-height:2.2!important;font-size:12.4px">Hana asks Leo to send a job description, and Leo says he can send it on {EXL}&nbsp;<s>Friday</s>&nbsp;<b>Wednesday</b>. The new marketing assistant will probably work two days a week in the office. The recruitment process usually lasts about four weeks. Then Tom joins the call: he would like Hana to send him a report. Leo promises to email Tom the prices tomorrow. At the end, Hana tells Leo to check his camera next&nbsp;time.</div></div>')]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 157.', 'i', 4, hs='u2a22', body=abc(['Thanks for <b>staying</b> late, Hana.', f"You'd&nbsp;{bl(16)} a marketing assistant, right?",
                 f'Could you tell me how long the process usually&nbsp;{bl(16)}?', f'Would Wednesday&nbsp;{bl(12)} OK?', f'Can I get&nbsp;{bl(14)} to you on that?', f"Let's touch&nbsp;{bl(14)} again next Friday?"], 1, nums(6))),
@@ -321,10 +323,10 @@ def p26():
     inbox = ''.join(f'<div style="display:flex;gap:2.6mm;border:1.2px solid #dde3ea;border-radius:2mm;padding:1.6mm 2.6mm;margin-bottom:2mm;font-size:11.6px;line-height:1.45">{icon(k)}'
                     f'<div><div style="font:700 11.6px Montserrat">{h}</div>{t}</div></div>' for k, h, t in msgs)
     st = ''.join(f'<div>{i + 1}. {a}<small>{b}</small></div>' for i, (a, b) in enumerate([('Prioritise', '5 min'), ('Choose the channel', '3 min'), ('Respond', '15 min'), ('Compare', '5 min')]))
-    right = [ex(24, 'Prioritise the messages. Complete the table below.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[EXL, '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(1, 5)], 't mt wr', ['11%', '19%', '22%', '48%']).replace('<tr><td>' + EXL + '</td>', '<tr class="exr"><td>' + EXL + '</td>', 1)),
+    right = [ex(24, 'Prioritise the messages. Complete the table below.', 'i', 8, body=table(['No.', 'Urgent? (✓)', 'Channel', 'My action'], [[EXL + '&nbsp;1', '✓', 'email', 'send the invoice today']] + [[str(i), '', '', ''] for i in range(2, 6)], 't mt wr', ['15%', '18%', '21%', '46%']).replace('<tr><td>' + EXL + '&nbsp;1</td>', '<tr class="exr"><td style="white-space:nowrap">' + EXL + '&nbsp;1</td>', 1)),
              ex(25, 'Write replies to messages 1 and 5. Use polite requests and indirect questions.', 'i', 10),
              ex(26, 'Role-play. Student A: call Kraft Packaging about message 3. Nobody answers, so leave a voicemail: say who you are, what you need (the boxes before the 20th) and how to reach you. Student B: you work for Kraft Packaging. Listen, then call back.', 'p', 5),
-             ex(27, 'Compare your decisions with another pair. Did you choose the same channels? Why / why not?', 'g', 5)]
+             ex(27, 'Compare your decisions with another pair. Did you choose the same channels? Explain why / why not.', 'g', 5)]
     chk = ['I answered the most urgent message first.', 'My emails have clear subject lines.', 'I chose the right channel for each message.', 'I said no politely when necessary.',
            'I used polite requests (Could you …? Would you mind …?).', 'I gave a deadline or a next step.']
     body = f'''<div class="kick amber">Real-world task</div><h1>Back to work: clear your inbox</h1>
@@ -344,7 +346,7 @@ def p27():
         'Indirect questions · polite requests', [['wh- questions', 'Could you tell me where the&nbsp;office&nbsp;<b>is</b>?'], ['yes/no questions', 'Do you know <b>if</b> Hana is free?'],
                                                  ['requests', 'Would you mind <b>sending</b> it today?']],
         'No <i>do / does / did</i> in indirect questions · <i>mind</i> + <i>-ing</i>',
-        'Interactive exercises for this unit: vocabulary, indirect questions, the voicemail and Episode 2.',
+        'Interactive exercises for this unit: vocabulary, indirect questions and Episode 2.',
         ['choose the right channel for different messages.', 'make polite requests and answer them.', 'ask for information with indirect questions.',
          'leave and understand a voicemail.', 'write a clear, polite request email.', 'say no or ask for more time without sounding rude.'])
     h = h.replace('margin:1mm 0 2mm">How well', 'margin:4mm 0 2mm">How well')

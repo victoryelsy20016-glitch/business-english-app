@@ -23,20 +23,30 @@ TRACKS = [
   "MARINA: Any negative comments?\n"
   "LEO: Some told us it was a bit expensive, and one customer said she couldn't find the bars in convenience stores."},
  {'id': '9.3', 'title': 'Numbers and percentages', 'src': '', 'script':
-  "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 5:1 – five to one"},
+  
+  "EX 1.8 million – one point eight million\n"
+  "1 9.4% – nine point four per cent\n"
+  "2 65% – sixty-five per cent\n"
+  "3 12,500 – twelve thousand five hundred\n"
+  "4 two thirds\n"
+  "5 5:1 – five to one"},
  {'id': '9.4', 'title': 'Connected · Ep. 9: Going viral', 'src': '', 'script':
+  
   "JI-WOO: Leo! Leo, look at this!\n"
   "LEO: What is it?\n"
-  "JI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\n"
+  "JI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched eight hundred thousand times. Eight hundred thousand!\n"
   "LEO: In two days? That's amazing.\n"
   "JI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\n"
-  "LEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\n"
-  "MS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director of new products.\n"
+  "LEO: Sold out? So we need more stock – fast. … Wait, my phone.\n"
+  "[Leo answers his phone]\n"
+  "LEO: Hello, Leo Martins.\n"
+  "MS HAN: Mr Martins, this is Seo-yeon Han from GoMart. I'm the director of new products.\n"
   "LEO: Ms Han, good morning.\n"
   "MS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\n"
   "LEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, together with Korean customers.\n"
   "MS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\n"
-  "LEO: We'd be delighted. Thank you.\n[Leo ends the call]\n"
+  "LEO: We'd be delighted. Thank you.\n"
+  "[Leo ends the call]\n"
   "JI-WOO: GoMart? Four thousand stores?\n"
   "LEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\n"
   "JI-WOO: They say it tastes like home – but healthier.\n"

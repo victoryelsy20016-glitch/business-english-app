@@ -24,8 +24,8 @@ def p146():
         + '<p class="sm" style="margin-top:2mm">modal + infinitive without <i>to</i> · no <i>-s</i>: <i>she should</i> (not <i>shoulds</i>)</p>')
     l += box('tip', 'mustn\'t or don\'t have to?', '<p><i>You <b>mustn\'t</b> share the figures.</i> → Don\'t do it! It\'s not allowed.<br><i>You <b>don\'t have to</b> come.</i> → It isn\'t necessary, but you can.</p>')
     r = box('gr', '5 · Future forms (p. 55)', table(['Form', 'Use', 'Example'], [
-        ['Present Continuous', 'arrangements', 'I\'<b>m meeting</b> Tom at ten.'], ['going to', 'plans, intentions', 'We\'<b>re going to</b> hire two people.'],
-        ['going to', 'prediction from evidence', 'It\'s <b>going to</b> rain.'], ['will', 'decision now, offer, promise', 'I\'<b>ll</b> call you back.'],
+        ['Present Continuous', 'arrangements', 'I<b>\'m meeting</b> Tom at ten.'], ['going to', 'plans, intentions', 'We<b>\'re going to</b> hire two people.'],
+        ['going to', 'prediction from evidence', 'It<b>\'s going to</b> rain.'], ['will', 'decision now, offer, promise', 'I<b>\'ll</b> call you back.'],
         ['will', 'prediction, opinion', 'I think it <b>will</b> work.']], 't', ['31%', '33%', '36%'])
         + '<p class="sm" style="margin-top:2mm">Timetables can use the Present Simple: <i>The flight <b>leaves</b> at 23.40.</i></p>')
     r += box('tip', 'Questions about the future', '<p><i>What <b>are you doing</b> on Friday?</i> (arrangements)<br><i>What <b>are you going to</b> do about it?</i> (plans)<br><i><b>Will</b> you be at the fair?</i> · <i><b>Shall</b> I send the link?</i> (offer)</p>')

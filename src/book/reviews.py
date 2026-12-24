@@ -156,7 +156,7 @@ R2 = {
  'listen_q': 'Listen to Ji-woo\'s voicemail for Leo. Complete the notes.',
  'listen_rows': ['Venue', 'Date and time', 'Number of guests', 'Guest list needed by', 'Speaker at 7.30&nbsp;p.m.'],
  'check': [("We didn't ___ a decision – let's meet again on Monday.", ['reach']), ('Sorry, you\'re breaking ___. Can you hear me?', ['up']),
-           ("If you book early, you'll ___ a better price.", ['get']), ("I'm ___ Tom at the airport at ten. It's all arranged.", ['meeting']),
+           ("If you book early, you'll ___ a better price.", ['get', 'find']), ("I'm ___ Tom at the airport at ten. It's all arranged.", ['meeting']),
            ('Can you pick me ___ at the station?', ['up']), ("Sorry, could I just come ___ here? I have a quick question.", ['in'])],
  'track': {'id': 'R2', 'title': "Review 2 · Ji-woo's voicemail", 'src': '', 'script':
    "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and our CEO, Marina Lopes, will say a few words at half past seven. Call me back when you can. Bye!"},
@@ -178,7 +178,7 @@ R2 = {
  'med2_model': 'Basically, option A is the best: it\'s early in São Paulo, but …',
  'med3_q': 'Work in groups of three. Student A explains something from Units 4–6 (e.g. future forms, the first conditional, an agenda). Student B explains it again to Student C in their own words. Student C checks with the book.',
  'cul_title': 'Working across time zones', 'cul_tk': 'From a business blog', 'cul_h': 'When your team never sleeps',
- 'cul_text': ["For international teams, time zones can be the biggest challenge. When it's 9 a.m. in São Paulo, it's 1 p.m. in Rotterdam and 9 p.m. in Seoul. Somebody is always tired, hungry or about to go home.",
+ 'cul_text': ["For international teams, time zones can be the biggest challenge. When it's 9 a.m. in São Paulo, it's 1 p.m. in Rotterdam (winter time) and 9 p.m. in Seoul. Somebody is always tired, hungry or about to go home.",
    "Successful teams share the pain: they rotate meeting times, so the same people don't always join at midnight. They record meetings for colleagues who can't attend, and they use written updates for anything that doesn't need a conversation.",
    "They also agree on \"quiet hours\" when nobody expects an answer. A message at 11 p.m. is fine – an angry follow-up at 11.05 is not."],
  'cul_photo': ('r2-culture', 'Three world clocks above a busy office', 'Photorealistic photo, three wall clocks labelled São Paulo, Rotterdam and Seoul above a modern open-plan office, a woman on a late-evening video call with colleagues in daylight on screen, warm lamp light, 3:2'),
@@ -210,16 +210,16 @@ R3 = {
  'strat': ('Strategy · Record yourself', 'Record one answer from the game on your phone. Listen and check: grammar, pronunciation and tone. Then record it again – you\'ll hear the difference!'),
  'skills_title': 'Happy customers',
  'read_q': 'Read the customer review. Then answer the questions.',
- 'read_doc': mail('<b>★★★★☆</b> Jun, Seoul · <i>Verdeo Sesame & Honey Bar</i>', [
+ 'read_doc': mail('<b>★★★★☆</b> Jun, Seoul · <i>Verdeo Sesame & Ginger Bar</i>', [
      "I was looking for a healthy snack for my office when a colleague gave me one of these. It's much less sweet than most bars and nearly as filling as a sandwich.",
-     "My first box was damaged when it arrived, so I called customer service. The agent apologised, told me she would send a new box, and it was delivered the next day – with a free sample of the yuzu flavour! I'm docking one star because the pack is still hard to open."]),
+     "My first box was damaged when it arrived, so I called customer service. The agent apologised, told me she would send a new box, and it was delivered the next day – with a free sample of the yuzu flavour! I'm taking off one star because the pack is still hard to open."]),
  'read_items': ['Where did Jun first try the bar?', 'How is it different from most bars?', 'What was the problem with the first box?', "Why isn't the review five stars?"],
  'read_talk': 'Have you ever written an online review? Was it positive or negative? And why?',
  'listen_q': 'Listen to a customer call. Complete the notes.',
  'listen_rows': ['Problem', 'Best before date', 'Solution', 'Flavour chosen', 'Store'],
- 'check': [("I'm afraid there ___ to be a problem with your order.", ['seems']), ('Would you mind ___ me the photos?', ['sending']),
+ 'check': [("I'm afraid there ___ to be a problem with your order.", ['seems']), ('Would you mind ___ (send) me the photos?', ['sending']),
            ("It's ___ far the best product on the market.", ['by']), ("It isn't as cheap ___ the basic model.", ['as']),
-           ('The campaign was ___ in May.', ['launched']), ('She ___ me that she loved the new flavour.', ['told'])],
+           ('The campaign was ___ (l…) in May.', ['launched']), ('She ___ me that she loved the new flavour.', ['told'])],
  'track': {'id': 'R3', 'title': 'Review 3 · A customer call', 'src': '', 'script':
    "AGENT: Good afternoon, Verdeo customer service. This is Sara. How can I help?\n"
    "CUSTOMER: Hello. I bought a box of your sesame bars at a Hanbit store yesterday, and two of the bars were broken.\n"
@@ -239,7 +239,7 @@ R3 = {
  'listen_gap': [('Problem: two bars were ___', ['broken']), ('Best before: the twelfth of ___', ['june']), ('Solution: two new ___, free of charge', ['boxes']),
    ('Flavour chosen: ___', ['yuzu']), ('Store: near ___ Station', ['gangnam'])],
  'med_title': 'Pass it on',
- 'med1_q': "The product team asks: 'What do customers say about our packs?' Read the long review. Write a short summary for the team (40–60 words).",
+ 'med1_q': 'The product team asks: "What do customers say about our packs?" Read the long review. Write a short summary for the team (40–60 words).',
  'med1_src': ('Online review (extract)', "Honestly, I really, really wanted to love these bars, and taste-wise I absolutely do – the black rice one is incredible – but every single time I try to open the pack at my desk I end up tearing the whole thing, crumbs everywhere, and my colleagues laugh at me. Also, it says 'resealable', but once it's torn it obviously doesn't close any more. Smaller issue: the text on the back is tiny. Please fix the pack and I'll buy a box every week!"),
  'med1_start': 'Hi team, a quick summary of the review: …',
  'med_strat': ('Find the main point', 'Long reviews mix feelings and facts. Underline the facts (what the problem is, what the customer wants), leave out the feelings, and start your summary with the most important point.'),
@@ -267,7 +267,7 @@ R3 = {
 
 # ===================== REVIEW 4 · Units 10–12 =====================
 R4 = {
- 'eg_on': True, 'read_ex': 'Japan.', 'listen_ex': 'Head of People', 'cul_ex': 'Employers want people who can use English with confidence.',
+ 'eg_on': True, 'read_ex': 'Japan.', 'listen_ex': 'Head of People', 'cul_ex': 'The language of the next job.',
  'r': 4, 'units': '10–12', 'p': 140,
  'game_title': 'The final deal', 'winner': 'The first player to reach FINISH gets the job!',
  'board': [('START', 'st'), ('Make a proposal with <i>What if we …?</i>', ''), ('Give your bottom line for selling your car.', ''), ('Finish: <i>If I won a million euros, …</i>', ''),
@@ -281,7 +281,7 @@ R4 = {
  'skills_title': 'A new job',
  'read_q': 'Read the job advert. Then answer the questions.',
  'read_doc': mail('<b>Verdeo Snacks · Seoul</b> · Job advert', [
-     "<b>Marketing Manager, Japan launch</b> – Verdeo has been growing fast in Korea, and next year we're launching in Japan.",
+     "<b>Marketing Manager, Japan launch</b> – Verdeo has been growing fast in Korea, and this year we're launching in Japan.",
      "You'll lead a team of four, work closely with our Head of Asia and present results to the board every quarter. You have at least one year's marketing experience in Asia, excellent English and you love working across cultures. Japanese is a plus, not a must.",
      "Apply by 31 May with your CV and a cover letter. Interviews will take place in Seoul in June."]),
  'read_items': ['Which country is Verdeo launching in next?', 'How big is the team?', 'Is Japanese necessary?', 'Where will the interviews take place?'],
@@ -290,9 +290,9 @@ R4 = {
  'listen_rows': ["Hana's job", 'Team now', 'Team in December', 'Sales growth last year', 'New market this year'],
  'check': [("If you order 20,000 bars, we'll ___ you a discount.", ['give']), ('If I ___ you, I would accept the offer.', ['were']),
            ('Sales rose ___ 20% in March.', ['by']), ("Let's move ___ to the next slide.", ['on']),
-           ("I've been ___ here for a year now.", ['working']), ("If I hadn't missed that flight, I ___ have met her.", ["wouldn't", 'would not'])],
+           ("I've been ___ (work) here for a year now.", ['working']), ("If I had missed that flight, I ___ have met her.", ["wouldn't", 'would not'])],
  'track': {'id': 'R4', 'title': "Review 4 · Hana's welcome talk", 'src': '', 'script':
-   "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."},
+   "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand per cent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."},
  'read_title': 'The job advert', 'read_quiz': [
    ('Which country is Verdeo launching in next?', ['Korea', 'Japan', 'China'], 1),
    ('How big is the team?', ['twelve people', 'four people', 'twenty-two people'], 1),
@@ -307,16 +307,16 @@ R4 = {
  'med1_start': 'Hi! The GoMart contract in simple words: …',
  'med_strat': ('Explain, don\'t translate', 'With legal or technical texts, don\'t translate word by word. Ask: <i>What does this mean for my colleague?</i> Then say it with everyday words and examples.'),
  'med2_q': 'Your team asks: "How are we doing?" Look at the graph and describe the trend in four sentences.',
- 'med2_visual': '<svg viewBox="0 0 300 120" style="width:100%;margin-top:2mm"><g stroke="#e3e7ee"><line x1="30" y1="10" x2="290" y2="10"/><line x1="30" y1="45" x2="290" y2="45"/><line x1="30" y1="80" x2="290" y2="80"/><line x1="30" y1="105" x2="290" y2="105"/></g><polyline fill="none" stroke="#1ea898" stroke-width="3" points="40,100 80,96 120,70 160,48 200,18 240,40 280,42"/><g font-size="9" fill="#5d6b7e" font-family="Inter"><text x="34" y="117">Dec</text><text x="74" y="117">Jan</text><text x="114" y="117">Feb</text><text x="154" y="117">Mar</text><text x="194" y="117">May</text><text x="234" y="117">Jul</text><text x="274" y="117">Aug</text><text x="2" y="14">90k</text><text x="2" y="49">60k</text><text x="2" y="84">30k</text></g></svg><div style="color:#7b8796;font-size:10.6px">Verdeo Korea · bars sold per month</div>',
+ 'med2_visual': '<svg viewBox="0 0 300 120" style="width:100%;margin-top:2mm"><g stroke="#e3e7ee"><line x1="30" y1="10" x2="290" y2="10"/><line x1="30" y1="45" x2="290" y2="45"/><line x1="30" y1="80" x2="290" y2="80"/><line x1="30" y1="105" x2="290" y2="105"/></g><polyline fill="none" stroke="#1ea898" stroke-width="3" points="40,100 70,96 100,70 130,48 190,18 250,40 280,42"/><g font-size="9" fill="#5d6b7e" font-family="Inter"><text x="34" y="117">Dec</text><text x="94" y="117">Feb</text><text x="154" y="117">Apr</text><text x="214" y="117">Jun</text><text x="274" y="117">Aug</text><text x="2" y="14">90k</text><text x="2" y="49">60k</text><text x="2" y="84">30k</text></g></svg><div style="color:#7b8796;font-size:10.6px">Verdeo Korea · bars sold per month</div>',
  'med2_model': 'Sales started slowly in December, then rose sharply …',
  'med3_q': 'Work in groups of three. Student A explains a career plan for the next five years. Student B summarises it for Student C. Student C asks A one question.',
- 'cul_title': 'Your career in English', 'cul_tk': 'From a careers magazine', 'cul_h': 'English opens doors – if you use it',
+ 'cul_title': 'Your career in English', 'cul_tk': 'From a careers magazine', 'cul_h': 'English opens doors –<br>if you use it',
  'cul_text': ["For millions of professionals, English is the language of the next job: the international project, the trade fair, the video call with a client on the other side of the world.",
    "But a certificate alone is rarely enough. Employers look for people who can use English with confidence: lead a meeting, handle a complaint, present results and build relationships. Mistakes are normal – silence is the real problem.",
-   "Experts give the same advice: use English every week, not just in class. Join an online community, volunteer for international projects, watch talks in English – and say yes when someone asks: 'Could you present this?'"],
+   "Experts give the same advice: use English every week, not just in class. Join an online community, volunteer for international projects, watch talks in English – and say yes when someone asks: \"Could you present this?\""],
  'cul_photo': ('r4-culture', 'A young professional presenting confidently to an international team', 'Photorealistic photo, a confident young professional woman presenting to a small international team in a modern meeting room, colleagues of different nationalities listening and smiling, a screen with a simple chart, natural light, 3:2'),
  'cul_q1': 'Read the text. Then answer the questions.',
- 'cul_items': ['Why is a certificate alone rarely enough?', 'What do employers look for?', "What is 'the real problem'?", 'What do experts advise?'],
+ 'cul_items': ['What is English for millions of professionals?', 'What do employers look for?', 'What is "the real problem"?', 'What do experts advise?'],
  'cul_q2': 'Discuss. How will you use English in the next year? Make a plan with three concrete steps.',
  'cul_box': ('Building your network', 'In many international companies, jobs are found through contacts. A short message after a conference, a thank-you after a project and a regular update to old colleagues keep your network alive.'),
  'progress': 'Look back at Unit 1. What can you do in English now that you couldn\'t do then? Write three things.',
@@ -325,5 +325,5 @@ R4 = {
  'tb_listen': "EX Hana's job: Head of People · 1 Team now: 22  2 Team in December: 30  3 Sales growth last year: more than 1,000%  4 New market this year: Japan",
  'tb_med1': "Hi! The GoMart contract in simple words: only GoMart can sell our bars in convenience stores in Korea for 12 months. If bars are still unsold 90 days after delivery, we buy them back at the same price. GoMart pays us within 30 days of the invoice. Easy!",
  'tb_med2': 'Sales started slowly in December, then rose sharply from February and peaked in May at about 90,000 bars. In the summer they fell slightly and levelled off at around 65,000 a month. So the trend is very positive.',
- 'tb_cul': "EX Employers want people who can use English with confidence. · 1 people who can lead meetings, handle complaints, present and build relationships  2 silence  3 use English every week, not just in class",
+ 'tb_cul': "EX The language of the next job. · 1 people who can lead meetings, handle complaints, present and build relationships  2 silence  3 use English every week, not just in class",
 }

@@ -26,7 +26,7 @@ def p2():
             ('Photos', 'generated with AI for this course'), ('Illustrations and icons', 'original artwork for this course')]
     dl = lambda rows: '<dl>' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + '</dl>'
     dig = (f'<div class="dig">{fm.qr_svg()}<div><div class="fk">Your digital book</div><p class="big">Scan the code or go to<br><b>business-english-app-movil.vercel.app</b></p>'
-           '<p>Then tap ⋮ → <i>Install app</i> to add the book to your home screen.</p>'
+           '<p>On Android: tap ⋮ → <i>Install app</i>. On iPhone: tap Share → <i>Add to Home Screen</i>.</p>'
            f'<p class="au"><b>Audio</b> Look for <span class="ach">{kit.ICONS["headph"]}1.2</span> next to an activity. Open the same page in the app and tap the speaker button to play the track.</p></div></div>')
     legal = re.search(r'<p style="margin-bottom:1\.6mm">1st.*?</p></div>', fm.p2(), re.S).group(0)[:-6]
     body = (f'{dig}<div class="cols"><div class="col">{sub("Components")}{dl(comp)}</div><div class="col">{sub("Credits")}{dl(cred)}</div></div><div class="legal">{legal}</div>')
@@ -84,7 +84,7 @@ def cpage(num, es, h1, back=False):
     if back: b += '<div class="rv bk"><b>At the back</b><span>Grammar overview <em>144</em></span><span>Wordlist <em>151</em></span><span>Audioscripts <em>156</em></span></div>'
     return fpage(num, 'nut', 'Contents', h1, b)
 U = fm.UNITS
-def p5(): return cpage(5, U[0:5], "What's in the book")
+def p5(): return cpage(5, U[0:5], 'Units 1–4')
 def p6(): return cpage(6, U[5:10], 'Units 5–8')
 def p7(): return cpage(7, U[10:], 'Units 9–12', True)
 

@@ -28,20 +28,24 @@ TRACKS = [
   "LEO: I completely understand. I'll find out what happened today. Could I possibly call you back by five o'clock with a solution?\n"
   "YUNA: Yes, please. I'll be in the office."},
  {'id': '7.3', 'title': 'Sounding sympathetic', 'src': '', 'script':
-  "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\n"
+  
+  "EX I'm really sorry about that. 1 I do apologise. 2 I completely understand. 3 That must be very frustrating. 4 Let me sort it out for you.\n"
   "You hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."},
  {'id': '7.4', 'title': 'Connected · Ep. 7: The wrong delivery', 'src': '', 'script':
+  
   "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\n"
-  "DIEGO: OK. On the third of October our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\n"
-  "EMMA: And when the system came back, the labels for the two containers were swapped. Nobody noticed. We were moving forty containers that day.\n"
-  "LEO: So Seoul got the Lisbon order …\n"
-  "DIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago – she checked the papers and was very confused.\nJI-WOO: I went to Hanbit's warehouse this morning and checked every box with Yuna. They're all the Brazilian bars, so the stores can't use any of them.\n"
+  "DIEGO: OK. On the third of October our team was loading the containers at the warehouse in Santos – two for Busan and one for a customer in Recife. While they were loading, the computer system crashed.\n"
+  "EMMA: And when the system came back, two of the labels were swapped. Nobody noticed. We were moving forty containers that day.\n"
+  "LEO: So Korea got the Recife order …\n"
+  "DIEGO: … and Recife got the yuzu and sesame bars. Our customer in Recife called me an hour ago – she checked the papers and was very confused.\n"
+  "JI-WOO: I went to Hanbit's warehouse this morning and checked every box with Yuna. They're all the Brazilian bars, so the stores can't use any of them.\n"
   "LEO: Thanks, Ji-woo. OK. It's only a small first order, but Hanbit's stores need the Korean bars by next Friday. What can we do?\n"
-  "EMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\n"
+  "EMMA: The Recife container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\n"
   "LEO: Who pays for the air freight?\n"
   "EMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\n"
-  "LEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n[Later: Leo phones Yuna]\n"
-  "LEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\n"
+  "LEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n"
+  "[Later: Leo phones Yuna]\n"
+  "LEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading the containers, the system crashed and two labels were swapped.\n"
   "YUNA: I see. And the Korean flavours?\n"
   "LEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. Ji-woo will be there to check every box with you. And of course we'll collect the wrong boxes at no cost to you.\n"
   "YUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\n"

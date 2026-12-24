@@ -17,13 +17,15 @@ TRACKS = [
   "LEO: Good morning, everyone, and thanks for joining. Today I'd like to talk about our first six months in Korea. I've divided my presentation into three parts. First, I'll show you the sales figures. Then I'll talk about our partners, Hanbit and GoMart. Finally, I'll look at the plan for next year. Please feel free to ask questions at the end.\n"
   "LEO: So, let's start with sales. … That brings me to the end of the first part. Let's move on to our partners. … To sum up, then: strong sales, two good partners and a clear plan. Thank you. I'm happy to take any questions."},
  {'id': '11.3', 'title': 'Pausing and emphasis', 'src': '', 'script':
-  "In our first six months | sales rose steadily | and in May | they reached | ninety-two THOUSAND bars. | That's a rise | of more than | a THOUSAND percent.\n"
-  "Pause at each line. Stress the key word in each chunk."},
+  
+  "In our first six months | sales rose steadily | and in May | they reached | ninety-two THOUSAND bars. | That's a rise | of more than | a THOUSAND per cent.\n"
+  "Pause at each mark. Stress the key word in each chunk."},
  {'id': '11.4', 'title': 'Connected · Ep. 11: The launch pitch', 'src': '', 'script':
-  "MARINA: Leo, Seoul is on the line. Whenever you're ready.\n"
+  
+  "MARINA: Everyone, Seoul is on the line. Leo, whenever you're ready.\n"
   "LEO: Thank you, Marina. Good evening from Seoul – and good morning, São Paulo. Let me share my screen. Can everyone see the first slide?\n"
   "RAFAEL: Yes, we can see it.\n"
-  "LEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand percent in six months.\n"
+  "LEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand per cent in six months.\n"
   "MARINA: Impressive. And costs?\n"
   "LEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started tracking every container online.\n"
   "RAFAEL: Leo, can I ask the hard question?\n"
@@ -33,7 +35,8 @@ TRACKS = [
   "RAFAEL: Hm. 70,000 at a lower marketing cost … that's still profitable.\n"
   "LEO: Which brings me to my third point: what's next. Japan has the same trends as Korea, and three distributors have already contacted us. So I'd like to propose one thing: an Asia office here in Seoul, to launch in Japan next year.\n"
   "MARINA: Thank you, Leo. Very clear. Can you stay on the call for five minutes after this? Just you and me.\n"
-  "LEO: Of course.\n[After the call, in the Seoul office]\n"
+  "LEO: Of course.\n"
+  "[After the call, in the Seoul office]\n"
   "JI-WOO: Leo! You did it! Why does Marina want to talk to you alone?\n"
   "LEO: I have no idea, Ji-woo. No idea at all."},
 ]

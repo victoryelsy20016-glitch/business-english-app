@@ -27,8 +27,9 @@ TRACKS = [
   "YUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\n"
   "LEO: Of course. Here's my card – and a sample."},
  {'id': '6.3', 'title': 'Linking sounds', 'src': '', 'script':
-  "1 check in · 2 pick it up · 3 get on a plane · 4 set off early · 5 drop it off · 6 look around\n"
-  "1 We need to check in at six. 2 Can you pick it up at the airport? 3 Let's get on the plane. 4 We'll set off early. 5 I'll drop it off at the hotel. 6 If you have time, look around the old town."},
+  
+  "EX check in · 1 pick it up · 2 get on a plane · 3 look around\n"
+  "EX We need to check in at six. 1 Can you pick it up at the airport? 2 Let's get on the plane. 3 If you have time, look around the old town."},
  {'id': '6.4', 'title': 'Connected · Ep. 6: Lost in Busan', 'src': '', 'script':
   "HANA: Leo! There you are! I called you ten times last night.\n"
   "LEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\n"
