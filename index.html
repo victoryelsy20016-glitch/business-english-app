@@ -937,6 +937,23 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .spbar button.main{background:#fff;border-color:#fff;color:#13223a}
 .speakend .stend,.speakend .stend>span:not(.ic){color:#fff}
 .pbtag{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pbtag b{font-weight:700}.pbtag span{color:var(--muted);text-align:right}
+/* ===== Extra practice and review (bank.js) ===== */
+.spc.dr{text-align:left;padding:44px 18px 20px}.spc.dr>small{left:18px;right:18px;text-align:left}
+.drq{margin:6px 0 0;font-size:clamp(19px,5.4vw,23px);line-height:1.4;font-weight:700;overflow-wrap:anywhere}
+.drgap{display:inline-block;min-width:56px;border-bottom:2px solid var(--muted);text-align:center;line-height:1.15}
+.drgap.done{border-color:#2e8b57;color:#2e8b57;padding:0 4px}
+.dropts{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.dropt{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:left;padding:10px 14px;cursor:pointer}
+.dropt:disabled{cursor:default;opacity:.6}
+.dropt.yes{border-color:#2e8b57;background:#e3f4e8;color:#1f6b40;opacity:1}.dropt.no{border-color:#c0392b;background:#fbe4e1;color:#96281b;opacity:1}
+.drform{display:flex;gap:8px;margin-top:18px}
+.drform input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:17px;padding:0 14px}
+.drform input:disabled{opacity:.75}
+.drform button{min-height:50px;border-radius:14px;border:none;background:var(--accent);color:var(--brand);font:inherit;font-weight:800;padding:0 18px;cursor:pointer}
+.spres .dra{font-style:normal;font-weight:800}.spres .drtip{display:block;margin-top:6px;font-size:14px}
+:root[data-theme=dark] .drgap.done{border-color:#7fd6a4;color:#7fd6a4}
+:root[data-theme=dark] .dropt.yes{border-color:#7fd6a4;background:#17382a;color:#9fe0b8}:root[data-theme=dark] .dropt.no{border-color:#ff8a7a;background:#43211d;color:#ffb0a5}
+.land .pleft.main{background:var(--accent);color:var(--brand);font-weight:700}.land .pleft.main i,.land .pleft.main em{color:inherit}
 /* ===== Language Analytics ===== */
 .lanrow{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
 .lanrow summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:12px 14px}
@@ -1468,6 +1485,7 @@ input[type=range]{accent-color:#555a61}
   <div id="setList"></div>
 </div></div>
 <div class="study" id="speak" role="dialog" aria-label="Pronunciation practice"><div class="stin" id="spIn"></div></div>
+<div class="study" id="drill" role="dialog" aria-label="Extra practice"><div class="stin" id="drIn"></div></div>
 <div class="study" id="study" role="dialog" aria-label="Vocabulary cards"><div class="stin" id="stIn"></div></div>
 <div class="exsheet" id="exSheet" role="dialog" aria-label="Interactive exercise"><div class="exin">
   <button class="iconbtn" id="sfxBtn" aria-label="Sounds on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
@@ -1503,6 +1521,7 @@ input[type=range]{accent-color:#555a61}
 <script src="words.js"></script>
 <script src="pron.js"></script>
 <script src="skills.js"></script>
+<script src="bank.js"></script>
 <script src="teacher.js"></script>
 <script>
 (function(){   /* one function scope for the whole app (a bare { } block confused older Safari: "Can't find variable: $") */
@@ -1847,11 +1866,40 @@ function laItems(ex){
   return out;
 }
 let LALOG = store.get('lalog', []);
+/* ----- bank.js: extra questions for each point. In lalog they are saved as 'B:' + point (g-pp …) and their position in the bank ----- */
+const BK = typeof BANK !== 'undefined' ? BANK : {}, BTIP = typeof BANK_TIP !== 'undefined' ? BANK_TIP : {}, BKC = {};
+function bankOf(s){   // every question as { q, opts: [right, wrong …] } or { q, ans: [accepted answers] }; vocabulary comes from the cards in words.js
+  if (BKC[s]) return BKC[s];
+  const m = /^v-u(\d+)$/.exec(s); let L = [];
+  if (m){ const d = (typeof WORDS !== 'undefined' ? WORDS : []).find(x => x.unit === +m[1]), C = d ? d.cards : [];
+    if (C.length >= 20) L = C.map((c, i) => ({ q: 'Which word or expression means “' + c.d + '”?', opts: [c.w, C[(i + 7) % C.length].w, C[(i + 13) % C.length].w] })); }
+  else L = (BK[s] || []).map(a => Array.isArray(a[1]) ? { q: a[0], ans: a[1] } : { q: a[0], opts: a.slice(1) });
+  return BKC[s] = L;
+}
+/* ----- spaced review: lasr = { 'point|position': [step, day it comes back] }. Wrong → tomorrow; then right after 1, 3 and 7 days → out ----- */
+const dayNo = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 6e4) / 864e5);
+const SR_GAP = [3, 7], SR_MAX = 3, LAHIT = {};
+let LASR = store.get('lasr', {});
+function srAfter(s, i, ok){
+  const k = s + '|' + i, o = LASR[k], t = dayNo();
+  if (!ok) LASR[k] = [0, t + 1];
+  else if (o){ if (o[0] >= SR_GAP.length) delete LASR[k]; else LASR[k] = [o[0] + 1, t + SR_GAP[o[0]]]; }
+  store.set('lasr', LASR);
+}
+function srFromBook(s, inDays){   // a mistake in a book exercise: a question on the same point comes back later (at most SR_MAX waiting per point)
+  const B = bankOf(s); if (!B.length || Object.keys(LASR).filter(k => k.startsWith(s + '|')).length >= SR_MAX) return;
+  const free = B.map((_, i) => i).filter(i => !LASR[s + '|' + i]); if (!free.length) return;
+  const seen = new Set(LALOG.filter(e => e[1] === 'B:' + s).map(e => e[2])), fresh = free.filter(i => !seen.has(i)), P = fresh.length ? fresh : free;
+  LASR[s + '|' + P[Math.floor(Math.random() * P.length)]] = [0, dayNo() + (inDays == null ? 1 : inDays)]; store.set('lasr', LASR);
+}
+const srDue = () => { const t = dayNo(); return Object.keys(LASR).filter(k => { const p = k.split('|'); return LASR[k][1] <= t && bankOf(p[0])[+p[1]]; }); };
 function laLog(id, i, ok, given){
-  if (!SK[id] || i < 0) return;
+  const bank = id.startsWith('B:');
+  if ((!bank && !SK[id]) || i < 0) return;
   LALOG.push([Math.round(Date.now() / 1000), id, i, ok ? 1 : 0, String(given).slice(0, 80)]);
   if (LALOG.length > 4000) LALOG = LALOG.slice(-4000);
   store.set('lalog', LALOG);
+  if (!bank && !ok && !LAHIT[id + '|' + i]){ LAHIT[id + '|' + i] = 1; const t = skillAt(id, i); if (t) srFromBook(t.s); }
 }
 /* first time: answers saved before Language Analytics existed are counted too */
 /* laseed: true = Units 1–3 were counted (bep-v314); 2 = all 12 units */
@@ -1867,7 +1915,7 @@ if (LA_ON && LA_SEEDED !== 2){
 function laStats(){
   const per = {}, add = (key, t, ok, g, tag, id, i) => { const d = dayKey(new Date(t * 1000)), o = per[key] = per[key] || { tag, id, i, d: {}, days: [] };
     if (!o.d[d]){ o.d[d] = { ok, g, t }; o.days.push(d); } };
-  LALOG.forEach(([t, id, i, ok, g]) => { const tag = skillAt(id, i); if (tag && EXK[id] != null) add(id + '|' + i, t, ok, g, tag, id, i); });
+  LALOG.forEach(([t, id, i, ok, g]) => { const bk = id.startsWith('B:'), tag = bk ? { s: id.slice(2) } : skillAt(id, i); if (tag && (bk ? bankOf(tag.s)[i] : EXK[id] != null)) add(id + '|' + i, t, ok, g, tag, id, i); });
   store.get('pronlog', []).forEach(o => add('P|' + o.id, Math.round(o.t / 1000), o.r === 'ok' ? 1 : 0, o.h, { s: 'p-say-' + o.tag }, null, o.id));
   const S = {}; let answers = 0;
   Object.values(per).forEach(o => {
@@ -1884,7 +1932,7 @@ function laStats(){
 }
 const skName = id => (typeof SKILL_LIST !== 'undefined' && SKILL_LIST[id]) || id;
 const skArea = id => SKILL_AREAS[id.split('-')[0]] || '';
-function laSub(){ const A = laStats(); return A.todo.length ? 'To work on: ' + skName(A.todo[0].id) : A.good.length ? 'Strength: ' + skName(A.good[0].id) : A.answers ? A.answers + ' answers analysed' : 'Your strengths and weak points'; }
+function laSub(){ const d = srDue().length; if (d) return 'Review: ' + d + ' question' + (d > 1 ? 's' : '') + ' ready'; const A = laStats(); return A.todo.length ? 'To work on: ' + skName(A.todo[0].id) : A.good.length ? 'Strength: ' + skName(A.good[0].id) : A.answers ? A.answers + ' answers analysed' : 'Your strengths and weak points'; }
 function laProgress(){
   if (!LA_ON) return ''; const A = laStats();
   return `<div class="gsec">Language Analytics</div><a class="ptile tap" href="#analytics" style="margin-bottom:12px"><span class="pti">${IC_CHART}</span><span class="ptt"><b>${esc(A.todo.length ? 'To work on: ' + A.todo.slice(0, 2).map(s => skName(s.id)).join(', ') : A.good.length ? 'Strength: ' + skName(A.good[0].id) : 'See your strengths and weak points')}</b><small>${A.answers} answer${A.answers === 1 ? '' : 's'} analysed${A.good.length ? ` · ${A.good.length} strength${A.good.length === 1 ? '' : 's'}` : ''}</small></span></a>`;
@@ -1902,7 +1950,9 @@ function formOf(text, q, quizTense){
   return quizTense ? 'Present Simple' : '';
 }
 function laExample(s){
-  const w = s.wrong.find(x => x.id && EXK[x.id] != null); if (!w) return '';
+  const w = s.wrong.find(x => x.id && (EXK[x.id] != null || x.id.startsWith('B:'))); if (!w) return '';
+  if (w.id.startsWith('B:')){ const b = bankOf(w.id.slice(2))[w.i]; if (!b) return '';
+    return `<div class="lanex"><small>One of your answers</small><q>${esc(b.q)}</q><span>You ${b.opts ? 'chose' : 'wrote'}: <b class="no">${esc(w.g)}</b></span><span>Correct: <b class="yes">${esc(b.opts ? b.opts[0] : b.ans[0])}</b></span></div>`; }
   const ex = BOOK.units[EXK[w.id]].exercises[w.id], it = laItems(ex)[w.i]; if (!it || it.cell) return '';
   const quiz = ex.type === 'quiz', gave = quiz ? it.options[+w.g] : w.g, right = quiz ? it.options[it.answer] : it.answer[0]; if (gave == null) return '';
   const tense = /^g-(prs|prc|ps|pp)$/.test(s.id) && !/Present|Past/.test(gave) ? formOf(gave, it.q, quiz && /^g-pr/.test(s.id)) : '';
@@ -1911,11 +1961,12 @@ function laExample(s){
 }
 function laPractice(id, s){
   if (id.startsWith('p-say-')) return `<a class="pleft" href="#speak"><span>Practise in Pronunciation</span><i>›</i></a>`;
-  const bad = (s && s.bad) || {}, done = new Set(LALOG.map(e => e[1]));
+  const bad = (s && s.bad) || {}, done = new Set(LALOG.map(e => e[1])), nb = bankOf(id).length;
+  const extra = nb ? `<button class="pleft main" data-drill="${esc(id)}"><span>Extra practice · new questions</span><em>${Math.min(DRILL_N, nb)} questions</em><i>›</i></button>` : '';
   const L = Object.keys(SK).filter(x => EXK[x] != null && SK[x].split(' ').some(t => t.replace('*', '') === id))
     .sort((a, b) => (bad[b] || 0) - (bad[a] || 0) || (done.has(a) ? 1 : 0) - (done.has(b) ? 1 : 0) || EXK[a] - EXK[b]);
   const m = /^v-u(\d+)$/.exec(id), cards = m && ALLW.some(c => c.unit === +m[1]) ? `<button class="pleft" data-study="${m[1]}"><span>Vocabulary cards · Unit ${m[1]}</span><em>${deckStats(ALLW.filter(c => c.unit === +m[1])).learned} / 25 learned</em><i>›</i></button>` : '';
-  return L.slice(0, 5).map(x => { const k = EXK[x], u = BOOK.units[k];
+  return extra + L.slice(0, 5).map(x => { const k = EXK[x], u = BOOK.units[k];
     return `<button class="pleft" data-goex="${k}|${esc(x)}"><span>${x[0] === 'r' ? '' : esc(u.short) + ' · '}${esc(u.exercises[x].title)}</span>${bad[x] ? `<em class="lo">${bad[x]} to fix</em>` : done.has(x) ? '' : '<em>new</em>'}<i>›</i></button>`; }).join('') + cards;
 }
 function laRow(id, s, open){
@@ -1938,10 +1989,11 @@ function renderAnalytics(){
   $('laBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Language Analytics</h1>
     <div class="pstats"><div><b>${A.answers}</b><span>answers analysed</span></div><div><b>${A.good.length}</b><span>strength${A.good.length === 1 ? '' : 's'}</span></div><div><b>${A.todo.length}</b><span>to work on</span></div></div>
     <p class="wexp">Each answer you check is linked to what it practises. This page shows what you already do well and what to practise next.</p>
+    ${laReviewCard()}
     ${top.length ? `<div class="gsec">To work on</div>${top.map(s => laRow(s.id, s, true)).join('')}` : ''}
     ${A.good.length ? `<div class="gsec">Your strengths</div><div class="punit">${A.good.map(s => `<div class="pbtag"><b>${esc(skName(s.id))}</b><span>${s.pct}% · ${esc(skArea(s.id))}</span></div>`).join('')}</div>` : ''}
     ${!top.length && !A.good.length ? `<div class="wdone">${IC_CHART}<span><b>${A.answers ? 'Keep going' : 'Nothing to show yet'}</b><small>Do the exercises in the units and check your answers. A point needs at least ${LA_MIN} answers before it appears here.</small></span></div>` : ''}
-    <div class="gsec" style="margin-top:18px">All skills</div><p class="wexp" style="margin-top:0">Tap a skill to see the exercises that practise it.</p>${areas}
+    <div class="gsec" style="margin-top:18px">All skills</div><p class="wexp" style="margin-top:0">Tap a skill to see the exercises that practise it and to do extra practice.</p>${areas}
     <button class="lanbtn" data-la="send">Send my report</button>
     <p class="lannote wexp">Results use your first try of each day for each question, so repeating an exercise straight after seeing the answers does not change them. Language Analytics covers all 12 units and the four Reviews. Everything is saved only on this device.</p>`;
 }
@@ -1958,6 +2010,77 @@ async function laSend(){
   try { await navigator.clipboard.writeText(text); toast('Report copied. Paste it in a message or an email.'); } catch { toast('Sorry, the report could not be shared on this device'); }
 }
 document.addEventListener('click', e => { if (e.target.closest('[data-la="send"]')) laSend(); });
+
+/* ===== Extra practice and "Review your mistakes" (bank.js) ===== */
+const DRILL_N = 8, SR_N = 10;
+let DRILL = null;
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* mistakes made before this existed: a question on each of those points is ready to review today */
+if (LA_ON && !store.get('lasrseed', false)){
+  Object.values(laStats().S).forEach(s => { const n = Math.min(SR_MAX, s.wrong.filter(w => w.id).length); for (let j = 0; j < n; j++) srFromBook(s.id, 0); });
+  store.set('lasrseed', true);
+}
+function laReviewCard(){
+  const all = Object.keys(LASR), due = srDue(); if (!all.length) return '';
+  const how = 'A question on each point you get wrong comes back the next day, then after 3 and 7 days, until you get it right three times.';
+  if (due.length){ const n = Math.min(due.length, SR_N); return `<div class="gsec">Review your mistakes</div><button class="bigbtn" data-drill="review">Review now · ${n} question${n > 1 ? 's' : ''}</button><p class="wexp" style="margin:6px 2px 14px">${how}</p>`; }
+  const next = Math.min(...all.map(k => LASR[k][1])) - dayNo();
+  return `<div class="gsec">Review your mistakes</div><div class="wdone">${CHECK}<span><b>Nothing to review today</b><small>${all.length} question${all.length > 1 ? 's' : ''} will come back ${next <= 1 ? 'tomorrow' : 'in ' + next + ' days'}. ${how}</small></span></div>`;
+}
+function drillQueue(s){   // a few you got wrong, then the ones you have never seen, then the oldest ones
+  const B = bankOf(s), last = {}; LALOG.forEach(e => { if (e[1] === 'B:' + s) last[e[2]] = e; });
+  const idx = B.map((_, i) => i), fresh = shuf(idx.filter(i => !last[i])), bad = shuf(idx.filter(i => last[i] && !last[i][3])), good = idx.filter(i => last[i] && last[i][3]).sort((a, b) => last[a][0] - last[b][0]);
+  return shuf(bad.slice(0, 3).concat(fresh, bad.slice(3), good).slice(0, DRILL_N)).map(i => ({ s, i }));
+}
+function startDrill(s){
+  const review = s === 'review', q = review ? shuf(srDue()).slice(0, SR_N).map(k => { const p = k.split('|'); return { s: p[0], i: +p[1] }; }) : drillQueue(s);
+  if (!q.length) return;
+  DRILL = { review, s, q, pos: 0, ok: 0, miss: 0, res: null }; drillPrep(); $('drill').classList.add('on'); document.body.style.overflow = 'hidden'; drawDrill();
+}
+function drillPrep(){ const D = DRILL, c = D.q[D.pos]; D.res = null; D.it = c ? bankOf(c.s)[c.i] : null; D.opts = D.it && D.it.opts ? shuf(D.it.opts) : null; }
+function closeDrill(){
+  DRILL = null; $('drill').classList.remove('on'); document.body.style.overflow = '';
+  if ($('v-analytics').classList.contains('on')) renderAnalytics(); if ($('v-progress').classList.contains('on')) renderProgress(); renderGrid();
+}
+function drawDrill(){
+  const D = DRILL, n = D.q.length, c = D.q[D.pos], box = $('drIn'), R = D.res; box.classList.toggle('speakend', !c);
+  const head = `<span class="dgrab"></span><div class="sthd"><button class="iconbtn" data-dr="close" aria-label="Close">${IC_X}</button>
+    <div class="stbar"><i style="width:${Math.min(100, (D.pos + (R ? 1 : 0)) / n * 100)}%"></i></div><span>${Math.min(D.pos + 1, n)} / ${n}</span></div>`;
+  if (!c){
+    sfx('win'); const more = !D.review && bankOf(D.s).length > n;
+    box.innerHTML = head + `<div class="stend"><span class="ic">${CHECK}</span><b>${D.review ? 'Review complete!' : 'Practice complete!'}</b>
+      <span>${D.ok} of ${n} right</span>${D.miss ? `<span>The ${D.miss > 1 ? D.miss + ' questions' : 'question'} you got wrong will come back tomorrow in “Review your mistakes”.</span>` : ''}
+      ${more ? `<button class="bigbtn" data-dr="more">More questions</button>` : ''}<button class="${more ? 'lanbtn' : 'bigbtn'}" data-dr="close" style="max-width:320px">Finish</button></div>`; return;
+  }
+  const it = D.it, q = esc(it.q).replace(/___/g, `<span class="drgap${R ? ' done' : ''}">${R ? esc(R.right) : ''}</span>`);
+  const body = it.opts
+    ? `<div class="dropts">${D.opts.map((o, k) => `<button class="dropt${R ? (o === it.opts[0] ? ' yes' : o === R.given ? ' no' : '') : ''}" data-dr="opt" data-o="${k}"${R ? ' disabled' : ''}>${esc(o)}</button>`).join('')}</div>`
+    : `<form class="drform" id="drForm"><input id="drInp" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Your answer" placeholder="Type your answer"${R ? ` value="${esc(R.given)}" disabled` : ''}>${R ? '' : '<button type="submit">Check</button>'}</form>`;
+  box.innerHTML = head + `<div class="spw"><div class="spc dr"><small>${D.review ? 'Review' : 'Extra practice'} · ${esc(skName(c.s))}</small>
+      <p class="drq">${q}</p>${body}
+      <div aria-live="polite">${R ? `<div class="spres ${R.ok ? 'ok' : 'miss'}"><b>${R.ok ? 'Correct!' : 'Not quite'}</b>${R.ok ? '' : `Correct answer: <i class="dra">${esc(R.right)}</i>${BTIP[c.s] ? `<span class="drtip">${esc(BTIP[c.s])}</span>` : ''}`}</div>` : ''}</div></div></div>
+    ${R ? `<div class="spbar"><button class="main" data-dr="next">${D.pos < n - 1 ? 'Next question' : 'Finish'}</button></div>` : ''}`;
+  const f = R ? box.querySelector('[data-dr="next"]') : $('drInp'); if (f) try { f.focus({ preventScroll: true }); } catch {}
+}
+function drillAnswer(given){
+  const D = DRILL; if (!D || D.res || !D.it) return; const it = D.it, c = D.q[D.pos];
+  const ok = it.opts ? given === it.opts[0] : it.ans.some(a => norm(a) === norm(given));
+  D.res = { ok, given, right: it.opts ? it.opts[0] : it.ans[0] }; if (ok) D.ok++; else D.miss++;
+  laLog('B:' + c.s, c.i, ok, given); srAfter(c.s, c.i, ok); logDay(); sfx(ok ? 'ok' : 'bad'); drawDrill();
+}
+function drillAct(a, el){
+  const D = DRILL; if (!D) return;
+  if (a === 'close') closeDrill();
+  else if (a === 'opt'){ if (D.opts) drillAnswer(D.opts[+el.dataset.o]); }
+  else if (a === 'next'){ if (D.res){ D.pos++; drillPrep(); drawDrill(); } }
+  else if (a === 'more'){ const s = D.s; DRILL = null; startDrill(s); }
+}
+document.addEventListener('click', e => {
+  const d = e.target.closest('[data-dr]'); if (d){ e.preventDefault(); drillAct(d.dataset.dr, d); return; }
+  const g = e.target.closest('[data-drill]'); if (g) startDrill(g.dataset.drill);
+});
+document.addEventListener('submit', e => { if (e.target.id === 'drForm'){ e.preventDefault(); const v = $('drInp').value.trim(); if (v) drillAnswer(v); } });
+document.addEventListener('keydown', e => { if (DRILL && e.key === 'Escape') closeDrill(); });
 
 /* ===== Pronunciation practice (pron.js) =====
    The device's own speech recognition says which word it understood; the tip explains what usually goes wrong in that word.
@@ -2193,7 +2316,7 @@ function appGuideHTML(){
   <p><b>${PWORDS.length} single words</b>, 25 per unit: words that are new at B1+ and words students know but often say wrongly (<i>colleague, interesting, schedule</i>). Students listen, tap the microphone and say the word. The app says if it understood it, what it heard, and what to watch in that word. It checks if the word was <b>understood</b>; it does not score each sound.</p>
   <p>It needs a microphone and an internet connection. If the device has no speech recognition, students record themselves and compare with the model. The app does not keep any recording.</p>
   <div class="kicker">Language Analytics</div>
-  <p>Every answer in the interactive exercises of the 12 units and the four Reviews is linked to what it practises: a grammar point, the unit vocabulary, useful expressions, listening, reading, writing or pronunciation. <b>Language Analytics</b> (Home screen) shows each student their strengths, the three points to work on with one of their own mistakes, and the exercises to repeat.</p>
+  <p>Every answer in the interactive exercises of the 12 units and the four Reviews is linked to what it practises: a grammar point, the unit vocabulary, useful expressions, listening, reading, writing or pronunciation. <b>Language Analytics</b> (Home screen) shows each student their strengths, the three points to work on with one of their own mistakes, and the exercises to repeat. Each point also has <b>Extra practice</b>: new questions that are not in the book. In <b>Review your mistakes</b>, a question on each point a student gets wrong comes back the next day, then after 3 and 7 days.</p>
   <p>It counts the <b>first try of each day</b> for each question, so repeating an exercise straight after seeing the answers does not change the result. A point needs at least ${LA_MIN} answers before the app calls it a strength or a weakness. Students can send you their report with <i>Send my report</i>. Everything stays on the student's device.</p>
   <div class="kicker">2 · My progress</div>
   <ul><li><b>Streak:</b> days in a row with any study – an exercise, a card session or an audio track.</li>
@@ -4272,6 +4395,7 @@ swipeClose($('repIn'), () => $('rep').classList.remove('on'));
   down($('tWelcome'), () => $('tWelcome').querySelector('.twin'), () => $('tWelcome').classList.remove('on'));
   down($('study'), () => $('stIn'), () => closeStudy(), true);
   down($('speak'), () => $('spIn'), () => closeSpeak(), true);
+  down($('drill'), () => $('drIn'), () => closeDrill(), true);
   const tw = $('tWelcome').querySelector('.twin'); if (tw && !tw.querySelector('.dgrab')) tw.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>');
   new MutationObserver(() => { const st = $('stIn'); if ($('study').classList.contains('on') && !st.querySelector(':scope > .dgrab')) st.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>'); })
     .observe($('stIn'), { childList: true });
