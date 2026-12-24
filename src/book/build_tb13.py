@@ -1,6 +1,6 @@
 """Teacher's Book PDFs for Units 1–3: rebuilds the overview and the notes pages (the first 11 pages of each unit)
-from teacher.js, so the PDFs always say the same as the app. The photocopiable and the test pages have no source:
-they are kept from the PDF that is already there, and so are the cover and the Review 1 pages of TB-units1-3.pdf.
+from teacher.js, so the PDFs always say the same as the app. The photocopiable and the test pages are kept from the PDF
+that is already there (their source is content13tb.py: build_tb_extras.py), and so are the cover and the Review 1 pages of TB-units1-3.pdf.
 Run:  python3 src/book/build_tb13.py      (after integrate13.py)"""
 import sys, os, json, re, html
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
