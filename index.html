@@ -652,19 +652,16 @@ body.tmode.inunit .tfab{display:flex;animation:tfabin .3s ease both}
   main:has(#v-unit.on){max-width:none}
   .toast{bottom:110px}
 }
-/* phone on its side: full-width page, scroll down; the bottom tabs leave the room to the book (close with X in the bar) */
-body.lowland .stage.wide{touch-action:pan-y;overflow:visible;padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
-body.lowland:has(.stage.wide){height:auto;min-height:100%}
-body.lowland:has(#v-unit.on) .tabs{display:none}
-/* …and one single thin bar stays on screen: the app header scrolls away and the page tools sit inside the page bar */
-body.lowland:has(#v-unit.on) .top{position:static}
-body.lowland .vbar{top:0;padding:2px max(8px,env(safe-area-inset-left)) 2px max(8px,env(safe-area-inset-right))}
+/* phone on its side: the whole page (or open book) fits the screen. One thin bar with the page tools inside; the app header and the bottom tabs leave the room to the book (close with X in the bar) */
+body.lowland:has(#v-unit.on) .tabs,body.lowland:has(#v-unit.on) .top{display:none}
+body.lowland .vbar{top:0;padding:1px max(8px,env(safe-area-inset-left)) 1px max(8px,env(safe-area-inset-right))}
 body.lowland .vbar .lbl{visibility:hidden}
-body.lowland .side{top:var(--sideTop,0px) !important;left:50% !important;right:auto !important;transform:translateX(-50%);flex-direction:row !important;gap:2px;background:none !important;border:none !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
-body.lowland .side .tb{width:42px !important;height:40px !important}
-body.lowland .side .tb.play{margin:0 4px 0 0 !important}
-body.lowland #v-unit .stage{margin-top:0 !important;padding-top:6px;padding-bottom:6px}
-body.lowland:has(#v-unit.on) main{padding-bottom:8px}
+body.lowland .vbar .vb{height:38px}
+body.lowland .side{top:var(--sideTop,0px) !important;left:calc(max(8px,env(safe-area-inset-left)) + 100px) !important;right:auto !important;transform:none;flex-direction:row !important;gap:2px;background:none !important;border:none !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important}
+body.lowland .side .tb{width:36px !important;height:36px !important}
+body.lowland .side .tb.play,body.lowland .side .tb.teach{margin:0 3px !important}
+body.lowland #v-unit .stage{margin-top:0 !important;padding:4px max(4px,env(safe-area-inset-right)) 4px max(4px,env(safe-area-inset-left))}
+body.lowland:has(#v-unit.on) main{padding-bottom:0}
 @media (min-width:900px) and (orientation:landscape){
   main{max-width:1120px;padding-left:28px;padding-right:28px}
   main:has(#v-unit.on){padding-left:16px;padding-right:16px}
@@ -2092,11 +2089,11 @@ function sharpen(){
 }
 const canSpread = () => window.innerWidth >= 900 && window.innerWidth > window.innerHeight;
 /* open book (two pages) or one page: the reader chooses with the button in the bar. Wide screens start as an open book, phones as one page; each remembers its own choice */
-const viewKey = () => canSpread() ? 'viewMode' : 'viewModeSmall';
-const onePage = () => store.get(viewKey(), canSpread() ? 'two' : 'one') === 'one';
+const viewKey = () => lowLand() ? 'viewModeLand' : canSpread() ? 'viewMode' : 'viewModeSmall';
+const onePage = () => store.get(viewKey(), lowLand() || canSpread() ? 'two' : 'one') === 'one';
 const wantSpread = () => !onePage();
-const lowLand = () => window.innerWidth > window.innerHeight && window.innerHeight <= 520;   /* a phone turned on its side: the page (or the open book) takes the full width and the reader scrolls down */
-const wideOne = () => (lowLand() || (canSpread() && onePage())) && !document.body.classList.contains('fs');   /* one big page, fitted to the width: the reader scrolls down */
+const lowLand = () => window.innerWidth > window.innerHeight && window.innerHeight <= 520;   /* a phone turned on its side: the whole open book fits the screen, nothing to scroll; one thin bar */
+const wideOne = () => !lowLand() && canSpread() && onePage() && !document.body.classList.contains('fs');   /* one big page, fitted to the width: the reader scrolls down */
 const VM1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>', VM2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="9.5" height="16" rx="1.2"/><rect x="12" y="4" width="9.5" height="16" rx="1.2"/></svg>';
 function viewSync(){ const b = $('viewBtn'); if (!b) return; const one = onePage(); b.innerHTML = one ? VM2 : VM1; b.setAttribute('aria-label', one ? 'Show two pages, like an open book' : 'Show one page'); b.title = one ? 'Open book · two pages' : 'One page'; }
 function spreadOf(i){
@@ -2289,9 +2286,9 @@ function fit(){
   const n = V.spread ? 2 : 1;
   const FS = document.body.classList.contains('fs'), WIDE = wideOne();
   st.classList.toggle('wide', WIDE);
-  const LOW = WIDE && lowLand(); if (document.body.classList.contains('lowland') !== LOW){ document.body.classList.toggle('lowland', LOW); requestAnimationFrame(placeBars); }
+  const LOW = lowLand(); if (document.body.classList.contains('lowland') !== LOW){ document.body.classList.toggle('lowland', LOW); requestAnimationFrame(placeBars); }
   const cs = getComputedStyle(st), px = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0), py = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-  const base = LOW ? Math.min(2, (st.clientWidth - px) / (PW * n)) : WIDE ? Math.min(2, (Math.min(st.clientWidth - px - 150, 780)) / PW) : Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
+  const base = WIDE ? Math.min(2, (Math.min(st.clientWidth - px - 150, 780)) / PW) : Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
   if (!isFinite(base) || base < 0.12 || st.clientWidth < 120){            // the screen was momentarily collapsed (toolbar, rotation, gesture): never shrink the page to a speck, try again
     clearTimeout(fit.rt); if ((fit.tries = (fit.tries || 0) + 1) < 12) fit.rt = setTimeout(fit, 160); return; }
   fit.tries = 0;
@@ -2301,7 +2298,7 @@ function fit(){
     pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
   wrap.style.width = (PW * base * n) + 'px'; wrap.style.height = (PH * base) + 'px';
   wrap.classList.toggle('spread', V.spread);
-  wrap.classList.toggle('smallbook', V.spread && !canSpread());
+  wrap.classList.toggle('smallbook', V.spread && (!canSpread() || lowLand()));
   wrap.querySelectorAll('canvas.ink').forEach(cv => { sizeInk(cv); cv.classList.toggle('live', !!V.tool); });
   if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = clampv(V.tx, b.ax); V.ty = clampv(V.ty, b.ay); } else { V.zoom = 1; V.tx = V.ty = 0; }
   applyT(); redraw(); renderNotes();
@@ -2475,7 +2472,7 @@ function syncInline(){
 function bindViewer(){
   $('pgPrev').onclick = () => turn(-1);
   $('pgNext').onclick = () => turn(1);
-  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set(viewKey(), one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? (canSpread() ? 'One large page · scroll down to read' : 'One page') : (canSpread() ? 'Open book · two pages' : 'Open book · two pages · pinch or turn the phone to read')); };
+  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set(viewKey(), one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? (canSpread() && !lowLand() ? 'One large page · scroll down to read' : 'One page') : (canSpread() ? 'Open book · two pages' : 'Open book · two pages · pinch or turn the phone to read')); };
   $('zoomBtn').onclick = () => { const z = V.zoom < 1.5 ? 2 : V.zoom < 2.7 ? 3 : 1; setZoom(z); if (z === 2) toast('Pinch, drag and double-tap to read'); };
   $('tocBtn').onclick = () => {
     const vis = visible();
