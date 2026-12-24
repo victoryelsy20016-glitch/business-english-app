@@ -25,8 +25,8 @@ def p1():
 <div style="position:absolute;right:16mm;top:24mm;text-align:right"><div style="font:700 12px Montserrat;letter-spacing:.24em;color:#fff">STUDENT'S BOOK</div>
 <div style="display:inline-block;margin-top:1.4mm;background:#1ea898;color:#fff;border-radius:4mm;padding:1mm 4mm;font:700 11.4px Montserrat;letter-spacing:.06em">B1+ · INTERMEDIATE</div></div>
 <div style="position:absolute;left:0;right:0;top:226mm;height:2mm;background:linear-gradient(90deg,#e8a038 0 33.3%,#1ea898 33.3% 66.6%,#2a6fd6 66.6%)"></div>
-<div style="position:absolute;left:16mm;top:232mm;font:700 24px/1.12 Montserrat;color:#fff">Professional Introductions<br>&amp; Networking</div>
-<div style="position:absolute;left:16mm;top:250.6mm;font-size:11.6px;color:#c9d3df">Building professional relationships through effective communication.</div>
+<div style="position:absolute;left:16mm;top:232mm;font:700 24px/1.12 Montserrat;color:#fff">12 units for real<br>working life</div>
+<div style="position:absolute;left:16mm;top:250.6mm;font-size:11.6px;color:#c9d3df">From a first handshake to a final negotiation: English for the situations you meet at work.</div>
 <div style="position:absolute;left:16mm;top:257.6mm;font:600 13px Montserrat;letter-spacing:.2em;color:#fff"><span style="display:inline-block;width:7mm;border-top:2px solid #e8a038;vertical-align:middle;margin-right:2.4mm"></span>VICTOR BOADA</div>
 {thumbs}'''
     return f'<div class="page odd">{body}</div>'
@@ -52,7 +52,7 @@ def p2():
     digital = (f'<div style="background:#13223a;border-radius:2.6mm;padding:4.4mm 4mm;color:#fff;text-align:center;margin-bottom:4mm">'
                f'<div style="font:700 10.4px Montserrat;letter-spacing:.24em;color:#f0b65c;margin-bottom:2.6mm">YOUR DIGITAL BOOK</div>{qr_svg()}'
                f'<div style="font-size:11.6px;margin-top:3mm">Scan the code or go to<br><b>business-english-app-movil.vercel.app</b></div>'
-               f'<div style="font-size:10.4px;color:#b8c3d1;margin-top:1.6mm">Then tap ⋮ → <i>Install app</i> to add the book to your home screen.</div></div>')
+               f'<div style="font-size:10.4px;color:#b8c3d1;margin-top:1.6mm">On Android: tap ⋮ → <i>Install app</i>. On iPhone: tap Share → <i>Add to Home Screen</i>.</div></div>')
     audio = box('tip', 'Audio', f'<p>Look for <span style="color:#e8a038;font:800 11px Montserrat">🎧 1.2</span> next to an activity. Open the same page in the app and tap the speaker button to play the track.</p>',
                 icon=ICONS['headph'].replace('stroke="#e8a038"', 'stroke="#fff"')).replace('<span class="ic">', '<span class="ic" style="background:#13223a">')
     audio = audio.replace('🎧 ', ICONS['headph'].replace('<svg ', '<svg style="width:3.6mm;height:3.6mm;vertical-align:-.7mm" '))
@@ -130,9 +130,9 @@ def _icons():
 
 UNITS = [
  (1, 'Professional Introductions &amp; Networking', 8, 'introducing yourself · talking about your job · describing your experience · starting and ending conversations · writing a professional profile',
-  ['jobs and careers · networking collocations', 'Present Simple, Present Perfect, Past Simple', 'sentence stress · question intonation', 'learning words in collocations', 'First names or surnames?', 'Ep. 1 · Do you mind if I join you?']),
+  ['jobs and careers · networking collocations', 'Present Simple, Present Perfect, Past Simple', 'sentence stress · question intonation', 'learning word groups', 'First names or surnames?', 'Ep. 1 · Do you mind if I join you?']),
  (2, 'Workplace Communication', 18, 'choosing the right channel · making polite requests · asking for information · writing a clear email · leaving and answering voicemails',
-  ['emails, chats and calls', 'indirect questions · polite requests', 'polite intonation', 'choosing the right register', 'Direct or indirect?', "Ep. 2 · You're on mute!"]),
+  ['emails, chats and calls', 'indirect questions · polite requests', 'polite intonation', 'neutral or informal?', 'Direct or indirect?', "Ep. 2 · You're on mute!"]),
  (3, 'Company &amp; Roles', 28, 'describing a company · explaining departments and roles · talking about current projects · giving a company tour · describing processes',
   ['company structure · departments · job titles', 'Present Simple vs Present Continuous · the passive (present)', 'word stress in job titles', 'using an organisation chart', 'Hierarchy and titles', 'Ep. 3 · Welcome to Verdeo']),
  ('R', 1, '1–3', 38, 'the global office'),
@@ -155,7 +155,7 @@ UNITS = [
  (11, 'Presentations', 120, 'structuring a presentation · signposting · describing trends and graphs · handling questions · presenting online',
   ['trends and graphs', 'verbs and adverbs for trends · tenses for results', 'pausing and emphasis', 'the rule of three', 'Presentation styles', 'Ep. 11 · The launch pitch']),
  (12, 'Leadership &amp; Career Development', 130, 'describing leadership styles · giving feedback · setting goals · job interviews · planning your career',
-  ['leadership and careers', 'Present Perfect Continuous · third conditional', 'sounding confident', 'the STAR method for interviews', 'Feedback styles', 'Ep. 12 · One year later']),
+  ['leadership and careers', 'Present Perfect Continuous · third conditional', 'sounding confident', 'STAR answers for interviews', 'Feedback styles', 'Ep. 12 · One year later']),
  ('R', 4, '10–12', 140, 'your career in English'),
 ]
 LABELS = ['Vocabulary', 'Grammar', 'Pronunciation', 'Strategy', 'Business culture', 'Connected']

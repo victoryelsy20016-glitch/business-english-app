@@ -8,7 +8,7 @@ const BOOK = {
  "level": "B1+",
  "author": "Victor Boada",
  "cover": "pages/p001.jpg",
- "coverSmall": "pages/cover-sm.jpg?v=b1q",
+ "coverSmall": "pages/cover-sm.jpg?v=b1r",
  "units": [
   {
    "short": "Unit 1",
@@ -17,7 +17,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p008.jpg?v=39a45d3d",
+     "img": "pages/p008.jpg?v=9e104069",
      "label": "p. 8 · Opener",
      "hotspots": [
       {
@@ -26,11 +26,11 @@ const BOOK = {
        "ex": "u1a1b"
       }
      ],
-     "hd": "4fba7263",
-     "vec": "81bd100f"
+     "hd": "8c4395a9",
+     "vec": "f4f0cb32"
     },
     {
-     "img": "pages/p009.jpg?v=2f548a5b",
+     "img": "pages/p009.jpg?v=5d00f989",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,11 +40,11 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "69fe8a6e",
-     "vec": "b07b07bd"
+     "hd": "4b35d1f5",
+     "vec": "817bdc76"
     },
     {
-     "img": "pages/p010.jpg?v=8197c7cb",
+     "img": "pages/p010.jpg?v=60d369d6",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,11 +58,11 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "a3205a42",
-     "vec": "57c6a1d8"
+     "hd": "030c3660",
+     "vec": "ad70fc72"
     },
     {
-     "img": "pages/p011.jpg?v=5ea12a1a",
+     "img": "pages/p011.jpg?v=797ec7be",
      "label": "p. 11 · Grammar",
      "hotspots": [
       {
@@ -76,11 +76,11 @@ const BOOK = {
        "ex": "u1a7"
       }
      ],
-     "hd": "b71cc059",
-     "vec": "5465f458"
+     "hd": "06eb6a23",
+     "vec": "3957b42a"
     },
     {
-     "img": "pages/p012.jpg?v=7a70047e",
+     "img": "pages/p012.jpg?v=b99c10a2",
      "label": "p. 12 · Reading",
      "hotspots": [
       {
@@ -99,11 +99,11 @@ const BOOK = {
        "ex": "u1a11"
       }
      ],
-     "hd": "72ae578c",
-     "vec": "ac1d55fa"
+     "hd": "5a71751f",
+     "vec": "3a34e818"
     },
     {
-     "img": "pages/p013.jpg?v=fb5faac8",
+     "img": "pages/p013.jpg?v=0e1d5be2",
      "label": "p. 13 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -129,11 +129,11 @@ const BOOK = {
        "lex": "u1L15"
       }
      ],
-     "hd": "7d697306",
-     "vec": "946b4479"
+     "hd": "200a70e9",
+     "vec": "4e0e0606"
     },
     {
-     "img": "pages/p014.jpg?v=91d704fa",
+     "img": "pages/p014.jpg?v=6fab601f",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,31 +158,31 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "3e697b2a",
-     "vec": "f6479f95"
+     "hd": "a8bf062d",
+     "vec": "06c982c4"
     },
     {
-     "img": "pages/p015.jpg?v=54e76d5a",
+     "img": "pages/p015.jpg?v=d20a1344",
      "label": "p. 15 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 59.1,
+       "y": 60.9,
        "ex": "u1a16"
       }
      ],
-     "hd": "48ed7915",
-     "vec": "6fd2f3b5"
+     "hd": "098ea77f",
+     "vec": "562598fe"
     },
     {
-     "img": "pages/p016.jpg?v=2bbd4ab0",
+     "img": "pages/p016.jpg?v=03b781d6",
      "label": "p. 16 · Real-world task",
-     "hd": "ad29858f",
-     "vec": "3a0897ee",
+     "hd": "3e5d8295",
+     "vec": "25fe30f9",
      "hotspots": []
     },
     {
-     "img": "pages/p017.jpg?v=a3052401",
+     "img": "pages/p017.jpg?v=9d8b23ee",
      "label": "p. 17 · In a nutshell",
      "hotspots": [
       {
@@ -191,8 +191,8 @@ const BOOK = {
        "ex": "u1can"
       }
      ],
-     "hd": "f0c1eafd",
-     "vec": "b8820968"
+     "hd": "7e740426",
+     "vec": "f3f26509"
     }
    ],
    "tracks": [
@@ -274,14 +274,13 @@ const BOOK = {
     },
     "u1a3": {
      "title": "3 · Make collocations",
-     "note": "a) a networking event · b) useful connections · c) rapport with clients · d) your career goals · e) on a conversation · f) new responsibilities · g) contact details · h) relevant work experience",
+     "note": "a) a networking event · b) a good first impression · c) rapport with clients · d) your career goals · e) on a conversation · f) new responsibilities · g) contact details · h) relevant work experience",
      "type": "gap",
      "items": [
       {
        "q": "1. build ___",
        "answer": [
-        "c",
-        "b"
+        "c"
        ]
       },
       {
@@ -401,9 +400,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "7. ___ you ever given a presentation in English?",
+       "q": "7. ___ a presentation in Spanish? (he / ever / give)",
        "answer": [
-        "have"
+        "has he ever given"
        ]
       }
      ],
@@ -475,24 +474,24 @@ const BOOK = {
       {
        "q": "1. How well do Hana and Tom know each other?",
        "options": [
-        "they met a few minutes ago",
-        "old colleagues",
-        "they are friends"
+        "They have just met.",
+        "They are old colleagues.",
+        "They are friends."
        ],
        "answer": 0
       },
       {
        "q": "2. Why does the conversation end?",
        "options": [
-        "Hana has to make a call",
-        "Leo needs to leave",
-        "a session is starting"
+        "Hana has to make a call.",
+        "Leo needs to leave.",
+        "A session is starting."
        ],
        "answer": 2
       }
      ],
      "audio": "1.4",
-     "eg": "Where did Hana and Tom meet? → <b>at the summit</b>"
+     "eg": "Where does Tom work? → <b>in Rotterdam</b>"
     },
     "u1L2a": {
      "title": "2a · The welcome session",
@@ -997,7 +996,7 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg?v=facee198",
+     "img": "pages/p018.jpg?v=806abf88",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
@@ -1006,11 +1005,11 @@ const BOOK = {
        "ex": "u2a1b"
       }
      ],
-     "hd": "828a27d9",
-     "vec": "34c37142"
+     "hd": "8f28196f",
+     "vec": "11a387fc"
     },
     {
-     "img": "pages/p019.jpg?v=f8a81e19",
+     "img": "pages/p019.jpg?v=bbb0f77f",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
@@ -1020,11 +1019,11 @@ const BOOK = {
        "lex": "u2L2a"
       }
      ],
-     "hd": "30cdd33a",
-     "vec": "f8dba5c5"
+     "hd": "48b9a1e4",
+     "vec": "0787e48c"
     },
     {
-     "img": "pages/p020.jpg?v=e41bdd81",
+     "img": "pages/p020.jpg?v=ec529573",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1033,11 +1032,11 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "bf6eec5a",
-     "vec": "341543c0"
+     "hd": "9c7e27b7",
+     "vec": "284a6ce1"
     },
     {
-     "img": "pages/p021.jpg?v=3461007e",
+     "img": "pages/p021.jpg?v=a866a670",
      "label": "p. 21 · Grammar",
      "hotspots": [
       {
@@ -1051,11 +1050,11 @@ const BOOK = {
        "ex": "u2a7"
       }
      ],
-     "hd": "67ed6b7a",
-     "vec": "55caf2f8"
+     "hd": "53c81175",
+     "vec": "26bdfe8b"
     },
     {
-     "img": "pages/p022.jpg?v=bace7552",
+     "img": "pages/p022.jpg?v=44d574ad",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
@@ -1074,11 +1073,11 @@ const BOOK = {
        "ex": "u2a11"
       }
      ],
-     "hd": "5addcd9a",
-     "vec": "26df6c85"
+     "hd": "b198a95b",
+     "vec": "98d80730"
     },
     {
-     "img": "pages/p023.jpg?v=3fd502d5",
+     "img": "pages/p023.jpg?v=7dfb3264",
      "label": "p. 23 · Conversations & pronunciation",
      "hotspots": [
       {
@@ -1103,11 +1102,11 @@ const BOOK = {
        "audio": "2.3b"
       }
      ],
-     "hd": "3247a2e3",
-     "vec": "da083968"
+     "hd": "76f4be96",
+     "vec": "4261406e"
     },
     {
-     "img": "pages/p024.jpg?v=8a7bd73b",
+     "img": "pages/p024.jpg?v=70036014",
      "label": "p. 24 · Connected · Episode 2",
      "hotspots": [
       {
@@ -1136,11 +1135,11 @@ const BOOK = {
        "ex": "u2a22"
       }
      ],
-     "hd": "40ba45e2",
-     "vec": "d5802055"
+     "hd": "13b9a77d",
+     "vec": "ce90079e"
     },
     {
-     "img": "pages/p025.jpg?v=2b6d53f5",
+     "img": "pages/p025.jpg?v=aa1291cb",
      "label": "p. 25 · Writing",
      "hotspots": [
       {
@@ -1149,18 +1148,18 @@ const BOOK = {
        "ex": "u2a16"
       }
      ],
-     "hd": "edf6c4f3",
-     "vec": "aa768fc3"
+     "hd": "579b897a",
+     "vec": "01c2df7e"
     },
     {
-     "img": "pages/p026.jpg?v=250ae8ca",
+     "img": "pages/p026.jpg?v=da0cb4dc",
      "label": "p. 26 · Real-world task",
-     "hd": "3a9f4a51",
-     "vec": "dcc89ab6",
+     "hd": "46b860a6",
+     "vec": "e74ee0e2",
      "hotspots": []
     },
     {
-     "img": "pages/p027.jpg?v=733cbfb7",
+     "img": "pages/p027.jpg?v=a45f7254",
      "label": "p. 27 · In a nutshell",
      "hotspots": [
       {
@@ -1169,8 +1168,8 @@ const BOOK = {
        "ex": "u2can"
       }
      ],
-     "hd": "69f67799",
-     "vec": "0b9ce327"
+     "hd": "07b52c02",
+     "vec": "3a472a3c"
     }
    ],
    "tracks": [
@@ -1190,13 +1189,13 @@ const BOOK = {
      "id": "2.3",
      "title": "Polite intonation",
      "src": "audio/2.3.mp3?v=0fc091da",
-     "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
+     "script": "Each sentence is said twice: once flat (bored) and once friendly (wide range). EX Could you send me the file? (a flat, b friendly) · 1 Would you mind waiting a moment? (a friendly, b flat) · 2 Sorry, could you repeat that? (a friendly, b flat) · 3 Thanks so much! (a flat, b friendly)"
     },
     {
      "id": "2.3b",
      "title": "Polite intonation",
      "src": "audio/2.3b.mp3?v=01678b53",
-     "script": "Each request is said twice: once flat (bored) and once friendly (wide range). 1 Could you send me the file? (a flat, b friendly) · 2 Would you mind waiting a moment? (a friendly, b flat) · 3 Sorry, could you repeat that? (a friendly, b flat) · 4 Thanks so much! (a flat, b friendly)"
+     "script": "Each sentence is said twice: once flat (bored) and once friendly (wide range). EX Could you send me the file? (a flat, b friendly) · 1 Would you mind waiting a moment? (a friendly, b flat) · 2 Sorry, could you repeat that? (a friendly, b flat) · 3 Thanks so much! (a flat, b friendly)"
     },
     {
      "id": "2.4",
@@ -1213,35 +1212,30 @@ const BOOK = {
    ],
    "exercises": {
     "u2a1b": {
-     "title": "1b · What does each message ask for?",
-     "note": "1 information about recruitment · 2 a document · 3 a call back · 4 a reminder about a meeting. Write the number.",
+     "title": "1b · What is each message about?",
+     "note": "1 a document · 2 a meeting · 3 information about recruitment · 4 a call back. Write the number.",
      "type": "gap",
      "items": [
       {
-       "q": "Message A ___",
+       "q": "Message B ___",
        "answer": [
         "1"
        ]
       },
       {
-       "q": "Message B ___",
-       "answer": [
-        "2"
-       ]
-      },
-      {
        "q": "Message C ___",
        "answer": [
-        "3"
+        "4"
        ]
       },
       {
        "q": "Message D ___",
        "answer": [
-        "4"
+        "2"
        ]
       }
-     ]
+     ],
+     "eg": "Message A → <b>3</b>"
     },
     "u2a3": {
      "title": "3 · Complete the messages",
@@ -1249,38 +1243,33 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Hi Ana, I've ___ the new price list. Let me know if anything is missing.",
-       "answer": [
-        "attached"
-       ]
-      },
-      {
-       "q": "2. Sorry for the delay – I'll ___ to you by Thursday.",
+       "q": "1. Sorry for the delay – I'll ___ to you by Thursday.",
        "answer": [
         "get back"
        ]
       },
       {
-       "q": "3. Could you ___ me in the loop? I'd like to know how the launch is going.",
+       "q": "2. Could you ___ me in the loop? I'd like to know how the launch is going.",
        "answer": [
         "keep"
        ]
       },
       {
-       "q": "4. Emma hasn't sent the quote yet. I'll ___ her up this afternoon.",
+       "q": "3. Emma hasn't sent the quote yet. I'll ___ her up this afternoon.",
        "answer": [
         "chase"
        ]
       },
       {
-       "q": "5. The meeting is on Monday. I'll ___ on Sunday evening so nobody forgets.",
+       "q": "4. The meeting is on Monday. I'll ___ on Sunday evening so nobody forgets.",
        "answer": [
         "send a reminder",
         "send everyone a reminder",
         "send a reminder to everyone"
        ]
       }
-     ]
+     ],
+     "eg": "Hi Ana, I've ___ the new price list to this email. Let me know if anything is missing. → <b>attached</b>"
     },
     "u2a7": {
      "title": "7 · Make it more polite",
@@ -1288,19 +1277,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "1. Where is the meeting room? → ___",
-       "answer": [
-        "could you tell me where the meeting room is",
-        "can you tell me where the meeting room is",
-        "do you know where the meeting room is",
-        "would you mind telling me where the meeting room is",
-        "i was wondering where the meeting room is",
-        "i'd like to know where the meeting room is",
-        "i would like to know where the meeting room is"
-       ]
-      },
-      {
-       "q": "2. Has Tom sent the quote? → ___",
+       "q": "1. Has Tom sent the quote? → ___",
        "answer": [
         "do you know if tom has sent the quote",
         "could you tell me if tom has sent the quote",
@@ -1319,7 +1296,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "3. When does the delivery arrive? → ___",
+       "q": "2. When does the delivery arrive? → ___",
        "answer": [
         "do you know when the delivery arrives",
         "could you tell me when the delivery arrives",
@@ -1331,7 +1308,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "4. Call me back. → ___",
+       "q": "3. Call me back. → ___",
        "answer": [
         "could you call me back",
         "would you mind calling me back",
@@ -1346,7 +1323,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "5. Check the figures. → ___",
+       "q": "4. Check the figures. → ___",
        "answer": [
         "would you mind checking the figures",
         "could you check the figures",
@@ -1361,7 +1338,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "6. Can you help me? → ___",
+       "q": "5. Can you help me? → ___",
        "answer": [
         "i was wondering if you could help me",
         "could you help me",
@@ -1373,7 +1350,8 @@ const BOOK = {
         "do you think you could help me please"
        ]
       }
-     ]
+     ],
+     "eg": "Where is the meeting room? → <b>Could you tell me where the meeting room is?</b>"
     },
     "u2a9": {
      "title": "9 · Which paragraph?",
@@ -1531,12 +1509,12 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Hana hasn't read Leo's email yet.",
+       "q": "Hana has already read Leo's email.",
        "options": [
         "Yes",
         "No"
        ],
-       "answer": 1
+       "answer": 0
       },
       {
        "q": "Verdeo's launch is in September.",
@@ -1555,12 +1533,12 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Tom apologises for interrupting.",
+       "q": "Tom apologises for being late.",
        "options": [
         "Yes",
         "No"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "Tom has a question for Leo too.",
@@ -1657,7 +1635,7 @@ const BOOK = {
      ]
     },
     "u2L13": {
-     "title": "13–14 · Polite intonation",
+     "title": "13 · Polite intonation",
      "type": "quiz",
      "items": [
       {
@@ -1683,18 +1661,9 @@ const BOOK = {
         "b"
        ],
        "answer": 1
-      },
-      {
-       "q": "A friendly voice …",
-       "options": [
-        "stays flat",
-        "goes up and down more",
-        "is very fast"
-       ],
-       "answer": 1
       }
      ],
-     "note": "Listen. Which version sounds friendly?",
+     "note": "Listen to each sentence twice. Which version sounds friendly – a or b?",
      "audio": "2.3",
      "eg": "Could you send me the file? → <b>b</b>"
     },
@@ -1744,7 +1713,7 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Listen again. The summary has five mistakes. Write the correct words. Then do activity 19.",
+     "note": "Listen again. The summary has five more mistakes. Write the correct words. Then do activity 19.",
      "audio": "2.4b",
      "eg": "… Leo says he can send it on \"Friday\". → <b>Wednesday</b>"
     },
@@ -1883,7 +1852,7 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg?v=ed32abac",
+     "img": "pages/p028.jpg?v=a93bed11",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
@@ -1892,11 +1861,11 @@ const BOOK = {
        "ex": "u3a1b"
       }
      ],
-     "hd": "7fa2241e",
-     "vec": "fadd5ac9"
+     "hd": "02bda8ad",
+     "vec": "b2c1a6b2"
     },
     {
-     "img": "pages/p029.jpg?v=0fa3133b",
+     "img": "pages/p029.jpg?v=0a8dc8b8",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -1906,11 +1875,11 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "9a77335c",
-     "vec": "3aca7b8a"
+     "hd": "b6f274c6",
+     "vec": "f5de6e4f"
     },
     {
-     "img": "pages/p030.jpg?v=cdb36874",
+     "img": "pages/p030.jpg?v=cb0efef4",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -1924,11 +1893,11 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "1b7a81bd",
-     "vec": "75c59cfa"
+     "hd": "50659b2c",
+     "vec": "f7533bcd"
     },
     {
-     "img": "pages/p031.jpg?v=58b55a7a",
+     "img": "pages/p031.jpg?v=961786f5",
      "label": "p. 31 · Grammar",
      "hotspots": [
       {
@@ -1942,11 +1911,11 @@ const BOOK = {
        "ex": "u3a7"
       }
      ],
-     "hd": "9596b519",
-     "vec": "fc7bd37a"
+     "hd": "85853f67",
+     "vec": "40cf8f69"
     },
     {
-     "img": "pages/p032.jpg?v=ec83028f",
+     "img": "pages/p032.jpg?v=d54c3a78",
      "label": "p. 32 · Reading",
      "hotspots": [
       {
@@ -1960,11 +1929,11 @@ const BOOK = {
        "ex": "u3a10"
       }
      ],
-     "hd": "acd642e5",
-     "vec": "7819a787"
+     "hd": "2cd4f4f2",
+     "vec": "e1b7bfd4"
     },
     {
-     "img": "pages/p033.jpg?v=d1394bc6",
+     "img": "pages/p033.jpg?v=d132d08a",
      "label": "p. 33 · Functional language",
      "hotspots": [
       {
@@ -1985,11 +1954,11 @@ const BOOK = {
        "lex": "u3L15"
       }
      ],
-     "hd": "e142ee14",
-     "vec": "0376d342"
+     "hd": "e258cd0e",
+     "vec": "4a0baf75"
     },
     {
-     "img": "pages/p034.jpg?v=4283b861",
+     "img": "pages/p034.jpg?v=2e0cbebf",
      "label": "p. 34 · Connected · Ep. 3",
      "hotspots": [
       {
@@ -2018,31 +1987,31 @@ const BOOK = {
        "ex": "u3a22"
       }
      ],
-     "hd": "6b12705a",
-     "vec": "eed5018b"
+     "hd": "a5de7d0c",
+     "vec": "2e3d1757"
     },
     {
-     "img": "pages/p035.jpg?v=e4365c37",
+     "img": "pages/p035.jpg?v=e4263ebe",
      "label": "p. 35 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 67.1,
+       "y": 68.7,
        "ex": "u3a16"
       }
      ],
-     "hd": "e69f4f9d",
-     "vec": "943c9650"
+     "hd": "52d93c7f",
+     "vec": "11ac46cf"
     },
     {
-     "img": "pages/p036.jpg?v=8fe2088b",
+     "img": "pages/p036.jpg?v=54181b84",
      "label": "p. 36 · Real-world task",
-     "hd": "5ae5262f",
-     "vec": "2f4b6336",
+     "hd": "153e4aca",
+     "vec": "fd6665dc",
      "hotspots": []
     },
     {
-     "img": "pages/p037.jpg?v=b1a25a3e",
+     "img": "pages/p037.jpg?v=18c5bbbc",
      "label": "p. 37 · In a nutshell",
      "hotspots": [
       {
@@ -2051,21 +2020,21 @@ const BOOK = {
        "ex": "u3can"
       }
      ],
-     "hd": "8d668c85",
-     "vec": "25694a69"
+     "hd": "1aa34ad6",
+     "vec": "77c1aae9"
     },
     {
-     "img": "pages/p038.jpg?v=fc3a84c3",
+     "img": "pages/p038.jpg?v=c5ab5681",
      "label": "p. 38 · Review 1 · Game",
-     "hd": "6e6a6a31",
-     "vec": "dad3c7a5",
+     "hd": "1be8e7e6",
+     "vec": "a653c6aa",
      "hotspots": []
     },
     {
-     "img": "pages/p039.jpg?v=4b6c9912",
+     "img": "pages/p039.jpg?v=ef5ebf5e",
      "label": "p. 39 · Review 1 · Skills",
-     "hd": "56b47c03",
-     "vec": "53288618",
+     "hd": "30435e01",
+     "vec": "9e445894",
      "hotspots": [
       {
        "x": 3.6,
@@ -2090,17 +2059,17 @@ const BOOK = {
      ]
     },
     {
-     "img": "pages/p040.jpg?v=72329970",
+     "img": "pages/p040.jpg?v=53f72f11",
      "label": "p. 40 · Review 1 · Mediation",
-     "hd": "6870c9ee",
-     "vec": "20cbdddb",
+     "hd": "9a41ba58",
+     "vec": "35c3bbaf",
      "hotspots": []
     },
     {
-     "img": "pages/p041.jpg?v=872b81c3",
+     "img": "pages/p041.jpg?v=40024fd3",
      "label": "p. 41 · Review 1 · Culture",
-     "hd": "0074adaa",
-     "vec": "4fc0fc30",
+     "hd": "3e2e33f4",
+     "vec": "037b0eaf",
      "hotspots": []
     }
    ],
@@ -2168,7 +2137,7 @@ const BOOK = {
        ]
       }
      ],
-     "eg": "How old is the company? → <b>It was founded in 2018, so it's eight years old.</b>"
+     "eg": "When was the company founded? → <b>In 2018.</b>"
     },
     "u3a3": {
      "title": "3 · Which department?",
@@ -2361,13 +2330,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "I'd like you to ___ Rafael.",
+       "q": "I'd like you to ___ Helena.",
        "answer": [
         "meet"
        ]
       },
       {
-       "q": "He's ___ the Asia budget.",
+       "q": "She's ___ recruitment.",
        "answer": [
         "in charge of"
        ]
@@ -2379,7 +2348,7 @@ const BOOK = {
        ]
       }
      ],
-     "eg": "Let me show you (1) <b>around</b>."
+     "eg": "Let me show you <b>around</b>."
     },
     "u3a20": {
      "title": "17 · The tour",
@@ -2460,7 +2429,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "They're ___ on the campaign for Korea at the moment.",
+       "q": "The team is ___ on the campaign for Korea at the moment.",
        "answer": [
         "working"
        ]
@@ -2605,7 +2574,7 @@ const BOOK = {
     },
     "u3L2a": {
      "title": "2a · Who does what?",
-     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table below. Row A is an example.",
+     "note": "Four Verdeo employees talk about their jobs. Listen and complete the table below.",
      "type": "gap",
      "audio": "3.1",
      "items": [
@@ -2842,15 +2811,6 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Where do the ingredients come from?",
-       "options": [
-        "small family farms in Minas Gerais and Paraná",
-        "Korea",
-        "a supermarket in São Paulo"
-       ],
-       "answer": 0
-      },
-      {
        "q": "What happens in the quality lab?",
        "options": [
         "The bars are baked",
@@ -2862,7 +2822,7 @@ const BOOK = {
       {
        "q": "What does Verdeo never add?",
        "options": [
-        "honey",
+        "agave syrup",
         "sugar or artificial colours",
         "dates"
        ],
@@ -2877,25 +2837,14 @@ const BOOK = {
        ],
        "answer": 1
       }
-     ]
+     ],
+     "eg": "Where do the ingredients come from? → <b>from forty farmers in Minas Gerais and Paraná</b>"
     },
     "u3a16": {
      "title": "21 · Nordhaven's profile",
      "note": "What is the content of each part?",
      "type": "quiz",
      "items": [
-      {
-       "q": "Blue: “Nordhaven Shipping is a family-owned logistics company based in Rotterdam …”",
-       "options": [
-        "overview: what and where",
-        "history",
-        "products and services",
-        "people and structure",
-        "current projects",
-        "values and contact"
-       ],
-       "answer": 0
-      },
       {
        "q": "Teal: “The company was founded in 1962 …”",
        "options": [
@@ -2956,7 +2905,8 @@ const BOOK = {
        ],
        "answer": 5
       }
-     ]
+     ],
+     "eg": "Blue (part 1): “Nordhaven Shipping is a family-owned logistics company based in Rotterdam …” → <b>overview: what and where</b>"
     },
     "u3can": {
      "title": "In a nutshell · Unit 3",
@@ -3029,7 +2979,7 @@ const BOOK = {
    "icon": "table",
    "pages": [
     {
-     "img": "pages/p042.jpg?v=1692327f",
+     "img": "pages/p042.jpg?v=c6bb142e",
      "label": "p. 42 · Opener",
      "hotspots": [
       {
@@ -3038,11 +2988,11 @@ const BOOK = {
        "ex": "u4a1b"
       }
      ],
-     "hd": "5b119e02",
-     "vec": "0e967a32"
+     "hd": "cf64c6d6",
+     "vec": "fa67414d"
     },
     {
-     "img": "pages/p043.jpg?v=5989d1cc",
+     "img": "pages/p043.jpg?v=73c9390f",
      "label": "p. 43 · Opener",
      "hotspots": [
       {
@@ -3052,11 +3002,11 @@ const BOOK = {
        "lex": "u4L2a"
       }
      ],
-     "hd": "5c15342c",
-     "vec": "66a48163"
+     "hd": "e0b1c113",
+     "vec": "f3065577"
     },
     {
-     "img": "pages/p044.jpg?v=d0576ad5",
+     "img": "pages/p044.jpg?v=77fd9cb5",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3070,11 +3020,11 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "f204eb97",
-     "vec": "74f7ebe3"
+     "hd": "0a7c4588",
+     "vec": "08246889"
     },
     {
-     "img": "pages/p045.jpg?v=3f19928a",
+     "img": "pages/p045.jpg?v=94c19ee1",
      "label": "p. 45 · Grammar",
      "hotspots": [
       {
@@ -3088,11 +3038,11 @@ const BOOK = {
        "ex": "u4a7"
       }
      ],
-     "hd": "bad40044",
-     "vec": "b987bcd9"
+     "hd": "ead21fa1",
+     "vec": "b834d1f3"
     },
     {
-     "img": "pages/p046.jpg?v=934c1dee",
+     "img": "pages/p046.jpg?v=95274551",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3111,11 +3061,11 @@ const BOOK = {
        "ex": "u4a11"
       }
      ],
-     "hd": "366b4902",
-     "vec": "edd298c4"
+     "hd": "255ef307",
+     "vec": "619461fc"
     },
     {
-     "img": "pages/p047.jpg?v=570aedb4",
+     "img": "pages/p047.jpg?v=15faf9cb",
      "label": "p. 47 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -3144,11 +3094,11 @@ const BOOK = {
        "audio": "4.3b"
       }
      ],
-     "hd": "01acdbcb",
-     "vec": "e082ee9d"
+     "hd": "56744912",
+     "vec": "ede3bc3e"
     },
     {
-     "img": "pages/p048.jpg?v=139c5052",
+     "img": "pages/p048.jpg?v=f90708c4",
      "label": "p. 48 · Connected · Ep. 4",
      "hotspots": [
       {
@@ -3177,36 +3127,36 @@ const BOOK = {
        "ex": "u4a22"
       }
      ],
-     "hd": "5d88670c",
-     "vec": "821a9006"
+     "hd": "287fef12",
+     "vec": "e6c0dde4"
     },
     {
-     "img": "pages/p049.jpg?v=ac45a3ce",
+     "img": "pages/p049.jpg?v=4ee948a0",
      "label": "p. 49 · Writing",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 64.1,
+       "y": 63.5,
        "ex": "u4a16"
       },
       {
        "x": 3.6,
-       "y": 75.9,
+       "y": 75.3,
        "ex": "u4w22"
       }
      ],
-     "hd": "d6d78167",
-     "vec": "7b8cda7f"
+     "hd": "55426449",
+     "vec": "f6600005"
     },
     {
-     "img": "pages/p050.jpg?v=043f8c02",
+     "img": "pages/p050.jpg?v=b75d287e",
      "label": "p. 50 · Real-world task",
-     "hd": "93003162",
-     "vec": "30e73169",
+     "hd": "b6ef9204",
+     "vec": "c874aa57",
      "hotspots": []
     },
     {
-     "img": "pages/p051.jpg?v=e76f2028",
+     "img": "pages/p051.jpg?v=10819ce9",
      "label": "p. 51 · In a nutshell",
      "hotspots": [
       {
@@ -3215,8 +3165,8 @@ const BOOK = {
        "ex": "u4can"
       }
      ],
-     "hd": "a19ab4c2",
-     "vec": "1e3ff1d8"
+     "hd": "3cd47062",
+     "vec": "c5ed141c"
     }
    ],
    "tracks": [
@@ -3224,7 +3174,7 @@ const BOOK = {
      "id": "4.1",
      "title": "Meetings at Verdeo",
      "src": "",
-     "script": "ANA: I'm Ana, from Production. Every morning at seven we have a stand-up meeting on the factory floor – ten minutes, no chairs. It works well, but the problem is the noise from the machines. Sometimes the people at the back can't hear a thing.\nRAFAEL: Rafael, from Finance. Once a month I organise the budget review with all the department heads. It's important, but it always runs over time. Last month it took nearly three hours, because people didn't read the figures before the meeting.\nHELENA: I'm Helena, from HR. We have a lot of hybrid meetings now – every week, I'd say – with some people in the room and some people at home. The biggest problem is the sound. The people at home often can't hear the people in the room.\nLEO: Hi, Leo here. In Marketing we have a team meeting every Friday morning. Twelve people, one hour. The problem is that the same three people talk all the time – and we never reach a decision!"
+     "script": "ANA: I'm Ana, from Production. Every morning at seven we have a stand-up meeting on the factory floor – ten minutes, no chairs. It works well, but the problem is the noise from the machines. Sometimes the people at the back can't hear a thing.\nLEO: Hi, Leo here. In Marketing we have a team meeting every Friday morning. Twelve people, one hour. The problem is that the same three people talk all the time – and we never reach a decision!\nRAFAEL: Rafael, from Finance. Once a month I organise the budget review with all the department heads. It's important, but it always runs over time. Last month it took nearly three hours, because people didn't read the figures before the meeting.\nHELENA: I'm Helena, from HR. We have a lot of hybrid meetings now – every week, I'd say – with some people in the room and some people at home. The biggest problem is the sound. The people at home often can't hear the people in the room."
     },
     {
      "id": "4.2",
@@ -3236,13 +3186,13 @@ const BOOK = {
      "id": "4.3",
      "title": "Stress for contrast",
      "src": "",
-     "script": "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
+     "script": "EX A: Is the launch in September? B: No, it's in NOVEMBER.\n1 A: So we need two influencers? B: No, we need THREE.\n2 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n3 A: Should we test it in Seoul? B: No, we should test it ONLINE."
     },
     {
      "id": "4.3b",
      "title": "Stress for contrast",
      "src": "",
-     "script": "1 A: Is the launch in September? B: No, it's in NOVEMBER.\n2 A: So we need two influencers? B: No, we need THREE.\n3 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n4 A: Should we test it in Seoul? B: No, we should test it ONLINE."
+     "script": "EX A: Is the launch in September? B: No, it's in NOVEMBER.\n1 A: So we need two influencers? B: No, we need THREE.\n2 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n3 A: Should we test it in Seoul? B: No, we should test it ONLINE."
     },
     {
      "id": "4.4",
@@ -3294,65 +3244,117 @@ const BOOK = {
     },
     "u4L2a": {
      "title": "2a · Meetings at Verdeo",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to the four people and complete the table: type of meeting, how often and the problem.",
+     "audio": "4.1",
+     "eg": "A Ana · <b>stand-up meeting · every morning · noise from the machines</b>",
      "items": [
       {
-       "q": "Ana's stand-up meetings are …",
-       "options": [
-        "every morning at seven",
-        "every Friday",
-        "once a month"
-       ],
-       "answer": 0
+       "q": "B Rafael · Type of meeting → ___",
+       "answer": [
+        "budget review",
+        "the budget review",
+        "a budget review",
+        "budget meeting",
+        "budget review meeting"
+       ]
       },
       {
-       "q": "What is the problem in Ana's meetings?",
-       "options": [
-        "People arrive late.",
-        "The noise from the machines.",
-        "They are too long."
-       ],
-       "answer": 1
+       "q": "B Rafael · How often? → ___",
+       "answer": [
+        "once a month",
+        "every month",
+        "monthly",
+        "one time a month"
+       ]
       },
       {
-       "q": "Why did Rafael's last budget review take nearly three hours?",
-       "options": [
-        "The CEO was late.",
-        "The internet stopped working.",
-        "People didn't read the figures before the meeting."
-       ],
-       "answer": 2
+       "q": "B Rafael · Problem → ___",
+       "answer": [
+        "it runs over time",
+        "runs over time",
+        "it always runs over time",
+        "it is too long",
+        "it's too long",
+        "too long",
+        "it takes too long",
+        "takes too long",
+        "people don't read the figures",
+        "people didn't read the figures",
+        "it took nearly three hours",
+        "nearly three hours"
+       ]
       },
       {
-       "q": "In Helena's hybrid meetings, the problem is …",
-       "options": [
+       "q": "C Helena · Type of meeting → ___",
+       "answer": [
+        "hybrid meetings",
+        "hybrid meeting",
+        "hybrid",
+        "a hybrid meeting"
+       ]
+      },
+      {
+       "q": "C Helena · How often? → ___",
+       "answer": [
+        "every week",
+        "once a week",
+        "weekly"
+       ]
+      },
+      {
+       "q": "C Helena · Problem → ___",
+       "answer": [
         "the sound",
-        "the agenda",
-        "the room"
-       ],
-       "answer": 0
+        "sound",
+        "bad sound",
+        "the sound is bad",
+        "people at home can't hear",
+        "people at home cannot hear",
+        "the people at home can't hear",
+        "they can't hear",
+        "people can't hear"
+       ]
       },
       {
-       "q": "How many people are in Leo's Friday meeting?",
-       "options": [
-        "three",
-        "twelve",
-        "twenty-two"
-       ],
-       "answer": 1
+       "q": "D Leo · Type of meeting → ___",
+       "answer": [
+        "team meeting",
+        "a team meeting",
+        "the team meeting",
+        "marketing team meeting"
+       ]
       },
       {
-       "q": "What is the problem in Leo's meeting?",
-       "options": [
-        "It starts too early.",
-        "Nobody comes.",
-        "The same people talk and they never reach a decision."
-       ],
-       "answer": 2
+       "q": "D Leo · How often? → ___",
+       "answer": [
+        "every friday",
+        "every friday morning",
+        "on fridays",
+        "once a week",
+        "every week",
+        "weekly"
+       ]
+      },
+      {
+       "q": "D Leo · Problem → ___",
+       "answer": [
+        "the same people talk",
+        "the same three people talk",
+        "same people talk",
+        "same three people talk",
+        "the same three people talk all the time",
+        "the same people talk all the time",
+        "no decision",
+        "no decisions",
+        "they never reach a decision",
+        "never reach a decision",
+        "we never reach a decision",
+        "the same people talk and no decision",
+        "the same three people talk and they never reach a decision"
+       ]
       }
-     ],
-     "note": "Listen to the four people and choose the correct answer.",
-     "audio": "4.1"
+     ]
     },
     "u4a3": {
      "title": "3 · Meeting collocations",
@@ -4021,7 +4023,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg?v=fadd582a",
+     "img": "pages/p052.jpg?v=56eafafb",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4030,11 +4032,11 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "e80481f8",
-     "vec": "a00874f2"
+     "hd": "c57d9b87",
+     "vec": "55c83c05"
     },
     {
-     "img": "pages/p053.jpg?v=cedcfb85",
+     "img": "pages/p053.jpg?v=1c6e9380",
      "label": "p. 53 · Opener",
      "hotspots": [
       {
@@ -4044,11 +4046,11 @@ const BOOK = {
        "lex": "u5L2a"
       }
      ],
-     "hd": "14a4e154",
-     "vec": "0e3d0ddc"
+     "hd": "d510e470",
+     "vec": "d649da9b"
     },
     {
-     "img": "pages/p054.jpg?v=3ced254a",
+     "img": "pages/p054.jpg?v=e67703bc",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4062,11 +4064,11 @@ const BOOK = {
        "ex": "u5a4"
       }
      ],
-     "hd": "54643485",
-     "vec": "d45a666e"
+     "hd": "a85cfb25",
+     "vec": "f66bf399"
     },
     {
-     "img": "pages/p055.jpg?v=49e13329",
+     "img": "pages/p055.jpg?v=40210aad",
      "label": "p. 55 · Grammar",
      "hotspots": [
       {
@@ -4080,11 +4082,11 @@ const BOOK = {
        "ex": "u5a7"
       }
      ],
-     "hd": "ec819794",
-     "vec": "c92cc29f"
+     "hd": "1c1c7213",
+     "vec": "bf001b02"
     },
     {
-     "img": "pages/p056.jpg?v=4d78073e",
+     "img": "pages/p056.jpg?v=87cf8e74",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4103,11 +4105,11 @@ const BOOK = {
        "ex": "u5a11"
       }
      ],
-     "hd": "78555775",
-     "vec": "4573f617"
+     "hd": "0f6ec556",
+     "vec": "275505de"
     },
     {
-     "img": "pages/p057.jpg?v=f1136fd8",
+     "img": "pages/p057.jpg?v=959be280",
      "label": "p. 57 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -4133,7 +4135,7 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 56.5,
-       "audio": "5.3"
+       "audio": "5.3b"
       },
       {
        "x": 96.4,
@@ -4141,11 +4143,11 @@ const BOOK = {
        "ex": "u5a14"
       }
      ],
-     "hd": "aa54eb93",
-     "vec": "efdd06b3"
+     "hd": "7b6319f6",
+     "vec": "af274ce1"
     },
     {
-     "img": "pages/p058.jpg?v=90a5ffee",
+     "img": "pages/p058.jpg?v=56e5f93b",
      "label": "p. 58 · Connected · Ep. 5",
      "hotspots": [
       {
@@ -4161,7 +4163,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 65.7,
-       "audio": "5.4"
+       "audio": "5.4b"
       },
       {
        "x": 3.6,
@@ -4174,11 +4176,11 @@ const BOOK = {
        "ex": "u5a22"
       }
      ],
-     "hd": "35dc1d53",
-     "vec": "263f0074"
+     "hd": "e02e1983",
+     "vec": "373417f7"
     },
     {
-     "img": "pages/p059.jpg?v=bfb1a698",
+     "img": "pages/p059.jpg?v=919bebdb",
      "label": "p. 59 · Writing",
      "hotspots": [
       {
@@ -4187,18 +4189,18 @@ const BOOK = {
        "ex": "u5a16"
       }
      ],
-     "hd": "b94c51f5",
-     "vec": "9ea59950"
+     "hd": "ff9c3786",
+     "vec": "5545f410"
     },
     {
-     "img": "pages/p060.jpg?v=7dbe59ad",
+     "img": "pages/p060.jpg?v=69915a5a",
      "label": "p. 60 · Real-world task",
-     "hd": "44551e30",
-     "vec": "e36fe2af",
+     "hd": "01004666",
+     "vec": "b6799728",
      "hotspots": []
     },
     {
-     "img": "pages/p061.jpg?v=560a74d4",
+     "img": "pages/p061.jpg?v=1069a57c",
      "label": "p. 61 · In a nutshell",
      "hotspots": [
       {
@@ -4207,8 +4209,8 @@ const BOOK = {
        "ex": "u5can"
       }
      ],
-     "hd": "a356b829",
-     "vec": "2c2cb99a"
+     "hd": "5517bfac",
+     "vec": "b9345be7"
     }
    ],
    "tracks": [
@@ -4228,10 +4230,22 @@ const BOOK = {
      "id": "5.3",
      "title": "Numbers, dates and spelling",
      "src": "",
-     "script": "1 thirty · 2 fifteen · 3 the twenty-third · 4 V-I-S-S-E-R · 5 oh one six two · 6 J\n/eɪ/ A H J K · /iː/ B C D E G P T V · /e/ F L M N S X Z · /aɪ/ I Y · /əʊ/ O · /uː/ Q U W · /ɑː/ R"
+     "script": "EX thirty · 1 fifteen · 2 the twenty-third · 3 V-I-S-S-E-R · 4 oh one six two · 5 J\n/eɪ/ A H J K · /iː/ B C D E G P T V · /e/ F L M N S X Z · /aɪ/ I Y · /əʊ/ O · /uː/ Q U W · /ɑː/ R"
+    },
+    {
+     "id": "5.3b",
+     "title": "Numbers, dates and spelling",
+     "src": "",
+     "script": "EX thirty · 1 fifteen · 2 the twenty-third · 3 V-I-S-S-E-R · 4 oh one six two · 5 J\n/eɪ/ A H J K · /iː/ B C D E G P T V · /e/ F L M N S X Z · /aɪ/ I Y · /əʊ/ O · /uː/ Q U W · /ɑː/ R"
     },
     {
      "id": "5.4",
+     "title": "Connected · Ep. 5: Can we move the call?",
+     "src": "",
+     "script": "HANA: Leo? Hi! … Leo, you're breaking up. Can you hear me?\nLEO: Hana? Sorry – is that better? I'm at home, and the Wi-Fi is terrible today.\nHANA: Better. Oh – now your screen has frozen.\nLEO: Hang on, I'll switch off my camera. … OK?\nHANA: Yes, I can hear you now.\nLEO: Great. Listen, Hana, I'm really sorry, but I'm afraid I can't make Thursday. Marina has moved the launch meeting to Thursday evening.\nHANA: Oh no. The candidates are all ready.\nLEO: I know. I'm flying to Busan on Friday night, so … would Monday work for you instead? We could meet them in person, in Busan. You're coming to the trade fair, right?\nHANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the thirteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\nLEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the thirteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\nHANA: Ji-woo: J-I, hyphen, W-O-O. Park: P-A-R-K.\nLEO: Got it. And where are you staying?\nHANA: At the Haeundae Grand. And you?\nLEO: The Haeundae Bay Hotel. B-A-Y.\nHANA: Oh, they're very close. … Leo, your battery icon is red.\nLEO: Oh no – it's going to die! OK, I'll send you the details by email. Bye, Hana!\nHANA: Bye! And Leo – do you know your way around Busan?\nLEO: Don't worry, I'm going to download a map. What could possibly go wrong?"
+    },
+    {
+     "id": "5.4b",
      "title": "Connected · Ep. 5: Can we move the call?",
      "src": "",
      "script": "HANA: Leo? Hi! … Leo, you're breaking up. Can you hear me?\nLEO: Hana? Sorry – is that better? I'm at home, and the Wi-Fi is terrible today.\nHANA: Better. Oh – now your screen has frozen.\nLEO: Hang on, I'll switch off my camera. … OK?\nHANA: Yes, I can hear you now.\nLEO: Great. Listen, Hana, I'm really sorry, but I'm afraid I can't make Thursday. Marina has moved the launch meeting to Thursday evening.\nHANA: Oh no. The candidates are all ready.\nLEO: I know. I'm flying to Busan on Friday night, so … would Monday work for you instead? We could meet them in person, in Busan. You're coming to the trade fair, right?\nHANA: Yes, I'm taking the train down on Sunday. In person is a great idea. Let me check … Monday the thirteenth. What time?\nLEO: How about ten?\nHANA: Sorry, did you say nine or ten?\nLEO: Ten. Ten a.m. The fair opens at nine, so ten is better.\nHANA: Ten a.m., Monday the thirteenth, at the fair. Perfect. I'll invite Ji-woo Park and Min-jun Lee.\nLEO: Could you spell that, please? The first name.\nHANA: Ji-woo: J-I, hyphen, W-O-O. Park: P-A-R-K.\nLEO: Got it. And where are you staying?\nHANA: At the Haeundae Grand. And you?\nLEO: The Haeundae Bay Hotel. B-A-Y.\nHANA: Oh, they're very close. … Leo, your battery icon is red.\nLEO: Oh no – it's going to die! OK, I'll send you the details by email. Bye, Hana!\nHANA: Bye! And Leo – do you know your way around Busan?\nLEO: Don't worry, I'm going to download a map. What could possibly go wrong?"
@@ -4278,56 +4292,118 @@ const BOOK = {
     },
     "u5L2a": {
      "title": "2a · Four short calls",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to four short calls and complete the table: the picture (A–D), the problem and what the people do.",
+     "audio": "5.1",
+     "eg": "Call 1 · <b>B · the video freezes · Leo switches off his camera</b>",
      "items": [
       {
-       "q": "Call 2: Why does Emma leave a message?",
-       "options": [
-        "Leo doesn't answer the phone.",
-        "The line is bad.",
-        "She has the wrong number."
-       ],
-       "answer": 0
+       "q": "Call 2 · Picture → ___",
+       "answer": [
+        "c"
+       ]
       },
       {
-       "q": "Call 2: What is Emma calling about?",
-       "options": [
-        "an invoice",
-        "the shipping dates",
-        "a job interview"
-       ],
-       "answer": 1
+       "q": "Call 2 · Problem → ___",
+       "answer": [
+        "leo doesn't answer",
+        "leo does not answer",
+        "leo doesn't answer the phone",
+        "leo isn't there",
+        "leo is not there",
+        "no answer",
+        "nobody answers",
+        "he doesn't answer",
+        "voicemail",
+        "she gets his voicemail",
+        "leo doesn't pick up"
+       ]
       },
       {
-       "q": "Call 3: What is Sara's problem?",
-       "options": [
-        "Her battery is low.",
-        "There is a lot of background noise.",
-        "She is on mute."
-       ],
-       "answer": 1
+       "q": "Call 2 · What do they do? → ___",
+       "answer": [
+        "emma leaves a message",
+        "she leaves a message",
+        "leaves a message",
+        "leave a message",
+        "emma leaves a voicemail",
+        "she leaves a voicemail",
+        "leaves a voicemail"
+       ]
       },
       {
-       "q": "Call 3: What does Sara do?",
-       "options": [
-        "She calls back in five minutes.",
-        "She sends a text.",
-        "She goes outside."
-       ],
-       "answer": 0
+       "q": "Call 3 · Picture → ___",
+       "answer": [
+        "d"
+       ]
       },
       {
-       "q": "Call 4: What is the problem?",
-       "options": [
-        "Tom is on holiday.",
-        "Leo forgot the time difference.",
-        "Tom is in a meeting."
-       ],
-       "answer": 1
+       "q": "Call 3 · Problem → ___",
+       "answer": [
+        "background noise",
+        "noise",
+        "it's noisy",
+        "it is noisy",
+        "it's really noisy",
+        "the café is noisy",
+        "the cafe is noisy",
+        "background noise in a café",
+        "background noise in a cafe",
+        "she can't hear",
+        "sara can't hear",
+        "she is in a café",
+        "she's in a café",
+        "a lot of background noise",
+        "too much noise"
+       ]
+      },
+      {
+       "q": "Call 3 · What do they do? → ___",
+       "answer": [
+        "sara calls back in five minutes",
+        "she calls back in five minutes",
+        "calls back in five minutes",
+        "sara calls back",
+        "she calls back",
+        "call back in five minutes",
+        "calls back",
+        "she will call back in five minutes",
+        "she'll call back in five minutes"
+       ]
+      },
+      {
+       "q": "Call 4 · Picture → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "Call 4 · Problem → ___",
+       "answer": [
+        "leo forgot the time difference",
+        "the time difference",
+        "time difference",
+        "he forgot the time difference",
+        "leo forgets the time difference",
+        "it's late for tom",
+        "it is late for tom",
+        "it's half past eight in the evening for tom"
+       ]
+      },
+      {
+       "q": "Call 4 · What do they do? → ___",
+       "answer": [
+        "they talk tomorrow morning",
+        "talk tomorrow morning",
+        "they talk tomorrow",
+        "they will talk tomorrow morning",
+        "they'll talk tomorrow morning",
+        "talk tomorrow",
+        "they call tomorrow morning",
+        "they speak tomorrow morning"
+       ]
       }
-     ],
-     "audio": "5.1",
-     "eg": "Call 1: the video freezes → Leo <b>switches off his camera</b>."
+     ]
     },
     "u5a3": {
      "title": "3 · Bring forward, put back or call off?",
@@ -4540,20 +4616,20 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "Calls are best for discussions and decisions.",
-       "options": [
-        "True",
-        "False"
-       ],
-       "answer": 0
-      },
-      {
        "q": "Cameras must be on for the whole meeting.",
        "options": [
         "True",
         "False"
        ],
        "answer": 1
+      },
+      {
+       "q": "Calls are best for discussions and decisions.",
+       "options": [
+        "True",
+        "False"
+       ],
+       "answer": 0
       }
      ],
      "eg": "The team has offices in three countries. → <b>True</b>"
@@ -4919,7 +4995,7 @@ const BOOK = {
        "answer": 3
       }
      ],
-     "audio": "5.3",
+     "audio": "5.3b",
      "eg": "A → <b>/eɪ/</b> (like H)"
     },
     "u5a16": {
@@ -4937,7 +5013,7 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Orange: “Could you let me know which option is better for you? …”",
+       "q": "Orange: “Could you let me know which option works better for you? …”",
        "options": [
         "suggesting new times",
         "thanks and closing",
@@ -5028,7 +5104,7 @@ const BOOK = {
        ]
       }
      ],
-     "audio": "5.4",
+     "audio": "5.4b",
      "eg": "New day: <b>Monday</b> the 13th",
      "note": "Then do activity 19."
     },
@@ -5105,7 +5181,7 @@ const BOOK = {
    "icon": "plane",
    "pages": [
     {
-     "img": "pages/p062.jpg?v=0ebecda2",
+     "img": "pages/p062.jpg?v=12a396a4",
      "label": "p. 62 · Opener",
      "hotspots": [
       {
@@ -5114,11 +5190,11 @@ const BOOK = {
        "ex": "u6a1b"
       }
      ],
-     "hd": "bb346ff0",
-     "vec": "36cdbd4c"
+     "hd": "83f03309",
+     "vec": "f262e0df"
     },
     {
-     "img": "pages/p063.jpg?v=58360f05",
+     "img": "pages/p063.jpg?v=2ac2a01e",
      "label": "p. 63 · Opener",
      "hotspots": [
       {
@@ -5128,11 +5204,11 @@ const BOOK = {
        "lex": "u6L2a"
       }
      ],
-     "hd": "52d04e91",
-     "vec": "4ac2191a"
+     "hd": "cbaeecb9",
+     "vec": "9f4142d2"
     },
     {
-     "img": "pages/p064.jpg?v=71438f66",
+     "img": "pages/p064.jpg?v=6c6daf0d",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5142,20 +5218,20 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 37.1,
+       "y": 39.3,
        "ex": "u6a4"
       },
       {
        "x": 96.4,
-       "y": 59.5,
+       "y": 61.7,
        "ex": "u6a4b"
       }
      ],
-     "hd": "d12d6abd",
-     "vec": "2aad3ad1"
+     "hd": "357c518d",
+     "vec": "b0767ca9"
     },
     {
-     "img": "pages/p065.jpg?v=a6585596",
+     "img": "pages/p065.jpg?v=7a3faa7c",
      "label": "p. 65 · Grammar",
      "hotspots": [
       {
@@ -5169,11 +5245,11 @@ const BOOK = {
        "ex": "u6a7"
       }
      ],
-     "hd": "ca0492be",
-     "vec": "19b2c030"
+     "hd": "0c926fe9",
+     "vec": "7b3fb997"
     },
     {
-     "img": "pages/p066.jpg?v=8ed8350d",
+     "img": "pages/p066.jpg?v=315f97ec",
      "label": "p. 66 · Reading",
      "hotspots": [
       {
@@ -5192,11 +5268,11 @@ const BOOK = {
        "ex": "u6a11"
       }
      ],
-     "hd": "f28cd3d0",
-     "vec": "393cbc87"
+     "hd": "00975c72",
+     "vec": "eae963bb"
     },
     {
-     "img": "pages/p067.jpg?v=38d1b001",
+     "img": "pages/p067.jpg?v=1fa4d5c1",
      "label": "p. 67 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -5218,14 +5294,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 59.1,
-       "audio": "6.3"
+       "audio": "6.3b"
       }
      ],
-     "hd": "1c76fc80",
-     "vec": "7c7fbc6c"
+     "hd": "49850482",
+     "vec": "3bdbbf89"
     },
     {
-     "img": "pages/p068.jpg?v=ce048cb1",
+     "img": "pages/p068.jpg?v=64490ee4",
      "label": "p. 68 · Connected · Ep. 6",
      "hotspots": [
       {
@@ -5241,7 +5317,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 63,
-       "audio": "6.4"
+       "audio": "6.4b"
       },
       {
        "x": 3.6,
@@ -5254,11 +5330,11 @@ const BOOK = {
        "ex": "u6a22"
       }
      ],
-     "hd": "c1715749",
-     "vec": "ebc499bf"
+     "hd": "e45ad7bd",
+     "vec": "c3bd19fc"
     },
     {
-     "img": "pages/p069.jpg?v=05fa0f21",
+     "img": "pages/p069.jpg?v=f03017a0",
      "label": "p. 69 · Writing",
      "hotspots": [
       {
@@ -5267,18 +5343,18 @@ const BOOK = {
        "ex": "u6a16"
       }
      ],
-     "hd": "9278152f",
-     "vec": "3fb78e3c"
+     "hd": "a9b638a3",
+     "vec": "d8f3da82"
     },
     {
-     "img": "pages/p070.jpg?v=c7a8a839",
+     "img": "pages/p070.jpg?v=0dd94835",
      "label": "p. 70 · Real-world task",
-     "hd": "7efecfe2",
-     "vec": "efe3ea41",
+     "hd": "605415db",
+     "vec": "5a83c788",
      "hotspots": []
     },
     {
-     "img": "pages/p071.jpg?v=ec12b917",
+     "img": "pages/p071.jpg?v=68112cdf",
      "label": "p. 71 · In a nutshell",
      "hotspots": [
       {
@@ -5287,18 +5363,18 @@ const BOOK = {
        "ex": "u6can"
       }
      ],
-     "hd": "278c30ce",
-     "vec": "f14712e2"
+     "hd": "21cd1947",
+     "vec": "87fde123"
     },
     {
-     "img": "pages/p072.jpg?v=95fce369",
+     "img": "pages/p072.jpg?v=7c3fe376",
      "label": "p. 72 · Review 2 · Game",
-     "hd": "f78eb32f",
-     "vec": "2d35fd87",
+     "hd": "72cd278e",
+     "vec": "b515ab0a",
      "hotspots": []
     },
     {
-     "img": "pages/p073.jpg?v=a27159d6",
+     "img": "pages/p073.jpg?v=4b37d867",
      "label": "p. 73 · Review 2 · Skills",
      "hotspots": [
       {
@@ -5322,21 +5398,21 @@ const BOOK = {
        "ex": "r2a5"
       }
      ],
-     "hd": "24ad7325",
-     "vec": "7301f5eb"
+     "hd": "16aae37c",
+     "vec": "aa299c6a"
     },
     {
-     "img": "pages/p074.jpg?v=530b18d0",
+     "img": "pages/p074.jpg?v=5e792a07",
      "label": "p. 74 · Review 2 · Mediation",
-     "hd": "718ae7cd",
-     "vec": "c0cfb995",
+     "hd": "216791ef",
+     "vec": "12f4cce9",
      "hotspots": []
     },
     {
-     "img": "pages/p075.jpg?v=6b0f8b0a",
+     "img": "pages/p075.jpg?v=184b578e",
      "label": "p. 75 · Review 2 · Culture",
-     "hd": "350750f5",
-     "vec": "ec49450e",
+     "hd": "6e91a012",
+     "vec": "68ae8f84",
      "hotspots": []
     }
    ],
@@ -5357,10 +5433,22 @@ const BOOK = {
      "id": "6.3",
      "title": "Linking sounds",
      "src": "",
-     "script": "1 check in · 2 pick it up · 3 get on a plane · 4 set off early · 5 drop it off · 6 look around\n1 We need to check in at six. 2 Can you pick it up at the airport? 3 Let's get on the plane. 4 We'll set off early. 5 I'll drop it off at the hotel. 6 If you have time, look around the old town."
+     "script": "EX check in · 1 pick it up · 2 get on a plane · 3 look around\nEX We need to check in at six. 1 Can you pick it up at the airport? 2 Let's get on the plane. 3 If you have time, look around the old town."
+    },
+    {
+     "id": "6.3b",
+     "title": "Linking sounds",
+     "src": "",
+     "script": "EX check in · 1 pick it up · 2 get on a plane · 3 look around\nEX We need to check in at six. 1 Can you pick it up at the airport? 2 Let's get on the plane. 3 If you have time, look around the old town."
     },
     {
      "id": "6.4",
+     "title": "Connected · Ep. 6: Lost in Busan",
+     "src": "",
+     "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, messaged every guest with the new address and called the VIPs. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
+    },
+    {
+     "id": "6.4b",
      "title": "Connected · Ep. 6: Lost in Busan",
      "src": "",
      "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, messaged every guest with the new address and called the VIPs. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
@@ -5409,48 +5497,104 @@ const BOOK = {
     },
     "u6L2a": {
      "title": "2a · Business travellers",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to four business travellers and complete the table: the picture (A–D), where they travel and their tip.",
+     "audio": "6.1",
+     "eg": "1 Sara · <b>B · Frankfurt · check in online the night before</b>",
      "items": [
       {
-       "q": "Why does Kenji take a gift?",
-       "options": [
-        "People remember him.",
-        "It is a rule in Mexico.",
-        "His company pays for it."
-       ],
-       "answer": 0
+       "q": "2 Kenji · Picture → ___",
+       "answer": [
+        "d"
+       ]
       },
       {
-       "q": "What does Amara do when her flight is cancelled?",
-       "options": [
-        "She calls the airline.",
-        "She takes a train.",
-        "She calls the hotel first."
-       ],
-       "answer": 2
+       "q": "2 Kenji · Where? → ___",
+       "answer": [
+        "mexico",
+        "to mexico",
+        "in mexico"
+       ]
       },
       {
-       "q": "What is David's problem?",
-       "options": [
-        "He hates flying.",
-        "Jet lag.",
-        "Lost luggage."
-       ],
-       "answer": 1
+       "q": "2 Kenji · Tip → ___",
+       "answer": [
+        "take a small gift",
+        "bring a small gift",
+        "take a gift",
+        "bring a gift",
+        "a small gift",
+        "a gift",
+        "take a small gift from your city",
+        "take a small gift from your home city",
+        "bring a small gift from your city",
+        "take a small gift not too expensive",
+        "always take a small gift",
+        "he takes a small gift"
+       ]
       },
       {
-       "q": "What does David do to avoid it?",
-       "options": [
-        "He goes to bed early.",
-        "He takes a morning flight and stays awake until 10 p.m.",
-        "He sleeps on the plane."
-       ],
-       "answer": 1
+       "q": "3 Amara · Picture → ___",
+       "answer": [
+        "a"
+       ]
+      },
+      {
+       "q": "3 Amara · Where? → ___",
+       "answer": [
+        "west africa",
+        "all over west africa",
+        "africa",
+        "in west africa"
+       ]
+      },
+      {
+       "q": "3 Amara · Tip → ___",
+       "answer": [
+        "call the hotel first",
+        "call the hotel",
+        "call the hotel first not the airline",
+        "if a flight is cancelled call the hotel first",
+        "if your flight is cancelled call the hotel first",
+        "if my flight is cancelled i call the hotel first",
+        "call the hotel before the airline",
+        "she calls the hotel first"
+       ]
+      },
+      {
+       "q": "4 David · Picture → ___",
+       "answer": [
+        "c"
+       ]
+      },
+      {
+       "q": "4 David · Where? → ___",
+       "answer": [
+        "asia",
+        "to asia",
+        "in asia"
+       ]
+      },
+      {
+       "q": "4 David · Tip → ___",
+       "answer": [
+        "take a morning flight and stay awake until 10 pm",
+        "take a morning flight and stay awake until ten pm",
+        "morning flight stay awake until 10 pm",
+        "stay awake until 10 pm",
+        "stay awake until ten pm",
+        "stay awake until 10",
+        "stay awake",
+        "take a morning flight",
+        "a morning flight",
+        "morning flight",
+        "take a morning flight and stay awake",
+        "don't go to bed early",
+        "do not go to bed early",
+        "stay awake until 10 pm local time"
+       ]
       }
-     ],
-     "note": "Listen to four business travellers and choose the correct answer.",
-     "audio": "6.1",
-     "eg": "What is Sara's tip? → <b>Check in online the night before.</b>"
+     ]
     },
     "u6a3": {
      "title": "3 · Travel and events",
@@ -5499,7 +5643,7 @@ const BOOK = {
        ]
       }
      ],
-     "note": "a tiredness after flying · b where an event happens · c the names of the guests · d you show it to get on a plane · e a space at a trade fair · f a second flight · g a detailed plan of a trip · h food and drink",
+     "note": "a tiredness after flying · b where an event is · c a list of names · d you show it at the gate · e a space at a fair · f a second flight · g a plan of a trip · h food and drink",
      "eg": "boarding pass → <b>d</b>"
     },
     "u6a4": {
@@ -5752,7 +5896,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "food that some people can't or don't eat → dietary ___",
+       "q": "special food that some guests need → dietary ___",
        "answer": [
         "needs"
        ]
@@ -5989,7 +6133,7 @@ const BOOK = {
       }
      ],
      "note": "Then do activity 19.",
-     "audio": "6.4",
+     "audio": "6.4b",
      "eg": "Hana called Leo ten times. → <b>True</b>"
     },
     "u6a22": {
@@ -5997,7 +6141,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "If the airline doesn't find my bag, I'll ___ to buy a suit.",
+       "q": "If the airline doesn't find my bag today, I'll ___ to buy a suit too.",
        "answer": [
         "have"
        ]
@@ -6141,7 +6285,8 @@ const BOOK = {
       {
        "q": "If you book early, you'll ___ a better price.",
        "answer": [
-        "get"
+        "get",
+        "find"
        ]
       },
       {
@@ -6177,7 +6322,7 @@ const BOOK = {
    "icon": "headset",
    "pages": [
     {
-     "img": "pages/p076.jpg?v=2d28e7c3",
+     "img": "pages/p076.jpg?v=9c8d9280",
      "label": "p. 76 · Opener",
      "hotspots": [
       {
@@ -6186,11 +6331,11 @@ const BOOK = {
        "ex": "u7a1b"
       }
      ],
-     "hd": "b213fc93",
-     "vec": "50af001c"
+     "hd": "8aa69992",
+     "vec": "ab3df5e7"
     },
     {
-     "img": "pages/p077.jpg?v=917b8d88",
+     "img": "pages/p077.jpg?v=76279eb5",
      "label": "p. 77 · Opener",
      "hotspots": [
       {
@@ -6200,11 +6345,11 @@ const BOOK = {
        "lex": "u7L2a"
       }
      ],
-     "hd": "94840d1d",
-     "vec": "ce7f4b34"
+     "hd": "9d42994b",
+     "vec": "7116d87a"
     },
     {
-     "img": "pages/p078.jpg?v=c687b325",
+     "img": "pages/p078.jpg?v=d27cf115",
      "label": "p. 78 · Vocabulary",
      "hotspots": [
       {
@@ -6218,11 +6363,11 @@ const BOOK = {
        "ex": "u7a4"
       }
      ],
-     "hd": "e75c0317",
-     "vec": "ec8dbdc7"
+     "hd": "dc0a1b9a",
+     "vec": "ef962631"
     },
     {
-     "img": "pages/p079.jpg?v=40455653",
+     "img": "pages/p079.jpg?v=ced43a22",
      "label": "p. 79 · Grammar",
      "hotspots": [
       {
@@ -6232,20 +6377,20 @@ const BOOK = {
       },
       {
        "x": 3.6,
-       "y": 54.6,
+       "y": 53.2,
        "ex": "u7a7"
       }
      ],
-     "hd": "7060231e",
-     "vec": "55991a3c"
+     "hd": "6a0927fa",
+     "vec": "8c3129b8"
     },
     {
-     "img": "pages/p080.jpg?v=d267fd85",
+     "img": "pages/p080.jpg?v=cff73f97",
      "label": "p. 80 · Reading",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 71.9,
+       "y": 73.5,
        "ex": "u7a9"
       },
       {
@@ -6255,15 +6400,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 66.9,
+       "y": 65.5,
        "ex": "u7a11"
       }
      ],
-     "hd": "071db8ae",
-     "vec": "6a1a9a31"
+     "hd": "f20c9d82",
+     "vec": "ad39eff6"
     },
     {
-     "img": "pages/p081.jpg?v=9f0af4e7",
+     "img": "pages/p081.jpg?v=ccc1c295",
      "label": "p. 81 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -6285,14 +6430,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 63.6,
-       "audio": "7.3"
+       "audio": "7.3b"
       }
      ],
-     "hd": "cbc9b3ca",
-     "vec": "0fe9421a"
+     "hd": "bc52c0f4",
+     "vec": "fbff7a22"
     },
     {
-     "img": "pages/p082.jpg?v=a8eedf34",
+     "img": "pages/p082.jpg?v=95f02f39",
      "label": "p. 82 · Connected · Ep. 7",
      "hotspots": [
       {
@@ -6308,7 +6453,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 63.9,
-       "audio": "7.4"
+       "audio": "7.4b"
       },
       {
        "x": 3.6,
@@ -6321,11 +6466,11 @@ const BOOK = {
        "ex": "u7a22"
       }
      ],
-     "hd": "9760e4d3",
-     "vec": "180b8094"
+     "hd": "5c1c8310",
+     "vec": "9ad277d1"
     },
     {
-     "img": "pages/p083.jpg?v=63b60f74",
+     "img": "pages/p083.jpg?v=db2821f7",
      "label": "p. 83 · Writing",
      "hotspots": [
       {
@@ -6339,18 +6484,18 @@ const BOOK = {
        "ex": "u7w22"
       }
      ],
-     "hd": "61d5c9eb",
-     "vec": "71704482"
+     "hd": "de5b8984",
+     "vec": "b5615283"
     },
     {
-     "img": "pages/p084.jpg?v=8d730834",
+     "img": "pages/p084.jpg?v=024f063a",
      "label": "p. 84 · Real-world task",
-     "hd": "d083c2b5",
-     "vec": "0b98e9e6",
+     "hd": "791d9341",
+     "vec": "e87e2b18",
      "hotspots": []
     },
     {
-     "img": "pages/p085.jpg?v=4ff67c05",
+     "img": "pages/p085.jpg?v=a464ddbe",
      "label": "p. 85 · In a nutshell",
      "hotspots": [
       {
@@ -6359,8 +6504,8 @@ const BOOK = {
        "ex": "u7can"
       }
      ],
-     "hd": "0aff19d1",
-     "vec": "bcf67167"
+     "hd": "095fde52",
+     "vec": "1752b07a"
     }
    ],
    "tracks": [
@@ -6380,13 +6525,25 @@ const BOOK = {
      "id": "7.3",
      "title": "Sounding sympathetic",
      "src": "",
-     "script": "1 I'm really sorry about that. 2 I do apologise. 3 I completely understand. 4 That must be very frustrating. 5 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."
+     "script": "EX I'm really sorry about that. 1 I do apologise. 2 I completely understand. 3 That must be very frustrating. 4 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."
+    },
+    {
+     "id": "7.3b",
+     "title": "Sounding sympathetic",
+     "src": "",
+     "script": "EX I'm really sorry about that. 1 I do apologise. 2 I completely understand. 3 That must be very frustrating. 4 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."
     },
     {
      "id": "7.4",
      "title": "Connected · Ep. 7: The wrong delivery",
      "src": "",
-     "script": "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\nDIEGO: OK. On the third of October our team was loading two containers at the warehouse in Santos – one for Seoul and one for a customer in Lisbon. While they were loading, the computer system crashed.\nEMMA: And when the system came back, the labels for the two containers were swapped. Nobody noticed. We were moving forty containers that day.\nLEO: So Seoul got the Lisbon order …\nDIEGO: … and Lisbon got the yuzu and sesame bars. Our customer in Lisbon called me an hour ago – she checked the papers and was very confused.\nJI-WOO: I went to Hanbit's warehouse this morning and checked every box with Yuna. They're all the Brazilian bars, so the stores can't use any of them.\nLEO: Thanks, Ji-woo. OK. It's only a small first order, but Hanbit's stores need the Korean bars by next Friday. What can we do?\nEMMA: The Lisbon container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\nLEO: Who pays for the air freight?\nEMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\nLEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n[Later: Leo phones Yuna]\nLEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading two containers, the system crashed and the labels were swapped.\nYUNA: I see. And the Korean flavours?\nLEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. Ji-woo will be there to check every box with you. And of course we'll collect the wrong boxes at no cost to you.\nYUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\nLEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\nYUNA: Ha! I'll ask my team. Maybe my boss will like them."
+     "script": "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\nDIEGO: OK. On the third of October our team was loading the containers at the warehouse in Santos – two for Busan and one for a customer in Recife. While they were loading, the computer system crashed.\nEMMA: And when the system came back, two of the labels were swapped. Nobody noticed. We were moving forty containers that day.\nLEO: So Korea got the Recife order …\nDIEGO: … and Recife got the yuzu and sesame bars. Our customer in Recife called me an hour ago – she checked the papers and was very confused.\nJI-WOO: I went to Hanbit's warehouse this morning and checked every box with Yuna. They're all the Brazilian bars, so the stores can't use any of them.\nLEO: Thanks, Ji-woo. OK. It's only a small first order, but Hanbit's stores need the Korean bars by next Friday. What can we do?\nEMMA: The Recife container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\nLEO: Who pays for the air freight?\nEMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\nLEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n[Later: Leo phones Yuna]\nLEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading the containers, the system crashed and two labels were swapped.\nYUNA: I see. And the Korean flavours?\nLEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. Ji-woo will be there to check every box with you. And of course we'll collect the wrong boxes at no cost to you.\nYUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\nLEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\nYUNA: Ha! I'll ask my team. Maybe my boss will like them."
+    },
+    {
+     "id": "7.4b",
+     "title": "Connected · Ep. 7: The wrong delivery",
+     "src": "",
+     "script": "LEO: Diego, Emma, Ji-woo, thanks for joining so quickly. So, what happened?\nDIEGO: OK. On the third of October our team was loading the containers at the warehouse in Santos – two for Busan and one for a customer in Recife. While they were loading, the computer system crashed.\nEMMA: And when the system came back, two of the labels were swapped. Nobody noticed. We were moving forty containers that day.\nLEO: So Korea got the Recife order …\nDIEGO: … and Recife got the yuzu and sesame bars. Our customer in Recife called me an hour ago – she checked the papers and was very confused.\nJI-WOO: I went to Hanbit's warehouse this morning and checked every box with Yuna. They're all the Brazilian bars, so the stores can't use any of them.\nLEO: Thanks, Ji-woo. OK. It's only a small first order, but Hanbit's stores need the Korean bars by next Friday. What can we do?\nEMMA: The Recife container is still in the port. If you agree, we'll send the Korean bars to Seoul by air. They'll arrive on Wednesday.\nLEO: Who pays for the air freight?\nEMMA: We do. The mistake happened in our system. I'm really sorry, Leo.\nLEO: Thank you, Emma. That's very fair. Right – now I need to call Yuna.\n[Later: Leo phones Yuna]\nLEO: Yuna? It's Leo. First, thank you for being so patient. We've found out what went wrong: while our team was loading the containers, the system crashed and two labels were swapped.\nYUNA: I see. And the Korean flavours?\nLEO: They're coming by air. They'll be in your warehouse on Wednesday – two days before your stores need them. Ji-woo will be there to check every box with you. And of course we'll collect the wrong boxes at no cost to you.\nYUNA: That's good news. Thank you for being so honest, Leo. Many suppliers just make excuses.\nLEO: We made a mistake. It's our job to fix it. And Yuna – would you like the Brazilian bars for your office? They're very good with coffee.\nYUNA: Ha! I'll ask my team. Maybe my boss will like them."
     }
    ],
    "exercises": {
@@ -6423,48 +6580,82 @@ const BOOK = {
     },
     "u7L2a": {
      "title": "2a · Three complaints",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to three customer service calls and complete the table: the problem and the solution.",
+     "audio": "7.1",
+     "eg": "Call 1 · <b>the coffee machine hasn't arrived · a new machine today, with free express delivery</b>",
      "items": [
       {
-       "q": "Call 1: What does the agent offer?",
-       "options": [
-        "a refund",
-        "a new machine with free express delivery",
-        "a discount"
-       ],
-       "answer": 1
-      },
-      {
-       "q": "Call 2: What is the problem?",
-       "options": [
+       "q": "Call 2 · Problem → ___",
+       "answer": [
+        "charged twice",
+        "the customer was charged twice",
+        "they charged him twice",
+        "they charged her twice",
+        "he was charged twice",
+        "she was charged twice",
         "a double payment",
-        "a late invoice",
-        "a wrong address"
-       ],
-       "answer": 0
+        "double payment",
+        "charged twice for the same order",
+        "you've charged me twice",
+        "paid twice",
+        "the customer paid twice",
+        "two payments",
+        "charged two times"
+       ]
       },
       {
-       "q": "Call 3: When did the software stop working?",
-       "options": [
-        "while they were preparing a presentation",
-        "during the night",
-        "after an update"
-       ],
-       "answer": 0
+       "q": "Call 2 · Solution → ___",
+       "answer": [
+        "a refund",
+        "refund",
+        "a refund in three to five days",
+        "a refund in 3–5 days",
+        "a refund in 3-5 days",
+        "refund the extra payment",
+        "the agent refunds the extra payment",
+        "refund in three to five days",
+        "refund in 3–5 days",
+        "refund in 3-5 days",
+        "they refund the extra payment",
+        "refund of the extra payment",
+        "the extra payment is refunded"
+       ]
       },
       {
-       "q": "Call 3: What will happen?",
-       "options": [
-        "The agent will visit the office.",
-        "The technical team will call within 30 minutes.",
-        "The customer gets a refund."
-       ],
-       "answer": 1
+       "q": "Call 3 · Problem → ___",
+       "answer": [
+        "the software stopped working",
+        "software stopped working",
+        "the new software stopped working",
+        "the software doesn't work",
+        "the software isn't working",
+        "the software is not working",
+        "the software crashed",
+        "the team can't work",
+        "software problem",
+        "the software stopped"
+       ]
+      },
+      {
+       "q": "Call 3 · Solution → ___",
+       "answer": [
+        "the technical team will call within thirty minutes",
+        "the technical team will call within 30 minutes",
+        "the technical team calls within 30 minutes",
+        "the technical team calls within thirty minutes",
+        "technical team calls within 30 minutes",
+        "technical team will call within 30 minutes",
+        "a call from the technical team within 30 minutes",
+        "a call within 30 minutes",
+        "they will call within 30 minutes",
+        "they'll call within thirty minutes",
+        "they'll call within 30 minutes",
+        "the technical team will call",
+        "a call from the technical team"
+       ]
       }
-     ],
-     "note": "Listen to three customer service calls and choose the correct answer.",
-     "audio": "7.1",
-     "eg": "Call 1: What is the problem? → <b>The machine hasn't arrived.</b>"
+     ]
     },
     "u7a3": {
      "title": "3 · Odd one out",
@@ -6556,9 +6747,8 @@ const BOOK = {
        ]
       },
       {
-       "q": "We'll <b>solve the problem</b> by Wednesday! → ___",
+       "q": "We'll <b>solve</b> the problem by Wednesday! → ___",
        "answer": [
-        "sort it out",
         "sort out"
        ]
       }
@@ -6656,7 +6846,7 @@ const BOOK = {
       }
      ],
      "note": "Complete the sentences with the correct form of the verbs in brackets.",
-     "eg": "While we <b>were checking</b> (check) the order, it crashed."
+     "eg": "While we <b>were checking</b> (check) the order, the system crashed."
     },
     "u7a9": {
      "title": "9 · The steps of good service",
@@ -6833,15 +7023,6 @@ const BOOK = {
         "b"
        ],
        "answer": 1
-      },
-      {
-       "q": "Which word is stressed in sentence 3?",
-       "options": [
-        "must",
-        "very",
-        "that"
-       ],
-       "answer": 1
       }
      ],
      "note": "Listen. You hear each sentence twice (a and b). Which version sounds warm and sympathetic?",
@@ -6957,7 +7138,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "The customer in Lisbon called Diego. → ___",
+       "q": "The customer in Recife called Diego. → ___",
        "answer": [
         "3"
        ]
@@ -7009,7 +7190,7 @@ const BOOK = {
       }
      ],
      "note": "Listen again. Then do activity 19.",
-     "audio": "7.4",
+     "audio": "7.4b",
      "eg": "Where were the containers? → <b>in Santos</b>"
     },
     "u7a22": {
@@ -7085,7 +7266,7 @@ const BOOK = {
    "icon": "box",
    "pages": [
     {
-     "img": "pages/p086.jpg?v=c08bdb8e",
+     "img": "pages/p086.jpg?v=e6ca8c05",
      "label": "p. 86 · Opener",
      "hotspots": [
       {
@@ -7094,11 +7275,11 @@ const BOOK = {
        "ex": "u8a1b"
       }
      ],
-     "hd": "f70ab59a",
-     "vec": "e2daaa4a"
+     "hd": "0b82488f",
+     "vec": "3bc24cf6"
     },
     {
-     "img": "pages/p087.jpg?v=4111244b",
+     "img": "pages/p087.jpg?v=6a01a310",
      "label": "p. 87 · Opener",
      "hotspots": [
       {
@@ -7108,11 +7289,11 @@ const BOOK = {
        "lex": "u8L2a"
       }
      ],
-     "hd": "5e2b6908",
-     "vec": "d0ac1ef8"
+     "hd": "031244cd",
+     "vec": "e28a9f2c"
     },
     {
-     "img": "pages/p088.jpg?v=1dc11598",
+     "img": "pages/p088.jpg?v=e5487cd5",
      "label": "p. 88 · Vocabulary",
      "hotspots": [
       {
@@ -7126,11 +7307,11 @@ const BOOK = {
        "ex": "u8a4"
       }
      ],
-     "hd": "4d820c03",
-     "vec": "5a58584d"
+     "hd": "1ffa28be",
+     "vec": "a92a712f"
     },
     {
-     "img": "pages/p089.jpg?v=a50fbf1c",
+     "img": "pages/p089.jpg?v=4b6b4733",
      "label": "p. 89 · Grammar",
      "hotspots": [
       {
@@ -7144,11 +7325,11 @@ const BOOK = {
        "ex": "u8a7"
       }
      ],
-     "hd": "34c05257",
-     "vec": "35b34b35"
+     "hd": "b147fdaf",
+     "vec": "1f35149f"
     },
     {
-     "img": "pages/p090.jpg?v=d68a40b7",
+     "img": "pages/p090.jpg?v=4817cc01",
      "label": "p. 90 · Reading",
      "hotspots": [
       {
@@ -7163,15 +7344,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 61.3,
+       "y": 71,
        "ex": "u8a11"
       }
      ],
-     "hd": "e833e8be",
-     "vec": "fe9c63b3"
+     "hd": "847574fd",
+     "vec": "0f1b4a35"
     },
     {
-     "img": "pages/p091.jpg?v=d7228b58",
+     "img": "pages/p091.jpg?v=73bc51c7",
      "label": "p. 91 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -7192,15 +7373,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 62.9,
-       "audio": "8.3"
+       "y": 62.2,
+       "audio": "8.3b"
       }
      ],
-     "hd": "603b4288",
-     "vec": "84878f74"
+     "hd": "9840cb71",
+     "vec": "5624e749"
     },
     {
-     "img": "pages/p092.jpg?v=99691c0e",
+     "img": "pages/p092.jpg?v=ba2e6e72",
      "label": "p. 92 · Connected · Ep. 8",
      "hotspots": [
       {
@@ -7216,7 +7397,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 69.9,
-       "audio": "8.4"
+       "audio": "8.4b"
       },
       {
        "x": 3.6,
@@ -7229,11 +7410,11 @@ const BOOK = {
        "ex": "u8a22"
       }
      ],
-     "hd": "f4d72f87",
-     "vec": "1947d7cb"
+     "hd": "a8b6c9cd",
+     "vec": "993171fb"
     },
     {
-     "img": "pages/p093.jpg?v=a0bbe4e4",
+     "img": "pages/p093.jpg?v=cd21aecd",
      "label": "p. 93 · Writing",
      "hotspots": [
       {
@@ -7242,18 +7423,18 @@ const BOOK = {
        "ex": "u8a16"
       }
      ],
-     "hd": "631f067f",
-     "vec": "f3a01ceb"
+     "hd": "5ebed727",
+     "vec": "b8fac88d"
     },
     {
-     "img": "pages/p094.jpg?v=e8f49943",
+     "img": "pages/p094.jpg?v=dbb580fc",
      "label": "p. 94 · Real-world task",
-     "hd": "a5138cef",
-     "vec": "b383c832",
+     "hd": "c48a2763",
+     "vec": "2b8d15cf",
      "hotspots": []
     },
     {
-     "img": "pages/p095.jpg?v=5bae6466",
+     "img": "pages/p095.jpg?v=b6ae1ef9",
      "label": "p. 95 · In a nutshell",
      "hotspots": [
       {
@@ -7262,8 +7443,8 @@ const BOOK = {
        "ex": "u8can"
       }
      ],
-     "hd": "0f856c8f",
-     "vec": "fefcf1d1"
+     "hd": "dbeae2ef",
+     "vec": "7a5e06bf"
     }
    ],
    "tracks": [
@@ -7271,25 +7452,37 @@ const BOOK = {
      "id": "8.1",
      "title": "Three products",
      "src": "",
-     "script": "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\nSPEAKER 2: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again.\nSPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancellation is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."
+     "script": "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\nSPEAKER 2: These headphones aren't as cheap as the basic ones, but the noise cancellation is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made.\nSPEAKER 3: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again."
     },
     {
      "id": "8.2",
      "title": "Features and benefits",
      "src": "",
-     "script": "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.\nYUNA: Interesting. How are they different from the bars you sell in Brazil?\nJI-WOO: They're less sweet, because Korean customers told us they prefer that. And the bars are a bit smaller – forty grams instead of fifty.\nYUNA: Why smaller?\nJI-WOO: People here eat them between meals, so a smaller bar is the perfect snack. It also means we can keep the price under two thousand won.\nYUNA: That's important for us. And the shelf life?\nJI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less food."
+     "script": "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and ginger, yuzu, and black rice.\nYUNA: Interesting. How are they different from the bars you sell in Brazil?\nJI-WOO: They're less sweet, because Korean customers told us they prefer that. And the bars are a bit smaller – forty grams instead of fifty.\nYUNA: Why smaller?\nJI-WOO: People here eat them between meals, so a smaller bar is the perfect snack. It also means we can keep the price under two thousand won.\nYUNA: That's important for us. And the shelf life?\nJI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less food."
     },
     {
      "id": "8.3",
      "title": "Stress in compound nouns",
      "src": "",
-     "script": "EX SHELF life · 1 PRICE point · 2 SNACK bar · 3 TRADE fair · 4 CUSTOMER service · 5 SALES team\nEX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack bar. 3 We met at a trade fair. 4 Call customer service. 5 Our sales team is in Seoul."
+     "script": "EX SHELF life · 1 PRICE point · 2 healthy SNACK · 3 TRADE fair · 4 CUSTOMER service · 5 new FLAVOUR\nEX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack. 3 We met at a trade fair. 4 Call customer service. 5 We have a new flavour."
+    },
+    {
+     "id": "8.3b",
+     "title": "Stress in compound nouns",
+     "src": "",
+     "script": "EX SHELF life · 1 PRICE point · 2 healthy SNACK · 3 TRADE fair · 4 CUSTOMER service · 5 new FLAVOUR\nEX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack. 3 We met at a trade fair. 4 Call customer service. 5 We have a new flavour."
     },
     {
      "id": "8.4",
      "title": "Connected · Ep. 8: The taste test",
      "src": "",
-     "script": "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\nLEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\nMR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\nJI-WOO: Of course. This is our yuzu bar. Please try it.\nMR PARK: Hm. It's … good. Fresher than I expected.\nJI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\nMR PARK: Every company says \"healthy\". What makes you different?\nLEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\nMR PARK: \"By far the only one\"? Is that correct English, Mr Martins?\nLEO: Ha – no. It's the only one. Full stop.\nMR PARK: I like a man who admits his mistakes. And the packaging?\nJI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\nMR PARK: Hm. Five stores isn't enough, Yuna. Put them in twenty. Three months. Then we'll see.\nYUNA: Yes, Mr Park.\nLEO: Thank you. You won't regret it.\nMR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."
+     "script": "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\nLEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\nMR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\nJI-WOO: Of course. This is our yuzu bar. Please try it.\nMR PARK: Hm. It's … good. It's fresher than I expected.\nJI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\nMR PARK: Every company says \"healthy\". What makes you different?\nLEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\nMR PARK: \"By far the only one\"? Is that correct English, Mr Martins?\nLEO: Ha – no. It's the only one. Full stop.\nMR PARK: I like a man who admits his mistakes. And the packaging?\nJI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\nMR PARK: Hm. Five stores isn't enough, Yuna. Put them in twenty. Three months. Then we'll see.\nYUNA: Yes, Mr Park.\nLEO: Thank you. You won't regret it.\nMR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."
+    },
+    {
+     "id": "8.4b",
+     "title": "Connected · Ep. 8: The taste test",
+     "src": "",
+     "script": "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\nLEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\nMR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\nJI-WOO: Of course. This is our yuzu bar. Please try it.\nMR PARK: Hm. It's … good. It's fresher than I expected.\nJI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\nMR PARK: Every company says \"healthy\". What makes you different?\nLEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\nMR PARK: \"By far the only one\"? Is that correct English, Mr Martins?\nLEO: Ha – no. It's the only one. Full stop.\nMR PARK: I like a man who admits his mistakes. And the packaging?\nJI-WOO: Recyclable paper, and the pack closes again. So people can eat half now and half later.\nMR PARK: Hm. Five stores isn't enough, Yuna. Put them in twenty. Three months. Then we'll see.\nYUNA: Yes, Mr Park.\nLEO: Thank you. You won't regret it.\nMR PARK: We'll see. And Mr Martins – the black rice one. Leave me a box."
     }
    ],
    "exercises": {
@@ -7329,48 +7522,69 @@ const BOOK = {
     },
     "u8L2a": {
      "title": "2a · Three products",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to three product descriptions and complete the table: the comparison and the benefit.",
+     "audio": "8.1",
+     "eg": "A Chair · the old model · <b>slightly more expensive · you can sit well all day</b>",
      "items": [
       {
-       "q": "Cloud plan: compared with the big names, it is …",
-       "options": [
-        "less secure",
+       "q": "B Cloud plan · compared with the big names · Comparison → ___",
+       "answer": [
         "just as secure",
-        "much cheaper"
-       ],
-       "answer": 1
+        "as secure",
+        "it's just as secure",
+        "it is just as secure",
+        "just as secure as the big names",
+        "as secure as the big names",
+        "the best value",
+        "best value",
+        "the best value on the market"
+       ]
       },
       {
-       "q": "Cloud plan: what is the benefit?",
-       "options": [
-        "It is the fastest.",
-        "You get a free phone.",
-        "You never have to delete your photos."
-       ],
-       "answer": 2
+       "q": "B Cloud plan · Benefit → ___",
+       "answer": [
+        "you never have to delete your photos",
+        "you never have to delete your photos again",
+        "never delete your photos",
+        "you don't have to delete your photos",
+        "no need to delete your photos",
+        "never have to delete photos",
+        "you never have to delete photos",
+        "you never delete your photos",
+        "two terabytes for the price of one"
+       ]
       },
       {
-       "q": "Headphones: compared with the basic ones, they are …",
-       "options": [
-        "cheaper",
-        "the same price",
-        "not as cheap"
-       ],
-       "answer": 2
+       "q": "C Headphones · compared with the basic ones · Comparison → ___",
+       "answer": [
+        "not as cheap",
+        "they aren't as cheap",
+        "they are not as cheap",
+        "aren't as cheap",
+        "more expensive",
+        "not as cheap but the noise cancellation is much better",
+        "the noise cancellation is much better",
+        "much better noise cancellation",
+        "noise cancellation is much better",
+        "not as cheap as the basic ones"
+       ]
       },
       {
-       "q": "Headphones: what is the benefit?",
-       "options": [
-        "They are waterproof.",
-        "You can work without distractions.",
-        "They last a long time."
-       ],
-       "answer": 1
+       "q": "C Headphones · Benefit → ___",
+       "answer": [
+        "you can work without distractions",
+        "work without distractions",
+        "you can work without any distractions",
+        "without distractions",
+        "no distractions",
+        "you can work on a plane or in a busy office",
+        "you can work on a plane or in a busy office without any distractions",
+        "you can work anywhere without distractions",
+        "work without any distractions"
+       ]
       }
-     ],
-     "note": "Listen to three product descriptions and choose the correct answer.",
-     "audio": "8.1",
-     "eg": "Chair: compared with the old model, it is … → <b>slightly more expensive</b>"
+     ]
     },
     "u8a3": {
      "title": "3 · Nouns and adjectives",
@@ -7449,7 +7663,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "The zips are very ___ – even my mum can use them.",
+       "q": "The zips are very ___ – you can open them even with gloves on.",
        "answer": [
         "user-friendly",
         "user friendly"
@@ -7647,7 +7861,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "First, find out what the customer needs.",
+       "q": "The first step of a good demo is to find out what the customer needs.",
        "options": [
         "True",
         "False"
@@ -7768,12 +7982,12 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "snack bar",
+       "q": "healthy snack",
        "options": [
-        "SNACK bar",
-        "snack BAR"
+        "HEALTHY snack",
+        "healthy SNACK"
        ],
-       "answer": 0
+       "answer": 1
       },
       {
        "q": "trade fair",
@@ -7792,15 +8006,15 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "sales team",
+       "q": "new flavour",
        "options": [
-        "sales TEAM",
-        "SALES team"
+        "new FLAVOUR",
+        "NEW flavour"
        ],
-       "answer": 1
+       "answer": 0
       }
      ],
-     "note": "Listen and choose the stressed word in each compound noun.",
+     "note": "Listen and choose the stressed word in each phrase.",
      "audio": "8.3",
      "eg": "shelf life → <b>SHELF life</b>"
     },
@@ -7938,7 +8152,7 @@ const BOOK = {
       }
      ],
      "note": "Then do activity 19.",
-     "audio": "8.4",
+     "audio": "8.4b",
      "eg": "Mr Park has thirty minutes. → <b>False</b>"
     },
     "u8a22": {
@@ -7954,12 +8168,7 @@ const BOOK = {
       {
        "q": "Our bar is ___ cheaper than the imported brands.",
        "answer": [
-        "slightly",
-        "a bit",
-        "a little",
-        "much",
-        "far",
-        "a lot"
+        "slightly"
        ]
       },
       {
@@ -7972,9 +8181,7 @@ const BOOK = {
       {
        "q": "It's the ___ one made for this market.",
        "answer": [
-        "only",
-        "first",
-        "best"
+        "only"
        ]
       },
       {
@@ -8023,7 +8230,7 @@ const BOOK = {
    "icon": "mega",
    "pages": [
     {
-     "img": "pages/p096.jpg?v=153508a4",
+     "img": "pages/p096.jpg?v=24369efe",
      "label": "p. 96 · Opener",
      "hotspots": [
       {
@@ -8032,11 +8239,11 @@ const BOOK = {
        "ex": "u9a1b"
       }
      ],
-     "hd": "61030c8f",
-     "vec": "18a780b2"
+     "hd": "9aac92f1",
+     "vec": "813ddb1e"
     },
     {
-     "img": "pages/p097.jpg?v=101c9769",
+     "img": "pages/p097.jpg?v=e2ce562b",
      "label": "p. 97 · Opener",
      "hotspots": [
       {
@@ -8046,11 +8253,11 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "29b78866",
-     "vec": "e3471c8c"
+     "hd": "8556e7fe",
+     "vec": "a332c895"
     },
     {
-     "img": "pages/p098.jpg?v=2465eef8",
+     "img": "pages/p098.jpg?v=832b2d8d",
      "label": "p. 98 · Vocabulary",
      "hotspots": [
       {
@@ -8064,11 +8271,11 @@ const BOOK = {
        "ex": "u9a4"
       }
      ],
-     "hd": "9fae6ad9",
-     "vec": "60d55eff"
+     "hd": "dbfce2d8",
+     "vec": "60ef605b"
     },
     {
-     "img": "pages/p099.jpg?v=25c8c09f",
+     "img": "pages/p099.jpg?v=7e358309",
      "label": "p. 99 · Grammar",
      "hotspots": [
       {
@@ -8082,11 +8289,11 @@ const BOOK = {
        "ex": "u9a7"
       }
      ],
-     "hd": "51841c6d",
-     "vec": "4842a3d0"
+     "hd": "23fa5bf0",
+     "vec": "60e93cfd"
     },
     {
-     "img": "pages/p100.jpg?v=cc027794",
+     "img": "pages/p100.jpg?v=fb85463f",
      "label": "p. 100 · Reading",
      "hotspots": [
       {
@@ -8105,11 +8312,11 @@ const BOOK = {
        "ex": "u9a11"
       }
      ],
-     "hd": "7a5b1101",
-     "vec": "17dcc247"
+     "hd": "b8148f4b",
+     "vec": "3e9c4a5e"
     },
     {
-     "img": "pages/p101.jpg?v=934eb633",
+     "img": "pages/p101.jpg?v=f0b943fb",
      "label": "p. 101 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -8131,14 +8338,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 58.3,
-       "audio": "9.3"
+       "audio": "9.3b"
       }
      ],
-     "hd": "cb770c45",
-     "vec": "ca7ae1a0"
+     "hd": "1f42f79a",
+     "vec": "bca498f1"
     },
     {
-     "img": "pages/p102.jpg?v=2f223cda",
+     "img": "pages/p102.jpg?v=baa15b37",
      "label": "p. 102 · Connected · Ep. 9",
      "hotspots": [
       {
@@ -8154,7 +8361,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 65.1,
-       "audio": "9.4"
+       "audio": "9.4b"
       },
       {
        "x": 3.6,
@@ -8167,11 +8374,11 @@ const BOOK = {
        "ex": "u9a22"
       }
      ],
-     "hd": "bff8a9a9",
-     "vec": "1d3d9f59"
+     "hd": "33d6a386",
+     "vec": "ad615948"
     },
     {
-     "img": "pages/p103.jpg?v=875037e0",
+     "img": "pages/p103.jpg?v=1d86b46c",
      "label": "p. 103 · Writing",
      "hotspots": [
       {
@@ -8180,18 +8387,18 @@ const BOOK = {
        "ex": "u9a16"
       }
      ],
-     "hd": "99199fc3",
-     "vec": "2e6d6f7d"
+     "hd": "cfdee8a9",
+     "vec": "04916842"
     },
     {
-     "img": "pages/p104.jpg?v=0c84ec3e",
+     "img": "pages/p104.jpg?v=09978986",
      "label": "p. 104 · Real-world task",
-     "hd": "39152b1a",
-     "vec": "735ea20d",
+     "hd": "95d25853",
+     "vec": "c38872a5",
      "hotspots": []
     },
     {
-     "img": "pages/p105.jpg?v=b80f097b",
+     "img": "pages/p105.jpg?v=99c46939",
      "label": "p. 105 · In a nutshell",
      "hotspots": [
       {
@@ -8200,18 +8407,18 @@ const BOOK = {
        "ex": "u9can"
       }
      ],
-     "hd": "e37647b3",
-     "vec": "5258def5"
+     "hd": "b65a660e",
+     "vec": "487c19e3"
     },
     {
-     "img": "pages/p106.jpg?v=544f7914",
+     "img": "pages/p106.jpg?v=8779575e",
      "label": "p. 106 · Review 3 · Game",
-     "hd": "72458073",
-     "vec": "d002eeff",
+     "hd": "5cc95ffb",
+     "vec": "d42c0548",
      "hotspots": []
     },
     {
-     "img": "pages/p107.jpg?v=230d8026",
+     "img": "pages/p107.jpg?v=613e9885",
      "label": "p. 107 · Review 3 · Skills",
      "hotspots": [
       {
@@ -8235,21 +8442,21 @@ const BOOK = {
        "ex": "r3a5"
       }
      ],
-     "hd": "7d6ecea7",
-     "vec": "064743fd"
+     "hd": "d5719486",
+     "vec": "f178991f"
     },
     {
-     "img": "pages/p108.jpg?v=8cf108dc",
+     "img": "pages/p108.jpg?v=59a0f612",
      "label": "p. 108 · Review 3 · Mediation",
-     "hd": "91c245f9",
-     "vec": "b130fd7c",
+     "hd": "001f7b80",
+     "vec": "e6e4ac12",
      "hotspots": []
     },
     {
-     "img": "pages/p109.jpg?v=474604a5",
+     "img": "pages/p109.jpg?v=f2aaf8eb",
      "label": "p. 109 · Review 3 · Culture",
-     "hd": "88dfb329",
-     "vec": "6aacc920",
+     "hd": "26331c71",
+     "vec": "3d8d1083",
      "hotspots": []
     }
    ],
@@ -8270,13 +8477,25 @@ const BOOK = {
      "id": "9.3",
      "title": "Numbers and percentages",
      "src": "",
-     "script": "1 1.8 million – one point eight million\n2 9.4% – nine point four percent\n3 65% – sixty-five percent\n4 12,500 – twelve thousand five hundred\n5 two thirds\n6 5:1 – five to one"
+     "script": "EX 1.8 million – one point eight million\n1 9.4% – nine point four per cent\n2 65% – sixty-five per cent\n3 12,500 – twelve thousand five hundred\n4 two thirds\n5 5:1 – five to one"
+    },
+    {
+     "id": "9.3b",
+     "title": "Numbers and percentages",
+     "src": "",
+     "script": "EX 1.8 million – one point eight million\n1 9.4% – nine point four per cent\n2 65% – sixty-five per cent\n3 12,500 – twelve thousand five hundred\n4 two thirds\n5 5:1 – five to one"
     },
     {
      "id": "9.4",
      "title": "Connected · Ep. 9: Going viral",
      "src": "",
-     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched three million times. Three million!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Han Seo-yeon from GoMart. I'm the director of new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, together with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
+     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched eight hundred thousand times. Eight hundred thousand!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Seo-yeon Han from GoMart. I'm the director of new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, together with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
+    },
+    {
+     "id": "9.4b",
+     "title": "Connected · Ep. 9: Going viral",
+     "src": "",
+     "script": "JI-WOO: Leo! Leo, look at this!\nLEO: What is it?\nJI-WOO: Minji's latest video. It was posted on Friday night – she's eating a yuzu bar on the subway and laughing. It's been watched eight hundred thousand times. Eight hundred thousand!\nLEO: In two days? That's amazing.\nJI-WOO: And look at the comments. Hundreds of people said they wanted to buy the bars. And Yuna called this morning. She said the bars had sold out in eleven stores.\nLEO: Sold out? So we need more stock – fast. … Wait, my phone.\n[Leo answers his phone]\nLEO: Hello, Leo Martins.\nMS HAN: Mr Martins, this is Seo-yeon Han from GoMart. I'm the director of new products.\nLEO: Ms Han, good morning.\nMS HAN: My daughter showed me a video yesterday. A woman eating a snack bar on the subway. My team told me it was your product.\nLEO: That's right. It was made in Brazil, but the flavours were created here in Seoul, together with Korean customers.\nMS HAN: GoMart has four thousand convenience stores. Can you come and tell me your story on Wednesday? Ten minutes.\nLEO: We'd be delighted. Thank you.\n[Leo ends the call]\nJI-WOO: GoMart? Four thousand stores?\nLEO: She said she wanted to hear our story. Not the product – the story. Ji-woo, what do customers say when they try the bars?\nJI-WOO: They say it tastes like home – but healthier.\nLEO: Then that's how we start."
     },
     {
      "id": "R3",
@@ -8379,9 +8598,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "4. consume · ___ · consumer",
+       "q": "4. promote · ___ · promoter",
        "answer": [
-        "consumption"
+        "promotion"
        ]
       },
       {
@@ -8513,8 +8732,7 @@ const BOOK = {
       {
        "q": "\"I saw it on her channel,\" he said. → He said he ___ it on her channel.",
        "answer": [
-        "had seen",
-        "saw"
+        "had seen"
        ]
       },
       {
@@ -8678,7 +8896,8 @@ const BOOK = {
         "9.4 %",
         "9.4 percent",
         "9.4 per cent",
-        "nine point four percent"
+        "nine point four percent",
+        "nine point four per cent"
        ]
       },
       {
@@ -8688,7 +8907,8 @@ const BOOK = {
         "65 %",
         "65 percent",
         "65 per cent",
-        "sixty-five percent"
+        "sixty-five percent",
+        "sixty-five per cent"
        ]
       },
       {
@@ -8856,7 +9076,7 @@ const BOOK = {
       }
      ],
      "note": "Is it true? Then do activity 19.",
-     "audio": "9.4",
+     "audio": "9.4b",
      "eg": "Ms Han's daughter showed her the video. → <b>Yes</b>"
     },
     "u9a22": {
@@ -8997,7 +9217,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "Would you mind ___ me the photos?",
+       "q": "Would you mind ___ (send) me the photos?",
        "answer": [
         "sending"
        ]
@@ -9015,7 +9235,7 @@ const BOOK = {
        ]
       },
       {
-       "q": "The campaign was ___ in May.",
+       "q": "The campaign was ___ (l…) in May.",
        "answer": [
         "launched"
        ]
@@ -9041,7 +9261,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p110.jpg?v=7fc4fb13",
+     "img": "pages/p110.jpg?v=62cc574b",
      "label": "p. 110 · Opener",
      "hotspots": [
       {
@@ -9050,11 +9270,11 @@ const BOOK = {
        "ex": "u10a1b"
       }
      ],
-     "hd": "d075ffca",
-     "vec": "5775f844"
+     "hd": "267f7e04",
+     "vec": "617120c1"
     },
     {
-     "img": "pages/p111.jpg?v=af994441",
+     "img": "pages/p111.jpg?v=cc950eaa",
      "label": "p. 111 · Opener",
      "hotspots": [
       {
@@ -9064,11 +9284,11 @@ const BOOK = {
        "lex": "u10L2a"
       }
      ],
-     "hd": "b549a8b2",
-     "vec": "2631e083"
+     "hd": "dc3afb66",
+     "vec": "a1b81944"
     },
     {
-     "img": "pages/p112.jpg?v=904536e2",
+     "img": "pages/p112.jpg?v=05dac5ca",
      "label": "p. 112 · Vocabulary",
      "hotspots": [
       {
@@ -9082,11 +9302,11 @@ const BOOK = {
        "ex": "u10a4"
       }
      ],
-     "hd": "648a6896",
-     "vec": "ea84f92c"
+     "hd": "92b3c537",
+     "vec": "f0296a57"
     },
     {
-     "img": "pages/p113.jpg?v=9870c3a0",
+     "img": "pages/p113.jpg?v=209e55b8",
      "label": "p. 113 · Grammar",
      "hotspots": [
       {
@@ -9100,11 +9320,11 @@ const BOOK = {
        "ex": "u10a7"
       }
      ],
-     "hd": "d00c5a90",
-     "vec": "1bc9b1e8"
+     "hd": "df824a6a",
+     "vec": "3fd6a1ec"
     },
     {
-     "img": "pages/p114.jpg?v=509c841f",
+     "img": "pages/p114.jpg?v=81a171cf",
      "label": "p. 114 · Reading",
      "hotspots": [
       {
@@ -9119,15 +9339,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 70.3,
+       "y": 71.7,
        "ex": "u10a11"
       }
      ],
-     "hd": "985bc34e",
-     "vec": "7a722c0b"
+     "hd": "dfc5597f",
+     "vec": "8df81989"
     },
     {
-     "img": "pages/p115.jpg?v=7ddde425",
+     "img": "pages/p115.jpg?v=7c646c23",
      "label": "p. 115 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -9149,14 +9369,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 68.8,
-       "audio": "10.3"
+       "audio": "10.3b"
       }
      ],
-     "hd": "2a753256",
-     "vec": "3b2d3bcb"
+     "hd": "66b0eb3a",
+     "vec": "68ecbe46"
     },
     {
-     "img": "pages/p116.jpg?v=03911dae",
+     "img": "pages/p116.jpg?v=671d3cde",
      "label": "p. 116 · Connected · Ep. 10",
      "hotspots": [
       {
@@ -9172,7 +9392,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 69.7,
-       "audio": "10.4"
+       "audio": "10.4b"
       },
       {
        "x": 3.6,
@@ -9185,11 +9405,11 @@ const BOOK = {
        "ex": "u10a22"
       }
      ],
-     "hd": "3cb38199",
-     "vec": "9d82e302"
+     "hd": "d40c72fc",
+     "vec": "4c1e060e"
     },
     {
-     "img": "pages/p117.jpg?v=79a05249",
+     "img": "pages/p117.jpg?v=5f68a130",
      "label": "p. 117 · Writing",
      "hotspots": [
       {
@@ -9203,18 +9423,18 @@ const BOOK = {
        "ex": "u10a17"
       }
      ],
-     "hd": "9af5d8ed",
-     "vec": "eeb19aae"
+     "hd": "ab43c7d4",
+     "vec": "a6a3fda2"
     },
     {
-     "img": "pages/p118.jpg?v=963f43be",
+     "img": "pages/p118.jpg?v=5be0f81d",
      "label": "p. 118 · Real-world task",
-     "hd": "2fd5fb25",
-     "vec": "9490ceee",
+     "hd": "97a984c7",
+     "vec": "b543e27a",
      "hotspots": []
     },
     {
-     "img": "pages/p119.jpg?v=b7372f9d",
+     "img": "pages/p119.jpg?v=1bc60ba9",
      "label": "p. 119 · In a nutshell",
      "hotspots": [
       {
@@ -9223,8 +9443,8 @@ const BOOK = {
        "ex": "u10can"
       }
      ],
-     "hd": "ca66b48f",
-     "vec": "5d8fdbce"
+     "hd": "8145e9a5",
+     "vec": "ed8fbfbb"
     }
    ],
    "tracks": [
@@ -9247,7 +9467,19 @@ const BOOK = {
      "script": "You hear each sentence twice (a and b). One version is flat and direct; the other is soft and tentative, with a rising-falling voice.\nEX a (flat) We were hoping for something a little lower. b (tentative) We were hoping for something a little lower.\n1 a (tentative) That might be a bit difficult for us. b (flat) That might be a bit difficult for us.\n2 a (tentative) Would you consider a longer contract? b (flat) Would you consider a longer contract?\n3 a (flat) I'm not sure we could agree to that. b (tentative) I'm not sure we could agree to that.\n4 a (flat) Perhaps we could meet in the middle? b (tentative) Perhaps we could meet in the middle?"
     },
     {
+     "id": "10.3b",
+     "title": "Tentative intonation",
+     "src": "",
+     "script": "You hear each sentence twice (a and b). One version is flat and direct; the other is soft and tentative, with a rising-falling voice.\nEX a (flat) We were hoping for something a little lower. b (tentative) We were hoping for something a little lower.\n1 a (tentative) That might be a bit difficult for us. b (flat) That might be a bit difficult for us.\n2 a (tentative) Would you consider a longer contract? b (flat) Would you consider a longer contract?\n3 a (flat) I'm not sure we could agree to that. b (tentative) I'm not sure we could agree to that.\n4 a (flat) Perhaps we could meet in the middle? b (tentative) Perhaps we could meet in the middle?"
+    },
+    {
      "id": "10.4",
+     "title": "Connected · Ep. 10: Final offer",
+     "src": "",
+     "script": "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\nLEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\nMS HAN: By the till? That space is very expensive.\nRAFAEL: We know. But if the bars were by the till, sales would be much higher. That's good for you too.\nMS HAN: Hm. In five hundred stores, yes. Not four thousand.\nLEO: Two thousand.\nMS HAN: One thousand. And the price is 1,300.\nRAFAEL: I'm sorry, Ms Han. 1,300 is too low with exclusivity. 1,350 is our final offer.\nMS HAN: Then I don't think we have a deal.\nLEO: That's a pity. Can I ask what's really important for you here? Is it the price, or the risk?\nMS HAN: … The risk. If a new brand doesn't sell, my stores lose money.\nLEO: OK. So what if we shared the risk? If the bars don't sell in the first three months, we'll take back the unsold stock. At no cost to you.\nMS HAN: You would take back the stock?\nLEO: We would. We believe in this product.\nMS HAN: … 1,350, one thousand stores by the till, exclusivity for twelve months, and you take back unsold stock for three months.\nRAFAEL: Agreed.\nMS HAN: Then I think we have a deal, Mr Martins.\nLEO: Thank you, Ms Han. I'll send you a summary today.\nRAFAEL: \"Shared the risk\"? Leo, I was ready to walk away.\nLEO: I know. That's why I asked her a question first. Without that question, we'd be on the plane home now."
+    },
+    {
+     "id": "10.4b",
      "title": "Connected · Ep. 10: Final offer",
      "src": "",
      "script": "MS HAN: Good morning. Let's finish this today. Exclusivity: yes or no?\nLEO: We talked to Marina. We can offer exclusivity in convenience stores for twelve months – if you give our bars a place by the till in every store.\nMS HAN: By the till? That space is very expensive.\nRAFAEL: We know. But if the bars were by the till, sales would be much higher. That's good for you too.\nMS HAN: Hm. In five hundred stores, yes. Not four thousand.\nLEO: Two thousand.\nMS HAN: One thousand. And the price is 1,300.\nRAFAEL: I'm sorry, Ms Han. 1,300 is too low with exclusivity. 1,350 is our final offer.\nMS HAN: Then I don't think we have a deal.\nLEO: That's a pity. Can I ask what's really important for you here? Is it the price, or the risk?\nMS HAN: … The risk. If a new brand doesn't sell, my stores lose money.\nLEO: OK. So what if we shared the risk? If the bars don't sell in the first three months, we'll take back the unsold stock. At no cost to you.\nMS HAN: You would take back the stock?\nLEO: We would. We believe in this product.\nMS HAN: … 1,350, one thousand stores by the till, exclusivity for twelve months, and you take back unsold stock for three months.\nRAFAEL: Agreed.\nMS HAN: Then I think we have a deal, Mr Martins.\nLEO: Thank you, Ms Han. I'll send you a summary today.\nRAFAEL: \"Shared the risk\"? Leo, I was ready to walk away.\nLEO: I know. That's why I asked her a question first. Without that question, we'd be on the plane home now."
@@ -9279,48 +9511,54 @@ const BOOK = {
     },
     "u10L2a": {
      "title": "2a · Preparing the negotiation",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to Leo and Rafael preparing the negotiation and complete the notes.",
+     "audio": "10.1",
+     "eg": "Bottom line → <b>1,300 won per bar</b>",
      "items": [
       {
-       "q": "What will GoMart want?",
-       "options": [
-        "free samples and a lower volume",
+       "q": "GoMart will want → ___",
+       "answer": [
         "a low price and exclusivity in convenience stores",
-        "faster delivery only"
-       ],
-       "answer": 1
+        "a low price and exclusivity",
+        "low price and exclusivity",
+        "a low price exclusivity in convenience stores",
+        "low price and exclusivity in convenience stores",
+        "a lower price and exclusivity",
+        "exclusivity and a low price",
+        "a low price",
+        "exclusivity",
+        "exclusivity in convenience stores",
+        "a low price and exclusivity in the convenience stores"
+       ]
       },
       {
-       "q": "What is Verdeo's alternative if there's no deal?",
-       "options": [
-        "stop selling in Korea",
-        "find another chain",
-        "stay with Hanbit"
-       ],
-       "answer": 2
+       "q": "Our alternative → ___",
+       "answer": [
+        "stay with hanbit",
+        "we stay with hanbit",
+        "to stay with hanbit",
+        "hanbit",
+        "staying with hanbit",
+        "stay with hanbit foods"
+       ]
       },
       {
-       "q": "What can Verdeo offer?",
-       "options": [
-        "faster delivery, a marketing budget, longer payment terms",
-        "a lower price and free bars",
-        "exclusivity in supermarkets"
-       ],
-       "answer": 0
-      },
-      {
-       "q": "Why does Rafael say they are stronger?",
-       "options": [
-        "Their price is low.",
-        "They don't need the deal.",
-        "Ms Han likes them."
-       ],
-       "answer": 1
+       "q": "We can offer → ___",
+       "answer": [
+        "faster delivery a marketing budget longer payment terms",
+        "faster delivery a marketing budget and longer payment terms",
+        "faster delivery marketing budget longer payment terms",
+        "faster delivery a marketing budget for the launch longer payment terms",
+        "faster delivery a marketing budget for the launch maybe longer payment terms",
+        "faster delivery and a marketing budget",
+        "faster delivery",
+        "a marketing budget",
+        "longer payment terms",
+        "faster delivery marketing budget and longer payment terms"
+       ]
       }
-     ],
-     "note": "Listen to Rafael and Leo and choose the correct answer.",
-     "audio": "10.1",
-     "eg": "Verdeo's bottom line → <b>1,300 won per bar</b>"
+     ]
     },
     "u10a3": {
      "title": "3 · Negotiation expressions",
@@ -9369,7 +9607,7 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Match the verbs with the words. a the deal · b money · c in the middle · d an agreement · e a deadline · f the difference · g a discount · h the deadlock",
+     "note": "Match the verbs with the words. a the deal · b money · c in the middle · d an agreement · e a date · f the difference · g a discount · h the deadlock",
      "eg": "reach → <b>d</b> (an agreement)"
     },
     "u10a4": {
@@ -9534,7 +9772,7 @@ const BOOK = {
        ]
       }
      ],
-     "note": "Match the beginnings with the endings. a you can often find a solution for both sides · b is often worth more than one extra percent · c the other side will simply ask for more · d what people say they want · e you won't accept a bad offer out of fear · f the reason why they want something",
+     "note": "Match the beginnings with the endings. a you can often find a solution for both sides · b is often worth more than one extra per cent · c the other side will simply ask for more · d what people say they want · e you won't accept a bad offer out of fear · f the reason why they want something",
      "eg": "A strong BATNA means … → <b>e</b>"
     },
     "u10a10": {
@@ -9585,9 +9823,10 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "the profit made on each product (2) → ___",
+       "q": "the profits made on each product (2) → ___",
        "answer": [
-        "margins"
+        "margins",
+        "margin"
        ]
       },
       {
@@ -9873,7 +10112,7 @@ const BOOK = {
       }
      ],
      "note": "Then do activity 19.",
-     "audio": "10.4",
+     "audio": "10.4b",
      "eg": "The space by the till is cheap. → <b>False</b>"
     },
     "u10a22": {
@@ -9949,7 +10188,7 @@ const BOOK = {
    "icon": "chart",
    "pages": [
     {
-     "img": "pages/p120.jpg?v=3308766d",
+     "img": "pages/p120.jpg?v=333eb9a3",
      "label": "p. 120 · Opener",
      "hotspots": [
       {
@@ -9958,11 +10197,11 @@ const BOOK = {
        "ex": "u11a1b"
       }
      ],
-     "hd": "0e253c2e",
-     "vec": "efe2a2b2"
+     "hd": "50413133",
+     "vec": "c259240c"
     },
     {
-     "img": "pages/p121.jpg?v=b5e8b36c",
+     "img": "pages/p121.jpg?v=afd864f1",
      "label": "p. 121 · Opener",
      "hotspots": [
       {
@@ -9972,11 +10211,11 @@ const BOOK = {
        "lex": "u11L2a"
       }
      ],
-     "hd": "b186d897",
-     "vec": "3beddd6e"
+     "hd": "fef16a1d",
+     "vec": "4da325c3"
     },
     {
-     "img": "pages/p122.jpg?v=974a43c3",
+     "img": "pages/p122.jpg?v=7244e463",
      "label": "p. 122 · Vocabulary",
      "hotspots": [
       {
@@ -9986,15 +10225,15 @@ const BOOK = {
       },
       {
        "x": 96.4,
-       "y": 59.1,
+       "y": 61.8,
        "ex": "u11a4"
       }
      ],
-     "hd": "f2816823",
-     "vec": "06364155"
+     "hd": "d330603e",
+     "vec": "4b15c39a"
     },
     {
-     "img": "pages/p123.jpg?v=b246e142",
+     "img": "pages/p123.jpg?v=9682dfc3",
      "label": "p. 123 · Grammar",
      "hotspots": [
       {
@@ -10008,11 +10247,11 @@ const BOOK = {
        "ex": "u11a7"
       }
      ],
-     "hd": "78fa2974",
-     "vec": "ff70f7f6"
+     "hd": "1e5f968e",
+     "vec": "ae8c7c6b"
     },
     {
-     "img": "pages/p124.jpg?v=b2e8ab68",
+     "img": "pages/p124.jpg?v=21caa048",
      "label": "p. 124 · Reading",
      "hotspots": [
       {
@@ -10031,11 +10270,11 @@ const BOOK = {
        "ex": "u11a11"
       }
      ],
-     "hd": "6201e598",
-     "vec": "e32d17ef"
+     "hd": "e977f7fe",
+     "vec": "e7978c69"
     },
     {
-     "img": "pages/p125.jpg?v=c71260f0",
+     "img": "pages/p125.jpg?v=f94e9467",
      "label": "p. 125 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -10057,14 +10296,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 64.6,
-       "audio": "11.3"
+       "audio": "11.3b"
       }
      ],
-     "hd": "f62ad461",
-     "vec": "a3ed3605"
+     "hd": "4b3ca1a7",
+     "vec": "41f7fc16"
     },
     {
-     "img": "pages/p126.jpg?v=af135b18",
+     "img": "pages/p126.jpg?v=02b905ab",
      "label": "p. 126 · Connected · Ep. 11",
      "hotspots": [
       {
@@ -10080,7 +10319,7 @@ const BOOK = {
       {
        "x": 3.6,
        "y": 65.5,
-       "audio": "11.4"
+       "audio": "11.4b"
       },
       {
        "x": 3.6,
@@ -10093,11 +10332,11 @@ const BOOK = {
        "ex": "u11a22"
       }
      ],
-     "hd": "8e6631ea",
-     "vec": "ad5c4c24"
+     "hd": "388275cb",
+     "vec": "53b22d76"
     },
     {
-     "img": "pages/p127.jpg?v=5e12b70a",
+     "img": "pages/p127.jpg?v=9cc25843",
      "label": "p. 127 · Writing",
      "hotspots": [
       {
@@ -10111,18 +10350,18 @@ const BOOK = {
        "ex": "u11a17"
       }
      ],
-     "hd": "5f46073c",
-     "vec": "6f50f4ec"
+     "hd": "9a066743",
+     "vec": "8e8e2496"
     },
     {
-     "img": "pages/p128.jpg?v=bbd9609b",
+     "img": "pages/p128.jpg?v=885e922c",
      "label": "p. 128 · Real-world task",
-     "hd": "23600380",
-     "vec": "e475e266",
+     "hd": "97dec4d9",
+     "vec": "3c511b4e",
      "hotspots": []
     },
     {
-     "img": "pages/p129.jpg?v=197169ab",
+     "img": "pages/p129.jpg?v=5b60e209",
      "label": "p. 129 · In a nutshell",
      "hotspots": [
       {
@@ -10131,8 +10370,8 @@ const BOOK = {
        "ex": "u11can"
       }
      ],
-     "hd": "11a2f6bb",
-     "vec": "bbdb670d"
+     "hd": "c354f75c",
+     "vec": "42c52dc2"
     }
    ],
    "tracks": [
@@ -10152,13 +10391,25 @@ const BOOK = {
      "id": "11.3",
      "title": "Pausing and emphasis",
      "src": "",
-     "script": "In our first six months | sales rose steadily | and in May | they reached | ninety-two THOUSAND bars. | That's a rise | of more than | a THOUSAND percent.\nPause at each line. Stress the key word in each chunk."
+     "script": "In our first six months | sales rose steadily | and in May | they reached | ninety-two THOUSAND bars. | That's a rise | of more than | a THOUSAND per cent.\nPause at each mark. Stress the key word in each chunk."
+    },
+    {
+     "id": "11.3b",
+     "title": "Pausing and emphasis",
+     "src": "",
+     "script": "In our first six months | sales rose steadily | and in May | they reached | ninety-two THOUSAND bars. | That's a rise | of more than | a THOUSAND per cent.\nPause at each mark. Stress the key word in each chunk."
     },
     {
      "id": "11.4",
      "title": "Connected · Ep. 11: The launch pitch",
      "src": "",
-     "script": "MARINA: Leo, Seoul is on the line. Whenever you're ready.\nLEO: Thank you, Marina. Good evening from Seoul – and good morning, São Paulo. Let me share my screen. Can everyone see the first slide?\nRAFAEL: Yes, we can see it.\nLEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand percent in six months.\nMARINA: Impressive. And costs?\nLEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started tracking every container online.\nRAFAEL: Leo, can I ask the hard question?\nLEO: Of course, Rafael.\nRAFAEL: In May you had the GoMart launch and a big campaign. What happens in the summer, when there's no campaign? Won't sales fall?\nLEO: That's a good question. And you're right – we expect sales to fall slightly in July and August. Our forecast is around 70,000 a month. But look at this: 40% of our buyers are repeat customers, and that number has risen steadily every month. So the base is real.\nRAFAEL: Hm. 70,000 at a lower marketing cost … that's still profitable.\nLEO: Which brings me to my third point: what's next. Japan has the same trends as Korea, and three distributors have already contacted us. So I'd like to propose one thing: an Asia office here in Seoul, to launch in Japan next year.\nMARINA: Thank you, Leo. Very clear. Can you stay on the call for five minutes after this? Just you and me.\nLEO: Of course.\n[After the call, in the Seoul office]\nJI-WOO: Leo! You did it! Why does Marina want to talk to you alone?\nLEO: I have no idea, Ji-woo. No idea at all."
+     "script": "MARINA: Everyone, Seoul is on the line. Leo, whenever you're ready.\nLEO: Thank you, Marina. Good evening from Seoul – and good morning, São Paulo. Let me share my screen. Can everyone see the first slide?\nRAFAEL: Yes, we can see it.\nLEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand per cent in six months.\nMARINA: Impressive. And costs?\nLEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started tracking every container online.\nRAFAEL: Leo, can I ask the hard question?\nLEO: Of course, Rafael.\nRAFAEL: In May you had the GoMart launch and a big campaign. What happens in the summer, when there's no campaign? Won't sales fall?\nLEO: That's a good question. And you're right – we expect sales to fall slightly in July and August. Our forecast is around 70,000 a month. But look at this: 40% of our buyers are repeat customers, and that number has risen steadily every month. So the base is real.\nRAFAEL: Hm. 70,000 at a lower marketing cost … that's still profitable.\nLEO: Which brings me to my third point: what's next. Japan has the same trends as Korea, and three distributors have already contacted us. So I'd like to propose one thing: an Asia office here in Seoul, to launch in Japan next year.\nMARINA: Thank you, Leo. Very clear. Can you stay on the call for five minutes after this? Just you and me.\nLEO: Of course.\n[After the call, in the Seoul office]\nJI-WOO: Leo! You did it! Why does Marina want to talk to you alone?\nLEO: I have no idea, Ji-woo. No idea at all."
+    },
+    {
+     "id": "11.4b",
+     "title": "Connected · Ep. 11: The launch pitch",
+     "src": "",
+     "script": "MARINA: Everyone, Seoul is on the line. Leo, whenever you're ready.\nLEO: Thank you, Marina. Good evening from Seoul – and good morning, São Paulo. Let me share my screen. Can everyone see the first slide?\nRAFAEL: Yes, we can see it.\nLEO: Great. I'd like to tell you three things today: where we are, why it worked, and what's next. First, where we are. As you can see, sales started slowly in December, with only 8,000 bars. Then, after the influencer campaign, they rose dramatically. In May, with GoMart, they peaked at 92,000. That's a rise of more than a thousand per cent in six months.\nMARINA: Impressive. And costs?\nLEO: I'm coming to that. Costs have risen too, but much more slowly. Our shipping costs have actually fallen slightly since we started tracking every container online.\nRAFAEL: Leo, can I ask the hard question?\nLEO: Of course, Rafael.\nRAFAEL: In May you had the GoMart launch and a big campaign. What happens in the summer, when there's no campaign? Won't sales fall?\nLEO: That's a good question. And you're right – we expect sales to fall slightly in July and August. Our forecast is around 70,000 a month. But look at this: 40% of our buyers are repeat customers, and that number has risen steadily every month. So the base is real.\nRAFAEL: Hm. 70,000 at a lower marketing cost … that's still profitable.\nLEO: Which brings me to my third point: what's next. Japan has the same trends as Korea, and three distributors have already contacted us. So I'd like to propose one thing: an Asia office here in Seoul, to launch in Japan next year.\nMARINA: Thank you, Leo. Very clear. Can you stay on the call for five minutes after this? Just you and me.\nLEO: Of course.\n[After the call, in the Seoul office]\nJI-WOO: Leo! You did it! Why does Marina want to talk to you alone?\nLEO: I have no idea, Ji-woo. No idea at all."
     }
    ],
    "exercises": {
@@ -10276,8 +10527,8 @@ const BOOK = {
        ]
       }
      ],
-     "note": "a reach the highest point · b go up and down · c go up · d slowly and regularly · e a little · f go down · g stop changing · h very much and very fast",
-     "eg": "rise / increase → <b>c</b> (go up)"
+     "note": "Match the words with the data. a 80 → 92 → 85: the top is 92 · b 40 → 60 → 35 → 70 → 45 · c from 10 to 15 · d +2% every month · e from 50.0 to 50.4 · f from 15 to 10 · g 20 → 30 → 40 → 40 → 40 · h from 10 to 90 in one month",
+     "eg": "rise / increase → <b>c</b> (from 10 to 15)"
     },
     "u11a4": {
      "title": "4 · Replace the words in bold",
@@ -10484,9 +10735,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "get ready for (D) → prepare ___",
+       "q": "get ready (D) → ___",
        "answer": [
-        "for"
+        "prepare"
        ]
       }
      ],
@@ -10551,25 +10802,27 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Where does the speaker pause?",
+       "q": "“That's a rise of more than a thousand per cent.” Where are the pauses?",
        "options": [
-        "after every word",
-        "between chunks of meaning"
+        "That's | a rise of | more than a thousand | per cent.",
+        "That's a rise | of more than | a thousand per cent.",
+        "That's a rise of more | than a | thousand per cent."
        ],
        "answer": 1
       },
       {
-       "q": "Why do presenters pause?",
+       "q": "Which word is stressed in that sentence?",
        "options": [
-        "to give the audience time to understand",
-        "because they forgot the text"
+        "rise",
+        "more",
+        "thousand"
        ],
-       "answer": 0
+       "answer": 2
       }
      ],
-     "note": "Listen. Mark the pauses and the stressed words.",
+     "note": "Listen. Mark the pauses ( | ) and the stressed words.",
      "audio": "11.3",
-     "eg": "Which word is stressed? \"ninety-two THOUSAND bars\" → <b>thousand</b>"
+     "eg": "“… they reached | ninety-two thousand bars.” Which word is stressed? → <b>thousand</b>"
     },
     "u11a16": {
      "title": "21 · Leo's speaker notes",
@@ -10585,7 +10838,7 @@ const BOOK = {
        "answer": 1
       },
       {
-       "q": "(2) ___ more than a thousand percent in six months.",
+       "q": "(2) ___ more than a thousand per cent in six months.",
        "options": [
         "That's a rise of",
         "There are three reasons for this",
@@ -10633,7 +10886,7 @@ const BOOK = {
        "options": [
         "started slowly",
         "peaked at 92,000",
-        "a thousand percent"
+        "a thousand per cent"
        ],
        "answer": 1
       },
@@ -10745,7 +10998,7 @@ const BOOK = {
       }
      ],
      "note": "Then do activity 19.",
-     "audio": "11.4",
+     "audio": "11.4b",
      "eg": "\"Won't sales fall?\" → <b>Rafael</b>"
     },
     "u11a22": {
@@ -10821,7 +11074,7 @@ const BOOK = {
    "icon": "compass",
    "pages": [
     {
-     "img": "pages/p130.jpg?v=a09940ae",
+     "img": "pages/p130.jpg?v=c0031afa",
      "label": "p. 130 · Opener",
      "hotspots": [
       {
@@ -10830,11 +11083,11 @@ const BOOK = {
        "ex": "u12a1b"
       }
      ],
-     "hd": "a8e34755",
-     "vec": "dfef45a6"
+     "hd": "9d5abd38",
+     "vec": "a698598e"
     },
     {
-     "img": "pages/p131.jpg?v=7a17f94b",
+     "img": "pages/p131.jpg?v=f0e9f5f8",
      "label": "p. 131 · Opener",
      "hotspots": [
       {
@@ -10844,11 +11097,11 @@ const BOOK = {
        "lex": "u12L2a"
       }
      ],
-     "hd": "a5ad2b49",
-     "vec": "0f7fa343"
+     "hd": "6a57546c",
+     "vec": "1306277e"
     },
     {
-     "img": "pages/p132.jpg?v=84b7d2f6",
+     "img": "pages/p132.jpg?v=94a15ee4",
      "label": "p. 132 · Vocabulary",
      "hotspots": [
       {
@@ -10862,11 +11115,11 @@ const BOOK = {
        "ex": "u12a4"
       }
      ],
-     "hd": "56317e13",
-     "vec": "ad44892e"
+     "hd": "5a4f81ff",
+     "vec": "3d842d20"
     },
     {
-     "img": "pages/p133.jpg?v=b5ed3b9d",
+     "img": "pages/p133.jpg?v=702d2fc3",
      "label": "p. 133 · Grammar",
      "hotspots": [
       {
@@ -10880,11 +11133,11 @@ const BOOK = {
        "ex": "u12a7"
       }
      ],
-     "hd": "0ca0dd35",
-     "vec": "865b1ac0"
+     "hd": "a40f627f",
+     "vec": "432dacc4"
     },
     {
-     "img": "pages/p134.jpg?v=b37c31d2",
+     "img": "pages/p134.jpg?v=7e4965ed",
      "label": "p. 134 · Reading",
      "hotspots": [
       {
@@ -10903,11 +11156,11 @@ const BOOK = {
        "ex": "u12a11"
       }
      ],
-     "hd": "75a2460a",
-     "vec": "7a5a7453"
+     "hd": "79a6c024",
+     "vec": "2cb2b492"
     },
     {
-     "img": "pages/p135.jpg?v=933efca7",
+     "img": "pages/p135.jpg?v=8555f67b",
      "label": "p. 135 · Functional language & pronunciation",
      "hotspots": [
       {
@@ -10929,14 +11182,14 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 68,
-       "audio": "12.3"
+       "audio": "12.3b"
       }
      ],
-     "hd": "7bcdd673",
-     "vec": "ead1d9c4"
+     "hd": "368a29bb",
+     "vec": "67921d6d"
     },
     {
-     "img": "pages/p136.jpg?v=1d408abf",
+     "img": "pages/p136.jpg?v=12b7df50",
      "label": "p. 136 · Connected · Ep. 12",
      "hotspots": [
       {
@@ -10952,7 +11205,7 @@ const BOOK = {
       {
        "x": 96.4,
        "y": 35.9,
-       "audio": "12.4"
+       "audio": "12.4b"
       },
       {
        "x": 96.4,
@@ -10965,11 +11218,11 @@ const BOOK = {
        "ex": "u12a22"
       }
      ],
-     "hd": "930fc9d7",
-     "vec": "9130d6ac"
+     "hd": "f82e8a63",
+     "vec": "d580e0b3"
     },
     {
-     "img": "pages/p137.jpg?v=33141aa3",
+     "img": "pages/p137.jpg?v=b875dd49",
      "label": "p. 137 · Writing",
      "hotspots": [
       {
@@ -10983,18 +11236,18 @@ const BOOK = {
        "ex": "u12a17"
       }
      ],
-     "hd": "594f3888",
-     "vec": "89660fde"
+     "hd": "2dd49f36",
+     "vec": "fbc06c40"
     },
     {
-     "img": "pages/p138.jpg?v=33c9d162",
+     "img": "pages/p138.jpg?v=d9fcabbc",
      "label": "p. 138 · Real-world task",
-     "hd": "5252ef85",
-     "vec": "90897968",
+     "hd": "cde623ee",
+     "vec": "1b1c0f2a",
      "hotspots": []
     },
     {
-     "img": "pages/p139.jpg?v=16f6f226",
+     "img": "pages/p139.jpg?v=449bb85f",
      "label": "p. 139 · In a nutshell",
      "hotspots": [
       {
@@ -11003,18 +11256,18 @@ const BOOK = {
        "ex": "u12can"
       }
      ],
-     "hd": "76fc6f25",
-     "vec": "5b889d37"
+     "hd": "303ea48d",
+     "vec": "d15c2658"
     },
     {
-     "img": "pages/p140.jpg?v=73f2cd46",
+     "img": "pages/p140.jpg?v=8e9afb18",
      "label": "p. 140 · Review 4 · Game",
-     "hd": "39748f6c",
-     "vec": "41435aac",
+     "hd": "e9ffbb5f",
+     "vec": "ef0bb2ef",
      "hotspots": []
     },
     {
-     "img": "pages/p141.jpg?v=2ce13b1a",
+     "img": "pages/p141.jpg?v=aaa9e8d4",
      "label": "p. 141 · Review 4 · Skills",
      "hotspots": [
       {
@@ -11038,21 +11291,21 @@ const BOOK = {
        "ex": "r4a5"
       }
      ],
-     "hd": "da02844d",
-     "vec": "9f545c82"
+     "hd": "116240ed",
+     "vec": "8933f866"
     },
     {
-     "img": "pages/p142.jpg?v=232ae63e",
+     "img": "pages/p142.jpg?v=a765e59d",
      "label": "p. 142 · Review 4 · Mediation",
-     "hd": "73c57f64",
-     "vec": "136773ba",
+     "hd": "2a7da3fb",
+     "vec": "21345e06",
      "hotspots": []
     },
     {
-     "img": "pages/p143.jpg?v=1a84af5c",
+     "img": "pages/p143.jpg?v=b06e8566",
      "label": "p. 143 · Review 4 · Culture",
-     "hd": "f023324c",
-     "vec": "a72c3d9b",
+     "hd": "c48d0e6e",
+     "vec": "c1572389",
      "hotspots": []
     }
    ],
@@ -11073,7 +11326,13 @@ const BOOK = {
      "id": "12.3",
      "title": "Sounding confident",
      "src": "",
-     "script": "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\nYou hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end."
+     "script": "You hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end.\nEX a (confident) I'm very interested in this position. b (unsure) I'm very interested in this position.\n1 a (unsure) I've been leading a team of twelve people. b (confident) I've been leading a team of twelve people.\n2 a (unsure) My greatest strength is solving problems. b (confident) My greatest strength is solving problems.\n3 a (confident) I'm ready to take on a new challenge. b (unsure) I'm ready to take on a new challenge.\n4 a (unsure) I'd be happy to relocate. b (confident) I'd be happy to relocate."
+    },
+    {
+     "id": "12.3b",
+     "title": "Sounding confident",
+     "src": "",
+     "script": "You hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end.\nEX a (confident) I'm very interested in this position. b (unsure) I'm very interested in this position.\n1 a (unsure) I've been leading a team of twelve people. b (confident) I've been leading a team of twelve people.\n2 a (unsure) My greatest strength is solving problems. b (confident) My greatest strength is solving problems.\n3 a (confident) I'm ready to take on a new challenge. b (unsure) I'm ready to take on a new challenge.\n4 a (unsure) I'd be happy to relocate. b (confident) I'd be happy to relocate."
     },
     {
      "id": "12.4",
@@ -11082,10 +11341,16 @@ const BOOK = {
      "script": "MARINA: So, Leo. One year as Head of Asia. How does it feel?\nLEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\nMARINA: The numbers agree with you. And the team?\nLEO: Twenty-two people now. Hana has been building the team since January. She's been interviewing all week for the Japan launch.\nHANA: And I've found our new Marketing Manager for Japan.\nMARINA: Really? Who?\nHANA: Someone you know. Ji-woo. Her interview yesterday was the best I've ever seen. I asked her to describe a difficult situation, and she talked about the wrong delivery: the situation, her task, what she did and the result. A perfect STAR answer.\nLEO: She's been doing half of that job for months already.\nMARINA: Then let's make it official. Ji-woo? Have you got a minute?\nJI-WOO: Yes? … Is something wrong?\nMARINA: The opposite. We'd like to offer you the Japan job.\nJI-WOO: Really? I … thank you! I won't let you down.\nMARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't have been so tired.\nJI-WOO: Leo told me the same thing. I've been practising.\nMARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't have found our Japan manager.\nLEO: And if my suitcase hadn't gone to Tokyo, I wouldn't have bought this shirt.\nHANA: You're still wearing that shirt?\nLEO: It's my lucky shirt. And today, I think we all got lucky."
     },
     {
+     "id": "12.4b",
+     "title": "Connected · Ep. 12: One year later",
+     "src": "",
+     "script": "MARINA: So, Leo. One year as Head of Asia. How does it feel?\nLEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\nMARINA: The numbers agree with you. And the team?\nLEO: Twenty-two people now. Hana has been building the team since January. She's been interviewing all week for the Japan launch.\nHANA: And I've found our new Marketing Manager for Japan.\nMARINA: Really? Who?\nHANA: Someone you know. Ji-woo. Her interview yesterday was the best I've ever seen. I asked her to describe a difficult situation, and she talked about the wrong delivery: the situation, her task, what she did and the result. A perfect STAR answer.\nLEO: She's been doing half of that job for months already.\nMARINA: Then let's make it official. Ji-woo? Have you got a minute?\nJI-WOO: Yes? … Is something wrong?\nMARINA: The opposite. We'd like to offer you the Japan job.\nJI-WOO: Really? I … thank you! I won't let you down.\nMARINA: One piece of feedback before you start. Delegate more. If you'd asked for help last year, you wouldn't have been so tired.\nJI-WOO: Leo told me the same thing. I've been practising.\nMARINA: Good. You know, Leo, if you hadn't hired Ji-woo in Busan, we wouldn't have found our Japan manager.\nLEO: And if my suitcase hadn't gone to Tokyo, I wouldn't have bought this shirt.\nHANA: You're still wearing that shirt?\nLEO: It's my lucky shirt. And today, I think we all got lucky."
+    },
+    {
      "id": "R4",
      "title": "Review 4 · Hana's welcome talk",
      "src": "",
-     "script": "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand percent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."
+     "script": "HANA: Good morning, everyone, and a special welcome to our six new colleagues, who start today. I'm Hana Kim, Head of People for Verdeo Asia, and I'd like to say a few words about our plans. First, our team. We're twenty-two people today, and we plan to be thirty by December. Second, our goals. Sales in Korea rose by more than a thousand per cent last year. This year, we're opening in Japan. Finally, how we work. I hope everyone here feels free to ask questions and to disagree. And if you ever need feedback – or a map of Seoul – Leo is happy to help."
     }
    ],
    "exercises": {
@@ -11119,48 +11384,77 @@ const BOOK = {
     },
     "u12L2a": {
      "title": "2a · My best boss",
-     "type": "quiz",
+     "type": "gap",
+     "note": "Listen to three people talking about their best boss and complete the table: what the boss did and the result.",
+     "audio": "12.1",
+     "eg": "1 Ruth · <b>let her decide · she felt trusted</b>",
      "items": [
       {
-       "q": "Speaker 2: When did the hotel manager give feedback?",
-       "options": [
-        "once a year",
-        "never",
-        "every Friday"
-       ],
-       "answer": 2
+       "q": "2 Hotel manager · What did the boss do? → ___",
+       "answer": [
+        "gave feedback every friday",
+        "he gave feedback every friday",
+        "feedback every friday",
+        "gave feedback",
+        "he gave feedback",
+        "gave feedback every friday one good thing and one thing to improve",
+        "gave feedback every week",
+        "feedback every week",
+        "gave regular feedback"
+       ]
       },
       {
-       "q": "Speaker 2: How did the speaker feel at first?",
-       "options": [
-        "She hated it.",
-        "She loved it.",
-        "She didn't notice."
-       ],
-       "answer": 0
+       "q": "2 Hotel manager · Result → ___",
+       "answer": [
+        "she learned a lot",
+        "she learned so much",
+        "he learned a lot",
+        "he learned so much",
+        "learned a lot",
+        "learned so much",
+        "i learned so much",
+        "the speaker learned a lot",
+        "the speaker learned so much",
+        "she hated it at first but learned a lot",
+        "she hated it at first but she learned so much",
+        "hated it at first then learned a lot",
+        "they learned a lot",
+        "they learned so much"
+       ]
       },
       {
-       "q": "Speaker 3: What did the first manager encourage her to do?",
-       "options": [
-        "study a new language",
-        "apply for a job abroad",
-        "start her own company"
-       ],
-       "answer": 1
+       "q": "3 First manager · What did the boss do? → ___",
+       "answer": [
+        "encouraged her to apply for a job abroad",
+        "she encouraged her to apply for a job abroad",
+        "encouraged her to apply for a job in another country",
+        "encouraged her",
+        "encouraged her to work abroad",
+        "encouraged her to apply",
+        "told her she was ready",
+        "encouraged me to apply for a job abroad",
+        "said you're ready"
+       ]
       },
       {
-       "q": "Speaker 3: Where does she work today?",
-       "options": [
-        "Lisbon",
-        "Seoul",
-        "Singapore"
-       ],
-       "answer": 2
+       "q": "3 First manager · Result → ___",
+       "answer": [
+        "she works in singapore",
+        "she is working in singapore",
+        "she's working in singapore",
+        "she works in singapore today",
+        "she now works in singapore",
+        "working in singapore",
+        "works in singapore",
+        "a job in singapore",
+        "she got a job abroad",
+        "she works abroad",
+        "she is working abroad",
+        "she's working in singapore today",
+        "now works in singapore"
+       ]
       }
-     ],
-     "note": "Listen to three people talking about their best boss and choose the correct answer.",
-     "audio": "12.1",
-     "eg": "Speaker 1: What did Ruth do? → <b>She let her decide.</b>"
+     ]
     },
     "u12a3": {
      "title": "3 · Underline the correct word or expression",
@@ -11183,10 +11477,10 @@ const BOOK = {
        "answer": 0
       },
       {
-       "q": "Every Friday, my manager would ___ on our work.",
+       "q": "Every Friday, my manager ___ on our work.",
        "options": [
-        "give feedback",
-        "set a goal"
+        "gives feedback",
+        "sets a goal"
        ],
        "answer": 0
       },
@@ -11410,7 +11704,7 @@ const BOOK = {
      "type": "gap",
      "items": [
       {
-       "q": "not worried about what others will think (B) → ___",
+       "q": "protected, not in danger (B) → ___",
        "answer": [
         "safe"
        ]
@@ -11422,9 +11716,9 @@ const BOOK = {
        ]
       },
       {
-       "q": "change to suit a new situation (D) → ___",
+       "q": "working well and quickly (D) → ___",
        "answer": [
-        "adapt"
+        "efficient"
        ]
       }
      ],
@@ -11515,16 +11809,6 @@ const BOOK = {
      "type": "quiz",
      "items": [
       {
-       "q": "Amber: “I am particularly good at solving problems under pressure …”",
-       "options": [
-        "closing",
-        "experience",
-        "reason for writing",
-        "strengths and fit"
-       ],
-       "answer": 3
-      },
-      {
        "q": "Teal: “For the past year and a half, I have been working as …”",
        "options": [
         "closing",
@@ -11533,6 +11817,16 @@ const BOOK = {
         "strengths and fit"
        ],
        "answer": 1
+      },
+      {
+       "q": "Amber: “I am particularly good at solving problems under pressure …”",
+       "options": [
+        "closing",
+        "experience",
+        "reason for writing",
+        "strengths and fit"
+       ],
+       "answer": 3
       },
       {
        "q": "Brown: “I would welcome the opportunity to discuss my application …”",
@@ -11659,7 +11953,7 @@ const BOOK = {
        "answer": 1
       }
      ],
-     "audio": "12.4",
+     "audio": "12.4b",
      "eg": "Leo thinks it is the best job he has ever had. → <b>True</b>"
     },
     "u12a22": {
@@ -11820,13 +12114,13 @@ const BOOK = {
        ]
       },
       {
-       "q": "I've been ___ here for a year now.",
+       "q": "I've been ___ (work) here for a year now.",
        "answer": [
         "working"
        ]
       },
       {
-       "q": "If I hadn't missed that flight, I ___ have met her.",
+       "q": "If I had missed that flight, I ___ have met her.",
        "answer": [
         "wouldn't",
         "would not"
@@ -11846,16 +12140,16 @@ const BOOK = {
    "kind": "intro",
    "pages": [
     {
-     "img": "pages/p001.jpg?v=84c8fb42",
+     "img": "pages/p001.jpg?v=dba2ac53",
      "label": "Cover",
-     "hd": "ef86f476",
-     "vec": "3009b72a"
+     "hd": "2ce8660d",
+     "vec": "b1208740"
     },
     {
-     "img": "pages/p002.jpg?v=cbb30c1f",
+     "img": "pages/p002.jpg?v=05e0c898",
      "label": "Credits & digital book",
-     "hd": "f8722f8a",
-     "vec": "97d97bcb",
+     "hd": "de7da64f",
+     "vec": "fafbddb1",
      "hotspots": []
     },
     {
@@ -11866,31 +12160,31 @@ const BOOK = {
      "hotspots": []
     },
     {
-     "img": "pages/p004.jpg?v=114bc2f8",
+     "img": "pages/p004.jpg?v=735a2e0a",
      "label": "Meet the team",
-     "hd": "e745418c",
-     "vec": "176d7ae8",
+     "hd": "da8af9e1",
+     "vec": "33b8da08",
      "hotspots": []
     },
     {
-     "img": "pages/p005.jpg?v=6b3ed9a6",
+     "img": "pages/p005.jpg?v=c9aad3e8",
      "label": "Contents · Units 1–4",
-     "hd": "10d52705",
-     "vec": "19e04534",
+     "hd": "e37866cc",
+     "vec": "389ded5c",
      "hotspots": []
     },
     {
      "img": "pages/p006.jpg?v=a2546e53",
      "label": "Contents · Units 5–8",
      "hd": "b39fe29a",
-     "vec": "57c98e6b",
+     "vec": "e4dcb69d",
      "hotspots": []
     },
     {
-     "img": "pages/p007.jpg?v=36200ad3",
+     "img": "pages/p007.jpg?v=f04ea843",
      "label": "Contents · Units 9–12",
-     "hd": "319567d3",
-     "vec": "ae5f2551",
+     "hd": "10a8d8ef",
+     "vec": "ad681251",
      "hotspots": []
     }
    ],
@@ -11903,171 +12197,171 @@ const BOOK = {
    "kind": "extras",
    "pages": [
     {
-     "img": "pages/p144.jpg?v=2683f184",
+     "img": "pages/p144.jpg?v=ddba8e2b",
      "label": "p. 144 · Grammar overview",
-     "hd": "e4ffbc90",
-     "vec": "3b3cc730",
+     "hd": "03ee3839",
+     "vec": "ebfad20e",
      "hotspots": []
     },
     {
-     "img": "pages/p145.jpg?v=b29fbe9c",
+     "img": "pages/p145.jpg?v=9b7c70af",
      "label": "p. 145 · Grammar overview",
-     "hd": "1cc8096f",
-     "vec": "2c2d40e5",
+     "hd": "9372cede",
+     "vec": "70ff9c9b",
      "hotspots": []
     },
     {
-     "img": "pages/p146.jpg?v=8486c59c",
+     "img": "pages/p146.jpg?v=c3c3aa0c",
      "label": "p. 146 · Grammar overview",
-     "hd": "13226cc1",
-     "vec": "b0d8ac84",
+     "hd": "719e0911",
+     "vec": "9cb794b1",
      "hotspots": []
     },
     {
-     "img": "pages/p147.jpg?v=cc840d40",
+     "img": "pages/p147.jpg?v=58e90b89",
      "label": "p. 147 · Grammar overview",
-     "hd": "e6b2bfa3",
-     "vec": "f500117f",
+     "hd": "ddfa2f27",
+     "vec": "044c69f1",
      "hotspots": []
     },
     {
-     "img": "pages/p148.jpg?v=72e0a09c",
+     "img": "pages/p148.jpg?v=ad1ddff4",
      "label": "p. 148 · Grammar overview",
-     "hd": "d700ccee",
-     "vec": "f14ad91d",
+     "hd": "2b55146d",
+     "vec": "080aee3e",
      "hotspots": []
     },
     {
-     "img": "pages/p149.jpg?v=8a1dfc81",
+     "img": "pages/p149.jpg?v=da195ade",
      "label": "p. 149 · Grammar overview",
-     "hd": "fc9deec5",
-     "vec": "93955cc9",
+     "hd": "82e1ba76",
+     "vec": "bddd4647",
      "hotspots": []
     },
     {
-     "img": "pages/p150.jpg?v=47b3f031",
+     "img": "pages/p150.jpg?v=32ce9322",
      "label": "p. 150 · Grammar overview",
-     "hd": "249d1073",
-     "vec": "0e16e600",
+     "hd": "cafb97ba",
+     "vec": "cf0accf7",
      "hotspots": []
     },
     {
-     "img": "pages/p151.jpg?v=f7512691",
+     "img": "pages/p151.jpg?v=8857bbcc",
      "label": "p. 151 · Wordlist",
-     "hd": "ec6ea65c",
-     "vec": "e9de45ef",
+     "hd": "be8dd6af",
+     "vec": "50b9506d",
      "hotspots": []
     },
     {
-     "img": "pages/p152.jpg?v=d38cf750",
+     "img": "pages/p152.jpg?v=3672d17c",
      "label": "p. 152 · Wordlist",
-     "hd": "c7323c3b",
-     "vec": "2e0b0b32",
+     "hd": "e3bae4a8",
+     "vec": "611b785d",
      "hotspots": []
     },
     {
-     "img": "pages/p153.jpg?v=3bf427d0",
+     "img": "pages/p153.jpg?v=5eace30f",
      "label": "p. 153 · Wordlist",
-     "hd": "f0051302",
-     "vec": "c1f7d6fa",
+     "hd": "1c31566e",
+     "vec": "23f0da5b",
      "hotspots": []
     },
     {
-     "img": "pages/p154.jpg?v=6a71bf00",
+     "img": "pages/p154.jpg?v=9e656b7a",
      "label": "p. 154 · Wordlist",
-     "hd": "bf5235f0",
-     "vec": "961120e8",
+     "hd": "4b65fe42",
+     "vec": "e95e9f94",
      "hotspots": []
     },
     {
-     "img": "pages/p155.jpg?v=103aa6ab",
+     "img": "pages/p155.jpg?v=fc1a6933",
      "label": "p. 155 · Wordlist",
-     "hd": "778b092d",
-     "vec": "57ccce15",
+     "hd": "bf30f9d2",
+     "vec": "d9b888d2",
      "hotspots": []
     },
     {
-     "img": "pages/p156.jpg?v=dd63300f",
+     "img": "pages/p156.jpg?v=034a30a5",
      "label": "p. 156 · Audioscripts",
-     "hd": "132ad347",
-     "vec": "b5f63c75",
+     "hd": "f979dc8b",
+     "vec": "67b84f29",
      "hotspots": []
     },
     {
-     "img": "pages/p157.jpg?v=7250a9a3",
+     "img": "pages/p157.jpg?v=18a89b00",
      "label": "p. 157 · Audioscripts",
-     "hd": "9f26aa94",
-     "vec": "666b3eb1",
+     "hd": "875e2536",
+     "vec": "f72e5fcc",
      "hotspots": []
     },
     {
-     "img": "pages/p158.jpg?v=dc3b6fae",
+     "img": "pages/p158.jpg?v=df1bd186",
      "label": "p. 158 · Audioscripts",
-     "hd": "bc9c0f84",
-     "vec": "87cb9fe8",
+     "hd": "dd187c1f",
+     "vec": "95a621ec",
      "hotspots": []
     },
     {
-     "img": "pages/p159.jpg?v=f08f103f",
+     "img": "pages/p159.jpg?v=f0b15c7b",
      "label": "p. 159 · Audioscripts",
-     "hd": "68ce4473",
-     "vec": "4cb9d7df",
+     "hd": "f14d0942",
+     "vec": "93eb11bb",
      "hotspots": []
     },
     {
-     "img": "pages/p160.jpg?v=60c642b5",
+     "img": "pages/p160.jpg?v=170effab",
      "label": "p. 160 · Audioscripts",
-     "hd": "195f8454",
-     "vec": "8cb4541a",
+     "hd": "2cc146f6",
+     "vec": "7ba41059",
      "hotspots": []
     },
     {
-     "img": "pages/p161.jpg?v=cd24fb65",
+     "img": "pages/p161.jpg?v=ea862759",
      "label": "p. 161 · Audioscripts",
-     "hd": "2fabb81b",
-     "vec": "29620ec5",
+     "hd": "27d7ba54",
+     "vec": "98d356e3",
      "hotspots": []
     },
     {
-     "img": "pages/p162.jpg?v=9d24e2b4",
+     "img": "pages/p162.jpg?v=b963e858",
      "label": "p. 162 · Audioscripts",
-     "hd": "2ac5892d",
-     "vec": "b5fd81f0",
+     "hd": "f910a7c2",
+     "vec": "bbe5f8bb",
      "hotspots": []
     },
     {
-     "img": "pages/p163.jpg?v=97c4a99d",
+     "img": "pages/p163.jpg?v=6badfc38",
      "label": "p. 163 · Audioscripts",
-     "hd": "f1db9755",
-     "vec": "d5aae0b6",
+     "hd": "7625d563",
+     "vec": "ac5e50ae",
      "hotspots": []
     },
     {
-     "img": "pages/p164.jpg?v=0e90552c",
+     "img": "pages/p164.jpg?v=d7be69fb",
      "label": "p. 164 · Audioscripts",
-     "hd": "1b25e730",
-     "vec": "c10ab43d",
+     "hd": "96be22c4",
+     "vec": "1c57fd48",
      "hotspots": []
     },
     {
-     "img": "pages/p165.jpg?v=152aaa9c",
+     "img": "pages/p165.jpg?v=842077fc",
      "label": "p. 165 · Audioscripts",
-     "hd": "7b988a2f",
-     "vec": "826d308b",
+     "hd": "7204920a",
+     "vec": "2d89e700",
      "hotspots": []
     },
     {
-     "img": "pages/p166.jpg?v=ced21e1f",
+     "img": "pages/p166.jpg?v=de838865",
      "label": "p. 166 · Audioscripts",
-     "hd": "2984334e",
-     "vec": "22a85add",
+     "hd": "aa758d6d",
+     "vec": "053ff25c",
      "hotspots": []
     },
     {
-     "img": "pages/p167.jpg?v=6617b294",
+     "img": "pages/p167.jpg?v=cffec2cf",
      "label": "p. 167 · Audioscripts",
-     "hd": "ad5adb17",
-     "vec": "5c0e84d0",
+     "hd": "48614655",
+     "vec": "6f029be6",
      "hotspots": []
     }
    ],
@@ -12075,6 +12369,6 @@ const BOOK = {
    "exercises": {}
   }
  ],
- "coverSmall2": "pages/hd/cover-sm.webp?v=1b22fb7f",
+ "coverSmall2": "pages/hd/cover-sm.webp?v=d1f6d5ab",
  "tbCoverSmall2": "pages/hd/tb-cover-sm.webp?v=b337eeb9"
 };

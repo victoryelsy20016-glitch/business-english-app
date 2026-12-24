@@ -17,6 +17,16 @@ Tarjetas de unidad (bep-v311): pages/card-uN.jpg (640x480) y pages/hd/card-uN.we
 
 Language Analytics (bep-v314): `skills.js` dice qué practica cada pregunta (etiquetadas las Unidades 1-3 y Review 1; para añadir una unidad, etiquetar ahí sus ejercicios). La app guarda cada respuesta en el teléfono (`lalog`) y la pantalla `#analytics` la analiza. Si se cambia el orden o el número de preguntas de un ejercicio en book.js, revisar su línea en `skills.js`.
 
+Informe editorial ELT (24 dic. 2026, bep-v318): aplicados los fallos del informe en libro, claves y app, menos los audios.
+- Audioscripts: la fuente es `book.js`. Tras cambiar un guion, `python3` con `sync_tracks` ya no hace falta para las páginas (backr.py lee `book.js` en las 12 unidades); `contentN.py` y `reviews.py` se dejaron iguales a `book.js`.
+- Segunda escucha con pista "b" en las 12 unidades (5.3b, 5.4b … 12.4b): al grabar, la "b" es la misma grabación que su pista.
+- Tipografía: `r1kit.curly()` pone apóstrofos y comillas tipográficos al renderizar (integrar.py) y pasa las comillas simples de cita a dobles; `text-wrap:pretty` evita palabras sueltas al final de párrafo. En el código se sigue escribiendo con comillas rectas.
+- Writing, ej. 21: cada parte del modelo lleva número además de color (contador CSS `hlc` en r1kit.py); el número va también en la muestra de color de la clave.
+- Pestaña del borde: STEP = 23,4 mm (antes 24,75), para que la de la Unidad 12 no pase del pie.
+- Portada: la original, con el subtítulo de todo el libro ("12 units for real working life"); sale de `../frontmatter.py` p1() con `kit.doc` (no del rediseño).
+- Historia: el primer envío son dos contenedores para Busan (3 de octubre); el tercero, de un cliente de Recife, es el que se cruzó (Unidad 7). Rafael pasa a "finance manager" en la Unidad 10.
+- Pendiente con los audios: regrabar 1.4 si se cambia "food-tech start-up"; el presentador de 2.3 dice "request".
+
 ---
 
 # Rediseño de la Unidad 1 (prueba, sin publicar)

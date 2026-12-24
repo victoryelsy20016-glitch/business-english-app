@@ -11,11 +11,12 @@ def E(d, eg):
 
 TRACKS = [
  {'id': '8.1', 'title': 'Three products', 'src': '', 'script':
+  
   "SPEAKER 1: This is our new office chair. It's slightly more expensive than the old model, but it's far more comfortable. You can adjust everything – the height, the back, the arms – which means you can sit well all day.\n"
-  "SPEAKER 2: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again.\n"
-  "SPEAKER 3: These headphones aren't as cheap as the basic ones, but the noise cancellation is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made."},
+  "SPEAKER 2: These headphones aren't as cheap as the basic ones, but the noise cancellation is much better. So you can work on a plane or in a busy office without any distractions. They're also the lightest headphones we've ever made.\n"
+  "SPEAKER 3: Our cloud storage plan is the best value on the market. You get two terabytes for the price of one, and it's just as secure as the big names. So you never have to delete your photos again."},
  {'id': '8.2', 'title': 'Features and benefits', 'src': '', 'script':
-  "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and honey, yuzu, and black rice.\n"
+  "JI-WOO: So, Yuna, these are our three Korean flavours: sesame and ginger, yuzu, and black rice.\n"
   "YUNA: Interesting. How are they different from the bars you sell in Brazil?\n"
   "JI-WOO: They're less sweet, because Korean customers told us they prefer that. And the bars are a bit smaller – forty grams instead of fifty.\n"
   "YUNA: Why smaller?\n"
@@ -23,14 +24,17 @@ TRACKS = [
   "YUNA: That's important for us. And the shelf life?\n"
   "JI-WOO: Nine months. That's much longer than most fresh snacks, so your stores waste less food."},
  {'id': '8.3', 'title': 'Stress in compound nouns', 'src': '', 'script':
-  "EX SHELF life · 1 PRICE point · 2 SNACK bar · 3 TRADE fair · 4 CUSTOMER service · 5 SALES team\n"
-  "EX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack bar. 3 We met at a trade fair. 4 Call customer service. 5 Our sales team is in Seoul."},
+  
+  "EX SHELF life · 1 PRICE point · 2 healthy SNACK · 3 TRADE fair · 4 CUSTOMER service · 5 new FLAVOUR\n"
+  "EX The shelf life is nine months. 1 What's the price point? 2 It's a healthy snack. 3 We met at a trade fair. 4 Call customer service. 5 We have a new flavour."},
  {'id': '8.4', 'title': 'Connected · Ep. 8: The taste test', 'src': '', 'script':
+  
   "YUNA: Thank you for coming, Leo, Ji-woo. The bars are selling well in my five test stores, but for a bigger order I need my boss. Our category manager, Mr Park, will join us in a minute. He's … not easy to impress.\n"
-  "LEO: Then let's keep it simple. Ji-woo, would you like to start?\n[Mr Park comes in]\n"
+  "LEO: Then let's keep it simple. Ji-woo, would you like to start?\n"
+  "[Mr Park comes in]\n"
   "MR PARK: Good afternoon. I have fifteen minutes. Tell me why Hanbit needs more of your snack bars.\n"
   "JI-WOO: Of course. This is our yuzu bar. Please try it.\n"
-  "MR PARK: Hm. It's … good. Fresher than I expected.\n"
+  "MR PARK: Hm. It's … good. It's fresher than I expected.\n"
   "JI-WOO: Thank you. It has ten grams of protein and no added sugar. What this means for your customers is a healthy snack that still tastes like a treat.\n"
   "MR PARK: Every company says \"healthy\". What makes you different?\n"
   "LEO: Two things. First, the flavours. We developed them in Seoul, with Korean customers. Second, the price. Our bar is slightly cheaper than the imported brands, but it's just as good – and it's by far the only one made for this market.\n"

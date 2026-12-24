@@ -163,7 +163,7 @@ def p77():
 <li><i style="background:#2b4c7e"></i>handling complaints</li><li><i style="background:#dd6a2a"></i>apologising and offering solutions</li>
 <li><i style="background:#1e5cab"></i>explaining what went wrong</li><li><i style="background:#8fb0de"></i>replying to a complaint in writing</li></ul></div>
 <div class="crd pers" style="left:15mm;width:40mm"><div class="im">{photo('u7-parcel', 'An empty doorstep and a delivery app showing "delayed"', "", style="width:100%;height:100%")}</div><div class="nm"><b>Call 1</b><br>Online order</div><span class="tg">A</span></div>
-<div class="crd invc"><div class="gh">Invoice 40877 · Office Supplies Ltd</div><div class="gb"><div>Printer paper, 20 boxes<span>€185.00</span></div><div class="dup">Printer paper, 20 boxes<span>€185.00</span></div><div class="tot">Total<span>€370.00</span></div><p>Call 2 · paid by card, 2&nbsp;March</p></div><b class="tg">B</b></div>
+<div class="crd invc"><div class="gh">Invoice 40877 · Office Supplies Ltd</div><div class="gb"><div>Printer paper, 20 boxes<span>€185.00</span></div><div>Delivery<span>€0.00</span></div><div class="tot">Total<span>€185.00</span></div><p>Paid by card, 2&nbsp;March</p></div><b class="tg">B</b></div>
 <div class="crd pers" style="left:118mm;width:40mm"><div class="im">{photo('u7-software', 'A frustrated team looking at a frozen screen', "", style="width:100%;height:100%")}</div><div class="nm"><b>Call 3</b><br>Software</div><span class="tg">C</span></div>
 <div class="sticky" style="left:163mm;top:146mm;width:32mm;min-height:44mm;box-sizing:border-box;font-size:12.6px;line-height:1.5;padding:5mm 2mm 3mm 3.6mm;transform:rotate(1.2deg);z-index:2">Good service =&nbsp;LAST<br><b>L</b>isten<br><b>A</b>pologise<br><b>S</b>olve<br><b>T</b>hank ✓</div>
 <span class="tgx" style="left:161mm;top:143.6mm">D</span>
@@ -183,7 +183,7 @@ B3 = '<div class="abc" style="grid-template-columns:1fr;gap:1.6mm;margin-top:2.4
 # ex 4 · replace the words in bold
 _rep = [("The Korean flavours are <b>not there</b> – Hanbit got Brazilian bars.", 'missing'), ("I'll <b>find out the facts about</b> it with Diego today.", None),
         ("Some boxes are also <b>broken</b>.", None), ("Offer them <b>their money back</b> or a replacement?", None),
-        ("Maybe <b>a little present to keep them happy</b>: free samples.", None), ("We'll <b>solve the problem</b> by Wednesday!", None)]
+        ("Maybe <b>a little present to keep them happy</b>: free samples.", None), ("We'll <b>solve</b> the problem by Wednesday!", None)]
 def _rrow(i, t, a):
     ans = gx(a, 20) if i == 0 else gp(i, 30)
     return f'<div style="margin-bottom:1.4mm">{t}<br><span style="white-space:nowrap">→&nbsp;{ans}</span></div>'
@@ -196,7 +196,7 @@ def p78():
             ('escalate', 'pass a problem to a more senior person')]
     right = [ex(3, 'Circle the odd one out in each group. And why?', 'i', 4, hs='u7a3', body=B3),
              ex(4, "Replace the words in bold in Leo's notes with words from the table on the left.", 'i', 5, hs='u7a4', body=B4),
-             ex(5, 'Tell a partner about a problem you had with a product or service. What did the company do? What should it have done?', 'p', 5)]
+             ex(5, 'Tell a partner about a problem you had with a product or service. What did the company do? What was the right thing to do?', 'p', 5)]
     return UN.vocab(78, 'problems and solutions', 'What seems to be the problem?', rows,
         ('Complaining across cultures', 'In some countries, customers complain directly and expect a fast answer. In others, people prefer not to complain at all – they just don\'t come back. A silent customer is not always a happy customer! How do people complain in your country: face to face, by phone, online?'), right)
 
@@ -209,7 +209,7 @@ def p79():
         abc(["We use <i>I'm afraid</i> to give (<b><u>bad</u></b> / good) news.", '<i>Would you mind …?</i> takes (to send / sending).', '<i>Could you possibly …?</i> is a (polite / direct) request.',
             'Past Continuous = the (longer / shorter) action.', 'The Past Simple action (continues / interrupts).', 'Use (when / while) before the Past Continuous.'], 1, nums(6))),
         ex(7, 'Complete the sentences with the correct form of the verbs in brackets.', 'i', 5, hs='u7a7', body=abc([
-            f"While we&nbsp;{fb('were checking', 26)} (check) the order, it crashed.", f'While Emma&nbsp;{vb("talk", 18)}, the line went dead.',
+            f"While we&nbsp;{fb('were checking', 26)} (check) the order, the system crashed.", f'While Emma&nbsp;{vb("talk", 18)}, the line went dead.',
             f'Would you mind&nbsp;{vb("send", 18)} the invoice?', f'When I&nbsp;{vb("open", 18)} the box, I saw the problem.',
             f'We&nbsp;{vb("unpack", 18)} the boxes when we saw the labels.', f'There&nbsp;{vb("seem", 18)} to be a problem.',
             f'I was wondering if you&nbsp;{vb("can", 18)} call me.'], 1, nums(7)) + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>'),
@@ -232,7 +232,7 @@ def mcq(rows):
         no = EX if i == 0 else f'{i}.'
         out += f'<div><span class="ol">{no}</span><span>{q}<br><span style="display:block;margin:.2mm 0 .4mm 1mm;font-size:11.8px;line-height:1.35">{o}</span></span></div>'
     return f'<div class="abc" style="grid-template-columns:1fr;gap:1.2mm;margin-top:2mm">{out}</div>'
-_q10 = [('In paragraph A, after a problem is solved well, customers …', ['They never come back.', 'They can become more loyal.', 'Good service costs too much.'], 1),
+_q10 = [('In paragraph A, after a problem is solved well, customers …', ['never come back.', 'can become more loyal.', 'stop complaining.'], 1),
         ('In paragraph B, what should agents do while the customer is talking?', ['offer a quick solution', 'check the computer', 'listen without interrupting'], 2),
         ('In paragraph C, which apology is better?', ['"We\'re sorry, we made a mistake."', '"We\'re sorry if you were unhappy."', '"We\'re sorry for any problems."'], 0),
         ('In paragraph D, why do good agents offer a choice?', ['It is cheaper for the company.', 'The customer feels in control.', 'The manager asks them to.'], 1),
@@ -265,7 +265,7 @@ def p81():
         ('LEO', f"I completely&nbsp;{gp(4, 18)}. I'll find out what happened today. Could I&nbsp;{gp(5, 18)} call you back by five o'clock with a solution?"), ('YUNA', "Yes, please. I'll be in the office.")], '12mm')),
         box('str', 'Strategy · The LAST method', '<p><b>LAST</b> = <b>L</b>isten · <b>A</b>pologise · <b>S</b>olve · <b>T</b>hank. Use the four steps in order: <b>Listen</b> without interrupting, <b>Apologise</b> sincerely, <b>Solve</b> the problem with a clear next step and a time, and <b>Thank</b> the customer. Don\'t argue about who was right.</p>')]
     right = [lex(ex(13, 'Sounding sympathetic. Listen. You hear each sentence twice (a and b). Tick the version that sounds warm and sympathetic.', 'i', 4, audio='7.3', body=abrows_ex(("I'm really sorry about that.", 'b'), ['I do apologise.', 'I completely understand.', 'That must be very frustrating.', 'Let me sort it out for you.']) + '<p style="font-size:11.2px;color:#5d6b7e">A sympathetic voice is a little slower, with a clear fall at the end.</p>'), 'u7L13'),
-             ex(14, 'Listen again and repeat with a warm voice. Then react to your partner\'s problems.', 'p', 3, audio='7.3'),
+             ex(14, 'Listen again and repeat with a warm voice. Then react to your partner\'s problems.', 'p', 3, audio='7.3b'),
              ex(15, 'Role-play. Student A is a customer, Student B an agent. Use LAST. Then change roles.', 'p', 8, body='<div class="cards"><div class="card"><b>1</b> Your hotel room was noisy all night.</div><div class="card"><b>2</b> Your new phone stopped charging.</div><div class="card"><b>3</b> The restaurant forgot your vegetarian meal.</div></div>')]
     return UN.two(81, 'handling complaints', 'Functional language · Pronunciation', 'I completely understand', left, right,
                   top=box('ul', 'Useful language · Handling a complaint', ul, style='padding-bottom:2mm'), lw='50%')
@@ -275,7 +275,7 @@ def p81():
 _mparas = [('The correct products will arrive by air on Wednesday 19 November, and we will collect the wrong boxes at no cost to you. As a goodwill gesture, we would like to offer you 500 free samples for your stores.', 4),
            ('I am very sorry for the inconvenience this has caused you and your stores.', None),
            ('Thank you again for your patience. Please do not hesitate to contact me if you have any questions.', None),
-           ('We have looked into the matter. While our team was loading two containers on 3 October, our system crashed and the labels were swapped.', None),
+           ('We have looked into the matter. While our team was loading the containers on 3 October, our system crashed and two labels were swapped.', None),
            ('Thank you for letting us know about the problem with order KO-2291, and for sending the photos so quickly.', None)]
 # ex 22 · informal → formal (the phrases are in the email)
 _inf = [('Thanks for telling us about …', 'Thank you for letting us know about …'), ('We checked what happened.', None), ('Call me if you need anything.', None),
@@ -300,7 +300,7 @@ def p82():
 
 # ex 17 · events in the order you hear them (EX = event 2)
 _ev = [('The labels were swapped.', 2), ('Emma offered to send the Korean bars by air.', None), ('Ji-woo checked every box with Yuna.', None),
-       ('The computer system crashed.', None), ('Leo phoned Yuna.', None), ('The customer in Lisbon called Diego.', None)]
+       ('The computer system crashed.', None), ('Leo phoned Yuna.', None), ('The customer in Recife called Diego.', None)]
 B17 = '<div class="abc" style="grid-template-columns:1fr;gap:1.4mm;margin-top:2mm">' + ''.join(f'<div style="align-items:center;gap:2mm"><span class="{"exl" if i == 0 else ""}" style="flex:0 0 5mm;text-align:right">{"EX" if i == 0 else f"{i}."}</span><span class="lbox{" x" if i == 0 else ""}">{n if i == 0 else ""}</span><span>{h}</span></div>' for i, (h, n) in enumerate(_ev)) + '</div>'
 
 # ex 18 · a, b or c with short options on one line
@@ -310,7 +310,7 @@ def mcq1(rows):
         o = '&ensp; '.join(f'<span style="white-space:nowrap">{chr(97 + j)})&nbsp;' + (f'<b>{x}</b>' if (i == 0 and j == k) else x) + '</span>' for j, x in enumerate(ops))
         out += f'<div><span class="ol">{EX if i == 0 else f"{i}."}</span><span>{q}<br><span style="font-size:12.2px">{o}</span></span></div>'
     return f'<div class="abc" style="grid-template-columns:1fr;gap:1.4mm;margin-top:2mm">{out}</div>'
-_q18 = [('Where were the containers?', ['in Lisbon', 'in Seoul', 'in Santos'], 2),
+_q18 = [('Where were the containers?', ['in Recife', 'in Seoul', 'in Santos'], 2),
         ('How many containers was Nordhaven moving that day?', ['forty', 'four', 'two'], 0),
         ('When will the Korean bars arrive?', ['on Friday', 'on Wednesday', 'next week'], 1),
         ('Who pays for the air freight?', ['Verdeo', 'Hanbit', 'Nordhaven'], 2),
@@ -319,11 +319,11 @@ _q18 = [('Where were the containers?', ['in Lisbon', 'in Seoul', 'in Santos'], 2
 def p83():
     left = [ex(16, 'Look at the photo. How does Leo feel? What do you think went wrong – and who is responsible?', 'p', 3),
             ex(17, 'Listen to the episode and number the events in the order you hear them (1 = first, 6 = last).', 'i', 4, audio='7.4', hs='u7a20', body=B17),
-            ex(18, 'Listen again. Choose the correct answer: a, b or c. Then do activity 19.', 'i', 5, audio='7.4', hs='u7a21', body=mcq1(_q18))]
+            ex(18, 'Listen again. Choose the correct answer: a, b or c. Then do activity 19.', 'i', 5, audio='7.4b', hs='u7a21', body=mcq1(_q18))]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 162.', 'i', 4, hs='u7a22', body=abc(['While they were <b>loading</b>, the computer system crashed.', f'Nobody&nbsp;{bl(22)}.', f'The mistake&nbsp;{bl(22)} in our system.',
                 f'First, thank you for being so&nbsp;{bl(22)}.', f"We've found&nbsp;{bl(14)} what went wrong.", f"It's our job to&nbsp;{bl(14)} it."], 1, nums(6))),
              ex(20, 'Discuss. Which LAST steps does Leo use with Yuna? Would you buy from Verdeo again? Explain why / why not.', 'g', 5)]
-    return connected(82, 7, 'The wrong delivery', "After the trade fair, Yuna placed a small first order to try the Korean flavours in five Hanbit stores. The shipment has arrived – but Yuna isn't happy. Leo calls an urgent video meeting.",
+    return connected(82, 7, 'The wrong delivery', "After the trade fair, Yuna placed a small first order to try the Korean flavours in five Hanbit stores. The bars came with Verdeo's first shipment to Busan – but Yuna isn't happy. Leo calls an urgent video meeting.",
         left, right, '<p>Episode 8: <i>The taste test</i> – Leo and Ji-woo present the new flavours to Hanbit\'s toughest manager.</p>')
 
 def p84():

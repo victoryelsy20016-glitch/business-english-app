@@ -170,7 +170,7 @@ def p97():
                  f"Customer 4 didn't know the bars were&nbsp;{bl(22)}.", f'Customer 5 wants to buy the bars in&nbsp;{bl(22)} stores.'], 1, nums(6))
     acts = [lex(ex(2, 'Listen to five customers. Complete the notes.', 'i', 6, sub='a', audio='9.1', body=notes), 'u9L2a'),
         ex(2, 'Which two comments are the most useful for Verdeo? What should the company do about them?', 'p', 4, sub='b')]
-    said = ["\"I saw it on Minji's channel …\"", '"Yuzu is my favourite …"', '"A bit …"', '"Brazilian? …"', '"Do you sell it …?"']
+    said = ["\"I saw it on Minji's channel …\"", '"My favourite is …"', '"A bit …"', '"I didn\'t know …"', '"Do you sell it …?"']
     body = f"""{OC}<style>.say .gg{{grid-template-columns:1.2fr 1.1fr .8fr .95fr 1.05fr!important}}.say .gg>div{{min-height:19mm;box-sizing:border-box}}</style>{hero('u9-han', -24)}
 <div class="goals"><div class="gk">In this unit</div><ul>
 <li><i style="background:#2b4c7e"></i>describing a campaign</li><li><i style="background:#dd6a2a"></i>talking about results</li>
@@ -181,7 +181,7 @@ def p97():
 
 # ex 3 · word families (one gap per row, never in the same column twice in a row)
 T3 = table(['', 'Verb', 'Noun · thing', 'Noun · person'], [[EXL, 'advertise', 'advertisement', 'advertiser'], ['1', 'market', '', 'marketer'], ['2', '', 'sale', 'seller'],
-           ['3', 'influence', 'influence', ''], ['4', 'consume', '', 'consumer'], ['5', 'invest', 'investment', '']], 't mt wr', ['10%', '28%', '34%', '28%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
+           ['3', 'influence', 'influence', ''], ['4', 'promote', '', 'promoter'], ['5', 'invest', 'investment', '']], 't mt wr', ['10%', '28%', '34%', '28%']).replace('<tr><td>' + EXL, '<tr class="exr"><td>' + EXL, 1)
 # ex 4 · first letter given, one dash for each missing letter
 def fl(n, c, k): return f'<span style="white-space:nowrap"><b>{c}</b>{" _" * (k - 1)}&nbsp;({n})</span>'
 
@@ -211,7 +211,7 @@ def p99():
             ('A journalist saw the post.', f'The post&nbsp;{bl(30)} by a journalist.')]).replace('<b>Three videos were posted.</b>', 'Three videos <b>were posted</b>.') + f'<div class="app">{ICONS["phone"]}Interactive version in the app</div>')]
     right = [box('gr', 'Check the rules', "<p><b>Past passive</b><br>was / were + past participle<br>We use it when the action is more important than the person who did it: <i>The video <b>was posted</b> on Friday.</i><br>Add <i><b>by</b> Minji</i> only if it is important.</p><hr><p><b>Reported speech</b><br>the tense usually moves back:<br>is → was · will → would · saw → had seen · can → could</p><hr><p><b>say</b> (that) …<br><i>She <b>said</b> (that) it was good.</i><br><b>tell</b> + person (that) …<br><i>She <b>told me</b> (that) it was good.</i><br>Pronouns change too: <i>\"<b>I</b> love it.\"</i> → <i>She said <b>she</b> loved it.</i></p>"),
              box('tip', 'Common errors at B1+', '<div class="errs"><span class="x">He told that it was good.</span><span class="ok">He said that it was good.</span><span class="x">She said she will order more.</span><span class="ok">She said she would order more.</span><span class="x">The bars made in Brazil.</span><span class="ok">The bars were made in Brazil.</span><span class="x">She said me …</span><span class="ok">She told me …</span></div>'),
-             ex(8, 'Report what the four customers said.', 'p', 5, body=abc(['"It\'s really tasty." <b>One customer said it was really tasty.</b>', f'"The box is hard to open."<div>{bl(54)}</div>', f'"I\'ll buy it again if there\'s a discount."<div>{bl(54)}</div>', f'"I didn\'t know it was Brazilian."<div>{bl(54)}</div>'], 1, nums(4)))]
+             ex(8, 'Report what the four customers said.', 'p', 5, body=abc(['"It\'s really tasty." <b>One customer said it was really tasty.</b>', f'"The box is hard to open."<div>{bl(54)}</div>', f'"I\'ll buy it again if there\'s a discount."<div>{bl(54)}</div>', f'"The yuzu one is my favourite."<div>{bl(54)}</div>'], 1, nums(4)))]
     return UN.two(99, 'the passive (past) · reported speech', 'Language focus · Grammar', 'It was posted … She said …', left, right)
 
 # ex 9 · summary with one word from the text in each gap
@@ -248,8 +248,8 @@ def p101():
         ['Closing', 'So what we\'re proposing is … · Can we start with …? · What would it take for you to say yes?']], 't keycol', ['27%', '73%'])
     left = [ex(12, 'Leo reports the results to Marina. Number the lines of the conversation in the correct order (1 = first, 6 = last). Then listen and check.', 'ip', 6, audio='9.2', hs='u9a12', body=B12),
         box('str', 'Strategy · Storytelling in sales', '<p>Facts tell, stories sell. Start with a person and a problem (<i>Every morning, Mina has no time for breakfast …</i>), show how your product helps, then add one or two figures as proof. End with a clear next step.</p>')]
-    right = [lex(ex(13, 'Numbers and percentages. Listen and write the numbers you hear.', 'i', 4, audio='9.3', body=abc(['<b>1.8 million</b>'] + [bl(26)] * 5, 2, nums(6)) + '<p style="font-size:11.2px;color:#5d6b7e">No -s: <i>two million, five thousand, ten percent</i>. Decimals: <i>point</i>.</p>'), 'u9L13'),
-             ex(14, 'Listen again and repeat. Then write six numbers for your partner to say.', 'p', 3, audio='9.3'),
+    right = [lex(ex(13, 'Numbers and percentages. Listen and write the numbers you hear.', 'i', 4, audio='9.3', body=abc(['<b>1.8 million</b>'] + [bl(26)] * 5, 2, nums(6)) + '<p style="font-size:11.2px;color:#5d6b7e">No -s: <i>two million, five thousand, ten per cent</i>. Decimals: <i>point</i>.</p>'), 'u9L13'),
+             ex(14, 'Listen again and repeat. Then write six numbers for your partner to say.', 'p', 3, audio='9.3b'),
              ex(15, 'Report a campaign in one minute. Use the passive, two numbers and one thing a customer said.', 'p', 8, body='<div class="wbox" style="font-size:12px">Summer sale · 2,000 posters · 4 weeks · visits +32% · "Great prices!" · "The website is slow."</div>' + model('Two thousand posters were put up over four weeks. One customer said the prices were great.'))]
     return UN.two(101, 'talking about results', 'Functional language · Pronunciation', 'The figures show that …', left, right,
                   top=box('ul', 'Useful language · Results and pitching', ul, style='padding-bottom:2mm'), lw='50%')
@@ -270,7 +270,7 @@ def p102():
             ex(22, 'Underline two more examples of the past passive in the report above.', 'p', 4, body=model('Three videos <u>were posted</u> by the influencer Minji over four weeks.'))]
     right = [box('ul', 'Useful phrases', "<p><b>Aim</b> The aim of the campaign was to …<br><b>What we did</b> … were given out / posted / sent …<br><b>Results</b> Sales rose / fell by … · … was / were seen by …<br><b>Feedback</b> Customers told us that … · Many said (that) … · Some told us they couldn't …<br><b>Recommendations</b> We recommend +&nbsp;‑ing … · We suggest …</p>"),
              box('str', 'Strategy · Headings and numbers', '<p>Busy managers scan reports. Use short headings, put the most important number in the first line of each part, and keep opinions for the recommendations.</p>'),
-             ex(23, 'Read the notes. Write a campaign report (about 150 words). Use the five headings of the report on the left. Write in your notebook.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
+             ex(23, 'Read the notes. Write a campaign report (about 90 words). Use the five headings of the report on the left. Write in your notebook.', 'i', 15, body=note + '<div class="lines"><div></div><div></div><div></div><div></div></div>')]
     return UN.two(103, 'describing results', 'Writing', 'A campaign report', left, right, intro='A short report tells busy readers what you did, what happened and what to do next – in under a minute.')
 
 # ex 17 · Ji-woo's notes, grouped by topic
@@ -283,7 +283,7 @@ def p103():
     cb = lambda n, t, on=False: f'<div><span class="ol">{n}</span><span style="display:flex;gap:2mm"><span class="cbx" style="flex:0 0 3.6mm">{"✓" if on else ""}</span><span>{t}</span></span></div>'
     left = [ex(16, 'Look at the photo. Why are Ji-woo and Leo so excited?', 'p', 3),
             ex(17, "Listen to the episode. Complete Ji‑woo's notes.", 'i', 4, audio='9.4', hs='u9a20', body=N17),
-            ex(18, 'Listen again and tick (✓) the true sentences. Then do activity 19.', 'i', 5, audio='9.4', hs='u9a21', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ["Ms Han's daughter showed her the video.", 'The video was posted on Monday.', 'Customers say the bars taste like home.', 'Leo says Korean customers helped with the flavours.', 'Ms Han asked for a long presentation.', 'Leo already knows Ms Han.'])) + '</div>')]
+            ex(18, 'Listen again and tick (✓) the true sentences. Then do activity 19.', 'i', 5, audio='9.4b', hs='u9a21', body='<div class="abc" style="grid-template-columns:1fr;margin-top:1.6mm">' + ''.join(cb(n, t, n == EX) for n, t in zip(nums(6), ["Ms Han's daughter showed her the video.", 'The video was posted on Monday.', 'Customers say the bars taste like home.', 'Leo says Korean customers helped with the flavours.', 'Ms Han asked for a long presentation.', 'Leo already knows Ms Han.'])) + '</div>')]
     right = [ex(19, 'Complete what they say. Then check your answers in the audioscript on page 164.', 'i', 4, hs='u9a22', body=abc(["It <b>was</b> posted on Friday night.", f'Hundreds of people said they&nbsp;{bl(20)} to buy the bars.', f'She said the bars&nbsp;{bl(14)} sold out in eleven stores.',
                 f'My team&nbsp;{bl(16)} me it was your product.', f'The flavours were&nbsp;{bl(20)} here&nbsp;in&nbsp;Seoul.', f'She said she wanted to&nbsp;{bl(16)} our story.'], 1, nums(6))),
              ex(20, "Discuss. Why does Ms Han want a story, not a product presentation? Write the first sentence of Leo's pitch.", 'g', 5)]

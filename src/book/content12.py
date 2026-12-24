@@ -19,8 +19,13 @@ TRACKS = [
   "JI-WOO: I'd love to manage a campaign on my own.\n"
   "LEO: Then let's make that your goal for next quarter."},
  {'id': '12.3', 'title': 'Sounding confident', 'src': '', 'script':
-  "1 I'm very interested in this position. 2 I've been leading a team of twelve people. 3 My greatest strength is solving problems. 4 I'm ready to take on a new challenge. 5 I'd be happy to relocate.\n"
-  "You hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end."},
+  
+  "You hear each sentence twice (a and b). One version is unsure, with rising intonation; the other is confident, with a clear fall at the end.\n"
+  "EX a (confident) I'm very interested in this position. b (unsure) I'm very interested in this position.\n"
+  "1 a (unsure) I've been leading a team of twelve people. b (confident) I've been leading a team of twelve people.\n"
+  "2 a (unsure) My greatest strength is solving problems. b (confident) My greatest strength is solving problems.\n"
+  "3 a (confident) I'm ready to take on a new challenge. b (unsure) I'm ready to take on a new challenge.\n"
+  "4 a (unsure) I'd be happy to relocate. b (confident) I'd be happy to relocate."},
  {'id': '12.4', 'title': 'Connected · Ep. 12: One year later', 'src': '', 'script':
   "MARINA: So, Leo. One year as Head of Asia. How does it feel?\n"
   "LEO: Honestly? Like five years. We've been working non-stop since the GoMart deal. But it's the best job I've ever had.\n"

@@ -59,6 +59,9 @@ def render(out, modname, only=None, spots_only=False):
         for num, fn, lab in mod.PAGES:
             if num in SKIP or (only and num not in only): continue
             body = fn().replace('Montserrat', 'Inter')
+            if lab.startswith('Review'):   # same gap before "Individual · n min" as in the units
+                body = re.sub(r'(?<!</span>)<span class="meta">', '<span class="sp" style="word-spacing:1.2mm"> </span><span class="meta">', body)
+            body = r1kit.curly(body)   # typographic apostrophes and quotes
             h = f'<!doctype html><html><head><meta charset="utf-8"><style>{base}</style></head><body>{body}<style>{r1kit.CSS}</style></body></html>'
             t = os.path.join(out, f'p{num:03d}.html'); open(t, 'w').write(h)
             pg.goto('file://' + t); pg.wait_for_load_state('networkidle'); pg.evaluate('document.fonts.ready')

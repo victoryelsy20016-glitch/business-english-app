@@ -2,7 +2,7 @@
 El contenido sale de ../back13.py, ../extras.py y ../extras2.py tal cual (los cuadros se capturan y se recolocan por unidad).
 La pestaña del borde va a la altura de la unidad, igual que en las unidades: la gramática, las palabras y los audios de la
 Unidad 7 se encuentran a la misma altura del canto que la Unidad 7."""
-import re, html
+import re, html, os
 import kit, r1kit, back13, extras, extras2
 from r1kit import sechead, box, STEP
 T = extras2.WL_TITLES
@@ -53,7 +53,7 @@ def wpage(num):
     for u in range(a, a + 3):
         cols += (f'<div class="col"><div class="wh"><b>{u}</b><span>{html.escape(T[u])}</span></div>'
                  + ''.join(f'<p><i></i><b>{html.escape(c["w"])}</b> – {html.escape(c["d"])}</p>' for c in W[u]) + '</div>')
-    intro = ('The key words and expressions of every unit. Tick ✓ the words you know. Practise them all with the vocabulary cards in the app: '
+    intro = ('25 key words and expressions from every unit. Tick ✓ the words you know. Practise them all with the vocabulary cards in the app: '
              'you hear each word, see an example and review it at the right time.') if num == 151 else ''
     return bpage(num, 'voc', 'Wordlist', 'Wordlist', f'Units {a}–{a + 2}', (a, a + 2), f'<div class="wl3">{extras.nb(cols)}</div>', intro)
 def p155():
@@ -69,16 +69,22 @@ def track(t, page, same=None):
     ti = html.escape(t['title'].replace('Connected · Ep.', 'Connected · Episode'))
     b = f'<p class="sl"><i>The same recording as {same} – listen again.</i></p>' if same else re.sub(r'(<p class="sl">)(?!<b>)(.*?)</p>', lambda m: m.group(1) + re.sub(r'(\b\d) (?=[^·\s])', r'\1&nbsp;', m.group(2)) + '</p>', extras.script_html(t))
     return f'<div class="blk"><div class="ah"><span class="ach">{HP}{t["id"]}</span><span class="at">{ti}</span><span class="pg">p.&nbsp;{page}</span></div>{b}</div>'
+def _booktracks():
+    import json
+    s = open(os.path.join(back13.ROOT, 'book.js'), encoding='utf-8').read()
+    return [u['tracks'] for u in json.loads(s.split('const BOOK = ', 1)[1].strip().rstrip(';'))['units']]
 def atracks(u):
     if u <= 3:
         import content13
         P = content13.PAGE_OF
         return [(t, P.get(t['id'], P.get(t['id'].rstrip('b')))) for t in back13.tracks()[u]]
-    if u <= 5: return [(t, extras.TPAGE[t['id']]) for t in {4: extras.content4, 5: extras.content5}[u].TRACKS]
-    _, first, c, R = next(x for x in extras2.UNITS if x[0] == u)
-    tp = extras2.tpage_map(u, first)
-    if R: tp[R['track']['id']] = R['p'] + 1
-    return [(t, tp[t['id']]) for t in c.TRACKS]
+    bt = _booktracks()[u - 1]
+    if u <= 5: tp = extras.TPAGE
+    else:
+        _, first, c, R = next(x for x in extras2.UNITS if x[0] == u)
+        tp = extras2.tpage_map(u, first)
+        if R: tp[R['track']['id']] = R['p'] + 1
+    return [(t, tp.get(t['id'], tp.get(t['id'].rstrip('b')))) for t in bt]
 def apage(num):
     u = num - 155; seen = {}; out = ''
     for t, p in atracks(u):
@@ -112,7 +118,7 @@ r1kit.CSS += """
 .p-back .myw tr{height:13.4mm}.myw td{height:13.4mm!important;box-sizing:border-box;padding-top:1.4mm!important;padding-bottom:1.4mm!important;vertical-align:middle!important}
 .exm{font:800 8px Inter;letter-spacing:.12em;color:#7d8898;margin-right:1mm}
 .as2{columns:2;column-gap:8mm;column-rule:1px solid #dbe2ea;margin-top:1mm}
-.blk{margin-bottom:4.6mm}
+.blk{margin-bottom:4.6mm}#p160 .blk{margin-bottom:3.2mm}#p160 .as2 .sl{line-height:1.37}
 .ah{display:flex;align-items:center;gap:2mm;background:var(--acl);border-radius:1.4mm;padding:1.2mm 2mm 1.2mm 1.2mm;margin-bottom:1.8mm;break-inside:avoid;break-after:avoid}
 .ah .ach{flex:none;display:inline-flex;align-items:center;gap:.8mm;padding:.3mm 1.6mm .3mm 1mm;border-radius:1.2mm;background:#ffe9b0;color:#8a5a00;font:800 10px/1.5 Inter}
 .ah .ach svg{width:3.6mm;height:3.6mm;display:block}
