@@ -2199,9 +2199,11 @@ function drawSpeak(){
     <div class="stbar"><i style="width:${Math.min(100, S.i / n * 100)}%"></i></div><span>${Math.min(S.i + 1, n)} / ${n}</span></div>`;
   if (!c){
     const ok = Object.values(S.first).filter(x => x === 'ok').length, done = Object.keys(S.first).length, again = S.q.filter(x => S.first[x.id] && pBad(x));
+    const all = n > 1 && ok === n;           // every word of the session clear at the first try: confetti
     if (done) sfx('win');
+    if (all && !S.party){ S.party = true; celebrate(); }
     box.innerHTML = head + `<div class="stend"><span class="ic">${CHECK}</span><b>${done ? 'Session complete!' : 'No words checked'}</b>
-      <span>${done ? `${ok} of ${done} clear at the first try` : 'Tap the microphone and say each word to check it.'}</span>${again.length ? `<span>To try again: ${again.map(x => esc(x.w)).join(', ')}</span>` : ''}
+      <span>${all ? 'You said every word correctly!' : done ? `${ok} of ${done} clear at the first try` : 'Tap the microphone and say each word to check it.'}</span>${again.length ? `<span>To try again: ${again.map(x => esc(x.w)).join(', ')}</span>` : ''}
       <button class="bigbtn" data-sp="close">Finish</button></div>`; return;
   }
   const a = pAcc(), R = S.res, on = S.st !== 'idle', rec = SRBAD;
