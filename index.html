@@ -2233,20 +2233,26 @@ function logPron(c, r, heard, via){
 function listenWord(){
   const S = SPEAK, c = S.q[S.i]; speakHush(); S.res = null; S.st = 'wait'; drawSpeak();
   const run = S.run, live = () => SPEAK === S && S.run === run, info = (h, t) => { if (!live()) return; S.run++; clearTimeout(S.to); S.sr = null; S.st = 'idle'; S.res = { k: 'info', h, t }; drawSpeak(); };
-  const sr = new SR(); S.sr = sr; sr.lang = pAcc() === 'us' ? 'en-US' : 'en-GB'; sr.maxAlternatives = 5; sr.interimResults = false; sr.continuous = false;
+  const sr = new SR(); S.sr = sr; sr.lang = pAcc() === 'us' ? 'en-US' : 'en-GB'; sr.maxAlternatives = 5; sr.interimResults = true; sr.continuous = false;
+  let part = null, settle = 0;                     // iPhone and iPad often never send a final result: keep the last partial one and judge that
   sr.onstart = () => { if (live()){ S.st = 'listen'; drawSpeak(); } };
-  sr.onresult = e => { if (!live()) return; const L = [...(e.results[0] || [])].map(x => x.transcript); if (!L.length || !pNorm(L[0])) return;
-    S.run++; clearTimeout(S.to); S.sr = null; try { sr.stop(); } catch {} const r = judge(c, L), h = pNorm(L[0]).slice(0, 40); S.st = 'idle'; logPron(c, r, h, 'sr');
+  const finish = L => { if (!live()) return;
+    S.run++; clearTimeout(S.to); clearTimeout(settle); S.sr = null; try { sr.stop(); } catch {} const r = judge(c, L), h = pNorm(L[0]).slice(0, 40); S.st = 'idle'; logPron(c, r, h, 'sr');
     S.res = r === 'ok' ? { k: 'ok', h: 'Clear! I understood “' + c.w + '”.' } : r === 'almost' ? { k: 'almost', h: 'Almost there', t: `At first I heard “${h}”. Say it once more, a little more clearly.` } : { k: 'miss', h: `I heard “${h}”`, t: 'Listen to the word again, read the tip and try once more.' };
     drawSpeak(); };
-  sr.onerror = e => { const x = e.error; if (x === 'aborted') return info('The microphone stopped', 'Tap it and try again.');
+  sr.onresult = e => { if (!live()) return; const R = e.results[e.results.length - 1] || [], L = [...R].map(x => x.transcript); if (!L.length || !pNorm(L[0])) return;
+    if (R.isFinal) return finish(L);
+    part = L; clearTimeout(settle);                // no final result 2 s after the last partial one: ask for it, then use the partial one
+    settle = setTimeout(() => { if (!live()) return; try { sr.stop(); } catch {} settle = setTimeout(() => finish(part), 1200); }, 2000); };
+  sr.onerror = e => { const x = e.error; if (part && (x === 'aborted' || x === 'no-speech')) return finish(part);
+    if (x === 'aborted') return info('The microphone stopped', 'Tap it and try again.');
     if (x === 'service-not-allowed' || x === 'language-not-supported'){ SRBAD = true; return info('This device cannot check the word here', canRec() ? 'You can record yourself and compare with the model.' : ''); }
     if (x === 'not-allowed') return info('The microphone is blocked', 'Allow the microphone for this app in your browser or phone settings.');
-    if (x === 'audio-capture') return info('No microphone found', '');
+    if (x === 'audio-capture') return info('The microphone is not available', 'If a call or another app is using it, close that first and try again.');
     if (x === 'network') return info('No connection', 'Checking your pronunciation needs the internet.');
-    info('I didn\'t hear anything', 'Tap the microphone and speak close to your device.'); };
-  sr.onend = () => info('I didn\'t catch that', 'Tap the microphone and say only the word.');
-  S.to = setTimeout(() => { if (!live()) return; info('I didn\'t hear anything', 'Tap the microphone and try again.'); try { sr.abort(); } catch {} }, 9000);
+    info('I didn\'t hear anything', 'Speak close to your device. If a call or another app is using the microphone, close that first.'); };
+  sr.onend = () => part ? finish(part) : info('I didn\'t catch that', 'Tap the microphone and say only the word.');
+  S.to = setTimeout(() => { if (!live()) return; if (part) return finish(part); info('I didn\'t hear anything', 'Tap the microphone and try again. If a call or another app is using the microphone, close that first.'); try { sr.abort(); } catch {} }, 9000);
   try { sr.start(); } catch { info('The microphone is not ready', 'Wait a moment and try again.'); }
 }
 /* record and compare: the recording stays in memory and disappears with the next word */
