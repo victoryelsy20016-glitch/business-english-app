@@ -107,7 +107,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
 | Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
 
-**Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Falta usar Roger en 4.1, 4.4, 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
+**Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Falta usar Roger en 4.4, 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
 **Sin voz asignada todavía:** Marina, Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2), Kenji y Amara (6.1) y RECEPTIONIST (5.2). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
@@ -152,3 +152,10 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 
 - 3.3/3.3b: voces tal cual salen de ElevenLabs (sin EQ ni dereverb), solo recorte de silencios e igualado de volumen. Hana, Leo (Mauricio) regenerados; Tom y Diego grabaciones anteriores.
 - 14 dic. 2026: 3.3 rehecha entera. Locución nueva de Daniel; Leo (Mauricio), Hana (Hanna), Tom (Johnny) y Diego (Christian) regenerados sin procesar; ambientes nuevos (fábrica, pasos, oficina, puerta + laboratorio, comedor, almacén) más bajos; 0,6 s entre réplicas. 3.3b sigue con la mezcla antigua (Minzy).
+
+## 4.1 (diseño sonoro, publicado en bep-v322)
+
+- Tomas en ElevenLabs, flujo `R0GMUGdissEPXxgG91cV` ("BEP 4.1 Meetings at Verdeo"); una sola toma por voz (eleven_v4), sin procesar: Daniel `hQ7VeasUMmULx3LzOMMr`, Ana (Lauren) `qVWucwimIOMGXr90u0Sn`, Leo (Mauricio) `T5LDEPn88crbEGqxEskC`, Rafael (Roger) `18VRRAF4HrrwlebvXKja`, Helena (Brooks) `GDy9QVL2O6lmnywrEiN1`.
+- Ambientes (eleven_text_to_sound_v3): a_bed `bRUqwzQwDMIcUCa1Pa1x`, a_conveyor `I7l7qb6myMvg4S1SENpS`, l_bed `TaRiA3DW8L3K8EEn0lVa`, l_keys `F9Fl1mcEOd8gkuIMkPcV`, l_phone `Yl9g1AE7RpySDeQyN3hn`, r_bed `VFCCpz1X6LqqdhjdgmLz`, r_paper `wEASRkF1rQG0YEFyyjua`, h_bed `g61vaEdUQJwGOphlAh1t`, h_chime2 `zQ1XXHhaBBq7KneZOZtq`.
+- Orden: Daniel en silencio total, 1,6 s de silencio, Ana (fábrica tras una puerta), Leo (oficina, teclado, teléfono lejano), Rafael (despacho, reloj, papeles), Helena (sala, tono de videollamada). Fondos unos 20 dB por debajo de la voz.
+- Mezcla: `src/book/audio/mix41.py` con `'{"keys":-37,"keys2":-48}'` (Víctor pidió el segundo teclado de Leo mucho más bajo), y después `volume=0.4dB,alimiter=limit=0.841`, MP3 192k, -16 LUFS.
