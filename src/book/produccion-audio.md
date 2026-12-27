@@ -166,3 +166,4 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
   - 2.4: BcLCrQoxkRQnZ7zHxoEQ wEnC8JHxSmbmIVFMiF8H pFmrT0ttNXudVzlFxctJ Thb8AgijH4kpgIKatXzv 60IexWEXWAXc4j6MkBOj eGgrUjbiXh1aFcO72wa5 aEjDt6dH4Thk48DcNzHC jyTts3Cz1jvZfTXcnxTF maDUIwBRzFGuODXPlQKb
   - 3.3: TNGW1awdPgO02Edz9W5e rRc7ktYBIi9e0QiqBkm8 4z5CGzlcn9Zu8rNWUrJD wMUZaZLLDAdbG26Mb9ap aICxbBhDlctMd5izqrwq 3IJuehVFHdJ6n6ct2dte tQAoTaK1Jo6QcDSNKJWj rB6R59Vn7HtNM50DTLqc
   - 4.1: biVeXDPFnicxfxHcqrQt · 4.2: dRchQm5rUgY2AIKlR3S5 RLO8rt023zYVI19qSygl
+- 27 dic. 2026: 4.2, la voz de Bia pasa a Raquel (`GDzHdQOi6jjf8zaXhCYD`): generaciones `8VjVds68nkzM0g16aoT8`, `2PVlEwYTlbmUbAP99aZ6`, `fz7RfaNXYnHaCdwTeh7m` (flujo `6JB3hrAt7YKdj3gr9R3u`). Caio es Christian (`FhtsMqY8RBgoVaKJYToB`, `liulBB2ZtX7Fmmm3SSxp`).

@@ -3179,7 +3179,7 @@ const BOOK = {
     {
      "id": "4.2",
      "title": "Leo's team meeting",
-     "src": "audio/4.2.mp3?v=d91d1b10",
+     "src": "audio/4.2.mp3?v=24e24021",
      "script": "LEO: So, the packaging for Korea. What do you think, Bia?\nBIA: I think we should use green. It's our brand colour and –\nCAIO: Sorry. Can I just come in here? In Korea, green is everywhere on snacks.\nBIA: Could I just finish? Green shows that the bars are plant-based.\nCAIO: I see what you mean, but we need to stand out on the shelf.\nLEO: That's a good point. Why don't we test two designs with Korean customers?\nBIA: OK. So, to sum up: two designs, one online test, then we decide."
     },
     {
