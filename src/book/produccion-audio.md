@@ -96,7 +96,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 |---|---|---|
 | Presentador | Daniel | `onwK4e9ZLuTAKqWW03F9` |
 | Pronunciación | Alice | `Xb7hH8MSUJpSbSDYk0k2` |
-| Leo | Mauricio | `IFeCtZxfT5JDihOgQeYQ` |
+| Leo | Will, con la etiqueta `[strong Brazilian accent]` delante de cada frase | `bIHbv24MWmeRgasZH58o` |
 | Hana | Hanna (vuelve a la voz original el 14 dic. 2026; Minzy `y3J9lm4KG5NLFtSFEB5A` descartada) | `Zjb2Dbq5IbWDKpVOllIo` |
 | Tom | Johnny | `6YQkOhRW8EDwEvWNYbpG` |
 | Emma | — | `Urzzrj6GPqPfS6icfZ9j` |
@@ -159,3 +159,10 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - Ambientes (eleven_text_to_sound_v3): a_bed `bRUqwzQwDMIcUCa1Pa1x`, a_conveyor `I7l7qb6myMvg4S1SENpS`, l_bed `TaRiA3DW8L3K8EEn0lVa`, l_keys `F9Fl1mcEOd8gkuIMkPcV`, l_phone `Yl9g1AE7RpySDeQyN3hn`, r_bed `VFCCpz1X6LqqdhjdgmLz`, r_paper `wEASRkF1rQG0YEFyyjua`, h_bed `g61vaEdUQJwGOphlAh1t`, h_chime2 `zQ1XXHhaBBq7KneZOZtq`.
 - Orden: Daniel en silencio total, 1,6 s de silencio, Ana (fábrica tras una puerta), Leo (oficina, teclado, teléfono lejano), Rafael (despacho, reloj, papeles), Helena (sala, tono de videollamada). Fondos unos 20 dB por debajo de la voz.
 - Mezcla: `src/book/audio/mix41.py` con `'{"keys":-37,"keys2":-48}'` (Víctor pidió el segundo teclado de Leo mucho más bajo), y después `volume=0.4dB,alimiter=limit=0.841`, MP3 192k, -16 LUFS.
+
+- 27 dic. 2026: la voz de Leo pasa a Will (`bIHbv24MWmeRgasZH58o`, `[strong Brazilian accent]`) en 1.4, 1.4b, 2.2, 2.4, 2.4b, 3.3, 3.3b, 4.1 y 4.2 (nueva). Mismas tomas y ambientes para el resto. Las tomas de Leo están en el flujo `6JB3hrAt7YKdj3gr9R3u`. 3.3b usa ahora el diálogo de la 3.3 (Hana = Hanna) con su locución propia.
+  - 1.4: k6K7j59pJphzesCuELAo jkxVnnjM9pPZ4yIK7CvN OCm1ZpVGaslRCJX9jk3I h0TRFCOLwvh3lXfo3Kvz OpRN2VdEz6NIS3Svvqvu f19yoRwQqxlvd8bsySC9 fcgp6t5tajYkd0yr8GTW zuYXycRESId25HpCsXRG 6rMSRwxDxZxwTBlJ6CSM
+  - 2.2: EGh3jMrBq2m5MFANc0qI SlbUygF4JhQJTAsTyWCC OQa1gUn1clsqKO61ST0M G2vSSCoGhdjqHDQUBG0o ACyW1UGcMAxVIIt9myrR ZU67OG25zKbiw87yyBSB
+  - 2.4: BcLCrQoxkRQnZ7zHxoEQ wEnC8JHxSmbmIVFMiF8H pFmrT0ttNXudVzlFxctJ Thb8AgijH4kpgIKatXzv 60IexWEXWAXc4j6MkBOj eGgrUjbiXh1aFcO72wa5 aEjDt6dH4Thk48DcNzHC jyTts3Cz1jvZfTXcnxTF maDUIwBRzFGuODXPlQKb
+  - 3.3: TNGW1awdPgO02Edz9W5e rRc7ktYBIi9e0QiqBkm8 4z5CGzlcn9Zu8rNWUrJD wMUZaZLLDAdbG26Mb9ap aICxbBhDlctMd5izqrwq 3IJuehVFHdJ6n6ct2dte tQAoTaK1Jo6QcDSNKJWj rB6R59Vn7HtNM50DTLqc
+  - 4.1: biVeXDPFnicxfxHcqrQt · 4.2: dRchQm5rUgY2AIKlR3S5 RLO8rt023zYVI19qSygl
