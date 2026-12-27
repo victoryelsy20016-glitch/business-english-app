@@ -3185,7 +3185,7 @@ const BOOK = {
     {
      "id": "4.3",
      "title": "Stress for contrast",
-     "src": "",
+     "src": "audio/4.3.mp3?v=9c8c2fef",
      "script": "EX A: Is the launch in September? B: No, it's in NOVEMBER.\n1 A: So we need two influencers? B: No, we need THREE.\n2 A: Is Marina taking the minutes? B: No, RAFAEL is taking them.\n3 A: Should we test it in Seoul? B: No, we should test it ONLINE."
     },
     {
