@@ -1,8 +1,8 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v328';
-const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'skills.js', 'bank.js', 'teacher.js', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png'];
+const VERSION = 'bep-v329';
+const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'skills.js', 'bank.js', 'teacher.js', 'klara.js', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png', 'icons/klara-burbuja.jpg'];
 
 const PAGES = 'bep-pages';   // las páginas del libro: se guardan aparte y no se borran al actualizar
 const AUDIO = 'bep-audio';   // los audios: cada mp3 se baja una sola vez por móvil (la URL lleva ?v=hash, así un audio nuevo se baja solo)
@@ -47,7 +47,7 @@ async function pruneAudio(){
     for (const req of await c.keys()) {
       const u = new URL(req.url);
       const rel = u.pathname.slice(u.pathname.indexOf('audio/')) + u.search;
-      if (!keep.has(rel)) await c.delete(req.url);
+      if (!keep.has(rel) && !rel.includes('klara-burbuja')) await c.delete(req.url);
     }
   } catch (e) {}   // sin internet no borra nada
 }
@@ -73,7 +73,7 @@ self.addEventListener('message', e => { if (e.data === 'save-pages') e.waitUntil
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
-  if (url.pathname.includes('/audio/')) { e.respondWith(audioResponse(e.request)); return; } // audios: copia en el móvil
+  if (url.pathname.includes('/audio/')) { e.respondWith(audioResponse(e.request)); return; } // audios (y el vídeo de Klara): copia en el móvil
   if (url.pathname.startsWith('/api/')) return;   // recordatorios: siempre del servidor, nunca de la copia
   if (url.pathname.includes('/pages/')) {
     // página del libro: si el móvil ya tiene esta versión (?v=…) la muestra al instante;
