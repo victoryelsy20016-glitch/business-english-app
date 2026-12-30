@@ -30,7 +30,7 @@ const BOOK = {
      "vec": "8d82e6d8"
     },
     {
-     "img": "pages/p009.jpg?v=8d32341e",
+     "img": "pages/p009.jpg?v=9230cd64",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,11 +40,11 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "aba10b64",
-     "vec": "7e9998ac"
+     "hd": "a610f995",
+     "vec": "0d317376"
     },
     {
-     "img": "pages/p010.jpg?v=60d369d6",
+     "img": "pages/p010.jpg?v=49bb8a4d",
      "label": "p. 10 · Vocabulary",
      "hotspots": [
       {
@@ -58,8 +58,8 @@ const BOOK = {
        "ex": "u1a4"
       }
      ],
-     "hd": "030c3660",
-     "vec": "ad70fc72"
+     "hd": "39eebd9f",
+     "vec": "9e4f5734"
     },
     {
      "img": "pages/p011.jpg?v=797ec7be",
@@ -80,7 +80,7 @@ const BOOK = {
      "vec": "3957b42a"
     },
     {
-     "img": "pages/p012.jpg?v=b99c10a2",
+     "img": "pages/p012.jpg?v=76413f2d",
      "label": "p. 12 · Reading",
      "hotspots": [
       {
@@ -99,8 +99,8 @@ const BOOK = {
        "ex": "u1a11"
       }
      ],
-     "hd": "5a71751f",
-     "vec": "3a34e818"
+     "hd": "64264737",
+     "vec": "88128f52"
     },
     {
      "img": "pages/p013.jpg?v=0e1d5be2",
@@ -133,7 +133,7 @@ const BOOK = {
      "vec": "4e0e0606"
     },
     {
-     "img": "pages/p014.jpg?v=93d29762",
+     "img": "pages/p014.jpg?v=159f9869",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,11 +158,11 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "cd1c2e60",
-     "vec": "2079b55b"
+     "hd": "df493542",
+     "vec": "f36b6171"
     },
     {
-     "img": "pages/p015.jpg?v=d20a1344",
+     "img": "pages/p015.jpg?v=0fc49e30",
      "label": "p. 15 · Writing",
      "hotspots": [
       {
@@ -171,14 +171,14 @@ const BOOK = {
        "ex": "u1a16"
       }
      ],
-     "hd": "098ea77f",
-     "vec": "562598fe"
+     "hd": "29d3267f",
+     "vec": "622d9e0c"
     },
     {
-     "img": "pages/p016.jpg?v=03b781d6",
+     "img": "pages/p016.jpg?v=b4e4daa1",
      "label": "p. 16 · Real-world task",
-     "hd": "3e5d8295",
-     "vec": "25fe30f9",
+     "hd": "97b9d972",
+     "vec": "12bd0dae",
      "hotspots": []
     },
     {
