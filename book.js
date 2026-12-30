@@ -133,33 +133,33 @@ const BOOK = {
      "vec": "4e0e0606"
     },
     {
-     "img": "pages/p014.jpg?v=15a6b840",
+     "img": "pages/p014.jpg?v=93d29762",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
        "x": 3.6,
-       "y": 45.4,
+       "y": 46.8,
        "audio": "1.4"
       },
       {
        "x": 3.6,
-       "y": 50,
+       "y": 51.4,
        "ex": "u1a21"
       },
       {
        "x": 96.4,
-       "y": 38.4,
+       "y": 39.8,
        "audio": "1.4b",
        "lex": "u1L22"
       },
       {
        "x": 96.4,
-       "y": 60.9,
+       "y": 62.3,
        "ex": "u1a23"
       }
      ],
-     "hd": "d874caa7",
-     "vec": "7f11daa6"
+     "hd": "cd1c2e60",
+     "vec": "2079b55b"
     },
     {
      "img": "pages/p015.jpg?v=d20a1344",
