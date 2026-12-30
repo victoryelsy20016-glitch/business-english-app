@@ -17,7 +17,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p008.jpg?v=9e104069",
+     "img": "pages/p008.jpg?v=1f6c2b96",
      "label": "p. 8 · Opener",
      "hotspots": [
       {
@@ -26,11 +26,11 @@ const BOOK = {
        "ex": "u1a1b"
       }
      ],
-     "hd": "8c4395a9",
-     "vec": "f4f0cb32"
+     "hd": "be91b22a",
+     "vec": "8d82e6d8"
     },
     {
-     "img": "pages/p009.jpg?v=5d00f989",
+     "img": "pages/p009.jpg?v=8d32341e",
      "label": "p. 9 · Opener",
      "hotspots": [
       {
@@ -40,8 +40,8 @@ const BOOK = {
        "lex": "u1L2a"
       }
      ],
-     "hd": "4b35d1f5",
-     "vec": "817bdc76"
+     "hd": "aba10b64",
+     "vec": "7e9998ac"
     },
     {
      "img": "pages/p010.jpg?v=60d369d6",
@@ -133,7 +133,7 @@ const BOOK = {
      "vec": "4e0e0606"
     },
     {
-     "img": "pages/p014.jpg?v=6fab601f",
+     "img": "pages/p014.jpg?v=15a6b840",
      "label": "p. 14 · Connected · Episode 1",
      "hotspots": [
       {
@@ -158,8 +158,8 @@ const BOOK = {
        "ex": "u1a23"
       }
      ],
-     "hd": "a8bf062d",
-     "vec": "06c982c4"
+     "hd": "d874caa7",
+     "vec": "7f11daa6"
     },
     {
      "img": "pages/p015.jpg?v=d20a1344",
@@ -986,8 +986,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u1.jpg?v=2972dd98",
-   "card2": "pages/hd/card-u1.webp?v=f24239e3"
+   "card": "pages/card-u1.jpg?v=777f6f63",
+   "card2": "pages/hd/card-u1.webp?v=817e5c02"
   },
   {
    "short": "Unit 2",
@@ -12160,17 +12160,17 @@ const BOOK = {
      "hotspots": []
     },
     {
-     "img": "pages/p004.jpg?v=735a2e0a",
+     "img": "pages/p004.jpg?v=a49e4a3d",
      "label": "Meet the team",
-     "hd": "da8af9e1",
-     "vec": "33b8da08",
+     "hd": "417f5490",
+     "vec": "70e10eb1",
      "hotspots": []
     },
     {
-     "img": "pages/p005.jpg?v=c9aad3e8",
+     "img": "pages/p005.jpg?v=e24f3ede",
      "label": "Contents · Units 1–4",
-     "hd": "e37866cc",
-     "vec": "389ded5c",
+     "hd": "50d26ba2",
+     "vec": "79e4fa1a",
      "hotspots": []
     },
     {
