@@ -224,3 +224,7 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 - Portada (23 dic. 2026, noche): a Víctor la propuesta con la foto de la pareja le seguía pareciendo "el antiguo diseño". portadas3.py hace dos opciones con el sistema del interior: A = Lisboa con el tranvía (puesta como p. 1, provisional; recomendada) y B = nueve escenas del libro sobre navy. Falta que elija. Para imprenta hace falta la foto de Lisboa en alta (ahora 1120 px).
 
 - PORTADA DECIDIDA (23 dic. 2026): Víctor se queda con la portada ORIGINAL, sin cambios. Las propuestas (portada.py, portadas3.py) quedan descartadas; no volver a proponerlas.
+
+Fotos definitivas (30-31 dic. 2026): se hacen en ElevenLabs con Nano Banana 3 (4K las aperturas y panorámicas, 2K el resto). Hechas: caras de los cuatro personajes (img/fm-*.jpg), toda la Unidad 1 y las 12 panorámicas (U2-U12, 5000 px de ancho).
+- Personajes: pedirlas SIEMPRE con los retratos nuevos (img/fm-leo, fm-hana, fm-tom, fm-emma) como referencia y con las cabezas de la foto antigua tapadas con un óvalo gris; si se ven las caras antiguas, el modelo las copia. Leo: pelo muy corto y liso, sin rizos. Referencias tapadas: rama `fotos-referencia` (no se publica).
+- Las panorámicas nuevas miden 420,6 x 180 mm: al cambiar una, ajustar `y` (y `h`) en HERO de r1kit.py.
