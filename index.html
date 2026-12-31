@@ -2633,6 +2633,7 @@ function spreadOf(i){
   return [P[i-1] && pnum(P[i-1]) === n - 1 ? i - 1 : null, i];
 }
 const visible = () => (V.slots || [V.page]).filter(x => x != null);
+window.bepPos = () => ({ unit: V.k, pages: visible(), ex: V.ex && V.exK === V.k && $('exSheet').classList.contains('on') ? V.ex : null });   // klara.js no puede ver V: lo pide aquí
 
 const HD2 = s => { const u = BOOK.units.find(x => x.card === s), hd = (u && u.card2) || (s === BOOK.coverSmall ? BOOK.coverSmall2 : s === 'pages/tb-cover-sm.jpg?v=b1p' ? BOOK.tbCoverSmall2 : '');
   return hd ? ` srcset="${esc(s)} 1x, ${esc(hd)} 2x"` : ''; };
