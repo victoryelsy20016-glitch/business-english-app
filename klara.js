@@ -70,6 +70,8 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   }
 
   /* ---- de dónde está el alumno ---- */
+  const inBook = () => /^#unit-\d+$/.test(location.hash);
+  const pageNow = () => { try { const m = /p(\d+)\.jpg/.exec(BOOK.units[unitNow()].pages[pagesNow()[0]].img); return inBook() && m ? +m[1] : 0; } catch { return 0; } };
   const unitNow = () => typeof V !== 'undefined' ? V.k : 0;
   const pagesNow = () => { try { return typeof visible === 'function' ? visible() : []; } catch { return []; } };
   const exNow = () => (typeof V !== 'undefined' && V.ex && V.exK === V.k) ? V.ex : null;
@@ -211,12 +213,12 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     stopListen(); stopSpeaking();
     busy = true; setRing();
     if (mode() === 'text'){ $q('input').value = ''; show('You', text); card.classList.add('on'); placeCard(); }
-    let a = '', err = 'net', code = '';
+    let a = '', err = 'net', code = ''; const at = pageNow();
     try {
       const r = await fetch('api/klara', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, audio, lang: lang(), unit: unitNow(), pages: pagesNow(), ex: exNow(), history: hist.slice(-6) }),
+        body: JSON.stringify({ question: text, audio, lang: lang(), open: inBook(), unit: unitNow(), pages: pagesNow(), ex: exNow(), history: hist.slice(-6) }),
       });
       const j = await r.json().catch(() => ({}));
       if (r.status === 429) { a = lang() === 'en' ? 'Klara has reached today\u2019s limit. Try again tomorrow.' : 'Klara ha llegado al límite de hoy. Vuelve mañana.'; }
@@ -225,7 +227,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     busy = false;
     if (err === 'not heard'){ setRing(); noHear(); return; }
     if (audio && !text) text = '…';
-    hist = [...hist, { role: 'user', text }, { role: 'assistant', text: a }].slice(-8);
+    hist = [...hist, { role: 'user', text, at }, { role: 'assistant', text: a, at }].slice(-8);
     lastA = a;
     if (mode() === 'text'){
       show('Klara', a);
