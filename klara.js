@@ -66,7 +66,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   }
   function flash(msg){   // avisos cortos (micro bloqueado, no te he oído…); en modo voz la burbuja no tiene panel
     show('Klara', msg); card.classList.add('on'); placeCard();
-    clearTimeout(timer); timer = setTimeout(() => { if (mode() === 'voice') card.classList.remove('on'); }, 4200);
+    clearTimeout(timer); timer = setTimeout(() => { if (mode() === 'voice') card.classList.remove('on'); }, 8000);
   }
 
   /* ---- de dónde está el alumno ---- */
@@ -132,34 +132,82 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   function stopSpeaking(){ turn++; if (TTS) speechSynthesis.cancel(); speaking = false; setRing(); }
 
   /* ---- escuchar (modo voz) ---- */
+  // Se graba la pregunta y la entiende Gemini: así no depende del dictado del móvil, que a veces no oye.
+  // Para solo al callarte, al tocar otra vez a Klara o a los 25 s. Sin grabadora, se usa el dictado del navegador.
+  const canRecord = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
   function stopListen(){
     const r = rec; rec = null; listening = false;
-    if (r){ r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch {} }
+    if (r) r.cancel();
     setRing();
   }
+  const noHear = () => flash(say("I couldn't hear you. Tap Klara and speak when the ring moves.", 'No te he oído. Toca a Klara y habla cuando se mueva el aro.'));
+  const micFail = n => flash(/NotAllowed|Security|not-allowed|service/.test(n)
+    ? say('Allow the microphone for this app in your phone settings.', 'Permite el micrófono para esta app en los ajustes del móvil.')
+    : say('Another app or a call is using the microphone. Close it and try again.', 'Otra app o una llamada está usando el micrófono. Ciérrala y prueba otra vez.') + ` (${n})`);
+  const toB64 = blob => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(',')[1] || ''); f.onerror = no; f.readAsDataURL(blob); });
   function listen(){
-    if (!SR){ flash("This browser can't listen. Try Chrome or Safari, or use text mode."); return; }
     stopListen();
-    let r; try { r = new SR(); } catch { flash("This browser can't listen."); return; }
-    rec = r; r.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; r.interimResults = false; r.continuous = false;
     if (mode() === 'voice') card.classList.remove('on');
-    listening = true; setRing();
-    let got = false, told = false;
-    r.onresult = e => { got = true; const t = e.results[0] && e.results[0][0] ? e.results[0][0].transcript.trim() : ''; if (t) ask(t); };
-    r.onerror = e => {
-      if (e.error === 'no-speech' || e.error === 'aborted') return;
-      told = true;
-      flash((e.error === 'not-allowed' || e.error === 'service-not-allowed' ? say('Allow the microphone for this site in your browser settings.', 'Permite el micrófono para esta página en los ajustes del navegador.') : say("I couldn't hear you. Tap Klara to try again.", 'No te he oído. Toca a Klara y prueba otra vez.')) + ` (${e.error})`);
+    if (new URLSearchParams(location.search).get('klprueba')) return testAudio();
+    if (canRecord()) recordAsk(); else if (SR) dictate(); else flash(say("This browser can't listen. Use text mode.", 'Este navegador no puede escuchar. Usa el modo texto.'));
+  }
+  async function testAudio(){   // ?klprueba=1: manda una grabación guardada en vez del micrófono, para comprobar el servidor
+    try { ask('', { mime: 'audio/webm', data: await toB64(await (await fetch('audio/klara-prueba.webm')).blob()) }); } catch { flash('No test audio'); }
+  }
+  async function recordAsk(){
+    let off = false, ms = null, mr = null, ctx = null, tick = 0, send = false, peak = 0;
+    const me = { cancel(){ off = true; clean(); }, finish(){ if (mr && mr.state !== 'inactive'){ send = true; mr.stop(); } else stopListen(); } };
+    const clean = () => { clearInterval(tick); if (mr && mr.state !== 'inactive') try { mr.stop(); } catch {} if (ms) ms.getTracks().forEach(t => t.stop()); if (ctx) ctx.close().catch(() => {}); ctx = null; };
+    rec = me;
+    try { ms = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }); }
+    catch (e) { if (!off){ rec = null; micFail(e.name || 'error'); } return; }
+    if (off){ clean(); return; }
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t));
+    const bits = [], t0 = Date.now();
+    try { mr = new MediaRecorder(ms, type ? { mimeType: type, audioBitsPerSecond: 32000 } : undefined); } catch (e) { rec = null; clean(); micFail(e.name || 'error'); return; }
+    mr.ondataavailable = e => { if (e.data && e.data.size) bits.push(e.data); };
+    mr.onstop = async () => {
+      const mt = (mr.mimeType || type || 'audio/webm').split(';')[0]; clean();
+      if (off || !send) return;
+      rec = null; listening = false; setRing();
+      const blob = new Blob(bits, { type: mt });
+      if (Date.now() - t0 < 600 || blob.size < 500) return noHear();
+      if (peak >= 0 && peak < 0.0008) return micFail(say('silent microphone', 'micrófono sin sonido'));
+      try { ask('', { mime: mt === 'audio/mp4' ? 'audio/m4a' : mt, data: await toB64(blob) }); } catch { noHear(); }
     };
-    r.onend = () => { if (rec === r) rec = null; listening = false; setRing();
-      if (!got && !told) flash(say("I couldn't hear you. Tap Klara and speak when the ring moves.", 'No te he oído. Toca a Klara y habla cuando se mueva el aro.')); };
-    try { r.start(); } catch { rec = null; listening = false; flash("The microphone isn't working. Tap Klara to try again."); }
+    mr.start(250); listening = true; setRing();
+    try {   // volumen: para saber cuándo has terminado de hablar
+      ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const an = ctx.createAnalyser(); an.fftSize = 1024; ctx.createMediaStreamSource(ms).connect(an);
+      const d = new Float32Array(an.fftSize); let floor = 1, spoke = 0, last = 0, n = 0;
+      tick = setInterval(() => {
+        const now = Date.now(), el = now - t0;
+        if (ctx && ctx.state === 'running'){
+          an.getFloatTimeDomainData(d); let q = 0; for (const v of d) q += v * v; const rms = Math.sqrt(q / d.length);
+          n++; peak = Math.max(peak, rms); floor = Math.min(rms, floor * 1.02 + 1e-6);
+          if (rms > Math.max(0.01, floor * 3)){ spoke++; last = now; }
+        }
+        if ((spoke > 2 && now - last > 1500) || (spoke <= 2 && el > 9000) || el > 25000){ if (!n) peak = -1; me.finish(); }
+      }, 100);
+    } catch { peak = -1; tick = setTimeout(() => me.finish(), 9000); }
+  }
+  function dictate(){
+    let r; try { r = new SR(); } catch { noHear(); return; }
+    let got = false, told = false, part = '';
+    rec = { cancel(){ r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch {} }, finish(){ try { r.stop(); } catch {} } };
+    r.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; r.interimResults = true; r.continuous = false;
+    listening = true; setRing();
+    const use = t => { if (got || !t) return; got = true; ask(t); };
+    r.onresult = e => { const x = e.results[e.results.length - 1]; part = x && x[0] ? x[0].transcript.trim() : part; if (x && x.isFinal !== false) use(part); };
+    r.onerror = e => { if (e.error === 'no-speech' || e.error === 'aborted') return; told = true; micFail(e.error); };
+    r.onend = () => { rec = null; listening = false; setRing(); if (got) return; if (part) use(part); else if (!told) noHear(); };
+    try { r.start(); } catch { rec = null; listening = false; setRing(); micFail('start'); }
   }
 
   /* ---- preguntar y contestar ---- */
-  async function ask(text){
+  async function ask(text, audio){
     text = String(text || '').trim().slice(0, 500);
-    if (!text || busy) return;
+    if ((!text && !audio) || busy) return;
     stopListen(); stopSpeaking();
     busy = true; setRing();
     if (mode() === 'text'){ $q('input').value = ''; show('You', text); card.classList.add('on'); placeCard(); }
@@ -168,13 +216,15 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
       const r = await fetch('api/klara', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: text, lang: lang(), unit: unitNow(), pages: pagesNow(), ex: exNow(), history: hist.slice(-6) }),
+        body: JSON.stringify({ question: text, audio, lang: lang(), unit: unitNow(), pages: pagesNow(), ex: exNow(), history: hist.slice(-6) }),
       });
       const j = await r.json().catch(() => ({}));
       if (r.status === 429) { a = lang() === 'en' ? 'Klara has reached today\u2019s limit. Try again tomorrow.' : 'Klara ha llegado al límite de hoy. Vuelve mañana.'; }
-      else if (!r.ok || !j.answer) { err = j.error || 'server'; code = j.why || ''; throw 0; } else a = j.answer;
+      else if (!r.ok || !j.answer) { err = j.error || 'server'; code = j.why || ''; throw 0; } else { a = j.answer; if (audio) text = String(j.heard || '').slice(0, 500); }
     } catch { if (!a) a = reply(text, err, code); }
     busy = false;
+    if (err === 'not heard'){ setRing(); noHear(); return; }
+    if (audio && !text) text = '…';
     hist = [...hist, { role: 'user', text }, { role: 'assistant', text: a }].slice(-8);
     lastA = a;
     if (mode() === 'text'){
@@ -218,8 +268,9 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
       e.stopPropagation();
       if (moved){ moved = false; return; }
       if (mode() === 'text') return toggleCard();
-      // modo voz: un toque para preguntar; otro para cortar
-      if (listening || speaking || busy){ stopListen(); stopSpeaking(); busy = false; setRing(); }
+      // modo voz: un toque para preguntar, otro para enviar; si está hablando, la corta
+      if (listening && rec && rec.finish) rec.finish();   // ya has terminado: se manda
+      else if (listening || speaking || busy){ stopListen(); stopSpeaking(); busy = false; setRing(); }
       else listen();
     });
     // que los gestos de la app (pasar página, volver) no noten los toques sobre Klara

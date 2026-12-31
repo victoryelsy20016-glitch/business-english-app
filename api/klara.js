@@ -1,6 +1,7 @@
 // /api/klara — Klara's written chat (Gemini).
 //   POST { question, lang: 'es'|'en', unit: 0–11, pages: [page indexes on screen], ex: exercise id or null, history: [{role,text}] }
-//   → { answer }        (units 12 and 13 are Start here and Extras: general help about the whole book)
+//        or, instead of question, audio: { mime, data } (base64 recording of the spoken question)
+//   → { answer, heard? }        (units 12 and 13 are Start here and Extras: general help about the whole book)
 //   GET → { key, store, book, model }: is each part set up? (yes/no only, never the values)
 // The unit text, the exercises and their answers are read from book.js on the server. The answers
 // are sent to the model so it can give hints, but it is told never to reveal them. The key stays here.
@@ -71,7 +72,9 @@ module.exports = async (req, res) => {
   b = b || {};
 
   const question = String(b.question || '').trim().slice(0, 500);
-  if (!question) return res.status(400).json({ error: 'empty question' });
+  const A = b.audio && typeof b.audio.data === 'string' && /^audio\/(webm|m4a|ogg|mp3|wav|aac)$/.test(b.audio.mime || '') ? b.audio : null;
+  if (A && (A.data.length > 2_000_000 || !/^[A-Za-z0-9+/=]+$/.test(A.data))) return res.status(400).json({ error: 'bad audio' });
+  if (!question && !A) return res.status(400).json({ error: 'empty question' });
 
   let B;
   try { B = book(); } catch { return res.status(500).json({ error: 'book not readable' }); }
@@ -112,8 +115,8 @@ The student is on: ${U.kind ? `the section "${U.title}" (not a unit; you may hel
 UNIT DATA (private; use it, never quote the answers):
 ${JSON.stringify(data)}
 
-${history.length ? 'Conversation so far:\n' + historyText(history) + '\n\n' : ''}Student: ${question}
-Klara:`;
+${history.length ? 'Conversation so far:\n' + historyText(history) + '\n\n' : ''}${A ? `The student's question is in the audio. It may be in Spanish or English, or mix both. Return JSON: "heard" = what the student said, word for word (empty if there is no clear speech), "answer" = Klara's answer to it.` : `Student: ${question}
+Klara:`}`;
 
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
@@ -121,8 +124,9 @@ Klara:`;
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: RULES }] },
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { maxOutputTokens: 400, temperature: 0.3 },
+        contents: [{ role: 'user', parts: A ? [{ text: prompt }, { inlineData: { mimeType: A.mime, data: A.data } }] : [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: A ? 700 : 400, temperature: 0.3, ...(A ? { responseMimeType: 'application/json',
+          responseSchema: { type: 'OBJECT', properties: { heard: { type: 'STRING' }, answer: { type: 'STRING' } }, required: ['heard', 'answer'], propertyOrdering: ['heard', 'answer'] } } : {}) },
       }),
     });
     const j = await r.json();
@@ -133,6 +137,13 @@ Klara:`;
     }
     const answer = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
     if (!answer) return res.status(502).json({ error: 'empty answer' });
+    if (A) {
+      let o; try { o = JSON.parse(answer); } catch { return res.status(502).json({ error: 'empty answer' }); }
+      const heard = String(o.heard || '').trim();
+      if (!heard) return res.status(422).json({ error: 'not heard' });
+      if (!String(o.answer || '').trim()) return res.status(502).json({ error: 'empty answer' });
+      return res.status(200).json({ answer: String(o.answer).trim(), heard, model: MODEL });
+    }
     return res.status(200).json({ answer, model: MODEL });
   } catch {
     return res.status(502).json({ error: 'could not reach the model' });
