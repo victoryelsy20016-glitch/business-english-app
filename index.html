@@ -12,10 +12,14 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script>/* if this browser cannot run the app, show why instead of a blank screen */
-window.__errs=[];function __rep(m){try{window.__errs.push(m);var b=document.getElementById('bootErr');if(!b){b=document.createElement('div');b.id='bootErr';b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff3f0;color:#7a1d10;border:2px solid #d9442a;border-radius:12px;padding:12px 14px;font:14px/1.4 -apple-system,sans-serif;white-space:pre-wrap';(document.body||document.documentElement).appendChild(b);}b.textContent='The app could not start on this device. Please send a screenshot of this message.\n\n'+navigator.userAgent+'\n\n'+window.__errs.join('\n');}catch(x){}}
+window.__errs=[];function __rep(m){try{window.__errs.push(m);if(window.__ready)return;var b=document.getElementById('bootErr');if(!b){b=document.createElement('div');b.id='bootErr';b.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99999;background:#fff3f0;color:#7a1d10;border:2px solid #d9442a;border-radius:12px;padding:12px 14px;font:14px/1.4 -apple-system,sans-serif;white-space:pre-wrap';b.onclick=function(){b.remove();};(document.body||document.documentElement).appendChild(b);}b.textContent='The app could not start on this device. Please send a screenshot of this message.\n\n'+navigator.userAgent+'\n\n'+window.__errs.join('\n');}catch(x){}}
 window.addEventListener('error',function(e){__rep((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||0)+':'+(e.colno||0));});
 window.addEventListener('unhandledrejection',function(e){var r=e.reason;__rep('Promise: '+(r&&(r.stack||r.message)||r));});
-setTimeout(function(){var it=document.getElementById('intro');if(it&&/(^| )pre( |$)/.test(it.className)){it.className='';__rep('Start-up stopped at the logo screen');}},9000);</script>
+/* watchdog: only time with the app on screen counts (a paused phone or a slow connection is not a failure), and it speaks only if the app really did not start */
+(function(){var seen=0,last=Date.now(),t=setInterval(function(){var n=Date.now(),d=n-last;last=n;if(!document.hidden&&d<1500)seen+=d;
+if(seen<9000)return;var it=document.getElementById('intro'),pre=it&&/(^| )pre( |$)/.test(it.className);
+if(window.__ready||!pre){if(pre)it.className='';clearInterval(t);return;}
+if(document.readyState!=='complete'&&seen<45000)return;clearInterval(t);it.className='';__rep('Start-up stopped at the logo screen');},500);})();</script>
 <script>try{var k=JSON.parse(localStorage.getItem("skin"));if(k&&k.b&&k.on!==false){var r=document.documentElement.style;r.setProperty("--brand",k.b);r.setProperty("--brand2",k.b2)}}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -4672,6 +4676,7 @@ if (viewOf(location.hash) === 'search') sizeSearch();
     g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
   });
 })();
+window.__ready = true;   // the app has started: from here on, no start-up notice
 })();
 </script>
 <script src="klara.js"></script>
