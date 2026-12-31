@@ -67,15 +67,15 @@ HERO.update({20: dict(img='foto/u2-manos.jpg', h=37, y=-35, gap=22.5), 22: dict(
              26: dict(img='foto/u2-lunes.jpg', h=44, y=-6.2, gap=17)})   # Unit 2
 HERO.update({30: dict(img='foto/u3-ventanas.jpg', h=37, y=-31, gap=17), 32: dict(img='foto/u3-avena.jpg', h=68, y=-4, gap=17.5),
              36: dict(img='foto/u3-acreditaciones.jpg', h=60, y=-17, gap=17)})   # Unit 3
-_V = dict(img='foto/pano-u3-verdeo-alta.jpg', h=62, y=-47.8, w=420.6)   # Unit 3: Leo, Hana and Tom look down on the Verdeo production hall (pp. 34-35)
+_V = dict(img='foto/pano-u3-verdeo-alta.jpg', h=62, y=-43, w=420.6)   # Unit 3: Leo, Hana and Tom look down on the Verdeo production hall (pp. 34-35)
 HERO[34] = dict(_V, x=-.3, gap=28); HERO[35] = dict(_V, x=-210.3, gap=28)
 HERO.update({44: dict(img='foto/u4-mesa.jpg', h=37, y=-13.5, gap=17), 46: dict(img='foto/u4-corta.jpg', h=50, y=-29, gap=17.5),
              50: dict(img='foto/u4-votar.jpg', h=52, y=-16.5, gap=17)})   # Unit 4
-_W = dict(img='foto/pano-u4-equipo-ancha.jpg', h=64, y=-48.5, w=420.6)   # Unit 4: Leo, the CEO and Rafael round a short table, Hana on the screen (pp. 48-49)
+_W = dict(img='foto/pano-u4-equipo-ancha.jpg', h=64, y=-47, w=420.6)   # Unit 4: Leo, the CEO and Rafael round a short table, Hana on the screen (pp. 48-49)
 HERO[48] = dict(_W, x=-.3, gap=28); HERO[49] = dict(_W, x=-210.3, gap=28)
 HERO.update({54: dict(img='foto/u5-calendario.jpg', h=42, y=-22, gap=17), 56: dict(img='foto/u5-singapur.jpg', h=54, y=-19, gap=17.5),
              60: dict(img='foto/u5-relojes.jpg', h=65, y=-5.5, gap=17)})   # Unit 5
-_X = dict(img='foto/pano-u5-ventanal.jpg', h=62, y=-54.6, w=420.6)   # Unit 5: Leo looks for a better Wi-Fi signal, the suitcase waits on the bed (pp. 58-59)
+_X = dict(img='foto/pano-u5-ventanal.jpg', h=62, y=-65, w=420.6)   # Unit 5: Leo looks for a better Wi-Fi signal, the suitcase waits on the bed (pp. 58-59)
 HERO[58] = dict(_X, x=-.3, gap=28); HERO[59] = dict(_X, x=-210.3, gap=23.4)
 HERO.update({64: dict(img='foto/u6-maleta.jpg', h=36, y=-34, gap=17), 66: dict(img='foto/u6-terraza.jpg', h=54, y=-25, gap=17.5),
              70: dict(img='foto/u6-plano.jpg', h=76, y=-7, gap=17)})   # Unit 6
@@ -83,27 +83,27 @@ _Y = dict(img='foto/pano-u6-lluvia.jpg', h=66, y=-62.5, w=420.6)   # Unit 6: Leo
 HERO[68] = dict(_Y, x=-.3, gap=28); HERO[69] = dict(_Y, x=-210.3, gap=28)
 HERO.update({78: dict(img='foto/u7-paquete.jpg', h=46, y=-35, gap=17), 80: dict(img='foto/u7-entrega.jpg', h=50, y=-14.5, gap=17.5),
              84: dict(img='foto/u7-cascos.jpg', h=76, y=-7, gap=17)})   # Unit 7
-_Z = dict(img='foto/pano-u7-almacen-pliegue.jpg', h=72, y=-51, w=420.6)   # Unit 7: Leo opens the wrong box in Seoul at night (pp. 82-83)
+_Z = dict(img='foto/pano-u7-almacen-pliegue.jpg', h=72, y=-48, w=420.6)   # Unit 7: Leo opens the wrong box in Seoul at night (pp. 82-83)
 HERO[82] = dict(_Z, x=-.3, gap=28); HERO[83] = dict(_Z, x=-210.3, gap=28)
-HERO.update({88: dict(img='foto/pano-u8-banco-ancha.jpg', h=52, y=-41.2, w=420.6, x=-.3, gap=17), 89: dict(img='foto/pano-u8-banco-ancha.jpg', h=52, y=-41.2, w=420.6, x=-210.3, gap=17), 90: dict(img='foto/u8-taladro.jpg', h=54, y=-7.5, gap=17.5),
+HERO.update({88: dict(img='foto/pano-u8-banco-ancha.jpg', h=52, y=-88, w=420.6, x=-.3, gap=17), 89: dict(img='foto/pano-u8-banco-ancha.jpg', h=52, y=-88, w=420.6, x=-210.3, gap=17), 90: dict(img='foto/u8-taladro.jpg', h=54, y=-7.5, gap=17.5),
              94: dict(img='foto/u8-demo.jpg', h=74, y=-13, gap=17)})   # Unit 8
-_A8 = dict(img='foto/pano-u8-cata-cerca.jpg', h=79, y=-69.2, w=420.6)   # Unit 8: Mr Park tastes the bar; Ji-woo and Leo wait (pp. 92-93)
+_A8 = dict(img='foto/pano-u8-cata-cerca.jpg', h=79, y=-66, w=420.6)   # Unit 8: Mr Park tastes the bar; Ji-woo and Leo wait (pp. 92-93)
 HERO[92] = dict(_A8, x=-.3, gap=32); HERO[93] = dict(_A8, x=-210.3, gap=23)
 HERO.update({98: dict(img='foto/u9-paraguas.jpg', h=48, y=-19, gap=17), 100: dict(img='foto/u9-te.jpg', h=56, y=-19.5, gap=17.5),
              104: dict(img='foto/u9-ascensor.jpg', h=66, y=-15, gap=17)})   # Unit 9
-_A9 = dict(img='foto/pano-u9-oficina-ancha.jpg', h=76, y=-21.5, w=420.6)   # Unit 9: Ji-woo shows Leo the viral video (pp. 102-103)
+_A9 = dict(img='foto/pano-u9-oficina-ancha.jpg', h=76, y=-30.5, w=420.6)   # Unit 9: Ji-woo shows Leo the viral video (pp. 102-103)
 HERO[102] = dict(_A9, x=-.3, gap=28); HERO[103] = dict(_A9, x=-210.3, gap=28)
 HERO.update({112: dict(img='foto/u10-mercado.jpg', h=56, y=-8, gap=17), 114: dict(img='foto/u10-naranja.jpg', h=48, y=-22, gap=17.5),
              118: dict(img='foto/u10-cafe.jpg', h=80, y=-6, gap=17)})   # Unit 10
-_A10 = dict(img='foto/pano-u10-cara-ancha.jpg', h=69, y=-71.5, w=420.6)   # Unit 10: Leo and Rafael face to face with Ms Han (pp. 116-117)
-HERO[116] = dict(_A10, x=-.3, gap=28); HERO[117] = dict(_A10, x=-210.3, gap=28)
+_A10 = dict(img='foto/pano-u10-cara-ancha.jpg', h=66, y=-71, w=420.6)   # Unit 10: Leo and Rafael face to face with Ms Han (pp. 116-117)
+HERO[116] = dict(_A10, x=-.3, gap=32); HERO[117] = dict(_A10, x=-210.3, gap=28)
 HERO.update({122: dict(img='foto/u11-escalera.jpg', h=64, y=-21, gap=17), 124: dict(img='foto/u11-aburridos.jpg', h=66, y=-13.5, gap=17.5),
              128: dict(img='foto/u11-resultados.jpg', h=64, y=-19, gap=17)})   # Unit 11
 _A11 = dict(img='foto/pano-u11-pitch.jpg', h=74, y=-45, w=420.6)   # Unit 11: Leo pitches online from Seoul at night, Ji-woo beside him (pp. 126-127)
 HERO[126] = dict(_A11, x=-.3, gap=28); HERO[127] = dict(_A11, x=-210.3, gap=23.4)
 HERO.update({132: dict(img='foto/u12-cima.jpg', h=48, y=-32, w=290, x=-48, gap=17), 134: dict(img='foto/u12-escuchar.jpg', h=74, y=-7, gap=17.5),
              138: dict(img='foto/u12-entrevista.jpg', h=86, y=-1.5, gap=17)})   # Unit 12
-_A12 = dict(img='foto/pano-u12-brindis-ancha.jpg', h=76, y=-18.5, w=420.6)   # Unit 12: the toast in Seoul, Leo in his lucky white shirt (pp. 136-137)
+_A12 = dict(img='foto/pano-u12-brindis-ancha.jpg', h=76, y=-19, w=420.6)   # Unit 12: the toast in Seoul, Leo in his lucky white shirt (pp. 136-137)
 HERO[136] = dict(_A12, x=-.3, gap=28); HERO[137] = dict(_A12, x=-210.3, gap=23.4)
 if os.environ.get('PANO'):   # prueba: one panoramic photo across the open spread 14-15 (the fold falls between Leo and Hana)
     _y = {'salon': -70.5, 'terraza': -58, 'terraza-azul': -58, 'copas': -74}.get(os.environ['PANO'])   # mm the 21:9 photo is moved up: which strip is seen
