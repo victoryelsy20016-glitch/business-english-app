@@ -79,12 +79,13 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   const WHY = {   // el motivo de verdad: «sin conexión» solo cuando no hay internet
     off: ["I'm offline right now. Without a connection I can only explain vocabulary from the book.", 'Ahora mismo no tienes conexión a internet. Sin conexión solo puedo explicar vocabulario del libro.'],
     key: ["I'm not connected yet: the Gemini key is missing on the server.", 'Todavía no estoy conectada: falta la clave de Gemini en el servidor.'],
+    bad: ['Google does not accept the Gemini key saved on the server.', 'Google no acepta la clave de Gemini guardada en el servidor.'],
     store: ["I can't answer now: the server's question counter isn't working.", 'Ahora no puedo contestar: falla el contador de preguntas del servidor.'],
     model: ["Google didn't answer my question. Try again in a moment.", 'Google no ha contestado a la pregunta. Prueba otra vez en un momento.'],
     other: ["Something went wrong on the server. Try again in a moment.", 'Algo ha fallado en el servidor. Prueba otra vez en un momento.'] };
   function why(err, code){
-    const k = !navigator.onLine || err === 'net' ? 'off' : err === 'no key' ? 'key' : err === 'no store' ? 'store' : /model|empty answer/.test(err) ? 'model' : 'other';
-    return WHY[k][lang() === 'en' ? 0 : 1] + (k === 'model' && code ? ` (${code})` : '');
+    const k = !navigator.onLine || err === 'net' ? 'off' : err === 'no key' ? 'key' : err === 'bad key' ? 'bad' : err === 'no store' ? 'store' : /model|empty answer/.test(err) ? 'model' : 'other';
+    return WHY[k][lang() === 'en' ? 0 : 1] + ((k === 'model' || k === 'bad') && code ? ` (${code})` : '');
   }
   function reply(said, err, code){
     const t = norm(said), cards = (typeof WORDS !== 'undefined' ? WORDS : []).flatMap(u => u.cards);
