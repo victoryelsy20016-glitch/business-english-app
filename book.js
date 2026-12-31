@@ -996,7 +996,7 @@ const BOOK = {
    "icon": "mail",
    "pages": [
     {
-     "img": "pages/p018.jpg?v=806abf88",
+     "img": "pages/p018.jpg?v=a472e481",
      "label": "p. 18 · Opener",
      "hotspots": [
       {
@@ -1005,8 +1005,8 @@ const BOOK = {
        "ex": "u2a1b"
       }
      ],
-     "hd": "8f28196f",
-     "vec": "11a387fc"
+     "hd": "04813c25",
+     "vec": "f6ac030e"
     },
     {
      "img": "pages/p019.jpg?v=bbb0f77f",
@@ -1842,8 +1842,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u2.jpg?v=db082ab0",
-   "card2": "pages/hd/card-u2.webp?v=3cfb82eb"
+   "card": "pages/card-u2.jpg?v=c3f61358",
+   "card2": "pages/hd/card-u2.webp?v=ffd9d630"
   },
   {
    "short": "Unit 3",
@@ -1852,7 +1852,7 @@ const BOOK = {
    "icon": "building",
    "pages": [
     {
-     "img": "pages/p028.jpg?v=a93bed11",
+     "img": "pages/p028.jpg?v=a34e4cbf",
      "label": "p. 28 · Opener",
      "hotspots": [
       {
@@ -1861,8 +1861,8 @@ const BOOK = {
        "ex": "u3a1b"
       }
      ],
-     "hd": "02bda8ad",
-     "vec": "b2c1a6b2"
+     "hd": "d2f3761b",
+     "vec": "f4a85baf"
     },
     {
      "img": "pages/p029.jpg?v=0a8dc8b8",
@@ -2969,8 +2969,8 @@ const BOOK = {
      "eg": "What is in the first order? → <b>Two containers of snack bars – around 38,000 boxes.</b>"
     }
    },
-   "card": "pages/card-u3.jpg?v=c6ce4e83",
-   "card2": "pages/hd/card-u3.webp?v=2cfe2cc5"
+   "card": "pages/card-u3.jpg?v=4326a664",
+   "card2": "pages/hd/card-u3.webp?v=e75e1042"
   },
   {
    "short": "Unit 4",
@@ -2979,7 +2979,7 @@ const BOOK = {
    "icon": "table",
    "pages": [
     {
-     "img": "pages/p042.jpg?v=c6bb142e",
+     "img": "pages/p042.jpg?v=6c7e45a5",
      "label": "p. 42 · Opener",
      "hotspots": [
       {
@@ -2988,8 +2988,8 @@ const BOOK = {
        "ex": "u4a1b"
       }
      ],
-     "hd": "cf64c6d6",
-     "vec": "fa67414d"
+     "hd": "e7f9622f",
+     "vec": "958d7737"
     },
     {
      "img": "pages/p043.jpg?v=73c9390f",
@@ -4013,8 +4013,8 @@ const BOOK = {
      "eg": "instead of the whole country → <b>rather than across the whole country</b>"
     }
    },
-   "card": "pages/card-u4.jpg?v=f8a8fdc8",
-   "card2": "pages/hd/card-u4.webp?v=ecf9425a"
+   "card": "pages/card-u4.jpg?v=38fce15a",
+   "card2": "pages/hd/card-u4.webp?v=a2a20f4e"
   },
   {
    "short": "Unit 5",
@@ -4023,7 +4023,7 @@ const BOOK = {
    "icon": "video",
    "pages": [
     {
-     "img": "pages/p052.jpg?v=56eafafb",
+     "img": "pages/p052.jpg?v=36f707de",
      "label": "p. 52 · Opener",
      "hotspots": [
       {
@@ -4032,8 +4032,8 @@ const BOOK = {
        "ex": "u5a1b"
       }
      ],
-     "hd": "c57d9b87",
-     "vec": "55c83c05"
+     "hd": "d47027bc",
+     "vec": "d0e7dc80"
     },
     {
      "img": "pages/p053.jpg?v=1c6e9380",
@@ -5171,8 +5171,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u5.jpg?v=34a6baa8",
-   "card2": "pages/hd/card-u5.webp?v=6f89d3e2"
+   "card": "pages/card-u5.jpg?v=1a5c29e8",
+   "card2": "pages/hd/card-u5.webp?v=9257a2aa"
   },
   {
    "short": "Unit 6",
@@ -5194,7 +5194,7 @@ const BOOK = {
      "vec": "f262e0df"
     },
     {
-     "img": "pages/p063.jpg?v=2ac2a01e",
+     "img": "pages/p063.jpg?v=d5b51635",
      "label": "p. 63 · Opener",
      "hotspots": [
       {
@@ -5204,8 +5204,8 @@ const BOOK = {
        "lex": "u6L2a"
       }
      ],
-     "hd": "cbaeecb9",
-     "vec": "9f4142d2"
+     "hd": "3d8cacb9",
+     "vec": "8ca26c82"
     },
     {
      "img": "pages/p064.jpg?v=6c6daf0d",
@@ -6335,7 +6335,7 @@ const BOOK = {
      "vec": "ab3df5e7"
     },
     {
-     "img": "pages/p077.jpg?v=76279eb5",
+     "img": "pages/p077.jpg?v=d2e94a55",
      "label": "p. 77 · Opener",
      "hotspots": [
       {
@@ -6345,8 +6345,8 @@ const BOOK = {
        "lex": "u7L2a"
       }
      ],
-     "hd": "9d42994b",
-     "vec": "7116d87a"
+     "hd": "09be0668",
+     "vec": "dcda2251"
     },
     {
      "img": "pages/p078.jpg?v=d27cf115",
@@ -7266,7 +7266,7 @@ const BOOK = {
    "icon": "box",
    "pages": [
     {
-     "img": "pages/p086.jpg?v=e6ca8c05",
+     "img": "pages/p086.jpg?v=cafef9e4",
      "label": "p. 86 · Opener",
      "hotspots": [
       {
@@ -7275,8 +7275,8 @@ const BOOK = {
        "ex": "u8a1b"
       }
      ],
-     "hd": "0b82488f",
-     "vec": "3bc24cf6"
+     "hd": "bfa9aa12",
+     "vec": "0b7c3dc4"
     },
     {
      "img": "pages/p087.jpg?v=6a01a310",
@@ -8220,8 +8220,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u8.jpg?v=3f36d562",
-   "card2": "pages/hd/card-u8.webp?v=05626ec4"
+   "card": "pages/card-u8.jpg?v=01e1b16e",
+   "card2": "pages/hd/card-u8.webp?v=045b9709"
   },
   {
    "short": "Unit 9",
@@ -8243,7 +8243,7 @@ const BOOK = {
      "vec": "813ddb1e"
     },
     {
-     "img": "pages/p097.jpg?v=e2ce562b",
+     "img": "pages/p097.jpg?v=d17c7924",
      "label": "p. 97 · Opener",
      "hotspots": [
       {
@@ -8253,8 +8253,8 @@ const BOOK = {
        "lex": "u9L2a"
       }
      ],
-     "hd": "8556e7fe",
-     "vec": "a332c895"
+     "hd": "3bfbcdff",
+     "vec": "0e4105e1"
     },
     {
      "img": "pages/p098.jpg?v=832b2d8d",
@@ -9261,7 +9261,7 @@ const BOOK = {
    "icon": "hands",
    "pages": [
     {
-     "img": "pages/p110.jpg?v=62cc574b",
+     "img": "pages/p110.jpg?v=8057ca05",
      "label": "p. 110 · Opener",
      "hotspots": [
       {
@@ -9270,11 +9270,11 @@ const BOOK = {
        "ex": "u10a1b"
       }
      ],
-     "hd": "267f7e04",
-     "vec": "617120c1"
+     "hd": "ccbcba96",
+     "vec": "f0d5198d"
     },
     {
-     "img": "pages/p111.jpg?v=cc950eaa",
+     "img": "pages/p111.jpg?v=2ccc2e52",
      "label": "p. 111 · Opener",
      "hotspots": [
       {
@@ -9284,8 +9284,8 @@ const BOOK = {
        "lex": "u10L2a"
       }
      ],
-     "hd": "dc3afb66",
-     "vec": "a1b81944"
+     "hd": "83172a9e",
+     "vec": "fa1d5f3c"
     },
     {
      "img": "pages/p112.jpg?v=05dac5ca",
@@ -10178,8 +10178,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u10.jpg?v=a4d1c224",
-   "card2": "pages/hd/card-u10.webp?v=1d691961"
+   "card": "pages/card-u10.jpg?v=b28015a7",
+   "card2": "pages/hd/card-u10.webp?v=ceefb645"
   },
   {
    "short": "Unit 11",
@@ -10201,7 +10201,7 @@ const BOOK = {
      "vec": "c259240c"
     },
     {
-     "img": "pages/p121.jpg?v=afd864f1",
+     "img": "pages/p121.jpg?v=b282678f",
      "label": "p. 121 · Opener",
      "hotspots": [
       {
@@ -10211,8 +10211,8 @@ const BOOK = {
        "lex": "u11L2a"
       }
      ],
-     "hd": "fef16a1d",
-     "vec": "4da325c3"
+     "hd": "5b8828c2",
+     "vec": "83567315"
     },
     {
      "img": "pages/p122.jpg?v=7244e463",
@@ -11074,7 +11074,7 @@ const BOOK = {
    "icon": "compass",
    "pages": [
     {
-     "img": "pages/p130.jpg?v=c0031afa",
+     "img": "pages/p130.jpg?v=5d4d7465",
      "label": "p. 130 · Opener",
      "hotspots": [
       {
@@ -11083,8 +11083,8 @@ const BOOK = {
        "ex": "u12a1b"
       }
      ],
-     "hd": "9d5abd38",
-     "vec": "a698598e"
+     "hd": "e68b713b",
+     "vec": "ba3534c1"
     },
     {
      "img": "pages/p131.jpg?v=f0e9f5f8",
@@ -12131,8 +12131,8 @@ const BOOK = {
      "eg": "If you order 20,000 bars, we'll <b>give</b> you a discount."
     }
    },
-   "card": "pages/card-u12.jpg?v=0f2aa22e",
-   "card2": "pages/hd/card-u12.webp?v=01d3a59a"
+   "card": "pages/card-u12.jpg?v=d53f86f5",
+   "card2": "pages/hd/card-u12.webp?v=dad6266f"
   },
   {
    "short": "Start here",
@@ -12160,31 +12160,31 @@ const BOOK = {
      "hotspots": []
     },
     {
-     "img": "pages/p004.jpg?v=a49e4a3d",
+     "img": "pages/p004.jpg?v=7c077147",
      "label": "Meet the team",
-     "hd": "417f5490",
-     "vec": "70e10eb1",
+     "hd": "0824f9c2",
+     "vec": "93006296",
      "hotspots": []
     },
     {
-     "img": "pages/p005.jpg?v=e24f3ede",
+     "img": "pages/p005.jpg?v=3fb7ceed",
      "label": "Contents · Units 1–4",
-     "hd": "50d26ba2",
-     "vec": "79e4fa1a",
+     "hd": "bdfa6289",
+     "vec": "46d42b9d",
      "hotspots": []
     },
     {
-     "img": "pages/p006.jpg?v=a2546e53",
+     "img": "pages/p006.jpg?v=c36f0b00",
      "label": "Contents · Units 5–8",
-     "hd": "b39fe29a",
-     "vec": "e4dcb69d",
+     "hd": "7390f841",
+     "vec": "697dcf3d",
      "hotspots": []
     },
     {
-     "img": "pages/p007.jpg?v=f04ea843",
+     "img": "pages/p007.jpg?v=6d809823",
      "label": "Contents · Units 9–12",
-     "hd": "10a8d8ef",
-     "vec": "ad681251",
+     "hd": "8dbf24c7",
+     "vec": "4091306d",
      "hotspots": []
     }
    ],
