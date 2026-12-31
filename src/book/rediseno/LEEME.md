@@ -23,7 +23,7 @@ Informe editorial ELT (24 dic. 2026, bep-v318): aplicados los fallos del informe
 - Tipografía: `r1kit.curly()` pone apóstrofos y comillas tipográficos al renderizar (integrar.py) y pasa las comillas simples de cita a dobles; `text-wrap:pretty` evita palabras sueltas al final de párrafo. En el código se sigue escribiendo con comillas rectas.
 - Writing, ej. 21: cada parte del modelo lleva número además de color (contador CSS `hlc` en r1kit.py); el número va también en la muestra de color de la clave.
 - Pestaña del borde: STEP = 23,4 mm (antes 24,75), para que la de la Unidad 12 no pase del pie.
-- Portada: la original, con el subtítulo de todo el libro ("12 units for real working life"); sale de `../frontmatter.py` p1() con `kit.doc` (no del rediseño).
+- Portada (31 dic. 2026): foto nueva en 8K (foto/portada.jpg, limpia y sin difuminado); se pasa a la app con `python3 src/book/portada_app.py`, que pone el difuminado gris aparte. Subtítulo "12 units for the real world of work"; sale de `../frontmatter.py` p1() con `kit.doc` (no del rediseño).
 - Historia: el primer envío son dos contenedores para Busan (3 de octubre); el tercero, de un cliente de Recife, es el que se cruzó (Unidad 7). Rafael pasa a "finance manager" en la Unidad 10.
 - Pendiente con los audios: regrabar 1.4 si se cambia "food-tech start-up"; el presentador de 2.3 dice "request".
 

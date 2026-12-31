@@ -7,7 +7,7 @@ copia vectorial (SVG) y la posición de los botones (hotspots).
   2) python3 integrar.py apply <carpeta>                         copia a pages/ y actualiza book.js
 
 El aspecto es siempre el aprobado por Víctor: SIMPLE=1 PANO=terraza-azul READ=mapa.
-La p. 1 (portada) no se toca: se queda la original."""
+La p. 1 (portada) no sale de aqui: se hace con src/book/portada_app.py."""
 import sys, os, json, re, hashlib, subprocess, importlib, base64, io, shutil
 os.environ.setdefault('SIMPLE', '1'); os.environ.setdefault('PANO', 'terraza-azul'); os.environ.setdefault('READ', 'mapa')
 HERE = os.path.dirname(os.path.abspath(__file__)); BOOK_SRC = os.path.dirname(HERE); ROOT = os.path.dirname(os.path.dirname(BOOK_SRC))
@@ -15,7 +15,7 @@ sys.path.insert(0, BOOK_SRC); sys.path.insert(0, HERE)
 MODS = ['frontr', 'unit1r', 'unit2r', 'unit3r', 'review1r', 'unit4r', 'unit5r', 'unit6r', 'review2r', 'unit7r', 'unit8r', 'unit9r', 'review3r',
         'unit10r', 'unit11r', 'unit12r', 'review4r', 'backr']
 SIZES = [(1920, 2717), (2560, 3623)]
-SKIP = {1}                                   # portada original
+SKIP = {1}                                   # la portada: portada_app.py
 
 SPOTS_JS = '''() => {
   const P = document.querySelector('.page').getBoundingClientRect(); const out = [];

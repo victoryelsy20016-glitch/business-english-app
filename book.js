@@ -8,7 +8,7 @@ const BOOK = {
  "level": "B1+",
  "author": "Victor Boada",
  "cover": "pages/p001.jpg",
- "coverSmall": "pages/cover-sm.jpg?v=b1r",
+ "coverSmall": "pages/cover-sm.jpg?v=1140cb28",
  "units": [
   {
    "short": "Unit 1",
@@ -12140,10 +12140,10 @@ const BOOK = {
    "kind": "intro",
    "pages": [
     {
-     "img": "pages/p001.jpg?v=dba2ac53",
+     "img": "pages/p001.jpg?v=cf564316",
      "label": "Cover",
-     "hd": "2ce8660d",
-     "vec": "b1208740"
+     "hd": "67fb546e",
+     "vec": "226b4f42"
     },
     {
      "img": "pages/p002.jpg?v=05e0c898",
@@ -12369,6 +12369,6 @@ const BOOK = {
    "exercises": {}
   }
  ],
- "coverSmall2": "pages/hd/cover-sm.webp?v=d1f6d5ab",
+ "coverSmall2": "pages/hd/cover-sm.webp?v=4c25022a",
  "tbCoverSmall2": "pages/hd/tb-cover-sm.webp?v=b337eeb9"
 };
