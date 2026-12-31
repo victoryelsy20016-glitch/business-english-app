@@ -28,7 +28,12 @@
 .kl.think::before{opacity:.6;animation:klp 1.2s ease-in-out infinite}
 .kl.talk::before{opacity:.9;border-color:#4c8fe0;animation:klp .9s ease-in-out infinite}
 @keyframes klp{50%{transform:scale(1.06);opacity:.35}}
-.klc{position:fixed;z-index:47;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(10,18,30,.22);padding:12px 14px;display:none;font-size:15px;line-height:1.4}
+.klc{position:fixed;z-index:47;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(10,18,30,.22);padding:20px 14px 12px;display:none;font-size:15px;line-height:1.4;touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.klc::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:99px;background:var(--muted);opacity:.45}
+.klc.drag{cursor:grabbing;box-shadow:0 16px 38px rgba(10,18,30,.32)}
+.klc p.sc{touch-action:pan-y}
+.klc input{-webkit-user-select:text;user-select:text;cursor:text}
+.kl.side{transition:transform .22s cubic-bezier(.22,1,.36,1)}
 .klc.on{display:block}
 .klc small{display:block;color:var(--muted);font-size:12.5px}
 .klc p{margin:4px 0 10px;overflow-wrap:anywhere;max-height:34vh;overflow:auto;white-space:pre-wrap}
@@ -41,7 +46,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
 @media print{.kl,.klc{display:none !important}}`;
   document.head.appendChild(css);
 
-  let box, card, vid, x = 0, y = 0, busy = false, listening = false, speaking = false, rec = null, hist = [], lastA = '', timer = null;
+  let box, card, vid, x = 0, y = 0, busy = false, listening = false, speaking = false, rec = null, hist = [], lastA = '', timer = null, cp = null, below = false;   // cp: sitio del cuadro cuando lo has movido tú; below: Klara va debajo de él
   const $q = s => card.querySelector(s);
   const SIZE = 76;
   const place = () => { box.style.transform = `translate(${x}px,${y}px)`; if (card.classList.contains('on')) placeCard(); };
@@ -50,11 +55,42 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     x = x + SIZE / 2 < innerWidth / 2 ? 8 : innerWidth - SIZE - 8; clamp();
     box.classList.add('snap'); place(); set('klara-pos', JSON.stringify([x < innerWidth / 2 ? 0 : 1, y / innerHeight]));
   }
+  /* Klara y el cuadro van siempre juntos: si mueves el cuadro, ella se pega arriba o abajo; si la mueves a ella, el cuadro la sigue */
+  const TOP = 8, GAP = 10;
+  const floor = () => innerHeight - 8;
   function placeCard(){
-    const w = card.offsetWidth, h = card.offsetHeight;
-    card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + SIZE / 2 - w / 2)) + 'px';
-    const below = y + SIZE + 12;
-    card.style.top = (below + h < innerHeight - 12 ? below : Math.max(12, y - h - 12)) + 'px';
+    const p = $q('p'); p.style.maxHeight = Math.max(90, Math.min(innerHeight * .4, innerHeight - SIZE - GAP - 150)) + 'px';   // siempre cabe con Klara al lado
+    p.classList.toggle('sc', p.scrollHeight > p.clientHeight + 2);
+    const w = card.offsetWidth, h = card.offsetHeight; let l, t;
+    if (cp){
+      l = cp.l = Math.max(8, Math.min(innerWidth - w - 8, cp.l)); t = cp.t = Math.max(TOP, Math.min(floor() - h, cp.t));
+      const under = t + h + GAP + SIZE <= floor(), over = t - GAP - SIZE >= TOP, was = below;
+      if (below ? !under && over : !over) below = under || !over;   // cambia de lado solo cuando no cabe
+      if (was !== below){ box.classList.remove('snap'); box.classList.add('side'); setTimeout(() => box && box.classList.remove('side'), 240); }
+      x = l + w / 2 < innerWidth / 2 - 4 ? l : l + w - SIZE; y = below ? Math.min(floor() - SIZE, t + h + GAP) : Math.max(TOP, t - GAP - SIZE);
+      box.style.transform = `translate(${x}px,${y}px)`;
+    } else {
+      l = Math.max(8, Math.min(innerWidth - w - 8, x + SIZE / 2 - w / 2)); below = !(y + SIZE + GAP + h <= floor());
+      t = below ? Math.max(TOP, y - h - GAP) : y + SIZE + GAP;
+      if (below && y - h - GAP < TOP){ y = Math.min(floor() - SIZE, TOP + h + GAP); box.style.transform = `translate(${x}px,${y}px)`; }
+    }
+    card.style.left = l + 'px'; card.style.top = t + 'px';
+  }
+  function dragCard(){
+    let st = null, on = false;
+    card.addEventListener('pointerdown', e => {
+      if (e.target.closest('input,button') || e.target.closest('p.sc')) return;   // un texto largo se desliza; el cuadro se coge por la barra de arriba
+      const r = card.getBoundingClientRect(); on = false; st = { id: e.pointerId, px: e.clientX, py: e.clientY, l: r.left, t: r.top };
+      try { card.setPointerCapture(e.pointerId); } catch {}
+    });
+    card.addEventListener('pointermove', e => {
+      if (!st || e.pointerId !== st.id) return;
+      const dx = e.clientX - st.px, dy = e.clientY - st.py;
+      if (!on){ if (Math.hypot(dx, dy) < 5) return; on = true; clearTimeout(timer); box.classList.remove('snap'); card.classList.add('drag'); }
+      cp = { l: st.l + dx, t: st.t + dy }; placeCard();
+    });
+    const up = e => { if (!st || e.pointerId !== st.id) return; st = null; card.classList.remove('drag'); if (on) set('klara-pos', JSON.stringify([x + SIZE / 2 < innerWidth / 2 ? 0 : 1, y / innerHeight])); };
+    card.addEventListener('pointerup', up); card.addEventListener('pointercancel', up);
   }
   function show(head, text){ $q('small').textContent = head; $q('p').textContent = text; if (card.classList.contains('on')) placeCard(); }
   function setRing(){
@@ -242,7 +278,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   /* ---- modo texto: el cuadro ---- */
   function toggleCard(){
     const on = !card.classList.contains('on');
-    if (!on){ card.classList.remove('on'); stopSpeaking(); return; }
+    if (!on){ card.classList.remove('on'); cp = null; snap(); stopSpeaking(); return; }
     show('Klara', lastA || (lang() === 'en'
       ? 'Write a question about this page or any exercise. I can explain and give hints, but not the answers.'
       : 'Escribe una pregunta sobre esta página o cualquier ejercicio. Te explico y te doy pistas, pero no las respuestas.'));
@@ -264,7 +300,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     const f = box.querySelector('.klf'); let st = null, moved = false;
     f.addEventListener('pointerdown', e => { moved = false; st = { px: e.clientX, py: e.clientY, x, y }; try { f.setPointerCapture(e.pointerId); } catch {} box.classList.remove('snap'); });
     f.addEventListener('pointermove', e => { if (!st) return; const dx = e.clientX - st.px, dy = e.clientY - st.py;
-      if (!moved && Math.hypot(dx, dy) < 7) return; moved = true; x = st.x + dx; y = st.y + dy; clamp(); place(); });
+      if (!moved && Math.hypot(dx, dy) < 7) return; moved = true; cp = null; x = st.x + dx; y = st.y + dy; clamp(); place(); });
     const up = () => { if (!st) return; st = null; if (moved) snap(); };
     f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
     f.addEventListener('click', e => {
@@ -279,11 +315,12 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     // que los gestos de la app (pasar página, volver) no noten los toques sobre Klara
     [box, card].forEach(n => ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'click'].forEach(t => n.addEventListener(t, e => e.stopPropagation(), { passive: true })));
     card.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask(card.querySelector('input').value); });
+    dragCard();
     addEventListener('resize', onSize);
     document.addEventListener('visibilitychange', onVis);
     box._go = go;
   }
-  const onSize = () => { if (box) snap(); };
+  const onSize = () => { if (!box) return; if (cp && card.classList.contains('on')) placeCard(); else { cp = null; snap(); } };
   const onVis = () => { if (!box) return; if (document.hidden){ stopListen(); stopSpeaking(); vid.pause(); } else box._go(); };
   function kill(){
     if (!box) return; stopListen(); stopSpeaking();
