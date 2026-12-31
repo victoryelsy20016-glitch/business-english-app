@@ -76,7 +76,17 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
 
   /* ---- respuesta sin conexión: las palabras de words.js ---- */
   const norm = s => ' ' + String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-  function reply(said){
+  const WHY = {   // el motivo de verdad: «sin conexión» solo cuando no hay internet
+    off: ["I'm offline right now. Without a connection I can only explain vocabulary from the book.", 'Ahora mismo no tienes conexión a internet. Sin conexión solo puedo explicar vocabulario del libro.'],
+    key: ["I'm not connected yet: the Gemini key is missing on the server.", 'Todavía no estoy conectada: falta la clave de Gemini en el servidor.'],
+    store: ["I can't answer now: the server's question counter isn't working.", 'Ahora no puedo contestar: falla el contador de preguntas del servidor.'],
+    model: ["Google didn't answer my question. Try again in a moment.", 'Google no ha contestado a la pregunta. Prueba otra vez en un momento.'],
+    other: ["Something went wrong on the server. Try again in a moment.", 'Algo ha fallado en el servidor. Prueba otra vez en un momento.'] };
+  function why(err, code){
+    const k = !navigator.onLine || err === 'net' ? 'off' : err === 'no key' ? 'key' : err === 'no store' ? 'store' : /model|empty answer/.test(err) ? 'model' : 'other';
+    return WHY[k][lang() === 'en' ? 0 : 1] + (k === 'model' && code ? ` (${code})` : '');
+  }
+  function reply(said, err, code){
     const t = norm(said), cards = (typeof WORDS !== 'undefined' ? WORDS : []).flatMap(u => u.cards);
     const tell = c => `${c.w}: ${c.d}. For example: ${c.ex}`;
     const hit = cards.filter(c => t.includes(norm(c.w).replace(/^ (a|an|the|to) /, ' '))).sort((a, b) => b.w.length - a.w.length)[0];
@@ -84,7 +94,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     const m = /(?:what does|what is|whats|meaning of|mean by|explain|define) (?:the word |the |a |an )?(.+?)(?: mean| means)? $/.exec(t);
     if (m && m[1].length > 3){ const c = cards.find(c => norm(c.w).includes(' ' + m[1] + ' ')); if (c) return tell(c);
       return `I can't find “${m[1]}” in the vocabulary of this book.`; }
-    return "I'm offline right now. Without a connection I can only explain vocabulary from the book.";
+    return why(err, code);
   }
 
   /* ---- voz del móvil (gratis) ---- */
@@ -133,7 +143,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     stopListen(); stopSpeaking();
     busy = true; setRing();
     if (mode() === 'text'){ $q('input').value = ''; show('You', text); card.classList.add('on'); placeCard(); }
-    let a = '';
+    let a = '', err = 'net', code = '';
     try {
       const r = await fetch('api/klara', {
         method: 'POST',
@@ -142,8 +152,8 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
       });
       const j = await r.json().catch(() => ({}));
       if (r.status === 429) { a = lang() === 'en' ? 'Klara has reached today\u2019s limit. Try again tomorrow.' : 'Klara ha llegado al límite de hoy. Vuelve mañana.'; }
-      else if (!r.ok || !j.answer) throw new Error(j.error || 'no answer'); else a = j.answer;
-    } catch { if (!a) a = reply(text); }
+      else if (!r.ok || !j.answer) { err = j.error || 'server'; code = j.why || ''; throw 0; } else a = j.answer;
+    } catch { if (!a) a = reply(text, err, code); }
     busy = false;
     hist = [...hist, { role: 'user', text }, { role: 'assistant', text: a }].slice(-8);
     lastA = a;

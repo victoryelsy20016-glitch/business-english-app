@@ -5,5 +5,10 @@
       "**": false,
       "main": true
     }
+  },
+  "functions": {
+    "api/klara.js": {
+      "includeFiles": "book.js"
+    }
   }
 }
