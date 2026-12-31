@@ -99,22 +99,37 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   }
 
   /* ---- voz del móvil (gratis) ---- */
+  let turn = 0;
+  const say = (en, es) => lang() === 'en' ? en : es;
+  function showAnswer(text){ clearTimeout(timer); show('Klara', text); card.classList.add('on'); placeCard(); }   // si la voz falla, la respuesta se lee
   function speak(text){
-    if (!TTS) return;
-    try {
-      speechSynthesis.cancel();
-      const code = lang(), u = new SpeechSynthesisUtterance(text);
-      const v = speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith(code));
+    const mine = ++turn;
+    if (!TTS) { showAnswer(text); return; }
+    const code = lang();
+    let started = false, tries = 0;
+    const end = () => { if (mine !== turn) return; speaking = false; setRing(); };
+    const go = () => {
+      if (mine !== turn) return;
+      tries++;
+      const u = new SpeechSynthesisUtterance(text), vs = speechSynthesis.getVoices().filter(a => a.lang && a.lang.toLowerCase().startsWith(code));
+      const v = vs.find(a => a.localService) || vs[0];
       u.lang = code === 'en' ? 'en-GB' : 'es-ES';
-      if (v) u.voice = v;
-      const end = () => { speaking = false; setRing(); };
-      u.onend = u.onerror = end;
-      speaking = true; setRing();
-      speechSynthesis.speak(u);
-      setTimeout(end, 4000 + text.length * 110);   // algunos móviles no avisan al acabar
-    } catch { speaking = false; setRing(); }
+      if (v && tries === 1) { u.voice = v; u.lang = v.lang; }
+      u.onstart = () => { started = true; };
+      u.onend = end;
+      u.onerror = () => { if (mine === turn && !started && tries > 1) showAnswer(text); if (tries > 1 || started) end(); };
+      speechSynthesis.resume(); speechSynthesis.speak(u);
+      setTimeout(() => {   // algunos Android se tragan la primera frase tras usar el micrófono: se repite una vez y, si no, se enseña escrita
+        if (mine !== turn || started) return;
+        speechSynthesis.cancel();
+        if (tries < 2) setTimeout(go, 150); else { showAnswer(text); end(); }
+      }, 2500);
+    };
+    speaking = true; setRing();
+    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); setTimeout(go, 150); } catch { showAnswer(text); end(); }
+    setTimeout(end, 8000 + text.length * 110);   // algunos móviles no avisan al acabar
   }
-  function stopSpeaking(){ if (TTS) speechSynthesis.cancel(); speaking = false; setRing(); }
+  function stopSpeaking(){ turn++; if (TTS) speechSynthesis.cancel(); speaking = false; setRing(); }
 
   /* ---- escuchar (modo voz) ---- */
   function stopListen(){
@@ -127,13 +142,17 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     stopListen();
     let r; try { r = new SR(); } catch { flash("This browser can't listen."); return; }
     rec = r; r.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; r.interimResults = false; r.continuous = false;
+    if (mode() === 'voice') card.classList.remove('on');
     listening = true; setRing();
-    r.onresult = e => { const t = e.results[0] && e.results[0][0] ? e.results[0][0].transcript.trim() : ''; if (t) ask(t); };
+    let got = false, told = false;
+    r.onresult = e => { got = true; const t = e.results[0] && e.results[0][0] ? e.results[0][0].transcript.trim() : ''; if (t) ask(t); };
     r.onerror = e => {
       if (e.error === 'no-speech' || e.error === 'aborted') return;
-      flash(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Allow the microphone for this site in your browser settings.' : "I couldn't hear you. Tap Klara to try again.");
+      told = true;
+      flash((e.error === 'not-allowed' || e.error === 'service-not-allowed' ? say('Allow the microphone for this site in your browser settings.', 'Permite el micrófono para esta página en los ajustes del navegador.') : say("I couldn't hear you. Tap Klara to try again.", 'No te he oído. Toca a Klara y prueba otra vez.')) + ` (${e.error})`);
     };
-    r.onend = () => { if (rec === r) rec = null; listening = false; setRing(); };
+    r.onend = () => { if (rec === r) rec = null; listening = false; setRing();
+      if (!got && !told) flash(say("I couldn't hear you. Tap Klara and speak when the ring moves.", 'No te he oído. Toca a Klara y habla cuando se mueva el aro.')); };
     try { r.start(); } catch { rec = null; listening = false; flash("The microphone isn't working. Tap Klara to try again."); }
   }
 
@@ -170,7 +189,7 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   /* ---- modo texto: el cuadro ---- */
   function toggleCard(){
     const on = !card.classList.contains('on');
-    if (!on){ card.classList.remove('on'); if (TTS) speechSynthesis.cancel(); speaking = false; setRing(); return; }
+    if (!on){ card.classList.remove('on'); stopSpeaking(); return; }
     show('Klara', lastA || (lang() === 'en'
       ? 'Write a question about this page or any exercise. I can explain and give hints, but not the answers.'
       : 'Escribe una pregunta sobre esta página o cualquier ejercicio. Te explico y te doy pistas, pero no las respuestas.'));
