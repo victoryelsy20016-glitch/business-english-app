@@ -59,11 +59,11 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'GET') {
     let ok = false; try { ok = !!book().units.length; } catch {}
-    return res.status(200).json({ key: !!process.env.GEMINI_API_KEY, store: S.kvReady(), book: ok, model: MODEL });
+    return res.status(200).json({ key: !!(process.env.GEMINI_KEY || process.env.GEMINI_API_KEY), nueva: !!process.env.GEMINI_KEY, store: S.kvReady(), book: ok, model: MODEL });
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
-  const key = String(process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');   // sin espacios ni comillas pegados al copiar
+  const key = String(process.env.GEMINI_KEY || process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');   // sin espacios ni comillas pegados al copiar
   if (!key) return res.status(503).json({ error: 'no key' });
 
   let b = req.body;
