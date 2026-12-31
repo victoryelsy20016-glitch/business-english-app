@@ -141,9 +141,9 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
         body: JSON.stringify({ question: text, lang: lang(), unit: unitNow(), pages: pagesNow(), ex: exNow(), history: hist.slice(-6) }),
       });
       const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.answer) throw new Error(j.error || 'no answer');
-      a = j.answer;
-    } catch { a = reply(text); }
+      if (r.status === 429) { a = lang() === 'en' ? 'Klara has reached today\u2019s limit. Try again tomorrow.' : 'Klara ha llegado al límite de hoy. Vuelve mañana.'; }
+      else if (!r.ok || !j.answer) throw new Error(j.error || 'no answer'); else a = j.answer;
+    } catch { if (!a) a = reply(text); }
     busy = false;
     hist = [...hist, { role: 'user', text }, { role: 'assistant', text: a }].slice(-8);
     lastA = a;

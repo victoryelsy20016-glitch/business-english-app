@@ -3,11 +3,17 @@
 //   → { answer }
 // The unit text, the exercises and their answers are read from book.js on the server. The answers
 // are sent to the model so it can give hints, but it is told never to reveal them. The key stays here.
+// Limits (so nobody can spend the credit): KLARA_DAILY_CAP questions per day in all (default 300) and
+// KLARA_IP_HOUR_CAP per visitor per hour (default 40). Counted in Upstash, the same store the app uses.
+// Without that store, Klara refuses to answer.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const S = require('./_store');
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const DAY_CAP = +process.env.KLARA_DAILY_CAP || 300;
+const IP_CAP = +process.env.KLARA_IP_HOUR_CAP || 40;
 let BOOK = null;
 
 // book.js is a browser script (const BOOK = {...}); run it in an empty sandbox and take BOOK out.
@@ -19,6 +25,21 @@ function book(){
   vm.runInContext(src + '\n;this.BOOK = BOOK;', ctx, { timeout: 5000 });
   BOOK = ctx.BOOK;
   return BOOK;
+}
+
+// returns null if the question may go through, or the reason it may not
+async function limit(req){
+  if (!S.kvReady()) return 'store';
+  const day = 'bep:klara:day:' + new Date().toISOString().slice(0, 10);
+  const n = await S.redis('INCR', day);
+  if (n === 1) await S.redis('EXPIRE', day, 172800);
+  if (n > DAY_CAP) return 'day';
+  const ip = String(req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || 'anon').split(',')[0].trim().slice(0, 64) || 'anon';
+  const hk = 'bep:klara:ip:' + new Date().toISOString().slice(0, 13) + ':' + ip;
+  const m = await S.redis('INCR', hk);
+  if (m === 1) await S.redis('EXPIRE', hk, 3600);
+  if (m > IP_CAP) return 'ip';
+  return null;
 }
 
 const RULES = `You are Klara, the tutor of the book "Business English in Practice" (B1+).
@@ -53,6 +74,11 @@ module.exports = async (req, res) => {
   const unit = Number.isInteger(b.unit) ? b.unit : -1;
   const U = B.units[unit];
   if (!U || unit < 0 || unit > 11) return res.status(400).json({ error: 'bad unit' });
+
+  let stop;
+  try { stop = await limit(req); } catch { stop = 'store'; }
+  if (stop === 'store') return res.status(503).json({ error: 'not set up' });
+  if (stop) return res.status(429).json({ error: stop === 'day' ? 'daily limit reached' : 'too many questions, try later' });
 
   const lang = b.lang === 'en' ? 'English' : 'Spanish';
   const pages = (Array.isArray(b.pages) ? b.pages : [])
