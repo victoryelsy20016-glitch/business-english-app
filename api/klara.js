@@ -6,7 +6,7 @@
 // The unit text, the exercises and their answers are read from book.js on the server. The answers
 // are sent to the model so it can give hints, but it is told never to reveal them. The key stays here.
 // Limits (so nobody can spend the credit): KLARA_DAILY_CAP questions per day in all (default 300) and
-// KLARA_IP_HOUR_CAP per visitor per hour (default 40). Counted in Upstash, the same store the app uses.
+// KLARA_IP_HOUR_CAP per visitor per hour (default 200). Counted in Upstash, the same store the app uses.
 // Without that store, Klara refuses to answer.
 const fs = require('fs');
 const path = require('path');
@@ -16,7 +16,7 @@ const TEXT = require('./_klara-pages.json');   // printed text of every page: sr
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 const DAY_CAP = +process.env.KLARA_DAILY_CAP || 300;
-const IP_CAP = +process.env.KLARA_IP_HOUR_CAP || 40;
+const IP_CAP = +process.env.KLARA_IP_HOUR_CAP || 200;
 let BOOK = null;
 
 // book.js is a browser script (const BOOK = {...}); run it in an empty sandbox and take BOOK out.
