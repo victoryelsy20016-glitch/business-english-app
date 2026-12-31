@@ -1,62 +1,80 @@
-/* ===== KLARA EN UNA BURBUJA (prueba) =====
-   Klara flota encima de la app: se arrastra, se pega al borde y, al tocarla, escucha.
-   Apagada por defecto. Se enciende en Settings → Klara, o abriendo la app con ?klara=1 (?klara=0 la quita).
-   Todavía NO hay IA: explica las palabras de words.js y poco más. Al conectar Gemini, cambiar solo reply().
-   La voz es la del propio móvil. El vídeo es la escucha de klara-app (bucle de audio/klara-burbuja.mp4). */
+/* ===== KLARA · burbuja con dos modos =====
+   Klara flota encima de la app: se arrastra, se pega al borde y es discreta.
+   · Modo VOZ (por defecto): tocas la burbuja, preguntas en voz alta y ella contesta con la voz del móvil. Sin paneles.
+   · Modo TEXTO: tocas la burbuja y se despliega un cuadro para escribir y enviar; la respuesta también se puede leer en voz alta.
+   Contesta con Gemini (api/klara.js), que sabe en qué unidad, página y ejercicio está el alumno.
+   Si no hay conexión, usa las palabras de words.js. Idioma (español / inglés) en Settings.
+   Apagada por defecto. Se enciende en Settings → Floating Klara, o abriendo la app con ?klara=1 (?klara=0 la quita). */
 (() => {
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const q = new URLSearchParams(location.search).get('klara');
   if (q === '1' || q === '0') set('klara-on', q);
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   const TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  const lang = () => get('klara-lang') === 'en' ? 'en' : 'es';
+  const mode = () => get('klara-mode') === 'text' ? 'text' : 'voice';
+  const readAloud = () => get('klara-voice') !== '0';
 
   const css = document.createElement('style');
   css.textContent = `
-.kl{position:fixed;left:0;top:0;z-index:47;width:76px;height:76px;touch-action:none;-webkit-user-select:none;user-select:none;transition:width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1)}
-.kl.open{width:124px;height:124px}
-.kl.snap{transition:transform .34s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1)}
-.kl .klf{position:absolute;inset:0;width:100%;height:100%;padding:0;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#c9c0b0 url(icons/klara-burbuja.jpg) center/cover;box-shadow:0 8px 24px rgba(10,18,30,.34);cursor:pointer;touch-action:none}
+.kl{position:fixed;left:0;top:0;z-index:47;width:76px;height:76px;touch-action:none;-webkit-user-select:none;user-select:none;transition:opacity .3s}
+.kl.snap{transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .3s}
+.kl .klf{position:absolute;inset:0;width:100%;height:100%;padding:0;border:3px solid #fff;border-radius:50%;overflow:hidden;background:#c9c0b0 url(icons/klara-burbuja.jpg) center/cover;box-shadow:0 6px 18px rgba(10,18,30,.28);cursor:pointer;touch-action:none;opacity:.9}
 .kl .klf:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .kl video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.kl::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:3px solid var(--accent);opacity:0;pointer-events:none}
-.kl.hear::before{opacity:1;animation:klp 1.8s ease-in-out infinite}
-.kl.talk::before{opacity:1;border-color:#4c8fe0;animation:klp .9s ease-in-out infinite}
-@keyframes klp{50%{transform:scale(1.07);opacity:.45}}
-.klc{position:fixed;z-index:47;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(10,18,30,.26);padding:12px 14px;display:none;font-size:15px;line-height:1.4}
+.kl::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);opacity:0;pointer-events:none}
+.kl.hear::before{opacity:.9;animation:klp 1.8s ease-in-out infinite}
+.kl.think::before{opacity:.6;animation:klp 1.2s ease-in-out infinite}
+.kl.talk::before{opacity:.9;border-color:#4c8fe0;animation:klp .9s ease-in-out infinite}
+@keyframes klp{50%{transform:scale(1.06);opacity:.35}}
+.klc{position:fixed;z-index:47;width:min(300px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(10,18,30,.22);padding:12px 14px;display:none;font-size:15px;line-height:1.4}
 .klc.on{display:block}
 .klc small{display:block;color:var(--muted);font-size:12.5px}
-.klc p{margin:4px 0 10px;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
-.klc div{display:flex;gap:8px}
-.klc button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-weight:600;font-size:14px;cursor:pointer}
-.klc button.mic{background:var(--brand);color:#fff;border-color:var(--brand)}
+.klc p{margin:4px 0 10px;overflow-wrap:anywhere;max-height:34vh;overflow:auto;white-space:pre-wrap}
+.klc form{display:flex;gap:6px;margin:0}
+.klc input{flex:1;min-width:0;min-height:42px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);padding:0 14px;font:inherit;font-size:16px}
+.klc form button{flex:0 0 auto;min-height:42px;min-width:66px;border-radius:999px;border:none;background:var(--brand);color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+.klc form button:disabled{opacity:.5}
 body.kl-hide .kl,body.kl-hide .klc{display:none}
-@media (prefers-reduced-motion:reduce){.kl,.kl.snap{transition:none}.kl::before{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.kl::before{animation:none !important}}
 @media print{.kl,.klc{display:none !important}}`;
   document.head.appendChild(css);
 
-  let box, card, vid, x = 0, y = 0, open = false, mic = false, rec = null, talking = false, turn = 0;
+  let box, card, vid, x = 0, y = 0, busy = false, listening = false, speaking = false, rec = null, hist = [], lastA = '', timer = null;
   const $q = s => card.querySelector(s);
-  const size = () => open ? 124 : 76;
-  const place = () => { box.style.transform = `translate(${x}px,${y}px)`; if (open) placeCard(); };
-  const clamp = () => { const s = size(); x = Math.max(8, Math.min(innerWidth - s - 8, x)); y = Math.max(56, Math.min(innerHeight - s - 84, y)); };
+  const SIZE = 76;
+  const place = () => { box.style.transform = `translate(${x}px,${y}px)`; if (card.classList.contains('on')) placeCard(); };
+  const clamp = () => { x = Math.max(8, Math.min(innerWidth - SIZE - 8, x)); y = Math.max(56, Math.min(innerHeight - SIZE - 84, y)); };
   function snap(){
-    const s = size(); x = x + s / 2 < innerWidth / 2 ? 8 : innerWidth - s - 8; clamp();
+    x = x + SIZE / 2 < innerWidth / 2 ? 8 : innerWidth - SIZE - 8; clamp();
     box.classList.add('snap'); place(); set('klara-pos', JSON.stringify([x < innerWidth / 2 ? 0 : 1, y / innerHeight]));
   }
   function placeCard(){
-    const s = size(), w = card.offsetWidth, h = card.offsetHeight;
-    card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + s / 2 - w / 2)) + 'px';
-    const below = y + s + 12;
+    const w = card.offsetWidth, h = card.offsetHeight;
+    card.style.left = Math.max(12, Math.min(innerWidth - w - 12, x + SIZE / 2 - w / 2)) + 'px';
+    const below = y + SIZE + 12;
     card.style.top = (below + h < innerHeight - 12 ? below : Math.max(12, y - h - 12)) + 'px';
   }
-  function show(head, text){ $q('small').textContent = head; $q('p').textContent = text; if (open) placeCard(); }
-  function state(){
-    box.classList.toggle('hear', mic && !talking); box.classList.toggle('talk', talking);
-    $q('.mic').textContent = mic ? 'Mute' : 'Talk'; $q('.mic').setAttribute('aria-pressed', mic);
+  function show(head, text){ $q('small').textContent = head; $q('p').textContent = text; if (card.classList.contains('on')) placeCard(); }
+  function setRing(){
+    if (!box) return;
+    box.classList.toggle('think', busy);
+    box.classList.toggle('hear', listening && !busy);
+    box.classList.toggle('talk', speaking);
+    $q('form button').disabled = busy;
+  }
+  function flash(msg){   // avisos cortos (micro bloqueado, no te he oído…); en modo voz la burbuja no tiene panel
+    show('Klara', msg); card.classList.add('on'); placeCard();
+    clearTimeout(timer); timer = setTimeout(() => { if (mode() === 'voice') card.classList.remove('on'); }, 4200);
   }
 
-  /* ---- lo que contesta (provisional, sin IA) ---- */
+  /* ---- de dónde está el alumno ---- */
+  const unitNow = () => typeof V !== 'undefined' ? V.k : 0;
+  const pagesNow = () => { try { return typeof visible === 'function' ? visible() : []; } catch { return []; } };
+  const exNow = () => (typeof V !== 'undefined' && V.ex && V.exK === V.k) ? V.ex : null;
+
+  /* ---- respuesta sin conexión: las palabras de words.js ---- */
   const norm = s => ' ' + String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
   function reply(said){
     const t = norm(said), cards = (typeof WORDS !== 'undefined' ? WORDS : []).flatMap(u => u.cards);
@@ -66,70 +84,99 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     const m = /(?:what does|what is|whats|meaning of|mean by|explain|define) (?:the word |the |a |an )?(.+?)(?: mean| means)? $/.exec(t);
     if (m && m[1].length > 3){ const c = cards.find(c => norm(c.w).includes(' ' + m[1] + ' ')); if (c) return tell(c);
       return `I can't find “${m[1]}” in the vocabulary of this book.`; }
-    if (/ (hello|hi|hey|good morning|good afternoon|good evening) /.test(t)) return 'Hi! Ask me about a word from the book. For example: what does build rapport mean?';
-    if (/ (thanks|thank you) /.test(t)) return "You're welcome!";
-    if (/ (bye|goodbye|see you) /.test(t)) return 'Goodbye! See you soon.';
-    return 'I heard you. In this test version I can only explain vocabulary from the book.';
+    return "I'm offline right now. Without a connection I can only explain vocabulary from the book.";
   }
 
-  /* ---- voz y micrófono ---- */
-  function voice(){
-    const v = speechSynthesis.getVoices() || [], en = v.filter(a => /^en[-_](GB|US)/i.test(a.lang));
-    return en.find(a => /female|Kate|Serena|Martha|Samantha|Sonia|Libby/i.test(a.name)) || en.find(a => /GB/i.test(a.lang)) || en[0] || null;
-  }
-  function stopRec(){ const r = rec; rec = null; if (r){ r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch {} } }
-  function hush(){ turn++; if (talking && TTS) speechSynthesis.cancel(); talking = false; }
+  /* ---- voz del móvil (gratis) ---- */
   function speak(text){
-    if (!TTS) { listen(); return; }
-    const mine = ++turn; stopRec(); talking = true; state();
-    const done = () => { if (mine !== turn) return; turn++; talking = false; state(); listen(); };
+    if (!TTS) return;
     try {
-      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text), v = voice();
-      if (v) u.voice = v; u.lang = v ? v.lang : 'en-GB'; u.onend = u.onerror = done; speechSynthesis.speak(u);
-      setTimeout(done, 4000 + text.length * 110);   // algunos móviles no avisan al acabar
-    } catch { done(); }
+      speechSynthesis.cancel();
+      const code = lang(), u = new SpeechSynthesisUtterance(text);
+      const v = speechSynthesis.getVoices().find(a => a.lang && a.lang.toLowerCase().startsWith(code));
+      u.lang = code === 'en' ? 'en-GB' : 'es-ES';
+      if (v) u.voice = v;
+      const end = () => { speaking = false; setRing(); };
+      u.onend = u.onerror = end;
+      speaking = true; setRing();
+      speechSynthesis.speak(u);
+      setTimeout(end, 4000 + text.length * 110);   // algunos móviles no avisan al acabar
+    } catch { speaking = false; setRing(); }
+  }
+  function stopSpeaking(){ if (TTS) speechSynthesis.cancel(); speaking = false; setRing(); }
+
+  /* ---- escuchar (modo voz) ---- */
+  function stopListen(){
+    const r = rec; rec = null; listening = false;
+    if (r){ r.onend = r.onresult = r.onerror = null; try { r.abort(); } catch {} }
+    setRing();
   }
   function listen(){
-    if (!open || !mic || talking || rec) return;
-    let r; try { r = new SR(); } catch { mic = false; state(); return; }
-    rec = r; r.lang = 'en-GB'; r.interimResults = true; r.continuous = false;
-    let said = '', bad = '';
-    r.onresult = e => { said = [...e.results].map(a => a[0].transcript).join(' ').trim(); if (said) show('You', said); };
-    r.onerror = e => { bad = e.error; };
-    r.onend = () => {
-      if (rec !== r) return; rec = null;
-      if (said){ const a = reply(said); show('Klara', a); speak(a); return; }
-      if (bad && bad !== 'no-speech' && bad !== 'aborted'){
-        mic = false; state();
-        show('Klara', bad === 'network' ? 'I need an internet connection to hear you.' : bad === 'not-allowed' || bad === 'service-not-allowed' ? 'The microphone is blocked. Allow it for this app in your browser settings.' : "The microphone isn't working. Tap Talk to try again."); return;
-      }
-      setTimeout(listen, 300);
+    if (!SR){ flash("This browser can't listen. Try Chrome or Safari, or use text mode."); return; }
+    stopListen();
+    let r; try { r = new SR(); } catch { flash("This browser can't listen."); return; }
+    rec = r; r.lang = lang() === 'en' ? 'en-GB' : 'es-ES'; r.interimResults = false; r.continuous = false;
+    listening = true; setRing();
+    r.onresult = e => { const t = e.results[0] && e.results[0][0] ? e.results[0][0].transcript.trim() : ''; if (t) ask(t); };
+    r.onerror = e => {
+      if (e.error === 'no-speech' || e.error === 'aborted') return;
+      flash(e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'Allow the microphone for this site in your browser settings.' : "I couldn't hear you. Tap Klara to try again.");
     };
-    try { r.start(); } catch { rec = null; mic = false; state(); }
+    r.onend = () => { if (rec === r) rec = null; listening = false; setRing(); };
+    try { r.start(); } catch { rec = null; listening = false; flash("The microphone isn't working. Tap Klara to try again."); }
   }
-  function micOn(on){
-    if (on && !SR){ show('Klara', "This browser can't listen. Try Chrome or Safari."); return; }
-    mic = on; hush(); stopRec();
-    if (on){ document.querySelectorAll('audio').forEach(a => a.pause()); show('Klara is listening', 'Ask about a word from the book, in English.'); }
-    state(); listen();
+
+  /* ---- preguntar y contestar ---- */
+  async function ask(text){
+    text = String(text || '').trim().slice(0, 500);
+    if (!text || busy) return;
+    stopListen(); stopSpeaking();
+    busy = true; setRing();
+    if (mode() === 'text'){ $q('input').value = ''; show('You', text); card.classList.add('on'); placeCard(); }
+    let a = '';
+    try {
+      const r = await fetch('api/klara', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: text, lang: lang(), unit: unitNow(), pages: pagesNow(), ex: exNow(), history: hist.slice(-6) }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.answer) throw new Error(j.error || 'no answer');
+      a = j.answer;
+    } catch { a = reply(text); }
+    busy = false;
+    hist = [...hist, { role: 'user', text }, { role: 'assistant', text: a }].slice(-8);
+    lastA = a;
+    if (mode() === 'text'){
+      show('Klara', a);
+      if (readAloud()) speak(a); else setRing();
+    } else {
+      speak(a);            // modo voz: solo la burbuja y la voz, sin paneles
+    }
+    setRing();
   }
-  function toggle(on){
-    if (open === on) return; const d = (124 - 76) / 2 * (on ? -1 : 1);
-    open = on; x += d; y += d; box.classList.toggle('open', on); card.classList.toggle('on', on);
-    box.querySelector('.klf').setAttribute('aria-expanded', on);
-    if (on) micOn(true); else { mic = false; hush(); stopRec(); state(); }
-    snap();
+
+  /* ---- modo texto: el cuadro ---- */
+  function toggleCard(){
+    const on = !card.classList.contains('on');
+    if (!on){ card.classList.remove('on'); if (TTS) speechSynthesis.cancel(); speaking = false; setRing(); return; }
+    show('Klara', lastA || (lang() === 'en'
+      ? 'Write a question about this page or any exercise. I can explain and give hints, but not the answers.'
+      : 'Escribe una pregunta sobre esta página o cualquier ejercicio. Te explico y te doy pistas, pero no las respuestas.'));
+    card.classList.add('on'); placeCard();
+    setTimeout(() => { const i = $q('input'); if (i) i.focus(); }, 60);
   }
 
   function build(){
     box = document.createElement('div'); box.className = 'kl';
-    box.innerHTML = '<button class="klf" aria-label="Talk to Klara" aria-expanded="false"><video src="audio/klara-burbuja.mp4" poster="icons/klara-burbuja.jpg" muted loop playsinline autoplay></video></button>';
+    box.innerHTML = '<button class="klf" aria-label="Klara"><video src="audio/klara-burbuja.mp4" poster="icons/klara-burbuja.jpg" muted loop playsinline autoplay></video></button>';
     card = document.createElement('div'); card.className = 'klc'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-label', 'Klara');
-    card.innerHTML = '<small></small><p aria-live="polite"></p><div><button class="mic"></button><button class="end">Close</button></div>';
+    card.innerHTML = '<small></small><p aria-live="polite"></p>'
+      + '<form autocomplete="off"><input type="text" enterkeyhint="send" placeholder="' + (lang() === 'en' ? 'Write a question…' : 'Escribe una pregunta…') + '" aria-label="Write to Klara"><button type="submit">' + (lang() === 'en' ? 'Send' : 'Enviar') + '</button></form>';
     document.body.append(box, card);
     vid = box.querySelector('video'); vid.muted = true; const go = () => { const p = vid.play(); if (p) p.catch(() => {}); }; go();
     let p = null; try { p = JSON.parse(get('klara-pos')); } catch {}
-    x = p && p[0] === 0 ? 8 : innerWidth; y = (p && p[1] || .56) * innerHeight; clamp(); place(); state();
+    x = p && p[0] === 0 ? 8 : innerWidth; y = (p && p[1] || .56) * innerHeight; clamp(); place(); setRing();
 
     const f = box.querySelector('.klf'); let st = null, moved = false;
     f.addEventListener('pointerdown', e => { moved = false; st = { px: e.clientX, py: e.clientY, x, y }; try { f.setPointerCapture(e.pointerId); } catch {} box.classList.remove('snap'); });
@@ -137,29 +184,55 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
       if (!moved && Math.hypot(dx, dy) < 7) return; moved = true; x = st.x + dx; y = st.y + dy; clamp(); place(); });
     const up = () => { if (!st) return; st = null; if (moved) snap(); };
     f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
-    f.addEventListener('click', e => { e.stopPropagation(); if (moved){ moved = false; return; } toggle(!open); });
+    f.addEventListener('click', e => {
+      e.stopPropagation();
+      if (moved){ moved = false; return; }
+      if (mode() === 'text') return toggleCard();
+      // modo voz: un toque para preguntar; otro para cortar
+      if (listening || speaking || busy){ stopListen(); stopSpeaking(); busy = false; setRing(); }
+      else listen();
+    });
     // que los gestos de la app (pasar página, volver) no noten los toques sobre Klara
     [box, card].forEach(n => ['pointerdown', 'pointermove', 'pointerup', 'touchstart', 'touchmove', 'touchend', 'click'].forEach(t => n.addEventListener(t, e => e.stopPropagation(), { passive: true })));
-    $q('.mic').addEventListener('click', () => micOn(!mic)); $q('.end').addEventListener('click', () => toggle(false));
+    card.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask(card.querySelector('input').value); });
     addEventListener('resize', onSize);
     document.addEventListener('visibilitychange', onVis);
     box._go = go;
   }
   const onSize = () => { if (box) snap(); };
-  const onVis = () => { if (!box) return; if (document.hidden){ if (mic) micOn(false); vid.pause(); } else box._go(); };
-  function kill(){ if (!box) return; if (open) toggle(false); removeEventListener('resize', onSize); document.removeEventListener('visibilitychange', onVis); box.remove(); card.remove(); box = card = vid = null; }
+  const onVis = () => { if (!box) return; if (document.hidden){ stopListen(); stopSpeaking(); vid.pause(); } else box._go(); };
+  function kill(){
+    if (!box) return; stopListen(); stopSpeaking();
+    removeEventListener('resize', onSize); document.removeEventListener('visibilitychange', onVis);
+    box.remove(); card.remove(); box = card = vid = null;
+  }
 
-  /* la práctica de pronunciación usa el mismo micrófono: ahí Klara se aparta */
+  /* la práctica de pronunciación usa el micrófono: ahí Klara se aparta */
   const pron = document.getElementById('speak');
-  if (pron) new MutationObserver(() => { const on = pron.classList.contains('on'); document.body.classList.toggle('kl-hide', on); if (on && box && open) toggle(false); }).observe(pron, { attributes: true, attributeFilter: ['class'] });
+  if (pron) new MutationObserver(() => {
+    const on = pron.classList.contains('on'); document.body.classList.toggle('kl-hide', on);
+    if (on && box){ stopListen(); stopSpeaking(); card.classList.remove('on'); }
+  }).observe(pron, { attributes: true, attributeFilter: ['class'] });
 
-  /* interruptor en Settings */
+  /* ajustes: encender, idioma, modo y voz */
   const row = document.getElementById('klBox');
   function paint(){
-    const on = get('klara-on') === '1';
-    row.innerHTML = `<div class="setrow"><span>Floating Klara<small>Test version: ask her about words from the book while you read</small></span><button class="tgl${on ? ' on' : ''}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button></div>`;
-    row.querySelector('button').addEventListener('click', () => { set('klara-on', on ? '0' : '1'); if (on) kill(); else build(); paint(); });
+    if (!row) return;
+    const on = get('klara-on') === '1', txt = mode() === 'text', rd = readAloud();
+    row.innerHTML = `<div class="setrow"><span>Floating Klara<small>Ask her about this page and its exercises</small></span><button class="tgl${on ? ' on' : ''}" data-kl-on aria-pressed="${on}">${on ? 'On' : 'Off'}</button></div>`
+      + `<div class="setrow"><span>Klara's language<small>Her answers and her voice</small></span><button class="tgl" data-kl-lang>${lang() === 'en' ? 'English' : 'Español'}</button></div>`
+      + `<div class="setrow"><span>How you ask<small>${txt ? 'Text: a box to write in' : 'Voice: tap her and speak'}</small></span><button class="tgl" data-kl-mode>${txt ? 'Text' : 'Voice'}</button></div>`
+      + (txt ? `<div class="setrow"><span>Read answers aloud<small>Uses this phone's voice, free</small></span><button class="tgl${rd ? ' on' : ''}" data-kl-voice aria-pressed="${rd}">${rd ? 'On' : 'Off'}</button></div>` : '');
+    row.querySelector('[data-kl-on]').addEventListener('click', () => { set('klara-on', on ? '0' : '1'); if (on) kill(); else build(); paint(); });
+    row.querySelector('[data-kl-lang]').addEventListener('click', () => { set('klara-lang', lang() === 'en' ? 'es' : 'en'); paint(); });
+    row.querySelector('[data-kl-mode]').addEventListener('click', () => {
+      set('klara-mode', txt ? 'voice' : 'text');
+      if (box){ stopListen(); stopSpeaking(); card.classList.remove('on'); }
+      paint();
+    });
+    const vb = row.querySelector('[data-kl-voice]');
+    if (vb) vb.addEventListener('click', () => { set('klara-voice', rd ? '0' : '1'); paint(); });
   }
-  if (row) paint();
+  paint();
   if (get('klara-on') === '1') build();
 })();
