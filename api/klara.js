@@ -1,6 +1,7 @@
 // /api/klara — Klara's written chat (Gemini).
 //   POST { question, lang: 'es'|'en', unit: 0–11, pages: [page indexes on screen], ex: exercise id or null, history: [{role,text}] }
-//   → { answer }
+//   → { answer }        (units 12 and 13 are Start here and Extras: general help about the whole book)
+//   GET → { key, store, book, model }: is each part set up? (yes/no only, never the values)
 // The unit text, the exercises and their answers are read from book.js on the server. The answers
 // are sent to the model so it can give hints, but it is told never to reveal them. The key stays here.
 // Limits (so nobody can spend the credit): KLARA_DAILY_CAP questions per day in all (default 300) and
@@ -56,10 +57,14 @@ function historyText(h){
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
+  if (req.method === 'GET') {
+    let ok = false; try { ok = !!book().units.length; } catch {}
+    return res.status(200).json({ key: !!process.env.GEMINI_API_KEY, store: S.kvReady(), book: ok, model: MODEL });
+  }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
   const key = process.env.GEMINI_API_KEY;
-  if (!key) return res.status(503).json({ error: 'not set up' });
+  if (!key) return res.status(503).json({ error: 'no key' });
 
   let b = req.body;
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
@@ -73,11 +78,11 @@ module.exports = async (req, res) => {
 
   const unit = Number.isInteger(b.unit) ? b.unit : -1;
   const U = B.units[unit];
-  if (!U || unit < 0 || unit > 11) return res.status(400).json({ error: 'bad unit' });
+  if (!U) return res.status(400).json({ error: 'bad unit' });
 
   let stop;
   try { stop = await limit(req); } catch { stop = 'store'; }
-  if (stop === 'store') return res.status(503).json({ error: 'not set up' });
+  if (stop === 'store') return res.status(503).json({ error: 'no store' });
   if (stop) return res.status(429).json({ error: stop === 'day' ? 'daily limit reached' : 'too many questions, try later' });
 
   const lang = b.lang === 'en' ? 'English' : 'Spanish';
@@ -89,7 +94,10 @@ module.exports = async (req, res) => {
     .filter(m => m && typeof m.text === 'string')
     .map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', text: m.text.slice(0, 500) }));
 
-  const data = {
+  const data = U.kind ? {   // Start here and Extras have no exercises: Klara gets the map of the whole book
+    section: U.title, pages: U.pages.map(p => p.label),
+    units: B.units.filter(u => !u.kind).map((u, i) => ({ unit: i + 1, title: u.title, goals: u.goals })),
+  } : {
     goals: U.goals,
     pages: U.pages.map(p => p.label),
     exercises: Object.fromEntries(Object.entries(U.exercises).map(([id, e]) =>
@@ -99,7 +107,7 @@ module.exports = async (req, res) => {
 
   const prompt =
 `Answer in ${lang}.
-The student is on: unit ${unit + 1} "${U.title}". Pages on screen: ${pages.join(' · ') || 'unknown'}. Exercise open: ${ex ? `${ex} (${U.exercises[ex].title})` : 'none'}.
+The student is on: ${U.kind ? `the section "${U.title}" (not a unit; you may help with the whole book)` : `unit ${unit + 1} "${U.title}"`}. Pages on screen: ${pages.join(' · ') || 'unknown'}. Exercise open: ${ex ? `${ex} (${U.exercises[ex].title})` : 'none'}.
 
 UNIT DATA (private; use it, never quote the answers):
 ${JSON.stringify(data)}
@@ -118,7 +126,7 @@ Klara:`;
       }),
     });
     const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: 'model error' });
+    if (!r.ok) return res.status(502).json({ error: 'model error', why: String(j?.error?.status || r.status).slice(0, 40) });
     const answer = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
     if (!answer) return res.status(502).json({ error: 'empty answer' });
     return res.status(200).json({ answer, model: MODEL });
