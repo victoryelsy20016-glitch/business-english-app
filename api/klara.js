@@ -63,7 +63,7 @@ module.exports = async (req, res) => {
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
 
-  const key = process.env.GEMINI_API_KEY;
+  const key = String(process.env.GEMINI_API_KEY || '').trim().replace(/^["']|["']$/g, '');   // sin espacios ni comillas pegados al copiar
   if (!key) return res.status(503).json({ error: 'no key' });
 
   let b = req.body;
@@ -126,7 +126,11 @@ Klara:`;
       }),
     });
     const j = await r.json();
-    if (!r.ok) return res.status(502).json({ error: 'model error', why: String(j?.error?.status || r.status).slice(0, 40) });
+    if (!r.ok) {
+      const g = j?.error || {}, why = (g.details || []).map(d => d.reason).find(Boolean) || g.status || r.status;
+      console.error('klara', r.status, g.status, why, String(g.message || '').slice(0, 300));   // se ve en Vercel → Logs
+      return res.status(502).json({ error: /API_KEY|UNAUTHENTICATED/.test(why) ? 'bad key' : 'model error', why: String(why).slice(0, 40) });
+    }
     const answer = (j?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
     if (!answer) return res.status(502).json({ error: 'empty answer' });
     return res.status(200).json({ answer, model: MODEL });
