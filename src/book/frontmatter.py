@@ -25,8 +25,8 @@ def p1():
 <div style="position:absolute;right:16mm;top:24mm;text-align:right"><div style="font:700 12px Montserrat;letter-spacing:.24em;color:#fff">STUDENT'S BOOK</div>
 <div style="display:inline-block;margin-top:1.4mm;background:#1ea898;color:#fff;border-radius:4mm;padding:1mm 4mm;font:700 11.4px Montserrat;letter-spacing:.06em">B1+ · INTERMEDIATE</div></div>
 <div style="position:absolute;left:0;right:0;top:226mm;height:2mm;background:linear-gradient(90deg,#e8a038 0 33.3%,#1ea898 33.3% 66.6%,#2a6fd6 66.6%)"></div>
-<div style="position:absolute;left:16mm;top:232mm;font:700 24px/1.12 Montserrat;color:#fff">12 units for real<br>working life</div>
-<div style="position:absolute;left:16mm;top:250.6mm;font-size:11.6px;color:#c9d3df">From a first handshake to a final negotiation: English for the situations you meet at work.</div>
+<div style="position:absolute;left:16mm;top:232mm;font:700 24px/1.12 Montserrat;color:#fff">12 units for the<br>real world of work</div>
+<div style="position:absolute;left:16mm;top:250.6mm;font-size:11.6px;color:#c9d3df">From a first handshake to a final negotiation: English for the situations you face at work.</div>
 <div style="position:absolute;left:16mm;top:257.6mm;font:600 13px Montserrat;letter-spacing:.2em;color:#fff"><span style="display:inline-block;width:7mm;border-top:2px solid #e8a038;vertical-align:middle;margin-right:2.4mm"></span>VICTOR BOADA</div>
 {thumbs}'''
     return f'<div class="page odd">{body}</div>'

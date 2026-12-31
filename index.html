@@ -1352,7 +1352,7 @@ input[type=range]{accent-color:#555a61}
 <div id="intro" class="pre" aria-hidden="true"><div class="inw"><div class="inc"><img class="inl" src="icons/maskable-512.png" alt=""></div></div></div>
 <div id="splash" role="dialog" aria-label="Welcome">
   <div class="spin">
-    <div class="spphoto"><img class="spcov" src="pages/welcome-bg.jpg?v=a739f3e5" srcset="pages/welcome-bg.jpg?v=a739f3e5 1281w, pages/hd/welcome-bg-2560.webp?v=34a789a7 2560w" sizes="100vw" alt="Two business professionals in an office"></div>
+    <div class="spphoto"><img class="spcov" src="pages/welcome-bg.jpg?v=a3932d94" srcset="pages/welcome-bg.jpg?v=a3932d94 1281w, pages/hd/welcome-bg-2560.webp?v=588980e8 2560w" sizes="100vw" alt="Two business professionals in an office"></div>
     <div class="sphead"><img class="sptitle" src="pages/welcome-title.png?v=65ea07de" alt="Business English in Practice"><div class="splogow"><div class="splogo" id="spLogo"><img src="icons/maskable-512.png" alt=""></div></div><div class="splring"><img src="icons/logo-mark.png" alt="Business English"></div></div>
     <div class="spfoot">
       <div class="spbar"><i></i><i></i><i></i></div>
@@ -3358,7 +3358,7 @@ setTimeout(() => offlineSync(), 2500);
 
 /* ===== My books: the book icon in the header switches between books (more books can be added to LIBRARY) ===== */
 const LIBRARY = [
-  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B1+", cover: 'pages/cover-sm.jpg?v=b1r' },
+  { id: 'sb', title: 'Business English in Practice', ed: "Student's Book · B1+", cover: 'pages/cover-sm.jpg?v=1140cb28' },
   { id: 'tb', title: 'Business English in Practice', ed: "Teacher's Book · B1+", cover: 'pages/tb-cover-sm.jpg?v=b1p', code: true },
 ];
 const curBook = () => isTeacher() ? 'tb' : 'sb';
@@ -3401,7 +3401,7 @@ function switchBook(id, first){
 /* ===== Teacher mode: the same book as the students, with crisp teacher's notes, answers and classroom timers on top ===== */
 function applyTeacher(){
   document.body.classList.toggle('tmode', isTeacher());
-  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg?v=b1p' : 'pages/cover-sm.jpg?v=b1r', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
+  if ($('libCur')) { const c = isTeacher() ? 'pages/tb-cover-sm.jpg?v=b1p' : 'pages/cover-sm.jpg?v=1140cb28', ss = HD2(c).match(/srcset="([^"]*)"/); $('libCur').srcset = ss ? ss[1].replace(/&amp;/g, '&') : ''; $('libCur').src = c; }
   if ($('pagewrap') && document.body.classList.contains('inunit')) tFabSync(visible());
 }
 const HAS_T = () => typeof TEACH !== 'undefined';
