@@ -127,7 +127,7 @@ module.exports = async (req, res) => {
   const build = (mat, extra) => `${mat}
 ${history.length ? 'Conversation so far (the student may have changed page since):\n' + historyText(history) + '\n\n' : ''}${where}
 ${extra}Answer in ${lang}; keep English words and examples from the book in English.
-Return JSON: "heard" = ${A ? "what the student says in the audio, word for word, in Spanish or English or both (empty if there is no clear speech)" : 'empty'}; "go" = printed page number you need, or 0; "answer" = Klara's answer.
+Return JSON: "heard" = ${A ? "what the student says in the audio, word for word, in Spanish or English or both (empty if there is no clear speech)" : 'empty'}; "go" = printed page number you need, or 0; "answer" = Klara's answer, always written in ${lang}, whatever the language of the page.
 ${A ? "The student's question is in the audio." : `Student: ${question}`}`;
 
   const call = async prompt => {

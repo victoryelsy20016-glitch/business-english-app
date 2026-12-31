@@ -72,9 +72,10 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   /* ---- de dónde está el alumno ---- */
   const inBook = () => /^#unit-\d+$/.test(location.hash);
   const pageNow = () => { try { const m = /p(\d+)\.jpg/.exec(BOOK.units[unitNow()].pages[pagesNow()[0]].img); return inBook() && m ? +m[1] : 0; } catch { return 0; } };
-  const unitNow = () => typeof V !== 'undefined' ? V.k : 0;
-  const pagesNow = () => { try { return typeof visible === 'function' ? visible() : []; } catch { return []; } };
-  const exNow = () => (typeof V !== 'undefined' && V.ex && V.exK === V.k) ? V.ex : null;
+  const pos = () => { try { return window.bepPos(); } catch { return { unit: 0, pages: [], ex: null }; } };
+  const unitNow = () => { const m = /^#unit-(\d+)$/.exec(location.hash); return m ? m[1] - 1 : pos().unit; };
+  const pagesNow = () => pos().pages;
+  const exNow = () => pos().ex;
 
   /* ---- respuesta sin conexión: las palabras de words.js ---- */
   const norm = s => ' ' + String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
