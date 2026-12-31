@@ -225,6 +225,6 @@ Pasar el CSS de `r1kit.py` a `kit.py` / `ukit.py`, asignar la sección de cada p
 
 - PORTADA DECIDIDA (23 dic. 2026): Víctor se queda con la portada ORIGINAL, sin cambios. Las propuestas (portada.py, portadas3.py) quedan descartadas; no volver a proponerlas.
 
-Fotos definitivas (30-31 dic. 2026): se hacen en ElevenLabs con Nano Banana 3 (4K las aperturas y panorámicas, 2K el resto). Hechas: caras de los cuatro personajes (img/fm-*.jpg), toda la Unidad 1 y las 12 panorámicas (U2-U12, 5000 px de ancho).
+Fotos definitivas (30-31 dic. 2026): se hacen en ElevenLabs con Nano Banana 3 (4K las aperturas y panorámicas, 2K el resto). Hechas: caras de los cuatro personajes (img/fm-*.jpg), toda la Unidad 1, las 12 panorámicas (U2-U12, 5000 px de ancho) y 12 aperturas (u2-paulista, u3-patio, u4-reunion, u5-rotterdam, u6-gamcheon, u7-santos, u8-tienda, u9-han, u10-mesa, u10-noche, u11-saopaulo, u12-terraza; 3000 px).
 - Personajes: pedirlas SIEMPRE con los retratos nuevos (img/fm-leo, fm-hana, fm-tom, fm-emma) como referencia y con las cabezas de la foto antigua tapadas con un óvalo gris; si se ven las caras antiguas, el modelo las copia. Leo: pelo muy corto y liso, sin rizos. Referencias tapadas: rama `fotos-referencia` (no se publica).
 - Las panorámicas nuevas miden 420,6 x 180 mm: al cambiar una, ajustar `y` (y `h`) en HERO de r1kit.py.
