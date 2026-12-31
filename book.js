@@ -1009,7 +1009,7 @@ const BOOK = {
      "vec": "f6ac030e"
     },
     {
-     "img": "pages/p019.jpg?v=bbb0f77f",
+     "img": "pages/p019.jpg?v=163d805b",
      "label": "p. 19 · Opener",
      "hotspots": [
       {
@@ -1019,11 +1019,11 @@ const BOOK = {
        "lex": "u2L2a"
       }
      ],
-     "hd": "48b9a1e4",
-     "vec": "0787e48c"
+     "hd": "d8ff3a2e",
+     "vec": "961d7440"
     },
     {
-     "img": "pages/p020.jpg?v=ec529573",
+     "img": "pages/p020.jpg?v=74f30445",
      "label": "p. 20 · Vocabulary",
      "hotspots": [
       {
@@ -1032,8 +1032,8 @@ const BOOK = {
        "ex": "u2a3"
       }
      ],
-     "hd": "9c7e27b7",
-     "vec": "284a6ce1"
+     "hd": "f14ef0c4",
+     "vec": "cb24b9d7"
     },
     {
      "img": "pages/p021.jpg?v=a866a670",
@@ -1054,7 +1054,7 @@ const BOOK = {
      "vec": "26bdfe8b"
     },
     {
-     "img": "pages/p022.jpg?v=44d574ad",
+     "img": "pages/p022.jpg?v=28acb31c",
      "label": "p. 22 · Reading",
      "hotspots": [
       {
@@ -1073,8 +1073,8 @@ const BOOK = {
        "ex": "u2a11"
       }
      ],
-     "hd": "b198a95b",
-     "vec": "98d80730"
+     "hd": "86a787e2",
+     "vec": "44a0f7a8"
     },
     {
      "img": "pages/p023.jpg?v=7dfb3264",
@@ -1152,10 +1152,10 @@ const BOOK = {
      "vec": "3f5e9653"
     },
     {
-     "img": "pages/p026.jpg?v=da0cb4dc",
+     "img": "pages/p026.jpg?v=79236093",
      "label": "p. 26 · Real-world task",
-     "hd": "46b860a6",
-     "vec": "e74ee0e2",
+     "hd": "73454da8",
+     "vec": "e6edec1c",
      "hotspots": []
     },
     {
@@ -1865,7 +1865,7 @@ const BOOK = {
      "vec": "f4a85baf"
     },
     {
-     "img": "pages/p029.jpg?v=0a8dc8b8",
+     "img": "pages/p029.jpg?v=9b526f5b",
      "label": "p. 29 · Opener",
      "hotspots": [
       {
@@ -1875,11 +1875,11 @@ const BOOK = {
        "lex": "u3L2a"
       }
      ],
-     "hd": "b6f274c6",
-     "vec": "f5de6e4f"
+     "hd": "715be2d3",
+     "vec": "b790ad27"
     },
     {
-     "img": "pages/p030.jpg?v=cb0efef4",
+     "img": "pages/p030.jpg?v=bd1b259d",
      "label": "p. 30 · Vocabulary",
      "hotspots": [
       {
@@ -1893,8 +1893,8 @@ const BOOK = {
        "ex": "u3a4"
       }
      ],
-     "hd": "50659b2c",
-     "vec": "f7533bcd"
+     "hd": "497897db",
+     "vec": "6a007c44"
     },
     {
      "img": "pages/p031.jpg?v=961786f5",
@@ -1915,7 +1915,7 @@ const BOOK = {
      "vec": "40cf8f69"
     },
     {
-     "img": "pages/p032.jpg?v=d54c3a78",
+     "img": "pages/p032.jpg?v=25964aab",
      "label": "p. 32 · Reading",
      "hotspots": [
       {
@@ -1929,8 +1929,8 @@ const BOOK = {
        "ex": "u3a10"
       }
      ],
-     "hd": "2cd4f4f2",
-     "vec": "e1b7bfd4"
+     "hd": "e434b890",
+     "vec": "3f83a78a"
     },
     {
      "img": "pages/p033.jpg?v=d132d08a",
@@ -2004,10 +2004,10 @@ const BOOK = {
      "vec": "808b7394"
     },
     {
-     "img": "pages/p036.jpg?v=54181b84",
+     "img": "pages/p036.jpg?v=e92a49cb",
      "label": "p. 36 · Real-world task",
-     "hd": "153e4aca",
-     "vec": "fd6665dc",
+     "hd": "97e042c9",
+     "vec": "ef4c9297",
      "hotspots": []
     },
     {
@@ -2992,7 +2992,7 @@ const BOOK = {
      "vec": "958d7737"
     },
     {
-     "img": "pages/p043.jpg?v=73c9390f",
+     "img": "pages/p043.jpg?v=0e008ccb",
      "label": "p. 43 · Opener",
      "hotspots": [
       {
@@ -3002,11 +3002,11 @@ const BOOK = {
        "lex": "u4L2a"
       }
      ],
-     "hd": "e0b1c113",
-     "vec": "f3065577"
+     "hd": "a3d8aaab",
+     "vec": "79502784"
     },
     {
-     "img": "pages/p044.jpg?v=77fd9cb5",
+     "img": "pages/p044.jpg?v=5dab600d",
      "label": "p. 44 · Vocabulary",
      "hotspots": [
       {
@@ -3020,8 +3020,8 @@ const BOOK = {
        "ex": "u4a4"
       }
      ],
-     "hd": "0a7c4588",
-     "vec": "08246889"
+     "hd": "aa50a11d",
+     "vec": "8db07576"
     },
     {
      "img": "pages/p045.jpg?v=94c19ee1",
@@ -3042,7 +3042,7 @@ const BOOK = {
      "vec": "b834d1f3"
     },
     {
-     "img": "pages/p046.jpg?v=95274551",
+     "img": "pages/p046.jpg?v=612a9eb8",
      "label": "p. 46 · Reading",
      "hotspots": [
       {
@@ -3061,8 +3061,8 @@ const BOOK = {
        "ex": "u4a11"
       }
      ],
-     "hd": "255ef307",
-     "vec": "619461fc"
+     "hd": "edd58ffb",
+     "vec": "687db2a5"
     },
     {
      "img": "pages/p047.jpg?v=15faf9cb",
@@ -3149,10 +3149,10 @@ const BOOK = {
      "vec": "25e4bf87"
     },
     {
-     "img": "pages/p050.jpg?v=b75d287e",
+     "img": "pages/p050.jpg?v=dee45ef0",
      "label": "p. 50 · Real-world task",
-     "hd": "b6ef9204",
-     "vec": "c874aa57",
+     "hd": "17524ed9",
+     "vec": "22a61721",
      "hotspots": []
     },
     {
@@ -4036,7 +4036,7 @@ const BOOK = {
      "vec": "d0e7dc80"
     },
     {
-     "img": "pages/p053.jpg?v=1c6e9380",
+     "img": "pages/p053.jpg?v=cd55e6ee",
      "label": "p. 53 · Opener",
      "hotspots": [
       {
@@ -4046,11 +4046,11 @@ const BOOK = {
        "lex": "u5L2a"
       }
      ],
-     "hd": "d510e470",
-     "vec": "d649da9b"
+     "hd": "1e8c63d7",
+     "vec": "0b124613"
     },
     {
-     "img": "pages/p054.jpg?v=e67703bc",
+     "img": "pages/p054.jpg?v=4f669080",
      "label": "p. 54 · Vocabulary",
      "hotspots": [
       {
@@ -4064,8 +4064,8 @@ const BOOK = {
        "ex": "u5a4"
       }
      ],
-     "hd": "a85cfb25",
-     "vec": "f66bf399"
+     "hd": "eb5766db",
+     "vec": "d56161c7"
     },
     {
      "img": "pages/p055.jpg?v=40210aad",
@@ -4086,7 +4086,7 @@ const BOOK = {
      "vec": "bf001b02"
     },
     {
-     "img": "pages/p056.jpg?v=87cf8e74",
+     "img": "pages/p056.jpg?v=249234ed",
      "label": "p. 56 · Reading",
      "hotspots": [
       {
@@ -4105,8 +4105,8 @@ const BOOK = {
        "ex": "u5a11"
       }
      ],
-     "hd": "0f6ec556",
-     "vec": "275505de"
+     "hd": "b1a525c7",
+     "vec": "c59cc998"
     },
     {
      "img": "pages/p057.jpg?v=959be280",
@@ -5181,7 +5181,7 @@ const BOOK = {
    "icon": "plane",
    "pages": [
     {
-     "img": "pages/p062.jpg?v=12a396a4",
+     "img": "pages/p062.jpg?v=f099b567",
      "label": "p. 62 · Opener",
      "hotspots": [
       {
@@ -5190,8 +5190,8 @@ const BOOK = {
        "ex": "u6a1b"
       }
      ],
-     "hd": "83f03309",
-     "vec": "f262e0df"
+     "hd": "ed18504c",
+     "vec": "77454ee9"
     },
     {
      "img": "pages/p063.jpg?v=d5b51635",
@@ -5208,7 +5208,7 @@ const BOOK = {
      "vec": "8ca26c82"
     },
     {
-     "img": "pages/p064.jpg?v=6c6daf0d",
+     "img": "pages/p064.jpg?v=14a4bb4c",
      "label": "p. 64 · Vocabulary",
      "hotspots": [
       {
@@ -5227,8 +5227,8 @@ const BOOK = {
        "ex": "u6a4b"
       }
      ],
-     "hd": "357c518d",
-     "vec": "b0767ca9"
+     "hd": "be906a32",
+     "vec": "49faa096"
     },
     {
      "img": "pages/p065.jpg?v=7a3faa7c",
@@ -5249,7 +5249,7 @@ const BOOK = {
      "vec": "7b3fb997"
     },
     {
-     "img": "pages/p066.jpg?v=315f97ec",
+     "img": "pages/p066.jpg?v=7b2570f4",
      "label": "p. 66 · Reading",
      "hotspots": [
       {
@@ -5268,8 +5268,8 @@ const BOOK = {
        "ex": "u6a11"
       }
      ],
-     "hd": "00975c72",
-     "vec": "eae963bb"
+     "hd": "81842c3e",
+     "vec": "7bbe1eba"
     },
     {
      "img": "pages/p067.jpg?v=1fa4d5c1",
@@ -5347,10 +5347,10 @@ const BOOK = {
      "vec": "be376780"
     },
     {
-     "img": "pages/p070.jpg?v=0dd94835",
+     "img": "pages/p070.jpg?v=6bd5920b",
      "label": "p. 70 · Real-world task",
-     "hd": "605415db",
-     "vec": "5a83c788",
+     "hd": "696dd9ff",
+     "vec": "03db5405",
      "hotspots": []
     },
     {
@@ -6312,8 +6312,8 @@ const BOOK = {
      "eg": "We didn't <b>reach</b> a decision – let's meet again on Monday."
     }
    },
-   "card": "pages/card-u6.jpg?v=e9b2ff86",
-   "card2": "pages/hd/card-u6.webp?v=8d3e5202"
+   "card": "pages/card-u6.jpg?v=b9dc2db6",
+   "card2": "pages/hd/card-u6.webp?v=7b0d3577"
   },
   {
    "short": "Unit 7",
@@ -6322,7 +6322,7 @@ const BOOK = {
    "icon": "headset",
    "pages": [
     {
-     "img": "pages/p076.jpg?v=9c8d9280",
+     "img": "pages/p076.jpg?v=1f4b81c5",
      "label": "p. 76 · Opener",
      "hotspots": [
       {
@@ -6331,8 +6331,8 @@ const BOOK = {
        "ex": "u7a1b"
       }
      ],
-     "hd": "8aa69992",
-     "vec": "ab3df5e7"
+     "hd": "9369170c",
+     "vec": "81c64a34"
     },
     {
      "img": "pages/p077.jpg?v=d2e94a55",
@@ -7256,8 +7256,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u7.jpg?v=66a1d441",
-   "card2": "pages/hd/card-u7.webp?v=83a651d5"
+   "card": "pages/card-u7.jpg?v=8d6710df",
+   "card2": "pages/hd/card-u7.webp?v=25a86406"
   },
   {
    "short": "Unit 8",
@@ -7279,7 +7279,7 @@ const BOOK = {
      "vec": "0b7c3dc4"
     },
     {
-     "img": "pages/p087.jpg?v=6a01a310",
+     "img": "pages/p087.jpg?v=e46c2ba1",
      "label": "p. 87 · Opener",
      "hotspots": [
       {
@@ -7289,8 +7289,8 @@ const BOOK = {
        "lex": "u8L2a"
       }
      ],
-     "hd": "031244cd",
-     "vec": "e28a9f2c"
+     "hd": "cb56e095",
+     "vec": "c821c1d8"
     },
     {
      "img": "pages/p088.jpg?v=827b505b",
@@ -7427,10 +7427,10 @@ const BOOK = {
      "vec": "f49a9dcd"
     },
     {
-     "img": "pages/p094.jpg?v=dbb580fc",
+     "img": "pages/p094.jpg?v=54d457f3",
      "label": "p. 94 · Real-world task",
-     "hd": "c48a2763",
-     "vec": "2b8d15cf",
+     "hd": "40a78d63",
+     "vec": "f7fbfc63",
      "hotspots": []
     },
     {
@@ -8230,7 +8230,7 @@ const BOOK = {
    "icon": "mega",
    "pages": [
     {
-     "img": "pages/p096.jpg?v=24369efe",
+     "img": "pages/p096.jpg?v=6cb363fc",
      "label": "p. 96 · Opener",
      "hotspots": [
       {
@@ -8239,8 +8239,8 @@ const BOOK = {
        "ex": "u9a1b"
       }
      ],
-     "hd": "9aac92f1",
-     "vec": "813ddb1e"
+     "hd": "9d7afb89",
+     "vec": "ef80726c"
     },
     {
      "img": "pages/p097.jpg?v=d17c7924",
@@ -8257,7 +8257,7 @@ const BOOK = {
      "vec": "0e4105e1"
     },
     {
-     "img": "pages/p098.jpg?v=832b2d8d",
+     "img": "pages/p098.jpg?v=06c5a557",
      "label": "p. 98 · Vocabulary",
      "hotspots": [
       {
@@ -8271,8 +8271,8 @@ const BOOK = {
        "ex": "u9a4"
       }
      ],
-     "hd": "dbfce2d8",
-     "vec": "60ef605b"
+     "hd": "aeddeb0a",
+     "vec": "e31a63c2"
     },
     {
      "img": "pages/p099.jpg?v=7e358309",
@@ -8293,7 +8293,7 @@ const BOOK = {
      "vec": "60e93cfd"
     },
     {
-     "img": "pages/p100.jpg?v=fb85463f",
+     "img": "pages/p100.jpg?v=aa923458",
      "label": "p. 100 · Reading",
      "hotspots": [
       {
@@ -8312,8 +8312,8 @@ const BOOK = {
        "ex": "u9a11"
       }
      ],
-     "hd": "b8148f4b",
-     "vec": "3e9c4a5e"
+     "hd": "d63eb846",
+     "vec": "1243ca77"
     },
     {
      "img": "pages/p101.jpg?v=f0b943fb",
@@ -8391,10 +8391,10 @@ const BOOK = {
      "vec": "943d44aa"
     },
     {
-     "img": "pages/p104.jpg?v=09978986",
+     "img": "pages/p104.jpg?v=9359ba81",
      "label": "p. 104 · Real-world task",
-     "hd": "95d25853",
-     "vec": "c38872a5",
+     "hd": "80a15951",
+     "vec": "b1f6f3ea",
      "hotspots": []
     },
     {
@@ -9251,8 +9251,8 @@ const BOOK = {
      "eg": "I'm afraid there <b>seems</b> to be a problem with your order."
     }
    },
-   "card": "pages/card-u9.jpg?v=516d37bf",
-   "card2": "pages/hd/card-u9.webp?v=aedf0ff5"
+   "card": "pages/card-u9.jpg?v=bfe8686a",
+   "card2": "pages/hd/card-u9.webp?v=4fd19d47"
   },
   {
    "short": "Unit 10",
@@ -9288,7 +9288,7 @@ const BOOK = {
      "vec": "fa1d5f3c"
     },
     {
-     "img": "pages/p112.jpg?v=05dac5ca",
+     "img": "pages/p112.jpg?v=dc5fdffb",
      "label": "p. 112 · Vocabulary",
      "hotspots": [
       {
@@ -9302,8 +9302,8 @@ const BOOK = {
        "ex": "u10a4"
       }
      ],
-     "hd": "92b3c537",
-     "vec": "f0296a57"
+     "hd": "413cfafa",
+     "vec": "5b53a657"
     },
     {
      "img": "pages/p113.jpg?v=209e55b8",
@@ -9324,7 +9324,7 @@ const BOOK = {
      "vec": "3fd6a1ec"
     },
     {
-     "img": "pages/p114.jpg?v=81a171cf",
+     "img": "pages/p114.jpg?v=51e4949a",
      "label": "p. 114 · Reading",
      "hotspots": [
       {
@@ -9343,8 +9343,8 @@ const BOOK = {
        "ex": "u10a11"
       }
      ],
-     "hd": "dfc5597f",
-     "vec": "8df81989"
+     "hd": "dd81f0dc",
+     "vec": "99134f32"
     },
     {
      "img": "pages/p115.jpg?v=7c646c23",
@@ -9427,10 +9427,10 @@ const BOOK = {
      "vec": "4ddaef29"
     },
     {
-     "img": "pages/p118.jpg?v=5be0f81d",
+     "img": "pages/p118.jpg?v=3245847a",
      "label": "p. 118 · Real-world task",
-     "hd": "97a984c7",
-     "vec": "b543e27a",
+     "hd": "63f7dc14",
+     "vec": "be9e167b",
      "hotspots": []
     },
     {
@@ -10188,7 +10188,7 @@ const BOOK = {
    "icon": "chart",
    "pages": [
     {
-     "img": "pages/p120.jpg?v=333eb9a3",
+     "img": "pages/p120.jpg?v=80b518dc",
      "label": "p. 120 · Opener",
      "hotspots": [
       {
@@ -10197,8 +10197,8 @@ const BOOK = {
        "ex": "u11a1b"
       }
      ],
-     "hd": "50413133",
-     "vec": "c259240c"
+     "hd": "f2ca081f",
+     "vec": "8e036a42"
     },
     {
      "img": "pages/p121.jpg?v=b282678f",
@@ -10251,7 +10251,7 @@ const BOOK = {
      "vec": "ae8c7c6b"
     },
     {
-     "img": "pages/p124.jpg?v=21caa048",
+     "img": "pages/p124.jpg?v=e39471a7",
      "label": "p. 124 · Reading",
      "hotspots": [
       {
@@ -10270,8 +10270,8 @@ const BOOK = {
        "ex": "u11a11"
       }
      ],
-     "hd": "e977f7fe",
-     "vec": "e7978c69"
+     "hd": "eb270926",
+     "vec": "fe54ac3d"
     },
     {
      "img": "pages/p125.jpg?v=f94e9467",
@@ -10354,10 +10354,10 @@ const BOOK = {
      "vec": "d3760acd"
     },
     {
-     "img": "pages/p128.jpg?v=885e922c",
+     "img": "pages/p128.jpg?v=b1ae8b1e",
      "label": "p. 128 · Real-world task",
-     "hd": "97dec4d9",
-     "vec": "3c511b4e",
+     "hd": "dec609bb",
+     "vec": "7092ee44",
      "hotspots": []
     },
     {
@@ -11064,8 +11064,8 @@ const BOOK = {
      ]
     }
    },
-   "card": "pages/card-u11.jpg?v=2f70af1e",
-   "card2": "pages/hd/card-u11.webp?v=be68bd8e"
+   "card": "pages/card-u11.jpg?v=37e0f46f",
+   "card2": "pages/hd/card-u11.webp?v=13fd8a16"
   },
   {
    "short": "Unit 12",
@@ -11087,7 +11087,7 @@ const BOOK = {
      "vec": "ba3534c1"
     },
     {
-     "img": "pages/p131.jpg?v=f0e9f5f8",
+     "img": "pages/p131.jpg?v=f19e617c",
      "label": "p. 131 · Opener",
      "hotspots": [
       {
@@ -11097,11 +11097,11 @@ const BOOK = {
        "lex": "u12L2a"
       }
      ],
-     "hd": "6a57546c",
-     "vec": "1306277e"
+     "hd": "16cc2416",
+     "vec": "18398364"
     },
     {
-     "img": "pages/p132.jpg?v=94a15ee4",
+     "img": "pages/p132.jpg?v=eb9c6655",
      "label": "p. 132 · Vocabulary",
      "hotspots": [
       {
@@ -11115,8 +11115,8 @@ const BOOK = {
        "ex": "u12a4"
       }
      ],
-     "hd": "5a4f81ff",
-     "vec": "3d842d20"
+     "hd": "ff02ebe9",
+     "vec": "a98de664"
     },
     {
      "img": "pages/p133.jpg?v=702d2fc3",
@@ -12160,10 +12160,10 @@ const BOOK = {
      "hotspots": []
     },
     {
-     "img": "pages/p004.jpg?v=7c077147",
+     "img": "pages/p004.jpg?v=6ed9a709",
      "label": "Meet the team",
-     "hd": "0824f9c2",
-     "vec": "93006296",
+     "hd": "91a5009d",
+     "vec": "e72b416d",
      "hotspots": []
     },
     {
