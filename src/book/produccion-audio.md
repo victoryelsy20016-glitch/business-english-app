@@ -110,7 +110,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 
 **Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Hecho en 4.4. Falta usar Roger en 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
-**Sin voz asignada todavía:** Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2) y Kenji y Amara (6.1). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
+**Sin voz asignada todavía:** Yuna, Ji-woo, Mr Park y Ms Han. Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
 ## 4. Voces de los hablantes sin nombre
 
@@ -123,6 +123,9 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 | 5.1 | VOICEMAIL | la voz de Leo (es su propio buzón) | — |
 | 5.1 | CLIENT | Eric | `cjVigY5qzO86Huf0OWal` |
 | 5.2 | RECEPTIONIST | Marie, con `[Brazilian accent]` | `LRIbhY0hH5CweTTmUDjb` |
+| 6.1 | KENJI | Taro, con `[Japanese accent]` | `ytNLoGZJqcxJdw5TwXea` |
+| 6.1 | AMARA | Titilope (nigeriana) | `Z6okmVouJyszHNmxisJS` |
+| 6.1 | DAVID | George | `JBFqnCBsd6RMkjVDRZzb` |
 | 7.1 | CUSTOMER (llamada 1) | Bill | `pqHfZKP75CvOlQylNhV4` |
 | 7.1 | AGENT (llamada 1) | Steffy | `bm3QvaZ3fUSCRBC3UV1f` |
 | 7.1 | CUSTOMER (llamada 2) | Jessica | `cgSgspJ2msm6clMCkdW9` |
@@ -187,3 +190,4 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - 2 ene. 2027: 5.4 y 5.4b publicadas (bep-v354). Unidad 5 completa. Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 1.778 + 142 créditos. La 5.4b usa las mismas tomas y mezcla con locución propia. Mezcla: `src/book/audio/mix54.py` (`D` = 5.4, `Db` = 5.4b), después +0,75 dB (-16 LUFS), limitador 0,841 y MP3 192k. Ambientes de la 4.1: h_bed y h_chime2.
   - Daniel: 5.4 `sh8PRCcF7FSutAezbZRH`, 5.4b `agDa6iKcdQmEeVA7bryv`. Hana: H1 `LsZx9Kqz1upOOnLmLwe3`, H2 `jIZWp91gYiPOBDIdsRAJ`, H3 `w8SH6xNLRdQQE1pW0im4`, H4 `X13p70Iqlc0bMO1Xqlps`, H5 `vB9BFWvcTQ5qioxP4A1L`, H6 `0nej2szHgLZiH3SjUMuG`, H7 `2s5MNqaqMN12KavMZVxM`, H8 `R7bnSrwnC2x8R8xmKwzK`, H9 `J1MnFtWK2jXejHQKK4mM`, H10 `W06hdYqJ1I3UwIi7ZEch`, H11 `lYrstkM0OHu0zVlsf9No`.
   - Leo: L1 `EFVwqLSNGbWCoRAB9CCQ`, L2 `0gJayKQbUPgNpUzhRXyA`, L3 `xOlxWUUZMX2Xcwcw6ZSj`, L4 `Q9fFG03IfKyLYpFfMzSK`, L5 `ebWROSJLFIsE8DyGyjjk`, L6 `O2irrhmGF5CrJJcTbdTy`, L7 `rfMSaqtPLZpYjEg4ZDBC`, L8 `7m1suxYzB9qwSe3DHE6K`, L9 `YebTvUjyhSOJ23Bg07JG`, L10 `XrInXMK6c94X0lI6J2cD`, L11 `TZazjHL9icY3jrhjJeoQ`.
+- 2 ene. 2027: 6.1 publicada (bep-v355). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por voz, 1.077 créditos: Daniel `55n9ibNurhbZZKjiZAAc`, Sara `VAo3k2bAPbf3jJvT33HN`, Kenji `ak7SPVP8oyENabXDjxE4`, Amara `Z60PMDXw5oTuQZQiNbxj`, David `9N7FSHwhe7mSnQATXOyy`. Mezcla: `src/book/audio/mix61.py`, después +1.00 dB (-16 LUFS), limitador 0,841 y MP3 192k.
