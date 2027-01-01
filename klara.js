@@ -14,7 +14,6 @@
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   const lang = () => get('klara-lang') === 'en' ? 'en' : 'es';
   const mode = () => get('klara-mode') === 'text' ? 'text' : 'voice';
-  const readAloud = () => get('klara-voice') !== '0';
 
   const css = document.createElement('style');
   css.textContent = `
@@ -267,8 +266,8 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
     hist = [...hist, { role: 'user', text, at }, { role: 'assistant', text: a, at }].slice(-8);
     lastA = a;
     if (mode() === 'text'){
-      show('Klara', a);
-      if (readAloud()) speak(a); else setRing();
+      show('Klara', a);   // modo texto: solo se escribe, nunca suena
+      setRing();
     } else {
       speak(a);            // modo voz: solo la burbuja y la voz, sin paneles
     }
@@ -279,9 +278,9 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   function toggleCard(){
     const on = !card.classList.contains('on');
     if (!on){ card.classList.remove('on'); cp = null; snap(); stopSpeaking(); return; }
-    show('Klara', lastA || (lang() === 'en'
-      ? 'Write a question about this page or any exercise. I can explain and give hints, but not the answers.'
-      : 'Escribe una pregunta sobre esta página o cualquier ejercicio. Te explico y te doy pistas, pero no las respuestas.'));
+    // cada vez que se abre, ventana nueva: solo el cuadro para escribir, sin la respuesta anterior
+    $q('input').value = '';
+    show('Klara', say('Write your question…', 'Escribe tu pregunta…'));
     card.classList.add('on'); placeCard();
     setTimeout(() => { const i = $q('input'); if (i) i.focus(); }, 60);
   }
@@ -339,11 +338,10 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
   const row = document.getElementById('klBox');
   function paint(){
     if (!row) return;
-    const on = get('klara-on') === '1', txt = mode() === 'text', rd = readAloud();
+    const on = get('klara-on') === '1', txt = mode() === 'text';
     row.innerHTML = `<div class="setrow"><span>Floating Klara<small>Ask her about this page and its exercises</small></span><button class="tgl${on ? ' on' : ''}" data-kl-on aria-pressed="${on}">${on ? 'On' : 'Off'}</button></div>`
       + `<div class="setrow"><span>Klara's language<small>Her answers and her voice</small></span><button class="tgl" data-kl-lang>${lang() === 'en' ? 'English' : 'Español'}</button></div>`
-      + `<div class="setrow"><span>How you ask<small>${txt ? 'Text: a box to write in' : 'Voice: tap her and speak'}</small></span><button class="tgl" data-kl-mode>${txt ? 'Text' : 'Voice'}</button></div>`
-      + (txt ? `<div class="setrow"><span>Read answers aloud<small>Uses this phone's voice, free</small></span><button class="tgl${rd ? ' on' : ''}" data-kl-voice aria-pressed="${rd}">${rd ? 'On' : 'Off'}</button></div>` : '');
+      + `<div class="setrow"><span>How you ask<small>${txt ? 'Text: she answers in writing only' : 'Voice: tap her and speak; she answers out loud'}</small></span><button class="tgl" data-kl-mode>${txt ? 'Text' : 'Voice'}</button></div>`;
     row.querySelector('[data-kl-on]').addEventListener('click', () => { set('klara-on', on ? '0' : '1'); if (on) kill(); else build(); paint(); });
     row.querySelector('[data-kl-lang]').addEventListener('click', () => { set('klara-lang', lang() === 'en' ? 'es' : 'en'); paint(); });
     row.querySelector('[data-kl-mode]').addEventListener('click', () => {
@@ -351,8 +349,6 @@ body.kl-hide .kl,body.kl-hide .klc{display:none}
       if (box){ stopListen(); stopSpeaking(); card.classList.remove('on'); }
       paint();
     });
-    const vb = row.querySelector('[data-kl-voice]');
-    if (vb) vb.addEventListener('click', () => { set('klara-voice', rd ? '0' : '1'); paint(); });
   }
   paint();
   if (get('klara-on') === '1') build();
