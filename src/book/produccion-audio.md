@@ -107,7 +107,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Rafael | Roger (regenerado en 3.1; el resto de sus audios, cuando se ordene) | `CwhRBWXzGAHq8TQ4Fs17` |
 | Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
 | Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
-| Yuna | Minzy | `y3J9lm4KG5NLFtSFEB5A` |
+| Yuna | Jiyeon (coreana, de estudio) | `RvSqmAEgMBJZBXgPndoA` |
 
 **Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Hecho en 4.4. Falta usar Roger en 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
@@ -116,7 +116,8 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 ## 4. Voces de los hablantes sin nombre
 
 Los rótulos del guion (SPEAKER 1, CUSTOMER…) no cambian, porque los ejercicios los citan.
-Las voces coreanas de la lista (Hanna, Minzy) se dejan para los personajes fijos.
+Las voces coreanas de la lista (Hanna, Jiyeon) se dejan para los personajes fijos. Minzy no se usa: suena encajonada.
+**Solo voces de estudio** (norma de Víctor, 2 ene. 2027): buscar con `voice_category: high_quality` y medir la primera frase (eco y ruido) antes de generar el resto.
 Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fijo en la misma pista.
 
 | Pista | Rótulo | Voz | Id |
@@ -194,3 +195,4 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - 2 ene. 2027: 6.1 publicada (bep-v355). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por voz, 1.077 créditos: Daniel `55n9ibNurhbZZKjiZAAc`, Sara `VAo3k2bAPbf3jJvT33HN`, Kenji `ak7SPVP8oyENabXDjxE4`, Amara `Z60PMDXw5oTuQZQiNbxj`, David `9N7FSHwhe7mSnQATXOyy`. Mezcla: `src/book/audio/mix61.py`, después +1.00 dB (-16 LUFS), limitador 0,841 y MP3 192k.
 - 2 ene. 2027: 6.2 publicada (bep-v356). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 938 créditos. Yuna = Minzy. Mezcla: `src/book/audio/mix62.py`, después +0.50 dB (-16 LUFS), limitador 0,841 y MP3 192k. Ambientes: café de la 5.1 y r_paper.
   - Tomas: D `MZnXtTTJg1f1XJsBEej7`, Y1 `blQgj6bSXCp7c7CmjQi0`, L1 `zHvJFPQcorusg4U6xBF5`, Y2 `HFMgV7jQQPdCaPrpvHmt`, L2 `5EqSDlBaHPSdk7RBOO3T`, Y3 `SdHxgEQ52IeTDeMSUe6P`, L3 `W8wrz8HtqzaJpQlFAmFE`, Y4 `9ZbVOi1ngVxSetVCAYYr`, L4 `9vGcnyjCfJXTofxfhpk2`, Y5 `13umMyKxc7BGcZzmGW6j`, L5 `eWcD0gkdDDBtUGj0nZce`.
+- 2 ene. 2027: 6.2 actualizada (bep-v357): Yuna pasa de Minzy a Jiyeon, 392 créditos. Resto de tomas y mezcla igual. Tomas de Yuna: Y1 `RsOSkUrwyTucq9lm40q9`, Y2 `PFbMsfslHb0XRKAMKtX2`, Y3 `OGJbJPNTa74eLISX5KLp`, Y4 `5M36gJhAQzjRlWHw4wQ2`, Y5 `WVccUId4p7YrD5RCMyK0`.
