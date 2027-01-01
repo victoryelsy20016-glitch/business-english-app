@@ -5420,7 +5420,7 @@ const BOOK = {
     {
      "id": "6.1",
      "title": "Business travellers",
-     "src": "",
+     "src": "audio/6.1.mp3?v=5d8906a5",
      "script": "SARA: I fly to Frankfurt every month for work. My tip? Always check in online the night before. If you check in online, you can choose a good seat and you don't have to queue at the airport.\nKENJI: When I visit clients in Mexico, I always take a small gift from my home city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\nAMARA: I organise conferences all over West Africa, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\nDAVID: I hate jet lag. When I fly to Asia, I set off on a morning flight and stay awake until ten p.m. local time. If you go to bed early, you wake up at three in the morning – every night for a week!"
     },
     {
