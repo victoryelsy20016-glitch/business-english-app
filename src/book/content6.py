@@ -15,7 +15,7 @@ TRACKS = [
   "KENJI: When I visit clients in Mexico, I always take a small gift from my home city in Japan. If you bring a gift, people remember you. But never bring anything too expensive – it can make people uncomfortable.\n"
   "AMARA: I organise conferences all over West Africa, so I'm always on the road. The worst thing is a cancelled flight. If my flight is cancelled, I call the hotel first, not the airline. Hotels fill up fast during a big event!\n"
   "DAVID: I hate jet lag. When I fly to Asia, I set off on a morning flight and stay awake until ten p.m. local time. If you go to bed early, you wake up at three in the morning – every night for a week!"},
- {'id': '6.2', 'title': 'Small talk at the trade fair', 'src': '', 'script':
+ {'id': '6.2', 'title': 'Small talk at the trade fair', 'src': 'audio/6.2.mp3?v=8dca68b1', 'script':
   "YUNA: Hello! You're from Verdeo, aren't you? I'm Yuna Seo, from Hanbit Foods.\n"
   "LEO: Nice to meet you, Yuna. Leo Martins.\n"
   "YUNA: Is this your first time in Busan?\n"

@@ -107,10 +107,11 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Rafael | Roger (regenerado en 3.1; el resto de sus audios, cuando se ordene) | `CwhRBWXzGAHq8TQ4Fs17` |
 | Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
 | Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
+| Yuna | Minzy | `y3J9lm4KG5NLFtSFEB5A` |
 
 **Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Hecho en 4.4. Falta usar Roger en 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
-**Sin voz asignada todavía:** Yuna, Ji-woo, Mr Park y Ms Han. Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
+**Sin voz asignada todavía:** Ji-woo, Mr Park y Ms Han. Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
 ## 4. Voces de los hablantes sin nombre
 
@@ -191,3 +192,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
   - Daniel: 5.4 `sh8PRCcF7FSutAezbZRH`, 5.4b `agDa6iKcdQmEeVA7bryv`. Hana: H1 `LsZx9Kqz1upOOnLmLwe3`, H2 `jIZWp91gYiPOBDIdsRAJ`, H3 `w8SH6xNLRdQQE1pW0im4`, H4 `X13p70Iqlc0bMO1Xqlps`, H5 `vB9BFWvcTQ5qioxP4A1L`, H6 `0nej2szHgLZiH3SjUMuG`, H7 `2s5MNqaqMN12KavMZVxM`, H8 `R7bnSrwnC2x8R8xmKwzK`, H9 `J1MnFtWK2jXejHQKK4mM`, H10 `W06hdYqJ1I3UwIi7ZEch`, H11 `lYrstkM0OHu0zVlsf9No`.
   - Leo: L1 `EFVwqLSNGbWCoRAB9CCQ`, L2 `0gJayKQbUPgNpUzhRXyA`, L3 `xOlxWUUZMX2Xcwcw6ZSj`, L4 `Q9fFG03IfKyLYpFfMzSK`, L5 `ebWROSJLFIsE8DyGyjjk`, L6 `O2irrhmGF5CrJJcTbdTy`, L7 `rfMSaqtPLZpYjEg4ZDBC`, L8 `7m1suxYzB9qwSe3DHE6K`, L9 `YebTvUjyhSOJ23Bg07JG`, L10 `XrInXMK6c94X0lI6J2cD`, L11 `TZazjHL9icY3jrhjJeoQ`.
 - 2 ene. 2027: 6.1 publicada (bep-v355). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por voz, 1.077 créditos: Daniel `55n9ibNurhbZZKjiZAAc`, Sara `VAo3k2bAPbf3jJvT33HN`, Kenji `ak7SPVP8oyENabXDjxE4`, Amara `Z60PMDXw5oTuQZQiNbxj`, David `9N7FSHwhe7mSnQATXOyy`. Mezcla: `src/book/audio/mix61.py`, después +1.00 dB (-16 LUFS), limitador 0,841 y MP3 192k.
+- 2 ene. 2027: 6.2 publicada (bep-v356). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 938 créditos. Yuna = Minzy. Mezcla: `src/book/audio/mix62.py`, después +0.50 dB (-16 LUFS), limitador 0,841 y MP3 192k. Ambientes: café de la 5.1 y r_paper.
+  - Tomas: D `MZnXtTTJg1f1XJsBEej7`, Y1 `blQgj6bSXCp7c7CmjQi0`, L1 `zHvJFPQcorusg4U6xBF5`, Y2 `HFMgV7jQQPdCaPrpvHmt`, L2 `5EqSDlBaHPSdk7RBOO3T`, Y3 `SdHxgEQ52IeTDeMSUe6P`, L3 `W8wrz8HtqzaJpQlFAmFE`, Y4 `9ZbVOi1ngVxSetVCAYYr`, L4 `9vGcnyjCfJXTofxfhpk2`, Y5 `13umMyKxc7BGcZzmGW6j`, L5 `eWcD0gkdDDBtUGj0nZce`.
