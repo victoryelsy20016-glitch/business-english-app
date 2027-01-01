@@ -3582,10 +3582,12 @@ function playIntro(){   // the logo picks up exactly where the phone's own launc
   const remember = () => store.set('lastSeen', {t: Date.now(), hash: location.hash || '#home', inside: sp.classList.contains('gone')});
   const last = store.get('lastSeen', null);
   let alive = false; try { alive = sessionStorage.getItem('bep-alive') === '1'; sessionStorage.setItem('bep-alive', '1'); } catch {}
-  if (alive && last && last.inside){   // the system reloaded the app: straight back to the same page, however long it was away (only an app opened from zero starts on the welcome screen)
+  let quiet = false; try { quiet = sessionStorage.getItem('bep-quiet') === '1'; sessionStorage.removeItem('bep-quiet'); } catch {}   // reload made by the app itself to load a new version
+  const recent = !!last && Date.now() - last.t < 30 * 60000;   // the phone closed the app in the background a moment ago: not an opening from zero
+  if ((alive || recent) && last && last.inside){   // the system reloaded the app: straight back to the same page, however long it was away (only an app opened from zero starts on the welcome screen)
     sp.classList.add('gone'); document.body.style.overflow = '';
-    if (last.hash && location.hash !== last.hash) location.replace(last.hash);
-    playIntro();   // opening the app always shows the logo animation, then fades into the page you were on
+    if (last.hash && location.hash !== last.hash && (alive || !location.hash || location.hash === '#home')) location.replace(last.hash);
+    if (quiet) $('intro').classList.remove('on', 'pre'); else playIntro();   // opening the app always shows the logo animation, then fades into the page you were on
   } else showWelcome(true);
   addEventListener('hashchange', remember); addEventListener('pagehide', remember);
   $('spGo').addEventListener('click', () => setTimeout(remember, 500));
@@ -4117,10 +4119,13 @@ const freeTurn = () => { try { if (screen.orientation && screen.orientation.lock
 freeTurn(); document.addEventListener('visibilitychange', () => { if (!document.hidden) freeTurn(); }); document.addEventListener('pointerdown', freeTurn, {once: true});
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
   try {
-    const hadCtl = !!navigator.serviceWorker.controller; let updPending = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {      // a new version of the app has taken over → load it
-      if (!hadCtl) return; if ((typeof STUDY !== 'undefined' && (STUDY || SPEAK)) || !audio.paused){ updPending = true; return; } location.reload(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && updPending) location.reload(); });
+    const hadCtl = !!navigator.serviceWorker.controller; let updPending = false, hidAt = 0;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl) updPending = true; });   // a new version is ready: never reload while the app is in use
+    document.addEventListener('visibilitychange', () => {      // it loads the next time the app is opened, or on coming back after 30 minutes away (same page, no logo)
+      if (document.hidden){ hidAt = Date.now(); return; }
+      if (!updPending || !hidAt || Date.now() - hidAt < 30 * 60000 || (typeof STUDY !== 'undefined' && (STUDY || SPEAK)) || !audio.paused) return;
+      try { sessionStorage.setItem('bep-quiet', '1'); } catch {}
+      location.reload(); });
     navigator.serviceWorker.register('sw.js').then(reg => { document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); }); }).catch(()=>{});
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
     navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}

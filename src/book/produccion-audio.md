@@ -110,7 +110,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 
 **Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Hecho en 4.4. Falta usar Roger en 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
-**Sin voz asignada todavía:** Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2), Kenji y Amara (6.1) y RECEPTIONIST (5.2). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
+**Sin voz asignada todavía:** Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2) y Kenji y Amara (6.1). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
 ## 4. Voces de los hablantes sin nombre
 
@@ -122,6 +122,7 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 |---|---|---|---|
 | 5.1 | VOICEMAIL | la voz de Leo (es su propio buzón) | — |
 | 5.1 | CLIENT | Eric | `cjVigY5qzO86Huf0OWal` |
+| 5.2 | RECEPTIONIST | Marie, con `[Brazilian accent]` | `LRIbhY0hH5CweTTmUDjb` |
 | 7.1 | CUSTOMER (llamada 1) | Bill | `pqHfZKP75CvOlQylNhV4` |
 | 7.1 | AGENT (llamada 1) | Steffy | `bm3QvaZ3fUSCRBC3UV1f` |
 | 7.1 | CUSTOMER (llamada 2) | Jessica | `cgSgspJ2msm6clMCkdW9` |
@@ -179,3 +180,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
   - Daniel `AZhB6AcfxqbfnZNobmkz` (una toma, cortada por llamadas). Llamada 1: 1a `lGEL4UVFNgemy9oOuLyn`, 1b `KsgwzO1lon1baoC37KbB`, 1c `3H6RVwifZDMBSXCXzkYb`, 1d `gsQyChO9NIi1PzR5UvGs`, 1e `ef6ZjEfemtkJlisv9bDa`. Llamada 2: 2a `rSFa4KB2LpSFQtIQCjcP`, 2b `QDURknHj50bhsVcncVkf`.
   - Llamada 3: 3a `GXRYEDMe5eEM6RgNu9a4`, 3b `HMayvEtSK2s8DCoGEzpu`, 3c `Df96B3VpKWL4WIGUmw5J`, 3d `D7ep6QuVYY0HTIxJCj58`. Llamada 4: 4a `H4PE9REXoGbo3W6Bh30c`, 4b `Sh6JEDddtL70EOmcEbFZ`, 4c `1RWhJsJFdWlmSw2Wmshr`, 4d `hZRGUQDDtFiu87qRXoEH`.
   - Ambientes: café `WC0GOEr5KXcaJBhJquqE`, h_bed y h_chime2 de la 4.1; tonos de llamada y pitido sintetizados. Sara (3a, 3c) mide más apagada que en la 1.2; Víctor la dio por buena.
+- 1 ene. 2027: 5.2 publicada (bep-v351). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 1.029 créditos. Recepcionista = Marie. Mezcla: `src/book/audio/mix52.py`, después +0,9 dB (-16 LUFS), limitador 0,841 y MP3 192k. Ambientes de la 4.1: h_bed y r_paper.
+  - Tomas: D `NRHeT9JOYrXu9Eidm105`, r1 `ZT7nrowwbZVTgJm9SsIZ`, e1 `PADznUG4z7Z9EKkMQY2m`, r2 `Si6HR1gazjmKwQyNfuKr`, e2 `nhiVLUlxZU4l7HQGzs5i`, r3 `jx7EyD1p47POd8YHslgL`, e3 `oxibWy3kEcJF9vwALP9G`, r4 `3f1wcBJJlBHg2gCXIpdx`, e4 `LDV2XJqsDFW2WIPKRtHO`, r5 `lA8SI3lFCRItbJZmENbe`, e5 `ubLt9T7sfVxacYfRYBDk`, r6 `nclcQRkfnHLwAS1fxFOy`, e6 `W6OKnAaVseOYp6kLozAQ`, r7 `IdLIdMIQZHtYa16EPpYS`, e7 `PW6GwbkbpM7C5CWRG1KH` (r = recepcionista, e = Emma).
