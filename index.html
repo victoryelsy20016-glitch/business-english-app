@@ -250,6 +250,8 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .hs svg{width:58%;height:58%}
 .pagewrap.smallbook .hs{width:calc(21px / var(--s,1) / var(--z,1));height:calc(21px / var(--s,1) / var(--z,1));box-shadow:0 1px 4px rgba(0,0,0,.3)}   /* open book on a phone: smaller buttons, so they don't cover the small pages */
 .hs.aud{background:#e8a038;color:var(--brand)}
+.pagewrap.smallbook .hs.aud{width:calc(30px / var(--s,1) / var(--z,1));height:calc(30px / var(--s,1) / var(--z,1));border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}   /* los iconos de escucha se ven también con el libro abierto en el iPad */
+.pagewrap.smallbook .hs.aud svg{width:62%;height:62%}
 .hs.aud.playing{background:#1ea898;color:#fff;animation:pulse 1.2s infinite}
 .hs.exb{background:#1ea898;color:#fff}
 @keyframes pulse{50%{box-shadow:0 0 0 calc(8px / var(--s,1)) rgba(30,168,152,.25)}}
