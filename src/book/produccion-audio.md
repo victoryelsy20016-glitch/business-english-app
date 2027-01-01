@@ -100,7 +100,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Hana | Hanna (vuelve a la voz original el 14 dic. 2026; Minzy `y3J9lm4KG5NLFtSFEB5A` descartada) | `Zjb2Dbq5IbWDKpVOllIo` |
 | Tom | Johnny | `6YQkOhRW8EDwEvWNYbpG` |
 | Emma | — | `Urzzrj6GPqPfS6icfZ9j` |
-| Sara | Mag | — |
+| Sara | Mag | `5haA5sAoSliuwybTN5l0` |
 | Ahmed | Ahmed | — |
 | Ana | Lauren | `DODLEQrClDo8wCz460ld` |
 | Marina | Karine Janiques, con `[Brazilian accent]` | `JGtej6zmb7gr7TwbIdRU` |
@@ -175,3 +175,7 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
   - Leo: L1 `ZcLcWHvMoC2zqJkNyRd4`, L2 `LEu46B3OzynjXv5h0Qh2`, L3 `pfEX8bBmOaxTDs5Py31p`, L4 `Wi9uSUK806XmCiCNgieN`, L5 `bY3GCGD2k6BCyp74fqVX` (hasta 1,2 s), L6 `aSD1dXQJIsXNbVPz3zHh`, L7 `JE0DUhAvnu7DpxCL4YnH`. Rafael: R1 `n2ezIArwHyC4tHxBV9ME`, R2 `bUKfAZQyhNGX37vJaQmj`. Hana: H1 `ADPT8bTQVQJgg06qPtxy`, H2 `RjDTrPYbZGA71xKxpHoH`.
   - Los cortes de M4, M5 y L5 quitan una palabra que la voz repetía. Ambientes de la 4.1: h_bed, h_chime2 y r_paper.
 - 1 ene. 2027: 4.4b publicada (bep-v349): mismas tomas y mezcla de la 4.4 (`mix44.py D0b`) con locución propia de Daniel `TLI4uNoyEMkrWuCH3ySQ` (169 créditos). Unidad 4 completa.
+- 1 ene. 2027: 5.1 publicada (bep-v350). Flujo `bbFL9HHdacvJHOXPXLVi`, eleven_v4, una toma por frase, 1.092 créditos. Voces sin filtro de teléfono; las llamadas se reconocen por los sonidos (criterio aprobado por Víctor). Mezcla: `src/book/audio/mix51.py`, después -16 LUFS, limitador 0,841 y MP3 192k.
+  - Daniel `AZhB6AcfxqbfnZNobmkz` (una toma, cortada por llamadas). Llamada 1: 1a `lGEL4UVFNgemy9oOuLyn`, 1b `KsgwzO1lon1baoC37KbB`, 1c `3H6RVwifZDMBSXCXzkYb`, 1d `gsQyChO9NIi1PzR5UvGs`, 1e `ef6ZjEfemtkJlisv9bDa`. Llamada 2: 2a `rSFa4KB2LpSFQtIQCjcP`, 2b `QDURknHj50bhsVcncVkf`.
+  - Llamada 3: 3a `GXRYEDMe5eEM6RgNu9a4`, 3b `HMayvEtSK2s8DCoGEzpu`, 3c `Df96B3VpKWL4WIGUmw5J`, 3d `D7ep6QuVYY0HTIxJCj58`. Llamada 4: 4a `H4PE9REXoGbo3W6Bh30c`, 4b `Sh6JEDddtL70EOmcEbFZ`, 4c `1RWhJsJFdWlmSw2Wmshr`, 4d `hZRGUQDDtFiu87qRXoEH`.
+  - Ambientes: café `WC0GOEr5KXcaJBhJquqE`, h_bed y h_chime2 de la 4.1; tonos de llamada y pitido sintetizados. Sara (3a, 3c) mide más apagada que en la 1.2; Víctor la dio por buena.
