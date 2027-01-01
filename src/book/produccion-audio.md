@@ -103,13 +103,14 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Sara | Mag | — |
 | Ahmed | Ahmed | — |
 | Ana | Lauren | `DODLEQrClDo8wCz460ld` |
+| Marina | Karine Janiques, con `[Brazilian accent]` | `JGtej6zmb7gr7TwbIdRU` |
 | Rafael | Roger (regenerado en 3.1; el resto de sus audios, cuando se ordene) | `CwhRBWXzGAHq8TQ4Fs17` |
 | Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
 | Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
 
-**Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Falta usar Roger en 4.4, 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
+**Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Hecho en 4.4. Falta usar Roger en 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
-**Sin voz asignada todavía:** Marina, Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2), Kenji y Amara (6.1) y RECEPTIONIST (5.2). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
+**Sin voz asignada todavía:** Yuna, Ji-woo, Mr Park, Ms Han, Bia y Caio (4.2), Kenji y Amara (6.1) y RECEPTIONIST (5.2). Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
 ## 4. Voces de los hablantes sin nombre
 
@@ -169,3 +170,8 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - 27 dic. 2026: 4.2, la voz de Bia pasa a Raquel (`GDzHdQOi6jjf8zaXhCYD`): generaciones `8VjVds68nkzM0g16aoT8`, `2PVlEwYTlbmUbAP99aZ6`, `fz7RfaNXYnHaCdwTeh7m` (flujo `6JB3hrAt7YKdj3gr9R3u`). Caio es Christian (`FhtsMqY8RBgoVaKJYToB`, `liulBB2ZtX7Fmmm3SSxp`).
 - 27 dic. 2026: 4.3 publicada (flujo `6JB3hrAt7YKdj3gr9R3u`, eleven_v4, sin procesar; solo recorte de silencios y +0,7 dB). Enunciado y números: Daniel. Preguntas: Alistair – Clear, Neutral & Informative (`l30f87tf05uxyknGdDw6`): `LocvmzNlnu7jP8ZRX5Rj`, `YgB8IO6nncfey5xDZPJj`, `qkYDGGK29PfufPE7M4jU`, `UZ6zRdBa1SRKwPSRFQuP`. Respuestas: Alice, con `[slight emphasis]` antes de la palabra en mayúsculas: `IRu6JLoN5rF90lUn3BU6`, `8BiSmbp7leOqpGz7uoZN`, `t4nBZCAAm4SJBrGzcbBH`, `JdIEq4iFqrERICt4x8WX`. Pausas: 1,6 / 0,8 / 0,6 / 2 s.
 - 27 dic. 2026: 4.3b (escucha y repite) publicada con las mismas tomas de la 4.3, sin créditos: anuncio de la 4.3 cortado tras "Listen.", pregunta, respuesta y 4,5 s de pausa para repetir (Víctor veía cortos los 3 s).
+- 1 ene. 2027: 4.4 publicada (bep-v349). **Modelo para los audios siguientes** (aprobada por Víctor): voces sin procesar, ambiente de sala casi imperceptible (28 dB por debajo de la voz), detalles suaves, Daniel en silencio con la instrucción del libro, pausas de 0,4 a 0,7 s y de 0,1 s en las interrupciones. Flujo `uomRnGnylR1cpDhhbJQ8`, eleven_v4, 2.242 créditos. Mezcla: `src/book/audio/mix44.py`, después -16 LUFS, limitador 0,841 y MP3 192k.
+  - Daniel `GTcPe3vooEkZD7jG1uw0`. Marina: M1 `fVmz7P26ytNWW7NVKvlu`, M2 `1SRDWY7sgEREfQSF1yJC`, M3 `uzMhgEPoKasoPJzIa2pU`, M4 `rdVzr9a3bLHnZsNNI1Xt` (desde 0,82 s), M5 `oC4leUz1nNbH9qiNqutP` (desde 0,90 s), M6 `mZ8GSceIyC0fv55XNkJc`, M7 `n1A4c9vED3rXDS9dddbI`, M8 `lcro2eJePLIEFNR0aA3v`.
+  - Leo: L1 `ZcLcWHvMoC2zqJkNyRd4`, L2 `LEu46B3OzynjXv5h0Qh2`, L3 `pfEX8bBmOaxTDs5Py31p`, L4 `Wi9uSUK806XmCiCNgieN`, L5 `bY3GCGD2k6BCyp74fqVX` (hasta 1,2 s), L6 `aSD1dXQJIsXNbVPz3zHh`, L7 `JE0DUhAvnu7DpxCL4YnH`. Rafael: R1 `n2ezIArwHyC4tHxBV9ME`, R2 `bUKfAZQyhNGX37vJaQmj`. Hana: H1 `ADPT8bTQVQJgg06qPtxy`, H2 `RjDTrPYbZGA71xKxpHoH`.
+  - Los cortes de M4, M5 y L5 quitan una palabra que la voz repetía. Ambientes de la 4.1: h_bed, h_chime2 y r_paper.
+- 1 ene. 2027: 4.4b publicada (bep-v349): mismas tomas y mezcla de la 4.4 (`mix44.py D0b`) con locución propia de Daniel `TLI4uNoyEMkrWuCH3ySQ` (169 créditos). Unidad 4 completa.
