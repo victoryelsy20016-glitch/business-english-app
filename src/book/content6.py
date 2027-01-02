@@ -26,7 +26,7 @@ TRACKS = [
   "LEO: That sounds great. I'll definitely try it. And how's the fair going for Hanbit?\n"
   "YUNA: Very busy! Actually, we're looking for new plant-based brands. If you have a minute, I'd love to hear about your bars.\n"
   "LEO: Of course. Here's my card – and a sample."},
- {'id': '6.3', 'title': 'Linking sounds', 'src': '', 'script':
+ {'id': '6.3', 'title': 'Linking sounds', 'src': 'audio/6.3.mp3?v=d05a40fa', 'script':
   
   "EX check in · 1 pick it up · 2 get on a plane · 3 look around\n"
   "EX We need to check in at six. 1 Can you pick it up at the airport? 2 Let's get on the plane. 3 If you have time, look around the old town."},
