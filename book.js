@@ -6530,7 +6530,7 @@ const BOOK = {
     {
      "id": "7.3b",
      "title": "Sounding sympathetic",
-     "src": "",
+     "src": "audio/7.3b.mp3?v=aa4f7976",
      "script": "EX I'm really sorry about that. 1 I do apologise. 2 I completely understand. 3 That must be very frustrating. 4 Let me sort it out for you.\nYou hear each sentence twice (a and b). One version is flat and bored; the other is warm and sympathetic, with a fall at the end. Warm version: EX b · 1 b · 2 a · 3 a · 4 b."
     },
     {

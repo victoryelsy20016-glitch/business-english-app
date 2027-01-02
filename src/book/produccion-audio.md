@@ -23,20 +23,20 @@ Ya está grabada (respaldo). Comprobar solo que sigue este orden; no regenerar s
 Daniel: "One. A." [frase] "B." [frase] … hasta la 4.
 **2.3b** (escucha y repite): las cuatro frases, solo la versión amable, con 3 s de pausa tras cada una.
 
-### 7.3 · Sounding sympathetic (clave de la app: 1 b · 2 a · 3 b · 4 a · 5 b)
+### 7.3 · Sounding sympathetic (clave del libro y de la app: EX b · 1 b · 2 a · 3 a · 4 b)
 
 Cada frase dos veces. La versión que no es cálida va plana, rápida y sin interés; la cálida, un poco más lenta y con caída al final.
-Daniel: "One. A." [frase] "B." [frase] … hasta la 5.
+Daniel: "Example. A." [frase] "B." [frase] "One. A." … hasta la 4.
 
 | N.º | Frase | Versión a | Versión b |
 |---|---|---|---|
-| 1 | I'm really sorry about that. | plana | cálida |
-| 2 | I do apologise. | cálida | plana |
-| 3 | I completely understand. | plana | cálida |
-| 4 | That must be VERY frustrating. (acento en "very" en las dos) | cálida | plana |
-| 5 | Let me sort it out for you. | plana | cálida |
+| EX | I'm really sorry about that. | plana | cálida |
+| 1 | I do apologise. | plana | cálida |
+| 2 | I completely understand. | cálida | plana |
+| 3 | That must be very frustrating. | cálida | plana |
+| 4 | Let me sort it out for you. | plana | cálida |
 
-**7.3b** (escucha y repite): las cinco frases, solo la versión cálida, con 3 s de pausa.
+**7.3b** (escucha y repite): las cinco frases, solo la versión cálida, con 6 s de pausa.
 
 ### 10.3 · Tentative intonation (clave de la app: 1 b · 2 b · 3 a · 4 b · 5 a)
 
@@ -205,3 +205,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
   - Tomas: D `XGcUoHzcK9qFvUPD5dfy`, c1 `DYo6G2gQO62TkqNhxh37`, a1 `eBmiuo7XCa1uTD3RjmtC`, c2 `MqnG7dxIA8CAUVPLWew8`, a2 `hVeYPidHUS69EpCcrcvJ`, c3 `K3dpxWAhwVStKyLDSC9r`, a3 `O3qRX5cLDLGjAolQLcQf` (c = cliente, a = agente).
 - 2 ene. 2027: 7.2 publicada (bep-v362). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 866 créditos. Mezcla: `src/book/audio/mix72.py`, después +0,5 dB (-16 LUFS), limitador 0,841 y MP3 192k. h_bed de la 4.1; tonos sintetizados.
   - Tomas: D72 `ZR6RblHp8B8jeUc4WJ4F`, Y1 `pZGJuwevzDaDFbfxr7wU`, L1 `wKfDkj0qgZvPWlOYEBk3`, Y2 `Ad9uyg4CqDwcKBYxQFng`, L2 `6INZE4lS6NnQwy6svG93`, Y3 `e5XbbWlbWgndwag3LabL`, L3 `DZQ3PhJ7cc26XL9rGPhb`, Y4 `X0luQ0HZwQskOHUTpArR`.
+- 2 ene. 2027: 7.3b publicada (bep-v363); **7.3 grabada pero sin publicar**: la toma plana de Alice mide casi igual que la cálida (tono, duración y volumen) y el ejercicio podría no resolverse; pendiente de que Víctor la escuche. Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, 619 créditos (524 + 95). Mezcla: `src/book/audio/mix73.py` (`a` = 7.3, `b` = 7.3b), después +0,75 y +0,25 dB (-16 LUFS), limitador 0,841 y MP3 192k.
+  - Tomas: D73 `tJdRLMrBbNl5y80Z6Z3W`, E73 `60EI0TbkKtKRIF7h2dau`, Alice plana F73 `IqD7EwwhvwR1QEMGTZyQ`, Alice cálida W73 `Uk1HWucal6PTuUDWLRa9`.
