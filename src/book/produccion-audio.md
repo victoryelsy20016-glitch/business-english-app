@@ -130,11 +130,11 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 | 6.1 | AMARA | Titilope (nigeriana) | `Z6okmVouJyszHNmxisJS` |
 | 6.1 | DAVID | George | `JBFqnCBsd6RMkjVDRZzb` |
 | 7.1 | CUSTOMER (llamada 1) | Bill | `pqHfZKP75CvOlQylNhV4` |
-| 7.1 | AGENT (llamada 1) | Steffy | `bm3QvaZ3fUSCRBC3UV1f` |
-| 7.1 | CUSTOMER (llamada 2) | pendiente: elegir otra voz propia (Jessica es ahora Ji-woo) | — |
-| 7.1 | AGENT (llamada 2) | Hayes M | `sIivXWc5MTlPIP3kJXhg` |
+| 7.1 | AGENT (llamada 1) | Lily | `pFZP5JQG7iQjIQuC4Bku` |
+| 7.1 | CUSTOMER (llamada 2) | Sarah (voz propia de ElevenLabs) | `EXAVITQu4vr4xnSDxMaL` |
+| 7.1 | AGENT (llamada 2) | George | `JBFqnCBsd6RMkjVDRZzb` |
 | 7.1 | CUSTOMER (llamada 3) | Adam | `pNInz6obpgDQGcFmaJgB` |
-| 7.1 | AGENT (llamada 3) | Audrey | `yL6pMwmWJMYjaFtnzY21` |
+| 7.1 | AGENT (llamada 3) | Matilda | `XrExE9yKIg1WjnnlVkGX` |
 | 8.1 | SPEAKER 1 | Olivia J | `NbkKnEAZ7Bqw4EAkVEaz` |
 | 8.1 | SPEAKER 2 | Chris | `iP95p4xoKVk53GoZ742B` |
 | 8.1 | SPEAKER 3 | Lizzie | `fx3jvic2344K3puajwj4` |
@@ -201,3 +201,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - 2 ene. 2027: 6.3b (bep-v359): la pausa para repetir pasa de 4,5 a 6 s, a petición de Víctor. Sin créditos.
 - 2 ene. 2027: 6.4, 6.4b y R2 publicadas (bep-v360). Unidad 6 y Review 2 completos. Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 2.395 créditos más 86 de la muestra de Danbi. La 6.4b usa las mismas tomas con locución propia. Mezcla: `src/book/audio/mix64.py` (`D` = 6.4, `Db` = 6.4b, `DR` = R2), después +0,25 dB (-16 LUFS), limitador 0,841 y MP3 192k. Café de la 5.1 y h_bed.
   - Tomas: J2 `6YkNodjNjF5PVFfhz0gc`, D `E7GYT29fOrij69EVE4SH`, Db `5VukakVNWMb7lKKr3fIp`, DR `pspv5qnfoFIS5o7Mrz12`, H1 `5LWNwF7nlygYVEI5UQ6g`, H2 `0dMXfT91s6ZolCGFfavz`, H3 `jKBFMmKQafTTxSFwnDz8`, H4 `Q0miqu92yzxUHjANz4Zk`, H56 `6ikyhsiA1NbrlIdlPgUP`, L1 `QScu3tOqQqtGYM41WPMK`, L2 `RQzEPRZQtsIR7QFU7olE`, L3 `uVIzaLF4MQq1v2qa3Z2v`, L4 `B513vfRvhQCr0mU7oHUR`, L5 `ykWWM2vZ1fC1Gs0SsEEB`, L6 `2b9I4xevyLuASjhJ794i`, L7 `BtS0PT9LtzDpM1WZ6x1J`, L8 `fgtYOoVQ2xHQZiJnSu2H`, J1 `NR6LpAyb1QyjCwrkDNwF`, J3 `KwvkRoNOmGQSYPUc05l2`, JR `LzoZCUdq7V7uAdE2pDdm`. H3b: "Leo" tomado de la H11 de la 5.4.
+- 2 ene. 2027: 7.1 publicada (bep-v361). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 941 créditos. Todas las voces propias de ElevenLabs (agentes: Lily, George y Matilda en lugar de Steffy, Hayes M y Audrey). Mezcla: `src/book/audio/mix71.py`, después +0,75 dB (-16 LUFS), limitador 0,841 y MP3 192k. h_bed de la 4.1; tonos sintetizados; 3 s para escribir entre llamadas.
+  - Tomas: D `XGcUoHzcK9qFvUPD5dfy`, c1 `DYo6G2gQO62TkqNhxh37`, a1 `eBmiuo7XCa1uTD3RjmtC`, c2 `MqnG7dxIA8CAUVPLWew8`, a2 `hVeYPidHUS69EpCcrcvJ`, c3 `K3dpxWAhwVStKyLDSC9r`, a3 `O3qRX5cLDLGjAolQLcQf` (c = cliente, a = agente).
