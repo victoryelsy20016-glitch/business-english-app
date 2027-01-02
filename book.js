@@ -5438,7 +5438,7 @@ const BOOK = {
     {
      "id": "6.3b",
      "title": "Linking sounds",
-     "src": "audio/6.3b.mp3?v=f25f97c2",
+     "src": "audio/6.3b.mp3?v=5d832ab3",
      "script": "EX check in · 1 pick it up · 2 get on a plane · 3 look around\nEX We need to check in at six. 1 Can you pick it up at the airport? 2 Let's get on the plane. 3 If you have time, look around the old town."
     },
     {
