@@ -945,9 +945,9 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .speakend .stend,.speakend .stend>span:not(.ic){color:#fff}
 .pbtag{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pbtag b{font-weight:700}.pbtag span{color:var(--muted);text-align:right}
 /* ===== Tap a word: Spanish above ===== */
-.glosa{position:absolute;inset:0;pointer-events:none;z-index:1}
+.glosa{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .glosa i{position:absolute;border-radius:3px;background:rgba(31,95,168,.18);mix-blend-mode:multiply}
-.glosa b{position:absolute;white-space:nowrap;font-weight:600;line-height:1.05;color:#1f4f8a;background:#fff;border-radius:.35em;padding:0 .35em;box-shadow:0 0 0 1px rgba(31,79,138,.22)}
+.glosa b{position:absolute;white-space:nowrap;font-weight:600;line-height:1.25;color:#1f4f8a;background:#fff;border-radius:.3em;padding:0 .35em;box-shadow:0 0 0 1px rgba(31,79,138,.3),0 2px 6px rgba(19,34,58,.16)}
 /* ===== Shadowing (shadow.js) ===== */
 @media (max-width:699px){.ptile.shw{grid-column:1/-1}}
 @media (min-width:700px) and (max-width:900px){.ptiles .ptile .ptt b{font-size:13.5px!important}}
@@ -1666,6 +1666,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
 <script src="teacher.js"></script>
 <script>
 (function(){   /* one function scope for the whole app (a bare { } block confused older Safari: "Can't find variable: $") */
+const APPV = 'bep-v367';   // the same number as VERSION in sw.js: change both together
 const $ = id => document.getElementById(id);
 const audio = $('audio');
 const flat = [];
@@ -2940,7 +2941,7 @@ const glosaOf = i => { const p = BOOK.units[V.k].pages[i], m = p && /pages\/(p\d
 function glosaClear(){ document.querySelectorAll('.glosa').forEach(e => e.remove()); V.gl = null; }
 function glosaSize(){     // the same readable size on the screen at any zoom; zoomed in, it fits between the lines
   const el = document.querySelector('.glosa b'); if (!el) return; const pg = el.closest('.page'), r = pg.getBoundingClientRect(); if (!r.width) return;
-  const k = pg.offsetWidth / r.width; el.style.fontSize = Math.max(11.5, r.height * .0062) * k + 'px';
+  const k = pg.offsetWidth / r.width; el.style.fontSize = Math.max(14, Math.min(22, r.height * .0108)) * k + 'px';
   const w = el.offsetWidth, x = +el.dataset.x / 1e4 * pg.offsetWidth; el.style.left = Math.max(4, Math.min(pg.offsetWidth - w - 4, x - w / 2)) + 'px';
 }
 function glosaTap(x, y){
@@ -3361,7 +3362,7 @@ function bindViewer(){
         animT(V.zoom, clampv(V.tx + vx * 260, b2.ax), clampv(V.ty + vy * 260, b2.ay), 420); }
       else settle();
       return; }
-    if (tap && e.type === 'pointerup' && e.timeStamp - tap.t < 300 && !V.tool){
+    if (tap && e.type === 'pointerup' && e.timeStamp - tap.t < 500 && !V.tool){
       if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40){
         setZoom(V.zoom > 1.2 ? 1 : 2.5, e.clientX, e.clientY); lastTap = null; tap = null; return; }
       lastTap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
@@ -4412,7 +4413,23 @@ if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.
       if (!updPending || !hidAt || Date.now() - hidAt < 30 * 60000 || (typeof STUDY !== 'undefined' && (STUDY || SPEAK)) || !audio.paused) return;
       try { sessionStorage.setItem('bep-quiet', '1'); } catch {}
       location.reload(); });
-    navigator.serviceWorker.register('sw.js').then(reg => { document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); }); }).catch(()=>{});
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+      /* Is there a newer version on the server? It asks when the app opens and when you come back to it. If there is, the old copy is thrown away
+         and the app opens again by itself (never in the middle of an exercise). Some iPads kept opening the saved copy for days. */
+      const t0 = Date.now(); let away = 0;
+      const busy = () => document.querySelector('.study.on') || $('exSheet').classList.contains('on') || V.tool || !audio.paused || (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName));
+      const check = async () => {
+        try {
+          const m = /VERSION = '([\w-]+)'/.exec(await (await fetch('sw.js?check=' + Date.now(), { cache: 'no-store' })).text()); if (!m || m[1] === APPV) return;
+          const u = store.get('upd', {}), n = u.v === m[1] ? u.n : 0; if (n >= 3 || busy() || (Date.now() - t0 > 20000 && away < 60000)) return;
+          store.set('upd', { v: m[1], n: n + 1 }); await reg.update().catch(() => {});
+          for (const k of await caches.keys()) if (/^bep-v/.test(k) && k !== m[1]) await caches.delete(k);
+          try { sessionStorage.setItem('bep-quiet', '1'); } catch {} location.reload();
+        } catch {}
+      };
+      check();
+      document.addEventListener('visibilitychange', () => { if (document.hidden) { hidAt = Date.now(); return; } away = hidAt ? Date.now() - hidAt : 0; reg.update().catch(() => {}); check(); });
+    }).catch(()=>{});
     navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('save-pages'));
     navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(()=>{}); } catch {}
 }

@@ -1,6 +1,6 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
-// Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v366';
+// Cambia el número de versión cada vez que subas cambios (y también APPV en index.html: deben ser iguales).
+const VERSION = 'bep-v367';
 const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'shadow.js', 'glosas.js', 'skills.js', 'bank.js', 'teacher.js', 'klara.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png', 'icons/klara-burbuja.jpg'];
 
@@ -52,6 +52,14 @@ async function pruneAudio(){
   } catch (e) {}   // sin internet no borra nada
 }
 
+// Cada vez que cambia una página se guarda con otro ?v: aquí se borran las copias viejas y se queda solo la última de cada una.
+async function cleanPages(){
+  try {
+    const c = await caches.open(PAGES), last = new Map();
+    for (const r of await c.keys()) { const p = new URL(r.url).pathname; if (last.has(p)) await c.delete(last.get(p)); last.set(p, r); }
+  } catch (e) {}
+}
+
 // Descarga todas las páginas e imágenes que aparecen en book.js para usar la app sin internet.
 async function saveAllPages(){
   try {
@@ -63,17 +71,29 @@ async function saveAllPages(){
 }
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const save = async () => { const c = await caches.open(VERSION); await c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))); };   // siempre del servidor, nunca de la copia del navegador
+    try { await save(); } catch (err) { await cleanPages(); await save().catch(async () => { await caches.delete(PAGES); await save(); }); }   // dispositivo sin sitio: se libera espacio y se repite
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== PAGES && k !== AUDIO).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()).then(() => { saveAllPages(); pruneAudio(); }));
+  e.waitUntil((async () => {
+    const old = (await caches.keys()).filter(k => k !== VERSION && k !== PAGES && k !== AUDIO);
+    await Promise.all(old.map(k => caches.delete(k)));
+    await self.clients.claim();
+    // las versiones anteriores a la 367 no se actualizaban solas en algunos iPad: esta vez se vuelve a abrir la pantalla con la versión nueva
+    if (old.some(k => +(/^bep-v(\d+)$/.exec(k) || [])[1] < 367))
+      for (const c of await self.clients.matchAll({ type: 'window' })) { try { c.navigate(c.url).catch(() => {}); } catch (err) {} }
+    cleanPages().then(saveAllPages); pruneAudio();
+  })());
 });
 self.addEventListener('message', e => { if (e.data === 'save-pages') e.waitUntil(saveAllPages()); });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (url.pathname.includes('/audio/')) { e.respondWith(audioResponse(e.request)); return; } // audios (y el vídeo de Klara): copia en el móvil
+  if (url.pathname.endsWith('/sw.js')) return;    // para saber si hay versión nueva: siempre del servidor
   if (url.pathname.startsWith('/api/')) return;   // recordatorios: siempre del servidor, nunca de la copia
   if (url.pathname.includes('/pages/')) {
     // página del libro: si el móvil ya tiene esta versión (?v=…) la muestra al instante;
