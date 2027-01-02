@@ -944,6 +944,10 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .spbar button.main{background:#fff;border-color:#fff;color:#13223a}
 .speakend .stend,.speakend .stend>span:not(.ic){color:#fff}
 .pbtag{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pbtag b{font-weight:700}.pbtag span{color:var(--muted);text-align:right}
+/* ===== Tap a word: Spanish above ===== */
+.glosa{position:absolute;inset:0;pointer-events:none;z-index:1}
+.glosa i{position:absolute;border-radius:3px;background:rgba(31,95,168,.18);mix-blend-mode:multiply}
+.glosa b{position:absolute;white-space:nowrap;font-weight:600;line-height:1.05;color:#1f4f8a;background:#fff;border-radius:.35em;padding:0 .35em;box-shadow:0 0 0 1px rgba(31,79,138,.22)}
 /* ===== Shadowing (shadow.js) ===== */
 @media (max-width:699px){.ptile.shw{grid-column:1/-1}}
 @media (min-width:700px) and (max-width:900px){.ptiles .ptile .ptt b{font-size:13.5px!important}}
@@ -1656,6 +1660,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
 <script src="words.js"></script>
 <script src="pron.js"></script>
 <script src="shadow.js"></script>
+<script src="glosas.js"></script>
 <script src="skills.js"></script>
 <script src="bank.js"></script>
 <script src="teacher.js"></script>
@@ -2928,6 +2933,30 @@ function showPage(n, animate){
   [first-2, first-1, last+1, last+2].forEach(i => { if (P[i]) { const im = new Image(); im.src = pageSrc(P[i], 1); } });
   if (V.zoom > 1){ const b = bounds(V.zoom); V.tx = b.ax[1]; V.ty = b.ay[1]; }
   fit(); markPlaying(); window.scrollTo(0, 0);
+  if (!store.get('glosaHint', 0) && vis.some(i => glosaOf(i))) setTimeout(() => { if (visible().some(i => glosaOf(i)) && $('v-unit').classList.contains('on')){ store.set('glosaHint', 1); toast('Tap any word to see it in Spanish. Tap it again to hide it.'); } }, 900);
+}
+/* ===== Tap a word: its Spanish translation appears just above (glosas.js; for now only p. 12, as a test) ===== */
+const glosaOf = i => { const p = BOOK.units[V.k].pages[i], m = p && /pages\/(p\d+)\./.exec(p.img); return m && typeof GLOSAS !== 'undefined' && GLOSAS[m[1]]; };
+function glosaClear(){ document.querySelectorAll('.glosa').forEach(e => e.remove()); V.gl = null; }
+function glosaSize(){     // the same readable size on the screen at any zoom; zoomed in, it fits between the lines
+  const el = document.querySelector('.glosa b'); if (!el) return; const pg = el.closest('.page'), r = pg.getBoundingClientRect(); if (!r.width) return;
+  const k = pg.offsetWidth / r.width; el.style.fontSize = Math.max(11.5, r.height * .0062) * k + 'px';
+  const w = el.offsetWidth, x = +el.dataset.x / 1e4 * pg.offsetWidth; el.style.left = Math.max(4, Math.min(pg.offsetWidth - w - 4, x - w / 2)) + 'px';
+}
+function glosaTap(x, y){
+  const was = V.gl; glosaClear();
+  const pg = [...document.querySelectorAll('#pagewrap > .page[data-pi]')].find(e => { const r = e.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; });
+  const G = pg && glosaOf(+pg.dataset.pi); if (!G) return;
+  const r = pg.getBoundingClientRect(), px = (x - r.left) / r.width * 1e4, py = (y - r.top) / r.height * 1e4;
+  let hit = -1, best = 1; G.w.forEach(([a, b, w, h], i) => { const dx = Math.max(a - px, 0, px - a - w) / 90, dy = Math.max(b - py, 0, py - b - h) / 45, d = Math.hypot(dx, dy); if (d < best){ best = d; hit = i; } });
+  const g = hit < 0 ? null : G.g.find(q => hit >= q[0] && hit <= q[1]); if (!g) return;
+  const key = pg.dataset.pi + ':' + g[0]; if (was === key) return;      // the same word again: hide it
+  V.gl = key; const rows = [];                                          // an expression can go on to the next line: one mark per line
+  for (let i = g[0]; i <= g[1]; i++){ const [a, b, w, h] = G.w[i], l = rows[rows.length - 1]; if (l && Math.abs(l.b - b) < 60 && a >= l.a) l.z = a + w; else rows.push({ a, b, h, z: a + w, i }); }
+  const at = rows.filter(q => q.i <= hit).pop(), box = document.createElement('div'); box.className = 'glosa';
+  box.innerHTML = rows.map(q => `<i style="left:${q.a / 100 - .3}%;top:${q.b / 100}%;width:${(q.z - q.a) / 100 + .6}%;height:${q.h / 100}%"></i>`).join('')
+    + `<b lang="es" role="status" data-x="${(at.a + at.z) / 2}" style="bottom:${99.85 - at.b / 100}%">${esc(g[2])}</b>`;
+  pg.appendChild(box); glosaSize();
 }
 /* ===== Page curl (like a real book / Kindle): the corner folds and follows the finger ===== */
 const C = { on: false };
@@ -3029,7 +3058,7 @@ function applyT(){
   if (!isFinite(V.zoom) || V.zoom <= 0 || !isFinite(V.tx) || !isFinite(V.ty)){ V.zoom = 1; V.tx = V.ty = 0; }
   wideZoom();
   if (V.zf && V.zf !== 1){ V.zf = 1; w.style.setProperty('--zf', 1); }
-  w.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate3d(${V.tx}px,${V.ty}px,0) scale(${V.zoom})`; w.style.setProperty('--z', Math.max(1, V.zoom * .75));
+  w.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate3d(${V.tx}px,${V.ty}px,0) scale(${V.zoom})`; w.style.setProperty('--z', Math.max(1, V.zoom * .75)); if (V.gl) glosaSize();
   V.scale = V.base * V.zoom;
   clearTimeout(applyT.h); applyT.h = setTimeout(() => {      // the finger has stopped: redraw sharp, then pick the page size
     const w2 = $('pagewrap'); if (!w2) return;
@@ -3336,6 +3365,7 @@ function bindViewer(){
       if (lastTap && e.timeStamp - lastTap.t < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 40){
         setZoom(V.zoom > 1.2 ? 1 : 2.5, e.clientX, e.clientY); lastTap = null; tap = null; return; }
       lastTap = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      glosaTap(e.clientX, e.clientY);
     }
     tap = null;
   };
