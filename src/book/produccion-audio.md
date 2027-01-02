@@ -108,16 +108,17 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 | Helena | Brooks | `PEVI35h6QQRDB9wmClBW` |
 | Diego | Christian | `IDnQ7bZayM4vuzVVjGRe` |
 | Yuna | Jiyeon (coreana, de estudio) | `RvSqmAEgMBJZBXgPndoA` |
+| Ji-woo | Jessica, voz propia de ElevenLabs, con `[Korean accent]` | `cgSgspJ2msm6clMCkdW9` |
 
 **Resuelto en 3.1:** Rafael = Roger, distinto de Leo (Mauricio). Hecho también en 4.1. Hecho en 4.4. Falta usar Roger en 10.1, 10.2, 10.4 y 11.4 (donde Rafael habla con Leo) y avisar de que Roger es también SPEAKER 4 en 11.1.
 
-**Sin voz asignada todavía:** Ji-woo, Mr Park y Ms Han. Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
+**Sin voz asignada todavía:** Mr Park y Ms Han. Alice es también SPEAKER 1 en 11.1; no coincide con ninguna pista de pronunciación.
 
 ## 4. Voces de los hablantes sin nombre
 
 Los rótulos del guion (SPEAKER 1, CUSTOMER…) no cambian, porque los ejercicios los citan.
 Las voces coreanas de la lista (Hanna, Jiyeon) se dejan para los personajes fijos. Minzy no se usa: suena encajonada.
-**Solo voces de estudio** (norma de Víctor, 2 ene. 2027): buscar con `voice_category: high_quality` y medir la primera frase (eco y ruido) antes de generar el resto.
+**Solo voces de estudio, sin excepción** (norma de Víctor, 2 ene. 2027). Para voces nuevas usar las propias de ElevenLabs (`category: premade`) con etiqueta de acento, como Leo = Will. La categoría `high_quality` de la biblioteca NO basta: Danbi la tiene y suena encajonada. Descartadas por encajonadas: Minzy y Danbi. Generar primero una sola frase y que Víctor la apruebe.
 Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fijo en la misma pista.
 
 | Pista | Rótulo | Voz | Id |
@@ -130,7 +131,7 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 | 6.1 | DAVID | George | `JBFqnCBsd6RMkjVDRZzb` |
 | 7.1 | CUSTOMER (llamada 1) | Bill | `pqHfZKP75CvOlQylNhV4` |
 | 7.1 | AGENT (llamada 1) | Steffy | `bm3QvaZ3fUSCRBC3UV1f` |
-| 7.1 | CUSTOMER (llamada 2) | Jessica | `cgSgspJ2msm6clMCkdW9` |
+| 7.1 | CUSTOMER (llamada 2) | pendiente: elegir otra voz propia (Jessica es ahora Ji-woo) | — |
 | 7.1 | AGENT (llamada 2) | Hayes M | `sIivXWc5MTlPIP3kJXhg` |
 | 7.1 | CUSTOMER (llamada 3) | Adam | `pNInz6obpgDQGcFmaJgB` |
 | 7.1 | AGENT (llamada 3) | Audrey | `yL6pMwmWJMYjaFtnzY21` |
@@ -198,3 +199,5 @@ Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fij
 - 2 ene. 2027: 6.2 actualizada (bep-v357): Yuna pasa de Minzy a Jiyeon, 392 créditos. Resto de tomas y mezcla igual. Tomas de Yuna: Y1 `RsOSkUrwyTucq9lm40q9`, Y2 `PFbMsfslHb0XRKAMKtX2`, Y3 `OGJbJPNTa74eLISX5KLp`, Y4 `5M36gJhAQzjRlWHw4wQ2`, Y5 `WVccUId4p7YrD5RCMyK0`.
 - 2 ene. 2027: 6.3 y 6.3b publicadas (bep-v358). Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, 416 créditos: Daniel 6.3 `XoDvUrGuYs9eH0ayxSUp`, Daniel 6.3b `gLHw55XtEwIkJrMoUy6A`, Alice `ASFxhvMcBYVEIf9hKnnh` (misma toma en las dos). Sin ambiente. 6.3b: 4,5 s para repetir. Mezcla: `src/book/audio/mix63.py` (`a` = 6.3, `b` = 6.3b), después +0.75 y +0.50 dB (-16 LUFS), limitador 0,841 y MP3 192k.
 - 2 ene. 2027: 6.3b (bep-v359): la pausa para repetir pasa de 4,5 a 6 s, a petición de Víctor. Sin créditos.
+- 2 ene. 2027: 6.4, 6.4b y R2 publicadas (bep-v360). Unidad 6 y Review 2 completos. Flujo `xgEeD3rcB94X7SBZCWAW`, eleven_v4, una toma por frase, 2.395 créditos más 86 de la muestra de Danbi. La 6.4b usa las mismas tomas con locución propia. Mezcla: `src/book/audio/mix64.py` (`D` = 6.4, `Db` = 6.4b, `DR` = R2), después +0,25 dB (-16 LUFS), limitador 0,841 y MP3 192k. Café de la 5.1 y h_bed.
+  - Tomas: J2 `6YkNodjNjF5PVFfhz0gc`, D `E7GYT29fOrij69EVE4SH`, Db `5VukakVNWMb7lKKr3fIp`, DR `pspv5qnfoFIS5o7Mrz12`, H1 `5LWNwF7nlygYVEI5UQ6g`, H2 `0dMXfT91s6ZolCGFfavz`, H3 `jKBFMmKQafTTxSFwnDz8`, H4 `Q0miqu92yzxUHjANz4Zk`, H56 `6ikyhsiA1NbrlIdlPgUP`, L1 `QScu3tOqQqtGYM41WPMK`, L2 `RQzEPRZQtsIR7QFU7olE`, L3 `uVIzaLF4MQq1v2qa3Z2v`, L4 `B513vfRvhQCr0mU7oHUR`, L5 `ykWWM2vZ1fC1Gs0SsEEB`, L6 `2b9I4xevyLuASjhJ794i`, L7 `BtS0PT9LtzDpM1WZ6x1J`, L8 `fgtYOoVQ2xHQZiJnSu2H`, J1 `NR6LpAyb1QyjCwrkDNwF`, J3 `KwvkRoNOmGQSYPUc05l2`, JR `LzoZCUdq7V7uAdE2pDdm`. H3b: "Leo" tomado de la H11 de la 5.4.

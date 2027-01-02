@@ -5444,19 +5444,19 @@ const BOOK = {
     {
      "id": "6.4",
      "title": "Connected · Ep. 6: Lost in Busan",
-     "src": "",
+     "src": "audio/6.4.mp3?v=61cc0b68",
      "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, messaged every guest with the new address and called the VIPs. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
     },
     {
      "id": "6.4b",
      "title": "Connected · Ep. 6: Lost in Busan",
-     "src": "",
+     "src": "audio/6.4b.mp3?v=515fa9f8",
      "script": "HANA: Leo! There you are! I called you ten times last night.\nLEO: Sorry, Hana. My phone died on the plane. And when I got to the baggage hall, my suitcase wasn't there. It's in Tokyo!\nHANA: Oh no! So how did you get to the hotel?\nLEO: I tried to walk. Big mistake. It was dark, it was raining and I had no map. In the end, a taxi driver picked me up – and he spoke Portuguese! He lived in São Paulo for two years.\nHANA: Only you, Leo. … And that's a nice shirt.\nLEO: Hotel shop. If the airline doesn't find my bag today, I'll have to buy a suit too.\nHANA: Don't worry. If they find it, they'll drop it off at your hotel. Now – are you ready? Ji-woo is waiting at the café.\n[At the café: the interview]\nLEO: So, Ji-woo, what will you do if a big event goes wrong on the day?\nJI-WOO: Stay calm first. Last year a pipe broke at our launch venue two hours before the guests arrived. I found a rooftop restaurant, messaged every guest with the new address and called the VIPs. We started only thirty minutes late.\nLEO: Impressive. And if you join Verdeo, what will you do in your first month?\nJI-WOO: I'll visit every shop near the big office buildings – and I'll take your bars with me.\n[After the interview]\nHANA: Well?\nLEO: If Min-jun is half as good as Ji-woo, we'll have a difficult decision.\nHANA: He isn't. He arrived an hour late and didn't apologise.\nLEO: Then I think we've found our marketing assistant.\n[Ji-woo comes back with a phone]\nJI-WOO: Sorry … Hello? … Leo, it's for you. It's your hotel. Your suitcase has arrived from Tokyo!\nLEO: Busan, I love you."
     },
     {
      "id": "R2",
      "title": "Review 2 · Ji-woo's voicemail",
-     "src": "",
+     "src": "audio/R2.mp3?v=11d2a0ca",
      "script": "JI-WOO: Hi Leo, it's Ji-woo. Just a quick update on the launch party. I've booked the venue – the rooftop at the Lotte Hotel in Myeongdong – for Friday the twenty-eighth, from seven to ten p.m. We're expecting about a hundred and twenty guests. The catering company needs the final guest list by Monday, so could you send me your names before the weekend? Oh, and our CEO, Marina Lopes, will say a few words at half past seven. Call me back when you can. Bye!"
     }
    ],
