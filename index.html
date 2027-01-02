@@ -20,7 +20,7 @@ window.addEventListener('unhandledrejection',function(e){var r=e.reason;__rep('P
 if(seen<9000)return;var it=document.getElementById('intro'),pre=it&&/(^| )pre( |$)/.test(it.className);
 if(window.__ready||!pre){if(pre)it.className='';clearInterval(t);return;}
 if(document.readyState!=='complete'&&seen<45000)return;clearInterval(t);it.className='';__rep('Start-up stopped at the logo screen');},500);})();</script>
-<script>try{var k=JSON.parse(localStorage.getItem("skin"));if(k&&k.b&&k.on!==false){var r=document.documentElement.style;r.setProperty("--brand",k.b);r.setProperty("--brand2",k.b2)}}catch(e){}</script>
+<script>try{var k=JSON.parse(localStorage.getItem("skin"));if(k&&k.b&&k.on!==false){var r=document.documentElement.style;var h=function(x){x=parseInt(String(x).slice(1),16);return (x>>16)+","+(x>>8&255)+","+(x&255)};r.setProperty("--brand",k.b);r.setProperty("--brand2",k.b2);r.setProperty("--brand-rgb",h(k.b));r.setProperty("--brand2-rgb",h(k.b2))}}catch(e){}</script>
 <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE: calm, professional textbook companion
@@ -28,8 +28,8 @@ if(document.readyState!=='complete'&&seen<45000)return;clearInterval(t);it.class
    PICTURE: the book cover band at the top of Home
    COLOUR and TYPE: deep ink blue header, warm coral accent, white pages
    LAYOUT: top brand bar, scrolling page, mini player, bottom tab bar */
-:root{--brand:#13223a;--brand2:#1f3a5c;--accent:#e8a038;--accent-ink:#8a5a10;--teal:#1ea898;--bg:#f4f6f9;--card:#fff;--ink:#16202e;--muted:#5d6b7e;--line:#dde3ea;--soft:#e8eef6}
-:root[data-theme=dark]{color-scheme:dark;--accent-ink:#e8a038;--bg:#10151c;--card:#18202b;--ink:#eef2f6;--muted:#9aa8b8;--line:#2a3442;--soft:#1f2a38}
+:root{--brand-rgb:19,34,58;--brand2-rgb:31,58,92;--card-rgb:255,255,255;--ink-rgb:22,32,46;--soft-rgb:232,238,246;--brand:#13223a;--brand2:#1f3a5c;--accent:#e8a038;--accent-ink:#8a5a10;--teal:#1ea898;--bg:#f4f6f9;--card:#fff;--ink:#16202e;--muted:#5d6b7e;--line:#dde3ea;--soft:#e8eef6}
+:root[data-theme=dark]{color-scheme:dark;--card-rgb:24,32,43;--ink-rgb:238,242,246;--soft-rgb:31,42,56;--accent-ink:#e8a038;--bg:#10151c;--card:#18202b;--ink:#eef2f6;--muted:#9aa8b8;--line:#2a3442;--soft:#1f2a38}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overscroll-behavior-y:none}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -754,7 +754,7 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 :root[data-theme=dark] .ut.soon .uth{background:linear-gradient(135deg,#243246,#1a2535)}
 .ut .lk{position:absolute;right:7px;bottom:7px;width:15px;height:15px;color:#8a95a3}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
-.ut.cur .uth::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;padding:3px;background:conic-gradient(from var(--ang),#f7b500,#fff3b8,#f7b500 38%,rgba(247,181,0,0) 60%,#ffd84a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.ut.cur .uth::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:3;pointer-events:none;padding:3px;background:conic-gradient(from var(--ang,0deg),#f7b500,#fff3b8,#f7b500 38%,rgba(247,181,0,0) 60%,#ffd84a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @media (prefers-reduced-motion:no-preference){.ut.cur .uth::before{animation:angspin 2.6s linear infinite}}
 @keyframes angspin{to{--ang:360deg}}
 .ut em{display:none;z-index:4;position:absolute;left:8px;top:8px;background:linear-gradient(135deg,#f7b500,#ffd84a);color:var(--brand);box-shadow:0 2px 6px rgba(10,18,30,.25);font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
@@ -868,9 +868,9 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
  radial-gradient(80% 40% at 95% 100%,rgba(30,44,68,.55),transparent 75%),
  linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
 :root[data-theme=dark] .study{background:
- radial-gradient(65% 40% at 10% 6%,color-mix(in srgb,var(--brand2) 70%,transparent),transparent 72%),
+ radial-gradient(65% 40% at 10% 6%,rgba(var(--brand2-rgb),.7),transparent 72%),
  radial-gradient(55% 40% at 96% 32%,rgba(30,168,152,.18),transparent 72%),
- radial-gradient(70% 45% at 15% 94%,color-mix(in srgb,var(--brand2) 60%,transparent),transparent 72%),var(--bg)}
+ radial-gradient(70% 45% at 15% 94%,rgba(var(--brand2-rgb),.6),transparent 72%),var(--bg)}
 .study .sthd .iconbtn,.study .sthd span{color:#fff}.study .stbar{background:rgba(255,255,255,.18)}
 .study .strate p{color:#fff;opacity:.85}
 .study.on{display:flex}
@@ -883,11 +883,11 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .fcw{flex:1;display:flex;align-items:center;justify-content:center;padding:14px 0;perspective:1400px;-webkit-perspective:1400px;min-height:300px}
 .fc{position:relative;width:100%;min-height:320px;cursor:pointer;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
 .fc.flip{transform:rotateY(180deg)}
-.fcf,.fcb{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,transparent),color-mix(in srgb,var(--card) 84%,transparent));-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.55);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(19,34,58,.06),0 1px 2px rgba(10,14,28,.10),0 8px 18px rgba(10,14,28,.16),0 22px 44px rgba(10,14,28,.18);padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
+.fcf,.fcb{position:absolute;inset:0;background:linear-gradient(180deg,rgba(var(--card-rgb),.92),rgba(var(--card-rgb),.84));-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2);border:1px solid rgba(255,255,255,.55);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(19,34,58,.06),0 1px 2px rgba(10,14,28,.10),0 8px 18px rgba(10,14,28,.16),0 22px 44px rgba(10,14,28,.18);padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:auto}
 .fcf{transform:rotateY(0deg)}.fcb{transform:rotateY(180deg)}
 :root[data-theme=dark] .fcf,:root[data-theme=dark] .fcb{border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 1px 2px rgba(0,0,0,.4),0 10px 22px rgba(0,0,0,.35),0 24px 48px rgba(0,0,0,.3)}
 .accs{display:flex;gap:10px;justify-content:center;margin-top:22px}.fcb .accs{margin:0 0 16px}
-.acc{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(10,14,28,.08);transition:transform .12s,background .15s}
+.acc{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(var(--ink-rgb),.14);background:rgba(var(--card-rgb),.7);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(10,14,28,.08);transition:transform .12s,background .15s}
 .acc:active{transform:scale(.96)}.acc svg{width:18px;height:18px;flex:none}
 .acc small{font-weight:600;color:var(--muted);font-size:12px}
 .acc.speaking{background:var(--accent);border-color:var(--accent);color:var(--brand)}.acc.speaking small{color:var(--brand)}
@@ -897,7 +897,7 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .fcf i{position:absolute;bottom:16px;left:0;right:0;font-size:13px;color:var(--muted);font-style:normal}
 .fcb b{font-size:22px;line-height:1.2;margin-top:12px}
 .fcb p{margin:10px 0 16px;font-size:17px;color:var(--ink);line-height:1.45}
-.fcex{display:flex;align-items:center;gap:10px;text-align:left;background:color-mix(in srgb,var(--soft) 80%,transparent);border-radius:14px;padding:10px 12px;width:100%}
+.fcex{display:flex;align-items:center;gap:10px;text-align:left;background:rgba(var(--soft-rgb),.8);border-radius:14px;padding:10px 12px;width:100%}
 .fcex span{flex:1;font-style:italic;font-size:15px;line-height:1.4}
 .stnav{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px}
 .stnav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .12s,opacity .15s}
@@ -1277,7 +1277,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root:not([data-theme=dark]){--bg:#eef1f5;--muted:#333f54}
 .puh small{color:var(--muted)}
 .pblock{border:1px solid rgba(255,255,255,.55)}:root[data-theme=dark] .pblock{border-color:rgba(255,255,255,.10)}
-.wdb button.ghost{border:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.wdb button.ghost{border:1px solid rgba(var(--ink-rgb),.3)}
 /* Vocabulary cards: one sober palette (ink + one blue accent) */
 .pstats.p4{grid-template-columns:repeat(4,1fr);gap:8px}
 .pstats .rv{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}.pstats .rv:active{transform:scale(.97)}
@@ -1301,17 +1301,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root:not([data-theme=dark]) .vproxy,:root:not([data-theme=dark]) .view.vtop,:root:not([data-theme=dark]) .view.vghost{background:linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
 :root:not([data-theme=dark]) .gsec,:root:not([data-theme=dark]) #tracks>.unit-title,:root:not([data-theme=dark]) #v-audio>h1,:root:not([data-theme=dark]) #v-saved>h1,:root:not([data-theme=dark]) #v-audio>.lead,:root:not([data-theme=dark]) #v-saved>.lead,:root:not([data-theme=dark]) #saved>.empty,:root:not([data-theme=dark]) #wordsBody>.back,:root:not([data-theme=dark]) #wordsBody>h1,:root:not([data-theme=dark]) #wordsBody>.lead,:root:not([data-theme=dark]) #wordsBody>.wexp,:root:not([data-theme=dark]) #progBody>.back,:root:not([data-theme=dark]) #progBody>h1,:root:not([data-theme=dark]) #progBody>.lead,:root:not([data-theme=dark]) #speakBody>.back,:root:not([data-theme=dark]) #speakBody>h1,:root:not([data-theme=dark]) #speakBody>.lead,:root:not([data-theme=dark]) #speakBody>.wexp,:root:not([data-theme=dark]) #laBody>.back,:root:not([data-theme=dark]) #laBody>h1,:root:not([data-theme=dark]) #laBody>.lead,:root:not([data-theme=dark]) #laBody>.wexp{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
 :root[data-theme=dark] body::before{background:
- radial-gradient(65% 40% at 10% 6%,color-mix(in srgb,var(--brand2) 70%,transparent),transparent 72%),
+ radial-gradient(65% 40% at 10% 6%,rgba(var(--brand2-rgb),.7),transparent 72%),
  radial-gradient(55% 40% at 96% 32%,rgba(30,168,152,.18),transparent 72%),
- radial-gradient(70% 45% at 15% 94%,color-mix(in srgb,var(--brand2) 60%,transparent),transparent 72%)}
-.stage{background:color-mix(in srgb,#9aa6b6 50%,transparent)}
-:root[data-theme=dark] .stage{background:color-mix(in srgb,#0b0f14 50%,transparent)}
+ radial-gradient(70% 45% at 15% 94%,rgba(var(--brand2-rgb),.6),transparent 72%)}
+.stage{background:rgba(154,166,182,.5)}
+:root[data-theme=dark] .stage{background:rgba(11,15,20,.5)}
 @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
   .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a,.wcard .go{-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-  .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a{background:color-mix(in srgb,var(--card) 84%,transparent);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 16px rgba(19,34,58,.10)}
+  .wcard,.ptile,.prow,.track,.unit,.lesson,.script,.tcard,.tres a{background:rgba(var(--card-rgb),.84);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 16px rgba(19,34,58,.10)}
   :root[data-theme=dark] .wcard,:root[data-theme=dark] .ptile,:root[data-theme=dark] .prow,:root[data-theme=dark] .track,:root[data-theme=dark] .unit,:root[data-theme=dark] .lesson,:root[data-theme=dark] .script,:root[data-theme=dark] .tcard,:root[data-theme=dark] .tres a{border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 16px rgba(0,0,0,.3)}
-  .wdeck,.punit,.pblock,.wgoal,.wsum div,.pstats>*{background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
-  .pill,.chips a,.opt{background:color-mix(in srgb,var(--card) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .wdeck,.punit,.pblock,.wgoal,.wsum div,.pstats>*{background:rgba(var(--card-rgb),.84);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .pill,.chips a,.opt{background:rgba(var(--card-rgb),.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 }
 /* phones: slimmer header and tool bars, so the page gets more room */
 @media (max-width:699px){
@@ -1330,7 +1330,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root{--glass:rgba(255,255,255,.76)}:root[data-theme=dark]{--glass:rgba(24,32,43,.74)}
 @supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
   .exin,.setin,.repin,.libin,.pop,.side,.mini,.vbar{background:var(--glass) !important;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}
-  .top{background:color-mix(in srgb,var(--brand) 93%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+  .top{background:rgba(var(--brand-rgb),.93);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
   @media (max-width:699px){.tabs{background:var(--glass) !important;-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7)}}
   .exsheet,.setsheet{background:rgba(10,18,30,.28) !important;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
   .exin,.setin,.repin,.pop{box-shadow:0 -8px 32px rgba(10,18,30,.22),inset 0 1px 0 rgba(255,255,255,.55)}
@@ -1352,6 +1352,81 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root[data-theme=dark] .pill.on{background:linear-gradient(#25282c,#33373c);color:#fff}
 .pp{border-radius:6px;width:48px;height:38px;background:linear-gradient(#4a4f56,#2c3035);border:1px solid #1e2124}
 input[type=range]{accent-color:#555a61}
+
+/* ===== iPad fixes (v364) ===================================================================== */
+/* activity buttons on the page: always a round button with its icon. A <button> keeps some inner padding of its own;
+   zoomed in, the button got smaller than that padding and turned into a flat blob with no icon */
+.hs{padding:0;margin:0;min-width:0;min-height:0;-webkit-appearance:none;appearance:none;box-sizing:border-box;line-height:0;
+  width:calc(var(--hsz,34px) * var(--zf,1) / var(--s,1) / var(--z,1));height:calc(var(--hsz,34px) * var(--zf,1) / var(--s,1) / var(--z,1));
+  border:solid #fff;border-width:calc(2px * var(--zf,1) / var(--s,1) / var(--z,1))}
+.hs svg{position:absolute;left:21%;top:21%;width:58%;height:58%}
+.pagewrap.smallbook .hs{--hsz:21px;border-width:0;width:calc(var(--hsz) * var(--zf,1) / var(--s,1) / var(--z,1));height:calc(var(--hsz) * var(--zf,1) / var(--s,1) / var(--z,1))}
+.pagewrap.smallbook .hs.aud{--hsz:30px;border:solid #fff;border-width:calc(2px * var(--zf,1) / var(--s,1) / var(--z,1));width:calc(var(--hsz) * var(--zf,1) / var(--s,1) / var(--z,1));height:calc(var(--hsz) * var(--zf,1) / var(--s,1) / var(--z,1))}
+.pagewrap.smallbook .hs.aud svg{left:19%;top:19%}
+/* sharp zoom: when the fingers stop, the page is laid out at its real zoomed size (--zf) instead of being a small picture stretched */
+.page{width:calc(640px * var(--zf,1))}
+.page img{width:calc(640px * var(--zf,1))}
+.page > .ink,.page > .noteLayer{transform-origin:0 0;transform:scale(var(--zf,1))}
+.page > .noteLayer{position:absolute;left:0;top:0;width:640px;height:0;z-index:2}
+/* one wide page that scrolls with the screen (tablet upright, desktop) */
+.stage.wide{touch-action:pan-y;overflow:visible}
+body.widepg{height:auto;min-height:100%}
+/* units menu: the photo always fills its box (older Safari left it squashed at the bottom of the box) */
+.ut .uth img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.side .tb.ubtn .ulbl{display:none}
+/* tablets and bigger screens */
+@media (min-width:700px){
+  /* home: the four practice cards in one row, each one a clear white card */
+  .ptiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .ptiles>.ptile{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px 14px 14px;min-height:132px;background:rgba(var(--card-rgb),.94);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(10,18,30,.12),0 10px 24px rgba(10,18,30,.22)}
+  .ptiles>.ptile .pti{width:50px;height:50px;border-radius:14px}.ptiles>.ptile .pti svg{width:27px;height:27px}
+  .ptiles>.ptile .ptt{flex:none;width:100%}.ptiles>.ptile .ptt b{font-size:16px}.ptiles>.ptile .ptt small{font-size:13px;margin-top:4px}
+  :root[data-theme=dark] .ptiles>.ptile{border-color:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.35)}
+  .gsec{font-size:15px;margin:20px 0 10px}
+}
+/* landscape tablets / desktops: the units menu opens right under the page bar (it used to open below the tool column, almost off the screen) */
+@media (min-width:900px) and (orientation:landscape){
+  .umin{max-width:1240px;padding-left:96px;padding-right:96px}
+  .ugrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ut:nth-child(4n+1),.ut:nth-child(4n){--ox:50%}.ut:nth-child(6n+1){--ox:22%}.ut:nth-child(6n){--ox:78%}
+  .ut small{font-size:11px}.ut b{font-size:13.5px}
+}
+/* phone on its side: the units menu fits the low screen (two rows), nothing is cut off */
+body.lowland .umenu{max-height:calc(100vh - var(--menuTop,42px) - 6px);max-height:calc(100dvh - var(--menuTop,42px) - 6px)}
+body.lowland .umin{max-width:none;padding:8px 16px 2px}
+body.lowland .umh{margin:0 4px 8px}body.lowland .umh b{font-size:18px}
+body.lowland .ugrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+body.lowland .ut .uth{aspect-ratio:16/10}
+body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lowland .ut:nth-child(6n+1){--ox:22%}body.lowland .ut:nth-child(6n){--ox:78%}
+/* tablet held upright (iPad) */
+@media (min-width:700px) and (orientation:portrait){
+  /* reader: the page takes the whole width; bigger buttons on the page */
+  .stage{padding:8px 8px 18px}
+  .page{--hsz:44px}
+  .pagewrap.smallbook .hs{--hsz:28px}.pagewrap.smallbook .hs.aud{--hsz:36px}
+  /* tool bar: Units sits on the left, with its name, and opens downwards from there */
+  .side{padding:4px 10px !important;min-height:48px;align-items:center}
+  .side .tb.ubtn{position:absolute;left:10px;top:4px;width:auto !important;height:40px !important;padding:0 11px 0 12px;gap:7px;margin:0 !important;border-radius:12px}
+  .side .tb.ubtn .ulbl{display:inline;font:700 15px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:.01em}
+  .side .tb.ubtn svg{width:21px;height:21px}.side .tb.ubtn svg.chev{width:14px;height:14px}
+  .vbar .vb{width:48px;height:46px}.vbar .vb svg{width:26px;height:26px}.vbar .lbl{font-size:15.5px}
+  /* contents list: opens on the left, under its button, with bigger rows */
+  #toc.pop{left:10px;right:auto;margin:0;width:min(480px,calc(100vw - 20px));max-width:none}
+  .pop a,.pop button.it{font-size:17px;padding:14px 12px;gap:12px}
+  .pop h3{font-size:16px;margin:8px 12px 10px}
+  .pop a span,.pop button.it span{min-width:34px}
+  #audioPop.pop{max-width:520px}
+  /* units menu: uses all the room down to the tabs; every unit gets a large picture, nothing squashed.
+     The picture height is worked out from the screen height (3 rows), so it never depends on how a browser stretches boxes */
+  .umenu{max-height:calc(100vh - var(--menuTop,182px) - 76px);max-height:calc(100dvh - var(--menuTop,182px) - 76px)}
+  .umin{max-width:none;padding:18px 22px 4px}
+  .umh{margin:2px 4px 16px}.umh small{font-size:12px}.umh b{font-size:28px}.umh span{font-size:14px}
+  .ugrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+  .ut{gap:3px}
+  .ut .uth{aspect-ratio:auto;height:calc((100vh - var(--menuTop,182px) - 446px) / 3);height:calc((100dvh - var(--menuTop,182px) - 446px) / 3);min-height:96px;border-radius:16px;margin-bottom:5px}
+  .ut small{font-size:12px !important}.ut b{font-size:15px !important;min-height:2.5em}
+  .ut em{font-size:11px;padding:4px 9px}
+}
 </style>
 </head>
 <body>
@@ -1441,7 +1516,7 @@ input[type=range]{accent-color:#555a61}
 </nav>
 
 <div class="side" id="side">
-  <button class="tb ubtn" id="unitsBtn" aria-label="All units" aria-expanded="false" aria-controls="uMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="tb ubtn" id="unitsBtn" aria-label="All units" aria-expanded="false" aria-controls="uMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span class="ulbl">Units</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   <button class="tb play" id="sideAudio" aria-label="Audio on this page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></button>
   <button class="tb teach" id="sideTeach" aria-label="Teacher's notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/></svg></button>
   <button class="tb" data-tool="pen" aria-label="Pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3-1 4-4 6-6l9-9a2 2 0 0 0-3-3l-9 9c-2 2-5 3-6 6"/></svg></button>
@@ -2617,6 +2692,12 @@ function sharpen(){
     const r = im.getBoundingClientRect(), seen = r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight;
     const want = seen ? pageSrc(pg) : pageSrc(pg, 1);   // zoomed into one page of a spread: only that page gets the big copy (memory on older iPads)
     if (im.getAttribute('src') === want || im.dataset.want === want) return;
+    if (pg.hd && want.indexOf('pages/vec/') === 0){
+      const mid = `pages/hd/p${String(pnum(pg)).padStart(3, '0')}-2560.webp?v=${pg.hd}`;
+      if (im.getAttribute('src') !== mid && im.dataset.mid !== mid){ im.dataset.mid = mid;
+        const pm = new Image(); pm.onload = () => { if (im.isConnected && im.dataset.want === want && im.getAttribute('src') !== want) im.src = mid; };
+        pm.onerror = () => { delete im.dataset.mid; }; pm.src = mid; }
+    }
     im.dataset.want = want;
     const pre = new Image();
     pre.onload = () => { if (im.isConnected && im.dataset.want === want) im.src = want; };
@@ -2630,7 +2711,8 @@ const viewKey = () => lowLand() ? 'viewModeLand' : canSpread() ? 'viewMode' : 'v
 const onePage = () => store.get(viewKey(), lowLand() || canSpread() ? 'two' : 'one') === 'one';
 const wantSpread = () => !onePage();
 const lowLand = () => window.innerWidth > window.innerHeight && window.innerHeight <= 520;   /* a phone turned on its side: the whole open book fits the screen, nothing to scroll; one thin bar */
-const wideOne = () => !lowLand() && canSpread() && onePage() && !document.body.classList.contains('fs');   /* one big page, fitted to the width: the reader scrolls down */
+const tallTab = () => window.innerWidth >= 700 && window.innerHeight > window.innerWidth;   /* a tablet held upright (iPad): the page takes the whole width */
+const wideOne = () => !lowLand() && (canSpread() || tallTab()) && onePage() && !document.body.classList.contains('fs');   /* one big page, fitted to the width: the reader scrolls down */
 const VM1 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="1.5"/></svg>', VM2 = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4" width="9.5" height="16" rx="1.2"/><rect x="12" y="4" width="9.5" height="16" rx="1.2"/></svg>';
 function viewSync(){ const b = $('viewBtn'); if (!b) return; const one = onePage(); b.innerHTML = one ? VM2 : VM1; b.setAttribute('aria-label', one ? 'Show two pages, like an open book' : 'Show one page'); b.title = one ? 'Open book · two pages' : 'One page'; }
 function spreadOf(i){
@@ -2781,34 +2863,52 @@ function bounds(z){
   return { ax, ay };
 }
 const clampv = (v, [a, b]) => Math.max(a, Math.min(b, v));
+const ZFMAX = 6;   // the page is laid out up to 6× its size; beyond that the last bit is scaled
+/* one wide page (tablet upright, desktop): at normal size the whole page scrolls with the screen; as soon as it is zoomed
+   the stage becomes a fixed window, so the page can be moved with one finger in every direction. Nothing jumps:
+   the scroll that was there goes into the page position. */
+function wideZoom(enter){
+  const st = $('stage'); if (!st) return;
+  const idle = V.zoom === 1 && !V.tx && !V.ty && !animT.on;   // back at normal size and nothing moving
+  const wz = wideOne() && (enter === true || V.zoom > 1.01 || (!!V.wz && !idle)); if (wz === !!V.wz) return;
+  V.wz = wz;
+  if (wz){ const sy = window.scrollY || 0; st.classList.remove('wide'); document.body.classList.remove('widepg'); if (V.winH) st.style.height = V.winH + 'px'; window.scrollTo(0, 0); V.ty -= sy; }
+  else if (wideOne()){ st.classList.add('wide'); document.body.classList.add('widepg'); if (V.wideH) st.style.height = V.wideH + 'px'; }
+}
 function applyT(){
   const w = $('pagewrap'); if (!w) return;
   if (!isFinite(V.zoom) || V.zoom <= 0 || !isFinite(V.tx) || !isFinite(V.ty)){ V.zoom = 1; V.tx = V.ty = 0; }
+  wideZoom();
+  if (V.zf && V.zf !== 1){ V.zf = 1; w.style.setProperty('--zf', 1); }
   w.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate3d(${V.tx}px,${V.ty}px,0) scale(${V.zoom})`; w.style.setProperty('--z', Math.max(1, V.zoom * .75));
   V.scale = V.base * V.zoom;
   clearTimeout(applyT.h); applyT.h = setTimeout(() => {      // the finger has stopped: redraw sharp, then pick the page size
     const w2 = $('pagewrap'); if (!w2) return;
-    if (w2.style.transform) w2.style.transform = `translate(${V.tx}px,${V.ty}px) scale(${V.zoom})`;
+    const zf = V.zoom > 1.01 ? Math.min(V.zoom, ZFMAX) : 1, rest = V.zoom / zf;
+    V.zf = zf; w2.style.setProperty('--zf', zf);
+    w2.style.transform = V.zoom === 1 && !V.tx && !V.ty ? '' : `translate(${V.tx}px,${V.ty}px)` + (Math.abs(rest - 1) > .001 ? ` scale(${rest})` : '');
     sharpen();
   }, 160);
-  $('zoomOut').classList.toggle('on', V.zoom > 1.01);
+  $('zoomOut').classList.toggle('on', V.zoom > 1.01); $('stage').classList.toggle('zoomed', V.zoom > 1.01);
 }
 function settle(dur = 220){
   const z = V.zoom < 1.05 ? 1 : Math.min(MAXZ, V.zoom), b = bounds(z);
   animT(z, z === 1 ? 0 : clampv(V.tx, b.ax), z === 1 ? 0 : clampv(V.ty, b.ay), dur);
 }
 function animT(z, tx, ty, dur, done){
-  cancelAnimationFrame(animT.r);
+  cancelAnimationFrame(animT.r); animT.on = true;
   const z0 = V.zoom, x0 = V.tx, y0 = V.ty, t0 = performance.now();
   const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
     V.zoom = z0 + (z - z0) * e; V.tx = x0 + (tx - x0) * e; V.ty = y0 + (ty - y0) * e; applyT();
-    if (k < 1) animT.r = requestAnimationFrame(step); else { if (z === 1) { V.tx = V.ty = 0; applyT(); } done && done(); } };
+    if (k < 1) animT.r = requestAnimationFrame(step); else { animT.on = false; if (z === 1) { V.tx = V.ty = 0; applyT(); } done && done(); } };
   animT.r = requestAnimationFrame(step);
 }
 /* zoom to z keeping the screen point (cx, cy) still */
 function zoomAt(z, cx, cy, anim){
-  const st = $('stage'), r = st.getBoundingClientRect(), w = $('pagewrap');
+  const st = $('stage'), w = $('pagewrap');
   z = isFinite(z) ? Math.max(1, Math.min(MAXZ, z)) : 1;
+  if (z > 1.01) wideZoom(true);   // a wide page turns into a window before anything is measured
+  const r = st.getBoundingClientRect();
   cx = cx ?? r.left + st.clientWidth / 2; cy = cy ?? r.top + st.clientHeight / 2;
   const px = cx - r.left - w.offsetLeft, py = cy - r.top - w.offsetTop;   // point in stage-local layout coords
   const ux = (px - V.tx) / V.zoom, uy = (py - V.ty) / V.zoom;            // same point in unzoomed page coords
@@ -2823,17 +2923,19 @@ function fit(){
   st.style.height = Math.max(280, window.innerHeight - (st.getBoundingClientRect().top + window.scrollY) - tabs) + 'px';
   const n = V.spread ? 2 : 1;
   const FS = document.body.classList.contains('fs'), WIDE = wideOne();
-  st.classList.toggle('wide', WIDE);
+  const WIN = WIDE && !!V.wz;   // zoomed in on a wide page: the stage is a window again
+  st.classList.toggle('wide', WIDE && !WIN); document.body.classList.toggle('widepg', WIDE && !WIN);
   const LOW = lowLand(); if (document.body.classList.contains('lowland') !== LOW){ document.body.classList.toggle('lowland', LOW); requestAnimationFrame(placeBars); }
   const cs = getComputedStyle(st), px = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0), py = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
-  const base = WIDE ? Math.min(2, (Math.min(st.clientWidth - px - 150, 780)) / PW) : Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
+  const base = WIDE ? Math.min(2, (tallTab() ? st.clientWidth - px : Math.min(st.clientWidth - px - 150, 780)) / PW) : Math.min(2, (st.clientWidth - (FS ? 4 : px)) / (PW * n), (st.clientHeight - (FS ? 80 : py)) / PH);
   if (!isFinite(base) || base < 0.12 || st.clientWidth < 120){            // the screen was momentarily collapsed (toolbar, rotation, gesture): never shrink the page to a speck, try again
     clearTimeout(fit.rt); if ((fit.tries = (fit.tries || 0) + 1) < 12) fit.rt = setTimeout(fit, 160); return; }
   fit.tries = 0;
-  if (WIDE) st.style.height = Math.ceil(PH * base + py + 24) + 'px';
+  V.wideH = Math.ceil(PH * base + py + 24); V.winH = parseFloat(st.style.height) || 0;
+  if (WIDE && !WIN) st.style.height = V.wideH + 'px';
   V.base = base; V.scale = base * V.zoom;
   wrap.querySelectorAll('.page').forEach((pg, j) => {
-    pg.style.transform = `scale(${base})`; pg.style.height = PH + 'px'; pg.style.left = (j * PW * base) + 'px'; pg.style.setProperty('--s', base); });
+    pg.style.transform = `scale(${base})`; pg.style.height = `calc(${PH}px * var(--zf,1))`; pg.style.left = `calc(${j * PW * base}px * var(--zf,1))`; pg.style.setProperty('--s', base); });
   wrap.style.width = (PW * base * n) + 'px'; wrap.style.height = (PH * base) + 'px';
   wrap.classList.toggle('spread', V.spread);
   wrap.classList.toggle('smallbook', V.spread && (!canSpread() || lowLand()));
@@ -3010,7 +3112,7 @@ function syncInline(){
 function bindViewer(){
   $('pgPrev').onclick = () => turn(-1);
   $('pgNext').onclick = () => turn(1);
-  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set(viewKey(), one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? (canSpread() && !lowLand() ? 'One large page · scroll down to read' : 'One page') : (canSpread() ? 'Open book · two pages' : 'Open book · two pages · pinch or turn the phone to read')); };
+  viewSync(); $('viewBtn').onclick = () => { const one = !onePage(); store.set(viewKey(), one ? 'one' : 'two'); V.zoom = 1; V.tx = V.ty = 0; viewSync(); showPage(V.page); toast(one ? ((canSpread() || tallTab()) && !lowLand() ? 'One large page · scroll down to read' : 'One page') : (canSpread() ? 'Open book · two pages' : 'Open book · two pages · pinch or turn the phone to read')); };
   $('zoomBtn').onclick = () => { const z = V.zoom < 1.5 ? 2 : V.zoom < 2.7 ? 3 : 1; setZoom(z); if (z === 2) toast('Pinch, drag and double-tap to read'); };
   $('tocBtn').onclick = () => {
     const vis = visible();
@@ -3031,7 +3133,7 @@ function bindViewer(){
   st.addEventListener('pointerdown', e => {
     if (skip(e) || e.button > 0) return;
     if (e.isPrimary && pts.size) { pts.clear(); pin = pan = null; }   // a new first finger = a new gesture
-    cancelAnimationFrame(animT.r);
+    cancelAnimationFrame(animT.r); animT.on = false;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     try { st.setPointerCapture(e.pointerId); } catch {}
     if (pts.size === 2){
@@ -3619,7 +3721,8 @@ const SKINS = [['Navy', '#13223a', '#1f3a5c'], ['Royal', '#12306b', '#1d4a9c'], 
 let skinOpen = false;
 function skinGet(){ const k = store.get('skin', null); return k && k.b ? { on: k.on !== false, b: k.b, b2: k.b2 } : { on: false, b: '#13223a', b2: '#1f3a5c' }; }
 function skinApply(){ const k = skinGet(), r = document.documentElement.style;
-  if (k.on){ r.setProperty('--brand', k.b); r.setProperty('--brand2', k.b2); } else { r.removeProperty('--brand'); r.removeProperty('--brand2'); }   // off: the original navy
+  const h = x => { x = parseInt(String(x).slice(1), 16); return (x >> 16) + ',' + (x >> 8 & 255) + ',' + (x & 255); };
+  if (k.on){ r.setProperty('--brand', k.b); r.setProperty('--brand2', k.b2); r.setProperty('--brand-rgb', h(k.b)); r.setProperty('--brand2-rgb', h(k.b2)); } else { ['--brand', '--brand2', '--brand-rgb', '--brand2-rgb'].forEach(p => r.removeProperty(p)); }   // off: the original navy
   skinMeta(); }
 function skinMeta(){ const d = document.documentElement.dataset.theme === 'dark', k = skinGet(); document.querySelector('meta[name=theme-color]').content = d ? '#0b1018' : k.on ? k.b : '#13223a'; }
 function renderSkins(){ const k = skinGet(), name = (SKINS.find(x => x[1] === k.b) || SKINS[0])[0], open = skinOpen && k.on;
@@ -3801,7 +3904,8 @@ function placeBars(){
     document.documentElement.style.setProperty('--sideTop', Math.round(r.top + (r.height - sh) / 2) + 'px');
     document.documentElement.style.setProperty('--menuTop', Math.round(r.bottom) + 'px'); return; }
   document.documentElement.style.setProperty('--sideTop', Math.round(y) + 'px');
-  document.documentElement.style.setProperty('--menuTop', Math.round(y + ($('side').offsetHeight || 46)) + 'px');
+  const col = getComputedStyle($('side')).flexDirection === 'column';   // wide screens: the tools are a column on the left, the menu opens under the page bar
+  document.documentElement.style.setProperty('--menuTop', Math.round(col ? y : y + ($('side').offsetHeight || 46)) + 'px');
 }
 addEventListener('resize', () => requestAnimationFrame(placeBars));
 addEventListener('scroll', () => requestAnimationFrame(placeBars), {passive: true});
@@ -3968,8 +4072,10 @@ $('uGrid').addEventListener('click', e => { if (waveDragged){ e.stopPropagation(
    when the finger nears its top or bottom edge, and only a tap chooses a row. */
 function fitPop(el){   // the list uses all the room down to the bottom tabs, so every row can be reached
   const top = parseFloat(getComputedStyle(el).top) || 0, nav = document.querySelector('.tabs'),
-        bottom = nav && nav.offsetParent !== null ? nav.getBoundingClientRect().top : innerHeight;
-  el.style.maxHeight = Math.max(180, bottom - top - 10) + 'px';
+        nr = nav ? nav.getBoundingClientRect() : null,
+        bottom = nr && nr.height && nr.top > innerHeight / 2 ? nr.top : innerHeight,   // the tabs are fixed at the bottom (offsetParent is always null for them)
+        cs = getComputedStyle(el), extra = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 2;
+  el.style.maxHeight = Math.max(180, bottom - top - 10 - (cs.boxSizing === 'border-box' ? 0 : extra)) + 'px';
   el.style.touchAction = 'none';   // every slide goes to the magnifier; a long list scrolls by itself when the finger nears the top or bottom edge
 }
 addEventListener('resize', () => document.querySelectorAll('.pop.on').forEach(fitPop));
