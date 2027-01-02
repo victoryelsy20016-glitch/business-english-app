@@ -709,7 +709,7 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
   .top .iconbtn{width:48px;min-width:48px}.top .iconbtn svg{width:28px;height:28px}
   .tabs a{width:104px;font-size:13px}.tabs a svg{width:28px;height:28px}
   #v-audio,#v-search,#v-saved{max-width:640px;margin-left:auto;margin-right:auto}
-  #v-words,#v-speak,#v-analytics,#v-progress{max-width:720px;margin-left:auto;margin-right:auto}
+  #v-words,#v-speak,#v-shadow,#v-analytics,#v-progress{max-width:720px;margin-left:auto;margin-right:auto}
   .vbar .vb svg{width:26px;height:26px}
   .side .tb{width:52px !important;height:50px !important}.side .tb svg{width:26px;height:26px}
 }
@@ -944,6 +944,44 @@ body.lowland:has(#v-unit.on) main{padding-bottom:0}
 .spbar button.main{background:#fff;border-color:#fff;color:#13223a}
 .speakend .stend,.speakend .stend>span:not(.ic){color:#fff}
 .pbtag{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.pbtag b{font-weight:700}.pbtag span{color:var(--muted);text-align:right}
+/* ===== Shadowing (shadow.js) ===== */
+@media (max-width:699px){.ptile.shw{grid-column:1/-1}}
+@media (min-width:700px) and (max-width:900px){.ptiles .ptile .ptt b{font-size:13.5px!important}}
+#shadowBody .shc{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:84px;transition:transform .12s}
+#shadowBody .shc:active{transform:scale(.98)}
+.shc>span:nth-child(2){flex:1;min-width:0}.shc small{display:block;font-size:12.5px;font-weight:700;color:var(--muted)}
+.shc b{display:block;font-size:16px;line-height:1.25;margin:2px 0}.shc em{display:block;font-style:normal;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.shc .go{flex:none;width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}.shc .go svg{width:18px;height:18px}
+.shc .go.ok{background:var(--soft);color:var(--brand)}:root[data-theme=dark] .shc .go{background:#2a4a74}:root[data-theme=dark] .shc .go.ok{color:#9cc0ec}
+#shIn{max-width:760px;overflow:hidden}
+#shIn .sthd b{flex:1;min-width:0;color:#fff;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shtx{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--card);color:var(--ink);border-radius:20px;padding:18px 18px 40px;margin:10px 0 12px;box-shadow:0 18px 40px rgba(10,14,28,.18)}
+.shl{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:8px 0}
+.shl>b{font-size:13.5px;font-weight:800;line-height:30px;color:var(--c)}
+.shl p{margin:0;font-size:19px;line-height:30px}
+.shp{cursor:pointer;border-radius:6px;transition:opacity .2s}
+.shp i{font-style:normal;border-radius:5px;padding:2px 1px;margin:0 -1px;transition:background-color .12s,color .12s}
+.shp i.done{background:color-mix(in srgb,var(--c) 15%,transparent)}
+.shp i.now{background:var(--c);color:#fff}
+:root[data-theme=dark] .shp i.now{color:#10151c}
+.shtx.shrep .shp:not(.cur){opacity:.45}
+.c0{--c:#1f5fa8}.c1{--c:#b4472b}.c2{--c:#5b4a3a}.c3{--c:#46566c}
+:root[data-theme=dark] .c0{--c:#8fbdf0}:root[data-theme=dark] .c1{--c:#f0a088}:root[data-theme=dark] .c2{--c:#d9c3a5}:root[data-theme=dark] .c3{--c:#b4c2d4}
+.shturn{flex:none;min-height:24px;text-align:center;color:#fff;font-size:15px;font-weight:700;margin-bottom:8px}
+.shturn u{display:block;text-decoration:none;height:4px;border-radius:2px;background:rgba(255,255,255,.2);max-width:220px;margin:6px auto 0;overflow:hidden}
+.shturn u i{display:block;height:100%;background:var(--accent);transform-origin:left;animation:shfill linear both}
+@keyframes shfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.shseg{flex:none;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.shseg button{min-height:44px;border:none;border-radius:999px;background:none;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.shseg button.on{background:#fff;color:#13223a}
+.shct{flex:none;display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:14px;margin-top:12px}
+.shct button{border:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.14);border-radius:999px;min-width:48px;height:48px;display:grid;place-items:center;font:inherit;font-weight:700;font-size:15px}
+.shct svg{width:22px;height:22px}.shct .pl{width:68px;height:68px;background:var(--accent);color:#13223a}.shct .pl svg{width:30px;height:30px}
+.shct .sp{justify-self:start;padding:0 14px}
+#shIn button:focus-visible,.shc:focus-visible,.shp:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:480px){.shtx{padding:14px 14px 32px}.shl{grid-template-columns:minmax(0,1fr);gap:0}.shl>b{line-height:22px}.shl p{font-size:18px;line-height:29px}}
+@media (max-height:480px){.shtx{margin:6px 0}.shct{margin-top:6px}.shct .pl{width:48px;height:48px}.shseg button{min-height:36px}}
+@media (prefers-reduced-motion:reduce){.shp i,.shp{transition:none}}
 /* ===== Extra practice and review (bank.js) ===== */
 .spc.dr{text-align:left;padding:44px 18px 20px}.spc.dr>small{left:18px;right:18px;text-align:left}
 .drq{margin:6px 0 0;font-size:clamp(19px,5.4vw,23px);line-height:1.4;font-weight:700;overflow-wrap:anywhere}
@@ -1299,7 +1337,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root:not([data-theme=dark]) .wdone{background:#eef4fb;color:var(--brand)}
 :root:not([data-theme=dark]) .lv.l0,:root:not([data-theme=dark]) .lv.l1,:root:not([data-theme=dark]) .lv.l2{background:var(--soft);color:var(--muted)}:root:not([data-theme=dark]) .lv.l3{background:var(--brand);color:#fff}
 :root:not([data-theme=dark]) .vproxy,:root:not([data-theme=dark]) .view.vtop,:root:not([data-theme=dark]) .view.vghost{background:linear-gradient(180deg,#4a5a72 0%,#3a485e 55%,#2f3b50 100%)}
-:root:not([data-theme=dark]) .gsec,:root:not([data-theme=dark]) #tracks>.unit-title,:root:not([data-theme=dark]) #v-audio>h1,:root:not([data-theme=dark]) #v-saved>h1,:root:not([data-theme=dark]) #v-audio>.lead,:root:not([data-theme=dark]) #v-saved>.lead,:root:not([data-theme=dark]) #saved>.empty,:root:not([data-theme=dark]) #wordsBody>.back,:root:not([data-theme=dark]) #wordsBody>h1,:root:not([data-theme=dark]) #wordsBody>.lead,:root:not([data-theme=dark]) #wordsBody>.wexp,:root:not([data-theme=dark]) #progBody>.back,:root:not([data-theme=dark]) #progBody>h1,:root:not([data-theme=dark]) #progBody>.lead,:root:not([data-theme=dark]) #speakBody>.back,:root:not([data-theme=dark]) #speakBody>h1,:root:not([data-theme=dark]) #speakBody>.lead,:root:not([data-theme=dark]) #speakBody>.wexp,:root:not([data-theme=dark]) #laBody>.back,:root:not([data-theme=dark]) #laBody>h1,:root:not([data-theme=dark]) #laBody>.lead,:root:not([data-theme=dark]) #laBody>.wexp{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
+:root:not([data-theme=dark]) .gsec,:root:not([data-theme=dark]) #tracks>.unit-title,:root:not([data-theme=dark]) #v-audio>h1,:root:not([data-theme=dark]) #v-saved>h1,:root:not([data-theme=dark]) #v-audio>.lead,:root:not([data-theme=dark]) #v-saved>.lead,:root:not([data-theme=dark]) #saved>.empty,:root:not([data-theme=dark]) #wordsBody>.back,:root:not([data-theme=dark]) #wordsBody>h1,:root:not([data-theme=dark]) #wordsBody>.lead,:root:not([data-theme=dark]) #wordsBody>.wexp,:root:not([data-theme=dark]) #progBody>.back,:root:not([data-theme=dark]) #progBody>h1,:root:not([data-theme=dark]) #progBody>.lead,:root:not([data-theme=dark]) #speakBody>.back,:root:not([data-theme=dark]) #shadowBody>.back,:root:not([data-theme=dark]) #speakBody>h1,:root:not([data-theme=dark]) #shadowBody>h1,:root:not([data-theme=dark]) #speakBody>.lead,:root:not([data-theme=dark]) #shadowBody>.lead,:root:not([data-theme=dark]) #speakBody>.wexp,:root:not([data-theme=dark]) #shadowBody>.wexp,:root:not([data-theme=dark]) #laBody>.back,:root:not([data-theme=dark]) #laBody>h1,:root:not([data-theme=dark]) #laBody>.lead,:root:not([data-theme=dark]) #laBody>.wexp{color:#fff;text-shadow:0 1px 3px rgba(10,14,28,.55)}
 :root[data-theme=dark] body::before{background:
  radial-gradient(65% 40% at 10% 6%,rgba(var(--brand2-rgb),.7),transparent 72%),
  radial-gradient(55% 40% at 96% 32%,rgba(30,168,152,.18),transparent 72%),
@@ -1377,7 +1415,7 @@ body.widepg{height:auto;min-height:100%}
 /* tablets and bigger screens */
 @media (min-width:700px){
   /* home: the four practice cards in one row, each one a clear white card */
-  .ptiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .ptiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
   .ptiles>.ptile{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:16px 14px 14px;min-height:132px;background:rgba(var(--card-rgb),.94);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(10,18,30,.12),0 10px 24px rgba(10,18,30,.22)}
   .ptiles>.ptile .pti{width:50px;height:50px;border-radius:14px}.ptiles>.ptile .pti svg{width:27px;height:27px}
   .ptiles>.ptile .ptt{flex:none;width:100%}.ptiles>.ptile .ptt b{font-size:16px}.ptiles>.ptile .ptt small{font-size:13px;margin-top:4px}
@@ -1474,6 +1512,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
   <section class="view" id="v-words"><div id="wordsBody"></div></section>
 
   <section class="view" id="v-speak"><div id="speakBody"></div></section>
+  <section class="view" id="v-shadow"><div id="shadowBody"></div></section>
   <section class="view" id="v-analytics"><div id="laBody"></div></section>
   <section class="view" id="v-progress"><div id="progBody"></div></section>
 
@@ -1580,6 +1619,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
   <div id="setList"></div>
 </div></div>
 <div class="study" id="speak" role="dialog" aria-label="Pronunciation practice"><div class="stin" id="spIn"></div></div>
+<div class="study" id="shadow" role="dialog" aria-label="Shadowing"><div class="stin" id="shIn"></div></div>
 <div class="study" id="drill" role="dialog" aria-label="Extra practice"><div class="stin" id="drIn"></div></div>
 <div class="study" id="study" role="dialog" aria-label="Vocabulary cards"><div class="stin" id="stIn"></div></div>
 <div class="exsheet" id="exSheet" role="dialog" aria-label="Interactive exercise"><div class="exin">
@@ -1615,6 +1655,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
 <script src="book.js"></script>
 <script src="words.js"></script>
 <script src="pron.js"></script>
+<script src="shadow.js"></script>
 <script src="skills.js"></script>
 <script src="bank.js"></script>
 <script src="teacher.js"></script>
@@ -1854,7 +1895,8 @@ function practiceHTML(){
     <a class="ptile tap" href="#words"><span class="pti">${IC_CARDS}</span><span class="ptt"><b>Vocabulary cards</b><small class="${st.due ? 'alert' : allDone ? 'ok' : ''}">${esc(wsub)}</small></span>${st.due ? `<em class="pbadge hot">${st.due}</em>` : ''}</a>
     <a class="ptile tap" href="#progress"><span class="pti fl${s.today ? ' lit' : ''}">${IC_FLAME}</span><span class="ptt"><b>My progress</b><small>${esc(psub)}</small></span></a>
     ${PWORDS.length ? `<a class="ptile tap" href="#speak"><span class="pti">${IC_MIC}</span><span class="ptt"><b>Pronunciation</b><small>${esc(speakSub())}</small></span></a>` : ''}
-    ${LA_ON ? `<a class="ptile tap" href="#analytics"><span class="pti">${IC_CHART}</span><span class="ptt"><b>Language Analytics</b><small>${esc(laSub())}</small></span></a>` : ''}</div>`;
+    ${LA_ON ? `<a class="ptile tap" href="#analytics"><span class="pti">${IC_CHART}</span><span class="ptt"><b>Language Analytics</b><small>${esc(laSub())}</small></span></a>` : ''}
+    <a class="ptile tap shw" href="#shadow"><span class="pti">${IC_WAVE}</span><span class="ptt"><b>Shadowing</b><small>${esc(shadowSub())}</small></span></a></div>`;
 }
 /* Vocabulary view */
 function renderWords(){
@@ -2207,6 +2249,113 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('submit', e => { if (e.target.id === 'drForm'){ e.preventDefault(); const v = $('drInp').value.trim(); if (v) drillAnswer(v); } });
 document.addEventListener('keydown', e => { if (DRILL && e.key === 'Escape') closeDrill(); });
+
+/* ===== Shadowing (shadow.js) =====
+   The dialogues of the book with the time of every word: the word that sounds is coloured.
+   Two ways: listen and read without stops, or phrase by phrase with a pause to repeat. */
+const IC_WAVE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg>';
+const SH_RATES = [1, 0.85, 0.7];
+let SH = null;
+const shTrack = d => flat.find(t => t.id === d.id && t.src);
+const SHL = SHADOW.filter(shTrack);
+const shDone = id => store.get('shadow', []).includes(id);
+function shadowSub(){ const n = SHL.filter(d => shDone(d.id)).length; return n ? `${n} / ${SHL.length} dialogues practised` : 'Read, listen and repeat the dialogues'; }
+function shLen(d){ const a = d.lines[0][2], z = d.lines[d.lines.length - 1][2]; return fmt(Math.ceil(Math.max(...z) - a[0])); }
+function renderShadow(){
+  const units = [...new Set(SHL.map(d => d.unit))];
+  $('shadowBody').innerHTML = `<a class="back" href="#home">‹ Home</a><h1>Shadowing</h1>
+    <p class="wexp">First listen and follow the words. Then repeat phrase by phrase, and try to copy the rhythm of the voice.</p>
+    ${units.map(n => `<div class="gsec">Unit ${n} · ${esc(BOOK.units[n - 1].title)}</div>` + SHL.filter(d => d.unit === n).map(d => { const ok = shDone(d.id);
+      return `<button class="punit shc" data-shopen="${d.id}"><span class="pti">${IC_WAVE}</span><span><small>${d.id} · ${shLen(d)}${ok ? ' · Practised' : ''}</small><b>${esc(shTrack(d).title)}</b><em>${esc(d.about)}</em></span><span class="go${ok ? ' ok' : ''}">${ok ? CHECK : ICON_PLAY}</span></button>`; }).join('')).join('')}`;
+}
+function openShadow(id){
+  const d = SHL.find(x => x.id === id); if (!d) return;
+  if (!audio.paused) audio.pause(); caStop(); try { speechSynthesis.cancel(); } catch {}
+  const who = [...new Set(d.lines.map(l => l[0]))], W = [], P = [];
+  const html = d.lines.map(([sp, tx, T, cuts]) => {
+    const w = tx.split(' ');
+    return `<div class="shl c${who.indexOf(sp) % 4}"><b>${esc(sp)}</b><p>` + cuts.map((a, c) => {
+      const p = P.length, z = c + 1 < cuts.length ? cuts[c + 1] : w.length, ph = { a: W.length };
+      const h = w.slice(a, z).map((x, j) => { const s = T[(a + j) * 2], e = T[(a + j) * 2 + 1]; if (!e) return esc(x); W.push({ s, e, p }); return `<i>${esc(x)}</i>`; }).join(' ');
+      ph.z = W.length - 1; ph.s = W[ph.a].s; ph.e = W[ph.z].e; P.push(ph);
+      return `<span class="shp" role="button" tabindex="0" data-p="${p}">${h}</span>`; }).join(' ') + '</p></div>';
+  }).join('');
+  const au = new Audio(shTrack(d).src); au.preload = 'auto'; au.preservesPitch = true;
+  SH = { d, W, P, au, mode: 'read', p: 0, now: -1, r: 0, turn: 0, raf: 0, seek: true };
+  $('shIn').innerHTML = `<span class="dgrab"></span><div class="sthd"><button class="iconbtn" data-sh="close" aria-label="Close">${IC_X}</button><b>${esc(shTrack(d).title)}</b></div>
+    <div class="shtx" id="shTx">${html}</div><div class="shturn" id="shTurn" aria-live="polite"></div>
+    <div class="shseg"><button data-sh="read">Listen and read</button><button data-sh="rep">Repeat</button></div>
+    <div class="shct"><button class="sp" data-sh="rate" aria-label="Speed"></button><button data-sh="prev" aria-label="Previous phrase"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5v14L8 12zM5 5h2.4v14H5z"/></svg></button><button class="pl" data-sh="play"></button><button data-sh="next" aria-label="Next phrase"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5v14l11-7zM16.600 5H19v14h-2.400z"/></svg></button><span></span></div>`;
+  SH.el = [...$('shTx').querySelectorAll('.shp i')]; SH.pe = [...$('shTx').querySelectorAll('.shp')];
+  au.onended = () => shEnd(); au.ontimeupdate = () => shTick(); au.onplay = au.onpause = () => shUI();
+  au.onerror = () => { if (SH && SH.au === au) toast('The audio could not be loaded'); };
+  $('shadow').classList.add('on'); document.body.style.overflow = 'hidden'; shUI(); shMark(0, true);
+}
+function closeShadow(){
+  if (!SH) return; shStop(); SH.au.onerror = null; SH.au.removeAttribute('src'); SH = null;
+  $('shadow').classList.remove('on'); document.body.style.overflow = '';
+  if ($('v-shadow').classList.contains('on')) renderShadow(); renderGrid();
+}
+const shBusy = () => SH && (!SH.au.paused || SH.turn);
+function shUI(){
+  if (!SH) return; const q = s => $('shIn').querySelector(s), on = shBusy();
+  q('.pl').innerHTML = on ? ICON_PAUSE : ICON_PLAY; q('.pl').setAttribute('aria-label', on ? 'Pause' : 'Play'); q('.sp').textContent = SH_RATES[SH.r] + '×';
+  for (const m of ['read', 'rep']){ const b = q(`[data-sh="${m}"]`); b.classList.toggle('on', SH.mode === m); b.setAttribute('aria-pressed', SH.mode === m); }
+  $('shTx').classList.toggle('shrep', SH.mode === 'rep');
+}
+function shStop(){ clearTimeout(SH.turn); SH.turn = 0; cancelAnimationFrame(SH.raf); SH.au.pause(); $('shTurn').innerHTML = ''; }
+/* marks the phrase and keeps it in sight */
+function shMark(p, jump){
+  SH.p = p; SH.pe.forEach((e, i) => e.classList.toggle('cur', i === p));
+  const box = $('shTx'), e = SH.pe[p].closest('.shl').offsetHeight > box.clientHeight * .6 ? SH.pe[p] : SH.pe[p].closest('.shl');
+  const y = e.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight * .28;
+  box.scrollTo({ top: Math.max(0, y), behavior: jump || REDUCED() ? 'auto' : 'smooth' });
+}
+function shPaint(w, sound){   // w = last word heard; sound = it is being said now
+  if (w === SH.now && sound === SH.snd) return; SH.now = w; SH.snd = sound; const from = w < 0 ? 0 : SH.mode === 'rep' ? SH.P[SH.p].a : 0;
+  SH.el.forEach((e, i) => { e.classList.toggle('now', sound && i === w); e.classList.toggle('done', i >= from && (i < w || (i === w && !sound))); });
+}
+function shTick(){
+  const S = SH; if (!S || S.au.paused || S.au.seeking) return; const t = S.au.currentTime + .04;
+  let a = 0, z = S.W.length - 1, w = -1; while (a <= z){ const m = a + z >> 1; if (S.W[m].s <= t){ w = m; a = m + 1; } else z = m - 1; }
+  if (S.mode === 'rep'){ const P = S.P[S.p], nx = S.P[S.p + 1]; w = Math.max(P.a - 1, Math.min(w, P.z));
+    const stop = nx ? Math.min(P.e + .15, Math.max(P.e, nx.s - .05)) : P.e + .25;
+    if (t - .04 >= stop){ shPaint(P.z, false); shTurn(); return; }
+    shPaint(w, w >= P.a && t < S.W[w].e + .12); return; }
+  if (w >= 0 && S.W[w].p !== S.p) shMark(S.W[w].p);
+  shPaint(w, w >= 0 && t < S.W[w].e + .12);
+  if (t > S.W[S.W.length - 1].e + .5) shEnd();
+}
+function shLoop(){ if (!SH) return; shTick(); if (SH && !SH.au.paused) SH.raf = requestAnimationFrame(shLoop); }
+function shPlay(seek){
+  const S = SH; shStop(); if (seek || S.seek){ S.au.currentTime = Math.max(0, S.P[S.p].s - .08); S.seek = false; shPaint(S.mode === 'rep' ? -1 : S.P[S.p].a - 1, false); }
+  S.au.playbackRate = SH_RATES[S.r]; S.au.play().then(() => { if (SH === S) shLoop(); }).catch(() => { if (SH === S) shUI(); });
+}
+function shTurn(){            // the voice stops: time for the student to repeat the phrase
+  const S = SH, P = S.P[S.p]; cancelAnimationFrame(S.raf); S.au.pause(); S.seek = true;
+  const ms = Math.round(((P.e - P.s) / SH_RATES[S.r] * 1.25 + 1) * 1000);
+  $('shTurn').innerHTML = `Your turn: say it<u><i style="animation-duration:${ms}ms"></i></u>`;
+  S.turn = setTimeout(() => { if (SH !== S) return; S.turn = 0; if (S.p + 1 < S.P.length){ shMark(S.p + 1); shPlay(true); } else shEnd(); }, ms); shUI();
+}
+function shEnd(){
+  const S = SH; if (!S || S.ended) return; S.ended = true; shStop(); logDay();
+  const L = store.get('shadow', []); if (S.mode === 'rep' && !L.includes(S.d.id)) store.set('shadow', L.concat(S.d.id));
+  $('shTurn').textContent = S.mode === 'rep' ? 'Well done! Dialogue complete.' : 'Now try Repeat, phrase by phrase.';
+  const msg = $('shTurn').textContent; S.p = 0; S.seek = true; S.ended = false; shUI(); $('shTurn').textContent = msg;
+}
+function shGo(p){ const S = SH, on = shBusy(); shStop(); S.seek = true; shMark(Math.max(0, Math.min(S.P.length - 1, p))); if (on) shPlay(true); else { shPaint(S.mode === 'rep' ? -1 : S.P[S.p].a - 1, false); shUI(); } }
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-shopen]'); if (o){ openShadow(o.dataset.shopen); return; }
+  if (!SH) return; const ph = e.target.closest('#shTx .shp'); if (ph){ shStop(); shMark(+ph.dataset.p); shPlay(true); return; }
+  const b = e.target.closest('[data-sh]'); if (!b) return; const a = b.dataset.sh;
+  if (a === 'close') closeShadow();
+  else if (a === 'play'){ if (shBusy()){ shStop(); shUI(); } else { if (SH.p === 0 && SH.seek) shMark(0); shPlay(); } }
+  else if (a === 'prev') shGo(SH.p - 1); else if (a === 'next') shGo(SH.p + 1);
+  else if (a === 'rate'){ SH.r = (SH.r + 1) % SH_RATES.length; SH.au.playbackRate = SH_RATES[SH.r]; shUI(); }
+  else if (a !== SH.mode){ const on = shBusy(); shStop(); SH.mode = a; SH.seek = true; shMark(SH.p); shPaint(a === 'rep' ? -1 : SH.P[SH.p].a - 1, false); if (on) shPlay(true); shUI(); }
+});
+document.addEventListener('keydown', e => { if (!SH) return; if (e.key === 'Escape') closeShadow();
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('shp')){ e.preventDefault(); e.target.click(); } });
 
 /* ===== Pronunciation practice (pron.js) =====
    The device's own speech recognition says which word it understood; the tip explains what usually goes wrong in that word.
@@ -3877,7 +4026,7 @@ if ('mediaSession' in navigator){
 }
 function route(){
   const v = (location.hash.slice(1) || 'home');
-  let ok = ['home','book','audio','search','saved','words','speak','analytics','progress'].includes(v) ? v : 'home';
+  let ok = ['home','book','audio','search','saved','words','speak','shadow','analytics','progress'].includes(v) ? v : 'home';
   const m = v.match(/^unit-(\d+)$/);
   if (m && BOOK.units[m[1]-1]) ok = 'unit';
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + ok));
@@ -3888,9 +4037,10 @@ function route(){
   if (ok === 'home' || ok === 'book') renderGrid();
   if (ok === 'words') renderWords();
   if (ok === 'speak') renderSpeak();
+  if (ok === 'shadow') renderShadow();
   if (ok === 'analytics') renderAnalytics();
   if (ok === 'progress') renderProgress();
-  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok === 'words' || ok === 'speak' || ok === 'analytics' || ok === 'progress' ? 'home' : ok)));
+  document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.v === (ok === 'unit' ? 'book' : ok === 'words' || ok === 'speak' || ok === 'shadow' || ok === 'analytics' || ok === 'progress' ? 'home' : ok)));
   window.scrollTo(0,0);
   unitsMenu(false, true); requestAnimationFrame(placeBars);
 }
@@ -4566,6 +4716,7 @@ swipeClose($('repIn'), () => $('rep').classList.remove('on'));
   down($('tWelcome'), () => $('tWelcome').querySelector('.twin'), () => $('tWelcome').classList.remove('on'));
   down($('study'), () => $('stIn'), () => closeStudy(), true);
   down($('speak'), () => $('spIn'), () => closeSpeak(), true);
+  down($('shadow'), () => $('shIn'), () => closeShadow(), true);
   down($('drill'), () => $('drIn'), () => closeDrill(), true);
   const tw = $('tWelcome').querySelector('.twin'); if (tw && !tw.querySelector('.dgrab')) tw.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>');
   new MutationObserver(() => { const st = $('stIn'); if ($('study').classList.contains('on') && !st.querySelector(':scope > .dgrab')) st.insertAdjacentHTML('afterbegin', '<span class="dgrab"></span>'); })
@@ -4580,7 +4731,7 @@ const SPRING = (() => {   // a real spring curve (critically damped with a hint 
     pts[pts.length - 1] = 1; return `linear(${pts.join(',')})`;
   } catch { return 'cubic-bezier(.2,.9,.25,1)'; }
 })();
-const viewOf = h => { h = (h || '#home').replace(/^#/, '') || 'home'; if (/^unit-\d+$/.test(h)) return 'unit'; return ['home', 'book', 'audio', 'search', 'saved', 'words', 'speak', 'analytics', 'progress'].includes(h) ? h : 'home'; };
+const viewOf = h => { h = (h || '#home').replace(/^#/, '') || 'home'; if (/^unit-\d+$/.test(h)) return 'unit'; return ['home', 'book', 'audio', 'search', 'saved', 'words', 'speak', 'shadow', 'analytics', 'progress'].includes(h) ? h : 'home'; };
 const isRoot = h => ['home', 'book', 'audio', 'search', 'saved'].includes(viewOf(h));
 let NAV = [location.hash || '#home'], NAVPOP = false, lastDown = null, lastScroll = 0;
 const ORIGIN = {};
@@ -4695,7 +4846,7 @@ function goBack(){ const t = NAV.length > 1 ? NAV[NAV.length - 2] : '#home'; loc
 /* back like on iPhone: swipe from the left edge; the screen follows the finger and the previous one slides in underneath */
 (() => {
   const strip = $('edgeBack'), dim = $('pdim'); let ps = null;
-  const prep = h => { const v = viewOf(h); try { if (v === 'home' || v === 'book') renderGrid(); if (v === 'progress') renderProgress(); if (v === 'words') renderWords(); if (v === 'speak') renderSpeak(); if (v === 'analytics') renderAnalytics(); } catch {} };
+  const prep = h => { const v = viewOf(h); try { if (v === 'home' || v === 'book') renderGrid(); if (v === 'progress') renderProgress(); if (v === 'words') renderWords(); if (v === 'speak') renderSpeak(); if (v === 'shadow') renderShadow(); if (v === 'analytics') renderAnalytics(); } catch {} };
   function start(){
     const cur = document.querySelector('.view.on'), hash = location.hash || '#home', target = NAV.length > 1 ? NAV[NAV.length - 2] : '#home', tv = $('v-' + viewOf(target));
     if (!cur || !tv || tv === cur) return false;
