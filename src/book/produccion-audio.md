@@ -117,7 +117,7 @@ Voces ya usadas en las pistas grabadas (unidades 1 a 3). Revisado el 12 dic. 202
 
 Los rótulos del guion (SPEAKER 1, CUSTOMER…) no cambian, porque los ejercicios los citan.
 Las voces coreanas de la lista (Hanna, Jiyeon) se dejan para los personajes fijos. Minzy no se usa: suena encajonada.
-**Solo voces de estudio** (norma de Víctor, 2 ene. 2027): buscar con `voice_category: high_quality` y medir la primera frase (eco y ruido) antes de generar el resto.
+**Solo voces de estudio, sin excepción** (norma de Víctor, 2 ene. 2027). Para voces nuevas usar las propias de ElevenLabs (`category: premade`) con etiqueta de acento, como Leo = Will. La categoría `high_quality` de la biblioteca NO basta: Danbi la tiene y suena encajonada. Descartadas por encajonadas: Minzy y Danbi. Generar primero una sola frase y que Víctor la apruebe.
 Antes de grabar, comprobar que ninguna de estas voces la usa ya un personaje fijo en la misma pista.
 
 | Pista | Rótulo | Voz | Id |
