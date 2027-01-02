@@ -1,7 +1,7 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios (y también APPV en index.html: deben ser iguales).
-const VERSION = 'bep-v367';
-const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'shadow.js', 'glosas.js', 'skills.js', 'bank.js', 'teacher.js', 'klara.js', 'manifest.webmanifest',
+const VERSION = 'bep-v368';
+const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'waudio.js', 'shadow.js', 'glosas.js', 'skills.js', 'bank.js', 'teacher.js', 'klara.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png', 'icons/klara-burbuja.jpg'];
 
 const PAGES = 'bep-pages';   // las páginas del libro: se guardan aparte y no se borran al actualizar
@@ -47,7 +47,7 @@ async function pruneAudio(){
     for (const req of await c.keys()) {
       const u = new URL(req.url);
       const rel = u.pathname.slice(u.pathname.indexOf('audio/')) + u.search;
-      if (!keep.has(rel) && !rel.includes('klara-burbuja')) await c.delete(req.url);
+      if (!keep.has(rel) && !rel.includes('klara-burbuja') && !rel.startsWith('audio/words/')) await c.delete(req.url);   // las voces de las tarjetas están en waudio.js
     }
   } catch (e) {}   // sin internet no borra nada
 }
