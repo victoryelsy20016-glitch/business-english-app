@@ -1,5 +1,5 @@
 """Mezcla de las pistas 6.3 y 6.3b (Linking sounds). Uso: mix63.py a | mix63.py b. Sin ambiente ni procesado: cortes y volumen.
-6.3: numero, 0,5 s, expresion, 0,8 s, frase, 2 s. 6.3b: cada frase y 4,5 s para repetir (mismas tomas de Alice)."""
+6.3: numero, 0,5 s, expresion, 0,8 s, frase, 2 s. 6.3b: cada frase y 6 s para repetir (mismas tomas de Alice)."""
 import sys
 import subprocess,numpy as np
 SR=44100; db=lambda x:10**(x/20)
@@ -24,6 +24,6 @@ if sys.argv[1]=='a':
     for n,f,s in zip(num,fr,se): p+=[n,sil(.5),f,sil(.8),s,sil(2.0)]
 else:
     p=[sil(.25),trim(E)*gE,sil(1.6)]
-    for s in se: p+=[s,sil(4.5)]
+    for s in se: p+=[s,sil(6.0)]
 w=np.concatenate(p);print('pico',round(20*np.log10(np.abs(w).max()),1),'dur',round(len(w)/SR,1))
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le','out/pre.wav'],input=w.astype(np.float32).tobytes(),check=True)
