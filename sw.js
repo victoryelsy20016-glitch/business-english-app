@@ -1,7 +1,7 @@
 // Guarda la app en el móvil para que abra rápido y sin conexión.
 // Cambia el número de versión cada vez que subas cambios.
-const VERSION = 'bep-v365';
-const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'shadow.js', 'skills.js', 'bank.js', 'teacher.js', 'klara.js', 'manifest.webmanifest',
+const VERSION = 'bep-v366';
+const SHELL = ['./', 'index.html', 'book.js', 'words.js', 'pron.js', 'shadow.js', 'glosas.js', 'skills.js', 'bank.js', 'teacher.js', 'klara.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/logo-mark.png', 'icons/klara-burbuja.jpg'];
 
 const PAGES = 'bep-pages';   // las páginas del libro: se guardan aparte y no se borran al actualizar
