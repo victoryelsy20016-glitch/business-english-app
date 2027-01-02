@@ -1659,6 +1659,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
 <script src="book.js"></script>
 <script src="words.js"></script>
 <script src="pron.js"></script>
+<script src="waudio.js"></script>
 <script src="shadow.js"></script>
 <script src="glosas.js"></script>
 <script src="skills.js"></script>
@@ -1666,7 +1667,7 @@ body.lowland .ut:nth-child(4n+1),body.lowland .ut:nth-child(4n){--ox:50%}body.lo
 <script src="teacher.js"></script>
 <script>
 (function(){   /* one function scope for the whole app (a bare { } block confused older Safari: "Can't find variable: $") */
-const APPV = 'bep-v367';   // the same number as VERSION in sw.js: change both together
+const APPV = 'bep-v368';   // the same number as VERSION in sw.js: change both together
 const $ = id => document.getElementById(id);
 const audio = $('audio');
 const flat = [];
@@ -1853,11 +1854,7 @@ function say(text, btn){
   } catch { toast('Pronunciation is not available on this device'); }
 }
 /* Vocabulary card voices (ElevenLabs): UK = Alice, US = Dylan Explains, example = Alice.
-   Cards without recorded audio use the phone's own British / American voice. */
-const WAUDIO = {
-  'attend a networking event': { uk: 'audio/words/u1-01-uk.mp3', us: 'audio/words/u1-01-us.mp3', ex: 'audio/words/u1-01-ex.mp3' },
-  'exchange contact details': { uk: 'audio/words/u1-02-uk.mp3', us: 'audio/words/u1-02-us.mp3', ex: 'audio/words/u1-02-ex.mp3' }
-};
+   The list is in waudio.js. Without the recording (no internet yet), the phone's own British / American voice. */
 const PAU = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
 const CA = new Audio(); let CA_BTN = null, CA_KEY = null, CA_TTS = false;
 function caIcon(b, on){ if (!b) return; b.classList.toggle('speaking', on); const sv = b.querySelector('svg'); if (sv) sv.outerHTML = on ? PAU : SPK; }
@@ -1881,8 +1878,9 @@ function playCard(btn){
   }
   caStop(); try { speechSynthesis.cancel(); } catch {} if (!audio.paused) audio.pause();
   CA_BTN = btn; CA_KEY = key; caIcon(btn, true);
-  if (src){ CA.src = src; CA.currentTime = 0; CA.play().catch(() => { caIcon(btn, false); CA_KEY = null; }); }
-  else sayTTS(k === 'ex' ? btn.dataset.t : w, k === 'us' ? 'us' : 'uk', btn);
+  const tts = () => sayTTS(k === 'ex' ? btn.dataset.t : w, k === 'us' ? 'us' : 'uk', btn);
+  if (src){ CA.src = src; CA.play().catch(err => { if (CA_BTN !== btn || CA_KEY !== key || err.name === 'AbortError') return; if (err.name === 'NotAllowedError'){ caIcon(btn, false); CA_KEY = null; } else tts(); }); }
+  else tts();
 }
 const IC_CARDS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="13" height="16" rx="2.5"/><path d="M4 7v11a3 3 0 0 0 3 3h9"/><path d="M11 9h5M11 13h3"/></svg>';
 const IC_FLAME = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-7 0-3.2-2-5.6-3.6-7.3-.4 2-1.4 3.3-2.6 3.8.4-3.4-1.2-6.6-3.8-8.5.3 3-1.3 5.2-2.9 7C4.9 11.3 5 13 5 15c0 4.2 3 7 7 7z"/><path d="M12 22c-1.7 0-3-1.3-3-3.1 0-1.8 1.4-2.8 2.2-4.2.9 1 1.6 1.4 2.4 1.4.9 1.1 1.4 1.9 1.4 2.8 0 1.8-1.3 3.1-3 3.1z"/></svg>';
@@ -1922,9 +1920,9 @@ function renderWords(){
       return `<div class="punit"><div class="puh">${u && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">` : ''}<span><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
         <span class="pum">${s.studied} / ${s.total} studied · ${s.learned} learned${s.due ? ` · <em class="rvw">${s.due} to review</em>` : ''}</span><span class="pbar two"><i class="st" style="width:${ps}%"></i><i class="ln" style="width:${pc}%"></i></span></span></div>
         <div class="wdb"><button data-study="${d.unit}" ${q ? '' : 'disabled'}>${q ? 'Practise' : 'Done for today ✓'}</button><button class="ghost" data-wlist="${d.unit}" aria-expanded="false">Word list</button></div>
-        <div class="wlist" id="wl${d.unit}" hidden>${d.cards.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
+        <div class="wlist" id="wl${d.unit}" hidden>${d.cards.map(c => `<div class="wrow"><button class="spk" data-acc="uk" data-w="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
           <span><b>${esc(c.w)}</b><small>${esc(c.d)}</small></span><i class="lv l${levelOf(c)}">${LEVELS[levelOf(c)]}</i></div>`).join('')}</div></div>`; }).join('')}
-    <p class="wtip">Tip: repeat each word out loud after you hear it. Pronunciation uses your device's English voice.</p>`;
+    <p class="wtip">Tip: repeat each word out loud after you hear it.</p>`;
   showHint();
 }
 /* study session */
@@ -2402,7 +2400,7 @@ function renderSpeak(){
       return `<div class="punit"><div class="puh">${u && u.card ? `<img src="${esc(u.card)}"${HD2(u.card)} alt="" loading="lazy">` : ''}<span><small>Unit ${d.unit}</small><b>${esc(u ? u.title : '')}</b>
         <span class="pum">${q.good} / ${q.total} clear${q.bad ? ` · ${q.bad} to try again` : ''}</span><span class="pbar"><i style="width:${pc}%"></i></span></span></div>
         <div class="wdb"><button data-speak="${d.unit}">Practise</button><button class="ghost" data-sp="list" data-u="${d.unit}" aria-expanded="false">Word list</button></div>
-        <div class="wlist" id="pl${d.unit}" hidden>${W.map(c => `<div class="wrow"><button class="spk" data-say="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
+        <div class="wlist" id="pl${d.unit}" hidden>${W.map(c => `<div class="wrow"><button class="spk" data-acc="${pAcc()}" data-w="${esc(c.w)}" aria-label="Listen: ${esc(c.w)}">${SPK}</button>
           <span><b>${esc(c.w)}</b><small>${sylHTML(c)} · /${esc(inAcc(c).ipa)}/</small></span><button class="spk" data-speak="${d.unit}" data-one="${esc(c.id)}" aria-label="Practise: ${esc(c.w)}">${IC_MIC}</button></div>`).join('')}</div></div>`; }).join('')}
     <p class="wtip">When you use the microphone, your device's speech service (for example, Google or Apple) processes your voice. This app does not keep your recordings.</p>`;
 }
@@ -2600,7 +2598,7 @@ function appGuideHTML(){
   <div class="kicker">In class</div>
   <ul><li><b>Warm-up (5 min):</b> open <i>Word list</i> for the unit, play a word and ask students for the meaning and an example of their own.</li>
     <li><b>Homework:</b> one short session every day is better than one long session a week. Ask students to show their <i>learned</i> number at the start of the lesson.</li>
-    <li><b>Pronunciation:</b> students repeat each word after the voice. If the voice is not English: <i>iPhone/iPad Settings → Accessibility → Spoken Content → Voices → English</i>; Android: <i>Settings → Text-to-speech</i>.</li></ul>
+    <li><b>Pronunciation:</b> students repeat each word after the voice. Every card has a British (UK) and an American (US) recording.</li></ul>
   <div class="kicker">Pronunciation practice</div>
   <p><b>${PWORDS.length} single words</b>, 25 per unit: words that are new at B1+ and words students know but often say wrongly (<i>colleague, interesting, schedule</i>). Students listen, tap the microphone and say the word. The app says if it understood it, what it heard, and what to watch in that word. It checks if the word was <b>understood</b>; it does not score each sound.</p>
   <p>It needs a microphone and an internet connection. If the device has no speech recognition, students record themselves and compare with the model. The app does not keep any recording.</p>
