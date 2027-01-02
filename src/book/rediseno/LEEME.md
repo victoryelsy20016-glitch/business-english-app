@@ -231,3 +231,5 @@ Fotos definitivas (30-31 dic. 2026): se hacen en ElevenLabs con Nano Banana 3 (4
 - 31 dic. 2026: hechas también en 2K las 35 fotos interiores que quedaban por debajo de 200 ppp impresas (U2-U12 y img/u3-diego). Con esto todas las fotos del libro pasan de 225 ppp a su tamaño de página; las nueve entre 226 y 237 (u12-escuchar, u12-entrevista, u7-paquete, u7-entrega, u7-cascos, u11-escalera, u3-ana, u3-rafael, u3-helena) se dejan como están.
 
 - Klara (bep-v344): lee el texto impreso de cada página en `api/_klara-pages.json`. Si cambia el texto de alguna página, repetir `python3 src/book/rediseno/textos_klara.py`.
+
+Traducción al tocar (prueba, p. 12): textos en src/glosas/p012.txt; medir.py mide las palabras de la página y montar.py crea glosas.js. Shadowing: src/shadow. Al subir versión: cambiar VERSION en sw.js y APPV en index.html (iguales).
